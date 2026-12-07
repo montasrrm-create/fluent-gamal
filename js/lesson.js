@@ -1,17 +1,16 @@
-// ===== lesson engine: builds steps from a lesson data object =====
+// ===== lesson engine (mobile-first): builds steps from a lesson data object =====
 (function(){
   const id = new URLSearchParams(location.search).get("id");
   const L = lessonById(id);
   const main = document.getElementById("main");
   renderTop();
-  if (!L){ main.innerHTML = `<div class="card center"><h2>الدرس ده مش موجود</h2><a class="primary" href="index.html" style="padding:9px 16px;border-radius:10px">ارجع للرئيسية</a></div>`; return; }
+  if (!L){ main.innerHTML = `<div class="card center"><h2>الدرس ده مش موجود</h2><a class="primary" href="index.html">ارجع للرئيسية</a></div>`; return; }
   const T = trackOf(L.id);
   document.documentElement.style.setProperty("--track", T.color);
   document.title = `${L.ar} — Fluent Gamal`;
   let lessonXP = 0;
-  const xp = n=>{ lessonXP += n; addXP(n); };
+  const xp = (n, msg)=>{ lessonXP += n; addXP(n); toast(`${msg ? msg+"  " : ""}+${n} ⭐`, "ok"); };
   const wordMap = {}; (L.words||[]).forEach(w=>wordMap[w[0].toLowerCase()] = w);
-
   const steps = [];
   const head = `<div class="hint">${T.emoji} ${T.name} · ${L.min||8} دقايق</div><h1>${esc(L.ar)}</h1>`;
 
@@ -20,15 +19,22 @@
     const s = document.createElement("section");
     const paras = L.story.text.split(/\n\s*\n/).map(p=>"<p>"+esc(p).replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g,
       (m,disp,key)=>`<span class="w" data-k="${(key||disp).toLowerCase()}">${disp}</span>`)+"</p>").join("");
-    s.innerHTML = `${head}<p class="muted">${L.intro||"اسمع القصة الأول من غير ما تقرا، وبعدين اقراها ودوس على الكلام الدهبي."}</p>
-      <div class="row"><button class="play" data-r="0.92">▶️ اسمع</button><button class="btn" data-r="0.75">🐢 أبطأ</button><button class="btn" data-stop>⏹️</button></div>
-      <div class="card story en"><h3>${esc(L.story.title)}</h3>${paras}<span class="tip" dir="rtl">👆 دوس على أي كلمة دهبي</span></div>`;
+    s.innerHTML = `${head}<p class="muted">${L.intro||"اسمع القصة الأول من غير ما تقرا، وبعدين اقراها."}</p>
+      <div class="audiobar"><div class="btn-row three"><button class="play" data-r="0.92">▶️ اسمع</button><button class="btn" data-r="0.75">🐢 أبطأ</button><button class="btn" data-stop>⏹️</button></div></div>
+      <p class="hint">👆 دوس على أي كلمة <b style="color:var(--gold)">دهبي</b>، ومعناها هيطلع تحت على طول.</p>
+      <div class="card story en"><h3>${esc(L.story.title)}</h3>${paras}</div>`;
     const plain = L.story.text.replace(/\[([^\]|]+)(?:\|[^\]]+)?\]/g,"$1");
     s.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>speak(L.story.title+". "+plain, +b.dataset.r));
     s.querySelector("[data-stop]").onclick=()=>speechSynthesis.cancel();
     s.querySelectorAll(".w").forEach(w=>w.onclick=()=>{
-      const d = wordMap[w.dataset.k]; speak(w.textContent, .85);
-      s.querySelector(".tip").innerHTML = d ? `<b class="en" style="color:var(--gold)">${esc(d[0])}</b> = ${esc(d[1])}${d[2]?`<br><span class="hint en">${esc(d[2])}</span>`:""}` : esc(w.textContent);
+      const d = wordMap[w.dataset.k];
+      document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on")); w.classList.add("on");
+      speak(w.textContent, .85);
+      openSheet(d ? d[0] : w.textContent, d ? d[1] : "", d ? d[2] : "");
+      // keep the tapped word visible above the sheet
+      requestAnimationFrame(()=>{ const sh=document.getElementById("sheet").getBoundingClientRect(), r=w.getBoundingClientRect();
+        const limit = innerHeight - (sh.height + parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav")) + 20);
+        if (r.bottom > limit) scrollBy({top: r.bottom - limit, behavior:"smooth"}); });
     });
     steps.push({el:s, name:"القصة"});
   }
@@ -45,18 +51,20 @@
   // --- words ---
   if (L.words && L.words.length){
     const s = document.createElement("section");
-    s.innerHTML = `<h2>📚 كلمات الدرس</h2><p class="muted">دوس على أي كلمة عشان تسمعها، وقولها بصوت عالي وراه.</p>
-      <div class="wordlist">${L.words.map(w=>`<div class="wcard"><div class="t">🔊 ${esc(w[0])}</div><div>${esc(w[1])}</div>${w[2]?`<div class="hint en say">${esc(w[2])}</div>`:""}</div>`).join("")}</div>`;
-    s.querySelectorAll(".t").forEach(t=>t.onclick=()=>speak(t.textContent.replace("🔊",""),.85));
-    s.querySelectorAll(".say").forEach(t=>t.onclick=()=>speak(t.textContent));
+    s.innerHTML = `<h2>📚 كلمات الدرس</h2><p class="muted">دوس 🔊 واسمع، وقول الكلمة بصوت عالي وراه.</p>
+      <div class="wordlist">${L.words.map((w,i)=>`<div class="wcard" data-i="${i}"><div class="t">${esc(w[0])}</div>
+        <button class="say-btn" aria-label="اسمع">🔊</button><div>${esc(w[1])}</div>${w[2]?`<div class="ex">${esc(w[2])}</div>`:""}</div>`).join("")}</div>`;
+    s.querySelectorAll(".wcard").forEach(c=>{ const w = L.words[+c.dataset.i];
+      c.querySelector(".say-btn").onclick=()=>speak(w[0],.85);
+      const ex = c.querySelector(".ex"); if (ex) ex.onclick=()=>speak(w[2]); });
     steps.push({el:s, name:"الكلمات"});
 
-    // --- match ---
+    // --- match: two columns side by side ---
     const m = document.createElement("section");
-    const ws = shuffle(L.words).slice(0,8);
-    m.innerHTML = `<h2>🧩 وصّل الكلمة بمعناها</h2><p class="muted">دوس على الكلمة وبعدين على معناها. كل توصيلة صح بـ 5 نقط.</p>
-      <div class="card match"><div class="col en" data-c="en"></div><div class="col" data-c="ar"></div></div><div class="fb"></div>`;
-    const cEn = m.querySelector('[data-c=en]'), cAr = m.querySelector('[data-c=ar]'), fb = m.querySelector(".fb");
+    const ws = shuffle(L.words).slice(0,6);   // 6 pairs fit one phone screen without scrolling
+    m.innerHTML = `<h2>🧩 وصّل الكلمة بمعناها</h2><p class="hint" style="margin:0">دوس على كلمة وبعدين على معناها.</p>
+      <div class="card match"><div class="col en" data-c="en"></div><div class="col" data-c="ar"></div></div>`;
+    const cEn = m.querySelector('[data-c=en]'), cAr = m.querySelector('[data-c=ar]');
     let pe=null, pa=null, done=0;
     shuffle(ws).forEach(w=>{ const t=document.createElement("div"); t.className="tile"; t.textContent=w[0]; t.dataset.k=w[0]; cEn.append(t);
       t.onclick=()=>{ cEn.querySelectorAll(".tile").forEach(x=>x.classList.remove("sel")); t.classList.add("sel"); pe=t; speak(w[0],.85); chk(); }; });
@@ -64,9 +72,9 @@
       t.onclick=()=>{ cAr.querySelectorAll(".tile").forEach(x=>x.classList.remove("sel")); t.classList.add("sel"); pa=t; chk(); }; });
     function chk(){
       if(!pe||!pa) return;
-      if (pe.dataset.k===pa.dataset.k){ [pe,pa].forEach(x=>{x.classList.remove("sel");x.classList.add("ok")}); xp(5); done++;
-        fb.className="fb ok"; fb.textContent = done===ws.length ? "🔥 كلها صح! دوس التالي" : "✔️ صح"; }
-      else { [pe,pa].forEach(x=>{x.classList.add("wrong"); setTimeout(()=>x.classList.remove("wrong","sel"),350)}); fb.className="fb bad"; fb.textContent="❌ جرّب تاني"; }
+      if (pe.dataset.k===pa.dataset.k){ [pe,pa].forEach(x=>{x.classList.remove("sel");x.classList.add("ok")}); done++;
+        xp(5, done===ws.length ? "🔥 كلها صح!" : "✔️"); if (done===ws.length) pulseNext(); }
+      else { [pe,pa].forEach(x=>{x.classList.add("wrong"); setTimeout(()=>x.classList.remove("wrong","sel"),350)}); toast("❌ جرّب تاني","bad"); }
       pe=pa=null;
     }
     steps.push({el:m, name:"توصيل"});
@@ -79,14 +87,14 @@
     const opts = [...new Set(L.gaps.map(g=>g[1]))];
     L.gaps.forEach((g,i)=>{
       const c = document.createElement("div"); c.className="card";
-      c.innerHTML = `<div class="en">${i+1}. ${esc(g[0]).replace("___",'<span class="gap">?</span>')}</div>
+      c.innerHTML = `<div class="en q">${i+1}. ${esc(g[0]).replace("___",'<span class="gap">?</span>')}</div>
         <div class="bank">${shuffle(opts).map(o=>`<span class="chip">${esc(o)}</span>`).join("")}</div><div class="fb"></div>`;
       let tries=0, solved=false;
       c.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{
         if (solved) return; tries++; const fb=c.querySelector(".fb");
         if (ch.textContent===g[1]){ solved=true; c.querySelector(".gap").textContent=g[1]; c.querySelector(".bank").style.display="none";
-          fb.className="fb ok"; fb.textContent = tries===1 ? "✔️ من أول مرة! +10" : "✔️ صح +3"; xp(tries===1?10:3);
-          speak(g[0].replace("___",g[1])); }
+          fb.className="fb ok"; fb.textContent="✔️ صح"; xp(tries===1?10:3, tries===1?"من أول مرة!":"");
+          c.classList.add("solved"); speak(g[0].replace("___",g[1])); goNext(c); checkAll(s, pulseNext); }
         else { fb.className="fb bad"; fb.textContent="❌ مش دي، فكّر في المعنى والزمن"; ch.classList.add("used"); }
       });
       s.append(c);
@@ -100,13 +108,16 @@
     s.innerHTML = `<h2>🎯 اختار الصح</h2><p class="muted">بعد ما تجاوب هتشوف الشرح، حتى لو جاوبت صح.</p>`;
     L.quiz.forEach((q,i)=>{
       const c=document.createElement("div"); c.className="card";
-      c.innerHTML = `<div class="en" style="font-weight:600">${i+1}. ${esc(q[0])}</div><div class="opts">${q[1].map((o,k)=>`<div class="opt" data-k="${k}">${esc(o)}</div>`).join("")}</div><div class="fb"></div>`;
+      c.innerHTML = `<div class="en q" style="font-weight:600">${i+1}. ${esc(q[0])}</div><div class="opts">${q[1].map((o,k)=>`<div class="opt" data-k="${k}">${esc(o)}</div>`).join("")}</div><div class="fb"></div>`;
       let answered=false;
       c.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{
         if (answered) return; answered=true; const k=+o.dataset.k, fb=c.querySelector(".fb");
         c.querySelector(`.opt[data-k="${q[2]}"]`).classList.add("right");
-        if (k===q[2]){ fb.className="fb ok"; fb.textContent="✔️ صح! +10"; xp(10); } else { o.classList.add("wrongpick"); fb.className="fb bad"; fb.textContent="❌ الإجابة الصح باللون الأخضر"; }
-        if (q[3]){ const w=document.createElement("div"); w.className="why"; w.innerHTML="💡 "+q[3]; c.append(w); }
+        if (k===q[2]){ fb.className="fb ok"; fb.textContent="✔️ صح!"; xp(10); } else { o.classList.add("wrongpick"); fb.className="fb bad"; fb.textContent="❌ الإجابة الصح باللون الأخضر"; toast("❌ مش دي","bad"); }
+        c.classList.add("solved");
+        if (q[3]){ const w=document.createElement("div"); w.className="why"; w.innerHTML="💡 "+q[3]; c.append(w);
+          setTimeout(()=>w.scrollIntoView({behavior:"smooth", block:"nearest"}), 100); }
+        checkAll(s, pulseNext);
       });
       s.append(c);
     });
@@ -116,12 +127,12 @@
   // --- word order ---
   if (L.order && L.order.length){
     const s = document.createElement("section");
-    s.innerHTML = `<h2>🧱 رتّب الجملة</h2><p class="muted">دوس على الكلمات بالترتيب الصح. ده بيدرّبك تبني الجملة بالإنجليزي من غير ما تترجم من العربي.</p>`;
+    s.innerHTML = `<h2>🧱 رتّب الجملة</h2><p class="muted">دوس على الكلمات بالترتيب. ولو عايز تشيل كلمة، دوس عليها فوق.</p>`;
     L.order.forEach((sent,i)=>{
       const words = sent.split(" ");
       const c=document.createElement("div"); c.className="card";
       c.innerHTML = `<div class="hint">جملة ${i+1}</div><div class="built"></div><div class="bank"></div>
-        <div class="row" style="margin-top:8px"><button class="btn" data-a="reset">↩️ من الأول</button><button class="primary" data-a="check">تأكد</button></div><div class="fb"></div>`;
+        <div class="btn-row" style="margin-top:10px"><button class="btn" data-a="reset">↩️ من الأول</button><button class="primary" data-a="check">تأكد ✔</button></div><div class="fb"></div>`;
       const built=c.querySelector(".built"), bank=c.querySelector(".bank"), fb=c.querySelector(".fb");
       let tries=0, solved=false;
       function fill(){ built.innerHTML=""; bank.innerHTML="";
@@ -133,7 +144,8 @@
       c.querySelector('[data-a=check]').onclick=()=>{
         if (solved) return; tries++;
         const got=[...built.children].map(x=>x.textContent).join(" ");
-        if (got===sent){ solved=true; fb.className="fb ok"; fb.textContent= tries===1?"✔️ ممتاز! +15":"✔️ صح +5"; xp(tries===1?15:5); speak(sent); }
+        if (got===sent){ solved=true; fb.className="fb ok"; fb.textContent="✔️ ممتاز!"; xp(tries===1?15:5); speak(sent);
+          c.classList.add("solved"); bank.style.display="none"; c.querySelector(".btn-row").style.display="none"; goNext(c); checkAll(s, pulseNext); }
         else if (built.children.length<words.length){ tries--; fb.className="fb bad"; fb.textContent="لسه فيه كلمات ماستخدمتهاش"; }
         else { fb.className="fb bad"; fb.textContent = tries>=2 ? "❌ الصح: "+sent : "❌ قريب! جرّب تاني"; }
       };
@@ -145,11 +157,11 @@
   // --- shadowing (speaking) ---
   if (L.shadow && L.shadow.length){
     const s = document.createElement("section");
-    s.innerHTML = `<h2>🎤 قول ورايا</h2><p class="muted">اسمع الجملة، وبعدين دوس 🎤 وقولها. هقولك قد إيه نطقك قريب منها. لو جبت 70% أو أكتر بتاخد 15 نقطة.</p>`;
+    s.innerHTML = `<h2>🎤 قول ورايا</h2><p class="muted">اسمع، وبعدين دوس 🎤 وقول الجملة. 70% أو أكتر = 15 نقطة.</p>`;
     L.shadow.forEach((sent,i)=>{
       const c=document.createElement("div"); c.className="card";
-      c.innerHTML = `<div class="en" style="font-weight:600;font-size:1.1rem">${esc(sent)}</div>
-        <div class="row" style="margin-top:8px"><button class="play">🔊 اسمع</button><button class="btn" data-slow>🐢</button><button class="btn mic">🎤 قول</button></div>
+      c.innerHTML = `<div class="en q" style="font-weight:600">${esc(sent)}</div>
+        <div class="btn-row three" style="margin-top:10px"><button class="btn mic">🎤 قول</button><button class="play">🔊</button><button class="btn" data-slow>🐢</button></div>
         <div class="hint en" data-heard></div><div class="diff en" style="margin-top:6px"></div><div class="fb"></div>`;
       c.querySelector(".play").onclick=()=>speak(sent,.9);
       c.querySelector("[data-slow]").onclick=()=>speak(sent,.7);
@@ -160,7 +172,8 @@
         c.querySelector(".diff").innerHTML = r.html;
         fb.className = "fb " + (r.score>=70?"ok":"bad");
         fb.innerHTML = `<span class="score">${r.score}%</span> ` + (r.score>=90?"🔥 ممتاز!":r.score>=70?"👍 كويس جدًا":"جرّب تاني، والكلمات الحمرا هي اللي ماتسمعتش صح");
-        if (r.score>=70 && best<70){ xp(15); } best=Math.max(best,r.score);
+        if (r.score>=70 && best<70){ xp(15); goNext(c); } else if (r.score<70) toast(`${r.score}% — جرّب تاني`,"bad");
+        best=Math.max(best,r.score);
       }});
       s.append(c);
     });
@@ -170,18 +183,18 @@
   // --- mission ---
   if (L.mission){
     const s = document.createElement("section");
-    s.innerHTML = `<h2>🏁 المهمة</h2><div class="card"><div class="en" style="font-weight:700;font-size:1.05rem">${esc(L.mission[0])}</div>
+    s.innerHTML = `<h2>🏁 المهمة</h2><div class="card"><div class="en q" style="font-weight:700">${esc(L.mission[0])}</div>
       <p class="hint">${esc(L.mission[1]||"")}</p><textarea class="en" placeholder="اتكلم 🎤 أو اكتب…"></textarea>
-      <div class="row" style="margin-top:8px"><button class="btn mic">🎤 اتكلم بالإنجليزي</button><span class="hint" data-n></span></div></div>
-      <div class="card"><b>📨 عايز تصحيح؟</b><p class="hint">دوس «انسخ» وابعتها لـ Claude في المحادثة، هيصحّحها لك ويقولك ازاي تقولها بشكل أحسن.</p>
-      <button class="btn" data-copy>📋 انسخ المهمة</button></div>`;
+      <div class="btn-row" style="margin-top:10px"><button class="btn mic">🎤 اتكلم</button><button class="btn" data-copy>📋 انسخ للتصحيح</button></div>
+      <div class="hint" data-n style="margin-top:6px"></div>
+      <p class="hint">بعد ما تخلص، دوس «انسخ» وابعتها لـ Claude في المحادثة، وهو يصحّحها لك.</p></div>`;
     const ta=s.querySelector("textarea");
     ta.value = S.missions[L.id] || "";
     ta.oninput=()=>{ S.missions[L.id]=ta.value; saveS(); };
     micButton({btn:s.querySelector(".mic"), note:s.querySelector("[data-n]"), target:ta});
     s.querySelector("[data-copy]").onclick=(e)=>{
       navigator.clipboard.writeText(`صحّح المهمة دي (${L.id} — ${L.ar}):\nQ: ${L.mission[0]}\nA: ${ta.value}`);
-      e.target.textContent="✅ اتنسخت";
+      e.target.textContent="✅ اتنسخت"; toast("✅ اتنسخت");
     };
     steps.push({el:s, name:"المهمة"});
   }
@@ -190,19 +203,22 @@
   const fin = document.createElement("section");
   steps.push({el:fin, name:"تم", onShow(){
     const first = !S.done[L.id];
-    if (first){ xp(25); }
+    if (first){ xp(25, "🏆 بونص"); }
     S.done[L.id] = {date:localDate(), xp:lessonXP};
     (L.words||[]).forEach(srsAdd); saveS();
     const nx = nextLesson();
     fin.innerHTML = `<div class="card center"><div class="big">🏆</div><h1>خلصت الدرس!</h1>
-      <p>جمعت <b style="color:var(--gold)">${lessonXP}</b> نقطة ${first?"(منهم 25 بونص إنك خلصته)":""}</p>
-      <p class="muted">الكلمات (${(L.words||[]).length}) اتضافت للمراجعة، هتظهر لك تاني في الوقت المناسب عشان ماتنساهاش.</p>
-      <div class="row" style="justify-content:center">
-        ${nx?`<a class="primary" style="padding:10px 18px;border-radius:10px" href="lesson.html?id=${nx.id}">الدرس الجاي: ${esc(nx.ar)} ←</a>`:""}
-        <a class="btn" style="padding:10px 18px;border-radius:10px" href="index.html">🏠 الرئيسية</a>
-        <a class="btn" style="padding:10px 18px;border-radius:10px" href="review.html">🔁 مراجعة</a>
+      <p>جمعت <b style="color:var(--gold)">${lessonXP}</b> نقطة</p>
+      <p class="muted">الكلمات (${(L.words||[]).length}) اتضافت للمراجعة، وهتظهر لك تاني في الوقت المناسب عشان ماتنساهاش.</p>
+      <div style="display:grid;gap:8px">
+        ${nx?`<a class="primary" href="lesson.html?id=${nx.id}">الدرس الجاي: ${esc(nx.ar)} ←</a>`:""}
+        <div class="btn-row"><a class="btn" href="review.html">🔁 مراجعة</a><a class="btn" href="index.html">🏠 الرئيسية</a></div>
       </div></div>`;
   }});
+
+  // --- helpers ---
+  function checkAll(section, cb){ if (![...section.querySelectorAll(".card")].some(c=>!c.classList.contains("solved"))) cb(); }
+  function pulseNext(){ const n=document.getElementById("next"); n.animate([{transform:"scale(1)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:500,iterations:3}); }
 
   // --- nav ---
   const dots = document.createElement("div"); dots.className="steps-nav";
@@ -210,7 +226,7 @@
   main.append(dots);
   steps.forEach(st=>{ st.el.classList.add("step"); main.append(st.el); });
   const nav = document.createElement("div"); nav.className="navbar";
-  nav.innerHTML = `<div class="in"><button class="ghost" id="prev">→ السابق</button><span class="hint" id="sname"></span><button class="primary" id="next">التالي ←</button></div>`;
+  nav.innerHTML = `<div class="in"><button class="btn" id="prev" aria-label="السابق">→</button><span class="sname" id="sname"></span><button class="primary" id="next">التالي ←</button></div>`;
   document.body.append(nav);
   let cur=0;
   function show(i){
@@ -219,7 +235,8 @@
     document.getElementById("prev").style.visibility = i===0 ? "hidden":"visible";
     document.getElementById("next").style.visibility = i===steps.length-1 ? "hidden":"visible";
     document.getElementById("sname").textContent = `${i+1}/${steps.length} · ${steps[i].name}`;
-    speechSynthesis.cancel(); if (ACTIVE_REC) ACTIVE_REC.stop(); scrollTo({top:0});
+    closeSheet(); speechSynthesis.cancel(); if (ACTIVE_REC) ACTIVE_REC.stop();
+    window.scrollTo({top:0, behavior:"instant"});
     if (steps[i].onShow) steps[i].onShow();
   }
   document.getElementById("prev").onclick=()=>show(cur-1);

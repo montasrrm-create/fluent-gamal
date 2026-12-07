@@ -44,14 +44,68 @@ function renderTop(bump){
   }
   const lv = levelInfo(), d = Math.min(100, dailyXP()/S.goal*100);
   el.innerHTML = `<div class="in">
-      <a class="brand" href="index.html">🚀 Fluent Gamal</a>
+      <a class="brand" href="index.html">🚀<span class="full"> Fluent Gamal</span></a>
       <div class="stats">
-        <span class="pill" title="المستوى">${lv.name}</span>
+        <span class="pill lv" title="المستوى">${lv.name}</span>
         <span class="pill" title="أيام ورا بعض">🔥 ${streakNow()}</span>
         <span class="pill xp" id="xpPill">⭐ ${S.xp}</span>
       </div></div>
     <div class="daily" title="هدف النهارده: ${S.goal} نقطة"><div style="width:${d}%"></div></div>`;
   if (bump){ const p = document.getElementById("xpPill"); p.classList.add("bump"); setTimeout(()=>p.classList.remove("bump"),220); }
+  syncHeader();
+}
+function syncHeader(){
+  const el = document.getElementById("topbar"); if (!el) return;
+  document.documentElement.style.setProperty("--hdr", el.offsetHeight + "px");
+}
+addEventListener("resize", syncHeader);
+
+// ===== toast: short feedback that is always visible, wherever the user scrolled =====
+let TOAST_T = null;
+function toast(text, kind = "ok"){
+  let t = document.getElementById("toast");
+  if (!t){ t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.append(t); }
+  t.textContent = text; t.className = "toast show " + kind;
+  clearTimeout(TOAST_T); TOAST_T = setTimeout(()=>t.className = "toast " + kind, 1400);
+}
+
+// ===== bottom sheet: word meaning shown right where the user is reading =====
+function sheetEl(){
+  let s = document.getElementById("sheet");
+  if (s) return s;
+  s = document.createElement("div"); s.id = "sheet"; s.className = "sheet";
+  s.innerHTML = `<div class="in"><div class="top"><button class="say-btn" aria-label="اسمع">🔊</button>
+    <div class="word"></div><button class="x" aria-label="اقفل">✕</button></div>
+    <div class="mean"></div><div class="ex"></div></div>`;
+  document.body.append(s);
+  s.querySelector(".x").onclick = closeSheet;
+  // tap outside closes it (but not when tapping another word — that just swaps the content)
+  document.addEventListener("click", e=>{
+    if (!s.classList.contains("open")) return;
+    if (s.contains(e.target) || e.target.closest(".w,.t,.wcard")) return;
+    closeSheet();
+  }, true);
+  return s;
+}
+function openSheet(word, meaning, example){
+  const s = sheetEl();
+  s.querySelector(".word").textContent = word;
+  s.querySelector(".mean").textContent = meaning || "";
+  const ex = s.querySelector(".ex"); ex.textContent = example || ""; ex.style.display = example ? "" : "none";
+  s.querySelector(".say-btn").onclick = ()=>speak(word, .85);
+  ex.onclick = ()=>speak(example);
+  s.classList.add("open");
+}
+function closeSheet(){
+  const s = document.getElementById("sheet"); if (s) s.classList.remove("open");
+  document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"));
+}
+
+// scroll the next unsolved card into view (one-handed flow on phones)
+function goNext(card){
+  let n = card.nextElementSibling;
+  while (n && !n.classList.contains("card")) n = n.nextElementSibling;
+  if (n) setTimeout(()=>n.scrollIntoView({behavior:"smooth", block:"center"}), 650);
 }
 
 // ===== TTS =====
