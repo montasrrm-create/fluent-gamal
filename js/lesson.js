@@ -238,8 +238,21 @@
     closeSheet(); speechSynthesis.cancel(); if (ACTIVE_REC) ACTIVE_REC.stop();
     window.scrollTo({top:0, behavior:"instant"});
     if (steps[i].onShow) steps[i].onShow();
+    // remember the step so a refresh (or coming back later) resumes here; finished lesson starts fresh
+    if (i === steps.length-1) localStorage.removeItem(POS_KEY); else localStorage.setItem(POS_KEY, i);
+    sessionStorage.removeItem(SCROLL_KEY);
   }
   document.getElementById("prev").onclick=()=>show(cur-1);
   document.getElementById("next").onclick=()=>show(cur+1);
-  show(0);
+  const POS_KEY = "fluent_pos_" + L.id, SCROLL_KEY = "fluent_scroll_" + L.id;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const savedY = +sessionStorage.getItem(SCROLL_KEY) || 0;   // read before show() clears it
+  const saved = Math.min(+localStorage.getItem(POS_KEY) || 0, steps.length-2);
+  show(Math.max(0, saved));
+  if (savedY) setTimeout(()=>window.scrollTo({top:savedY, behavior:"instant"}), 0);
+  const saveY = ()=>sessionStorage.setItem(SCROLL_KEY, Math.round(scrollY));
+  let scrollT = null;
+  addEventListener("scroll", ()=>{ clearTimeout(scrollT); scrollT = setTimeout(saveY, 200); }, {passive:true});
+  addEventListener("pagehide", saveY);
+  document.addEventListener("visibilitychange", ()=>{ if (document.hidden) saveY(); });
 })();
