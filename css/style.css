@@ -37,7 +37,7 @@ button,.chip,.tile,.opt,.w,.say,.t{touch-action:manipulation;user-select:none;-w
 .daily>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--ok));width:0;transition:width .4s}
 
 /* ---------- layout ---------- */
-main{max-width:860px;margin:0 auto;padding:12px 12px calc(var(--nav) + var(--safe-b) + 24px)}
+main{max-width:860px;margin:0 auto;padding:12px 12px calc(var(--navh, calc(var(--nav) + var(--safe-b))) + 24px)}
 h1{font-size:1.3rem;margin:.2em 0;line-height:1.4}
 h2{font-size:1.15rem;margin:.3em 0 .4em}
 h3{margin:.2em 0;font-size:1.05rem}
@@ -73,10 +73,15 @@ a.primary,a.btn{display:inline-flex;align-items:center;justify-content:center;mi
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.ok{border-color:var(--ok);color:var(--ok)}
 .toast.bad{border-color:var(--bad);color:var(--bad)}
-.sheet{position:fixed;left:0;right:0;bottom:calc(var(--nav) + var(--safe-b));z-index:30;
+/* The sheet sits right above the bottom nav. Closed = pushed fully below the screen edge
+   (its own height + the nav + safe area) AND hidden, so no sliver can ever cover the nav buttons. */
+body.typing .navbar,body.typing .review-btns{display:none}
+.sheet{position:fixed;left:0;right:0;bottom:var(--navh, calc(var(--nav) + var(--safe-b)));z-index:15;
   background:#2b2347;border-top:2px solid var(--gold);border-radius:18px 18px 0 0;padding:14px 16px 16px;
-  transform:translateY(120%);transition:transform .22s ease;box-shadow:0 -10px 30px rgba(0,0,0,.45)}
-.sheet.open{transform:translateY(0)}
+  max-height:45vh;overflow:auto;box-shadow:0 -10px 30px rgba(0,0,0,.45);
+  transform:translateY(calc(100% + var(--nav) + var(--safe-b) + 40px));visibility:hidden;pointer-events:none;
+  transition:transform .22s ease, visibility 0s linear .22s}
+.sheet.open{transform:translateY(0);visibility:visible;pointer-events:auto;transition:transform .22s ease}
 .sheet .in{max-width:860px;margin:auto}
 .sheet .top{display:flex;align-items:center;gap:10px}
 .sheet .word{flex:1;font-size:1.35rem;font-weight:800;color:var(--gold);direction:ltr;text-align:left}
@@ -178,7 +183,7 @@ textarea{width:100%;min-height:150px;background:var(--card2);color:var(--text);b
 
 /* ---------- bigger screens ---------- */
 @media (min-width:640px){
-  main{padding:18px 16px calc(var(--nav) + 30px)}
+  main{padding:18px 16px calc(var(--navh, var(--nav)) + 30px)}
   h1{font-size:1.55rem}
   .brand .full{display:inline}
   .pill{font-size:.9rem}
@@ -189,7 +194,7 @@ textarea{width:100%;min-height:150px;background:var(--card2);color:var(--text);b
   .wordlist{grid-template-columns:repeat(2,1fr)}
   .match{gap:12px;padding:16px}
   .tile{font-size:1rem}
-  .sheet{left:50%;right:auto;width:560px;transform:translate(-50%,120%)}
+  .sheet{left:50%;right:auto;width:560px;transform:translate(-50%, calc(100% + var(--nav) + 40px))}
   .sheet.open{transform:translate(-50%,0)}
 }
 @media (min-width:960px){ .tracks{grid-template-columns:repeat(3,1fr)} }

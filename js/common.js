@@ -55,10 +55,18 @@ function renderTop(bump){
   syncHeader();
 }
 function syncHeader(){
-  const el = document.getElementById("topbar"); if (!el) return;
-  document.documentElement.style.setProperty("--hdr", el.offsetHeight + "px");
+  const el = document.getElementById("topbar"); if (el) document.documentElement.style.setProperty("--hdr", el.offsetHeight + "px");
+  syncNav();
 }
-addEventListener("resize", syncHeader);
+// real height of the fixed bottom bar (incl. safe-area padding) → sheet sits exactly on it, content never hides under it
+function syncNav(){
+  const b = document.querySelector(".navbar,.review-btns");
+  if (b && !document.body.classList.contains("typing")) document.documentElement.style.setProperty("--navh", b.offsetHeight + "px");
+}
+addEventListener("resize", syncHeader); addEventListener("load", syncHeader);
+// on-screen keyboard: hide fixed bottom bars while typing so they don't cover the text box
+document.addEventListener("focusin", e=>{ if (e.target.matches("textarea,input")){ document.body.classList.add("typing"); closeSheet(); } });
+document.addEventListener("focusout", e=>{ if (e.target.matches("textarea,input")) document.body.classList.remove("typing"); });
 
 // ===== toast: short feedback that is always visible, wherever the user scrolled =====
 let TOAST_T = null;
@@ -85,8 +93,14 @@ function sheetEl(){
     if (s.contains(e.target) || e.target.closest(".w,.t,.wcard")) return;
     closeSheet();
   }, true);
+  // scrolling away from the word closes it (ignore our own auto-scroll right after opening)
+  addEventListener("scroll", ()=>{
+    if (!s.classList.contains("open") || Date.now() - SHEET_AT < 700) return;
+    if (Math.abs(scrollY - SHEET_Y) > 90) closeSheet();
+  }, {passive:true});
   return s;
 }
+let SHEET_AT = 0, SHEET_Y = 0;
 function openSheet(word, meaning, example){
   const s = sheetEl();
   s.querySelector(".word").textContent = word;
@@ -95,6 +109,9 @@ function openSheet(word, meaning, example){
   s.querySelector(".say-btn").onclick = ()=>speak(word, .85);
   ex.onclick = ()=>speak(example);
   s.classList.add("open");
+  SHEET_AT = Date.now();
+  setTimeout(()=>{ SHEET_Y = scrollY; }, 650);   // baseline after the auto-scroll settles
+  SHEET_Y = scrollY;
 }
 function closeSheet(){
   const s = document.getElementById("sheet"); if (s) s.classList.remove("open");
