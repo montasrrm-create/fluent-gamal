@@ -1,0 +1,140 @@
+// ===== shared state, XP, streak, TTS, speech recognition =====
+const KEY = "fluent_v1";
+const S = Object.assign(
+  {xp:0, done:{}, streak:{last:null,count:0}, daily:{date:null,xp:0}, srs:{}, missions:{}, goal:50},
+  JSON.parse(localStorage.getItem(KEY) || "{}")
+);
+function saveS(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+function localDate(d = new Date()){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function addDays(n){ return localDate(new Date(Date.now()+n*864e5)); }
+
+const LEVELS = [
+  [0,"مبتدئ 🌱"],[100,"تلميذ 🪄"],[300,"مجتهد 📘"],[600,"نجم 🌟"],[1000,"محترف 🎖️"],
+  [1600,"بطل ⚡"],[2500,"أسطورة 🔥"],[4000,"Native-ish 🐉"]
+];
+function levelInfo(xp = S.xp){
+  let i = 0; while (i+1 < LEVELS.length && xp >= LEVELS[i+1][0]) i++;
+  const next = LEVELS[i+1];
+  return {name:LEVELS[i][1], idx:i+1, next: next ? next[0] : null, base: LEVELS[i][0]};
+}
+function streakNow(){
+  if (!S.streak.last) return 0;
+  return (S.streak.last === localDate() || S.streak.last === addDays(-1)) ? S.streak.count : 0;
+}
+function dailyXP(){ return S.daily.date === localDate() ? S.daily.xp : 0; }
+
+function addXP(n){
+  const t = localDate();
+  if (S.daily.date !== t) S.daily = {date:t, xp:0};
+  S.daily.xp += n; S.xp += n;
+  if (S.streak.last !== t){
+    S.streak.count = S.streak.last === addDays(-1) ? S.streak.count + 1 : 1;
+    S.streak.last = t;
+  }
+  saveS(); renderTop(true);
+}
+
+function renderTop(bump){
+  let el = document.getElementById("topbar");
+  if (!el){
+    el = document.createElement("header"); el.id = "topbar"; el.className = "topbar";
+    document.body.prepend(el);
+  }
+  const lv = levelInfo(), d = Math.min(100, dailyXP()/S.goal*100);
+  el.innerHTML = `<div class="in">
+      <a class="brand" href="index.html">🚀 Fluent Gamal</a>
+      <div class="stats">
+        <span class="pill" title="المستوى">${lv.name}</span>
+        <span class="pill" title="أيام ورا بعض">🔥 ${streakNow()}</span>
+        <span class="pill xp" id="xpPill">⭐ ${S.xp}</span>
+      </div></div>
+    <div class="daily" title="هدف النهارده: ${S.goal} نقطة"><div style="width:${d}%"></div></div>`;
+  if (bump){ const p = document.getElementById("xpPill"); p.classList.add("bump"); setTimeout(()=>p.classList.remove("bump"),220); }
+}
+
+// ===== TTS =====
+let VOICE = null;
+function pickVoice(){
+  const vs = speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  VOICE = vs.find(v=>/Google US English/i.test(v.name)) || vs.find(v=>/en-US/i.test(v.lang) && /natural|online/i.test(v.name))
+       || vs.find(v=>/en-US/i.test(v.lang)) || vs.find(v=>/en-GB/i.test(v.lang)) || vs[0] || null;
+}
+if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, rate = 0.92, onend){
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[\[\]]|\|[^\]]*/g,""));
+  u.lang = "en-US"; u.rate = rate; if (VOICE) u.voice = VOICE;
+  if (onend) u.onend = onend;
+  speechSynthesis.speak(u);
+}
+
+// ===== Speech recognition =====
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let ACTIVE_REC = null;
+/** Attach a mic button that appends English speech to a textarea (or calls onFinal). */
+function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
+  if (!SR){ btn.disabled = true; if (note) note.textContent = "الكلام بالمايك شغال في Chrome بس."; return; }
+  let rec = null;
+  btn.onclick = ()=>{
+    if (rec){ rec.stop(); return; }
+    if (ACTIVE_REC) ACTIVE_REC.stop();
+    speechSynthesis.cancel();
+    rec = new SR(); ACTIVE_REC = rec;
+    rec.lang = lang; rec.continuous = continuous; rec.interimResults = true;
+    const base = target && target.value ? target.value.trim()+" " : "";
+    let fin = "";
+    const label = btn.textContent;
+    rec.onresult = e=>{
+      let tmp = "";
+      for (let i = e.resultIndex; i < e.results.length; i++){
+        const r = e.results[i];
+        if (r.isFinal) fin += r[0].transcript.trim()+" "; else tmp += r[0].transcript;
+      }
+      if (target) target.value = base + fin + tmp;
+      if (note && !target) note.textContent = (fin+tmp).trim();
+    };
+    rec.onstart = ()=>{ btn.classList.add("on"); btn.textContent = "⏹️ وقّف"; if (note && target) note.textContent = "بسمعك…"; };
+    rec.onerror = e=>{ if (note) note.textContent = e.error==="not-allowed" ? "اسمح للمتصفح يستخدم المايك (علامة القفل جنب اللينك)." :
+                         e.error==="no-speech" ? "مسمعتش حاجة، جرّب تاني." : "مشكلة في المايك: "+e.error; };
+    rec.onend = ()=>{
+      btn.classList.remove("on"); btn.textContent = label; rec = null; ACTIVE_REC = null;
+      if (target){ target.value = (base+fin).trim(); target.dispatchEvent(new Event("input")); if (note && note.textContent==="بسمعك…") note.textContent=""; }
+      if (onFinal) onFinal(fin.trim());
+    };
+    rec.start();
+  };
+}
+
+// ===== text compare for shadowing =====
+function normWords(s){ return s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean); }
+function compareSpeech(target, said){
+  const T = normWords(target), A = normWords(said);
+  // LCS on words
+  const dp = Array(T.length+1).fill(0).map(()=>Array(A.length+1).fill(0));
+  for (let i=1;i<=T.length;i++) for (let j=1;j<=A.length;j++)
+    dp[i][j] = T[i-1]===A[j-1] ? dp[i-1][j-1]+1 : Math.max(dp[i-1][j], dp[i][j-1]);
+  const hit = new Set(); let i=T.length, j=A.length;
+  while (i>0 && j>0){ if (T[i-1]===A[j-1]){ hit.add(i-1); i--; j--; } else if (dp[i-1][j]>=dp[i][j-1]) i--; else j--; }
+  const score = T.length ? Math.round(hit.size / Math.max(T.length, A.length*0.9) * 100) : 0;
+  return {score: Math.min(100, score), html: T.map((w,k)=>`<span class="${hit.has(k)?"hit":"miss"}">${w}</span>`).join(" ")};
+}
+
+// ===== SRS (Leitner) =====
+const BOX_DAYS = [0, 1, 3, 7, 14, 30, 60];
+function srsAdd(word){ if (!S.srs[word[0]]) S.srs[word[0]] = {ar:word[1], ex:word[2]||"", box:0, due:localDate()}; }
+function srsDue(){ const t = localDate(); return Object.entries(S.srs).filter(([,v])=>v.due <= t); }
+function srsAnswer(key, known){
+  const c = S.srs[key]; if (!c) return;
+  c.box = known ? Math.min(BOX_DAYS.length-1, c.box+1) : 0;
+  c.due = known ? addDays(BOX_DAYS[c.box]) : localDate();
+  saveS();
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function shuffle(a){ return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]); }
+function trackOf(id){ return TRACKS.find(t=>t.id===id.split("-")[0]); }
+function lessonById(id){ return LESSONS.find(l=>l.id===id); }
+function nextLesson(){ return ORDER.map(lessonById).find(l=>l && !S.done[l.id]); }

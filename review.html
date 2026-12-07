@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المراجعة — Fluent Gamal</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="main">
+  <h1>🔁 المراجعة</h1>
+  <p class="muted">شوف الكلمة وحاول تفتكر معناها قبل ما تقلب الكارت. اللي بتعرفه هيظهر لك بعد فترة أطول، واللي بتنساه هيرجع لك بسرعة.</p>
+  <div class="row"><button class="btn" id="modeEn">🇬🇧 → عربي</button><button class="btn" id="modeAr">عربي → 🇬🇧 (أصعب)</button><span class="hint" id="count"></span></div>
+  <div class="card flash" id="flash"></div>
+  <div class="row" id="btns" style="justify-content:center"></div>
+</main>
+<script src="data/tracks.js"></script>
+<script src="js/common.js"></script>
+<script>
+renderTop();
+let mode = "en", queue = [], cur = null, cleared = 0;
+function load(all){
+  queue = shuffle(all ? Object.entries(S.srs) : srsDue());
+  next();
+}
+function next(){
+  const f = document.getElementById("flash"), b = document.getElementById("btns");
+  document.getElementById("count").textContent = queue.length ? `فاضل ${queue.length}` : "";
+  if (!queue.length){
+    const total = Object.keys(S.srs).length;
+    f.innerHTML = total ? `<div class="big">✅</div><h2>مفيش مراجعة دلوقتي</h2><p class="muted">${cleared?`راجعت ${cleared} كلمة 👏 `:""}ارجع بكرة.</p>`
+                        : `<div class="big">📭</div><h2>لسه مفيش كلمات</h2><p class="muted">خلّص أول درس والكلمات هتظهر هنا.</p>`;
+    b.innerHTML = total ? `<button class="btn" id="all">راجع كل الكلمات (${total})</button> <a class="primary" style="padding:9px 16px;border-radius:10px" href="index.html">🏠 الرئيسية</a>` : `<a class="primary" style="padding:9px 16px;border-radius:10px" href="index.html">🏠 الرئيسية</a>`;
+    const a = document.getElementById("all"); if (a) a.onclick = ()=>load(true);
+    return;
+  }
+  cur = queue.shift(); const [en, v] = cur;
+  f.innerHTML = mode==="en" ? `<div class="front say">${esc(en)}</div><div class="hint">دوس عليها تسمعها</div>`
+                            : `<div class="front" style="direction:rtl">${esc(v.ar)}</div><div class="hint">قولها بالإنجليزي في دماغك أو بصوت عالي</div>`;
+  if (mode==="en") speak(en,.85);
+  f.querySelectorAll(".say").forEach(x=>x.onclick=()=>speak(en,.85));
+  b.innerHTML = `<button class="primary" id="flip">اقلب الكارت</button>`;
+  document.getElementById("flip").onclick = ()=>{
+    f.innerHTML += `<div class="back"><b class="en say" style="color:var(--gold)">${esc(en)}</b> = ${esc(v.ar)}${v.ex?`<div class="hint en say">${esc(v.ex)}</div>`:""}</div>`;
+    f.querySelectorAll(".say").forEach(x=>x.onclick=()=>speak(x.textContent,.85));
+    if (mode==="ar") speak(en,.85);
+    b.innerHTML = `<button class="btn" id="no" style="border-color:var(--bad)">😕 نسيتها</button><button class="btn" id="yes" style="border-color:var(--ok)">😎 عرفتها</button>`;
+    document.getElementById("yes").onclick = ()=>{ srsAnswer(en,true); addXP(2); cleared++; next(); };
+    document.getElementById("no").onclick = ()=>{ srsAnswer(en,false); queue.push(cur); next(); };
+  };
+}
+document.getElementById("modeEn").onclick=()=>{ mode="en"; load(false); };
+document.getElementById("modeAr").onclick=()=>{ mode="ar"; load(false); };
+load(false);
+</script>
+</body>
+</html>

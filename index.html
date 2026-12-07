@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluent Gamal — إنجليزي على مزاجك</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="main">
+  <section class="card hero">
+    <div>
+      <h1>أهلًا يا جمال 👋</h1>
+      <p class="muted" style="margin:0">إنجليزي من الحاجات اللي بتحبها: هاري بوتر، Shark Tank، الباتل راب، تحليل الشخصيات، والـ AI.</p>
+      <p class="hint" style="margin:.4em 0 0">مستواك دلوقتي: <b>A2+</b> (والاستماع <b>B1</b>) ← هدفنا: <b>B2</b></p>
+    </div>
+    <div class="center">
+      <div id="lvName" style="font-weight:800;font-size:1.2rem"></div>
+      <div class="hint" id="lvNext"></div>
+    </div>
+  </section>
+
+  <div class="row" style="align-items:stretch">
+    <a class="card hl" id="continue" style="flex:2;min-width:260px;margin:0"></a>
+    <a class="card" href="review.html" style="flex:1;min-width:180px;margin:0">
+      <h3>🔁 المراجعة</h3><div id="dueTxt" class="muted"></div>
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <b>🎯 هدف النهارده</b><span class="hint" id="goalTxt"></span>
+    </div>
+    <div class="bar" style="--track:var(--gold)"><div id="goalBar"></div></div>
+    <div class="row hint" style="margin-top:8px">غيّر الهدف:
+      <button class="btn" data-g="30">30 خفيف</button><button class="btn" data-g="50">50 عادي</button><button class="btn" data-g="100">100 جامد</button><button class="btn" data-g="200">200 وحش</button>
+    </div>
+  </div>
+
+  <h2 style="margin-top:24px">🗺️ المسارات</h2>
+  <div class="tracks" id="tracks"></div>
+
+  <div class="card hint" style="margin-top:24px">
+    💡 <b>نصايح:</b> اعمل درس واحد في اليوم + مراجعة. المهم إنك ماتقطعش 🔥.
+    التقدم بتاعك متسجل على المتصفح ده بس، فاستخدم نفس المتصفح دايمًا.
+    <div class="row" style="margin-top:8px">
+      <button class="ghost" id="exportBtn">💾 انسخ نسخة احتياطية</button>
+      <button class="ghost" id="importBtn">📥 رجّع نسخة</button>
+    </div>
+  </div>
+</main>
+<script src="data/tracks.js"></script>
+<script src="data/hp.js"></script>
+<script src="data/st.js"></script>
+<script src="data/br.js"></script>
+<script src="data/ps.js"></script>
+<script src="data/ai.js"></script>
+<script src="data/cm.js"></script>
+<script src="js/common.js"></script>
+<script>
+function draw(){
+  renderTop();
+  const lv = levelInfo();
+  document.getElementById("lvName").textContent = lv.name;
+  document.getElementById("lvNext").textContent = lv.next ? `فاضل ${lv.next - S.xp} نقطة للمستوى الجاي` : "وصلت لآخر مستوى 🐉";
+  const nx = nextLesson(), c = document.getElementById("continue");
+  if (nx){ const t = trackOf(nx.id); c.href = "lesson.html?id="+nx.id; c.style.setProperty("--track", t.color);
+    c.innerHTML = `<div class="hint">${Object.keys(S.done).length ? "كمّل من هنا" : "ابدأ من هنا"} ←</div><h3>${t.emoji} ${esc(nx.ar)}</h3><div class="hint">${t.name} · ${nx.min||8} دقايق</div>`; }
+  else { c.removeAttribute("href"); c.innerHTML = `<h3>🎉 خلصت كل الدروس!</h3><div class="hint">قول لـ Claude يضيف دروس جديدة</div>`; }
+  const due = srsDue().length, total = Object.keys(S.srs).length;
+  document.getElementById("dueTxt").innerHTML = total ? `<b style="color:var(--gold);font-size:1.4rem">${due}</b> كلمة محتاجة مراجعة<br><span class="hint">من ${total} كلمة اتعلمتها</span>` : "لسه مفيش كلمات — خلّص أول درس";
+  document.getElementById("goalTxt").textContent = `${dailyXP()} / ${S.goal}`;
+  document.getElementById("goalBar").style.width = Math.min(100, dailyXP()/S.goal*100)+"%";
+  const box = document.getElementById("tracks"); box.innerHTML = "";
+  TRACKS.forEach(t=>{
+    const ls = LESSONS.filter(l=>l.id.startsWith(t.id+"-")), dn = ls.filter(l=>S.done[l.id]).length;
+    const d = document.createElement("div"); d.className="track"; d.style.setProperty("--track", t.color);
+    d.innerHTML = `<h3>${t.emoji} ${t.name}</h3><div class="hint">${t.desc}</div>
+      <div class="bar"><div style="width:${ls.length?dn/ls.length*100:0}%"></div></div>
+      <ol>${ls.map(l=>`<li><a href="lesson.html?id=${l.id}"><span>${esc(l.ar)}</span><span class="${S.done[l.id]?"check":"hint"}">${S.done[l.id]?"✔":l.min+"د"}</span></a></li>`).join("")}</ol>`;
+    box.append(d);
+  });
+}
+document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ S.goal=+b.dataset.g; saveS(); draw(); });
+document.getElementById("exportBtn").onclick=e=>{ navigator.clipboard.writeText(btoa(unescape(encodeURIComponent(JSON.stringify(S))))); e.target.textContent="✅ اتنسخت — احفظها في مكان"; };
+document.getElementById("importBtn").onclick=()=>{ const t=prompt("الصق النسخة الاحتياطية هنا:"); if(!t) return;
+  try{ localStorage.setItem(KEY, decodeURIComponent(escape(atob(t.trim())))); location.reload(); }catch(e){ alert("النسخة دي مش سليمة"); } };
+draw();
+</script>
+</body>
+</html>
