@@ -107,6 +107,8 @@ function openMenu(){
     ${u ? "" : `<div class="m-sec">نسخة احتياطية</div><div class="m-links"><button class="linkish" data-m="exp">💾 انسخ تقدمك</button><button class="linkish" data-m="imp">📥 رجّع نسخة</button></div>`}
     ${u ? `<button class="linkish danger" data-m="out">خروج من الحساب</button>` : ""}`;
   document.body.append(bg, m);
+  const mb = document.getElementById("meBtn");                 // anchor under the button (wide screens)
+  if (mb){ const r = mb.getBoundingClientRect(); m.style.left = Math.max(10, Math.min(r.left, innerWidth - m.offsetWidth - 10)) + "px"; }
   const on = (k, f)=>{ const b = m.querySelector(`[data-m="${k}"]`); if (b) b.onclick = f; };
   on("in", ()=>{ closeMenu(); C.signIn(); });
   on("out", ()=>{ closeMenu(); C.signOut(); });
