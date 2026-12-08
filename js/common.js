@@ -127,8 +127,8 @@ document.addEventListener("cloud-change", ()=>{ if (document.getElementById("top
 function nudgeHTML(){
   const C = CL();
   if (!C.enabled || C.user || S.xp < 30 || (S.nudgeOff && S.nudgeOff > localDate())) return "";
-  return `<div class="nudge"><span>☁️ عندك <b>${S.xp}</b> نقطة على الجهاز ده بس.</span>
-    <button class="linkish" data-nudge="in">احفظها على حسابك</button><button class="x" data-nudge="x" aria-label="مش دلوقتي">✕</button></div>`;
+  return `<div class="nudge"><div>☁️ عندك <b>${S.xp}</b> نقطة على الجهاز ده بس. <button class="linkish" data-nudge="in">احفظها على حسابك</button></div>
+    <button class="x" data-nudge="x" aria-label="مش دلوقتي">✕</button></div>`;
 }
 function wireNudge(box, redraw){
   const i = box.querySelector('[data-nudge="in"]'), x = box.querySelector('[data-nudge="x"]');
