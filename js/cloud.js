@@ -13,7 +13,10 @@ if (FIREBASE_CONFIG) start().catch(()=>{ CLOUD.error = true; emit(); });
 async function start(){
   const [{initializeApp}, A] = await Promise.all([import(SDK+"firebase-app.js"), import(SDK+"firebase-auth.js")]);
   const auth = A.getAuth(initializeApp(FIREBASE_CONFIG));
-  CLOUD.signIn = ()=>A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch(()=>toast("ماقدرناش نسجّل الدخول، جرّب تاني","bad"));
+  CLOUD.signIn = ()=>A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch(e=>{
+    console.error("sign-in failed:", e && e.code, e);
+    if (e && e.code === "auth/popup-closed-by-user") return;
+    toast("ماقدرناش نسجّل الدخول، جرّب تاني","bad"); });
   CLOUD.signOut = async ()=>{ await push(); await A.signOut(auth); };
   let pulledFor = null;
   A.onIdTokenChanged(auth, async u=>{
