@@ -262,6 +262,7 @@
     [...dots.children].forEach((d,j)=>d.classList.toggle("on",j<=i));
     document.getElementById("prev").style.visibility = i===0 ? "hidden":"visible";
     document.getElementById("next").style.visibility = i===steps.length-1 ? "hidden":"visible";
+    nav.style.display = i===steps.length-1 ? "none" : "";   // the end screen has its own actions
     document.getElementById("sname").textContent = `${i+1}/${steps.length} · ${steps[i].name}`;
     closeSheet(); speechSynthesis.cancel(); if (ACTIVE_REC) ACTIVE_REC.stop();
     window.scrollTo({top:0, behavior:"instant"});
