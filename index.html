@@ -15,7 +15,7 @@
 <main id="main">
   <section class="card hero">
     <div>
-      <h1>أهلًا يا جمال 👋</h1>
+      <h1 id="hello">أهلًا 👋</h1>
       <p class="muted" style="margin:0">إنجليزي من الحاجات اللي بتحبها.</p>
       <p class="hint" style="margin:.3em 0 0">مستواك: <b>A2+</b> (والاستماع <b>B1</b>) ← هدفنا: <b>B2</b></p>
     </div>
@@ -24,6 +24,8 @@
       <span class="hint" id="lvNext"></span>
     </div>
   </section>
+
+  <div class="card acct" id="acct" hidden></div>
 
   <div class="home-grid">
     <a class="card hl" id="continue"></a>
@@ -50,7 +52,7 @@
 
   <div class="card hint" style="margin-top:20px">
     💡 <b>نصايح:</b> اعمل درس واحد في اليوم + مراجعة. المهم إنك ماتقطعش 🔥.
-    التقدم بتاعك متسجل على المتصفح ده بس، فاستخدم نفس المتصفح دايمًا.
+    <span id="localNote">التقدم بتاعك متسجل على المتصفح ده بس، فاستخدم نفس المتصفح دايمًا.</span>
     <div class="btn-row" style="margin-top:8px">
       <button class="ghost" id="exportBtn">💾 انسخ نسخة احتياطية</button>
       <button class="ghost" id="importBtn">📥 رجّع نسخة</button>
@@ -67,6 +69,7 @@
 <script src="data/s2.js"></script>
 <script src="data/grammar.js"></script>
 <script src="js/common.js"></script>
+<script type="module" src="js/cloud.js"></script>
 <script src="js/drill.js"></script>
 <script>
 function draw(){
@@ -102,7 +105,23 @@ document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ S.goal=+b.datas
 document.getElementById("exportBtn").onclick=e=>{ navigator.clipboard.writeText(btoa(unescape(encodeURIComponent(JSON.stringify(S))))); e.target.textContent="✅ اتنسخت — احفظها في مكان"; };
 document.getElementById("importBtn").onclick=()=>{ const t=prompt("الصق النسخة الاحتياطية هنا:"); if(!t) return;
   try{ localStorage.setItem(KEY, decodeURIComponent(escape(atob(t.trim())))); location.reload(); }catch(e){ alert("النسخة دي مش سليمة"); } };
-draw();
+// account card (only when cloud accounts are configured)
+function drawAcct(){
+  const box = document.getElementById("acct"), C = window.CLOUD;
+  if (!C || !C.enabled){ box.hidden = true; return; }
+  box.hidden = false;
+  const u = C.user, first = u && u.displayName ? u.displayName.split(" ")[0] : "";
+  document.getElementById("hello").textContent = first ? `أهلًا يا ${first} 👋` : "أهلًا 👋";
+  document.getElementById("localNote").hidden = !!u;
+  box.innerHTML = u
+    ? `<div class="row" style="justify-content:space-between"><span>☁️ متسجّل: <b>${esc(u.displayName||u.email||"")}</b><br><span class="hint">${C.error ? "⚠️ المزامنة واقفة، هنجرّب تاني لوحدنا" : C.lastSync ? "آخر حفظ: "+C.lastSync.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}) : "تقدمك محفوظ على حسابك"}</span></span><button class="ghost small" id="out" style="margin:0">خروج</button></div>`
+    : `<div><b>☁️ احفظ تقدمك على حسابك</b><div class="hint">عشان ماتضيعش نقطك، وتكمّل من أي جهاز. تقدمك الحالي هيتنقل معاك.</div></div><button class="primary wide" id="in">الدخول بحساب Google</button>`;
+  const i = document.getElementById("in"), o = document.getElementById("out");
+  if (i) i.onclick = ()=>C.signIn(); if (o) o.onclick = ()=>C.signOut();
+}
+document.addEventListener("cloud-change", drawAcct);
+document.addEventListener("progress-synced", draw);
+draw(); drawAcct();
 </script>
 </body>
 </html>
