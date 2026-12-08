@@ -1,7 +1,9 @@
 // ===== optional account =====
 // Guest mode is the default: everything works without signing in (progress in localStorage).
 // Signed in with Google (Firebase Auth) → progress is merged with the account copy and synced to D1 via /api (batched).
-const FIREBASE_CONFIG = null;   // {apiKey, authDomain, projectId, appId} — public values, safe to ship in the page
+// Firebase project "gamalwebsite" (montasrrm@gmail.com), Auth only (Google provider). Public values, safe to ship in the page.
+const FIREBASE_CONFIG = {apiKey: "AIzaSyC-7LdRq7zS9702NUwzy3picTAHnlS7E6g", authDomain: "gamalwebsite.firebaseapp.com",
+  projectId: "gamalwebsite", appId: "1:938952471982:web:c7d63c134a65e6b042043f"};
 const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
 const CLOUD = window.CLOUD = {enabled: !!FIREBASE_CONFIG, user: null, token: null, lastSync: null, error: false,
   signIn(){}, signOut(){}};
