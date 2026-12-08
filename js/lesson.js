@@ -26,12 +26,17 @@
     const paras = L.story.text.split(/\n\s*\n/).map(p=>"<p>"+esc(p).replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g,
       (m,disp,key)=>`<span class="w" data-k="${(key||disp).toLowerCase()}">${disp}</span>`)+"</p>").join("");
     s.innerHTML = `${head}<p class="muted">${L.intro||"اسمع القصة الأول من غير ما تقرا، وبعدين اقراها."}</p>
-      <div class="audiobar"><div class="btn-row three"><button class="play" data-r="0.92">▶️ اسمع</button><button class="btn" data-r="0.75">🐢 أبطأ</button><button class="btn" data-stop>⏹️</button></div></div>
+      <div class="audiobar"><div class="ctl"><button class="play" data-play>▶️ اسمع القصة</button><button class="btn speed" data-speed aria-pressed="false" title="أبطأ">🐢</button></div></div>
       <p class="hint">👆 دوس على أي كلمة <b style="color:var(--gold)">دهبي</b>، ومعناها هيطلع تحت على طول.</p>
       <div class="card story en"><h3>${esc(L.story.title)}</h3>${paras}</div>`;
     const plain = L.story.text.replace(/\[([^\]|]+)(?:\|[^\]]+)?\]/g,"$1");
-    s.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>speak(L.story.title+". "+plain, +b.dataset.r));
-    s.querySelector("[data-stop]").onclick=()=>speechSynthesis.cancel();
+    const pb = s.querySelector("[data-play]"), sp = s.querySelector("[data-speed]");
+    let slow = false, playing = false;
+    const setP = v=>{ playing = v; pb.textContent = v ? "⏸️ وقّف" : "▶️ اسمع القصة"; };
+    pb.onclick = ()=>{ if (playing){ speechSynthesis.cancel(); setP(false); return; }
+      speak(L.story.title+". "+plain, slow ? .75 : .92, ()=>setP(false)); setP(true); };
+    sp.onclick = ()=>{ slow = !slow; sp.classList.toggle("on", slow); sp.setAttribute("aria-pressed", slow);
+      toast(slow ? "🐢 هيقرا أبطأ" : "السرعة العادية"); if (playing){ speechSynthesis.cancel(); speak(L.story.title+". "+plain, slow ? .75 : .92, ()=>setP(false)); } };
     s.querySelectorAll(".w").forEach(w=>w.onclick=()=>{
       const d = lookup(w.dataset.k);
       document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on")); w.classList.add("on");
@@ -148,28 +153,28 @@
   // --- word order ---
   if (L.order && L.order.length){
     const s = document.createElement("section");
-    s.innerHTML = `<h2>🧱 رتّب الجملة</h2><p class="muted">دوس على الكلمات بالترتيب. ولو عايز تشيل كلمة، دوس عليها فوق.</p>`;
+    s.innerHTML = `<h2>🧱 رتّب الجملة</h2><p class="muted">دوس على الكلمات بالترتيب، وهنصحّح لوحدنا لما تخلص. ولو عايز تشيل كلمة، دوس عليها فوق.</p>`;
     L.order.forEach((sent,i)=>{
       const words = sent.split(" ");
       const c=document.createElement("div"); c.className="card";
-      c.innerHTML = `<div class="hint">جملة ${i+1}</div><div class="built"></div><div class="bank"></div>
-        <div class="btn-row" style="margin-top:10px"><button class="btn" data-a="reset">↩️ من الأول</button><button class="primary" data-a="check">تأكد ✔</button></div><div class="fb"></div>`;
+      c.classList.add("has-reset");
+      c.innerHTML = `<div class="hint">جملة ${i+1}</div><button class="reset-ic" data-a="reset" aria-label="من الأول" title="من الأول">↺</button><div class="built"></div><div class="bank"></div><div class="fb"></div>`;
       const built=c.querySelector(".built"), bank=c.querySelector(".bank"), fb=c.querySelector(".fb");
       let tries=0, solved=false;
       function fill(){ built.innerHTML=""; bank.innerHTML="";
         shuffle(words.map((w,k)=>[w,k])).forEach(([w])=>{ const ch=document.createElement("span"); ch.className="chip"; ch.textContent=w; bank.append(ch);
           ch.onclick=()=>{ if(solved) return; const b=document.createElement("span"); b.className="chip"; b.textContent=w; built.append(b); ch.classList.add("used");
-            b.onclick=()=>{ if(solved) return; b.remove(); ch.classList.remove("used"); }; }; }); }
+            b.onclick=()=>{ if(solved) return; b.remove(); ch.classList.remove("used"); fb.textContent=""; };
+            if (built.children.length===words.length) check(); }; }); }
       fill();
       c.querySelector('[data-a=reset]').onclick=()=>{ if(!solved){ fill(); fb.textContent=""; } };
-      c.querySelector('[data-a=check]').onclick=()=>{
+      function check(){
         if (solved) return; tries++;
         const got=[...built.children].map(x=>x.textContent).join(" ");
         if (got===sent){ solved=true; fb.className="fb ok"; fb.textContent="✔️ ممتاز!"; xp(tries===1?15:5); speak(sent);
-          c.classList.add("solved"); bank.style.display="none"; c.querySelector(".btn-row").style.display="none"; goNext(c); checkAll(s, pulseNext); }
-        else if (built.children.length<words.length){ tries--; fb.className="fb bad"; fb.textContent="لسه فيه كلمات ماستخدمتهاش"; }
-        else { fb.className="fb bad"; fb.textContent = tries>=2 ? "❌ الصح: "+sent : "❌ قريب! جرّب تاني"; }
-      };
+          c.classList.add("solved"); bank.style.display="none"; c.querySelector(".reset-ic").remove(); goNext(c); checkAll(s, pulseNext); }
+        else { fb.className="fb bad"; fb.textContent = tries>=2 ? "❌ الصح: "+sent+" — دوس على كلمة تشيلها" : "❌ قريب! دوس على الكلمة اللي في غير مكانها تشيلها"; sfx("bad"); }
+      }
       s.append(c);
     });
     steps.push({el:s, name:"رتّب"});
@@ -206,9 +211,9 @@
     const s = document.createElement("section");
     s.innerHTML = `<h2>🏁 المهمة</h2><div class="card"><div class="en q" style="font-weight:700">${esc(L.mission[0])}</div>
       <p class="hint">${esc(L.mission[1]||"")}</p><textarea class="en" placeholder="اتكلم 🎤 أو اكتب…"></textarea>
-      <div class="btn-row" style="margin-top:10px"><button class="btn mic">🎤 اتكلم</button><button class="btn" data-copy>📋 انسخ للتصحيح</button></div>
+      <div class="btn-row" style="margin-top:10px"><button class="btn mic">🎤 اتكلم</button><button class="btn" data-copy>📋 انسخ</button></div>
       <div class="hint" data-n style="margin-top:6px"></div>
-      <p class="hint">بعد ما تخلص، دوس «انسخ» وابعتها لـ Claude في المحادثة، وهو يصحّحها لك.</p></div>`;
+      <p class="hint">إجابتك بتتحفظ لوحدها. لو عايز تصحيح: انسخها وابعتها لـ ChatGPT أو Claude. (التصحيح جوه المنصة جاي قريب)</p></div>`;
     const ta=s.querySelector("textarea");
     ta.value = S.missions[L.id] || "";
     ta.oninput=()=>{ S.missions[L.id]=ta.value; saveS(); };
@@ -232,11 +237,10 @@
     fin.innerHTML = `<div class="card center"><div class="big">🏆</div><h1>خلصت الدرس!</h1>
       <p>جمعت <b style="color:var(--gold)">${lessonXP}</b> نقطة</p>
       <p class="muted">الكلمات (${(L.words||[]).length}) اتضافت للمراجعة، وهتظهر لك تاني في الوقت المناسب عشان ماتنساهاش.</p>
-      <div style="display:grid;gap:8px">
-        ${nx?`<a class="primary" href="lesson.html?id=${nx.id}">الدرس الجاي: ${esc(nx.ar)} ←</a>`:""}
-        ${GU?`<a class="btn" href="grammar.html?u=${GU.id}">🏋️ جولة كمان على «${esc(GU.ar)}»</a>`:""}
-        <div class="btn-row"><a class="btn" href="review.html">🔁 مراجعة</a><a class="btn" href="index.html">🏠 الرئيسية</a></div>
-      </div></div>`;
+      ${nx?`<a class="primary" style="width:100%" href="lesson.html?id=${nx.id}">الدرس الجاي: ${esc(nx.ar)} ←</a>`:`<a class="primary" style="width:100%" href="index.html">🏠 الرئيسية</a>`}
+      <div class="after-links">${GU?`<a href="grammar.html?u=${GU.id}">🏋️ جولة على «${esc(GU.ar)}»</a>`:""}<a href="review.html">🔁 مراجعة</a>${nx?`<a href="index.html">🏠 الرئيسية</a>`:""}</div>
+      <div data-nb></div></div>`;
+    const nb = fin.querySelector("[data-nb]"), drawNb = ()=>{ nb.innerHTML = nudgeHTML(); wireNudge(nb, drawNb); }; drawNb();
   }});
 
   // --- helpers ---

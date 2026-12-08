@@ -14,50 +14,25 @@
 <body>
 <main id="main">
   <section class="card hero">
-    <div>
+    <div class="hero-top">
       <h1 id="hello">أهلًا 👋</h1>
-      <p class="muted" style="margin:0">إنجليزي من الحاجات اللي بتحبها.</p>
-      <p class="hint" style="margin:.3em 0 0">مستواك: <b>A2+</b> (والاستماع <b>B1</b>) ← هدفنا: <b>B2</b></p>
+      <span class="hint" id="lvLine"></span>
     </div>
-    <div class="lv-box">
-      <b id="lvName"></b>
-      <span class="hint" id="lvNext"></span>
-    </div>
+    <div class="goal-line"><span>🎯 هدف النهارده</span><span class="hint"><span id="goalTxt"></span> · <button class="linkish" id="goalEdit">غيّر</button></span></div>
+    <div class="bar" style="--track:var(--gold)"><div id="goalBar"></div></div>
   </section>
 
-  <div class="card acct" id="acct" hidden></div>
+  <div id="nudge"></div>
+
+  <a class="card next-card" id="continue"></a>
 
   <div class="home-grid">
-    <a class="card hl" id="continue"></a>
-    <a class="card gym" href="grammar.html">
-      <h3>🏋️ جيم القواعد</h3><div id="gymTxt" class="muted"></div>
-    </a>
-    <a class="card" href="review.html">
-      <h3>🔁 المراجعة</h3><div id="dueTxt" class="muted"></div>
-    </a>
+    <a class="card mini" href="review.html" id="reviewCard"><h3>🔁 المراجعة</h3><div id="dueTxt" class="hint"></div></a>
+    <a class="card mini gym" href="grammar.html"><h3>🏋️ جيم القواعد</h3><div id="gymTxt" class="hint"></div></a>
   </div>
 
-  <div class="card">
-    <div class="row" style="justify-content:space-between">
-      <b>🎯 هدف النهارده</b><span class="hint" id="goalTxt"></span>
-    </div>
-    <div class="bar" style="--track:var(--gold)"><div id="goalBar"></div></div>
-    <div class="goal-btns">
-      <button class="btn" data-g="30">30 خفيف</button><button class="btn" data-g="50">50 عادي</button><button class="btn" data-g="100">100 جامد</button><button class="btn" data-g="200">200 وحش</button>
-    </div>
-  </div>
-
-  <h2 style="margin-top:20px">🗺️ المسارات</h2>
+  <h2 class="sec-title">🗺️ المسارات</h2>
   <div class="tracks" id="tracks"></div>
-
-  <div class="card hint" style="margin-top:20px">
-    💡 <b>نصايح:</b> اعمل درس واحد في اليوم + مراجعة. المهم إنك ماتقطعش 🔥.
-    <span id="localNote">التقدم بتاعك متسجل على المتصفح ده بس، فاستخدم نفس المتصفح دايمًا.</span>
-    <div class="btn-row" style="margin-top:8px">
-      <button class="ghost" id="exportBtn">💾 انسخ نسخة احتياطية</button>
-      <button class="ghost" id="importBtn">📥 رجّع نسخة</button>
-    </div>
-  </div>
 </main>
 <script src="data/tracks.js"></script>
 <script src="data/hp.js"></script>
@@ -74,54 +49,46 @@
 <script>
 function draw(){
   renderTop();
-  const lv = levelInfo();
-  document.getElementById("lvName").textContent = lv.name;
-  document.getElementById("lvNext").textContent = lv.next ? `فاضل ${lv.next - S.xp} نقطة للمستوى الجاي` : "وصلت لآخر مستوى 🐉";
-  const nx = nextLesson(), c = document.getElementById("continue");
-  if (nx){ const t = trackOf(nx.id); c.href = "lesson.html?id="+nx.id; c.style.setProperty("--track", t.color);
-    c.innerHTML = `<div class="hint">${Object.keys(S.done).length ? "كمّل من هنا" : "ابدأ من هنا"} ←</div><h3>${t.emoji} ${esc(nx.ar)}</h3><div class="hint">${t.name} · ${nx.min||8} دقايق</div>`; }
-  else { c.removeAttribute("href"); c.innerHTML = `<h3>🎉 خلصت كل الدروس!</h3><div class="hint">قول لـ Claude يضيف دروس جديدة</div>`; }
-  const due = srsDue().length, total = Object.keys(S.srs).length;
-  document.getElementById("dueTxt").innerHTML = total ? `<b style="color:var(--gold);font-size:1.4rem">${due}</b> كلمة محتاجة مراجعة<br><span class="hint">من ${total} كلمة اتعلمتها</span>` : "لسه مفيش كلمات — خلّص أول درس";
-  const stars = GRAMMAR.reduce((n,u)=>n+unitStars(u),0), played = GRAMMAR.filter(u=>S.gram[u.id]&&S.gram[u.id].rounds).length;
-  document.getElementById("gymTxt").innerHTML = `<b style="color:var(--gold);font-size:1.4rem">${stars}</b> / ${GRAMMAR.length*3} ⭐<br><span class="hint">${played ? `لعبت ${played} من ${GRAMMAR.length} قاعدة` : `${GRAMMAR.length} قاعدة و ${GRAMMAR.reduce((n,u)=>n+u.items.length,0)} جملة`}</span>`;
+  const lv = levelInfo(), u = window.CLOUD && CLOUD.user;
+  const first = u && u.displayName ? u.displayName.split(" ")[0] : "";
+  document.getElementById("hello").textContent = first ? `أهلًا يا ${first} 👋` : "أهلًا 👋";
+  document.getElementById("lvLine").textContent = `${lv.name}` + (lv.next ? ` · فاضل ${lv.next - S.xp} نقطة` : "");
   document.getElementById("goalTxt").textContent = `${dailyXP()} / ${S.goal}`;
   document.getElementById("goalBar").style.width = Math.min(100, dailyXP()/S.goal*100)+"%";
-  document.querySelectorAll("[data-g]").forEach(b=>b.classList.toggle("on", +b.dataset.g===S.goal));
+
+  const nb = document.getElementById("nudge"); nb.innerHTML = nudgeHTML(); wireNudge(nb, draw);
+
+  const nx = nextLesson(), c = document.getElementById("continue");
+  if (nx){ const t = trackOf(nx.id); c.href = "lesson.html?id="+nx.id; c.style.setProperty("--track", t.color);
+    const started = Object.keys(S.done).length;
+    c.innerHTML = `<div class="hint">${t.emoji} ${t.name} · ${nx.min||8} دقايق</div><h2>${esc(nx.ar)}</h2>
+      <span class="primary fake-btn">${started ? "كمّل ←" : "ابدأ أول درس ←"}</span>`; }
+  else { c.removeAttribute("href"); c.innerHTML = `<h2>🎉 خلصت كل الدروس!</h2><div class="hint">دروس جديدة جاية قريب. لحد ما تنزل، الجيم والمراجعة مستنيينك.</div>`; }
+
+  const due = srsDue().length, total = Object.keys(S.srs).length, rc = document.getElementById("reviewCard");
+  rc.classList.toggle("due", due > 0);
+  document.getElementById("dueTxt").innerHTML = !total ? "بتبدأ بعد أول درس"
+    : due ? `<b class="num">${due}</b> كلمة مستنياك` : `✔ مفيش حاجة النهارده`;
+  const stars = GRAMMAR.reduce((n,u)=>n+unitStars(u),0);
+  document.getElementById("gymTxt").innerHTML = stars ? `<b class="num">${stars}</b> / ${GRAMMAR.length*3} ⭐` : `${GRAMMAR.length} قاعدة بأسئلة كتير`;
+
   const box = document.getElementById("tracks"); box.innerHTML = "";
-  const wide = matchMedia("(min-width:640px)").matches;
   TRACKS.forEach(t=>{
     const ls = LESSONS.filter(l=>l.id.startsWith(t.id+"-")), dn = ls.filter(l=>S.done[l.id]).length;
     const d = document.createElement("details"); d.className="track"; d.style.setProperty("--track", t.color);
-    // on phones only the track with the next lesson is open; on wide screens all are open
-    d.open = wide || (nx && nx.id.startsWith(t.id+"-"));
-    d.innerHTML = `<summary><h3><span>${t.emoji} ${t.name}</span><span class="cnt">${dn}/${ls.length} ▾</span></h3><div class="hint">${t.desc}</div>
+    d.setAttribute("name", "trk");                                   // one open at a time
+    d.open = !!(nx && nx.id.startsWith(t.id+"-"));                  // only the track you're on
+    d.innerHTML = `<summary><h3><span>${t.emoji} ${t.name}</span><span class="cnt">${dn}/${ls.length}</span></h3>
       <div class="bar"><div style="width:${ls.length?dn/ls.length*100:0}%"></div></div></summary>
+      <div class="hint" style="margin-top:6px">${t.desc}</div>
       <ol>${ls.map(l=>`<li><a href="lesson.html?id=${l.id}"><span>${esc(l.ar)}${l.lvl?`<span class="lvbadge">${l.lvl}</span>`:""}</span><span class="${S.done[l.id]?"check":"hint"}">${S.done[l.id]?"✔":l.min+"د"}</span></a></li>`).join("")}</ol>`;
     box.append(d);
   });
 }
-document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ S.goal=+b.dataset.g; saveS(); draw(); });
-document.getElementById("exportBtn").onclick=e=>{ navigator.clipboard.writeText(btoa(unescape(encodeURIComponent(JSON.stringify(S))))); e.target.textContent="✅ اتنسخت — احفظها في مكان"; };
-document.getElementById("importBtn").onclick=()=>{ const t=prompt("الصق النسخة الاحتياطية هنا:"); if(!t) return;
-  try{ localStorage.setItem(KEY, decodeURIComponent(escape(atob(t.trim())))); location.reload(); }catch(e){ alert("النسخة دي مش سليمة"); } };
-// account card (only when cloud accounts are configured)
-function drawAcct(){
-  const box = document.getElementById("acct"), C = window.CLOUD;
-  if (!C || !C.enabled){ box.hidden = true; return; }
-  box.hidden = false;
-  const u = C.user, first = u && u.displayName ? u.displayName.split(" ")[0] : "";
-  document.getElementById("hello").textContent = first ? `أهلًا يا ${first} 👋` : "أهلًا 👋";
-  document.getElementById("localNote").hidden = !!u;
-  box.innerHTML = u
-    ? `<div class="row" style="justify-content:space-between"><span>☁️ متسجّل: <b>${esc(u.displayName||u.email||"")}</b><br><span class="hint">${C.error ? "⚠️ المزامنة واقفة، هنجرّب تاني لوحدنا" : C.lastSync ? "آخر حفظ: "+C.lastSync.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}) : "تقدمك محفوظ على حسابك"}</span></span><button class="ghost small" id="out" style="margin:0">خروج</button></div>`
-    : `<div><b>☁️ احفظ تقدمك على حسابك</b><div class="hint">عشان ماتضيعش نقطك، وتكمّل من أي جهاز. تقدمك الحالي هيتنقل معاك.</div></div><button class="primary wide" id="in">الدخول بحساب Google</button>`;
-  const i = document.getElementById("in"), o = document.getElementById("out");
-  if (i) i.onclick = ()=>C.signIn(); if (o) o.onclick = ()=>C.signOut();
-}
-document.addEventListener("cloud-change", drawAcct);
+document.getElementById("goalEdit").onclick = e=>{ e.preventDefault(); openMenu(); };
+document.addEventListener("cloud-change", draw);
 document.addEventListener("progress-synced", draw);
-draw(); drawAcct();
+draw();
 </script>
 </body>
 </html>

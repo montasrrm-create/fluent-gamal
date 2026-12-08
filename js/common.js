@@ -66,17 +66,72 @@ function renderTop(bump){
     el = document.createElement("header"); el.id = "topbar"; el.className = "topbar";
     document.body.prepend(el);
   }
-  const lv = levelInfo(), d = Math.min(100, dailyXP()/S.goal*100);
+  const d = Math.min(100, dailyXP()/S.goal*100);
   el.innerHTML = `<div class="in">
       <a class="brand" href="index.html">🚀<span class="full"> Fluent Gamal</span></a>
       <div class="stats">
-        <span class="pill lv" title="المستوى">${lv.name}</span>
         <span class="pill" title="أيام ورا بعض">🔥 ${streakNow()}</span>
-        <span class="pill xp" id="xpPill">⭐ ${S.xp}</span>
+        <span class="pill xp" id="xpPill" title="نقطك">⭐ ${S.xp}</span>
+        <button class="me" id="meBtn" aria-label="حسابك والإعدادات" aria-haspopup="dialog">${meIcon()}</button>
       </div></div>
     <div class="daily" title="هدف النهارده: ${S.goal} نقطة"><div style="width:${d}%"></div></div>`;
+  el.querySelector("#meBtn").onclick = openMenu;
   if (bump){ const p = document.getElementById("xpPill"); p.classList.add("bump"); setTimeout(()=>p.classList.remove("bump"),220); }
   syncHeader();
+}
+
+// ===== account + settings menu: everything used rarely lives here, not on the screen =====
+const CL = ()=>window.CLOUD || {enabled:false};
+function meIcon(){
+  const u = CL().user;
+  if (u && u.photoURL) return `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`;
+  if (u) return `<span>${esc((u.displayName || u.email || "?").trim()[0].toUpperCase())}</span>`;
+  return `<span aria-hidden="true">👤</span>`;
+}
+function openMenu(){
+  closeMenu();
+  const C = CL(), u = C.user, lv = levelInfo();
+  const bg = document.createElement("div"); bg.className = "menu-bg"; bg.id = "menuBg"; bg.onclick = closeMenu;
+  const m = document.createElement("div"); m.className = "menu"; m.id = "menu"; m.setAttribute("role","dialog"); m.setAttribute("aria-label","حسابك والإعدادات");
+  const sync = C.error ? "⚠️ المزامنة واقفة، هنجرّب تاني لوحدنا" : C.lastSync ? "☁️ اتحفظ " + C.lastSync.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}) : "☁️ تقدمك محفوظ على حسابك";
+  m.innerHTML = `
+    ${C.enabled ? (u
+      ? `<div class="m-acct"><span class="me big">${meIcon()}</span><div><b>${esc(u.displayName || "")}</b><div class="hint">${esc(u.email || "")}</div><div class="hint">${sync}</div></div></div>`
+      : `<div class="m-acct guest"><div><b>☁️ تقدمك على الجهاز ده بس</b><div class="hint">سجّل عشان ماتضيعش نقطك، وتكمّل من أي جهاز.</div></div>
+         <button class="primary wide" data-m="in">الدخول بحساب Google</button></div>`) : ""}
+    <div class="m-row"><span>المستوى</span><b>${lv.name}</b></div>
+    <div class="m-row hint" style="margin-top:-6px">${lv.next ? `فاضل ${lv.next - S.xp} نقطة للمستوى الجاي` : "وصلت لآخر مستوى 🐉"}</div>
+    <div class="m-sec">🎯 هدف كل يوم</div>
+    <div class="seg">${[[30,"خفيف"],[50,"عادي"],[100,"جامد"],[200,"وحش"]].map(([g,n])=>`<button data-g="${g}" class="${S.goal===g?"on":""}">${g}<small>${n}</small></button>`).join("")}</div>
+    <label class="m-row switch"><span>🔊 أصوات الصح والغلط</span><input type="checkbox" data-m="snd" ${S.sound===false?"":"checked"}></label>
+    ${u ? "" : `<div class="m-sec">نسخة احتياطية</div><div class="m-links"><button class="linkish" data-m="exp">💾 انسخ تقدمك</button><button class="linkish" data-m="imp">📥 رجّع نسخة</button></div>`}
+    ${u ? `<button class="linkish danger" data-m="out">خروج من الحساب</button>` : ""}`;
+  document.body.append(bg, m);
+  const on = (k, f)=>{ const b = m.querySelector(`[data-m="${k}"]`); if (b) b.onclick = f; };
+  on("in", ()=>{ closeMenu(); C.signIn(); });
+  on("out", ()=>{ closeMenu(); C.signOut(); });
+  m.querySelector('[data-m="snd"]').onchange = e=>{ S.sound = e.target.checked; saveS(); if (S.sound) sfx("ok"); };
+  m.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ S.goal = +b.dataset.g; saveS(); renderTop(); openMenu(); document.dispatchEvent(new Event("progress-synced")); });
+  on("exp", e=>{ navigator.clipboard.writeText(btoa(unescape(encodeURIComponent(JSON.stringify(S))))); e.target.textContent = "✅ اتنسخت، احفظها في مكان"; });
+  on("imp", ()=>{ const t = prompt("الصق النسخة الاحتياطية هنا:"); if (!t) return;
+    try{ localStorage.setItem(KEY, decodeURIComponent(escape(atob(t.trim())))); location.reload(); }catch(e){ alert("النسخة دي مش سليمة"); } });
+  document.addEventListener("keydown", menuEsc);
+}
+function menuEsc(e){ if (e.key === "Escape") closeMenu(); }
+function closeMenu(){ ["menu","menuBg"].forEach(id=>{ const x = document.getElementById(id); if (x) x.remove(); }); document.removeEventListener("keydown", menuEsc); }
+document.addEventListener("cloud-change", ()=>{ if (document.getElementById("topbar")) renderTop(); if (document.getElementById("menu")) openMenu(); });
+
+/** Gentle sign-in nudge: only for guests who already have progress worth keeping; dismissing snoozes it a week. */
+function nudgeHTML(){
+  const C = CL();
+  if (!C.enabled || C.user || S.xp < 30 || (S.nudgeOff && S.nudgeOff > localDate())) return "";
+  return `<div class="nudge"><span>☁️ عندك <b>${S.xp}</b> نقطة على الجهاز ده بس.</span>
+    <button class="linkish" data-nudge="in">احفظها على حسابك</button><button class="x" data-nudge="x" aria-label="مش دلوقتي">✕</button></div>`;
+}
+function wireNudge(box, redraw){
+  const i = box.querySelector('[data-nudge="in"]'), x = box.querySelector('[data-nudge="x"]');
+  if (i) i.onclick = ()=>CL().signIn();
+  if (x) x.onclick = ()=>{ S.nudgeOff = addDays(7); saveS(); redraw(); };
 }
 function syncHeader(){
   const el = document.getElementById("topbar"); if (el) document.documentElement.style.setProperty("--hdr", el.offsetHeight + "px");

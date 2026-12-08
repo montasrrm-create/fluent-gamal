@@ -113,20 +113,16 @@ function drillRound(host, pool, {n = 12, onEnd, again} = {}){
     }
     else if (fmt==="order"){
       const words = p.full.split(" ");
-      box.innerHTML = head + `<div class="hint">${esc(p.ar)}</div><div class="built"></div><div class="bank"></div>
-        <div class="btn-row" style="margin-top:10px"><button class="btn" data-r>↩️ من الأول</button><button class="primary" data-c>تأكد ✔</button></div>`;
+      box.innerHTML = head + `<div class="hint">${esc(p.ar)} <span class="hint">(دوس على كلمة فوق تشيلها)</span></div><div class="built"></div><div class="bank"></div>
+        <button class="ghost small" data-r>↺ من الأول</button>`;
       const built = box.querySelector(".built"), bank = box.querySelector(".bank");
       const fill = ()=>{ built.innerHTML = ""; bank.innerHTML = "";
         shuffle(words).forEach(w=>{ const ch=document.createElement("span"); ch.className="chip"; ch.textContent=w; bank.append(ch);
           ch.onclick=()=>{ if (box.dataset.done) return; const b=document.createElement("span"); b.className="chip"; b.textContent=w; built.append(b); ch.classList.add("used");
-            b.onclick=()=>{ if (box.dataset.done) return; b.remove(); ch.classList.remove("used"); }; }; }); };
+            b.onclick=()=>{ if (box.dataset.done) return; b.remove(); ch.classList.remove("used"); };
+            if (built.children.length === words.length) fin([...built.children].map(x=>x.textContent).join(" ") === p.full); }; }); };
       fill();
       box.querySelector("[data-r]").onclick = ()=>{ if (!box.dataset.done) fill(); };
-      box.querySelector("[data-c]").onclick = ()=>{
-        if (box.dataset.done) return;
-        if (built.children.length < words.length) return toast("لسه فيه كلمات","bad");
-        fin([...built.children].map(x=>x.textContent).join(" ") === p.full);
-      };
     }
     box.dataset.done = "";
     host.scrollIntoView({behavior:"smooth", block:"start"});

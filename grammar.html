@@ -28,18 +28,19 @@ function hub(){
   history.replaceState(null, "", "grammar.html");
   const started = GRAMMAR.filter(u=>S.gram[u.id] && S.gram[u.id].rounds);
   const totalStars = GRAMMAR.reduce((s,u)=>s+unitStars(u),0);
-  main.innerHTML = `<h1>🏋️ جيم القواعد</h1>
-    <p class="muted" style="margin:.2em 0">كل قاعدة: شرح في دقيقة، وبعدين أسئلة كتير بـ 7 أشكال مختلفة. الغلط بيرجعلك لحد ما يثبت 🔁</p>
-    <div class="card row" style="justify-content:space-between"><span>نجومك: <b style="color:var(--gold)">${totalStars}</b> / ${GRAMMAR.length*3} ⭐</span>
-      <button class="ghost small" id="snd" style="margin:0">${S.sound===false?"🔇 الصوت مقفول":"🔊 الصوت شغال"}</button></div>
-    <button class="primary wide" id="mix">🎲 خلطة: ${started.length ? `أسئلة من الـ ${started.length} وحدات اللي بدأتها` : "أسئلة من قواعد A2"}</button>
+  const firstNew = GRAMMAR.find(u=>!(S.gram[u.id] && S.gram[u.id].rounds));
+  main.innerHTML = `<div class="hero-top"><h1>🏋️ جيم القواعد</h1><span class="hint">⭐ ${totalStars} / ${GRAMMAR.length*3}</span></div>
+    <p class="muted" style="margin:.2em 0">شرح في دقيقة، وبعدين أسئلة كتير. الغلط بيرجعلك لحد ما يثبت 🔁</p>
+    ${started.length >= 2
+      ? `<button class="primary wide" id="mix">🎲 خلطة من الـ ${started.length} قواعد اللي لعبتها</button>`
+      : firstNew ? `<a class="primary wide" href="?u=${firstNew.id}" data-u="${firstNew.id}">${started.length ? "القاعدة الجاية" : "ابدأ بأول قاعدة"}: ${esc(firstNew.ar)} ←</a>` : ""}
     ${LV_ORDER.map(lv=>{ const us = GRAMMAR.filter(u=>u.lvl===lv); if(!us.length) return "";
       return `<h2 style="margin-top:18px">مستوى ${lv}</h2><div class="units">${us.map(u=>{ const t = TRACKS.find(x=>x.id===u.t);
         return `<a class="unit" href="?u=${u.id}" data-u="${u.id}" style="--track:${t.color}"><span class="em">${t.emoji}</span>
           <span><b>${esc(u.ar)}</b><br><span class="hint en" style="display:inline">${esc(u.en)}</span></span><span class="st">${starTxt(unitStars(u))}</span></a>`; }).join("")}</div>`; }).join("")}`;
   main.querySelectorAll("[data-u]").forEach(a=>a.onclick=e=>{ e.preventDefault(); unit(a.dataset.u); });
-  document.getElementById("snd").onclick = ()=>{ S.sound = S.sound===false; saveS(); hub(); };
-  document.getElementById("mix").onclick = ()=>{
+  const mixBtn = document.getElementById("mix");
+  if (mixBtn) mixBtn.onclick = ()=>{
     const units = started.length ? started : GRAMMAR.filter(u=>u.lvl==="A2");
     play("🎲 خلطة", poolOf(units), 15, ()=>hub());
   };

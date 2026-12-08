@@ -14,8 +14,7 @@
 <main id="main">
   <h1>🔁 المراجعة</h1>
   <p class="muted" style="margin:.2em 0">افتكر المعنى قبل ما تقلب الكارت.</p>
-  <div class="btn-row"><button class="btn" id="modeEn">EN ← عربي</button><button class="btn" id="modeAr">عربي ← EN (أصعب)</button></div>
-  <div class="hint center" id="count" style="margin-top:6px"></div>
+  <div class="review-top"><span class="hint" id="count"></span><button class="linkish" id="flipMode" hidden></button></div>
   <div class="card flash" id="flash"></div>
 </main>
 <div class="review-btns"><div class="in" id="btns"></div></div>
@@ -32,6 +31,8 @@ function load(all){
 function next(){
   const f = document.getElementById("flash"), b = document.getElementById("btns");
   document.getElementById("count").textContent = queue.length ? `فاضل ${queue.length}` : "";
+  const fm = document.getElementById("flipMode"); fm.hidden = !queue.length;
+  fm.textContent = mode==="en" ? "⇄ اعكس: من العربي (أصعب)" : "⇄ اعكس: من الإنجليزي";
   if (!queue.length){
     const total = Object.keys(S.srs).length;
     f.innerHTML = total ? `<div class="big">✅</div><h2>مفيش مراجعة دلوقتي</h2><p class="muted">${cleared?`راجعت ${cleared} كلمة 👏 `:""}ارجع بكرة.</p>`
@@ -55,8 +56,7 @@ function next(){
     document.getElementById("no").onclick = ()=>{ srsAnswer(en,false); queue.push(cur); next(); };
   };
 }
-document.getElementById("modeEn").onclick=()=>{ mode="en"; load(false); };
-document.getElementById("modeAr").onclick=()=>{ mode="ar"; load(false); };
+document.getElementById("flipMode").onclick=()=>{ mode = mode==="en" ? "ar" : "en"; cur = null; load(false); };
 load(false);
 </script>
 </body>
