@@ -41,7 +41,10 @@ function rich(html){
   return String(html || "")
     .replace(/❌\uFE0F?/g, ic("circle-x","t-bad")).replace(/✅\uFE0F?|✔\uFE0F?/g, ic("circle-check","t-ok"))
     .replace(/⚠\uFE0F?/g, ic("triangle-alert","t-warn")).replace(/💡/g, ic("lightbulb","t-warn"))
-    .replace(EMOJI, "").replace(/ {2,}/g, " ");
+    .replace(EMOJI, "").replace(/ {2,}/g, " ")
+    // isolate each English run inside Arabic text so bidi never scrambles "(know, like = أعتقد, need)"
+    .split(/(<[^>]*>|&[#a-z0-9]+;)/i).map(part => part.startsWith("<") || part.startsWith("&") ? part
+      : part.replace(/-?[A-Za-z][A-Za-z0-9'’-]*(?:[ ,.\/!?:;]+[A-Za-z0-9][A-Za-z0-9'’-]*)*/g, m => `<bdi>${m}</bdi>`)).join("");
 }
 const TRACK_IC = {hp:"wand-sparkles", st:"briefcase-business", br:"mic-vocal", ps:"brain", ai:"bot", cm:"messages-square"};
 const trackIcon = (t, big)=>`<span class="tile-ic${big?" lg":""}" style="--tc:${t.color}">${ic(TRACK_IC[t.id] || "book-open")}</span>`;

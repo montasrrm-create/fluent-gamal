@@ -11,17 +11,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261208">
+<link rel="stylesheet" href="css/style.css?v=20261208b">
 </head>
 <body>
 <main id="main">
   <div class="flash-wrap"><div class="flash" id="flash"></div></div>
 </main>
 <div class="review-btns"><div class="in" id="btns"></div></div>
-<script src="data/tracks.js?v=20261208"></script>
-<script src="js/icons.js?v=20261208"></script>
-<script src="js/common.js?v=20261208"></script>
-<script type="module" src="js/cloud.js?v=20261208"></script>
+<script src="data/tracks.js?v=20261208b"></script>
+<script src="js/icons.js?v=20261208b"></script>
+<script src="js/common.js?v=20261208b"></script>
+<script type="module" src="js/cloud.js?v=20261208b"></script>
 <script>
 // focus mode: ✕ + progress on top, the answer buttons at the bottom
 document.body.classList.add("focus");
@@ -55,7 +55,7 @@ function next(){
   f.querySelectorAll("[data-say]").forEach(x=>x.onclick=()=>speak(en,.85));
   b.innerHTML = `<button class="primary" id="flip"><span>اقلب الكارت</span></button>`;
   document.getElementById("flip").onclick = ()=>{
-    f.insertAdjacentHTML("beforeend", `<div class="back"><button class="say-inline en" data-say2>${esc(en)}</button><div>${esc(v.ar)}</div>${v.ex?`<button class="hint en say-inline" data-say3>${esc(v.ex)}</button>`:""}</div>`);
+    f.insertAdjacentHTML("beforeend", `<div class="back">${mode==="ar"?`<button class="say-inline en" data-say2>${esc(en)}</button>`:""}<div>${esc(v.ar)}</div>${v.ex?`<button class="hint en say-inline" data-say3>${esc(v.ex)}</button>`:""}</div>`);
     f.querySelectorAll("[data-say2]").forEach(x=>x.onclick=()=>speak(en,.85));
     f.querySelectorAll("[data-say3]").forEach(x=>x.onclick=()=>speak(v.ex,.85));
     if (mode==="ar") speak(en,.85);
