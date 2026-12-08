@@ -257,6 +257,7 @@
   document.body.append(nav);
   let cur=0;
   function show(i){
+    if (i < 0 || i >= steps.length) return;
     cur=i; steps.forEach((st,j)=>st.el.classList.toggle("active",j===i));
     [...dots.children].forEach((d,j)=>d.classList.toggle("on",j<=i));
     document.getElementById("prev").style.visibility = i===0 ? "hidden":"visible";
