@@ -198,3 +198,58 @@ textarea{width:100%;min-height:150px;background:var(--card2);color:var(--text);b
   .sheet.open{transform:translate(-50%,0)}
 }
 @media (min-width:960px){ .tracks{grid-template-columns:repeat(3,1fr)} }
+
+/* ---------- grammar drill (gym) ---------- */
+.drill .dhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.drill .dhead .bar{flex:1;margin:0;height:8px}
+.drill .dhead .bar>div{background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .35s}
+.combo{min-width:52px;text-align:center;font-weight:800;color:var(--muted);font-size:.9rem}
+.combo.hot{color:var(--gold);animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.35)}}
+.dq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.qtype{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--accent);margin-bottom:8px}
+.big-q{font-size:1.15rem;font-weight:600;padding:10px 0}
+.ar-q{font-size:1.15rem;font-weight:700}
+.tf-ok{border-color:var(--ok)!important;color:var(--ok)}
+.tf-bad{border-color:var(--bad)!important;color:var(--bad)}
+.bank.spot .chip.hit{border-color:var(--ok);background:rgba(76,211,138,.15)}
+.bank.spot .chip.miss{border-color:var(--bad);opacity:.6}
+.type-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.type-row input{min-height:var(--tap);background:var(--card2);color:var(--text);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:16px}
+.type-row input.ok{border-color:var(--ok)}.type-row input.bad{border-color:var(--bad)}
+.ghost.small{min-height:36px;padding:4px 12px;font-size:.85rem;margin-top:8px}
+.wide{width:100%;margin-top:10px}
+.dfb{margin-top:12px;border-radius:12px;padding:10px 12px;background:var(--card2);border-inline-start:4px solid var(--ok);animation:f .2s}
+.dfb.bad{border-color:var(--bad)}
+.dfb.ok>b{color:var(--ok)}.dfb.bad>b{color:var(--bad)}
+.dfb .say-line{margin:6px 0;cursor:pointer}
+.dfb .ans{color:var(--gold)}
+.tip{margin-top:6px;font-size:.92rem}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats-row div{background:var(--card2);border-radius:12px;padding:8px 4px;display:grid}
+.stats-row b{font-size:1.25rem;color:var(--gold)}
+.stats-row span{font-size:.78rem;color:var(--muted)}
+.stars{font-size:1.6rem;margin:4px 0;letter-spacing:4px}
+.conf{position:fixed;top:-40px;z-index:60;pointer-events:none;animation:fall 1.7s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.3}}
+
+/* grammar hub */
+.units{display:grid;gap:8px}
+.unit{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-inline-start:4px solid var(--track);border-radius:14px;padding:10px 12px;min-height:60px}
+.unit .em{font-size:1.5rem}
+.unit .lv{font-size:.72rem;background:var(--card2);border-radius:99px;padding:1px 8px;color:var(--muted);margin-inline-start:6px}
+.unit .st{font-size:.85rem;letter-spacing:1px;white-space:nowrap}
+.rule{background:var(--card2);border-radius:14px;padding:12px 14px;margin:10px 0}
+.rule b{color:var(--gold)}
+.formula{direction:ltr;text-align:center;font-weight:800;font-size:1.02rem;background:rgba(0,0,0,.25);border-radius:10px;padding:10px;margin:8px 0;line-height:1.6}
+.formula i{font-style:normal;color:var(--gold)}
+.rule .ex{direction:ltr;text-align:left;margin:6px 0;padding:6px 10px;border-inline-start:3px solid var(--accent);background:rgba(0,0,0,.15);border-radius:8px;cursor:pointer}
+.lvbadge{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:99px;padding:0 8px;color:var(--muted);margin-inline-start:6px;vertical-align:middle}
+.home-grid .gym{border-color:var(--accent);background:linear-gradient(135deg,#2a1f4d,var(--card))}
+@media (min-width:640px){ .home-grid{grid-template-columns:2fr 1fr 1fr} .units{grid-template-columns:repeat(2,1fr)} }
+.home-grid{grid-template-columns:1fr 1fr}
+.home-grid .hl{grid-column:1/-1}
+details.rule summary{cursor:pointer;list-style:none;min-height:36px}
+details.rule summary::-webkit-details-marker{display:none}
+@media (min-width:640px){ .home-grid{grid-template-columns:2fr 1fr 1fr} .home-grid .hl{grid-column:auto} }

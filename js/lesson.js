@@ -9,10 +9,16 @@
   document.documentElement.style.setProperty("--track", T.color);
   document.title = `${L.ar} — Fluent Gamal`;
   let lessonXP = 0;
-  const xp = (n, msg)=>{ lessonXP += n; addXP(n); toast(`${msg ? msg+"  " : ""}+${n} ⭐`, "ok"); };
+  const xp = (n, msg)=>{ lessonXP += n; addXP(n); sfx("ok"); toast(`${msg ? msg+"  " : ""}+${n} ⭐`, "ok"); };
   const wordMap = {}; (L.words||[]).forEach(w=>wordMap[w[0].toLowerCase()] = w);
+  // tolerant lookup: plural / past forms ("clues", "launched") still find the lesson word
+  const lookup = k=>{
+    if (wordMap[k]) return wordMap[k];
+    const base = k.replace(/(ies)$/,"y").replace(/(es|s|ed|d)$/,"");
+    return Object.values(wordMap).find(w=>{ const t = w[0].toLowerCase(); return t.startsWith(base) || t.startsWith(k) || k.startsWith(t.split(/[ (/]/)[0]); });
+  };
   const steps = [];
-  const head = `<div class="hint">${T.emoji} ${T.name} · ${L.min||8} دقايق</div><h1>${esc(L.ar)}</h1>`;
+  const head = `<div class="hint">${T.emoji} ${T.name} · ${L.min||8} دقايق${L.lvl?`<span class="lvbadge">${L.lvl}</span>`:""}</div><h1>${esc(L.ar)}</h1>`;
 
   // --- story ---
   if (L.story){
@@ -27,7 +33,7 @@
     s.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>speak(L.story.title+". "+plain, +b.dataset.r));
     s.querySelector("[data-stop]").onclick=()=>speechSynthesis.cancel();
     s.querySelectorAll(".w").forEach(w=>w.onclick=()=>{
-      const d = wordMap[w.dataset.k];
+      const d = lookup(w.dataset.k);
       document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on")); w.classList.add("on");
       speak(w.textContent, .85);
       openSheet(d ? d[0] : w.textContent, d ? d[1] : "", d ? d[2] : "");
@@ -108,12 +114,14 @@
     s.innerHTML = `<h2>🎯 اختار الصح</h2><p class="muted">بعد ما تجاوب هتشوف الشرح، حتى لو جاوبت صح.</p>`;
     L.quiz.forEach((q,i)=>{
       const c=document.createElement("div"); c.className="card";
-      c.innerHTML = `<div class="en q" style="font-weight:600">${i+1}. ${esc(q[0])}</div><div class="opts">${q[1].map((o,k)=>`<div class="opt" data-k="${k}">${esc(o)}</div>`).join("")}</div><div class="fb"></div>`;
+      c.innerHTML = `${q[2]===-1?`<div class="qtype">🤔 إنت تختار إيه؟ <span class="hint">مافيش إجابة غلط</span></div>`:""}<div class="en q" style="font-weight:600">${i+1}. ${esc(q[0])}</div><div class="opts">${q[1].map((o,k)=>`<div class="opt" data-k="${k}">${esc(o)}</div>`).join("")}</div><div class="fb"></div>`;
       let answered=false;
       c.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{
         if (answered) return; answered=true; const k=+o.dataset.k, fb=c.querySelector(".fb");
-        c.querySelector(`.opt[data-k="${q[2]}"]`).classList.add("right");
-        if (k===q[2]){ fb.className="fb ok"; fb.textContent="✔️ صح!"; xp(10); } else { o.classList.add("wrongpick"); fb.className="fb bad"; fb.textContent="❌ الإجابة الصح باللون الأخضر"; toast("❌ مش دي","bad"); }
+        if (q[2] === -1){ o.classList.add("right"); fb.className="fb ok"; fb.textContent="👍 ده اختيارك"; xp(5); }
+        else c.querySelector(`.opt[data-k="${q[2]}"]`).classList.add("right");
+        if (q[2] === -1){}
+        else if (k===q[2]){ fb.className="fb ok"; fb.textContent="✔️ صح!"; xp(10); } else { o.classList.add("wrongpick"); fb.className="fb bad"; fb.textContent="❌ الإجابة الصح باللون الأخضر"; toast("❌ مش دي","bad"); }
         c.classList.add("solved");
         if (q[3]){ const w=document.createElement("div"); w.className="why"; w.innerHTML="💡 "+q[3]; c.append(w);
           setTimeout(()=>w.scrollIntoView({behavior:"smooth", block:"nearest"}), 100); }
@@ -122,6 +130,19 @@
       s.append(c);
     });
     steps.push({el:s, name:"اختبار"});
+  }
+
+  // --- grammar gym round inside the lesson (repetition = the rule sticks) ---
+  const GU = (typeof GRAMMAR !== "undefined") && GRAMMAR.find(u=>u.id === (L.drill || GRAM_FOR[L.id]));
+  if (GU){
+    const s = document.createElement("section");
+    s.innerHTML = `<h2>🏋️ قاعدة الدرس: ${esc(GU.ar)}</h2><details class="rule"><summary><b>📖 الشرح في دقيقة</b> (دوس تفتحه)</summary>${GU.rule}</details>
+      <p class="muted">8 أسئلة بأشكال مختلفة. الغلط بيرجعلك تاني لحد ما يثبت.</p><div class="card" data-host></div>`;
+    const host = s.querySelector("[data-host]");
+    const pool = GU.items.map((_,i)=>({u:GU, i}));
+    let started = false;
+    const round = ()=>drillRound(host, pool, {n:8, again: round, onEnd: r=>{ host.classList.add("solved"); if (r.auto) pulseNext(); else show(cur+1); }});
+    steps.push({el:s, name:"قواعد", onShow(){ if (!started){ started = true; round(); } }});
   }
 
   // --- word order ---
@@ -204,6 +225,7 @@
   steps.push({el:fin, name:"تم", onShow(){
     const first = !S.done[L.id];
     if (first){ xp(25, "🏆 بونص"); }
+    sfx("win"); confetti();
     S.done[L.id] = {date:localDate(), xp:lessonXP};
     (L.words||[]).forEach(srsAdd); saveS();
     const nx = nextLesson();
@@ -212,6 +234,7 @@
       <p class="muted">الكلمات (${(L.words||[]).length}) اتضافت للمراجعة، وهتظهر لك تاني في الوقت المناسب عشان ماتنساهاش.</p>
       <div style="display:grid;gap:8px">
         ${nx?`<a class="primary" href="lesson.html?id=${nx.id}">الدرس الجاي: ${esc(nx.ar)} ←</a>`:""}
+        ${GU?`<a class="btn" href="grammar.html?u=${GU.id}">🏋️ جولة كمان على «${esc(GU.ar)}»</a>`:""}
         <div class="btn-row"><a class="btn" href="review.html">🔁 مراجعة</a><a class="btn" href="index.html">🏠 الرئيسية</a></div>
       </div></div>`;
   }});

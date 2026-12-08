@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#110e1b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>جيم القواعد — Fluent Gamal</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="main"></main>
+<script src="data/tracks.js"></script>
+<script src="data/grammar.js"></script>
+<script src="js/common.js"></script>
+<script src="js/drill.js"></script>
+<script>
+renderTop();
+const main = document.getElementById("main");
+const LV_ORDER = ["A2","B1","B2"];
+const unitById = id => GRAMMAR.find(u=>u.id===id);
+const poolOf = units => units.flatMap(u=>u.items.map((_,i)=>({u,i})));
+
+function hub(){
+  history.replaceState(null, "", "grammar.html");
+  const started = GRAMMAR.filter(u=>S.gram[u.id] && S.gram[u.id].rounds);
+  const totalStars = GRAMMAR.reduce((s,u)=>s+unitStars(u),0);
+  main.innerHTML = `<h1>🏋️ جيم القواعد</h1>
+    <p class="muted" style="margin:.2em 0">كل قاعدة: شرح في دقيقة، وبعدين أسئلة كتير بـ 7 أشكال مختلفة. الغلط بيرجعلك لحد ما يثبت 🔁</p>
+    <div class="card row" style="justify-content:space-between"><span>نجومك: <b style="color:var(--gold)">${totalStars}</b> / ${GRAMMAR.length*3} ⭐</span>
+      <button class="ghost small" id="snd" style="margin:0">${S.sound===false?"🔇 الصوت مقفول":"🔊 الصوت شغال"}</button></div>
+    <button class="primary wide" id="mix">🎲 خلطة: ${started.length ? `أسئلة من الـ ${started.length} وحدات اللي بدأتها` : "أسئلة من قواعد A2"}</button>
+    ${LV_ORDER.map(lv=>{ const us = GRAMMAR.filter(u=>u.lvl===lv); if(!us.length) return "";
+      return `<h2 style="margin-top:18px">مستوى ${lv}</h2><div class="units">${us.map(u=>{ const t = TRACKS.find(x=>x.id===u.t);
+        return `<a class="unit" href="?u=${u.id}" data-u="${u.id}" style="--track:${t.color}"><span class="em">${t.emoji}</span>
+          <span><b>${esc(u.ar)}</b><br><span class="hint en" style="display:inline">${esc(u.en)}</span></span><span class="st">${starTxt(unitStars(u))}</span></a>`; }).join("")}</div>`; }).join("")}`;
+  main.querySelectorAll("[data-u]").forEach(a=>a.onclick=e=>{ e.preventDefault(); unit(a.dataset.u); });
+  document.getElementById("snd").onclick = ()=>{ S.sound = S.sound===false; saveS(); hub(); };
+  document.getElementById("mix").onclick = ()=>{
+    const units = started.length ? started : GRAMMAR.filter(u=>u.lvl==="A2");
+    play("🎲 خلطة", poolOf(units), 15, ()=>hub());
+  };
+  scrollTo({top:0, behavior:"instant"});
+}
+
+function unit(id){
+  const u = unitById(id); if (!u) return hub();
+  history.replaceState(null, "", "grammar.html?u="+id);
+  const t = TRACKS.find(x=>x.id===u.t), st = S.gram[u.id];
+  main.innerHTML = `<a class="ghost small" href="grammar.html" id="back" style="display:inline-flex;align-items:center;border-radius:10px">→ كل القواعد</a>
+    <h1>${t.emoji} ${esc(u.ar)} <span class="lvbadge">${u.lvl}</span></h1><div class="hint en">${esc(u.en)}</div>
+    <p>${u.hook}</p>
+    <div class="rule">${u.rule}${(u.ex||[]).map(e=>`<div class="ex say">🔊 ${esc(e)}</div>`).join("")}</div>
+    <p class="center stars">${starTxt(unitStars(u))}</p>
+    <p class="hint center">${u.items.length} جملة · ${st ? `لعبت ${st.rounds} جولة، وأحسن نتيجة ${st.best}%` : "لسه مالعبتهاش"}</p>
+    <button class="primary wide" id="go">${st && st.rounds ? "🔁 جولة كمان (12 سؤال)" : "يلا نلعب (12 سؤال) ←"}</button>`;
+  main.querySelectorAll(".say").forEach(e=>e.onclick=()=>speak(e.textContent.replace("🔊","")));
+  document.getElementById("back").onclick = e=>{ e.preventDefault(); hub(); };
+  document.getElementById("go").onclick = ()=>play(`${t.emoji} ${u.ar}`, poolOf([u]), 12, ()=>unit(id));
+  scrollTo({top:0, behavior:"instant"});
+}
+
+function play(title, pool, n, back){
+  main.innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(title)}</h2><button class="ghost small" id="quit" style="margin:0">✕ خروج</button></div><div id="host"></div>`;
+  document.getElementById("quit").onclick = back;
+  const host = document.getElementById("host");
+  const round = ()=>drillRound(host, pool, {n, again: round, onEnd: r=>{ if (!r.auto) back(); }});
+  round();
+}
+
+const qu = new URLSearchParams(location.search).get("u");
+qu ? unit(qu) : hub();
+</script>
+</body>
+</html>

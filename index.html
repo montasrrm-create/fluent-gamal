@@ -26,6 +26,9 @@
 
   <div class="home-grid">
     <a class="card hl" id="continue"></a>
+    <a class="card gym" href="grammar.html">
+      <h3>🏋️ جيم القواعد</h3><div id="gymTxt" class="muted"></div>
+    </a>
     <a class="card" href="review.html">
       <h3>🔁 المراجعة</h3><div id="dueTxt" class="muted"></div>
     </a>
@@ -60,7 +63,10 @@
 <script src="data/ps.js"></script>
 <script src="data/ai.js"></script>
 <script src="data/cm.js"></script>
+<script src="data/s2.js"></script>
+<script src="data/grammar.js"></script>
 <script src="js/common.js"></script>
+<script src="js/drill.js"></script>
 <script>
 function draw(){
   renderTop();
@@ -73,6 +79,8 @@ function draw(){
   else { c.removeAttribute("href"); c.innerHTML = `<h3>🎉 خلصت كل الدروس!</h3><div class="hint">قول لـ Claude يضيف دروس جديدة</div>`; }
   const due = srsDue().length, total = Object.keys(S.srs).length;
   document.getElementById("dueTxt").innerHTML = total ? `<b style="color:var(--gold);font-size:1.4rem">${due}</b> كلمة محتاجة مراجعة<br><span class="hint">من ${total} كلمة اتعلمتها</span>` : "لسه مفيش كلمات — خلّص أول درس";
+  const stars = GRAMMAR.reduce((n,u)=>n+unitStars(u),0), played = GRAMMAR.filter(u=>S.gram[u.id]&&S.gram[u.id].rounds).length;
+  document.getElementById("gymTxt").innerHTML = `<b style="color:var(--gold);font-size:1.4rem">${stars}</b> / ${GRAMMAR.length*3} ⭐<br><span class="hint">${played ? `لعبت ${played} من ${GRAMMAR.length} قاعدة` : `${GRAMMAR.length} قاعدة و ${GRAMMAR.reduce((n,u)=>n+u.items.length,0)} جملة`}</span>`;
   document.getElementById("goalTxt").textContent = `${dailyXP()} / ${S.goal}`;
   document.getElementById("goalBar").style.width = Math.min(100, dailyXP()/S.goal*100)+"%";
   document.querySelectorAll("[data-g]").forEach(b=>b.classList.toggle("on", +b.dataset.g===S.goal));
@@ -85,7 +93,7 @@ function draw(){
     d.open = wide || (nx && nx.id.startsWith(t.id+"-"));
     d.innerHTML = `<summary><h3><span>${t.emoji} ${t.name}</span><span class="cnt">${dn}/${ls.length} ▾</span></h3><div class="hint">${t.desc}</div>
       <div class="bar"><div style="width:${ls.length?dn/ls.length*100:0}%"></div></div></summary>
-      <ol>${ls.map(l=>`<li><a href="lesson.html?id=${l.id}"><span>${esc(l.ar)}</span><span class="${S.done[l.id]?"check":"hint"}">${S.done[l.id]?"✔":l.min+"د"}</span></a></li>`).join("")}</ol>`;
+      <ol>${ls.map(l=>`<li><a href="lesson.html?id=${l.id}"><span>${esc(l.ar)}${l.lvl?`<span class="lvbadge">${l.lvl}</span>`:""}</span><span class="${S.done[l.id]?"check":"hint"}">${S.done[l.id]?"✔":l.min+"د"}</span></a></li>`).join("")}</ol>`;
     box.append(d);
   });
 }

@@ -74,8 +74,29 @@ function toast(text, kind = "ok"){
   let t = document.getElementById("toast");
   if (!t){ t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.append(t); }
   t.textContent = text; t.className = "toast show " + kind;
+  if (kind === "bad") sfx("bad");
   clearTimeout(TOAST_T); TOAST_T = setTimeout(()=>t.className = "toast " + kind, 1400);
 }
+
+// ===== tiny sounds + confetti (fun, cheap, muted with S.sound=false) =====
+let AC = null;
+function sfx(k){
+  if (S.sound === false) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = k==="ok" ? [660,880] : k==="bad" ? [200,150] : k==="combo" ? [660,880,1100] : [523,659,784,1046];
+    notes.forEach((f,j)=>{ const o=AC.createOscillator(), g=AC.createGain(), t=AC.currentTime + j*.09;
+      o.type = k==="bad" ? "square" : "triangle"; o.frequency.value = f; o.connect(g); g.connect(AC.destination);
+      g.gain.setValueAtTime(.07,t); g.gain.exponentialRampToValueAtTime(.001,t+.18); o.start(t); o.stop(t+.2); });
+  }catch(e){}
+}
+function confetti(n = 26){
+  const em = ["🎉","⭐","✨","🔥","💥","🪄"];
+  for (let i=0;i<n;i++){ const s=document.createElement("span"); s.className="conf"; s.textContent=em[i%em.length];
+    s.style.left = Math.random()*96+"vw"; s.style.animationDelay = Math.random()*.35+"s"; s.style.fontSize = 16+Math.random()*16+"px";
+    document.body.append(s); setTimeout(()=>s.remove(), 2000); }
+}
+
 
 // ===== bottom sheet: word meaning shown right where the user is reading =====
 function sheetEl(){
