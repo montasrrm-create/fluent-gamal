@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261208b">
+<link rel="stylesheet" href="css/style.css?v=20261208c">
 </head>
 <body>
 <main id="main">
@@ -33,19 +33,19 @@
   <h2 class="sec-title">المسارات</h2>
   <div class="tracks" id="tracks"></div>
 </main>
-<script src="data/tracks.js?v=20261208b"></script>
-<script src="data/hp.js?v=20261208b"></script>
-<script src="data/st.js?v=20261208b"></script>
-<script src="data/br.js?v=20261208b"></script>
-<script src="data/ps.js?v=20261208b"></script>
-<script src="data/ai.js?v=20261208b"></script>
-<script src="data/cm.js?v=20261208b"></script>
-<script src="data/s2.js?v=20261208b"></script>
-<script src="data/grammar.js?v=20261208b"></script>
-<script src="js/icons.js?v=20261208b"></script>
-<script src="js/common.js?v=20261208b"></script>
-<script type="module" src="js/cloud.js?v=20261208b"></script>
-<script src="js/drill.js?v=20261208b"></script>
+<script src="data/tracks.js?v=20261208c"></script>
+<script src="data/hp.js?v=20261208c"></script>
+<script src="data/st.js?v=20261208c"></script>
+<script src="data/br.js?v=20261208c"></script>
+<script src="data/ps.js?v=20261208c"></script>
+<script src="data/ai.js?v=20261208c"></script>
+<script src="data/cm.js?v=20261208c"></script>
+<script src="data/s2.js?v=20261208c"></script>
+<script src="data/grammar.js?v=20261208c"></script>
+<script src="js/icons.js?v=20261208c"></script>
+<script src="js/common.js?v=20261208c"></script>
+<script type="module" src="js/cloud.js?v=20261208c"></script>
+<script src="js/drill.js?v=20261208c"></script>
 <script>
 function draw(){
   renderTop(); renderTabs("home");
@@ -62,7 +62,7 @@ function draw(){
   if (nx){ const t = trackOf(nx.id); c.href = "lesson.html?id="+nx.id;
     const started = Object.keys(S.done).length;
     c.innerHTML = `<div class="eyebrow">${trackIcon(t)}<span>${t.name}</span><span class="dot">·</span><span>${nx.min||8} دقايق</span>${nx.lvl?`<span class="lvbadge">${nx.lvl}</span>`:""}</div>
-      <h2>${esc(nx.ar)}</h2><span class="primary fake-btn"><span>${started ? "كمّل" : "ابدأ أول درس"}</span>${ic("chevron-left")}</span>`; }
+      <h2>${arT(nx.ar)}</h2><span class="primary fake-btn"><span>${started ? "كمّل" : "ابدأ أول درس"}</span>${ic("chevron-left")}</span>`; }
   else { c.removeAttribute("href"); c.innerHTML = `<h2>خلصت كل الدروس</h2><div class="hint">دروس جديدة جاية قريب. لحد ما تنزل، الجيم والمراجعة مستنيينك.</div>`; }
 
   // 2) only what is actually due today (no permanent duplicate of the tab bar)
@@ -72,7 +72,7 @@ function draw(){
   if (due) rows.push(`<a class="row-item" href="review.html"><span class="tile-ic" style="--tc:#7C5CFF">${ic("layers")}</span>
     <span class="grow"><b>${due} كلمة مستنياك في المراجعة</b><span class="hint">دقيقتين عشان ماتنساهاش</span></span>${ic("chevron-left","chev")}</a>`);
   if (weak) rows.push(`<a class="row-item" href="grammar.html?u=${weak.id}"><span class="tile-ic" style="--tc:#7C5CFF">${ic("dumbbell")}</span>
-    <span class="grow"><b>قوّي: ${esc(weak.ar)}</b><span class="hint">${starsHTML(unitStars(weak))}</span></span>${ic("chevron-left","chev")}</a>`);
+    <span class="grow"><b>قوّي: ${arT(weak.ar)}</b><span class="hint">${starsHTML(unitStars(weak))}</span></span>${ic("chevron-left","chev")}</a>`);
   const td = document.getElementById("today"); td.innerHTML = rows.length ? `<h2 class="sec-title">مستنيك النهارده</h2>${rows.join("")}` : "";
 
   // 3) all tracks, collapsed except the one you're on
@@ -85,7 +85,7 @@ function draw(){
     d.innerHTML = `<summary>${trackIcon(t, true)}<span class="grow"><b>${t.name}</b><span class="hint">${dn} من ${ls.length} دروس</span>
         <span class="bar"><span style="width:${ls.length?dn/ls.length*100:0}%"></span></span></span>${ic("chevron-down","chev")}</summary>
       <p class="hint desc">${rich(t.desc)}</p>
-      <ol>${ls.map(l=>`<li><a href="lesson.html?id=${l.id}"><span class="lt">${esc(l.ar)}${l.lvl?`<span class="lvbadge">${l.lvl}</span>`:""}</span>${S.done[l.id] ? ic("circle-check","t-ok") : `<span class="hint">${l.min} د</span>`}</a></li>`).join("")}</ol>`;
+      <ol>${ls.map(l=>`<li><a href="lesson.html?id=${l.id}"><span class="lt">${arT(l.ar)}${l.lvl?`<span class="lvbadge">${l.lvl}</span>`:""}</span>${S.done[l.id] ? ic("circle-check","t-ok") : `<span class="hint">${l.min} د</span>`}</a></li>`).join("")}</ol>`;
     box.append(d);
   });
 }

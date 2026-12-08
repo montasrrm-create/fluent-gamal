@@ -46,6 +46,7 @@ function rich(html){
     .split(/(<[^>]*>|&[#a-z0-9]+;)/i).map(part => part.startsWith("<") || part.startsWith("&") ? part
       : part.replace(/-?[A-Za-z][A-Za-z0-9'’-]*(?:[ ,.\/!?:;]+[A-Za-z0-9][A-Za-z0-9'’-]*)*/g, m => `<bdi>${m}</bdi>`)).join("");
 }
+const arT = s => rich(esc(s));   // Arabic title with English bits isolated
 const TRACK_IC = {hp:"wand-sparkles", st:"briefcase-business", br:"mic-vocal", ps:"brain", ai:"bot", cm:"messages-square"};
 const trackIcon = (t, big)=>`<span class="tile-ic${big?" lg":""}" style="--tc:${t.color}">${ic(TRACK_IC[t.id] || "book-open")}</span>`;
 const starsHTML = n=>`<span class="stars" aria-label="${n} من 3 نجوم">${[0,1,2].map(i=>ic("star", i<n ? "fill" : "")).join("")}</span>`;

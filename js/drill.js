@@ -74,7 +74,7 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
       const opts = shuffle([p.ans, ...wrong3.slice(0, full ? 2 : 3)]);
       box.innerHTML = head + (fmt==="mcq" ? `<div class="en q">${gapS}</div>`
         : fmt==="listen" ? `<button class="secondary wide" data-say>${ic("volume-2")}<span>اسمع الجملة تاني</span></button><div class="hint">الاختيارات شبه بعض، ركّز في الحتة اللي بتفرق.</div>`
-        : `<div class="q ar-q">«${esc(p.ar)}»</div><div class="hint">أنهي ترجمة صح؟</div>`)
+        : `<div class="q ar-q">«${arT(p.ar)}»</div><div class="hint">أنهي ترجمة صح؟</div>`)
         + `<div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(full ? withOpt(p,o) : optLabel(o))}</button>`).join("")}</div>`;
       if (fmt==="listen"){ const b = box.querySelector("[data-say]"); b.onclick = ()=>speak(p.full,.9); setTimeout(()=>speak(p.full,.9), 250); }
       box.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{
@@ -105,7 +105,7 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
       });
     }
     else if (fmt==="type"){
-      box.innerHTML = head + `<div class="en q">${gapS}</div><div class="hint">المعنى: ${esc(p.ar)}</div>
+      box.innerHTML = head + `<div class="en q">${gapS}</div><div class="hint">المعنى: ${arT(p.ar)}</div>
         <div class="type-row"><input class="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الكلمة الناقصة"><button class="primary">تأكد</button></div>
         <button class="txt" data-hint>${ic("lightbulb")}<span>لمحة</span></button>`;
       const inp = box.querySelector("input"), go = box.querySelector(".primary");
@@ -117,7 +117,7 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
     }
     else if (fmt==="order"){
       const words = p.full.split(" ");
-      box.innerHTML = head + `<div class="hint">${esc(p.ar)} <span class="hint">(دوس على كلمة فوق تشيلها)</span></div><div class="built"></div><div class="bank"></div>
+      box.innerHTML = head + `<div class="hint">${arT(p.ar)} <span class="hint">(دوس على كلمة فوق تشيلها)</span></div><div class="built"></div><div class="bank"></div>
         <button class="txt" data-r>${ic("rotate-ccw")}<span>من الأول</span></button>`;
       const built = box.querySelector(".built"), bank = box.querySelector(".bank");
       const fill = ()=>{ built.innerHTML = ""; bank.innerHTML = "";
@@ -154,7 +154,7 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
     const praise = ["التعويذة اشتغلت","Deal!","Bars!","تمام كده","صح","وحش"];
     fb.innerHTML = `<div class="dfb-h">${ic(good ? "circle-check" : "circle-x")}<b>${good ? praise[Math.floor(Math.random()*praise.length)] : "مش دي"}</b></div>
       <button class="en say-line">${ic("volume-2")}<span>${esc(p.pre)}<b class="ans">${esc(optLabel(p.ans))}</b>${esc(p.post)}</span></button>
-      ${p.ar ? `<div class="hint">${esc(p.ar)}</div>` : ""}${p.tip ? `<div class="tip">${ic("lightbulb")}<div>${rich(p.tip)}</div></div>` : ""}
+      ${p.ar ? `<div class="hint">${arT(p.ar)}</div>` : ""}${p.tip ? `<div class="tip">${ic("lightbulb")}<div>${rich(p.tip)}</div></div>` : ""}
       ${good ? "" : `<div class="hint">${ic("repeat-2")} السؤال ده هيرجعلك تاني بعد شوية.</div>`}
       <button class="primary wide" data-next><span>${queue.length ? "كمّل" : "النتيجة"}</span>${ic(queue.length ? "chevron-left" : "flag")}</button>`;
     box.append(fb);

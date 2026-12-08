@@ -21,7 +21,7 @@
   const sayBtn = (label = "اسمع")=>`<button class="icon-btn say-btn" aria-label="${label}">${ic("volume-2")}</button>`;
   const fbOk = t=>`${ic("circle-check")}<span>${t}</span>`, fbBad = t=>`${ic("circle-x")}<span>${t}</span>`;
   const steps = [];
-  const head = `<div class="eyebrow">${trackIcon(T)}<span>${T.name}</span><span class="dot">·</span><span>${L.min||8} دقايق</span>${L.lvl?`<span class="lvbadge">${L.lvl}</span>`:""}</div><h1>${esc(L.ar)}</h1>`;
+  const head = `<div class="eyebrow">${trackIcon(T)}<span>${T.name}</span><span class="dot">·</span><span>${L.min||8} دقايق</span>${L.lvl?`<span class="lvbadge">${L.lvl}</span>`:""}</div><h1>${arT(L.ar)}</h1>`;
 
   // --- story ---
   if (L.story){
@@ -57,7 +57,7 @@
   // --- grammar note ---
   if (L.note){
     const s = document.createElement("section");
-    s.innerHTML = `${steps.length?"":head}<div class="eyebrow">الفكرة</div><h2>${esc(L.note.title)}</h2><div class="card note">${rich(L.note.html)}
+    s.innerHTML = `${steps.length?"":head}<div class="eyebrow">الفكرة</div><h2>${arT(L.note.title)}</h2><div class="card note">${rich(L.note.html)}
       ${(L.note.ex||[]).map(e=>`<button class="ex say" data-say="${esc(e)}">${ic("volume-2")}<span class="en">${esc(e)}</span></button>`).join("")}</div>`;
     s.querySelectorAll("[data-say]").forEach(e=>e.onclick=()=>speak(e.dataset.say));
     steps.push({el:s, name:"الفكرة"});
@@ -147,7 +147,7 @@
   const GU = (typeof GRAMMAR !== "undefined") && GRAMMAR.find(u=>u.id === (L.drill || GRAM_FOR[L.id]));
   if (GU){
     const s = document.createElement("section");
-    s.innerHTML = `<div class="eyebrow">قاعدة الدرس</div><h2>${esc(GU.ar)}</h2><details class="rule"><summary>${ic("book-open")}<span>الشرح في دقيقة</span>${ic("chevron-down","chev")}</summary><div>${rich(GU.rule)}</div></details>
+    s.innerHTML = `<div class="eyebrow">قاعدة الدرس</div><h2>${arT(GU.ar)}</h2><details class="rule"><summary>${ic("book-open")}<span>الشرح في دقيقة</span>${ic("chevron-down","chev")}</summary><div>${rich(GU.rule)}</div></details>
       <p class="muted">8 أسئلة بأشكال مختلفة. الغلط بيرجعلك تاني لحد ما يثبت.</p><div data-host></div>`;
     const host = s.querySelector("[data-host]");
     const pool = GU.items.map((_,i)=>({u:GU, i}));
@@ -246,7 +246,7 @@
       <div data-nb></div></div>`;
     const nb = fin.querySelector("[data-nb]"), drawNb = ()=>{ nb.innerHTML = nudgeHTML(); wireNudge(nb, drawNb); }; drawNb();
     const next = document.getElementById("next");
-    if (nx){ next.innerHTML = `<span>الدرس الجاي: ${esc(nx.ar)}</span>${ic("chevron-left")}`; next.onclick = ()=>location.href = "lesson.html?id="+nx.id; }
+    if (nx){ next.innerHTML = `<span>الدرس الجاي: ${arT(nx.ar)}</span>${ic("chevron-left")}`; next.onclick = ()=>location.href = "lesson.html?id="+nx.id; }
     else { next.innerHTML = `<span>الرئيسية</span>${ic("house")}`; next.onclick = ()=>location.href = "index.html"; }
   }});
 
