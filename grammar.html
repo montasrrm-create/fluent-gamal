@@ -3,73 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#110e1b">
+<meta name="theme-color" content="#0E0C15">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>جيم القواعد — Fluent Gamal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <main id="main"></main>
 <script src="data/tracks.js"></script>
 <script src="data/grammar.js"></script>
+<script src="js/icons.js"></script>
 <script src="js/common.js"></script>
 <script type="module" src="js/cloud.js"></script>
 <script src="js/drill.js"></script>
 <script>
-renderTop();
 const main = document.getElementById("main");
 const LV_ORDER = ["A2","B1","B2"];
 const unitById = id => GRAMMAR.find(u=>u.id===id);
 const poolOf = units => units.flatMap(u=>u.items.map((_,i)=>({u,i})));
+// browse mode (hub, unit) ↔ focus mode (a round): header, tab bar and focus bar swap
+function browse(){ document.body.classList.remove("focus"); const f = document.getElementById("focusbar"); if (f) f.remove(); renderTop(); renderTabs("gym"); }
 
 function hub(){
+  browse();
   history.replaceState(null, "", "grammar.html");
   const started = GRAMMAR.filter(u=>S.gram[u.id] && S.gram[u.id].rounds);
   const totalStars = GRAMMAR.reduce((s,u)=>s+unitStars(u),0);
   const firstNew = GRAMMAR.find(u=>!(S.gram[u.id] && S.gram[u.id].rounds));
-  main.innerHTML = `<div class="hero-top"><h1>🏋️ جيم القواعد</h1><span class="hint">⭐ ${totalStars} / ${GRAMMAR.length*3}</span></div>
-    <p class="muted" style="margin:.2em 0">شرح في دقيقة، وبعدين أسئلة كتير. الغلط بيرجعلك لحد ما يثبت 🔁</p>
+  main.innerHTML = `<div class="page-head"><h1>جيم القواعد</h1><span class="stat">${ic("star","fill t-reward")}<b>${totalStars}</b><span class="hint">/ ${GRAMMAR.length*3}</span></span></div>
+    <p class="muted">شرح في دقيقة، وبعدين أسئلة كتير. الغلط بيرجعلك لحد ما يثبت.</p>
     ${started.length >= 2
-      ? `<button class="primary wide" id="mix">🎲 خلطة من الـ ${started.length} قواعد اللي لعبتها</button>`
-      : firstNew ? `<a class="primary wide" href="?u=${firstNew.id}" data-u="${firstNew.id}">${started.length ? "القاعدة الجاية" : "ابدأ بأول قاعدة"}: ${esc(firstNew.ar)} ←</a>` : ""}
+      ? `<button class="primary wide" id="mix">${ic("shuffle")}<span>خلطة من الـ ${started.length} قواعد اللي لعبتها</span></button>`
+      : firstNew ? `<a class="primary wide" href="?u=${firstNew.id}" data-u="${firstNew.id}"><span>${started.length ? "القاعدة الجاية" : "ابدأ بأول قاعدة"}: ${esc(firstNew.ar)}</span>${ic("chevron-left")}</a>` : ""}
     ${LV_ORDER.map(lv=>{ const us = GRAMMAR.filter(u=>u.lvl===lv); if(!us.length) return "";
-      return `<h2 style="margin-top:18px">مستوى ${lv}</h2><div class="units">${us.map(u=>{ const t = TRACKS.find(x=>x.id===u.t);
-        return `<a class="unit" href="?u=${u.id}" data-u="${u.id}" style="--track:${t.color}"><span class="em">${t.emoji}</span>
-          <span><b>${esc(u.ar)}</b><br><span class="hint en" style="display:inline">${esc(u.en)}</span></span><span class="st">${starTxt(unitStars(u))}</span></a>`; }).join("")}</div>`; }).join("")}`;
+      return `<h2 class="sec-title">مستوى ${lv}</h2><div class="units">${us.map(u=>{ const t = TRACKS.find(x=>x.id===u.t);
+        return `<a class="unit" href="?u=${u.id}" data-u="${u.id}">${trackIcon(t)}
+          <span class="grow"><b>${esc(u.ar)}</b><span class="hint en">${esc(u.en)}</span></span>${starsHTML(unitStars(u))}</a>`; }).join("")}</div>`; }).join("")}`;
   main.querySelectorAll("[data-u]").forEach(a=>a.onclick=e=>{ e.preventDefault(); unit(a.dataset.u); });
   const mixBtn = document.getElementById("mix");
-  if (mixBtn) mixBtn.onclick = ()=>{
-    const units = started.length ? started : GRAMMAR.filter(u=>u.lvl==="A2");
-    play("🎲 خلطة", poolOf(units), 15, ()=>hub());
-  };
+  if (mixBtn) mixBtn.onclick = ()=>play("خلطة", poolOf(started), 15, ()=>hub());
   scrollTo({top:0, behavior:"instant"});
 }
 
 function unit(id){
   const u = unitById(id); if (!u) return hub();
+  browse();
   history.replaceState(null, "", "grammar.html?u="+id);
   const t = TRACKS.find(x=>x.id===u.t), st = S.gram[u.id];
-  main.innerHTML = `<a class="ghost small" href="grammar.html" id="back" style="display:inline-flex;align-items:center;border-radius:10px">→ كل القواعد</a>
-    <h1>${t.emoji} ${esc(u.ar)} <span class="lvbadge">${u.lvl}</span></h1><div class="hint en">${esc(u.en)}</div>
-    <p>${u.hook}</p>
-    <div class="rule">${u.rule}${(u.ex||[]).map(e=>`<div class="ex say">🔊 ${esc(e)}</div>`).join("")}</div>
-    <p class="center stars">${starTxt(unitStars(u))}</p>
-    <p class="hint center">${u.items.length} جملة · ${st ? `لعبت ${st.rounds} جولة، وأحسن نتيجة ${st.best}%` : "لسه مالعبتهاش"}</p>
-    <button class="primary wide" id="go">${st && st.rounds ? "🔁 جولة كمان (12 سؤال)" : "يلا نلعب (12 سؤال) ←"}</button>`;
-  main.querySelectorAll(".say").forEach(e=>e.onclick=()=>speak(e.textContent.replace("🔊","")));
+  main.innerHTML = `<a class="txt back-link" href="grammar.html" id="back">${ic("chevron-right")}<span>كل القواعد</span></a>
+    <div class="eyebrow">${trackIcon(t)}<span>${t.name}</span><span class="lvbadge">${u.lvl}</span></div>
+    <h1>${esc(u.ar)}</h1><div class="hint en">${esc(u.en)}</div>
+    <p>${rich(u.hook)}</p>
+    <div class="rule">${rich(u.rule)}${(u.ex||[]).map(e=>`<button class="ex say" data-say="${esc(e)}">${ic("volume-2")}<span class="en">${esc(e)}</span></button>`).join("")}</div>
+    <div class="unit-stat">${starsHTML(unitStars(u))}<span class="hint">${u.items.length} جملة · ${st ? `لعبت ${st.rounds} جولة، وأحسن نتيجة ${st.best}%` : "لسه مالعبتهاش"}</span></div>
+    <div class="sticky-cta"><button class="primary wide" id="go"><span>${st && st.rounds ? "جولة كمان (12 سؤال)" : "يلا نلعب (12 سؤال)"}</span>${ic("chevron-left")}</button></div>`;
+  main.querySelectorAll("[data-say]").forEach(e=>e.onclick=()=>speak(e.dataset.say));
   document.getElementById("back").onclick = e=>{ e.preventDefault(); hub(); };
-  document.getElementById("go").onclick = ()=>play(`${t.emoji} ${u.ar}`, poolOf([u]), 12, ()=>unit(id));
+  document.getElementById("go").onclick = ()=>play(u.ar, poolOf([u]), 12, ()=>unit(id));
   scrollTo({top:0, behavior:"instant"});
 }
 
+// focus mode: ✕ top-right, progress + combo in the top bar, nothing else
 function play(title, pool, n, back){
-  main.innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(title)}</h2><button class="ghost small" id="quit" style="margin:0">✕ خروج</button></div><div id="host"></div>`;
+  document.body.classList.add("focus");
+  ["topbar","tabbar"].forEach(i=>{ const x = document.getElementById(i); if (x) x.remove(); });
+  let fb = document.getElementById("focusbar");
+  if (!fb){ fb = document.createElement("header"); fb.id = "focusbar"; fb.className = "focusbar"; document.body.prepend(fb); }
+  fb.innerHTML = `<div class="in"><button class="icon-btn" id="quit" aria-label="اخرج من الجولة">${ic("x")}</button><div class="fhead" id="fhead"></div></div>`;
+  main.innerHTML = `<div class="eyebrow">${esc(title)}</div><div id="host"></div>`;
   document.getElementById("quit").onclick = back;
-  const host = document.getElementById("host");
-  const round = ()=>drillRound(host, pool, {n, again: round, onEnd: r=>{ if (!r.auto) back(); }});
-  round();
+  const host = document.getElementById("host"), headEl = document.getElementById("fhead");
+  const round = ()=>drillRound(host, pool, {n, again: round, head: headEl, onEnd: r=>{ if (!r.auto) back(); }});
+  round(); syncHeader();
 }
 
 const qu = new URLSearchParams(location.search).get("u");

@@ -3,60 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#110e1b">
+<meta name="theme-color" content="#0E0C15">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>المراجعة — Fluent Gamal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <main id="main">
-  <h1>🔁 المراجعة</h1>
-  <p class="muted" style="margin:.2em 0">افتكر المعنى قبل ما تقلب الكارت.</p>
-  <div class="review-top"><span class="hint" id="count"></span><button class="linkish" id="flipMode" hidden></button></div>
-  <div class="card flash" id="flash"></div>
+  <div class="flash-wrap"><div class="flash" id="flash"></div></div>
 </main>
 <div class="review-btns"><div class="in" id="btns"></div></div>
 <script src="data/tracks.js"></script>
+<script src="js/icons.js"></script>
 <script src="js/common.js"></script>
 <script type="module" src="js/cloud.js"></script>
 <script>
-renderTop();
-let mode = "en", queue = [], cur = null, cleared = 0;
+// focus mode: ✕ + progress on top, the answer buttons at the bottom
+document.body.classList.add("focus");
+const fbar = document.createElement("header"); fbar.id = "focusbar"; fbar.className = "focusbar";
+fbar.innerHTML = `<div class="in"><a class="icon-btn" href="index.html" aria-label="اخرج من المراجعة">${ic("x")}</a>
+  <div class="bar"><div id="rbar"></div></div><span class="sname" id="count"></span>
+  <button class="icon-btn" id="flipMode" aria-label="اعكس اتجاه الكروت" title="اعكس الاتجاه">${ic("arrow-left-right")}</button></div>`;
+document.body.prepend(fbar); syncHeader();
+let mode = "en", queue = [], cur = null, cleared = 0, startN = 0;
 function load(all){
-  queue = shuffle(all ? Object.entries(S.srs) : srsDue());
+  queue = shuffle(all ? Object.entries(S.srs) : srsDue()); startN = queue.length; cleared = 0;
   next();
 }
 function next(){
   const f = document.getElementById("flash"), b = document.getElementById("btns");
-  document.getElementById("count").textContent = queue.length ? `فاضل ${queue.length}` : "";
-  const fm = document.getElementById("flipMode"); fm.hidden = !queue.length;
-  fm.textContent = mode==="en" ? "⇄ اعكس: من العربي (أصعب)" : "⇄ اعكس: من الإنجليزي";
+  document.getElementById("count").textContent = queue.length ? `${startN - queue.length + 1}/${startN}` : "";
+  document.getElementById("rbar").style.width = startN ? ((startN - queue.length) / startN * 100) + "%" : "100%";
+  document.getElementById("flipMode").hidden = !queue.length;
   if (!queue.length){
     const total = Object.keys(S.srs).length;
-    f.innerHTML = total ? `<div class="big">✅</div><h2>مفيش مراجعة دلوقتي</h2><p class="muted">${cleared?`راجعت ${cleared} كلمة 👏 `:""}ارجع بكرة.</p>`
-                        : `<div class="big">📭</div><h2>لسه مفيش كلمات</h2><p class="muted">خلّص أول درس والكلمات هتظهر هنا.</p>`;
-    b.innerHTML = total ? `<button class="btn" id="all">راجع الكل (${total})</button><a class="primary" href="index.html">🏠 الرئيسية</a>` : `<a class="primary" href="index.html">🏠 الرئيسية</a>`;
+    f.innerHTML = total ? `<div class="badge-ic ok">${ic("circle-check")}</div><h2>مفيش مراجعة دلوقتي</h2><p class="muted">${cleared?`راجعت ${cleared} كلمة. `:""}ارجع بكرة.</p>`
+                        : `<div class="badge-ic">${ic("layers")}</div><h2>لسه مفيش كلمات</h2><p class="muted">خلّص أول درس والكلمات هتظهر هنا.</p>`;
+    b.innerHTML = total ? `<button class="secondary" id="all">${ic("rotate-ccw")}<span>راجع الكل (${total})</span></button><a class="primary" href="index.html">${ic("house")}<span>الرئيسية</span></a>` : `<a class="primary" href="index.html">${ic("house")}<span>الرئيسية</span></a>`;
     const a = document.getElementById("all"); if (a) a.onclick = ()=>load(true);
-    return;
+    syncNav(); return;
   }
   cur = queue.shift(); const [en, v] = cur;
-  f.innerHTML = mode==="en" ? `<div class="front say">${esc(en)}</div><div class="hint">دوس عليها تسمعها</div>`
-                            : `<div class="front" style="direction:rtl">${esc(v.ar)}</div><div class="hint">قولها بالإنجليزي في دماغك أو بصوت عالي</div>`;
+  f.innerHTML = mode==="en" ? `<button class="front say en" data-say>${esc(en)}</button><div class="hint">${ic("volume-2")} دوس على الكلمة تسمعها</div>`
+                            : `<div class="front">${esc(v.ar)}</div><div class="hint">قولها بالإنجليزي في دماغك أو بصوت عالي</div>`;
   if (mode==="en") speak(en,.85);
-  f.querySelectorAll(".say").forEach(x=>x.onclick=()=>speak(en,.85));
-  b.innerHTML = `<button class="primary" id="flip">اقلب الكارت</button>`;
+  f.querySelectorAll("[data-say]").forEach(x=>x.onclick=()=>speak(en,.85));
+  b.innerHTML = `<button class="primary" id="flip"><span>اقلب الكارت</span></button>`;
   document.getElementById("flip").onclick = ()=>{
-    f.innerHTML += `<div class="back"><b class="en say" style="color:var(--gold)">${esc(en)}</b> = ${esc(v.ar)}${v.ex?`<div class="hint en say">${esc(v.ex)}</div>`:""}</div>`;
-    f.querySelectorAll(".say").forEach(x=>x.onclick=()=>speak(x.textContent,.85));
+    f.insertAdjacentHTML("beforeend", `<div class="back"><button class="say-inline en" data-say2>${esc(en)}</button><div>${esc(v.ar)}</div>${v.ex?`<button class="hint en say-inline" data-say3>${esc(v.ex)}</button>`:""}</div>`);
+    f.querySelectorAll("[data-say2]").forEach(x=>x.onclick=()=>speak(en,.85));
+    f.querySelectorAll("[data-say3]").forEach(x=>x.onclick=()=>speak(v.ex,.85));
     if (mode==="ar") speak(en,.85);
-    b.innerHTML = `<button class="btn" id="no" style="border-color:var(--bad)">😕 نسيتها</button><button class="btn" id="yes" style="border-color:var(--ok)">😎 عرفتها</button>`;
+    b.innerHTML = `<button class="secondary" id="no"><span>نسيتها</span></button><button class="primary" id="yes"><span>عرفتها</span></button>`;
     document.getElementById("yes").onclick = ()=>{ srsAnswer(en,true); addXP(2); cleared++; next(); };
     document.getElementById("no").onclick = ()=>{ srsAnswer(en,false); queue.push(cur); next(); };
   };
+  syncNav();
 }
-document.getElementById("flipMode").onclick=()=>{ mode = mode==="en" ? "ar" : "en"; cur = null; load(false); };
+document.getElementById("flipMode").onclick=()=>{ mode = mode==="en" ? "ar" : "en"; toast(mode==="en" ? "من الإنجليزي للعربي" : "من العربي للإنجليزي (أصعب)"); load(false); };
 load(false);
 </script>
 </body>

@@ -29,14 +29,32 @@ function mergeState(a, b){
   m.daily = da.date === dbb.date ? {date: da.date, xp: Math.max(da.xp||0, dbb.xp||0)} : ((da.date||"") > (dbb.date||"") ? da : dbb);
   return m;
 }
+// ===== icons (Lucide) + text helpers: no emoji anywhere in the UI =====
+const EMOJI = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3]/gu;
+/** inline SVG icon. cls: extra classes ("fill" = filled shape, e.g. stars) */
+function ic(name, cls = ""){
+  const p = (typeof ICONS !== "undefined" && ICONS[name]) || "";
+  return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+}
+/** content HTML from the data files: meaningful markers → icons, every other emoji removed */
+function rich(html){
+  return String(html || "")
+    .replace(/❌\uFE0F?/g, ic("circle-x","t-bad")).replace(/✅\uFE0F?|✔\uFE0F?/g, ic("circle-check","t-ok"))
+    .replace(/⚠\uFE0F?/g, ic("triangle-alert","t-warn")).replace(/💡/g, ic("lightbulb","t-warn"))
+    .replace(EMOJI, "").replace(/ {2,}/g, " ");
+}
+const TRACK_IC = {hp:"wand-sparkles", st:"briefcase-business", br:"mic-vocal", ps:"brain", ai:"bot", cm:"messages-square"};
+const trackIcon = (t, big)=>`<span class="tile-ic${big?" lg":""}" style="--tc:${t.color}">${ic(TRACK_IC[t.id] || "book-open")}</span>`;
+const starsHTML = n=>`<span class="stars" aria-label="${n} من 3 نجوم">${[0,1,2].map(i=>ic("star", i<n ? "fill" : "")).join("")}</span>`;
+
 function localDate(d = new Date()){
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
 function addDays(n){ return localDate(new Date(Date.now()+n*864e5)); }
 
 const LEVELS = [
-  [0,"مبتدئ 🌱"],[100,"تلميذ 🪄"],[300,"مجتهد 📘"],[600,"نجم 🌟"],[1000,"محترف 🎖️"],
-  [1600,"بطل ⚡"],[2500,"أسطورة 🔥"],[4000,"Native-ish 🐉"]
+  [0,"مبتدئ"],[100,"تلميذ"],[300,"مجتهد"],[600,"نجم"],[1000,"محترف"],
+  [1600,"بطل"],[2500,"أسطورة"],[4000,"Native-ish"]
 ];
 function levelInfo(xp = S.xp){
   let i = 0; while (i+1 < LEVELS.length && xp >= LEVELS[i+1][0]) i++;
@@ -60,24 +78,35 @@ function addXP(n){
   saveS(); renderTop(true);
 }
 
+/** Browse-mode header (home, gym hub). Focus pages (lesson, drill round, review) build their own minimal bar. */
 function renderTop(bump){
+  if (document.body.classList.contains("focus")){ syncHeader(); return; }
   let el = document.getElementById("topbar");
   if (!el){
     el = document.createElement("header"); el.id = "topbar"; el.className = "topbar";
     document.body.prepend(el);
   }
-  const d = Math.min(100, dailyXP()/S.goal*100);
   el.innerHTML = `<div class="in">
-      <a class="brand" href="index.html">🚀<span class="full"> Fluent Gamal</span></a>
+      <a class="brand" href="index.html" aria-label="Fluent Gamal — الرئيسية"><span class="logo">${ic("graduation-cap")}</span><span>Fluent Gamal</span></a>
       <div class="stats">
-        <span class="pill" title="أيام ورا بعض">🔥 ${streakNow()}</span>
-        <span class="pill xp" id="xpPill" title="نقطك">⭐ ${S.xp}</span>
+        <span class="stat" title="أيام ورا بعض">${ic("flame","t-reward")}<b>${streakNow()}</b></span>
+        <span class="stat" id="xpPill" title="نقطك">${ic("star","t-reward fill")}<b>${S.xp}</b></span>
         <button class="me" id="meBtn" aria-label="حسابك والإعدادات" aria-haspopup="dialog">${meIcon()}</button>
-      </div></div>
-    <div class="daily" title="هدف النهارده: ${S.goal} نقطة"><div style="width:${d}%"></div></div>`;
+      </div></div>`;
   el.querySelector("#meBtn").onclick = openMenu;
-  if (bump){ const p = document.getElementById("xpPill"); p.classList.add("bump"); setTimeout(()=>p.classList.remove("bump"),220); }
+  if (bump){ const p = document.getElementById("xpPill"); p.classList.add("bump"); setTimeout(()=>p.classList.remove("bump"),250); }
   syncHeader();
+}
+
+/** Bottom tab bar for browse pages: the 3 places people go every day, in thumb reach. */
+function renderTabs(active){
+  let el = document.getElementById("tabbar");
+  if (!el){ el = document.createElement("nav"); el.id = "tabbar"; el.className = "tabbar"; el.setAttribute("aria-label","التنقل"); document.body.append(el); }
+  const due = srsDue().length;
+  const T = [["home","index.html","house","الرئيسية"],["gym","grammar.html","dumbbell","القواعد"],["review","review.html","layers","المراجعة"]];
+  el.innerHTML = `<div class="in">${T.map(([k,h,i,n])=>`<a href="${h}" class="${k===active?"on":""}" ${k===active?'aria-current="page"':""}>
+    <span class="ti">${ic(i)}${k==="review" && due ? `<span class="badge">${due > 99 ? "99+" : due}</span>` : ""}</span><span>${n}</span></a>`).join("")}</div>`;
+  syncNav();
 }
 
 // ===== account + settings menu: everything used rarely lives here, not on the screen =====
@@ -86,26 +115,29 @@ function meIcon(){
   const u = CL().user;
   if (u && u.photoURL) return `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`;
   if (u) return `<span>${esc((u.displayName || u.email || "?").trim()[0].toUpperCase())}</span>`;
-  return `<span aria-hidden="true">👤</span>`;
+  return ic("user");
 }
 function openMenu(){
   closeMenu();
   const C = CL(), u = C.user, lv = levelInfo();
   const bg = document.createElement("div"); bg.className = "menu-bg"; bg.id = "menuBg"; bg.onclick = closeMenu;
   const m = document.createElement("div"); m.className = "menu"; m.id = "menu"; m.setAttribute("role","dialog"); m.setAttribute("aria-label","حسابك والإعدادات");
-  const sync = C.error ? "⚠️ المزامنة واقفة، هنجرّب تاني لوحدنا" : C.lastSync ? "☁️ اتحفظ " + C.lastSync.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}) : "☁️ تقدمك محفوظ على حسابك";
+  const sync = C.error ? "المزامنة واقفة، هنجرّب تاني لوحدنا" : C.lastSync ? "اتحفظ " + C.lastSync.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}) : "تقدمك محفوظ على حسابك";
+  const pct = lv.next ? Math.round((S.xp - lv.base) / (lv.next - lv.base) * 100) : 100;
   m.innerHTML = `
     ${C.enabled ? (u
-      ? `<div class="m-acct"><span class="me big">${meIcon()}</span><div><b>${esc(u.displayName || "")}</b><div class="hint">${esc(u.email || "")}</div><div class="hint">${sync}</div></div></div>`
-      : `<div class="m-acct guest"><div><b>☁️ تقدمك على الجهاز ده بس</b><div class="hint">سجّل عشان ماتضيعش نقطك، وتكمّل من أي جهاز.</div></div>
+      ? `<div class="m-acct"><span class="me big">${meIcon()}</span><div class="m-who"><b>${esc(u.displayName || "")}</b><div class="hint">${esc(u.email || "")}</div>
+           <div class="hint ${C.error ? "t-bad" : ""}">${ic(C.error ? "triangle-alert" : "cloud")} ${sync}</div></div></div>`
+      : `<div class="m-acct guest"><div class="m-title">${ic("cloud")} تقدمك على الجهاز ده بس</div><div class="hint">سجّل عشان ماتضيعش نقطك، وتكمّل من أي جهاز.</div>
          <button class="primary wide" data-m="in">الدخول بحساب Google</button></div>`) : ""}
-    <div class="m-row"><span>المستوى</span><b>${lv.name}</b></div>
-    <div class="m-row hint" style="margin-top:-6px">${lv.next ? `فاضل ${lv.next - S.xp} نقطة للمستوى الجاي` : "وصلت لآخر مستوى 🐉"}</div>
-    <div class="m-sec">🎯 هدف كل يوم</div>
-    <div class="seg">${[[30,"خفيف"],[50,"عادي"],[100,"جامد"],[200,"وحش"]].map(([g,n])=>`<button data-g="${g}" class="${S.goal===g?"on":""}">${g}<small>${n}</small></button>`).join("")}</div>
-    <label class="m-row switch"><span>🔊 أصوات الصح والغلط</span><input type="checkbox" data-m="snd" ${S.sound===false?"":"checked"}></label>
-    ${u ? "" : `<div class="m-sec">نسخة احتياطية</div><div class="m-links"><button class="linkish" data-m="exp">💾 انسخ تقدمك</button><button class="linkish" data-m="imp">📥 رجّع نسخة</button></div>`}
-    ${u ? `<button class="linkish danger" data-m="out">خروج من الحساب</button>` : ""}`;
+    <div class="m-block"><div class="m-row"><span class="hint">المستوى</span><b>${lv.name}</b></div>
+      <div class="bar"><div style="width:${pct}%"></div></div>
+      <div class="hint">${lv.next ? `فاضل ${lv.next - S.xp} نقطة للمستوى الجاي` : "وصلت لآخر مستوى"}</div></div>
+    <div class="m-block"><div class="m-title">${ic("target")} هدف كل يوم</div>
+      <div class="seg" role="radiogroup" aria-label="هدف كل يوم">${[[30,"خفيف"],[50,"عادي"],[100,"جامد"],[200,"وحش"]].map(([g,n])=>`<button role="radio" aria-checked="${S.goal===g}" data-g="${g}" class="${S.goal===g?"on":""}">${g}<small>${n}</small></button>`).join("")}</div></div>
+    <label class="m-row switch"><span class="m-title">${ic("volume-2")} أصوات الصح والغلط</span><input type="checkbox" role="switch" data-m="snd" ${S.sound===false?"":"checked"}></label>
+    ${u ? "" : `<div class="m-block"><div class="m-title">نسخة احتياطية</div><div class="m-links"><button class="txt" data-m="exp">${ic("download")} انسخ تقدمك</button><button class="txt" data-m="imp">${ic("upload")} رجّع نسخة</button></div></div>`}
+    ${u ? `<button class="txt danger" data-m="out">${ic("log-out")} خروج من الحساب</button>` : ""}`;
   document.body.append(bg, m);
   const mb = document.getElementById("meBtn");                 // anchor under the button (wide screens)
   if (mb){ const r = mb.getBoundingClientRect(); m.style.left = Math.max(10, Math.min(r.left, innerWidth - m.offsetWidth - 10)) + "px"; }
@@ -114,10 +146,11 @@ function openMenu(){
   on("out", ()=>{ closeMenu(); C.signOut(); });
   m.querySelector('[data-m="snd"]').onchange = e=>{ S.sound = e.target.checked; saveS(); if (S.sound) sfx("ok"); };
   m.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ S.goal = +b.dataset.g; saveS(); renderTop(); openMenu(); document.dispatchEvent(new Event("progress-synced")); });
-  on("exp", e=>{ navigator.clipboard.writeText(btoa(unescape(encodeURIComponent(JSON.stringify(S))))); e.target.textContent = "✅ اتنسخت، احفظها في مكان"; });
+  on("exp", e=>{ navigator.clipboard.writeText(btoa(unescape(encodeURIComponent(JSON.stringify(S))))); e.currentTarget.innerHTML = ic("check") + " اتنسخت، احفظها في مكان"; });
   on("imp", ()=>{ const t = prompt("الصق النسخة الاحتياطية هنا:"); if (!t) return;
     try{ localStorage.setItem(KEY, decodeURIComponent(escape(atob(t.trim())))); location.reload(); }catch(e){ alert("النسخة دي مش سليمة"); } });
   document.addEventListener("keydown", menuEsc);
+  (m.querySelector("button,input") || m).focus();
 }
 function menuEsc(e){ if (e.key === "Escape") closeMenu(); }
 function closeMenu(){ ["menu","menuBg"].forEach(id=>{ const x = document.getElementById(id); if (x) x.remove(); }); document.removeEventListener("keydown", menuEsc); }
@@ -127,8 +160,8 @@ document.addEventListener("cloud-change", ()=>{ if (document.getElementById("top
 function nudgeHTML(){
   const C = CL();
   if (!C.enabled || C.user || S.xp < 30 || (S.nudgeOff && S.nudgeOff > localDate())) return "";
-  return `<div class="nudge"><div>☁️ عندك <b>${S.xp}</b> نقطة على الجهاز ده بس. <button class="linkish" data-nudge="in">احفظها على حسابك</button></div>
-    <button class="x" data-nudge="x" aria-label="مش دلوقتي">✕</button></div>`;
+  return `<div class="nudge">${ic("cloud")}<div>عندك <b>${S.xp}</b> نقطة على الجهاز ده بس. <button class="txt" data-nudge="in">احفظها على حسابك</button></div>
+    <button class="icon-btn sm" data-nudge="x" aria-label="مش دلوقتي">${ic("x")}</button></div>`;
 }
 function wireNudge(box, redraw){
   const i = box.querySelector('[data-nudge="in"]'), x = box.querySelector('[data-nudge="x"]');
@@ -136,12 +169,12 @@ function wireNudge(box, redraw){
   if (x) x.onclick = ()=>{ S.nudgeOff = addDays(7); saveS(); redraw(); };
 }
 function syncHeader(){
-  const el = document.getElementById("topbar"); if (el) document.documentElement.style.setProperty("--hdr", el.offsetHeight + "px");
+  const el = document.getElementById("topbar") || document.getElementById("focusbar"); if (el) document.documentElement.style.setProperty("--hdr", el.offsetHeight + "px");
   syncNav();
 }
 // real height of the fixed bottom bar (incl. safe-area padding) → sheet sits exactly on it, content never hides under it
 function syncNav(){
-  const b = document.querySelector(".navbar,.review-btns");
+  const b = document.querySelector(".navbar,.review-btns,.tabbar");
   if (b && !document.body.classList.contains("typing")) document.documentElement.style.setProperty("--navh", b.offsetHeight + "px");
 }
 addEventListener("resize", syncHeader); addEventListener("load", syncHeader);
@@ -151,10 +184,12 @@ document.addEventListener("focusout", e=>{ if (e.target.matches("textarea,input"
 
 // ===== toast: short feedback that is always visible, wherever the user scrolled =====
 let TOAST_T = null;
+/** kind: ok | bad | xp (xp shows a star). text is plain text. */
 function toast(text, kind = "ok"){
   let t = document.getElementById("toast");
-  if (!t){ t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.append(t); }
-  t.textContent = text; t.className = "toast show " + kind;
+  if (!t){ t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role","status"); document.body.append(t); }
+  const icn = kind === "bad" ? ic("circle-x") : kind === "xp" ? ic("star","fill") : ic("circle-check");
+  t.innerHTML = icn + `<span>${esc(text)}</span>`; t.className = "toast show " + kind;
   if (kind === "bad") sfx("bad");
   clearTimeout(TOAST_T); TOAST_T = setTimeout(()=>t.className = "toast " + kind, 1400);
 }
@@ -171,21 +206,22 @@ function sfx(k){
       g.gain.setValueAtTime(.07,t); g.gain.exponentialRampToValueAtTime(.001,t+.18); o.start(t); o.stop(t+.2); });
   }catch(e){}
 }
-function confetti(n = 26){
-  const em = ["🎉","⭐","✨","🔥","💥","🪄"];
-  for (let i=0;i<n;i++){ const s=document.createElement("span"); s.className="conf"; s.textContent=em[i%em.length];
-    s.style.left = Math.random()*96+"vw"; s.style.animationDelay = Math.random()*.35+"s"; s.style.fontSize = 16+Math.random()*16+"px";
-    document.body.append(s); setTimeout(()=>s.remove(), 2000); }
+function confetti(n = 34){
+  const cs = ["#7C5CFF","#F5B942","#2FBF71","#4FC3F7","#FF7AB6"];
+  for (let i=0;i<n;i++){ const p=document.createElement("i"); p.className="conf";
+    p.style.left = Math.random()*98+"vw"; p.style.background = cs[i%cs.length];
+    p.style.animationDelay = Math.random()*.3+"s"; p.style.width = 6+Math.random()*6+"px"; p.style.height = 10+Math.random()*8+"px";
+    p.style.setProperty("--r", (Math.random()*720-360)+"deg");
+    document.body.append(p); setTimeout(()=>p.remove(), 2200); }
 }
-
 
 // ===== bottom sheet: word meaning shown right where the user is reading =====
 function sheetEl(){
   let s = document.getElementById("sheet");
   if (s) return s;
   s = document.createElement("div"); s.id = "sheet"; s.className = "sheet";
-  s.innerHTML = `<div class="in"><div class="top"><button class="say-btn" aria-label="اسمع">🔊</button>
-    <div class="word"></div><button class="x" aria-label="اقفل">✕</button></div>
+  s.innerHTML = `<div class="in"><div class="top"><button class="icon-btn say-btn" aria-label="اسمع">${ic("volume-2")}</button>
+    <div class="word"></div><button class="icon-btn x" aria-label="اقفل">${ic("x")}</button></div>
     <div class="mean"></div><div class="ex"></div></div>`;
   document.body.append(s);
   s.querySelector(".x").onclick = closeSheet;
@@ -259,7 +295,7 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     rec.lang = lang; rec.continuous = continuous; rec.interimResults = true;
     const base = target && target.value ? target.value.trim()+" " : "";
     let fin = "";
-    const label = btn.textContent;
+    const label = btn.innerHTML;
     rec.onresult = e=>{
       let tmp = "";
       for (let i = e.resultIndex; i < e.results.length; i++){
@@ -269,11 +305,11 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
       if (target) target.value = base + fin + tmp;
       if (note && !target) note.textContent = (fin+tmp).trim();
     };
-    rec.onstart = ()=>{ btn.classList.add("on"); btn.textContent = "⏹️ وقّف"; if (note && target) note.textContent = "بسمعك…"; };
+    rec.onstart = ()=>{ btn.classList.add("on"); btn.innerHTML = ic("square","fill") + " وقّف"; if (note && target) note.textContent = "بسمعك…"; };
     rec.onerror = e=>{ if (note) note.textContent = e.error==="not-allowed" ? "اسمح للمتصفح يستخدم المايك (علامة القفل جنب اللينك)." :
                          e.error==="no-speech" ? "مسمعتش حاجة، جرّب تاني." : "مشكلة في المايك: "+e.error; };
     rec.onend = ()=>{
-      btn.classList.remove("on"); btn.textContent = label; rec = null; ACTIVE_REC = null;
+      btn.classList.remove("on"); btn.innerHTML = label; rec = null; ACTIVE_REC = null;
       if (target){ target.value = (base+fin).trim(); target.dispatchEvent(new Event("input")); if (note && note.textContent==="بسمعك…") note.textContent=""; }
       if (onFinal) onFinal(fin.trim());
     };
@@ -306,7 +342,7 @@ function srsAnswer(key, known){
   saveS();
 }
 
-function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function esc(s){ return String(s).replace(EMOJI,"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function shuffle(a){ return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]); }
 function trackOf(id){ return TRACKS.find(t=>t.id===id.split("-")[0]); }
 function lessonById(id){ return LESSONS.find(l=>l.id===id); }
