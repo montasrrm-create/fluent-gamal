@@ -130,7 +130,9 @@ export async function handleCheck(request, env, opts = {}) {
   if (i.mode === "translate" && i.ref && loose(i.answer) === loose(i.ref))
     return json({ status: "correct", fixed: "", note: "ترجمة مظبوطة بالظبط، برافو عليك." , src: "exact" });
 
-  const cache = opts.cache !== undefined ? opts.cache : (globalThis.caches && globalThis.caches.default) || null;
+  // dev previews only: {"model":"@cf/..."} in the body tries that model first, uncached (for comparing models)
+  const trial = /^dev\./.test(new URL(request.url).hostname) && typeof body.model === "string" && /^@cf\/[\w.\/-]+$/.test(body.model) ? body.model : null;
+  const cache = trial ? null : opts.cache !== undefined ? opts.cache : (globalThis.caches && globalThis.caches.default) || null;
   const key = await cacheUrl(new URL(request.url).origin, i);
   if (cache) {
     const hit = await cache.match(key).catch(() => null);
@@ -138,8 +140,6 @@ export async function handleCheck(request, env, opts = {}) {
   }
   if (!env.AI) return json({ error: "ai_unavailable" }, 503);
 
-  // dev previews only: {"model":"@cf/..."} in the body tries that model first (for comparing models)
-  const trial = /^dev\./.test(new URL(request.url).hostname) && typeof body.model === "string" && /^@cf\/[\w.\/-]+$/.test(body.model) ? body.model : null;
   const models = [...new Set([trial, env.CHECK_MODEL, ...MODELS].filter(Boolean))];
   for (const model of models) {
     let r = null;
