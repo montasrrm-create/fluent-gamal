@@ -1,0 +1,134 @@
+// AI feedback for /api/check (Workers AI, free tier): the learner's Arabic → English translation, or their
+// written answer to the lesson mission. Returns a SHORT verdict the lesson shows under the answer:
+//   { status: "correct" | "close" | "wrong", fixed: "corrected English" | "", note: "one or two Arabic lines" }
+// Answers are cached per exact input, so the same answer never costs the daily AI quota twice.
+export const CHECK_VERSION = "v1";
+// First model that answers wins; CHECK_MODEL (env) goes first when set.
+export const MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/google/gemma-3-12b-it", "@cf/meta/llama-3.1-8b-instruct-fast"];
+export const LIMITS = { answer: 700, ar: 300, ref: 300, q: 400, hint: 300, fixed: 700, note: 260 };
+const STATUS = ["correct", "close", "wrong"];
+const MONTH = 2592000;
+
+const clean = s => String(s ?? "").replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").replace(/[ \t]+/g, " ").trim();
+const ARABIC = /[؀-ۿ]/;
+const LATIN = /[A-Za-z]/;
+// loose compare for the free shortcut: same words, ignoring case / punctuation / contractions
+export const loose = s => clean(s).toLowerCase().replace(/[’‘`´]/g, "'")
+  .replace(/\b(i'm|you're|we're|they're|he's|she's|it's|that's|don't|doesn't|didn't|can't|won't|isn't|aren't)\b/g, m => ({
+    "i'm": "i am", "you're": "you are", "we're": "we are", "they're": "they are", "he's": "he is", "she's": "she is", "it's": "it is",
+    "that's": "that is", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot", "won't": "will not",
+    "isn't": "is not", "aren't": "are not" }[m]))
+  .replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+
+/** Returns {input} or {error, status}. */
+export function validate(body) {
+  if (!body || typeof body !== "object") return { error: "bad_request", status: 400 };
+  const mode = body.mode;
+  if (mode !== "translate" && mode !== "mission") return { error: "bad_mode", status: 400 };
+  const i = { mode, answer: clean(body.answer), lvl: /^(A1|A2|B1|B2)\+?$/.test(body.lvl || "") ? body.lvl : "B1" };
+  if (!i.answer) return { error: "empty", status: 400 };
+  if (i.answer.length > LIMITS.answer) return { error: "too_long", status: 413 };
+  if (!LATIN.test(i.answer)) return { error: "not_english", status: 422 };
+  if (mode === "translate") {
+    i.ar = clean(body.ar); i.ref = clean(body.ref);
+    if (!i.ar || !ARABIC.test(i.ar) || i.ar.length > LIMITS.ar) return { error: "bad_ar", status: 400 };
+    if (i.ref.length > LIMITS.ref) return { error: "bad_ref", status: 400 };
+  } else {
+    i.q = clean(body.q); i.hint = clean(body.hint);
+    if (!i.q || i.q.length > LIMITS.q || i.hint.length > LIMITS.hint) return { error: "bad_q", status: 400 };
+  }
+  return { input: i };
+}
+
+const SYS = `You are a warm, sharp English teacher for Egyptian Arabic speakers. You reply ONLY with one JSON object:
+{"status":"correct|close|wrong","fixed":"...","note":"..."}
+- "note": Egyptian colloquial Arabic (عامية مصرية), friendly, at most 2 short sentences (max 30 words). English words inside it stay in English. No emoji.
+- "fixed": English only. Never explain in it.`;
+
+export function messages(i) {
+  if (i.mode === "translate") return [
+    { role: "system", content: SYS + `
+Task: the learner translated an Arabic sentence into English.
+- "correct": the meaning is right and the English is natural and grammatical (ANY good wording counts, not only the reference; ignore capitals and final punctuation).
+- "close": meaning right but a grammar/word mistake, or meaning slightly off.
+- "wrong": meaning wrong or mostly not translated.
+- "fixed": "" when correct; otherwise the learner's sentence with the smallest corrections (keep their wording when possible).
+- "note": when correct, a short specific praise; otherwise name the main mistake and why, simply.` },
+    { role: "user", content: `Arabic: ${i.ar}\nReference translation (one possible answer): ${i.ref || "-"}\nLearner (CEFR ${i.lvl}): ${i.answer}` },
+  ];
+  return [
+    { role: "system", content: SYS + `
+Task: the learner wrote a short answer to a speaking/writing task in an English lesson. Judge the ENGLISH and whether it answers the task.
+- "correct": answers the task with no real mistakes. "close": answers it with some mistakes. "wrong": off-task or hard to understand.
+- "fixed": "" when correct; otherwise the learner's whole text with minimal corrections (keep their ideas, words and length; do not add new content).
+- "note": one specific praise of what they did well, then the single most useful improvement (grammar point, a better word, or what the task still needs).` },
+    { role: "user", content: `Task: ${i.q}${i.hint ? `\nTask hint (Arabic): ${i.hint}` : ""}\nLearner (CEFR ${i.lvl}):\n${i.answer}` },
+  ];
+}
+
+// models answer {response: string | object}; take the first {...} and keep only what we show
+export function parseReply(out) {
+  let r = out && typeof out === "object" && "response" in out ? out.response : out;
+  if (typeof r === "string") {
+    const m = r.replace(/```(?:json)?/g, "").match(/\{[\s\S]*\}/);
+    if (!m) return null;
+    try { r = JSON.parse(m[0]); } catch { return null; }
+  }
+  if (!r || typeof r !== "object") return null;
+  const status = STATUS.includes(String(r.status).toLowerCase()) ? String(r.status).toLowerCase() : null;
+  const note = clean(r.note).slice(0, LIMITS.note);
+  if (!status || !note) return null;
+  let fixed = clean(r.fixed).slice(0, LIMITS.fixed);
+  if (status === "correct" || ARABIC.test(fixed)) fixed = "";
+  return { status, fixed, note: note.replace(/\p{Extended_Pictographic}/gu, "").trim() };
+}
+
+export async function cacheUrl(origin, i) {
+  const data = new TextEncoder().encode(JSON.stringify([CHECK_VERSION, i.mode, i.lvl, i.ar || "", i.ref || "", i.q || "", i.hint || "", i.answer]));
+  const hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", data))].map(b => b.toString(16).padStart(2, "0")).join("");
+  return `${origin}/api/check/__cache/${CHECK_VERSION}/${hex}`;
+}
+
+const json = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: {
+  "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra } });
+
+/**
+ * POST /api/check  {mode:"translate", ar, ref, answer, lvl} | {mode:"mission", q, hint, answer, lvl}
+ * opts: { cache (Cache API object, default caches.default), waitUntil }
+ * Any non-200 tells the client to show its offline fallback (the reference answer / "try later").
+ */
+export async function handleCheck(request, env, opts = {}) {
+  if (request.headers.get("sec-fetch-site") === "cross-site") return json({ error: "forbidden" }, 403);
+  let body;
+  try { const t = await request.text(); if (t.length > 4000) return json({ error: "too_long" }, 413); body = JSON.parse(t); }
+  catch { return json({ error: "bad_json" }, 400); }
+  const v = validate(body);
+  if (v.error) return json({ error: v.error }, v.status);
+  const i = v.input;
+
+  // free shortcut: the reference itself, word for word
+  if (i.mode === "translate" && i.ref && loose(i.answer) === loose(i.ref))
+    return json({ status: "correct", fixed: "", note: "ترجمة مظبوطة بالظبط، برافو عليك." , src: "exact" });
+
+  const cache = opts.cache !== undefined ? opts.cache : (globalThis.caches && globalThis.caches.default) || null;
+  const key = await cacheUrl(new URL(request.url).origin, i);
+  if (cache) {
+    const hit = await cache.match(key).catch(() => null);
+    if (hit) { const o = await hit.json().catch(() => null); if (o) return json({ ...o, src: "cache" }); }
+  }
+  if (!env.AI) return json({ error: "ai_unavailable" }, 503);
+
+  const models = [...new Set([env.CHECK_MODEL, ...MODELS].filter(Boolean))];
+  for (const model of models) {
+    let r = null;
+    try { r = parseReply(await env.AI.run(model, { messages: messages(i), max_tokens: 400, temperature: 0.2 })); }
+    catch (e) { r = null; }
+    if (!r) continue;
+    if (cache) {
+      const p = cache.put(key, new Response(JSON.stringify(r), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${MONTH}` } })).catch(() => {});
+      if (opts.waitUntil) opts.waitUntil(p);
+    }
+    return json({ ...r, src: "ai" });
+  }
+  return json({ error: "ai_failed" }, 502);
+}

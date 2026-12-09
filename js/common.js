@@ -128,7 +128,7 @@ function renderTop(bump){
     document.body.prepend(el);
   }
   el.innerHTML = `<div class="in">
-      <a class="brand" href="index.html" aria-label="FluentVibes — الرئيسية"><span class="logo"><img src="icons/icon-192.png" alt=""></span><span>FluentVibes</span></a>
+      <a class="brand" href="index.html" aria-label="FluentVibes — الرئيسية"><span class="logo"><img src="icons/fv-192.png" alt=""></span><span>FluentVibes</span></a>
       <div class="stats">
         <span class="stat" title="أيام ورا بعض" aria-label="${streakNow()} يوم ورا بعض">${ic("flame","t-reward")}<b>${streakNow()}</b></span>
         <span class="stat" id="xpPill" title="نقطك" aria-label="${S.xp} نقطة">${ic("star","t-reward fill")}<b>${S.xp}</b></span>

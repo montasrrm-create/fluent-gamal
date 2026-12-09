@@ -1,5 +1,5 @@
 // FluentVibes service worker: offline shell + daily reminder notifications (FCM data messages).
-const CACHE = "fv-v3";
+const CACHE = "fv-v4";
 const SHELL = ["/", "/index.html", "/lesson.html", "/grammar.html", "/review.html", "/profile.html", "/start.html", "/topics.html", "/manifest.webmanifest"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
@@ -24,7 +24,7 @@ self.addEventListener("push", e => {
   if (!d.title) return;
   e.waitUntil(self.registration.showNotification(d.title, {
     body: d.body || "", dir: "rtl", lang: "ar", tag: d.tag || "daily", renotify: true,
-    icon: "/icons/icon-192.png", badge: "/icons/badge-96.png", data: { link: d.link || "/" },
+    icon: "/icons/fv-192.png", badge: "/icons/badge-96.png", data: { link: d.link || "/" },
   }));
 });
 self.addEventListener("notificationclick", e => {

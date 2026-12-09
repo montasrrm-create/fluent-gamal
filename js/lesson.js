@@ -69,6 +69,16 @@
     steps.push({el:s, name:"القصة"});
   }
 
+  // --- skill: what the story teaches beyond English (business sense, character analysis, persuasion…) ---
+  if (L.skill){
+    const s = document.createElement("section"), K = L.skill;
+    s.innerHTML = `${steps.length?"":head}<div class="eyebrow">${ic("sparkles")}<span>مهارة الدرس</span><span class="dot">·</span><span>${esc(K.name)}</span></div><h2>${arT(K.title)}</h2>
+      <div class="card skill">${rich(K.html)}</div>
+      ${(K.terms||[]).length ? `<div class="card terms"><div class="hint">مصطلحات المهارة بالإنجليزي</div>${K.terms.map(t=>`<button class="term" data-say="${esc(t[0])}">${ic("volume-2")}<span class="en">${esc(t[0])}</span><span class="muted">${esc(t[1])}</span></button>`).join("")}</div>` : ""}`;
+    s.querySelectorAll("[data-say]").forEach(e=>e.onclick=()=>speak(e.dataset.say,.85));
+    steps.push({el:s, name:"المهارة"});
+  }
+
   // --- grammar note ---
   if (L.note){
     const s = document.createElement("section");
@@ -207,6 +217,39 @@
     steps.push({el:s, name:"رتّب"});
   }
 
+  // --- translate: Arabic → English typed by the learner, checked by AI (/api/check); any correct wording counts ---
+  if (L.translate && L.translate.length){
+    const s = document.createElement("section");
+    s.innerHTML = `<div class="eyebrow">${ic("languages")}<span>ترجمة</span></div><h2>ترجم للإنجليزي</h2><p class="muted">اكتب الجملة بالإنجليزي بطريقتك، والـ AI هيصحّحهالك. أي ترجمة صح بتتحسب.</p>`;
+    L.translate.forEach((t,i)=>{
+      const c = document.createElement("div"); c.className = "card";
+      c.innerHTML = `<div class="q ar-q">${arT(t.ar)}</div>
+        <textarea class="en short" rows="2" dir="ltr" placeholder="اكتب الترجمة هنا…" aria-label="ترجمتك" autocapitalize="sentences" spellcheck="false"></textarea>
+        <div class="act-row"><button class="secondary" data-check>${ic("wand-sparkles")}<span>صحّح</span></button><button class="mini-btn mic" aria-label="اتكلم">${ic("mic")}</button></div>
+        <div class="hint" data-n></div><div class="aifb" aria-live="polite"></div>`;
+      const ta = c.querySelector("textarea"), btn = c.querySelector("[data-check]"), out = c.querySelector(".aifb");
+      micButton({btn:c.querySelector(".mic"), note:c.querySelector("[data-n]"), target:ta});
+      let tries = 0, scored = false;
+      btn.onclick = async ()=>{
+        const answer = ta.value.trim();
+        if (answer.split(/\s+/).length < 2){ toast("اكتب الجملة كلها الأول", "info"); ta.focus(); return; }
+        tries++; busy(btn, true);
+        const r = await aiCheck({mode:"translate", ar:t.ar, ref:t.en, answer, lvl:L.lvl||L.level});
+        busy(btn, false);
+        out.innerHTML = aiFeedback(r, {ref:t.en, answer});
+        wireSay(out);
+        const st = r && r.status;
+        if (!scored){ scored = true; xp(st==="correct" ? (tries===1?15:8) : st==="close" ? 8 : 4, st==="correct" ? "ترجمة مظبوطة" : ""); }
+        if (st && st!=="correct" && tries===1) mistake(`L:${L.id}:t:${i}`, {t:"order", en:t.en, ar:t.ar, src:L.ar});
+        if (st==="correct") sfx("ok"); else if (st) sfx("bad");
+        c.classList.add("solved"); btn.innerHTML = `${ic("rotate-ccw")}<span>صحّح تاني</span>`;
+        checkAll(s, pulseNext);
+      };
+      s.append(c);
+    });
+    steps.push({el:s, name:"ترجم"});
+  }
+
   // --- shadowing (speaking) ---
   if (L.shadow && L.shadow.length){
     const s = document.createElement("section");
@@ -233,21 +276,30 @@
     steps.push({el:s, name:"كلام"});
   }
 
-  // --- mission ---
+  // --- mission: open writing/speaking task + AI feedback (/api/check) ---
   if (L.mission){
     const s = document.createElement("section");
-    s.innerHTML = `<div class="eyebrow">المهمة</div><h2 class="en">${esc(L.mission[0])}</h2><div class="card">
-      <p class="hint">${arT(L.mission[1]||"")}</p><textarea class="en" placeholder="اتكلم أو اكتب…" aria-label="إجابتك"></textarea>
-      <div class="act-row"><button class="secondary mic">${ic("mic")}<span>اتكلم</span></button><button class="secondary" data-copy>${ic("copy")}<span>انسخ</span></button></div>
-      <div class="hint" data-n></div>
-      <p class="hint">إجابتك بتتحفظ لوحدها. لو عايز تصحيح: انسخها وابعتها لـ ChatGPT أو Claude. (التصحيح جوه المنصة جاي قريب)</p></div>`;
-    const ta=s.querySelector("textarea");
+    s.innerHTML = `<div class="eyebrow">${ic("target")}<span>المهمة</span></div><h2 class="en">${esc(L.mission[0])}</h2><div class="card">
+      ${L.mission[1] ? `<p class="hint">${arT(L.mission[1])}</p>` : ""}<textarea class="en" dir="ltr" placeholder="اتكلم أو اكتب…" aria-label="إجابتك" autocapitalize="sentences"></textarea>
+      <div class="act-row"><button class="secondary" data-check>${ic("wand-sparkles")}<span>صحّحلي بالـ AI</span></button><button class="mini-btn mic" aria-label="اتكلم">${ic("mic")}<span>اتكلم</span></button></div>
+      <div class="hint" data-n></div><div class="aifb" aria-live="polite"></div>
+      <p class="hint small-note">إجابتك بتتحفظ لوحدها.</p></div>`;
+    const ta=s.querySelector("textarea"), btn=s.querySelector("[data-check]"), out=s.querySelector(".aifb");
     ta.value = S.missions[L.id] || "";
     ta.oninput=()=>{ S.missions[L.id]=ta.value; saveS(); };
     micButton({btn:s.querySelector(".mic"), note:s.querySelector("[data-n]"), target:ta});
-    s.querySelector("[data-copy]").onclick=(e)=>{
-      navigator.clipboard.writeText(`صحّح المهمة دي (${L.id} — ${L.ar}):\nQ: ${L.mission[0]}\nA: ${ta.value}`);
-      e.currentTarget.innerHTML = ic("check")+"<span>اتنسخت</span>"; toast("اتنسخت");
+    let scored = false;
+    btn.onclick = async ()=>{
+      const answer = ta.value.trim();
+      if (answer.split(/\s+/).length < 5){ toast("اكتب جملتين على الأقل، وبعدين صحّح", "info"); ta.focus(); return; }
+      busy(btn, true);
+      const r = await aiCheck({mode:"mission", q:L.mission[0], hint:L.mission[1]||"", answer, lvl:L.lvl||L.level});
+      busy(btn, false);
+      out.innerHTML = aiFeedback(r, {answer});
+      wireSay(out);
+      if (r && r.status && !scored){ scored = true; xp(r.status==="correct" ? 20 : r.status==="close" ? 15 : 5, "المهمة"); }
+      btn.innerHTML = `${ic("rotate-ccw")}<span>عدّلت؟ صحّح تاني</span>`;
+      setTimeout(()=>out.scrollIntoView({behavior:"smooth", block:"nearest"}), 80);
     };
     steps.push({el:s, name:"المهمة"});
   }
@@ -283,6 +335,29 @@
   }});
 
   // --- helpers ---
+  async function aiCheck(body){
+    if (!navigator.onLine) return {error:"offline"};
+    const ac = new AbortController(), tm = setTimeout(()=>ac.abort(), 25000);
+    try {
+      const r = await fetch("/api/check", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body), signal:ac.signal});
+      const j = await r.json().catch(()=>({}));
+      return r.ok ? j : {error: j.error || "http_"+r.status};
+    } catch(e){ return {error:"network"}; } finally { clearTimeout(tm); }
+  }
+  // feedback box: verdict + short Arabic note + corrected English; offline/quota → show the reference instead
+  function aiFeedback(r, {ref, answer}){
+    const sayRow = (label, en)=>`<div class="fixrow"><span class="hint">${label}</span><button class="say-line" data-say="${esc(en)}">${ic("volume-2")}<span class="en">${esc(en)}</span></button></div>`;
+    if (!r || r.error || !r.status){
+      const msg = r && r.error==="offline" ? "إنت مش متصل بالنت، فالتصحيح مش متاح دلوقتي." : r && r.error==="not_english" ? "اكتب الإجابة بالإنجليزي عشان نقدر نصحّحها." : "التصحيح بالـ AI مش متاح دلوقتي، جرّب كمان شوية.";
+      return `<div class="aibox neutral"><div class="aihead">${ic("info")}<span>${msg}</span></div>${ref ? sayRow("قارن بالترجمة دي:", ref) : ""}</div>`;
+    }
+    const head = {correct:[ "circle-check", "صح", "ok"], close:["triangle-alert","قريب جدًا","close"], wrong:["circle-x","محتاجة تتظبط","bad"]}[r.status];
+    const alt = ref && r.status!=="correct" ? sayRow("ترجمة تانية صح:", ref) : ref && r.status==="correct" && answer && answer.toLowerCase().replace(/[.!?]$/,"")!==ref.toLowerCase().replace(/[.!?]$/,"") ? sayRow("ممكن تقولها كمان:", ref) : "";
+    return `<div class="aibox ${head[2]}"><div class="aihead">${ic(head[0])}<b>${head[1]}</b></div><p class="ainote">${arT(r.note)}</p>
+      ${r.fixed ? sayRow("التصحيح:", r.fixed) : ""}${alt}</div>`;
+  }
+  function wireSay(el){ el.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say,.9)); }
+  function busy(btn, on){ btn.disabled = on; btn.classList.toggle("loading", on); if (on) btn.innerHTML = `<span class="spin" aria-hidden="true"></span><span>بيصحّح…</span>`; }
   function checkAll(section, cb){ if (![...section.querySelectorAll(".card")].some(c=>!c.classList.contains("solved"))) cb(); }
   function pulseNext(){ const n=document.getElementById("next"); n.classList.remove("pulse"); void n.offsetWidth; n.classList.add("pulse"); }
 

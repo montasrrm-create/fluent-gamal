@@ -31,7 +31,7 @@
   function welcome(){
     view = "welcome"; dotAt = 0; top(null);
     const C = CL();
-    screen(`<div class="onb-hero"><span class="logo xl"><img src="icons/icon-192.png" alt=""></span>
+    screen(`<div class="onb-hero"><span class="logo xl"><img src="icons/fv-192.png" alt=""></span>
         <h1>أهلًا بيك في <bdi>FluentVibes</bdi></h1>
         <p class="muted">إنجليزي من الحاجات اللي بتحبها: حكايات، وبيزنس، وراب، وتكنولوجيا. تمرين صغير كل يوم، ومن غير ملل.</p>
         <ul class="onb-list"><li>${ic("sparkles")}<span>تختار المواضيع اللي تهمّك</span></li><li>${ic("gauge")}<span>اختبار صغير يعرف مستواك</span></li><li>${ic("target")}<span>وبعدها تمرين ورا تمرين على قدّك</span></li></ul></div>

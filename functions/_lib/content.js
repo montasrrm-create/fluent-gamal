@@ -75,7 +75,7 @@ function ctx() {
 }
 
 // ---------- lesson ----------
-const LESSON_KEYS = ["id", "ar", "lvl", "min", "intro", "drill", "words", "story", "note", "gaps", "quiz", "order", "shadow", "mission"];
+const LESSON_KEYS = ["id", "ar", "lvl", "min", "intro", "drill", "words", "story", "note", "gaps", "quiz", "order", "shadow", "mission", "skill", "translate"];
 
 /** @returns {{ok:boolean, errors:string[]}} */
 export function validateLesson(L) {
@@ -173,6 +173,23 @@ export function validateLesson(L) {
     if (!Array.isArray(L.mission) || L.mission.length < 1 || L.mission.length > 2) E.push(`mission: must be ["English task/question", "Arabic hint (optional)"]`);
     else { T.plain("mission[0]", L.mission[0], { max: 300 }); if (L.mission.length === 2) T.plain("mission[1]", L.mission[1], { max: 300 }); }
   }
+  // skill (optional): the non-English takeaway of the lesson (business sense, character analysis, persuasion…)
+  if (L.skill !== undefined && T.obj("skill", L.skill, ["name", "title", "html", "terms"])) {
+    T.plain("skill.name", L.skill.name, { min: 3, max: 40 });
+    T.plain("skill.title", L.skill.title, { min: 3, max: 100 });
+    T.rich("skill.html", L.skill.html, { max: 1400 });
+    if (T.arr("skill.terms", L.skill.terms, { min: 2, max: 5, optional: true })) L.skill.terms.forEach((t, i) => {
+      if (!Array.isArray(t) || t.length !== 2) { E.push(`skill.terms[${i}]: must be ["English term", "Arabic meaning"]`); return; }
+      T.plain(`skill.terms[${i}][0]`, t[0], { max: 60 }); T.plain(`skill.terms[${i}][1]`, t[1], { max: 120 });
+    });
+  }
+  // translate (optional): Arabic → English, the learner types it and AI checks it against the reference
+  if (T.arr("translate", L.translate, { min: 1, max: 4, optional: true })) L.translate.forEach((o, i) => {
+    const p = `translate[${i}]`;
+    if (!T.obj(p, o, ["ar", "en"])) return;
+    if (T.plain(`${p}.ar`, o.ar, { min: 3, max: 200 }) && !ARABIC.test(o.ar)) E.push(`${p}.ar: must be an Arabic (Egyptian) sentence`);
+    T.sentence(`${p}.en`, o.en, 200);
+  });
   return { ok: E.length === 0, errors: E };
 }
 
@@ -290,8 +307,11 @@ Fields (unknown fields are rejected):
 - order (optional, 1–6): [{"en": "English sentence, 3–14 words", "ar": "its Egyptian Arabic translation"}]. The learner sees the Arabic and rebuilds the English (split on spaces). A bare string is rejected.
 - shadow (optional, 1–6): short English sentences to repeat aloud.
 - mission (optional): ["open English speaking/writing task", "Arabic hint"].
+- skill (recommended): {name: plain Arabic skill name ≤40 (e.g. "تحليل الشخصية", "حسّ البيزنس", "الإقناع"), title: plain Arabic ≤100, html: rich Arabic ≤1400 — the real-life skill the story teaches beyond English, 2–4 short paragraphs or a short list, practical and fun, key English terms in <span class="en">, terms (optional, 2–5): [["English term", "Arabic meaning"]]}.
+  The learner must feel they learned something useful AND English. Explain any show/book context in one line; never assume the learner knows it.
+- translate (recommended, 1–4): [{"ar": "Egyptian Arabic sentence", "en": "natural English reference translation"}]. The learner types the English; an AI checks it (any correct wording is accepted) and gives a short correction. Reuse the lesson words and grammar.
 - drill (optional): id of a grammar unit to practise inside the lesson (built-in: ${BUILTIN_GRAMMAR_IDS.join(", ")}; or an uploaded "g-p-..." unit that exists).
-Lesson steps shown to the learner: story → note → words → matching → gaps → quiz → grammar drill → order → shadow → mission → done.
+Lesson steps shown to the learner: story → skill → note → words → matching → gaps → quiz → grammar drill → order → translate → shadow → mission (AI feedback) → done.
 
 ## B) Grammar unit  (tool: upsert_grammar_unit) — also used for TESTS / EXAMS
 id: "g-p-<slug>" e.g. "g-p-mixed-cond". Fields:
