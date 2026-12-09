@@ -2,7 +2,7 @@
 // written answer to the lesson mission. Returns a SHORT verdict the lesson shows under the answer:
 //   { status: "correct" | "close" | "wrong", fixed: "corrected English" | "", note: "one or two Arabic lines" }
 // Answers are cached per exact input, so the same answer never costs the daily AI quota twice.
-export const CHECK_VERSION = "v3";
+export const CHECK_VERSION = "v4";
 // First model that answers wins; CHECK_MODEL (env) goes first when set.
 // Compared on dev 2026-12-10: mistral-small gives the most specific Arabic notes; llama-3.3-70b is the fallback.
 export const MODELS = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fast"];
@@ -44,6 +44,7 @@ export function validate(body) {
 const SYS = `You are a warm, sharp English teacher for Egyptian learners. Reply with ONLY one JSON object, nothing else:
 {"status":"correct|close|wrong","fixed":"...","note":"...","wrong":"...","right":"..."}
 "wrong" / "right": the single most important mistake: "wrong" = the exact words the learner wrote, "right" = the corrected words (English, 1–5 words each). Both "" when there is no mistake. Never put these two forms in the note.
+Any rule you state in the note must explain exactly that wrong → right change and be true. If you are not sure of the rule, say what to change in plain words instead. Do not copy the example notes.
 "note" MUST be written in Egyptian colloquial Arabic, in Arabic script (عامية مصرية), friendly, 1–2 short sentences, at most 30 words.
 Quote English words inside the Arabic as they are. No emoji. Never write the note in English.
 "fixed" is English only, never an explanation.`;
@@ -53,7 +54,7 @@ const EX_T = `Examples of good replies:
 {"status":"correct","fixed":"","note":"ترجمة مظبوطة وطبيعية، واستخدامك لـ turned out في مكانه بالظبط.","wrong":"","right":""}
 {"status":"wrong","fixed":"I'm asking for fifty thousand dollars.","note":"الجملة العربي بتتكلم عن إنك طالب فلوس، مش عن عربية. ركّز في المعنى الأول.","wrong":"","right":""}`;
 const EX_M = `Examples of good replies:
-{"status":"close","fixed":"...the learner's text with small fixes...","note":"البداية قوية وعرّفت نفسك كويس. في المضارع مع he/she/it الفعل بياخد s في الآخر.","wrong":"it remind","right":"it reminds"}
+{"status":"close","fixed":"...the learner's text with small fixes...","note":"البداية قوية وعرّفت نفسك كويس. لما بتوصف حاجة بتحصل دلوقتي مع I لازم am قبل الفعل اللي بـ ing.","wrong":"I asking","right":"I am asking"}
 {"status":"correct","fixed":"","note":"إجابة حلوة ومكتملة، وفيها أرقام واضحة. جرّب المرة الجاية تختم بسؤال للـ Sharks.","wrong":"","right":""}`;
 
 export function messages(i) {
