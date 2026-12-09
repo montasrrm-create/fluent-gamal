@@ -141,11 +141,14 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
       right++; if (first) firstTry++;
       combo++; bestCombo = Math.max(bestCombo, combo);
       st.b[q.i] = Math.min(5, (st.b[q.i]||0) + 1);
+      if (S.mist[`G:${q.u.id}:${q.i}`]) mistakeAnswer(`G:${q.u.id}:${q.i}`, true);   // practising it here counts too
       const mult = combo >= 6 ? 3 : combo >= 3 ? 2 : 1, g = 2*mult; gained += g; addXP(g);
       sfx(combo===3 || combo===6 ? "combo" : "ok");
       if (combo===3 || combo===6) toast(`Combo ×${mult}`, "xp");
     } else {
       combo = 0; st.b[q.i] = 0; sfx("bad");
+      mistake(`G:${q.u.id}:${q.i}`, {t:"mcq", ar: p.ar ? "كمّل الجملة: " + p.ar : "كمّل الجملة", q: clean(p.pre + "___" + p.post),
+        opts: shuffle([p.ans, ...shuffle(p.wrong).slice(0,3)]).map(optLabel), a: optLabel(p.ans), say: p.full, why: p.tip, src: q.u.ar});
       if (!back.has(key)){ back.add(key); queue.splice(Math.min(2, queue.length), 0, q); total++; }
     }
     saveS();

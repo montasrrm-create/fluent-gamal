@@ -11,30 +11,39 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>جيم القواعد — FluentVibes</title>
+<title>القواعد — FluentVibes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261209a">
+<link rel="stylesheet" href="css/style.css?v=20261210a">
 </head>
 <body>
 <main id="main"></main>
-<script src="data/tracks.js?v=20261209a"></script>
-<script src="data/grammar.js?v=20261209a"></script>
-<script src="js/icons.js?v=20261209a"></script>
-<script src="js/common.js?v=20261209a"></script>
-<script src="js/content.js?v=20261209a"></script>
-<script type="module" src="js/cloud.js?v=20261209a"></script>
-<script src="js/drill.js?v=20261209a"></script>
+<script src="data/tracks.js?v=20261210a"></script>
+<script src="data/hp.js?v=20261210a"></script>
+<script src="data/st.js?v=20261210a"></script>
+<script src="data/br.js?v=20261210a"></script>
+<script src="data/ps.js?v=20261210a"></script>
+<script src="data/ai.js?v=20261210a"></script>
+<script src="data/cm.js?v=20261210a"></script>
+<script src="data/s2.js?v=20261210a"></script>
+<script src="data/grammar.js?v=20261210a"></script>
+<script src="js/icons.js?v=20261210a"></script>
+<script src="js/common.js?v=20261210a"></script>
+<script src="js/content.js?v=20261210a"></script>
+<script src="js/path.js?v=20261210a"></script>
+<script type="module" src="js/cloud.js?v=20261210a"></script>
+<script src="js/drill.js?v=20261210a"></script>
 <script>
 const main = document.getElementById("main");
 const LV_ORDER = ["A1","A2","B1","B2"];
 const HAS_C = typeof CONTENT !== "undefined";   // uploaded units (js/content.js)
 let VIEW = "hub";
+const FROM_PATH = new URLSearchParams(location.search).get("go") === "1";   // opened from home "كمّل": part of the personal path
 const unitById = id => GRAMMAR.find(u=>u.id===id);
 const poolOf = units => units.flatMap(u=>u.items.map((_,i)=>({u,i})));
 // browse mode (hub, unit) ↔ focus mode (a round): header, tab bar and focus bar swap
-function browse(){ document.body.classList.remove("focus"); const f = document.getElementById("focusbar"); if (f) f.remove(); renderTop(); renderTabs("gym"); }
+function browse(){ document.body.classList.remove("focus"); const f = document.getElementById("focusbar"); if (f) f.remove(); renderTop(); renderTabs(FROM_PATH ? "home" : "profile"); }
 
 function hub(){
   VIEW = "hub"; browse();
@@ -42,7 +51,7 @@ function hub(){
   const started = GRAMMAR.filter(u=>S.gram[u.id] && S.gram[u.id].rounds);
   const totalStars = GRAMMAR.reduce((s,u)=>s+unitStars(u),0);
   const firstNew = GRAMMAR.find(u=>!(S.gram[u.id] && S.gram[u.id].rounds));
-  main.innerHTML = `<div class="page-head"><h1>جيم القواعد</h1><span class="stat">${ic("star","fill t-reward")}<b>${totalStars}</b><span class="hint">من ${GRAMMAR.length*3}</span></span></div>
+  main.innerHTML = `<a class="txt back-link" href="topics.html">${ic("chevron-right")}<span>كل المواضيع</span></a><div class="page-head"><h1>مكتبة القواعد</h1><span class="stat">${ic("star","fill t-reward")}<b>${totalStars}</b><span class="hint">من ${GRAMMAR.length*3}</span></span></div>
     <p class="muted">شرح في دقيقة، وبعدين أسئلة كتير. الغلط بيرجعلك لحد ما يثبت.</p>
     ${started.length >= 2
       ? `<button class="primary wide" id="mix">${ic("shuffle")}<span>خلطة من الـ ${started.length} قواعد اللي لعبتها</span></button>`
@@ -64,9 +73,10 @@ function unit(id){
   if (!u && HAS_C && /^g-p-/.test(id)) return remoteUnit(id);
   if (!u) return hub();
   VIEW = "unit"; browse();
-  history.replaceState(null, "", "grammar.html?u="+id);
+  history.replaceState(null, "", "grammar.html?u="+id+(FROM_PATH ? "&go=1" : ""));
+  if (FROM_PATH){ S.cur = {k:"g", id, at:Date.now()}; saveS(); }
   const t = TRACKS.find(x=>x.id===u.t), st = S.gram[u.id];
-  main.innerHTML = `<a class="txt back-link" href="grammar.html" id="back">${ic("chevron-right")}<span>كل القواعد</span></a>
+  main.innerHTML = `<a class="txt back-link" href="${FROM_PATH ? "index.html" : "grammar.html"}" id="back">${ic("chevron-right")}<span>${FROM_PATH ? "الرئيسية" : "كل القواعد"}</span></a>
     <div class="eyebrow">${trackIcon(t)}<span>${t.name}</span><span class="lvbadge">${u.lvl}</span></div>
     <h1>${arT(u.ar)}</h1><div class="hint en-sub">${esc(u.en)}</div>
     <p>${rich(u.hook)}</p>
@@ -74,8 +84,10 @@ function unit(id){
     <div class="unit-stat">${starsHTML(unitStars(u))}<span class="hint">${u.items.length} جملة · ${st ? `لعبت ${st.rounds} جولة، وأحسن نتيجة ${st.best}%` : "لسه مالعبتهاش"}</span></div>
     <div class="sticky-cta"><button class="primary wide" id="go"><span>${st && st.rounds ? "جولة كمان (12 سؤال)" : "يلا نلعب (12 سؤال)"}</span>${ic("chevron-left")}</button></div>`;
   main.querySelectorAll("[data-say]").forEach(e=>e.onclick=()=>speak(e.dataset.say));
-  document.getElementById("back").onclick = e=>{ e.preventDefault(); hub(); };
-  document.getElementById("go").onclick = ()=>play(u.ar, poolOf([u]), 12, ()=>unit(id));
+  if (!FROM_PATH) document.getElementById("back").onclick = e=>{ e.preventDefault(); hub(); };
+  // from the path: after the round, "تمام" goes straight to the next step (one thing after another)
+  const after = FROM_PATH ? ()=>{ if (S.cur && S.cur.k === "g" && S.cur.id === id){ S.cur = null; saveS(); } flushCelebrations(()=>location.href = pathHref(pathNext())); } : ()=>unit(id);
+  document.getElementById("go").onclick = ()=>play(u.ar, poolOf([u]), 12, after, FROM_PATH ? ()=>unit(id) : null);
   scrollTo({top:0, behavior:"instant"});
 }
 
@@ -91,7 +103,7 @@ function remoteUnit(id){
 }
 
 // focus mode: ✕ top-right, progress + combo in the top bar, nothing else
-function play(title, pool, n, back){
+function play(title, pool, n, back, quit){
   VIEW = "play";
   document.body.classList.add("focus");
   ["topbar","tabbar"].forEach(i=>{ const x = document.getElementById(i); if (x) x.remove(); });
@@ -99,9 +111,9 @@ function play(title, pool, n, back){
   if (!fb){ fb = document.createElement("header"); fb.id = "focusbar"; fb.className = "focusbar"; document.body.prepend(fb); }
   fb.innerHTML = `<div class="in"><button class="icon-btn" id="quit" aria-label="اخرج من الجولة">${ic("x")}</button><div class="fhead" id="fhead"></div></div>`;
   main.innerHTML = `<div class="eyebrow">${arT(title)}</div><div id="host"></div>`;
-  document.getElementById("quit").onclick = back;
+  document.getElementById("quit").onclick = quit || back;
   const host = document.getElementById("host"), headEl = document.getElementById("fhead");
-  const round = ()=>drillRound(host, pool, {n, again: round, head: headEl, onEnd: r=>{ if (!r.auto) back(); }});
+  const round = ()=>drillRound(host, pool, {n, again: round, head: headEl, onEnd: r=>{ if (r.auto) setTimeout(()=>flushCelebrations(), 900); else back(); }});
   round(); syncHeader();
 }
 

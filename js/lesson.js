@@ -103,7 +103,9 @@
       if(!pe||!pa) return;
       if (pe.dataset.k===pa.dataset.k){ [pe,pa].forEach(x=>{x.classList.remove("sel");x.classList.add("ok")}); done++;
         xp(5, done===ws.length ? "كلها صح" : ""); if (done===ws.length) pulseNext(); }
-      else { [pe,pa].forEach(x=>{x.classList.add("wrong"); setTimeout(()=>x.classList.remove("wrong","sel"),350)}); toast("جرّب تاني","bad"); }
+      else { const w = L.words.find(x=>x[0]===pe.dataset.k);
+        if (w) mistake(`L:${L.id}:w:${w[0]}`, {t:"mcq", ar:"معناها إيه؟", q:w[0], say:w[0], opts:shuffle([w[1], ...shuffle(L.words.filter(x=>x!==w)).slice(0,3).map(x=>x[1])]), a:w[1], src:L.ar});
+        [pe,pa].forEach(x=>{x.classList.add("wrong"); setTimeout(()=>x.classList.remove("wrong","sel"),350)}); toast("جرّب تاني","bad"); }
       pe=pa=null;
     }
     steps.push({el:m, name:"توصيل"});
@@ -124,7 +126,8 @@
         if (ch.textContent===g[1]){ solved=true; c.querySelector(".gap").textContent=g[1]; c.querySelector(".bank").style.display="none";
           fb.className="fb ok"; fb.innerHTML=fbOk("صح"); xp(tries===1?10:3, tries===1?"من أول مرة":"");
           c.classList.add("solved"); speak(g[0].replace("___",g[1])); goNext(c); checkAll(s, pulseNext); }
-        else { fb.className="fb bad"; fb.innerHTML=fbBad("مش دي، فكّر في المعنى والزمن"); ch.classList.add("used"); sfx("bad"); }
+        else { if (tries===1) mistake(`L:${L.id}:g:${i}`, {t:"mcq", ar:"كمّل الجملة", q:g[0], opts:shuffle([g[1], ...shuffle(opts.filter(o=>o!==g[1])).slice(0,3)]), a:g[1], say:g[0].replace("___",g[1]), src:L.ar});
+          fb.className="fb bad"; fb.innerHTML=fbBad("مش دي، فكّر في المعنى والزمن"); ch.classList.add("used"); sfx("bad"); }
       });
       s.append(c);
     });
@@ -145,7 +148,8 @@
         else {
           c.querySelector(`.opt[data-k="${q[2]}"]`).classList.add("right");
           if (k===q[2]){ fb.className="fb ok"; fb.innerHTML=fbOk("صح"); xp(10); }
-          else { o.classList.add("wrongpick"); fb.className="fb bad"; fb.innerHTML=fbBad("الإجابة الصح متعلّم عليها بالأخضر"); sfx("bad"); }
+          else { mistake(`L:${L.id}:q:${i}`, {t:"mcq", ar:"اختار الصح", q:q[0], opts:q[1].slice(), a:q[1][q[2]], why:q[3]||"", src:L.ar});
+            o.classList.add("wrongpick"); fb.className="fb bad"; fb.innerHTML=fbBad("الإجابة الصح متعلّم عليها بالأخضر"); sfx("bad"); }
         }
         c.classList.add("solved");
         if (q[3]){ const w=document.createElement("div"); w.className="why"; w.innerHTML=ic("lightbulb")+`<div>${rich(q[3])}</div>`; c.append(w);
@@ -194,7 +198,8 @@
         const got=[...built.children].map(x=>x.textContent).join(" ");
         if (got===sent){ solved=true; fb.className="fb ok"; fb.innerHTML=fbOk("ممتاز"); xp(tries===1?15:5); speak(sent);
           c.classList.add("solved"); bank.style.display="none"; c.querySelector(".reset-ic").remove(); goNext(c); checkAll(s, pulseNext); }
-        else { fb.className="fb bad"; fb.innerHTML = fbBad(tries>=2 ? "الصح: <span class=\"en\">"+esc(sent)+"</span>" : "قريب. دوس على الكلمة اللي في غير مكانها تشيلها"); sfx("bad"); }
+        else { if (tries===1) mistake(`L:${L.id}:o:${i}`, {t:"order", en:sent, ar:ar||"", src:L.ar});
+          fb.className="fb bad"; fb.innerHTML = fbBad(tries>=2 ? "الصح: <span class=\"en\">"+esc(sent)+"</span>" : "قريب. دوس على الكلمة اللي في غير مكانها تشيلها"); sfx("bad"); }
       }
       s.append(c);
     });
@@ -249,21 +254,31 @@
   // --- done ---
   const fin = document.createElement("section");
   steps.push({el:fin, name:"تم", onShow(){
-    const first = !S.done[L.id];
+    const first = !S.done[L.id], firstEver = !Object.keys(S.done).length;
     if (first){ xp(25, "بونص الدرس"); }
     sfx("win"); confetti();
     S.done[L.id] = {date:localDate(), xp:lessonXP};
+    if (S.cur && S.cur.id === L.id) S.cur = null;
     (L.words||[]).forEach(srsAdd); saveS();
-    const nx = nextLesson();
-    fin.innerHTML = `<div class="done center"><div class="badge-ic">${ic("trophy")}</div><h1>خلصت الدرس</h1>
+    // milestones: first lesson ever, a whole track, the learner's whole level
+    if (firstEver) milestone("first", {ic:"party-popper", kicker:"أول درس", title:"أول درس خلص", line:"البداية دايمًا أصعب حتة، وإنت عدّيتها. الجاي أسهل وأحلى", big:1});
+    if (typeof allLessons === "function"){
+      const tl = allLessons().filter(l=>l.track === T.id);
+      if (tl.length && tl.every(l=>S.done[l.id])) milestone("track-"+T.id, {ic:"medal", kicker:"خلصت مسار", title:T.name, line:"خلّصت كل دروس المسار ده. حاجة تفرّح بجد", big:1});
+      const lp = levelProgress();
+      if (lp.total && lp.done === lp.total) milestone("lv-"+lp.lv, {ic:"graduation-cap", kicker:"خلصت مستوى", title:"خلّصت مستوى " + lp.lv, line:"كده تقدر تطلع للمستوى اللي بعده. إحنا معاك", big:1});
+    }
+    const nx = typeof pathNext === "function" ? pathNext() : nextLesson();
+    fin.innerHTML = `<div class="done center"><div class="badge-ic pop">${ic("trophy")}</div><h1>خلصت الدرس</h1>
       <p class="xp-line">${ic("star","fill t-reward")}<b>+${lessonXP}</b> نقطة</p>
       <p class="muted">الكلمات (${(L.words||[]).length}) اتضافت للمراجعة، وهتظهر لك تاني في الوقت المناسب عشان ماتنساهاش.</p>
-      <div class="sec-actions">${GU?`<a class="secondary" href="grammar.html?u=${GU.id}">${ic("dumbbell")}<span>جولة على القاعدة</span></a>`:""}<a class="secondary" href="review.html">${ic("layers")}<span>مراجعة</span></a></div>
       <div data-nb></div></div>`;
-    const nb = fin.querySelector("[data-nb]"), drawNb = ()=>{ nb.innerHTML = nudgeHTML(); wireNudge(nb, drawNb); }; drawNb();
+    const nb = fin.querySelector("[data-nb]"), drawNb = ()=>{ nb.innerHTML = signInNudgeHTML() || remindHTML(); /* guests: save progress first, then the reminder */ wireNudge(nb, drawNb); }; drawNb();
+    document.addEventListener("cloud-change", drawNb);
     const next = document.getElementById("next");
-    if (nx){ next.innerHTML = `<span>الدرس الجاي: ${arT(nx.ar)}</span>${ic("chevron-left")}`; next.onclick = ()=>location.href = "lesson.html?id="+nx.id; }
+    if (nx){ next.innerHTML = `<span>كمّل: ${arT(nx.title || nx.ar)}</span>${ic("chevron-left")}`; next.onclick = ()=>location.href = typeof pathHref === "function" ? pathHref(nx) : "lesson.html?id="+nx.id; }
     else { next.innerHTML = `<span>الرئيسية</span>${ic("house")}`; next.onclick = ()=>location.href = "index.html"; }
+    setTimeout(()=>flushCelebrations(), 900);
   }});
 
   // --- helpers ---
@@ -295,15 +310,17 @@
     closeSheet(); stopSpeak(); if (ACTIVE_REC) ACTIVE_REC.stop();
     window.scrollTo({top:0, behavior:"instant"});
     if (steps[i].onShow) steps[i].onShow();
-    // remember the step so a refresh (or coming back later) resumes here; finished lesson starts fresh
-    if (i === steps.length-1) localStorage.removeItem(POS_KEY); else localStorage.setItem(POS_KEY, i);
+    // remember the step so a refresh, home "كمّل" or another device resumes exactly here; a finished lesson starts fresh
+    if (i === steps.length-1) localStorage.removeItem(POS_KEY);
+    else { localStorage.setItem(POS_KEY, i); S.cur = {k:"l", id:L.id, step:i, at:Date.now()}; saveS(); }
     sessionStorage.removeItem(SCROLL_KEY);
     syncHeader();
   }
   const POS_KEY = "fluent_pos_" + L.id, SCROLL_KEY = "fluent_scroll_" + L.id;
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   const savedY = +sessionStorage.getItem(SCROLL_KEY) || 0;   // read before show() clears it
-  const saved = Math.min(+localStorage.getItem(POS_KEY) || 0, steps.length-2);
+  const fromCur = S.cur && S.cur.k === "l" && S.cur.id === L.id ? +S.cur.step : null;
+  const saved = Math.min((fromCur != null ? fromCur : +localStorage.getItem(POS_KEY)) || 0, steps.length-2);
   reached = Math.max(0, saved);
   show(Math.max(0, saved));
   if (savedY) setTimeout(()=>window.scrollTo({top:savedY, behavior:"instant"}), 0);

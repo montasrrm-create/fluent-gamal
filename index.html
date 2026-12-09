@@ -16,93 +16,89 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261209a">
+<link rel="stylesheet" href="css/style.css?v=20261210a">
 </head>
 <body>
-<main id="main">
+<main id="main" class="home">
   <section class="hero">
-    <h1 id="hello">أهلًا</h1>
-    <div class="goal">
-      <div class="goal-line"><span class="m-title" id="goalHead">هدف النهارده</span><span class="goal-val"><span class="hint" id="goalTxt"></span><button class="txt" id="goalEdit">غيّر</button></span></div>
-      <div class="bar"><div id="goalBar"></div></div>
-    </div>
+    <h1 id="hello">أهلًا بيك</h1>
+    <p class="hint" id="sub">&nbsp;</p>
   </section>
-
-  <div id="nudge"></div>
-
-  <a class="card next-card" id="continue"></a>
-
-  <div class="list" id="today"></div>
-
-  <h2 class="sec-title">المسارات</h2>
-  <div class="tracks" id="tracks"></div>
+  <div class="home-grid">
+    <div class="home-main">
+      <a class="card next-card" id="continue" aria-describedby="nextDesc"></a>
+      <div id="nudge"></div>
+      <div id="teaser"></div>
+    </div>
+    <aside class="home-side" id="side" aria-label="يومك"></aside>
+  </div>
 </main>
-<script src="data/tracks.js?v=20261209a"></script>
-<script src="data/hp.js?v=20261209a"></script>
-<script src="data/st.js?v=20261209a"></script>
-<script src="data/br.js?v=20261209a"></script>
-<script src="data/ps.js?v=20261209a"></script>
-<script src="data/ai.js?v=20261209a"></script>
-<script src="data/cm.js?v=20261209a"></script>
-<script src="data/s2.js?v=20261209a"></script>
-<script src="data/grammar.js?v=20261209a"></script>
-<script src="js/icons.js?v=20261209a"></script>
-<script src="js/common.js?v=20261209a"></script>
-<script src="js/content.js?v=20261209a"></script>
-<script type="module" src="js/cloud.js?v=20261209a"></script>
-<script src="js/drill.js?v=20261209a"></script>
+<script src="data/tracks.js?v=20261210a"></script>
+<script src="data/hp.js?v=20261210a"></script>
+<script src="data/st.js?v=20261210a"></script>
+<script src="data/br.js?v=20261210a"></script>
+<script src="data/ps.js?v=20261210a"></script>
+<script src="data/ai.js?v=20261210a"></script>
+<script src="data/cm.js?v=20261210a"></script>
+<script src="data/s2.js?v=20261210a"></script>
+<script src="data/grammar.js?v=20261210a"></script>
+<script src="js/icons.js?v=20261210a"></script>
+<script src="js/common.js?v=20261210a"></script>
+<script src="js/content.js?v=20261210a"></script>
+<script src="js/path.js?v=20261210a"></script>
+<script type="module" src="js/cloud.js?v=20261210a"></script>
+<script src="js/drill.js?v=20261210a"></script>
 <script>
+// first visit → onboarding (welcome, interests, placement). Returning learners skip it (js/path.js infers their profile).
+if (needsOnboarding()) location.replace("start.html");
+
+function sideHTML(){
+  const lv = levelInfo(), d = dailyXP(), met = d >= S.goal, st = streakNow();
+  const pct = lv.next ? Math.round((S.xp - lv.base) / (lv.next - lv.base) * 100) : 100;
+  return `<div class="card day-card">
+      <div class="day-goal">${ringHTML(d, S.goal, `هدف النهارده: ${d} من ${S.goal} نقطة`)}
+        <div class="grow"><b>${met ? "خلّصت هدف النهارده" : "هدف النهارده"}</b><span class="hint"><bdi>${d}</bdi> من <bdi>${S.goal}</bdi> نقطة</span></div>
+        <a class="txt" href="profile.html#goal" aria-label="غيّر هدف النهارده">غيّر</a></div>
+      <div class="day-row"><span class="tile-ic" style="--tc:var(--reward)">${ic("flame")}</span><div class="grow"><b>${st ? `${st} ${st === 1 ? "يوم" : st <= 10 ? "أيام" : "يوم"} ورا بعض` : arT("ابدأ الـ streak النهارده")}</b>
+        <span class="hint">${st ? (dailyXP() > 0 ? "النهارده اتحسب" : "ذاكر النهارده عشان ماتقطعهاش") : "تمرين واحد كل يوم يكفي"}</span></div></div>
+      <div class="day-row rank"><span class="tile-ic" style="--tc:var(--reward)">${ic("star","fill")}</span><div class="grow"><b>رتبتك: ${arT(lv.name)}</b>
+        <span class="bar"><span style="width:${pct}%"></span></span><span class="hint">${lv.next ? `فاضل <bdi>${lv.next - S.xp}</bdi> نقطة للرتبة الجاية` : "أعلى رتبة"}</span></div></div>
+    </div>`;
+}
 function draw(){
   renderTop(); renderTabs("home");
-  const u = window.CLOUD && CLOUD.user;
-  const first = u && u.displayName ? u.displayName.split(" ")[0] : "";
-  document.getElementById("hello").textContent = first ? `أهلًا يا ${first}` : "أهلًا";
-  const met = dailyXP() >= S.goal;
-  document.getElementById("goalHead").innerHTML = met ? `${ic("circle-check","t-ok")}<span>خلّصت هدف النهارده</span>` : "هدف النهارده";
-  document.getElementById("goalTxt").innerHTML = `<b>${dailyXP()}</b> من ${S.goal} نقطة`;
-  document.getElementById("goalBar").style.width = Math.min(100, dailyXP()/S.goal*100)+"%";
+  const fn = firstName();
+  document.getElementById("hello").textContent = fn ? `أهلًا يا ${fn}` : "أهلًا بيك";
+  const lp = levelProgress();
+  document.getElementById("sub").innerHTML = `مستواك <bdi class="en">${lp.lv}</bdi> · رتبة ${arT(levelInfo().name)}`;
+  document.getElementById("side").innerHTML = sideHTML();
 
-  const nb = document.getElementById("nudge"); nb.innerHTML = nudgeHTML(); wireNudge(nb, draw);
-
-  // 1) the one main thing: the next lesson
-  const nx = nextLesson(), c = document.getElementById("continue");
-  if (nx){ const t = trackOf(nx.id); c.href = "lesson.html?id="+nx.id;
-    const started = Object.keys(S.done).length;
-    c.innerHTML = `<div class="eyebrow">${trackIcon(t)}<span>${t.name}</span><span class="dot">·</span><span>${nx.min||8} دقايق</span>${nx.lvl?`<span class="lvbadge">${nx.lvl}</span>`:""}</div>
-      <h2>${arT(nx.ar)}</h2><span class="primary fake-btn"><span>${started ? "كمّل" : "ابدأ أول درس"}</span>${ic("chevron-left")}</span>`; }
-  else { c.removeAttribute("href"); c.innerHTML = `<h2>خلصت كل الدروس</h2><div class="hint">دروس جديدة جاية قريب. لحد ما تنزل، الجيم والمراجعة مستنيينك.</div>`; }
-
-  // 2) only what is actually due today (no permanent duplicate of the tab bar)
-  const due = srsDue().length, weak = GRAMMAR.filter(g=>S.gram[g.id] && S.gram[g.id].rounds && unitStars(g) < 3)
-    .sort((a,b)=>unitStars(a)-unitStars(b))[0];
-  const rows = [];
-  if (due) rows.push(`<a class="row-item" href="review.html"><span class="tile-ic" style="--tc:#7C5CFF">${ic("layers")}</span>
-    <span class="grow"><b>${due} كلمة مستنياك في المراجعة</b><span class="hint">دقيقتين عشان ماتنساهاش</span></span>${ic("chevron-left","chev")}</a>`);
-  if (weak) rows.push(`<a class="row-item" href="grammar.html?u=${weak.id}"><span class="tile-ic" style="--tc:#7C5CFF">${ic("dumbbell")}</span>
-    <span class="grow"><b>قوّي: ${arT(weak.ar)}</b><span class="hint">${starsHTML(unitStars(weak))}</span></span>${ic("chevron-left","chev")}</a>`);
-  const td = document.getElementById("today"); td.innerHTML = rows.length ? `<h2 class="sec-title">مستنيك النهارده</h2>${rows.join("")}` : "";
-
-  // 3) all tracks, collapsed except the one you're on
-  const box = document.getElementById("tracks"); box.innerHTML = "";
-  TRACKS.forEach(t=>{
-    // built-ins first, then uploaded lessons (js/content.js); locked Pro ones are listed but not counted
-    const all = [...LESSONS.filter(l=>l.id.startsWith(t.id+"-")), ...(typeof CONTENT !== "undefined" ? CONTENT.lessonsOf(t.id) : [])];
-    const ls = all.filter(l=>!l.locked), dn = ls.filter(l=>S.done[l.id]).length;
-    const d = document.createElement("details"); d.className="track";
-    d.setAttribute("name", "trk");
-    d.open = !!(nx && nx.id.startsWith(t.id+"-"));
-    d.innerHTML = `<summary>${trackIcon(t, true)}<span class="grow"><b>${t.name}</b><span class="hint">${dn} من ${ls.length} دروس</span>
-        <span class="bar"><span style="width:${ls.length?dn/ls.length*100:0}%"></span></span></span>${ic("chevron-down","chev")}</summary>
-      <p class="hint desc">${rich(t.desc)}</p>
-      <ol>${all.map(l=>`<li><a href="lesson.html?id=${l.id}"><span class="lt">${arT(l.ar)}${l.lvl?`<span class="lvbadge">${l.lvl}</span>`:""}${l.tier==="pro"?CONTENT.badge(l.locked):""}</span>${S.done[l.id] ? ic("circle-check","t-ok") : `<span class="hint">${l.min} د</span>`}</a></li>`).join("")}</ol>`;
-    box.append(d);
-  });
+  // the one thing to do: resumes exactly where the learner stopped (mid-lesson included)
+  const nx = pathNext(), c = document.getElementById("continue");
+  if (nx){
+    const t = TRACKS.find(x=>x.id === nx.track) || TRACKS[0], lesson = nx.kind === "lesson";
+    const any = Object.keys(S.done).length || Object.keys(S.gram || {}).length;
+    c.href = pathHref(nx);
+    c.innerHTML = `<div class="eyebrow">${lesson ? trackIcon(t) : `<span class="tile-ic">${ic("dumbbell")}</span>`}<span>${lesson ? "درس" : "تمرين قواعد"}</span>
+        <span class="dot">·</span><span>${lesson ? arT(t.name) : `${nx.min} دقايق`}</span><span class="lvbadge">${nx.level}</span></div>
+      <h2>${arT(nx.title)}</h2>
+      <p class="hint" id="nextDesc">${nx.resume ? `${ic("rotate-ccw")} هتكمّل من نفس المكان اللي وقفت فيه` : lesson ? `${nx.min} دقايق: قصة، وكلمات، وتمارين` : "شرح في دقيقة، وبعدين أسئلة سريعة"}</p>
+      <span class="primary fake-btn big"><span>${nx.resume || any ? "كمّل" : "ابدأ"}</span>${ic("chevron-left")}</span>
+      ${lp.total ? `<div class="lv-prog"><span class="hint">مستوى <bdi>${lp.lv}</bdi>: <bdi>${lp.done}</bdi> من <bdi>${lp.total}</bdi></span><span class="bar"><span style="width:${lp.done/lp.total*100}%"></span></span></div>` : ""}`;
+  } else {
+    c.removeAttribute("href");
+    c.innerHTML = `<div class="badge-ic">${ic("trophy")}</div><h2>خلّصت كل اللي عندنا</h2><p class="hint" id="nextDesc">دروس جديدة جاية قريب. لحد ما تنزل، المراجعة مستنياك.</p>
+      <a class="primary fake-btn big" href="review.html">${ic("layers")}<span>روح للمراجعة</span></a>`;
+  }
+  const nb = document.getElementById("nudge"); wireNudge(reveal(nb, nudgeHTML()), draw);
+  const pro = proTeaser();
+  reveal(document.getElementById("teaser"), pro ? `<a class="row-item teaser" href="profile.html#pro"><span class="tile-ic">${ic("sparkles")}</span>
+    <span class="grow"><b>فيه <bdi>${pro}</bdi> درس وتمرين جديد في Pro</b><span class="hint">محتوى زيادة بيتضاف كل شوية. الخطة المجانية كفاية تكمّل بيها عادي.</span></span>${ic("chevron-left","chev")}</a>` : "");
 }
-document.getElementById("goalEdit").onclick = e=>{ e.preventDefault(); openMenu(); };
 document.addEventListener("cloud-change", draw);
 document.addEventListener("progress-synced", draw);
 document.addEventListener("content-change", draw);
-draw();
+if (!needsOnboarding()){ draw(); flushCelebrations(); }
 if (typeof CONTENT !== "undefined") CONTENT.load();
 </script>
 </body>
