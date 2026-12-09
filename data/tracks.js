@@ -1,11 +1,11 @@
 // Tracks + recommended order. Each data/<track>.js pushes lessons into LESSONS.
 const TRACKS = [
-  {id:"hp", emoji:"🪄", name:"عالم هاري بوتر", color:"#c0392b", desc:"حكايات من مدرسة السحر في هاري بوتر: phrasal verbs والأزمنة"},
-  {id:"st", emoji:"💼", name:"Shark Tank والبيزنس", color:"#16a085", desc:"برنامج المستثمرين الشهير: تعرض فكرة، وتتفاوض، وتتكلم أرقام وفلوس"},
-  {id:"br", emoji:"🎤", name:"الباتل راب", color:"#e67e22", desc:"نطق وقوافي وكلام الشارع، وتكتب bars بنفسك"},
-  {id:"ps", emoji:"🧠", name:"تحليل الشخصيات والعلاقات", color:"#8e44ad", desc:"تحلل الناس والعلاقات والمحتوى بالإنجليزي"},
-  {id:"ai", emoji:"🤖", name:"الـ AI والبرمجة", color:"#2980b9", desc:"تقرا docs وتتكلم تكنولوجيا"},
-  {id:"cm", emoji:"🗣️", name:"الكلام الارتجالي", color:"#27ae60", desc:"تتكلم من غير ما تفكر كتير: small talk، رأي، حكاية"},
+  {id:"hp", emoji:"🪄", name:"عالم هاري بوتر", color:"#9FA8FF", desc:"حكايات من مدرسة السحر في هاري بوتر: phrasal verbs والأزمنة"},
+  {id:"st", emoji:"💼", name:"Shark Tank والبيزنس", color:"#5FD3C8", desc:"برنامج المستثمرين الشهير: تعرض فكرة، وتتفاوض، وتتكلم أرقام وفلوس"},
+  {id:"br", emoji:"🎤", name:"الباتل راب", color:"#C8DC6E", desc:"نطق وقوافي وكلام الشارع، وتكتب bars بنفسك"},
+  {id:"ps", emoji:"🧠", name:"تحليل الشخصيات والعلاقات", color:"#D29BE8", desc:"تحلل الناس والعلاقات والمحتوى بالإنجليزي"},
+  {id:"ai", emoji:"🤖", name:"الـ AI والبرمجة", color:"#6FB8F5", desc:"تقرا docs وتتكلم تكنولوجيا"},
+  {id:"cm", emoji:"🗣️", name:"الكلام الارتجالي", color:"#F49AC1", desc:"تتكلم من غير ما تفكر كتير: small talk، رأي، حكاية"},
 ];
 const LESSONS = [];
 const ORDER = [
