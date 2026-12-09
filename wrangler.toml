@@ -9,8 +9,15 @@ binding = "DB"
 database_name = "fluent-prod"
 database_id = "84038d73-fdf4-42e1-a7fb-7400c070dcf3"
 
+# Workers AI (natural voice for /api/tts). Non-inheritable: repeated under env.preview below.
+[ai]
+binding = "AI"
+
 [env.preview]
 [[env.preview.d1_databases]]
 binding = "DB"
 database_name = "fluent-dev"
 database_id = "9947248d-4f21-418d-9461-161a7002a4ed"
+
+[env.preview.ai]
+binding = "AI"

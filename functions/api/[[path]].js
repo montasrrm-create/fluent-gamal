@@ -13,7 +13,7 @@ export async function onRequest({ request, env, params }) {
   const path = (params.path || []).join("/");
   const method = request.method;
 
-  if (path === "health") return json({ ok: true, db: !!env.DB, auth: !!FIREBASE_PROJECT_ID });
+  if (path === "health") return json({ ok: true, db: !!env.DB, auth: !!FIREBASE_PROJECT_ID, tts: !!env.AI });
   if (!env.DB || !FIREBASE_PROJECT_ID) return json({ error: "not_configured" }, 503);
 
   if (path.startsWith("push/")) return pushRoute(path.slice(5), request, env);
