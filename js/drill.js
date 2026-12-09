@@ -28,6 +28,7 @@ function unitStars(u){
   return m >= .9 ? 3 : m >= .6 ? 2 : m >= .25 ? 1 : 0;
 }
 const starTxt = n=>starsHTML(n);   // icon stars (no emoji)
+const TRACK_PRAISE = {hp:"التعويذة اشتغلت", st:"Deal!", br:"Bars!"};
 
 /**
  * Run one round inside `host`.
@@ -151,8 +152,9 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
     comboEl.innerHTML = combo >= 3 ? `${ic("zap","fill")}×${combo>=6?3:2}` : combo ? `${ic("check")}${combo}` : "";
     comboEl.classList.toggle("hot", combo >= 3);
     const fb = document.createElement("div"); fb.className = "dfb " + (good ? "ok" : "bad");
-    const praise = ["التعويذة اشتغلت","Deal!","Bars!","تمام كده","صح","وحش"];
-    fb.innerHTML = `<div class="dfb-h">${ic(good ? "circle-check" : "circle-x")}<b>${good ? praise[Math.floor(Math.random()*praise.length)] : "مش دي"}</b></div>
+    // praise fits the rule's track (a Harry Potter line only on a Harry Potter rule), otherwise plain Arabic
+    const praise = ["صح","تمام كده","برافو","وحش"].concat(TRACK_PRAISE[q.u.t] ? [TRACK_PRAISE[q.u.t]] : []);
+    fb.innerHTML = `<div class="dfb-h">${ic(good ? "circle-check" : "circle-x")}<b>${good ? arT(praise[Math.floor(Math.random()*praise.length)]) : "مش دي"}</b></div>
       <button class="en say-line">${ic("volume-2")}<span>${esc(p.pre)}<b class="ans">${esc(optLabel(p.ans))}</b>${esc(p.post)}</span></button>
       ${p.ar ? `<div class="hint">${arT(p.ar)}</div>` : ""}${p.tip ? `<div class="tip">${ic("lightbulb")}<div>${rich(p.tip)}</div></div>` : ""}
       ${good ? "" : `<div class="hint">${ic("repeat-2")} السؤال ده هيرجعلك تاني بعد شوية.</div>`}

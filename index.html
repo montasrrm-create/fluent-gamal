@@ -23,7 +23,7 @@
   <section class="hero">
     <h1 id="hello">أهلًا</h1>
     <div class="goal">
-      <div class="goal-line"><span class="m-title">هدف النهارده</span><span class="hint"><b id="goalTxt"></b> نقطة <button class="txt" id="goalEdit">غيّر</button></span></div>
+      <div class="goal-line"><span class="m-title" id="goalHead">هدف النهارده</span><span class="goal-val"><span class="hint" id="goalTxt"></span><button class="txt" id="goalEdit">غيّر</button></span></div>
       <div class="bar"><div id="goalBar"></div></div>
     </div>
   </section>
@@ -56,7 +56,9 @@ function draw(){
   const u = window.CLOUD && CLOUD.user;
   const first = u && u.displayName ? u.displayName.split(" ")[0] : "";
   document.getElementById("hello").textContent = first ? `أهلًا يا ${first}` : "أهلًا";
-  document.getElementById("goalTxt").textContent = `${dailyXP()} / ${S.goal}`;
+  const met = dailyXP() >= S.goal;
+  document.getElementById("goalHead").innerHTML = met ? `${ic("circle-check","t-ok")}<span>خلّصت هدف النهارده</span>` : "هدف النهارده";
+  document.getElementById("goalTxt").innerHTML = `<b>${dailyXP()}</b> من ${S.goal} نقطة`;
   document.getElementById("goalBar").style.width = Math.min(100, dailyXP()/S.goal*100)+"%";
 
   const nb = document.getElementById("nudge"); nb.innerHTML = nudgeHTML(); wireNudge(nb, draw);

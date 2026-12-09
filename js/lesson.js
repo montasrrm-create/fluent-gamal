@@ -40,7 +40,7 @@
     const read = ()=>speak(L.story.title+". "+plain, slow ? .75 : .92, ()=>setP(false));
     pb.onclick = ()=>{ if (playing){ speechSynthesis.cancel(); setP(false); return; } read(); setP(true); };
     sp.onclick = ()=>{ slow = !slow; sp.classList.toggle("on", slow); sp.setAttribute("aria-pressed", slow);
-      toast(slow ? "هيقرا أبطأ" : "السرعة العادية"); if (playing){ speechSynthesis.cancel(); read(); } };
+      toast(slow ? "هيقرا أبطأ" : "السرعة العادية", "info"); if (playing){ speechSynthesis.cancel(); read(); } };
     s.querySelectorAll(".story .w").forEach(w=>w.onclick=()=>{
       const d = lookup(w.dataset.k);
       document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on")); w.classList.add("on");
@@ -215,7 +215,7 @@
   if (L.mission){
     const s = document.createElement("section");
     s.innerHTML = `<div class="eyebrow">المهمة</div><h2 class="en">${esc(L.mission[0])}</h2><div class="card">
-      <p class="hint">${esc(L.mission[1]||"")}</p><textarea class="en" placeholder="اتكلم أو اكتب…" aria-label="إجابتك"></textarea>
+      <p class="hint">${arT(L.mission[1]||"")}</p><textarea class="en" placeholder="اتكلم أو اكتب…" aria-label="إجابتك"></textarea>
       <div class="act-row"><button class="secondary mic">${ic("mic")}<span>اتكلم</span></button><button class="secondary" data-copy>${ic("copy")}<span>انسخ</span></button></div>
       <div class="hint" data-n></div>
       <p class="hint">إجابتك بتتحفظ لوحدها. لو عايز تصحيح: انسخها وابعتها لـ ChatGPT أو Claude. (التصحيح جوه المنصة جاي قريب)</p></div>`;

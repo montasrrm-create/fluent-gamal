@@ -115,6 +115,7 @@ function renderTabs(active){
 }
 
 // ===== account + settings menu: everything used rarely lives here, not on the screen =====
+// Wide screens: a popover under the account button. Phones (<640px): a bottom sheet in thumb reach.
 const CL = ()=>window.CLOUD || {enabled:false};
 function meIcon(){
   const u = CL().user;
@@ -122,71 +123,93 @@ function meIcon(){
   if (u) return `<span>${esc((u.displayName || u.email || "?").trim()[0].toUpperCase())}</span>`;
   return ic("user");
 }
+// Latin digits everywhere in the UI (toLocaleTimeString("ar-EG") would switch to ٠١٢)
+const clock = d=>{ const h = d.getHours(); return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2,"0")} ${h < 12 ? "ص" : "م"}`; };
+/** Opens the menu, or redraws it in place (same scroll position, no animation) when it is already open. */
 function openMenu(){
-  closeMenu();
+  let m = document.getElementById("menu");
+  const fresh = !m;
+  if (fresh){
+    const bg = document.createElement("div"); bg.className = "menu-bg"; bg.id = "menuBg"; bg.onclick = closeMenu;
+    m = document.createElement("div"); m.className = "menu"; m.id = "menu";
+    m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.tabIndex = -1; m.setAttribute("aria-label","حسابك والإعدادات");
+    document.body.append(bg, m);
+    document.documentElement.classList.add("menu-open");
+    document.addEventListener("keydown", menuEsc);
+  }
+  const keepY = m.scrollTop;
   const C = CL(), u = C.user, lv = levelInfo();
-  const bg = document.createElement("div"); bg.className = "menu-bg"; bg.id = "menuBg"; bg.onclick = closeMenu;
-  const m = document.createElement("div"); m.className = "menu"; m.id = "menu"; m.setAttribute("role","dialog"); m.setAttribute("aria-label","حسابك والإعدادات");
-  const sync = C.error ? "المزامنة واقفة، هنجرّب تاني لوحدنا" : C.lastSync ? "اتحفظ " + C.lastSync.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}) : "تقدمك محفوظ على حسابك";
+  const sync = C.error ? "المزامنة واقفة، هنجرّب تاني لوحدنا" : C.lastSync ? "اتحفظ الساعة " + clock(C.lastSync) : "تقدمك محفوظ على حسابك";
   const pct = lv.next ? Math.round((S.xp - lv.base) / (lv.next - lv.base) * 100) : 100;
-  m.innerHTML = `
-    ${C.enabled ? (u
-      ? `<div class="m-acct"><span class="me big">${meIcon()}</span><div class="m-who"><b>${esc(u.displayName || "")}</b><div class="hint">${esc(u.email || "")}</div>
-           <div class="hint ${C.error ? "t-bad" : ""}">${ic(C.error ? "triangle-alert" : "cloud")} ${sync}</div></div></div>`
-      : `<div class="m-acct guest"><div class="m-title">${ic("cloud")} تقدمك على الجهاز ده بس</div><div class="hint">سجّل عشان ماتضيعش نقطك، وتكمّل من أي جهاز.</div>
-         <button class="primary wide" data-m="in">الدخول بحساب Google</button></div>`) : ""}
-    <div class="m-block"><div class="m-row"><span class="hint">المستوى</span><b>${lv.name}</b></div>
-      <div class="bar"><div style="width:${pct}%"></div></div>
-      <div class="hint">${lv.next ? `فاضل ${lv.next - S.xp} نقطة للمستوى الجاي` : "وصلت لآخر مستوى"}</div></div>
-    <div class="m-block"><div class="m-title">${ic("target")} هدف كل يوم</div>
-      <div class="seg" role="radiogroup" aria-label="هدف كل يوم">${[[30,"خفيف"],[50,"عادي"],[100,"جامد"],[200,"وحش"]].map(([g,n])=>`<button role="radio" aria-checked="${S.goal===g}" data-g="${g}" class="${S.goal===g?"on":""}">${g}<small>${n}</small></button>`).join("")}</div></div>
-    ${reminderBlock()}
-    <label class="m-row switch"><span class="m-title">${ic("volume-2")} أصوات الصح والغلط</span><input type="checkbox" role="switch" data-m="snd" ${S.sound===false?"":"checked"}></label>
-    ${u ? "" : `<div class="m-block"><div class="m-title">نسخة احتياطية</div><div class="m-links"><button class="txt" data-m="exp">${ic("download")} انسخ تقدمك</button><button class="txt" data-m="imp">${ic("upload")} رجّع نسخة</button></div></div>`}
-    ${u ? `<button class="txt danger" data-m="out">${ic("log-out")} خروج من الحساب</button>` : ""}`;
-  document.body.append(bg, m);
-  const mb = document.getElementById("meBtn");                 // anchor under the button (wide screens)
-  if (mb){ const r = mb.getBoundingClientRect(); m.style.left = Math.max(10, Math.min(r.left, innerWidth - m.offsetWidth - 10)) + "px"; }
+  const level = `<div class="m-level"><div class="m-row"><span>المستوى: <b>${lv.name}</b></span>
+      <span class="hint">${lv.next ? `فاضل ${lv.next - S.xp} نقطة` : "آخر مستوى"}</span></div><div class="bar"><div style="width:${pct}%"></div></div></div>`;
+  m.innerHTML = `<div class="m-grab" aria-hidden="true"></div>
+    <div class="m-head">${u
+      ? `<span class="me big">${meIcon()}</span><div class="m-who"><b>${esc(u.displayName || u.email || "")}</b>
+           <div class="hint ${C.error ? "t-bad" : ""}">${ic(C.error ? "triangle-alert" : "cloud")}<span>${sync}</span></div></div>`
+      : `<div class="m-who"><b>حسابك والإعدادات</b></div>`}
+      <button class="icon-btn sm m-x" data-m="close" aria-label="اقفل">${ic("x")}</button></div>
+    ${C.enabled && !u ? `<div class="m-guest"><div class="m-title">${ic("cloud")}<span>تقدمك على الجهاز ده بس</span></div>
+        <div class="hint">سجّل دخول عشان نقطك ماتضيعش، وتكمّل من أي جهاز.</div>
+        <button class="primary" data-m="in">الدخول بحساب Google</button></div>` : ""}
+    ${level}
+    <div class="m-group">
+      <div class="m-item stack"><div class="m-title">${ic("target")}<span>هدف كل يوم</span></div>
+        <div class="seg" role="radiogroup" aria-label="هدف كل يوم">${[[30,"خفيف"],[50,"عادي"],[100,"جامد"],[200,"وحش"]].map(([g,n])=>
+          `<button role="radio" aria-checked="${S.goal===g}" data-g="${g}" class="${S.goal===g?"on":""}">${g}<small>${n}</small></button>`).join("")}</div></div>
+      ${reminderBlock()}
+      <label class="m-item switch"><span class="m-title">${ic("volume-2")}<span>أصوات الصح والغلط</span></span>
+        <input type="checkbox" role="switch" data-m="snd" ${S.sound===false?"":"checked"}></label>
+      ${PU() && PU().canInstall ? `<button class="m-item" data-m="inst"><span class="m-title">${ic("smartphone")}<span>ثبّت التطبيق على جهازك</span></span>${ic("chevron-left","chev")}</button>` : ""}
+    </div>
+    ${u ? `<button class="m-out" data-m="out">${ic("log-out")}<span>خروج من الحساب</span></button>` : ""}`;
+  if (fresh){
+    const mb = document.getElementById("meBtn");                 // anchor under the button (wide screens only; phones get the bottom sheet)
+    if (mb && innerWidth >= 640){ const r = mb.getBoundingClientRect(); m.style.left = Math.max(10, Math.min(r.left, innerWidth - m.offsetWidth - 10)) + "px"; }
+  } else m.classList.add("still");
+  m.scrollTop = keepY;
   const on = (k, f)=>{ const b = m.querySelector(`[data-m="${k}"]`); if (b) b.onclick = f; };
+  on("close", closeMenu);
   on("in", ()=>{ closeMenu(); C.signIn(); });
   on("out", ()=>{ closeMenu(); C.signOut(); });
   m.querySelector('[data-m="snd"]').onchange = e=>{ S.sound = e.target.checked; saveS(); if (S.sound) sfx("ok"); };
-  m.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ S.goal = +b.dataset.g; saveS(); renderTop(); openMenu(); document.dispatchEvent(new Event("progress-synced")); });
-  on("exp", e=>{ navigator.clipboard.writeText(btoa(unescape(encodeURIComponent(JSON.stringify(S))))); e.currentTarget.innerHTML = ic("check") + " اتنسخت، احفظها في مكان"; });
-  on("imp", ()=>{ const t = prompt("الصق النسخة الاحتياطية هنا:"); if (!t) return;
-    try{ localStorage.setItem(KEY, decodeURIComponent(escape(atob(t.trim())))); location.reload(); }catch(e){ alert("النسخة دي مش سليمة"); } });
+  m.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ S.goal = +b.dataset.g; saveS(); renderTop(); openMenu();
+    document.dispatchEvent(new Event("progress-synced")); m.focus({preventScroll:true}); });
   const P = PU();
   const sw = m.querySelector('[data-m="push"]');
   if (sw) sw.onchange = async e=>{ e.target.disabled = true;
-    if (e.target.checked) await enableReminder(); else { await P.disable(); toast("وقّفنا التذكير اليومي"); }
-    openMenu(); };
+    if (e.target.checked) await enableReminder(); else { await P.disable(); toast("وقّفنا التذكير اليومي", "info"); }
+    if (document.getElementById("menu")) openMenu(); };
   const tm = m.querySelector('[data-m="ptime"]');
   if (tm) tm.onchange = e=>{ P.setTime(e.target.value === "auto" ? null : +e.target.value).then(()=>toast("اتغيّر وقت التذكير", "ok")).catch(()=>toast("ماتغيّرش، جرّب تاني", "bad")); };
-  on("ptest", async e=>{ e.currentTarget.disabled = true; const j = await P.test().catch(()=>null);
-    toast(j && j.ok ? "اتبعت، بص على الإشعارات" : j && j.error === "slow_down" ? "استنى دقيقة وجرّب تاني" : "ماوصلش، جرّب كمان شوية", j && j.ok ? "ok" : "bad"); });
+  on("ptest", async e=>{ const b = e.currentTarget; b.disabled = true; const j = await P.test().catch(()=>null);
+    toast(j && j.ok ? "اتبعت، بص على الإشعارات" : j && j.error === "slow_down" ? "استنى دقيقة وجرّب تاني" : "ماوصلش، جرّب كمان شوية", j && j.ok ? "ok" : "bad");
+    setTimeout(()=>{ b.disabled = false; }, 4000); });
   on("inst", ()=>{ closeMenu(); P.install(); });
-  document.addEventListener("keydown", menuEsc);
-  (m.querySelector("button,input") || m).focus();
+  if (fresh) m.focus({preventScroll:true});   // focus inside the dialog (Esc / Tab work) without a ring on a random button
 }
 function reminderBlock(){
   const P = PU(); if (!P) return "";
-  const inst = P.canInstall ? `<button class="txt" data-m="inst">${ic("smartphone")} ثبّت التطبيق على جهازك</button>` : "";
-  if (P.needsInstall) return `<div class="m-block"><div class="m-title">${ic("bell")} تذكير يومي</div>
+  if (P.needsInstall) return `<div class="m-item stack"><div class="m-title">${ic("bell")}<span>تذكير يومي</span></div>
     <div class="hint">على الآيفون: دوس <b>مشاركة</b> وبعدين <b>إضافة إلى الشاشة الرئيسية</b>، وافتح التطبيق من هناك عشان التذكير يشتغل.</div></div>`;
-  if (!P.canAsk) return inst ? `<div class="m-block">${inst}</div>` : "";
+  if (!P.canAsk) return "";
   const t = P.min;
-  return `<div class="m-block">
-    <label class="m-row switch"><span class="m-title">${ic("bell")} تذكير يومي</span><input type="checkbox" role="switch" data-m="push" ${P.on ? "checked" : ""} ${P.denied ? "disabled" : ""}></label>
-    ${P.denied ? `<div class="hint">الإشعارات مقفولة للموقع ده من إعدادات المتصفح.</div>` : P.on ? `
-      <label class="m-row"><span class="hint">الوقت</span><select class="sel" data-m="ptime">
+  return `<div class="m-item stack">
+    <label class="switch m-row"><span class="m-title">${ic("bell")}<span>تذكير يومي</span></span><input type="checkbox" role="switch" data-m="push" ${P.on ? "checked" : ""} ${P.denied ? "disabled" : ""}></label>
+    ${P.denied ? `<div class="hint">الإشعارات مقفولة للموقع ده. افتحها من إعدادات المتصفح (علامة القفل جنب اللينك).</div>` : P.on ? `
+      <div class="m-sub"><select class="sel" data-m="ptime" aria-label="وقت التذكير">
         <option value="auto" ${t == null ? "selected" : ""}>تلقائي: في وقت مذاكرتك</option>
         ${Array.from({length: 15}, (_, i)=>i + 8).map(h=>`<option value="${h*60}" ${t === h*60 ? "selected" : ""}>${hourLabel(h)}</option>`).join("")}
-      </select></label>
-      <button class="txt" data-m="ptest">${ic("bell")} ابعتلي تذكير تجربة</button>` : `<div class="hint">مرة واحدة في اليوم، ومش هنبعت لو ذاكرت خلاص.</div>`}
-    ${inst}</div>`;
+      </select><button class="txt" data-m="ptest">ابعت تجربة</button></div>` : `<div class="hint">مرة واحدة في اليوم، ومش هنبعت لو ذاكرت خلاص.</div>`}</div>`;
 }
 function menuEsc(e){ if (e.key === "Escape") closeMenu(); }
-function closeMenu(){ ["menu","menuBg"].forEach(id=>{ const x = document.getElementById(id); if (x) x.remove(); }); document.removeEventListener("keydown", menuEsc); }
+function closeMenu(){
+  const had = document.getElementById("menu");
+  ["menu","menuBg"].forEach(id=>{ const x = document.getElementById(id); if (x) x.remove(); });
+  document.documentElement.classList.remove("menu-open");
+  document.removeEventListener("keydown", menuEsc);
+  const mb = document.getElementById("meBtn"); if (had && mb) mb.focus({preventScroll:true});
+}
 document.addEventListener("cloud-change", ()=>{ if (document.getElementById("topbar")) renderTop(); if (document.getElementById("menu")) openMenu(); });
 
 /** Gentle sign-in nudge: only for guests who already have progress worth keeping; dismissing snoozes it a week. */
@@ -239,14 +262,15 @@ document.addEventListener("focusout", e=>{ if (e.target.matches("textarea,input"
 
 // ===== toast: short feedback that is always visible, wherever the user scrolled =====
 let TOAST_T = null;
-/** kind: ok | bad | xp (xp shows a star). text is plain text. */
+/** kind: ok | bad | xp (xp shows a star) | info (neutral: a setting changed, nothing was right or wrong). text is plain text. */
 function toast(text, kind = "ok"){
   let t = document.getElementById("toast");
   if (!t){ t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role","status"); document.body.append(t); }
-  const icn = kind === "bad" ? ic("circle-x") : kind === "xp" ? ic("star","fill") : ic("circle-check");
-  t.innerHTML = icn + `<span>${esc(text)}</span>`; t.className = "toast show " + kind;
+  const icn = kind === "bad" ? ic("circle-x") : kind === "xp" ? ic("star","fill") : kind === "info" ? ic("info") : ic("circle-check");
+  // "+10" / "×2" / "70%" stay in LTR order inside the Arabic line (otherwise RTL shows "10+")
+  t.innerHTML = icn + `<span>${arT(text).replace(/[+×]?\d+%?/g, m=>`<bdi dir="ltr">${m}</bdi>`)}</span>`; t.className = "toast show " + kind;
   if (kind === "bad") sfx("bad");
-  clearTimeout(TOAST_T); TOAST_T = setTimeout(()=>t.className = "toast " + kind, 1400);
+  clearTimeout(TOAST_T); TOAST_T = setTimeout(()=>t.className = "toast " + kind, Math.min(4000, 1400 + text.length * 35));   // long messages stay readable
 }
 
 // ===== tiny sounds + confetti (fun, cheap, muted with S.sound=false) =====

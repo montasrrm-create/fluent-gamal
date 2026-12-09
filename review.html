@@ -42,7 +42,7 @@ function load(all){
 function next(){
   const f = document.getElementById("flash"), b = document.getElementById("btns");
   document.getElementById("count").textContent = queue.length ? `${startN - queue.length + 1}/${startN}` : "";
-  document.getElementById("rbar").style.width = startN ? ((startN - queue.length) / startN * 100) + "%" : "100%";
+  document.getElementById("rbar").style.width = startN ? ((startN - queue.length) / startN * 100) + "%" : "0%";   // nothing to review = empty bar, not a "finished" one
   document.getElementById("flipMode").hidden = !queue.length;
   if (!queue.length){
     const total = Object.keys(S.srs).length;
@@ -69,7 +69,7 @@ function next(){
   };
   syncNav();
 }
-document.getElementById("flipMode").onclick=()=>{ mode = mode==="en" ? "ar" : "en"; toast(mode==="en" ? "من الإنجليزي للعربي" : "من العربي للإنجليزي (أصعب)"); load(false); };
+document.getElementById("flipMode").onclick=()=>{ mode = mode==="en" ? "ar" : "en"; toast(mode==="en" ? "من الإنجليزي للعربي" : "من العربي للإنجليزي (أصعب)", "info"); load(false); };
 load(false);
 </script>
 </body>
