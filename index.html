@@ -48,6 +48,7 @@
 <script src="data/grammar.js?v=20261209a"></script>
 <script src="js/icons.js?v=20261209a"></script>
 <script src="js/common.js?v=20261209a"></script>
+<script src="js/content.js?v=20261209a"></script>
 <script type="module" src="js/cloud.js?v=20261209a"></script>
 <script src="js/drill.js?v=20261209a"></script>
 <script>
@@ -84,21 +85,25 @@ function draw(){
   // 3) all tracks, collapsed except the one you're on
   const box = document.getElementById("tracks"); box.innerHTML = "";
   TRACKS.forEach(t=>{
-    const ls = LESSONS.filter(l=>l.id.startsWith(t.id+"-")), dn = ls.filter(l=>S.done[l.id]).length;
+    // built-ins first, then uploaded lessons (js/content.js); locked Pro ones are listed but not counted
+    const all = [...LESSONS.filter(l=>l.id.startsWith(t.id+"-")), ...(typeof CONTENT !== "undefined" ? CONTENT.lessonsOf(t.id) : [])];
+    const ls = all.filter(l=>!l.locked), dn = ls.filter(l=>S.done[l.id]).length;
     const d = document.createElement("details"); d.className="track";
     d.setAttribute("name", "trk");
     d.open = !!(nx && nx.id.startsWith(t.id+"-"));
     d.innerHTML = `<summary>${trackIcon(t, true)}<span class="grow"><b>${t.name}</b><span class="hint">${dn} من ${ls.length} دروس</span>
         <span class="bar"><span style="width:${ls.length?dn/ls.length*100:0}%"></span></span></span>${ic("chevron-down","chev")}</summary>
       <p class="hint desc">${rich(t.desc)}</p>
-      <ol>${ls.map(l=>`<li><a href="lesson.html?id=${l.id}"><span class="lt">${arT(l.ar)}${l.lvl?`<span class="lvbadge">${l.lvl}</span>`:""}</span>${S.done[l.id] ? ic("circle-check","t-ok") : `<span class="hint">${l.min} د</span>`}</a></li>`).join("")}</ol>`;
+      <ol>${all.map(l=>`<li><a href="lesson.html?id=${l.id}"><span class="lt">${arT(l.ar)}${l.lvl?`<span class="lvbadge">${l.lvl}</span>`:""}${l.tier==="pro"?CONTENT.badge(l.locked):""}</span>${S.done[l.id] ? ic("circle-check","t-ok") : `<span class="hint">${l.min} د</span>`}</a></li>`).join("")}</ol>`;
     box.append(d);
   });
 }
 document.getElementById("goalEdit").onclick = e=>{ e.preventDefault(); openMenu(); };
 document.addEventListener("cloud-change", draw);
 document.addEventListener("progress-synced", draw);
+document.addEventListener("content-change", draw);
 draw();
+if (typeof CONTENT !== "undefined") CONTENT.load();
 </script>
 </body>
 </html>

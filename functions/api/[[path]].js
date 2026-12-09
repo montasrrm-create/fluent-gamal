@@ -3,6 +3,7 @@ import { verifyFirebaseToken } from "../_lib/auth.js";
 import { db, pushDb } from "../_lib/db.js";
 import { decide, pick, fill, isWin, learnTime, localNow, sendFCM, GOODBYE } from "../_lib/push.js";
 import { FIREBASE_PROJECT_ID } from "../_lib/config.js";
+import { contentRoute, subscriptionRoute } from "../_lib/content-api.js";
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
@@ -16,6 +17,8 @@ export async function onRequest({ request, env, params }) {
   if (!env.DB || !FIREBASE_PROJECT_ID) return json({ error: "not_configured" }, 503);
 
   if (path.startsWith("push/")) return pushRoute(path.slice(5), request, env);
+  if (path === "me/subscription") return subscriptionRoute(request, env, t => verifyFirebaseToken(t, FIREBASE_PROJECT_ID));
+  if (path.startsWith("content/")) return contentRoute(path.slice(8), request, env, t => verifyFirebaseToken(t, FIREBASE_PROJECT_ID));
 
   let user;
   try {

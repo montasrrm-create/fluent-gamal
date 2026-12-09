@@ -3,10 +3,21 @@
 // Nothing that leaves or goes back sits at the bottom, where the palm rests while holding the phone.
 (function(){
   const id = new URLSearchParams(location.search).get("id");
-  const L = lessonById(id);
   const main = document.getElementById("main");
   document.body.classList.add("focus");
-  if (!L){ main.innerHTML = `<div class="card center"><h2>الدرس ده مش موجود</h2><a class="primary" href="index.html">ارجع للرئيسية</a></div>`; return; }
+  const missing = ()=>{ main.innerHTML = `<div class="card center"><h2>الدرس ده مش موجود</h2><a class="primary" href="index.html">ارجع للرئيسية</a></div>`; };
+  if (lessonById(id)) return run(lessonById(id));
+  // not built in → uploaded lesson from the server (js/content.js): may be Pro-only or a draft preview
+  if (!id || typeof CONTENT === "undefined" || !trackOf(id)) return missing();
+  main.innerHTML = `<div class="card center"><p class="muted">بنجهّز الدرس…</p></div>`;
+  CONTENT.item(id).then(async j=>{
+    if (!j.data){ main.innerHTML = CONTENT.lockedHTML(j.error, "lesson"); CONTENT.wireLocked(main); return; }
+    const d = j.data.drill;
+    if (d && typeof GRAMMAR !== "undefined" && !GRAMMAR.some(u=>u.id === d)){ const g = await CONTENT.item(d); if (g.data) GRAMMAR.push(g.data); }
+    main.innerHTML = ""; run(j.data);
+  });
+
+  function run(L){
   const T = trackOf(L.id);
   document.title = `${L.ar} — FluentVibes`;
   let lessonXP = 0;
@@ -160,10 +171,11 @@
   if (L.order && L.order.length){
     const s = document.createElement("section");
     s.innerHTML = `<div class="eyebrow">تمرين</div><h2>رتّب الجملة</h2><p class="muted">دوس على الكلمات بالترتيب، وهنصحّح لما تخلص. عايز تشيل كلمة؟ دوس عليها فوق.</p>`;
-    L.order.forEach((sent,i)=>{
+    L.order.forEach((o,i)=>{
+      const sent = typeof o === "string" ? o : o.en;   // uploaded lessons: {en, ar}
       const words = sent.split(" ");
       const c=document.createElement("div"); c.className="card has-reset";
-      c.innerHTML = `<div class="hint">جملة ${i+1}</div><button class="icon-btn sm reset-ic" data-a="reset" aria-label="من الأول" title="من الأول">${ic("rotate-ccw")}</button><div class="built"></div><div class="bank"></div><div class="fb"></div>`;
+      c.innerHTML = `<div class="hint">${o.ar ? arT(o.ar) : `جملة ${i+1}`}</div><button class="icon-btn sm reset-ic" data-a="reset" aria-label="من الأول" title="من الأول">${ic("rotate-ccw")}</button><div class="built"></div><div class="bank"></div><div class="fb"></div>`;
       const built=c.querySelector(".built"), bank=c.querySelector(".bank"), fb=c.querySelector(".fb");
       let tries=0, solved=false;
       function fill(){ built.innerHTML=""; bank.innerHTML="";
@@ -296,4 +308,5 @@
   addEventListener("scroll", ()=>{ clearTimeout(scrollT); scrollT = setTimeout(saveY, 200); }, {passive:true});
   addEventListener("pagehide", saveY);
   document.addEventListener("visibilitychange", ()=>{ if (document.hidden) saveY(); });
+  }
 })();

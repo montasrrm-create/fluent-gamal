@@ -23,18 +23,21 @@
 <script src="data/grammar.js?v=20261209a"></script>
 <script src="js/icons.js?v=20261209a"></script>
 <script src="js/common.js?v=20261209a"></script>
+<script src="js/content.js?v=20261209a"></script>
 <script type="module" src="js/cloud.js?v=20261209a"></script>
 <script src="js/drill.js?v=20261209a"></script>
 <script>
 const main = document.getElementById("main");
-const LV_ORDER = ["A2","B1","B2"];
+const LV_ORDER = ["A1","A2","B1","B2"];
+const HAS_C = typeof CONTENT !== "undefined";   // uploaded units (js/content.js)
+let VIEW = "hub";
 const unitById = id => GRAMMAR.find(u=>u.id===id);
 const poolOf = units => units.flatMap(u=>u.items.map((_,i)=>({u,i})));
 // browse mode (hub, unit) ↔ focus mode (a round): header, tab bar and focus bar swap
 function browse(){ document.body.classList.remove("focus"); const f = document.getElementById("focusbar"); if (f) f.remove(); renderTop(); renderTabs("gym"); }
 
 function hub(){
-  browse();
+  VIEW = "hub"; browse();
   history.replaceState(null, "", "grammar.html");
   const started = GRAMMAR.filter(u=>S.gram[u.id] && S.gram[u.id].rounds);
   const totalStars = GRAMMAR.reduce((s,u)=>s+unitStars(u),0);
@@ -44,10 +47,12 @@ function hub(){
     ${started.length >= 2
       ? `<button class="primary wide" id="mix">${ic("shuffle")}<span>خلطة من الـ ${started.length} قواعد اللي لعبتها</span></button>`
       : firstNew ? `<a class="primary wide" href="?u=${firstNew.id}" data-u="${firstNew.id}"><span>${started.length ? "القاعدة الجاية" : "ابدأ بأول قاعدة"}: ${arT(firstNew.ar)}</span>${ic("chevron-left")}</a>` : ""}
-    ${LV_ORDER.map(lv=>{ const us = GRAMMAR.filter(u=>u.lvl===lv); if(!us.length) return "";
+    ${LV_ORDER.map(lv=>{ const us = GRAMMAR.filter(u=>u.lvl===lv);
+      const lk = HAS_C ? CONTENT.grammarItems().filter(i=>i.locked && i.level===lv) : []; if(!us.length && !lk.length) return "";
       return `<h2 class="sec-title">مستوى ${lv}</h2><div class="units">${us.map(u=>{ const t = TRACKS.find(x=>x.id===u.t);
         return `<a class="unit" href="?u=${u.id}" data-u="${u.id}">${trackIcon(t)}
-          <span class="grow"><b>${arT(u.ar)}</b><span class="hint en-sub">${esc(u.en)}</span></span>${starsHTML(unitStars(u))}</a>`; }).join("")}</div>`; }).join("")}`;
+          <span class="grow"><b>${arT(u.ar)}</b>${HAS_C && CONTENT.tierOf(u.id)==="pro" ? CONTENT.badge(false) : ""}<span class="hint en-sub">${esc(u.en)}</span></span>${starsHTML(unitStars(u))}</a>`; }).join("")}${lk.map(i=>{ const t = TRACKS.find(x=>x.id===i.track);
+        return `<a class="unit" href="?u=${i.id}" data-u="${i.id}">${trackIcon(t)}<span class="grow"><b>${arT(i.title)}</b>${CONTENT.badge(true)}</span></a>`; }).join("")}</div>`; }).join("")}`;
   main.querySelectorAll("[data-u]").forEach(a=>a.onclick=e=>{ e.preventDefault(); unit(a.dataset.u); });
   const mixBtn = document.getElementById("mix");
   if (mixBtn) mixBtn.onclick = ()=>play("خلطة", poolOf(started), 15, ()=>hub());
@@ -55,8 +60,10 @@ function hub(){
 }
 
 function unit(id){
-  const u = unitById(id); if (!u) return hub();
-  browse();
+  const u = unitById(id);
+  if (!u && HAS_C && /^g-p-/.test(id)) return remoteUnit(id);
+  if (!u) return hub();
+  VIEW = "unit"; browse();
   history.replaceState(null, "", "grammar.html?u="+id);
   const t = TRACKS.find(x=>x.id===u.t), st = S.gram[u.id];
   main.innerHTML = `<a class="txt back-link" href="grammar.html" id="back">${ic("chevron-right")}<span>كل القواعد</span></a>
@@ -72,8 +79,20 @@ function unit(id){
   scrollTo({top:0, behavior:"instant"});
 }
 
+// uploaded unit not loaded yet (draft preview, Pro, or still loading): fetch it, or show the locked card
+function remoteUnit(id){
+  VIEW = "unit"; browse();
+  main.innerHTML = `<div class="card center"><p class="muted">بنجهّز التمرين…</p></div>`;
+  CONTENT.item(id).then(j=>{
+    if (VIEW !== "unit") return;
+    if (j.data){ if (!unitById(j.data.id)) GRAMMAR.push(j.data); return unit(id); }
+    main.innerHTML = CONTENT.lockedHTML(j.error, "grammar"); CONTENT.wireLocked(main);
+  });
+}
+
 // focus mode: ✕ top-right, progress + combo in the top bar, nothing else
 function play(title, pool, n, back){
+  VIEW = "play";
   document.body.classList.add("focus");
   ["topbar","tabbar"].forEach(i=>{ const x = document.getElementById(i); if (x) x.remove(); });
   let fb = document.getElementById("focusbar");
@@ -88,6 +107,8 @@ function play(title, pool, n, back){
 
 const qu = new URLSearchParams(location.search).get("u");
 qu ? unit(qu) : hub();
+if (HAS_C){ const redraw = ()=>{ if (VIEW === "hub") hub(); };
+  CONTENT.loadGrammar().then(redraw); document.addEventListener("content-change", ()=>CONTENT.loadGrammar().then(redraw)); }
 </script>
 </body>
 </html>

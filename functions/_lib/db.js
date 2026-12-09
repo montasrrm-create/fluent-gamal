@@ -53,3 +53,105 @@ export function pushDb(env) {
     countWin(t) { return D.prepare(`UPDATE push_stats SET wins = wins + 1 WHERE template = ?1`).bind(t).run(); },
   };
 }
+
+// ----- AI-authored content (lessons / grammar units) + admin keys for the MCP server -----
+const META = `id, kind, track, title, level, minutes, tier, sort`;
+export function contentDb(env) {
+  const D = env.DB;
+  return {
+    /** published items, metadata only (public catalog) */
+    catalog() {
+      return D.prepare(`SELECT ${META} FROM content WHERE status = 'published' ORDER BY kind, track, sort, id`)
+        .all().then(r => r.results || []);
+    },
+    /** admin listing; every filter optional */
+    list({ kind = null, track = null, status = null } = {}) {
+      return D.prepare(
+        `SELECT ${META}, status, created_at, updated_at FROM content
+         WHERE (?1 IS NULL OR kind = ?1) AND (?2 IS NULL OR track = ?2) AND (?3 IS NULL OR status = ?3)
+         ORDER BY kind, track, sort, id`
+      ).bind(kind, track, status).all().then(r => r.results || []);
+    },
+    get(id) { return D.prepare(`SELECT * FROM content WHERE id = ?1`).bind(id).first(); },
+    nextSort(kind, track) {
+      return D.prepare(`SELECT COALESCE(MAX(sort), 0) + 10 AS s FROM content WHERE kind = ?1 AND track = ?2`)
+        .bind(kind, track).first().then(r => (r ? r.s : 10));
+    },
+    upsert(c) {
+      const t = now();
+      return D.prepare(
+        `INSERT INTO content (id, kind, track, title, level, minutes, tier, status, sort, data, created_at, updated_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?11)
+         ON CONFLICT (id) DO UPDATE SET kind = excluded.kind, track = excluded.track, title = excluded.title,
+           level = excluded.level, minutes = excluded.minutes, tier = excluded.tier, status = excluded.status,
+           sort = excluded.sort, data = excluded.data, updated_at = excluded.updated_at`
+      ).bind(c.id, c.kind, c.track, c.title, c.level, c.minutes, c.tier, c.status, c.sort, c.data, t).run();
+    },
+    setStatus(id, status) {
+      return D.prepare(`UPDATE content SET status = ?2, updated_at = ?3 WHERE id = ?1`).bind(id, status, now()).run()
+        .then(r => (r.meta && r.meta.changes) || 0);
+    },
+    setTier(id, tier) {
+      return D.prepare(`UPDATE content SET tier = ?2, updated_at = ?3 WHERE id = ?1`).bind(id, tier, now()).run()
+        .then(r => (r.meta && r.meta.changes) || 0);
+    },
+    remove(id) {
+      return D.prepare(`DELETE FROM content WHERE id = ?1`).bind(id).run().then(r => (r.meta && r.meta.changes) || 0);
+    },
+    /** admin key lookup by hex SHA-256 */
+    keyByHash(hash) { return D.prepare(`SELECT key_hash, label FROM admin_keys WHERE key_hash = ?1`).bind(hash).first(); },
+    touchKey(hash) { return D.prepare(`UPDATE admin_keys SET last_used_at = ?2 WHERE key_hash = ?1`).bind(hash, now()).run(); },
+  };
+}
+
+// ----- Pro subscriptions (granted by the owner via MCP; see migrations/0003) -----
+const addMonths = (iso, m) => { const d = new Date(iso); const day = d.getUTCDate(); d.setUTCMonth(d.getUTCMonth() + m);
+  if (d.getUTCDate() < day) d.setUTCDate(0); return d.toISOString(); };   // 31 Jan + 1 month = 28/29 Feb
+export function subsDb(env) {
+  const D = env.DB;
+  const ACTIVE = `revoked_at IS NULL AND ends_at > ?1`;
+  return {
+    /** attach rows granted to this verified email before the user signed up */
+    link(uid, email) {
+      return D.prepare(`UPDATE subscriptions SET user_id = ?1 WHERE email = ?2 AND user_id IS NULL`).bind(uid, email).run();
+    },
+    /** active rows for a uid and/or verified email (email may be null) */
+    active(uid, email) {
+      return D.prepare(`SELECT * FROM subscriptions WHERE ${ACTIVE} AND (user_id = ?2 OR email = ?3) ORDER BY ends_at`)
+        .bind(now(), uid, email).all().then(r => r.results || []);
+    },
+    history(uid, email) {
+      return D.prepare(`SELECT * FROM subscriptions WHERE user_id = ?1 OR email = ?2 ORDER BY created_at DESC`)
+        .bind(uid, email).all().then(r => r.results || []);
+    },
+    /** new period after the latest active one for this email (stacking) */
+    async grant(email, months, note) {
+      const t = now();
+      const last = await D.prepare(`SELECT MAX(ends_at) AS e FROM subscriptions WHERE ${ACTIVE} AND email = ?2`).bind(t, email).first();
+      const starts = last && last.e && last.e > t ? last.e : t;
+      const u = await D.prepare(`SELECT id FROM users WHERE LOWER(email) = ?1`).bind(email).first();
+      const row = { id: crypto.randomUUID(), email, user_id: u ? u.id : null, plan: "pro", months, starts_at: starts,
+        ends_at: addMonths(starts, months), note: note || null, created_at: t, revoked_at: null };
+      await D.prepare(`INSERT INTO subscriptions (id, email, user_id, plan, months, starts_at, ends_at, note, created_at)
+        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`)
+        .bind(row.id, row.email, row.user_id, row.plan, row.months, row.starts_at, row.ends_at, row.note, row.created_at).run();
+      if (u) await D.prepare(`UPDATE users SET plan = 'pro' WHERE id = ?1`).bind(u.id).run();   // mirror only
+      return row;
+    },
+    /** revoke every active (and future, stacked) period of this email */
+    async revoke(email, note) {
+      const t = now();
+      const r = await D.prepare(`UPDATE subscriptions SET revoked_at = ?1,
+          note = CASE WHEN ?3 IS NULL THEN note ELSE COALESCE(note || ' | ', '') || ?3 END
+        WHERE ${ACTIVE} AND email = ?2`).bind(t, email, note || null).run();
+      await D.prepare(`UPDATE users SET plan = 'free' WHERE LOWER(email) = ?1`).bind(email).run();
+      return (r.meta && r.meta.changes) || 0;
+    },
+    list({ email = null, active = null } = {}) {
+      return D.prepare(`SELECT * FROM subscriptions WHERE (?2 IS NULL OR email = ?2)
+          AND (?3 IS NULL OR (?3 = 1 AND revoked_at IS NULL AND starts_at <= ?1 AND ends_at > ?1)
+            OR (?3 = 0 AND NOT (revoked_at IS NULL AND starts_at <= ?1 AND ends_at > ?1)))
+        ORDER BY email, starts_at`).bind(now(), email, active === null ? null : active ? 1 : 0).all().then(r => r.results || []);
+    },
+  };
+}

@@ -1,0 +1,316 @@
+// AI-authored content: strict validators + the authoring guide served by the MCP tool get_authoring_guide.
+// The validators accept EXACTLY what js/lesson.js and js/drill.js can run, so a bad upload is refused
+// here with a message the authoring AI can fix from, instead of breaking a learner's screen.
+import { TRACK_IDS, TRACKS_INFO, BUILTIN_LESSON_IDS, BUILTIN_GRAMMAR_IDS, EXAMPLE_LESSON, EXAMPLE_GRAMMAR } from "./builtin-ids.js";
+
+// CEFR level of every uploaded item (required): content is picked by level after the placement test
+export const LEVELS = ["A1", "A2", "B1", "B2"];
+const ARABIC = /[\u0600-\u06FF]/;
+export const MAX_JSON = 200 * 1024;
+
+const EMOJI = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u200D\u20E3]/u;
+// rich() in common.js turns these 4 markers into icons; they are the only symbols allowed, and only in rich-HTML fields
+const RICH_MARKERS = /❌\uFE0F?|✅\uFE0F?|✔\uFE0F?|⚠\uFE0F?|💡/gu;
+const RICH_TAGS = new Set(["b", "i", "em", "strong", "br", "span", "div", "p", "ul", "ol", "li", "small", "code", "s"]);
+const RICH_CLASSES = new Set(["en", "formula"]);
+
+export const lessonIdRe = new RegExp(`^(${TRACK_IDS.join("|")})-p[a-z0-9]+(-[a-z0-9]+)*$`);
+export const grammarIdRe = /^g-p-[a-z0-9]+(-[a-z0-9]+)*$/;
+
+// ---------- small checkers (each pushes "path: problem" into errs) ----------
+function ctx() {
+  const errs = [];
+  const isStr = v => typeof v === "string";
+  const T = {
+    errs,
+    /** plain text: rendered through esc(), so HTML would show literally and emoji are stripped */
+    plain(path, v, { min = 1, max = 300, optional = false } = {}) {
+      if (v === undefined && optional) return false;
+      if (!isStr(v)) { errs.push(`${path}: must be a string`); return false; }
+      if (v.trim().length < min) { errs.push(`${path}: must not be empty${min > 1 ? ` (at least ${min} characters)` : ""}`); return false; }
+      if (v.length > max) errs.push(`${path}: too long (${v.length} > ${max} characters)`);
+      if (/[<>]/.test(v)) errs.push(`${path}: plain text only, no HTML tags or < > characters`);
+      if (EMOJI.test(v)) errs.push(`${path}: no emoji allowed (the UI uses icons, never emoji)`);
+      if (v !== v.trim()) errs.push(`${path}: remove leading/trailing spaces`);
+      return true;
+    },
+    /** rich HTML: rendered through rich(); small whitelist of tags, only class="en" / "formula" */
+    rich(path, v, { max = 1500, optional = false } = {}) {
+      if (v === undefined && optional) return false;
+      if (!isStr(v) || !v.trim()) { errs.push(`${path}: must be a non-empty string`); return false; }
+      if (v.length > max) errs.push(`${path}: too long (${v.length} > ${max} characters)`);
+      if (EMOJI.test(v.replace(RICH_MARKERS, ""))) errs.push(`${path}: no emoji allowed (only the markers ❌ ✅ ⚠️ 💡, which become icons)`);
+      for (const m of v.matchAll(/<\s*(\/?)\s*([a-zA-Z0-9]+)([^>]*)>/g)) {
+        const tag = m[2].toLowerCase(), attrs = m[3].trim().replace(/\/$/, "").trim();
+        if (!RICH_TAGS.has(tag)) { errs.push(`${path}: tag <${tag}> not allowed (allowed: ${[...RICH_TAGS].join(", ")})`); continue; }
+        if (!attrs) continue;
+        const cm = /^class\s*=\s*(["'])([a-z ]+)\1$/.exec(attrs);
+        if (m[1] || !cm || !cm[2].split(" ").filter(Boolean).every(c => RICH_CLASSES.has(c)))
+          errs.push(`${path}: attributes not allowed on <${tag}> except class="en" or class="formula" (got: ${attrs.slice(0, 60)})`);
+      }
+      if (/<[^>]*$|^[^<]*>/.test(v.replace(/<[^<>]*>/g, ""))) errs.push(`${path}: unbalanced < or > (write &lt; / &gt; for literal signs)`);
+      return true;
+    },
+    arr(path, v, { min = 1, max = 50, optional = false } = {}) {
+      if (v === undefined && optional) return false;
+      if (!Array.isArray(v)) { errs.push(`${path}: must be an array`); return false; }
+      if (v.length < min) errs.push(`${path}: needs at least ${min} entries (has ${v.length})`);
+      if (v.length > max) errs.push(`${path}: at most ${max} entries (has ${v.length})`);
+      return true;
+    },
+    obj(path, v, allowed) {
+      if (!v || typeof v !== "object" || Array.isArray(v)) { errs.push(`${path}: must be an object`); return false; }
+      for (const k of Object.keys(v)) if (!allowed.includes(k)) errs.push(`${path}: unknown field "${k}" (allowed: ${allowed.join(", ")})`);
+      return true;
+    },
+    int(path, v, lo, hi) {
+      if (!Number.isInteger(v) || v < lo || v > hi) errs.push(`${path}: must be an integer from ${lo} to ${hi}`);
+    },
+    sentence(path, v, max = 200) {
+      if (!T.plain(path, v, { max })) return;
+      if (/\s{2,}/.test(v)) errs.push(`${path}: use single spaces between words`);
+    },
+  };
+  return T;
+}
+
+// ---------- lesson ----------
+const LESSON_KEYS = ["id", "ar", "lvl", "min", "intro", "drill", "words", "story", "note", "gaps", "quiz", "order", "shadow", "mission"];
+
+/** @returns {{ok:boolean, errors:string[]}} */
+export function validateLesson(L) {
+  const T = ctx(), E = T.errs;
+  if (!T.obj("lesson", L, LESSON_KEYS)) return { ok: false, errors: E };
+
+  if (typeof L.id !== "string" || !lessonIdRe.test(L.id))
+    E.push(`id: must look like "<track>-p<number or slug>", e.g. "hp-p01" or "st-p-negotiation-2" (lowercase; track one of ${TRACK_IDS.join(", ")})`);
+  else if (BUILTIN_LESSON_IDS.includes(L.id)) E.push(`id: "${L.id}" is a built-in lesson id`);
+  T.plain("ar", L.ar, { min: 3, max: 120 });
+  if (!LEVELS.includes(L.lvl)) E.push(`lvl: required CEFR level, one of ${LEVELS.join(", ")}`);
+  T.int("min", L.min, 3, 30);
+  T.rich("intro", L.intro, { optional: true, max: 400 });
+  if (L.drill !== undefined && !(typeof L.drill === "string" && (BUILTIN_GRAMMAR_IDS.includes(L.drill) || grammarIdRe.test(L.drill))))
+    E.push(`drill: must be a built-in grammar unit id (${BUILTIN_GRAMMAR_IDS.join(", ")}) or an uploaded one ("g-p-...")`);
+
+  // words: [english, arabic meaning, example?]
+  const keys = new Set();
+  if (T.arr("words", L.words, { min: 4, max: 14 })) L.words.forEach((w, i) => {
+    const p = `words[${i}]`;
+    if (!Array.isArray(w) || w.length < 2 || w.length > 3) { E.push(`${p}: must be ["english", "arabic meaning"] or ["english", "arabic meaning", "example sentence"]`); return; }
+    if (T.plain(`${p}[0]`, w[0], { max: 40 })) {
+      const k = w[0].toLowerCase();
+      if (keys.has(k)) E.push(`${p}[0]: duplicate word "${w[0]}"`);
+      keys.add(k);
+    }
+    T.plain(`${p}[1]`, w[1], { max: 80 });
+    if (w.length === 3) T.sentence(`${p}[2]`, w[2], 160);
+  });
+
+  // story: {title, text} with [shown] or [shown|word] links to the words list
+  if (T.obj("story", L.story, ["title", "text"])) {
+    T.plain("story.title", L.story.title, { max: 100 });
+    const tx = L.story.text;
+    if (T.plain("story.text", tx, { min: 300, max: 4000 })) {
+      const links = [...tx.matchAll(/\[([^\]|]+)(?:\|([^\]]+))?\]/g)];
+      const rest = tx.replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g, "");
+      if (/[\[\]|]/.test(rest)) E.push(`story.text: stray "[", "]" or "|" — word links must be exactly [shown] or [shown|word from words list]`);
+      if (links.length < 3) E.push(`story.text: mark at least 3 lesson words as [word] or [shown form|word]`);
+      for (const m of links) {
+        const shown = m[1], key = (m[2] || m[1]).toLowerCase();
+        if (shown !== shown.trim() || (m[2] && m[2] !== m[2].trim())) E.push(`story.text: "[${m[0].slice(1, -1)}]" has spaces next to [ ] or |`);
+        if (!keys.has(key)) E.push(`story.text: "${m[0]}" does not match any words[i][0]. ${m[2] ? `"${m[2]}" must equal a word exactly` : `Write it as [${shown}|base word] where base word equals a words[i][0] exactly`} (words: ${[...keys].join(", ")})`);
+      }
+      const used = new Set(links.map(m => (m[2] || m[1]).toLowerCase()));
+      const unused = [...keys].filter(k => !used.has(k));
+      if (keys.size && unused.length > Math.floor(keys.size / 2)) E.push(`story.text: most lesson words never appear as links in the story (missing: ${unused.join(", ")})`);
+    }
+  }
+
+  // note (optional): {title, html, ex?}
+  if (L.note !== undefined && T.obj("note", L.note, ["title", "html", "ex"])) {
+    T.plain("note.title", L.note.title, { max: 100 });
+    T.rich("note.html", L.note.html, { max: 2000 });
+    if (T.arr("note.ex", L.note.ex, { min: 1, max: 5, optional: true })) L.note.ex.forEach((s, i) => T.sentence(`note.ex[${i}]`, s, 160));
+  }
+
+  // gaps: [sentence with exactly one ___, answer]; the answer chips are all answers of the step
+  if (T.arr("gaps", L.gaps, { min: 3, max: 10 })) {
+    L.gaps.forEach((g, i) => {
+      const p = `gaps[${i}]`;
+      if (!Array.isArray(g) || g.length !== 2) { E.push(`${p}: must be ["sentence with ___ for the gap", "answer"]`); return; }
+      if (T.plain(`${p}[0]`, g[0], { max: 220 }) && g[0].split("___").length !== 2) E.push(`${p}[0]: must contain exactly one "___" (three underscores)`);
+      if (T.plain(`${p}[1]`, g[1], { max: 40 }) && g[1].includes("_")) E.push(`${p}[1]: the answer must not contain "_"`);
+    });
+    if (L.gaps.every(g => Array.isArray(g)) && new Set(L.gaps.map(g => g[1])).size < 2)
+      E.push(`gaps: needs at least 2 different answers (all answers are shown as the choices)`);
+  }
+
+  // quiz: [question, options[], correct index or -1 for opinion, why? (rich)]
+  if (T.arr("quiz", L.quiz, { min: 2, max: 8 })) L.quiz.forEach((q, i) => {
+    const p = `quiz[${i}]`;
+    if (!Array.isArray(q) || q.length < 3 || q.length > 4) { E.push(`${p}: must be ["question", ["option", ...], correctIndex, "explanation (optional)"]`); return; }
+    T.plain(`${p}[0]`, q[0], { max: 220 });
+    if (T.arr(`${p}[1]`, q[1], { min: 2, max: 5 })) {
+      q[1].forEach((o, k) => T.plain(`${p}[1][${k}]`, o, { max: 120 }));
+      if (new Set(q[1]).size !== q[1].length) E.push(`${p}[1]: options must be different from each other`);
+      if (!(q[2] === -1 || (Number.isInteger(q[2]) && q[2] >= 0 && q[2] < q[1].length)))
+        E.push(`${p}[2]: must be the 0-based index of the right option (0..${q[1].length - 1}), or -1 for an opinion question with no wrong answer`);
+    }
+    if (q.length === 4) T.rich(`${p}[3]`, q[3], { max: 600 });
+  });
+
+  // order (optional): {en, ar} — the learner sees the Arabic and rebuilds the English word by word (split on single spaces)
+  if (T.arr("order", L.order, { min: 1, max: 6, optional: true })) L.order.forEach((o, i) => {
+    const p = `order[${i}]`;
+    if (typeof o === "string") { E.push(`${p}: must be {"en": "English sentence", "ar": "its Arabic translation"} — a bare string has no Arabic`); return; }
+    if (!T.obj(p, o, ["en", "ar"])) return;
+    T.sentence(`${p}.en`, o.en, 120);
+    if (typeof o.en === "string") { const n = o.en.split(" ").length; if (n < 3 || n > 14) E.push(`${p}.en: needs 3 to 14 words (has ${n})`); }
+    if (T.plain(`${p}.ar`, o.ar, { min: 3, max: 200 }) && !ARABIC.test(o.ar)) E.push(`${p}.ar: must be the Arabic (Egyptian) translation of en`);
+  });
+  if (T.arr("shadow", L.shadow, { min: 1, max: 6, optional: true })) L.shadow.forEach((s, i) => T.sentence(`shadow[${i}]`, s, 160));
+  if (L.mission !== undefined) {
+    if (!Array.isArray(L.mission) || L.mission.length < 1 || L.mission.length > 2) E.push(`mission: must be ["English task/question", "Arabic hint (optional)"]`);
+    else { T.plain("mission[0]", L.mission[0], { max: 300 }); if (L.mission.length === 2) T.plain("mission[1]", L.mission[1], { max: 300 }); }
+  }
+  return { ok: E.length === 0, errors: E };
+}
+
+// ---------- grammar unit (also used for tests / exams) ----------
+const GRAMMAR_KEYS = ["id", "t", "lvl", "en", "ar", "hook", "rule", "ex", "items"];
+
+export function validateGrammar(U) {
+  const T = ctx(), E = T.errs;
+  if (!T.obj("unit", U, GRAMMAR_KEYS)) return { ok: false, errors: E };
+  if (typeof U.id !== "string" || !grammarIdRe.test(U.id)) E.push(`id: must look like "g-p-<slug>", e.g. "g-p-mixed-cond" or "g-p-test-b1-1" (lowercase letters, digits, dashes)`);
+  else if (BUILTIN_GRAMMAR_IDS.includes(U.id)) E.push(`id: "${U.id}" is a built-in unit id`);
+  if (!TRACK_IDS.includes(U.t)) E.push(`t: must be a track id: ${TRACK_IDS.join(", ")}`);
+  if (!LEVELS.includes(U.lvl)) E.push(`lvl: required CEFR level, one of ${LEVELS.join(", ")}`);
+  T.plain("en", U.en, { max: 100 });
+  T.plain("ar", U.ar, { min: 3, max: 120 });
+  T.rich("hook", U.hook, { max: 600 });
+  T.rich("rule", U.rule, { max: 2500 });
+  if (T.arr("ex", U.ex, { min: 1, max: 6, optional: true })) U.ex.forEach((s, i) => T.sentence(`ex[${i}]`, s, 160));
+  if (T.arr("items", U.items, { min: 6, max: 60 })) {
+    const seen = new Set();
+    U.items.forEach((it, i) => {
+      const p = `items[${i}]`;
+      if (!Array.isArray(it) || it.length < 3 || it.length > 4) { E.push(`${p}: must be ["sentence with {answer}", ["wrong", "wrong", "wrong"], "Arabic meaning", "tip (optional)"]`); return; }
+      let ans = null;
+      T.sentence(`${p}[0]`, it[0], 200);
+      if (typeof it[0] === "string") {
+        const m = /^([^{}]*)\{([^{}]+)\}([^{}]*)$/.exec(it[0] || "");
+        if (!m) E.push(`${p}[0]: must contain exactly one {answer} in curly braces, e.g. "She {has lived} here since 2019."`);
+        else {
+          ans = m[2];
+          if (ans !== ans.trim() || !ans.trim()) E.push(`${p}[0]: no spaces just inside the braces: {has lived}, not { has lived }`);
+          if (it[0].includes("___")) E.push(`${p}[0]: use {answer}, not ___`);
+          if (seen.has(it[0])) E.push(`${p}[0]: duplicate item`);
+          seen.add(it[0]);
+        }
+      }
+      if (T.arr(`${p}[1]`, it[1], { min: 3, max: 5 })) {
+        it[1].forEach((w, k) => { if (T.plain(`${p}[1][${k}]`, w, { max: 60 }) && /[{}]/.test(w)) E.push(`${p}[1][${k}]: no braces in wrong options`); });
+        if (new Set(it[1]).size !== it[1].length) E.push(`${p}[1]: wrong options must differ from each other`);
+        if (ans !== null && it[1].includes(ans)) E.push(`${p}[1]: a wrong option equals the answer "${ans}"`);
+      }
+      T.plain(`${p}[2]`, it[2], { max: 200 });
+      if (it.length === 4) T.rich(`${p}[3]`, it[3], { max: 400 });
+    });
+  }
+  return { ok: E.length === 0, errors: E };
+}
+
+/** Metadata columns derived from the data object (single source of truth = the object itself). */
+export function metaOf(kind, o) {
+  return kind === "lesson"
+    ? { kind, track: o.id.split("-")[0], title: o.ar, level: o.lvl, minutes: o.min }
+    : { kind, track: o.t, title: o.ar, level: o.lvl, minutes: null };
+}
+
+export function sizeError(o) {
+  const n = JSON.stringify(o).length;
+  return n > MAX_JSON ? `content too large (${n} bytes > ${MAX_JSON})` : null;
+}
+
+// ---------- authoring guide (MCP: get_authoring_guide) ----------
+// Built-in examples converted to the upload format: upload id, required lvl, Arabic for each order sentence.
+const ORDER_AR = { "I will never give up": "عمري ما هستسلم", "She found out the truth": "هي عرفت الحقيقة", "He turned out to be a hero": "طلع في الآخر بطل" };
+export function exampleLesson() {
+  const L = JSON.parse(JSON.stringify(EXAMPLE_LESSON));
+  const out = { id: "hp-p01", ar: L.ar, lvl: "A2", ...L };
+  out.id = "hp-p01"; out.lvl = "A2";
+  out.order = (L.order || []).map(en => ({ en, ar: ORDER_AR[en] || "" }));
+  return out;
+}
+export function exampleGrammar() { return { ...JSON.parse(JSON.stringify(EXAMPLE_GRAMMAR)), id: "g-p-phrasal-2" }; }
+export function authoringGuide(origin) {
+  return `# FluentVibes — authoring guide (read fully before writing)
+
+FluentVibes teaches English to Egyptian Arabic speakers (level A2 → B1, some B2) through stories in themes they love.
+You write NEW lessons and grammar units; the server validates them against the exact shape the app's engine runs,
+stores them as drafts, and the owner publishes them. Uploaded content is on the paid "pro" plan by default.
+
+## Workflow
+1. Call list_tracks (themes) and list_content (what already exists — do not duplicate topics).
+2. Write the object exactly as specified below. Prefer one upsert per lesson/unit.
+3. Call upsert_lesson / upsert_grammar_unit. If it returns errors, fix every listed path and call again with the full object.
+4. It is saved as a draft unless you pass publish:true (only when the owner asked to publish). Give the owner the preview_url.
+   Drafts only show to someone whose browser has the admin key: open the preview once with &key=<admin key> appended; it is remembered on that browser.
+5. Re-uploading the same id replaces the content and keeps its current status/tier unless you pass publish / tier.
+
+## House style (mandatory)
+- Explanations, meanings, titles, hints: Egyptian colloquial Arabic (عامية مصرية), friendly, short. English stays English inside the Arabic.
+- Stories and example sentences: ORIGINAL text written by you. Never copy or closely paraphrase copyrighted text (books, scripts, lyrics).
+  Fan themes (Hogwarts characters, Shark-Tank-style pitches) are allowed, but no real living people (no real investors/celebrities) — invent names.
+- Level: every item needs lvl = its CEFR level (${LEVELS.join(" / ")}); learners get content by level after a placement test, so set it honestly.
+  Default A2 → B1 (short sentences, common words); A1 or B2 only when asked.
+- NO emoji anywhere. The UI uses icons. In rich-HTML fields only the markers ❌ ✅ ⚠️ 💡 are allowed (they become icons).
+- Plain-text fields: no HTML. Rich-HTML fields (listed below): only <b> <i> <em> <strong> <br> <p> <span> <div> <ul> <ol> <li> <small> <code>,
+  attributes only class="en" (English inside Arabic) or class="formula" (on a <div> holding the rule formula).
+- English sentences: single spaces, normal punctuation, curly or straight apostrophes are both fine.
+
+## Tracks (themes)
+${TRACKS_INFO.map(t => `- ${t.id}: ${t.name} — ${t.desc}`).join("\n")}
+
+## A) Lesson  (tool: upsert_lesson)
+id: "<track>-p<n or slug>" e.g. "hp-p01", "st-p-pricing" (lowercase). The track prefix decides where it appears.
+Fields (unknown fields are rejected):
+- ar (plain, required): Arabic title, may contain English words. 3–120 chars.
+- min (int 3–30, required): minutes. lvl (required): CEFR level, one of ${LEVELS.join(", ")}.
+- intro (rich, optional): one Arabic line shown above the story.
+- words (required, 4–14): [english, arabic meaning, example sentence (optional)]. english unique, ≤40 chars.
+- story (required): {title: English title, text: 300–4000 chars English story}. Paragraphs separated by a blank line.
+  Tappable lesson words: [word] when the shown text equals words[i][0], or [shown form|word] when it differs
+  (e.g. [gave up|give up], [clues|clue]). The part after | must equal a words[i][0] exactly (case-insensitive).
+  No other [ ] | characters in the text. Link at least 3 and most of the lesson words.
+- note (optional): {title: plain Arabic, html: rich Arabic explanation of the grammar idea, ex: [1–5 English example sentences]}.
+- gaps (required, 3–10): ["sentence with ___ (exactly three underscores, once)", "answer"]. All answers of the lesson are offered as the choices for every gap, so use at least 2 different answers.
+- quiz (required, 2–8): ["question", ["option", ... 2–5], correctIndex (0-based) or -1 for an opinion question, "why (rich Arabic, optional but recommended)"].
+- order (optional, 1–6): [{"en": "English sentence, 3–14 words", "ar": "its Egyptian Arabic translation"}]. The learner sees the Arabic and rebuilds the English (split on spaces). A bare string is rejected.
+- shadow (optional, 1–6): short English sentences to repeat aloud.
+- mission (optional): ["open English speaking/writing task", "Arabic hint"].
+- drill (optional): id of a grammar unit to practise inside the lesson (built-in: ${BUILTIN_GRAMMAR_IDS.join(", ")}; or an uploaded "g-p-..." unit that exists).
+Lesson steps shown to the learner: story → note → words → matching → gaps → quiz → grammar drill → order → shadow → mission → done.
+
+## B) Grammar unit  (tool: upsert_grammar_unit) — also used for TESTS / EXAMS
+id: "g-p-<slug>" e.g. "g-p-mixed-cond". Fields:
+- t: track id (theme + icon). lvl (required): CEFR level, one of ${LEVELS.join(", ")}.
+- en (plain): English name of the rule. ar (plain): Arabic title.
+- hook (rich): 1–2 Arabic sentences why it matters. rule (rich): the explanation; usually <div class="formula">…</div> plus <p>…</p>.
+- ex (optional, 1–6): English example sentences.
+- items (6–60, aim for 12–20): ["English sentence with the tested part in {curly braces} exactly once", ["3–5 wrong options"], "Arabic meaning of the full sentence", "tip (rich Arabic, optional)"].
+  The engine turns EVERY item into 7 question formats (multiple choice, true/false, spot the mistake, type it, reorder, listen, translate),
+  so: each wrong option must make a wrong sentence when it replaces the braces; keep the braced part short (1–4 words); use "—" as the
+  answer or an option to mean "no word here" (zero article).
+- A test/exam = a grammar unit whose items mix several rules (ar like "اختبار B1: الأزمنة"), played the same way.
+
+## Real example — lesson (built-in "hp-01" in the current upload format; id like "hp-p01")
+${JSON.stringify(exampleLesson(), null, 1)}
+
+## Real example — grammar unit (built-in "g-phr"; id like "g-p-phrasal-2")
+${JSON.stringify(exampleGrammar(), null, 1)}
+
+Preview URLs: ${origin}/lesson.html?id=<id>&preview=1 and ${origin}/grammar.html?u=<id>&preview=1
+`;
+}

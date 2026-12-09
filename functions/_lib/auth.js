@@ -13,7 +13,7 @@ async function googleKeys() {
 const b64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
 const part = s => JSON.parse(new TextDecoder().decode(b64u(s)));
 
-/** @returns {{uid:string,email:string|null,name:string|null}} or throws */
+/** @returns {{uid:string,email:string|null,name:string|null,emailVerified:boolean}} or throws */
 export async function verifyFirebaseToken(token, projectId) {
   const [h, p, s] = (token || "").split(".");
   if (!h || !p || !s) throw new Error("malformed token");
@@ -27,5 +27,5 @@ export async function verifyFirebaseToken(token, projectId) {
   if (!ok) throw new Error("bad signature");
   if (payload.aud !== projectId || payload.iss !== "https://securetoken.google.com/" + projectId) throw new Error("wrong project");
   if (!(payload.exp > now) || payload.iat > now + 300 || !payload.sub) throw new Error("expired or invalid");
-  return { uid: payload.sub, email: payload.email || null, name: payload.name || null };
+  return { uid: payload.sub, email: payload.email || null, name: payload.name || null, emailVerified: payload.email_verified === true };
 }
