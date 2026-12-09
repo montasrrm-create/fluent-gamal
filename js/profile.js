@@ -82,7 +82,7 @@
           `<button role="radio" aria-checked="${S.goal===g}" data-g="${g}" class="${S.goal===g?"on":""}">${g}<small>${n}</small></button>`).join("")}</div>
         <div class="hint">عدد النقط اللي عايز تجمعها كل يوم. التمرين الواحد بيجيب حوالي 50.</div></div>
       ${reminderBlock()}
-      <label class="m-item switch"><span class="m-title">${ic("volume-2")}<span>الأصوات (الكليك والصح والغلط)</span></span>
+      <label class="m-item switch"><span class="m-title">${ic("volume-2")}<span class="grow"><span>الأصوات</span><span class="hint">الكليك، والصح والغلط</span></span></span>
         <input type="checkbox" role="switch" data-m="snd" ${S.sound===false?"":"checked"}></label>
       ${P && P.canInstall ? `<button class="m-item" data-m="inst"><span class="m-title">${ic("smartphone")}<span>ثبّت التطبيق على جهازك</span></span>${ic("chevron-left","chev")}</button>` : ""}
     </div>`;

@@ -127,7 +127,7 @@
       screen(`<div class="qtype">${ic(listen ? "ear" : it.skill === "reading" ? "book-open" : it.skill === "vocab" ? "languages" : "puzzle")}<span>${arT(it.prompt.ar)}</span>
           <span class="hint">سؤال <bdi>${log.length + 1}</bdi></span></div>
         ${it.text ? `<div class="card en passage">${esc(it.text)}</div>` : ""}
-        ${listen ? `<div class="act-row"><button class="secondary" data-say>${ic("volume-2")}<span>اسمع</span></button><button class="icon-btn speed" data-slow aria-label="اسمع أبطأ" title="أبطأ">${ic("snail")}</button></div>` : ""}
+        ${listen ? `<div class="act-row"><button class="secondary" data-say>${ic("volume-2")}<span>اسمع</span></button><button class="speed" data-slow title="اسمع أبطأ">${ic("snail")}<span>أبطأ</span></button></div>` : ""}
         <div class="en q strong">${esc(it.prompt.en).replace(/_{2,}/, '<span class="gap">?</span>')}</div>
         <div class="opts">${opts.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x.o)}</button>`).join("")}</div>
         <div class="fbwrap" id="fbw"></div>

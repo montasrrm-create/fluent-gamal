@@ -57,12 +57,20 @@ function rich(html){
     .replace(/❌\uFE0F?/g, ic("circle-x","t-bad")).replace(/✅\uFE0F?|✔\uFE0F?/g, ic("circle-check","t-ok"))
     .replace(/⚠\uFE0F?/g, ic("triangle-alert","t-warn")).replace(/💡/g, ic("lightbulb","t-warn"))
     .replace(EMOJI, "").replace(/ {2,}/g, " ")
+    .replace(/[٠-٩]/g, d=>String(d.charCodeAt(0) - 0x660))   // one numeral system in the UI: Latin digits
     // isolate each English run inside Arabic text so bidi never scrambles "(know, like = أعتقد, need)".
     // <b>/</b> inside an English sentence stay part of the run ("some staff worry that <b>childcare</b> will…").
     .replace(/<b>/g, "\uE000").replace(/<\/b>/g, "\uE001")
     .split(/(<[^>]*>|&[#a-z0-9]+;)/i).map(part => part.startsWith("<") || part.startsWith("&") ? part
-      : part.replace(/[\uE000\uE001]*-?[A-Za-z][A-Za-z0-9'’\uE000\uE001-]*(?:[ ,.\/!?:;\uE000\uE001]+[A-Za-z0-9\uE000\uE001][A-Za-z0-9'’\uE000\uE001-]*)*/g, bdiRun)).join("")
+      : part.replace(/[\uE000\uE001]*-?[A-Za-z][A-Za-z0-9'’\uE000\uE001-]*(?:[ ,.\/!?:;…\uE000\uE001]+[A-Za-z0-9\uE000\uE001][A-Za-z0-9'’\uE000\uE001-]*)*( ?…|[.!?…]+(?![A-Za-z0-9]))?/g, enRun)).join("")
     .replace(/\uE000/g, "<b>").replace(/\uE001/g, "</b>");
+}
+/** an English sentence (3+ words) keeps its own full stop / "…" (otherwise RTL shows ".The new guy…");
+ *  a single word or a short phrase leaves the punctuation to the Arabic sentence around it */
+function enRun(m, tail){
+  if (!tail) return bdiRun(m);
+  const core = m.slice(0, -tail.length);
+  return (core.trim().split(/\s+/).length >= 3 || tail.trim() === "…") ? bdiRun(m) : bdiRun(core) + tail;
 }
 /** wrap one English run in <bdi>; bold markers that open or close outside the run are moved out of it */
 function bdiRun(m){
@@ -235,7 +243,7 @@ function sfx(k){
   }catch(e){}
 }
 function confetti(n = 34){
-  const cs = ["#7C5CFF","#F5B942","#2FBF71","#4FC3F7","#FF7AB6"];
+  const cs = ["#F9C23C","#FF9554","#3FD9A7","#9FB4FF","#EEF0FA","#FF8FB1"];
   for (let i=0;i<n;i++){ const p=document.createElement("i"); p.className="conf";
     p.style.left = Math.random()*98+"vw"; p.style.background = cs[i%cs.length];
     p.style.animationDelay = Math.random()*.3+"s"; p.style.width = 6+Math.random()*6+"px"; p.style.height = 10+Math.random()*8+"px";

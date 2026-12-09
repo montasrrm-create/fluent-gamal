@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E0C15">
+<meta name="theme-color" content="#12142A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -14,15 +14,15 @@
 <title>المراجعة — FluentVibes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261210a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261210b">
 </head>
 <body>
 <main id="main"></main>
-<script src="data/tracks.js?v=20261210a"></script>
-<script src="js/icons.js?v=20261210a"></script>
-<script src="js/common.js?v=20261210a"></script>
-<script type="module" src="js/cloud.js?v=20261210a"></script>
+<script src="data/tracks.js?v=20261210b"></script>
+<script src="js/icons.js?v=20261210b"></script>
+<script src="js/common.js?v=20261210b"></script>
+<script type="module" src="js/cloud.js?v=20261210b"></script>
 <script>
 // Hub (browse mode, tab bar): words due (SRS) + "غلطاتك". A session switches to focus mode: ✕ + progress on top, the action at the bottom.
 const main = document.getElementById("main");
@@ -76,7 +76,7 @@ function endScreen(icon, title, line){
 
 // ----- words (Leitner SRS) -----
 function words(all){
-  focusBar(`<button class="icon-btn" id="flipMode" aria-label="اعكس اتجاه الكروت" title="اعكس الاتجاه">${ic("arrow-left-right")}</button>`);
+  focusBar(`<button class="mini-btn" id="flipMode" title="اعكس اتجاه الكروت">${ic("arrow-left-right")}<span>${mode === "en" ? "إنجليزي ← عربي" : "عربي ← إنجليزي"}</span></button>`);
   let queue = shuffle(all ? Object.entries(S.srs) : srsDue()), startN = queue.length, cleared = 0;
   document.getElementById("flipMode").onclick = ()=>{ mode = mode === "en" ? "ar" : "en"; toast(mode === "en" ? "من الإنجليزي للعربي" : "من العربي للإنجليزي (أصعب)", "info"); words(all); };
   main.innerHTML = `<div class="flash-wrap"><div class="flash" id="flash"></div></div>`;
@@ -91,13 +91,13 @@ function words(all){
                                 : `<div class="front">${esc(v.ar)}</div><div class="hint">قولها بالإنجليزي في دماغك أو بصوت عالي</div>`;
     if (mode === "en") speak(en, .85);
     f.querySelectorAll("[data-say]").forEach(x=>x.onclick = ()=>speak(en, .85));
-    b.innerHTML = `<button class="primary" id="flip"><span>اقلب الكارت</span></button>`;
+    b.innerHTML = `<button class="primary" id="flip">${ic("rotate-ccw")}<span>اقلب الكارت</span></button>`;
     document.getElementById("flip").onclick = ()=>{
       f.insertAdjacentHTML("beforeend", `<div class="back">${mode === "ar" ? `<button class="say-inline en" data-say2>${esc(en)}</button>` : ""}<div>${esc(v.ar)}</div>${v.ex ? `<button class="hint en say-inline" data-say3>${esc(v.ex)}</button>` : ""}</div>`);
       f.querySelectorAll("[data-say2]").forEach(x=>x.onclick = ()=>speak(en, .85));
       f.querySelectorAll("[data-say3]").forEach(x=>x.onclick = ()=>speak(v.ex, .85));
       if (mode === "ar") speak(en, .85);
-      b.innerHTML = `<button class="secondary" id="no"><span>نسيتها</span></button><button class="primary" id="yes"><span>عرفتها</span></button>`;
+      b.innerHTML = `<button class="secondary" id="no">${ic("rotate-ccw")}<span>نسيتها</span></button><button class="primary" id="yes">${ic("check")}<span>عرفتها</span></button>`;
       document.getElementById("yes").onclick = ()=>{ srsAnswer(en, true); addXP(2); cleared++; next(); };
       document.getElementById("no").onclick = ()=>{ srsAnswer(en, false); queue.push(cur); next(); };
       syncNav();

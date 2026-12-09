@@ -5,11 +5,12 @@
   const id = new URLSearchParams(location.search).get("id");
   const main = document.getElementById("main");
   document.body.classList.add("focus");
-  const missing = ()=>{ main.innerHTML = `<div class="card center"><h2>الدرس ده مش موجود</h2><a class="primary" href="index.html">ارجع للرئيسية</a></div>`; };
+  const missing = ()=>{ main.innerHTML = `<div class="card empty-state fade-in"><div class="badge-ic">${ic("search")}</div><h2>الدرس ده مش موجود</h2>
+    <p class="muted">يمكن اللينك قديم أو الدرس اتشال. مسارك مستنيك في الرئيسية.</p><a class="primary wide" href="index.html">${ic("house")}<span>ارجع للرئيسية</span></a></div>`; };
   if (lessonById(id)) return run(lessonById(id));
   // not built in → uploaded lesson from the server (js/content.js): may be Pro-only or a draft preview
   if (!id || typeof CONTENT === "undefined" || !trackOf(id)) return missing();
-  main.innerHTML = `<div class="card center"><p class="muted">بنجهّز الدرس…</p></div>`;
+  main.innerHTML = `<div class="skel" style="height:22px;width:40%"></div><div class="skel" style="height:34px;width:75%"></div><div class="skel" style="height:220px"></div>`;
   CONTENT.item(id).then(async j=>{
     if (!j.data){ main.innerHTML = CONTENT.lockedHTML(j.error, "lesson"); CONTENT.wireLocked(main); return; }
     const d = j.data.drill;
@@ -44,7 +45,7 @@
       (m,disp,key)=>`<button class="w" data-k="${(key||disp).toLowerCase()}">${disp}</button>`)+"</p>").join("");
     s.innerHTML = `${head}<p class="muted">${rich(L.intro||"اسمع القصة الأول من غير ما تقرا، وبعدين اقراها.")}</p>
       <div class="audiobar"><button class="secondary play-btn" data-play>${ic("play","fill")}<span>اسمع القصة</span></button>
-        <button class="icon-btn speed" data-speed aria-pressed="false" aria-label="قراءة أبطأ" title="أبطأ">${ic("snail")}</button></div>
+        <button class="speed" data-speed aria-pressed="false" title="قراءة أبطأ">${ic("snail")}<span>أبطأ</span></button></div>
       <p class="hint">${ic("hand")} دوس على أي كلمة <span class="w demo">ملوّنة</span> ومعناها هيطلع تحت.</p>
       <article class="card story en"><h3>${esc(L.story.title)}</h3>${paras}</article>`;
     const plain = L.story.text.replace(/\[([^\]|]+)(?:\|[^\]]+)?\]/g,"$1");
@@ -213,7 +214,7 @@
     L.shadow.forEach((sent,i)=>{
       const c=document.createElement("div"); c.className="card";
       c.innerHTML = `<div class="en q strong">${esc(sent)}</div>
-        <div class="act-row"><button class="secondary mic">${ic("mic")}<span>قول</span></button>${sayBtn("اسمع")}<button class="icon-btn" data-slow aria-label="اسمع أبطأ">${ic("snail")}</button></div>
+        <div class="act-row"><button class="secondary mic">${ic("mic")}<span>قول</span></button><button class="mini-btn say-btn">${ic("volume-2")}<span>اسمع</span></button><button class="mini-btn" data-slow title="اسمع أبطأ">${ic("snail")}<span>أبطأ</span></button></div>
         <div class="hint en" data-heard></div><div class="diff en"></div><div class="fb"></div>`;
       c.querySelector(".say-btn").onclick=()=>speak(sent,.9);
       c.querySelector("[data-slow]").onclick=()=>speak(sent,.7);

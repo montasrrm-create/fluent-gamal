@@ -75,14 +75,15 @@ const CONTENT = (()=>{
   /** locked / missing state for a lesson or grammar unit (kind: "lesson" | "grammar") */
   function lockedHTML(err, kind = "lesson"){
     const what = kind === "lesson" ? "الدرس ده" : "التمرين ده";
-    const back = kind === "lesson" ? `<a class="secondary" href="index.html">ارجع للرئيسية</a>` : `<a class="secondary" href="grammar.html">كل القواعد</a>`;
-    if (err === "not_found") return `<div class="card center"><h2>${what} مش موجود</h2>${back}</div>`;
-    if (err === "offline") return `<div class="card center"><div class="badge-ic">${ic("cloud")}</div><h2>مش قادرين نجيب ${what}</h2>
-      <p class="muted">اتأكد من النت وجرّب تاني.</p><button class="primary" data-retry>جرّب تاني</button> ${back}</div>`;
+    const back = kind === "lesson" ? `<a class="secondary" href="index.html">${ic("house")}<span>الرئيسية</span></a>` : `<a class="secondary" href="grammar.html">${ic("dumbbell")}<span>كل القواعد</span></a>`;
+    if (err === "not_found") return `<div class="card empty-state fade-in"><div class="badge-ic">${ic("search")}</div><h2>${what} مش موجود</h2>
+      <p class="muted">يمكن اللينك قديم أو المحتوى اتشال.</p><div class="sec-actions">${back}</div></div>`;
+    if (err === "offline") return `<div class="card empty-state fade-in"><div class="badge-ic">${ic("cloud")}</div><h2>مش قادرين نجيب ${what}</h2>
+      <p class="muted">اتأكد من النت وجرّب تاني.</p><div class="btn-row"><button class="primary" data-retry>${ic("rotate-ccw")}<span>جرّب تاني</span></button>${back}</div></div>`;
     const guest = err === "sign_in";
-    return `<div class="card center locked"><div class="badge-ic">${ic("lock")}</div><h2>${what} من خطة Pro</h2>
+    return `<div class="card empty-state locked fade-in"><div class="badge-ic">${ic("lock")}</div><h2>${what} من خطة Pro</h2>
       <p class="muted">${guest ? "سجّل دخول الأول، وهنشوف خطتك." : "اشترك في Pro عشان تفتح المحتوى الجديد. مسارك المجاني شغال عادي."}</p>
-      <div class="btn-row">${guest ? `<button class="primary" data-signin>الدخول بحساب Google</button>` : `<a class="primary" href="profile.html#pro">اشترك في Pro</a>`}${back}</div></div>`;
+      <div class="btn-row">${guest ? `<button class="primary" data-signin>${ic("cloud")}<span>الدخول بحساب Google</span></button>` : `<a class="primary" href="profile.html#pro">${ic("sparkles")}<span>اشترك في Pro</span></a>`}${back}</div></div>`;
   }
   function wireLocked(el){
     const s = el.querySelector("[data-signin]"), r = el.querySelector("[data-retry]");
