@@ -43,7 +43,7 @@ const FROM_PATH = new URLSearchParams(location.search).get("go") === "1";   // o
 const unitById = id => GRAMMAR.find(u=>u.id===id);
 const poolOf = units => units.flatMap(u=>u.items.map((_,i)=>({u,i})));
 // browse mode (hub, unit) ↔ focus mode (a round): header, tab bar and focus bar swap
-function browse(){ document.body.classList.remove("focus"); const f = document.getElementById("focusbar"); if (f) f.remove(); renderTop(); renderTabs(FROM_PATH ? "home" : "profile"); }
+function browse(){ main.classList.toggle("narrow", VIEW !== "hub"); document.body.classList.remove("focus"); const f = document.getElementById("focusbar"); if (f) f.remove(); renderTop(); renderTabs(FROM_PATH ? "home" : "profile"); }
 
 function hub(){
   VIEW = "hub"; browse();
@@ -110,7 +110,7 @@ function play(title, pool, n, back, quit){
   let fb = document.getElementById("focusbar");
   if (!fb){ fb = document.createElement("header"); fb.id = "focusbar"; fb.className = "focusbar"; document.body.prepend(fb); }
   fb.innerHTML = `<div class="in"><button class="icon-btn" id="quit" aria-label="اخرج من الجولة">${ic("x")}</button><div class="fhead" id="fhead"></div></div>`;
-  main.innerHTML = `<div class="eyebrow">${arT(title)}</div><div id="host"></div>`;
+  main.innerHTML = `<div class="eyebrow"><span>${arT(title)}</span></div><div id="host"></div>`;
   document.getElementById("quit").onclick = quit || back;
   const host = document.getElementById("host"), headEl = document.getElementById("fhead");
   const round = ()=>drillRound(host, pool, {n, again: round, head: headEl, onEnd: r=>{ if (r.auto) setTimeout(()=>flushCelebrations(), 900); else back(); }});
