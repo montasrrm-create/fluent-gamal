@@ -53,7 +53,7 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
     const words = p.full.split(" ").length;
     const ok = Object.keys(FMT_W).filter(f=>f!==lastFmt &&
       !(f==="type" && (p.ans.split(" ").length > 4 || p.ans==="—")) &&
-      !(f==="order" && (words < 4 || words > 13)) &&
+      !(f==="order" && (words < 4 || words > 13 || !p.ar)) &&
       !(f==="listen" && !("speechSynthesis" in window)) &&
       !(f==="translate" && !p.ar));
     let r = Math.random() * ok.reduce((s,f)=>s+FMT_W[f],0);
@@ -118,7 +118,7 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
     }
     else if (fmt==="order"){
       const words = p.full.split(" ");
-      box.innerHTML = head + `<div class="hint">${arT(p.ar)} <span class="hint">(دوس على كلمة فوق تشيلها)</span></div><div class="built"></div><div class="bank"></div>
+      box.innerHTML = head + `<div class="q ar-q">${arT(p.ar)}</div><div class="hint">رتّب الكلمات بالإنجليزي. عايز تشيل كلمة؟ دوس عليها فوق.</div><div class="built"></div><div class="bank"></div>
         <button class="txt" data-r>${ic("rotate-ccw")}<span>من الأول</span></button>`;
       const built = box.querySelector(".built"), bank = box.querySelector(".bank");
       const fill = ()=>{ built.innerHTML = ""; bank.innerHTML = "";

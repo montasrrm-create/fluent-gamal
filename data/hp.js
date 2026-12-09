@@ -1,8 +1,8 @@
 // Harry Potter track — original texts about the characters (no quotes from the books).
 LESSONS.push(
 {
-  id:"hp-01", ar:"نيفيل: الولد اللي عمره ما استسلم", min:8,
-  intro:"6 أفعال معاها حرف جر (phrasal verbs) من قصة Neville. اسمع الأول من غير ما تقرا.",
+  id:"hp-01", level:"B1", ar:"نيفيل: الولد اللي عمره ما استسلم", min:8,
+  intro:"<b>هاري بوتر</b> سلسلة روايات وأفلام عن ولد يتيم يكتشف إنه ساحر، ويروح يدرس في <b>Hogwarts</b>: مدرسة داخلية للسحرة جوه قلعة ضخمة. <b>Neville</b> واحد من زمايله: خجول، وإيده تقيلة، وبيترعب من مدرس قاسي اسمه <b>Snape</b>. كله كان بيقول عليه «مش هيطلع منه حاجة»… بس استنى تشوف آخرته. في حكايته 6 phrasal verbs (فعل + حرف صغير بيغيّر معناه). اسمعها الأول من غير ما تقرا.",
   words:[
     ["give up","يستسلم / يبطّل","Don't give up on your dreams."],
     ["stand up for","يدافع عن (حد أو حاجة)","Always stand up for your friends."],
@@ -25,9 +25,9 @@ In the end, the shy, forgetful boy [turned out|turn out] to be one of the braves
     ["Hermione never ___ when a spell was difficult. She practised until she got it right.","gave up"],
     ["In the end, Harry ___ that Snape had been protecting him all along.","found out"],
     ["Ron ___ his older brothers, especially Bill and Charlie.","looked up to"],
-    ["Harry ___ Draco when he was bullying Neville.","stood up to"],
-    ["Hermione always ___ house-elves when people treated them badly.","stood up for"],
-    ["Professor Lupin ___ to be a werewolf.","turned out"],
+    ["Harry ___ Draco, the school bully, when he was laughing at Neville.","stood up to"],
+    ["Hermione always ___ the younger students when people laughed at them.","stood up for"],
+    ["Their kind new teacher ___ to be a werewolf!","turned out"],
   ],
   quiz:[
     ["My boss shouted at everyone, but Sara ___ him. She told him he was wrong.",["stood up for","stood up to","looked up to","gave up"],1,"<b>stand up to</b> = تواجه حد أقوى منك. أما <b>stand up for</b> فمعناها تدافع عن حد تاني أو عن فكرة."],
@@ -35,13 +35,17 @@ In the end, the shy, forgetful boy [turned out|turn out] to be one of the braves
     ["The party ___ to be really boring.",["found out","gave up","turned out","stood up"],2,"<b>turn out to be</b> = يطلع في الآخر. مثال: The new guy turned out to be funny."],
     ["How did you ___ about the surprise party?",["find out","turn out","give up","look up"],0,"<b>find out about</b> = تعرف بخبر أو بحاجة كانت مستخبية."],
   ],
-  order:["I will never give up","She found out the truth","He turned out to be a hero"],
+  order:[
+    {en:"I will never give up", ar:"عمري ما هستسلم"},
+    {en:"She found out the truth", ar:"هي عرفت الحقيقة"},
+    {en:"He turned out to be a hero", ar:"طلع في الآخر بطل"}
+  ],
   shadow:["Don't give up.","I look up to my parents.","He turned out to be really brave."],
-  mission:["Which Harry Potter character do you look up to, and why?","٣–٥ جمل، واستخدم فعلين على الأقل من أفعال الدرس. مثلًا: I look up to … because …"]
+  mission:["Who do you look up to (someone in your life, or a character from a story or a film), and why?","٣–٥ جمل، واستخدم فعلين على الأقل من أفعال الدرس. مثلًا: I look up to … because …"]
 },
 {
-  id:"hp-02", ar:"هيرميون: البنت اللي بتلاقي حل لكل حاجة", min:8,
-  intro:"6 phrasal verbs كمان، من النوع اللي بيتقال كل يوم في الكلام والشغل.",
+  id:"hp-02", level:"B1", ar:"هيرميون: البنت اللي بتلاقي حل لكل حاجة", min:8,
+  intro:"<b>Hermione</b> أشطر طالبة في Hogwarts، وأقرب صاحبة لهاري ولصاحبه الأنتيم <b>Ron</b>. ناس كتير شايفاها «دحيحة» زيادة عن اللزوم، بس في كل مصيبة هي اللي بتلاقي الحل. من حكايتها هتاخد 7 phrasal verbs بتتقال كل يوم في الكلام والشغل.",
   words:[
     ["figure out","يفهم / يوصل لحل","I can't figure out this problem."],
     ["come up with","يطلع بفكرة","She came up with a great idea."],
@@ -62,7 +66,7 @@ Without Hermione, Harry and Ron would probably have failed — not only their ex
   gaps:[
     ["I can't ___ how this app works. Can you help me?","figure out"],
     ["We ___ milk, so I went to the shop.","ran out of"],
-    ["Elon Musk ___ the idea of Tesla years ago.","came up with"],
+    ["My sister ___ a great idea for our summer trip.","came up with"],
     ["Don't ___ your studying until the night before the exam!","put off"],
     ["The company is ___ the problem. They'll call you tomorrow.","looking into"],
     ["Stop ___! Nobody cares about your new phone.","showing off"],
@@ -73,22 +77,26 @@ Without Hermione, Harry and Ron would probably have failed — not only their ex
     ["Which sentence is correct?",["She came up a good idea.","She came with up a good idea.","She came up with a good idea.","She came a good idea up."],2,"الـ phrasal verb اللي من 3 كلمات بيفضل مع بعض: <b>come up with</b> + الحاجة."],
     ["\"Let's put the meeting off\" — what does this mean?",["Cancel the meeting forever","Move the meeting to a later time","Start the meeting now","Turn off the lights"],1,"<b>put off</b> = تأجّل. وينفع تقسمها: put <u>the meeting</u> off أو put off <u>the meeting</u>."],
   ],
-  order:["We ran out of time","Can you figure it out","I need to catch up with my work"],
+  order:[
+    {en:"We ran out of time", ar:"الوقت خلص مننا"},
+    {en:"Can you figure it out", ar:"تقدر تلاقي لها حل؟"},
+    {en:"I need to catch up with my work", ar:"محتاج ألحق الشغل اللي فاتني"}
+  ],
   shadow:["I can't figure it out.","We've run out of time.","Stop putting it off!"],
   mission:["What's something you always put off? Why do you put it off, and how can you stop?","٣–٥ جمل. جرّب تستخدم put off و come up with."]
 },
 {
-  id:"hp-03", ar:"سنيب: لو كان… كان (الـ third conditional)", min:9,
-  intro:"ده أكتر حاجة غلطت فيها في الاختبار. هنفهم إزاي نتكلم عن الندم والماضي اللي ماحصلش.",
+  id:"hp-03", level:"B1", ar:"سنيب: لو كان… كان (الـ third conditional)", min:9,
+  intro:"<b>Snape</b> مدرس في Hogwarts: بارد، وظالم، والطلبة كلهم كانوا بيكرهوه، وخصوصًا هاري. بس آخر الحكاية كشفت إن قصته أحزن بكتير مما حد كان متخيل، وإن حياته كلها كانت «يا ريت لو…». من حكايته هنتعلم نتكلم عن الندم وعن ماضي ماحصلش: «لو كان… كان…» (الـ third conditional). دي من أكتر القواعد اللي الناس بتغلط فيها.",
   note:{title:"الندم عن حاجة في الماضي", html:
 `<p>لما تتكلم عن حاجة <b>ماحصلتش في الماضي</b> وتتخيل لو كانت حصلت:</p>
 <p class="en"><b>If + had + V3, … would have + V3</b></p>
 <p>«لو كنت عرفت إنك جاي، كنت جهزت الغدا» =</p>
 <p class="en"><b>If I had known you were coming, I would have made lunch.</b></p>
-<p>❌ غلطك في الاختبار كان: <span class="en">if I would know… I would make</span>. الـ <b>would</b> مابتدخلش جنب <b>if</b> أبدًا.</p>
+<p>❌ أشهر غلطة: <span class="en">if I would know… I would make</span>. الـ <b>would</b> مابتدخلش جنب <b>if</b> أبدًا.</p>
 <p>وعشان تلوم حد (أو نفسك): <b class="en">should have + V3</b> = «كان المفروض…»<br>
 <span class="en">You should have told me!</span> = كان المفروض تقولّي!</p>`,
-  ex:["If I had studied, I would have passed.","If Harry had listened, Sirius wouldn't have died.","I should have called you.","You shouldn't have said that."]},
+  ex:["If I had studied, I would have passed.","If Harry had listened to Hermione, he wouldn't have got into trouble.","I should have called you.","You shouldn't have said that."]},
   words:[
     ["regret","يندم / ندم","I regret saying that."],
     ["bully","يتنمّر / المتنمّر","He was bullied at school."],
@@ -109,7 +117,7 @@ In the end, Harry found out that Snape had been [loyal] all along. Could Harry [
     ["If I ___ harder, I would have passed the exam.","had studied"],
     ["If you had told me, I ___ you.","would have helped"],
     ["You ___ me! I waited for two hours!","should have called"],
-    ["If Harry ___ the Dursleys' house, he wouldn't have met Hagrid.","hadn't left"],
+    ["If I ___ my phone at home, I would have called you.","hadn't left"],
   ],
   quiz:[
     ["\"لو كنت صحيت بدري، ماكنتش اتأخرت\" =",["If I woke up early, I wouldn't be late.","If I had woken up early, I wouldn't have been late.","If I would wake up early, I wouldn't late.","If I have woken up early, I won't be late."],1,"ماضي ماحصلش ← <b>If + had + V3</b>، والنتيجة <b>would have + V3</b>."],
@@ -117,13 +125,17 @@ In the end, Harry found out that Snape had been [loyal] all along. Could Harry [
     ["\"You should have asked me\" means…",["You must ask me now","It was a good idea to ask me, but you didn't","You asked me","You will ask me"],1,"<b>should have + V3</b> = كان المفروض تعمل كده بس ماعملتش."],
     ["If Snape ___ kinder, Lily might have chosen him.",["was","had been","would be","has been"],1,"التصريف التالت من be هو <b>been</b> ← <b>had been</b>."],
   ],
-  order:["If I had known I would have come","You should have told me","I should have listened to you"],
+  order:[
+    {en:"If I had known I would have come", ar:"لو كنت عرفت، كنت جيت"},
+    {en:"You should have told me", ar:"كان المفروض تقولّي"},
+    {en:"I should have listened to you", ar:"كان المفروض أسمع كلامك"}
+  ],
   shadow:["If I had known, I would have helped you.","You should have told me.","I shouldn't have said that."],
   mission:["Think about a decision you regret. What should you have done? What would have happened if you had done it differently?","استخدم If I had… I would have… و I should have…"]
 },
 {
-  id:"hp-04", ar:"دوبي: المبني للمجهول (اتعمل / اتعامل)", min:8,
-  intro:"المبني للمجهول (passive): لما المهم هو الحاجة اللي حصلت، مش مين اللي عملها. غلطت فيه في الاختبار، فهنثبّته هنا.",
+  id:"hp-04", level:"B1", ar:"دوبي: المبني للمجهول (اتعمل / اتعامل)", min:8,
+  intro:"<b>Dobby</b> من الـ house-elves: مخلوقات سحرية صغيرة بتخدم العيلات الغنية من غير أجر ولا حرية، ومش من حقها تلبس هدوم حقيقية. والعيلة اللي كان بيخدمها، عيلة <b>Malfoy</b>، كانت بتعامله أوحش معاملة. حكايته مثالية للمبني للمجهول (passive): لما المهم هو اللي حصل للشخص، مش مين اللي عمله. «اتعامل، اتعاقب، اتحرر».",
   note:{title:"اتعمل / اتبنى / اتعامل", html:
 `<p>في العربي بنقول «الكوبري <b>اتبنى</b> سنة 90». في الإنجليزي:</p>
 <p class="en"><b>was / were + V3</b> (للماضي) — <b>is / are + V3</b> (للحاضر)</p>
@@ -159,7 +171,11 @@ He was buried by Harry himself, without magic. On the stone, Harry wrote: "Here 
     ["The new iPhone ___ next month.",["will release","will be released","is releasing","released"],1,"المستقبل في الـ passive: <b>will be + V3</b>."],
     ["Millions of videos ___ to YouTube every day.",["upload","are uploaded","is uploaded","uploaded"],1,"videos جمع ← <b>are</b> + uploaded."],
   ],
-  order:["The book was written by Rowling","He was given a sock","My bike was stolen yesterday"],
+  order:[
+    {en:"The book was written by Rowling", ar:"الكتاب اتكتب بإيد Rowling"},
+    {en:"He was given a sock", ar:"اتداله شراب"},
+    {en:"My bike was stolen yesterday", ar:"العجلة بتاعتي اتسرقت امبارح"}
+  ],
   shadow:["Dobby was treated badly.","The match was cancelled.","English is spoken everywhere."],
   mission:["Describe something that was invented, built, or created that you think is amazing. When was it made? Who was it made by?","استخدم was made / was invented / was created / is used."]
 }
