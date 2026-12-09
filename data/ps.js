@@ -22,6 +22,15 @@ Adam was [outgoing] and [confident]. He loved meeting investors, giving talks, a
 Youssef was an [introvert|introverted / an introvert]. He preferred working quietly at night. He was [reliable] and [empathetic]: the team trusted him, and they came to him with their problems. But deep inside, he was a bit [insecure]. He often thought his ideas weren't good enough.
 
 Both of them were [ambitious]. Their personalities were different, but that was exactly why the company worked: each one covered the other's weak points.`},
+  skill:{name:"قراءة الشخصيات بإنصاف", title:"ماتلزقش لحد صفة واحدة: الصفة + الموقف + المثال", html:
+`<p>أسهل غلطة في الحكم على الناس إنك تلزق صفة واحدة: «ده مغرور وخلاص». المحلل الشاطر بيمشي 3 خطوات:</p>
+<ol><li><b>الصفة</b> (<span class="en">trait</span>): Adam <span class="en">confident</span>.</li>
+<li><b>الموقف</b>: إمتى بتظهر؟ قدام المستثمرين بيبقى نجم، بس في الاجتماعات مابيعترفش بغلطه.</li>
+<li><b>المثال</b>: موقف حقيقي يثبت كلامك، مش مجرد إحساس.</li></ol>
+<p>💡 وفكرة مهمة من حكاية Adam وYoussef: الفريق الناجح مش ناس شبه بعض. ده ناس بتكمّل بعض (<span class="en">complementary</span>): واحد <span class="en">outgoing</span> يقابل الناس، وواحد <span class="en">reliable</span> يمسك الشغل.</p>
+<p>⚠️ والفرق بين <span class="en">confident</span> و<span class="en">arrogant</span>: الواثق بيقول «أنا أقدر»، والمغرور بيقول «إنتوا ماتقدروش».</p>
+<p>في حياتك: لما تختار شريك في مشروع أو مذاكرة، دوّر على اللي عنده الصفة اللي ناقصاك، مش اللي شبهك.</p>`,
+  terms:[["trait","صفة شخصية"],["strengths and weaknesses","نقاط القوة والضعف"],["complementary","بيكمّلوا بعض"],["first impression","الانطباع الأول"]]},
   gaps:[
     ["He never changes his mind, even when he's wrong. He's so ___.","stubborn"],
     ["She talks to everyone at parties. She's very ___.","outgoing"],
@@ -39,12 +48,17 @@ Both of them were [ambitious]. Their personalities were different, but that was 
     {en:"He is confident but a bit arrogant", ar:"هو واثق من نفسه، بس مغرور شوية"},
     {en:"She is shy but very reliable", ar:"هي خجولة، بس تقدر تعتمد عليها جدًا"}
   ],
+  translate:[
+    {ar:"آدم واثق من نفسه، بس ساعات بيبقى مغرور وعنيد.", en:"Adam is confident, but sometimes he can be arrogant and stubborn."},
+    {ar:"يوسف انطوائي، بس الفريق كله بيعتمد عليه.", en:"Youssef is an introvert, but the whole team relies on him."},
+    {ar:"الفريق الناجح فيه ناس شخصياتهم بتكمّل بعض.", en:"A successful team has people whose personalities complete each other."}
+  ],
   shadow:["He's confident, but sometimes a bit arrogant.","She's an introvert, but she's very reliable.","I can be really stubborn."],
-  mission:["Analyze your own personality. What are your strengths and weaknesses? Use at least 4 adjectives from this lesson.","مثال: I think I'm … but sometimes I can be …"]
+  mission:["Describe a friend or family member fairly: 2 strengths and 1 weakness. For each trait, say when it shows and give a real example. Use at least 4 adjectives from this lesson (4–6 sentences).","مثال: My brother is reliable. Last month he… But he can be stubborn when… (الصفة + الموقف + المثال)"]
 },
 {
   id:"ps-02", level:"B1", ar:"العلاقات: اتعرّفنا، اتخانقنا، رجعنا", min:8,
-  intro:"<b>سارة</b> و<b>علي</b> اتعرّفوا في الجامعة، وبعدين اتخانقوا وبعدوا، ورجعوا تاني. من حكايتهم هتتعلم تحكي عن أي علاقة أو صحوبية بالإنجليزي بشكل طبيعي، من غير ترجمة حرفي من العربي.",
+  intro:"الدرس اللي فات حللنا شخصيات الناس؛ النهارده العلاقات اللي بينهم. <b>سارة</b> و<b>علي</b> اتعرّفوا في الجامعة، وبعدين اتخانقوا وبعدوا، ورجعوا تاني. هتتعلم تحكي عن أي علاقة أو صحوبية بالإنجليزي بشكل طبيعي، وإزاي رسالة واحدة صح ممكن تصلّح علاقة.",
   words:[
     ["get along (with)","يتفاهم / علاقته كويسة بحد","I get along with my boss."],
     ["fall out (with)","يتخانق ويبعد عن حد","They fell out over money."],
@@ -58,11 +72,19 @@ Both of them were [ambitious]. Their personalities were different, but that was 
   story:{title:"Different Mindsets", text:
 `Sara and Ali met at university. At first, they [got along|get along (with)] perfectly. They laughed at the same jokes and talked for hours.
 
-But after graduation, things changed. Ali wanted to travel and take risks, while Sara wanted stability. They had different [mindsets]. They argued more and more, and eventually they [broke up|break up].
+But after graduation, things changed. Ali wanted to travel and take risks, while Sara wanted stability. They had different [mindsets|mindset]. They argued more and more, and eventually they [broke up|break up].
 
-For months they didn't talk. Ali felt they had [drifted apart|drift apart] for good. Then one night, Sara sent him a long message. She [opened up|open up (to)] about how she really felt.
+For months they didn't talk. Ali felt they had [drifted apart|drift apart] for good. Then one night, Sara sent him a long message. She [opened up|open up (to)] about how she really felt. She didn't write "You never cared." She wrote, "I felt alone when we stopped talking, and I miss our long conversations."
 
 They met, talked honestly, and [made up|make up]. Two months later, they [got back together|get back together] — this time with a better understanding of each other.`},
+  skill:{name:"التواصل بعد الخناقة", title:"إزاي تصلّح علاقة: رسالة سارة اللي غيّرت كل حاجة", html:
+`<p>سارة وعلي مارجعوش عشان «الزمن بيداوي». رجعوا عشان سارة <b>فتحت قلبها</b> بطريقة صح. وده تقدر تعمله بـ 3 خطوات:</p>
+<ol><li><b>اتكلم عن إحساسك مش عن غلطه</b>: بدل «إنت عمرك ما اهتميت»، قول «أنا حسيت إني لوحدي». اسمها <span class="en">I-statements</span>: <span class="en">I felt…</span> بدل <span class="en">You always…</span></li>
+<li><b>افهم طريقة تفكيره</b> (<span class="en">mindset</span>): علي كان عايز مغامرة، وسارة عايزة استقرار. محدش فيهم غلطان، هما بس مختلفين.</li>
+<li><b>اتفقوا على حاجة جديدة</b>: مش «نرجع زي الأول»، لكن «نرجع بفهم أحسن».</li></ol>
+<p>💡 الخناقة مش هي اللي بتبوّظ العلاقات. اللي بيبوّظها السكوت الطويل اللي بيخلّي الناس <span class="en">drift apart</span>.</p>
+<p>في حياتك: فيه حد بعدت عنه من غير سبب واضح؟ رسالة صغيرة فيها <span class="en">I-statement</span> ممكن تفتح الباب تاني.</p>`,
+  terms:[["I-statement","جملة بتبدأ بإحساسك مش باتهام"],["conflict","خلاف"],["compromise","حل وسط"],["open up","يفتح قلبه"]]},
   note:{title:"ماتترجمش حرفي من العربي", html:
 `<p>جملة مترجمة حرفي من العربي:</p><p class="en">❌ we broke up for difference in the background in our minds, but we come back today</p>
 <p>بشكل طبيعي:</p><p class="en">✅ We broke up <b>because of</b> differences in our <b>mindsets</b>, but we <b>got back together</b> today.</p>
@@ -86,12 +108,17 @@ They met, talked honestly, and [made up|make up]. Two months later, they [got ba
     {en:"We got back together today", ar:"رجعنا لبعض النهارده"},
     {en:"I don't know how but that's what happened", ar:"مش عارف إزاي، بس ده اللي حصل"}
   ],
+  translate:[
+    {ar:"اتخانقنا امبارح، بس اتصالحنا الصبح.", en:"We argued yesterday, but we made up this morning."},
+    {ar:"بدل ما تقوله إنت أناني، قوله أنا حسيت إني لوحدي.", en:"Instead of saying 'you're selfish', say 'I felt alone'."},
+    {ar:"بعدنا عن بعض عشان ماحدش فينا فتح قلبه.", en:"We drifted apart because neither of us opened up."}
+  ],
   shadow:["We broke up because we had different mindsets.","We made up and got back together.","It's hard for me to open up."],
-  mission:["Tell the story of a friendship or relationship that changed over time. How did you meet? Did you fall out or drift apart? What happened in the end?","استخدم 3 أفعال على الأقل من الدرس."]
+  mission:["Write a short message to someone you drifted apart from or fell out with (real or imagined). Open up with 2 I-statements (I felt…, I miss…) and suggest one way to make up. 4–6 sentences.","مثال: Hi, I know we haven't talked for a while. I felt… I miss… Can we meet and talk?"]
 },
 {
   id:"ps-03", level:"B1", ar:"أكيد / ممكن / مستحيل: استنتج زي المحقق", min:8,
-  intro:"راجل داخل إنترفيو شغل: عرقان، وبيلمس وشه، ومش قادر يبص في عين حد. تقدر تقول عنه إيه؟ لما بتحلّل حد إنت بتستنتج، والإنجليزي فيه كلمات مخصوص بتقول قد إيه إنت متأكد: must و might و can't.",
+  intro:"حللنا الشخصيات والعلاقات؛ النهارده نقرا الناس من تصرفاتهم. <b>Youssef</b>، الشريك الهادي من أول درس، بيعمل إنترفيو لواحد: عرقان، وبيلمس وشه، ومش قادر يبص في عينه. تقول عنه إيه؟ لما بتحلّل حد إنت بتستنتج، والإنجليزي فيه كلمات بتقول قد إيه إنت متأكد: must و might و can't.",
   note:{title:"قد إيه إنت متأكد؟", html:
 `<p><b class="en">must be</b> = أكيد (90%) — <span class="en">He's always smiling. He <b>must be</b> happy.</span></p>
 <p><b class="en">might / may / could be</b> = ممكن (50%) — <span class="en">She <b>might be</b> tired.</span></p>
@@ -108,13 +135,22 @@ They met, talked honestly, and [made up|make up]. Two months later, they [got ba
     ["nervous","متوتر","I'm nervous before exams."],
   ],
   story:{title:"Reading People", text:
-`A man walks into a job interview. He's sweating, he keeps touching his face, and he [avoids eye contact|avoid eye contact]. What can we say about him?
+`A man walks into a job interview with Youssef, the quiet founder from our first lesson. He's sweating, he keeps touching his face, and he [avoids eye contact|avoid eye contact]. What can we say about him?
 
 He [must be|must be] [nervous] — that's the easy part. But why? He [might be|might be] inexperienced. He [might be|might be] hiding something. Or maybe he just really needs the job.
 
-Good analysts look for [clues]. His shoes are expensive, but old. His CV says "manager", but he talks like a beginner. "He [can't be|can't be] a real manager," the interviewer thinks.
+Good analysts look for [clues|clue]. His shoes are expensive, but old. His CV says "manager", but he talks like a beginner. "He [can't be|can't be] a real manager," Youssef thinks.
 
-But [body language] can lie too. Some people are calm when they're lying, and nervous when they're telling the truth. That's what makes people so interesting.`},
+But [body language] can lie too. Some people are calm when they're lying, and nervous when they're telling the truth. Youssef knows this well — he's an introvert, and he used to sweat in interviews too. So he doesn't judge too fast. He smiles and asks one more question: "Tell me about the hardest project you've ever managed."`},
+  skill:{name:"قراءة الناس من غير ظلم", title:"لاحظ، خمّن، اتأكد: اقرا لغة الجسد من غير ما تتسرع", html:
+`<p>لغة الجسد (<span class="en">body language</span>) مفيدة، بس خطيرة لو صدقتها على طول. المحلل الشاطر بيمشي 3 خطوات:</p>
+<ol><li><b>لاحظ</b> (<span class="en">observe</span>): عرق، بيلمس وشه، مش بيبص في العين. دي ملاحظات، مش أحكام.</li>
+<li><b>خمّن كذا احتمال</b>: متوتر؟ مخبي حاجة؟ محتاج الشغل جدًا؟ هنا تقول <span class="en">might be</span> مش <span class="en">must be</span>.</li>
+<li><b>اتأكد</b>: اسأل سؤال كمان، ودوّر على أدلة أكتر قبل ما تقول <span class="en">must</span> أو <span class="en">can't</span>. ده بالظبط اللي Youssef عمله.</li></ol>
+<p>⚠️ مفيش حركة واحدة معناها «كذاب». ناس كتير بتتوتر وهي بتقول الحقيقة، خصوصًا الـ <span class="en">introverts</span>.</p>
+<p>💡 القاعدة: ثقتك في حكمك لازم تساوي قوة أدلتك. دليل واحد = <span class="en">might</span>. أدلة كتير متفقة = <span class="en">must</span>.</p>
+<p>في حياتك: المرة الجاية اللي تحس فيها إن حد «أكيد زعلان منك»، قولها لنفسك بـ <span class="en">might</span> واسأله.</p>`,
+  terms:[["body language","لغة الجسد"],["assumption","افتراض"],["jump to conclusions","يحكم بسرعة من غير دليل"],["give someone the benefit of the doubt","تفترض حسن النية لحد ما يبان العكس"]]},
   gaps:[
     ["You've been working for 12 hours. You ___ exhausted.","must be"],
     ["I'm not sure where he is. He ___ at the gym.","might be"],
@@ -132,12 +168,17 @@ But [body language] can lie too. Some people are calm when they're lying, and ne
     {en:"That can't be true", ar:"مستحيل يكون ده صح"},
     {en:"She might be at home", ar:"ممكن تكون في البيت"}
   ],
+  translate:[
+    {ar:"ممكن يكون متوتر بس، مش لازم يكون بيكدب.", en:"He might just be nervous; he isn't necessarily lying."},
+    {ar:"مستحيل يكون مدير بجد، ده بيتكلم زي واحد لسه مبتدئ.", en:"He can't be a real manager; he talks like a beginner."},
+    {ar:"دليل واحد مش كفاية عشان تحكم على حد.", en:"One clue isn't enough to judge a person fairly."}
+  ],
   shadow:["You must be joking!","That can't be true.","He might be lying."],
-  mission:["Think of a famous person (a YouTuber, a Shark, a rapper…). Analyze them: what must they be like in real life? What might they be hiding? What can't be true about them?","استخدم must be و might be و can't be."]
+  mission:["Describe a time you misread someone's body language (or someone misread yours). What did you notice? What did you think? What was the truth? Use must be, might be and can't be (4–6 sentences).","مثال: My friend avoided eye contact, so I thought he must be angry. But he might just be shy…"]
 },
 {
   id:"ps-04", level:"B1", ar:"حلّل محتوى ومنصات: أدوات الربط", min:9,
-  intro:"ليه الناس بتقعد ساعات على TikTok مع إن كل فيديو ثواني؟ هنحلّل السؤال ده، وإنت بتتعلم أدوات الربط (although و however و therefore…) اللي بتخلي أي تحليل أو نقاش يبان احترافي.",
+  intro:"قرينا الناس؛ النهارده نقرا التطبيقات اللي بتقرانا إحنا! ليه الناس بتقعد ساعات على TikTok مع إن كل فيديو ثواني؟ هنحلّل السؤال ده، وهتعرف التطبيق بيشدّك إزاي، وإنت بتتعلم أدوات الربط (although و however و therefore…) اللي بتخلي أي تحليل يبان احترافي.",
   note:{title:"اربط أفكارك زي المحترفين", html:
 `<p><b>تناقض</b>: <span class="en">however, although, but, while / whereas, despite (+ ing)</span></p>
 <p><b>سبب</b>: <span class="en">because (+ جملة), because of (+ اسم), since, due to</span></p>
@@ -164,6 +205,14 @@ The secret is the [algorithm]. Instagram mostly shows you content from people yo
 [However], this design has a dark side. The app is extremely [addictive], [due to] the constant rewards our brain receives. Creators also feel pressure: [engagement] drops quickly if they don't post every day.
 
 Despite these problems, brands love the platform. A single video can reach millions of people overnight — something that almost never happens on older platforms.`},
+  skill:{name:"الوعي الإعلامي", title:"التطبيق بيصطادك إزاي؟ وإزاي تبقى إنت صاحب القرار", html:
+`<p>TikTok مش «ببلاش». إنت بتدفع حاجة أغلى من الفلوس: <b>وقتك وانتباهك</b>. ده اسمه <span class="en">attention economy</span>. والتطبيق متصمم بـ 3 حيل:</p>
+<ol><li><b>المكافأة المفاجئة</b> (<span class="en">variable reward</span>): مش عارف الفيديو الجاي هيبقى حلو ولا لأ، فتفضل تقلّب. نفس فكرة ماكينات القمار.</li>
+<li><b>مفيش نهاية</b> (<span class="en">infinite scroll</span>): مفيش لحظة تقولك «خلصت»، فمش بتقف تفكر.</li>
+<li><b>الـ <span class="en">algorithm</span> بيتعلّمك</b>: كل ثانية بتقف فيها على فيديو بتقوله إنت بتحب إيه.</li></ol>
+<p>💡 ده مش معناه إن التطبيق شر. معناه إنك لازم تبقى إنت اللي بتختار: حط وقت معين، أو اقفل الإشعارات. والتحليل الناضج بيشوف الوشين: <span class="en">Although it's fun, it's addictive.</span></p>
+<p>في حياتك: افتح إعدادات الموبايل وشوف «وقت الشاشة» (<span class="en">screen time</span>). لو الرقم فاجئك، إنت دلوقتي فهمت ليه.</p>`,
+  terms:[["attention economy","اقتصاد الانتباه: الشركات بتكسب من وقتك"],["variable reward","مكافأة مش متوقعة بتخليك تكمّل"],["infinite scroll","تقليب من غير نهاية"],["screen time","وقت الشاشة"]]},
   gaps:[
     ["___ the app is free, the company makes billions.","Although"],
     ["The match was cancelled ___ the bad weather.","due to"],
@@ -181,7 +230,12 @@ Despite these problems, brands love the platform. A single video can reach milli
     {en:"Although it's free it makes millions", ar:"رغم إنه ببلاش، بيكسب ملايين"},
     {en:"However the app is very addictive", ar:"ومع ذلك، التطبيق بيسبب إدمان جامد"}
   ],
+  translate:[
+    {ar:"رغم إن التطبيق ببلاش، بيكسب مليارات من وقتنا.", en:"Although the app is free, it makes billions from our time."},
+    {ar:"التطبيق بيسبب إدمان، عشان كده لازم أحط حدود لنفسي.", en:"The app is addictive; therefore, I need to set limits for myself."},
+    {ar:"إنستجرام بيوريك الناس اللي متابعهم، في حين إن تيك توك بيوريك ناس غريبة.", en:"Instagram shows you people you follow, whereas TikTok shows you strangers."}
+  ],
   shadow:["Although the app is free, it makes billions.","However, it's extremely addictive.","Despite having millions of followers, he isn't happy."],
-  mission:["Analyze your favourite platform or content creator. Why are they successful? What's the negative side? Use at least 4 linking words.","استخدم although و however و whereas و therefore. هنا هتحس إنك بتحلّل زي المحترفين."]
+  mission:["Analyse your own phone habits. Which app takes most of your time, and why is it so addictive? What's good, what's bad, and what limit will you set? Use 4 linking words (although, however, therefore, whereas, due to).","٤–٦ جمل. مثال: Although Instagram helps me…, it's very addictive due to… Therefore, I will…"]
 }
 );

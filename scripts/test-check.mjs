@@ -25,7 +25,10 @@ await test("loose() ignores case, punctuation, contractions", () => {
 });
 await test("parseReply: string with fences, object, junk", () => {
   assert.deepEqual(parseReply({ response: '```json\n{"status":"close","fixed":"I want fifty thousand dollars.","note":"قريب، بس dollars جمع."}\n```' }),
-    { status: "close", fixed: "I want fifty thousand dollars.", note: "قريب، بس dollars جمع." });
+    { status: "close", fixed: "I want fifty thousand dollars.", note: "قريب، بس dollars جمع.", wrong: "", right: "" });
+  const w = parseReply({ response: '{"status":"close","fixed":"It reminds you.","note":"خلي بالك من s","wrong":"it remind","right":"it reminds"}' });
+  assert.equal(w.wrong, "it remind"); assert.equal(w.right, "it reminds");
+  assert.equal(parseReply({ response: '{"status":"close","fixed":"x","note":"تمام","wrong":"same","right":"same"}' }).wrong, "");
   assert.equal(parseReply({ response: { status: "correct", fixed: "x", note: "برافو" } }).fixed, "");
   assert.equal(parseReply({ response: "no json" }), null);
   assert.equal(parseReply({ response: '{"status":"great","note":"x"}' }), null);

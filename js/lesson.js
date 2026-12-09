@@ -354,7 +354,8 @@
     const head = {correct:[ "circle-check", "صح", "ok"], close:["triangle-alert","قريب جدًا","close"], wrong:["circle-x","محتاجة تتظبط","bad"]}[r.status];
     const alt = ref && r.status!=="correct" ? sayRow("ترجمة تانية صح:", ref) : ref && r.status==="correct" && answer && answer.toLowerCase().replace(/[.!?]$/,"")!==ref.toLowerCase().replace(/[.!?]$/,"") ? sayRow("ممكن تقولها كمان:", ref) : "";
     return `<div class="aibox ${head[2]}"><div class="aihead">${ic(head[0])}<b>${head[1]}</b></div><p class="ainote">${arT(r.note)}</p>
-      ${r.fixed ? sayRow("التصحيح:", r.fixed) : ""}${alt}</div>`;
+      ${r.wrong && r.right ? `<div class="wr-pair" dir="ltr"><span class="wr-bad">${ic("x")}<s class="en">${esc(r.wrong)}</s></span><span class="wr-good">${ic("check")}<b class="en">${esc(r.right)}</b></span></div>` : ""}
+      ${r.fixed ? sayRow("التصحيح كامل:", r.fixed) : ""}${alt}</div>`;
   }
   function wireSay(el){ el.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say,.9)); }
   function busy(btn, on){ btn.disabled = on; btn.classList.toggle("loading", on); if (on) btn.innerHTML = `<span class="spin" aria-hidden="true"></span><span>بيصحّح…</span>`; }

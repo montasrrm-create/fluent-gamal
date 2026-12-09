@@ -21,6 +21,14 @@ But Neville had something special. He always [stood up for|stand up for] what wa
 Over the years, Neville [found out|find out] that being [brave] doesn't mean you're never afraid. He [looked up to|look up to] his parents, who had fought against dark wizards, and he wanted to make them proud.
 
 In the end, the shy, forgetful boy [turned out|turn out] to be one of the bravest heroes of the whole story.`},
+  skill:{name:"قوس تطوّر الشخصية", title:"3 أسئلة تحلل بيها أي شخصية: Neville كمثال", html:
+`<p>أي شخصية حلوة في قصة (أو في الحياة) تقدر تفهمها بـ 3 أسئلة:</p>
+<ol><li><b>عايز إيه؟</b> (<span class="en">motivation</span>): Neville كان عايز يخلّي أهله فخورين بيه.</li>
+<li><b>خايف من إيه؟</b> (<span class="en">fear</span>): خايف يفشل، وخايف من Snape، وخايف يبان ضعيف قدام الناس.</li>
+<li><b>اتغيّر إزاي؟</b> (<span class="en">character arc</span>): من ولد بيترعش لواحد بيقف قصاد الكل.</li></ol>
+<p>💡 سر قوس Neville: الشجاعة ماجتش مرة واحدة. اتبنت من مواقف صغيرة: مرة يقف قصاد صحابه، ومرة يدافع عن حد. يعني الـ <span class="en">growth</span> بيحصل بخطوات صغيرة، مش بمعجزة.</p>
+<p>في حياتك: لو حاسس إنك «مش هيطلع منك حاجة»، اسأل نفسك الـ 3 أسئلة، واختار موقف صغير واحد الأسبوع ده تبقى فيه أشجع حبة صغيرين.</p>`,
+  terms:[["motivation","الدافع: الشخص عايز إيه"],["fear","الخوف اللي بيحرّك الشخصية"],["character arc","قوس التطوّر: الشخصية اتغيرت إزاي من الأول للآخر"],["growth","النمو / التطوّر"]]},
   gaps:[
     ["Hermione never ___ when a spell was difficult. She practised until she got it right.","gave up"],
     ["In the end, Harry ___ that Snape had been protecting him all along.","found out"],
@@ -40,12 +48,17 @@ In the end, the shy, forgetful boy [turned out|turn out] to be one of the braves
     {en:"She found out the truth", ar:"هي عرفت الحقيقة"},
     {en:"He turned out to be a hero", ar:"طلع في الآخر بطل"}
   ],
+  translate:[
+    {ar:"نيفيل كان خايف، بس عمره ما استسلم.", en:"Neville was scared, but he never gave up."},
+    {ar:"طلع في الآخر من أشجع الأبطال في القصة.", en:"In the end, he turned out to be one of the bravest heroes."},
+    {ar:"أنا معتبر أهلي قدوة عشان عمرهم ما استسلموا.", en:"I look up to my parents because they never gave up."}
+  ],
   shadow:["Don't give up.","I look up to my parents.","He turned out to be really brave."],
-  mission:["Who do you look up to (someone in your life, or a character from a story or a film), and why?","٣–٥ جمل، واستخدم فعلين على الأقل من أفعال الدرس. مثلًا: I look up to … because …"]
+  mission:["Pick a character you love (book, film, series or game). Answer the 3 questions: What do they want? What are they afraid of? How did they change? Write 4–6 sentences with 2 phrasal verbs from this lesson.","اختار شخصية بتحبها وجاوب على الـ 3 أسئلة. مثلًا: At first, he was… but he turned out to be… He never gave up because…"]
 },
 {
   id:"hp-02", level:"B1", ar:"هيرميون: البنت اللي بتلاقي حل لكل حاجة", min:8,
-  intro:"<b>Hermione</b> أشطر طالبة في Hogwarts، وأقرب صاحبة لهاري ولصاحبه الأنتيم <b>Ron</b>. ناس كتير شايفاها «دحيحة» زيادة عن اللزوم، بس في كل مصيبة هي اللي بتلاقي الحل. من حكايتها هتاخد 7 phrasal verbs بتتقال كل يوم في الكلام والشغل.",
+  intro:"الدرس اللي فات حللنا <b>Neville</b>: عايز إيه، خايف من إيه، واتغيّر إزاي. النهارده دور <b>Hermione</b>: أشطر طالبة في Hogwarts، وأقرب صاحبة لهاري ولصاحبه الأنتيم <b>Ron</b>. ناس كتير شايفاها «دحيحة» وبتتمنظر، بس في كل مصيبة هي اللي بتلاقي الحل. من حكايتها هتاخد 7 phrasal verbs بتتقال كل يوم في الكلام والشغل.",
   words:[
     ["figure out","يفهم / يوصل لحل","I can't figure out this problem."],
     ["come up with","يطلع بفكرة","She came up with a great idea."],
@@ -60,9 +73,19 @@ In the end, the shy, forgetful boy [turned out|turn out] to be one of the braves
 
 Some people thought she was [showing off|show off]. She always raised her hand first and she knew every answer. But when her friends were in trouble, Hermione was the one who [figured out|figure out] what was really going on.
 
-When they [ran out of|run out of] ideas, she [came up with|come up with] a new plan. When Harry missed lessons because of his adventures, she helped him [catch up|catch up (with)].
+When they [ran out of|run out of] ideas, she [came up with|come up with] a new plan. When Harry missed lessons because of his adventures, she helped him [catch up|catch up (with)]. She even helped Neville, who was always losing his homework.
+
+But there was something behind all that hard work. Hermione's parents weren't wizards, and she always felt she had to prove she belonged at Hogwarts. When she made a mistake, she was much harder on herself than anyone else was.
 
 Without Hermione, Harry and Ron would probably have failed — not only their exams, but their whole mission.`},
+  skill:{name:"نقطة القوة ونقطة الضعف", title:"ليه أحلى صفة فيك ممكن تبقى عيبك؟ Hermione كمثال", html:
+`<p>في الدرس اللي فات سألنا: عايز إيه؟ خايف من إيه؟ اتغيّر إزاي؟ النهارده نزوّد أداة: <b>كل نقطة قوة ليها وش تاني</b>.</p>
+<ul><li><b>القوة</b> (<span class="en">strength</span>): Hermione بتذاكر وبتخطط وبتلاقي حل لكل مشكلة.</li>
+<li><b>الوش التاني</b> (<span class="en">flaw</span>): نفس الصفة لما تزيد بتبان «تمنظر»، وبتخليها تقسى على نفسها جدًا لو غلطت.</li>
+<li><b>الدافع اللي ورا</b>: أهلها مش سحرة، فكانت حاسة إنها لازم <b>تثبت</b> إنها تستاهل مكانها. المذاكرة كانت الدرع بتاعها.</li></ul>
+<p>💡 القاعدة: لما تلاقي حد «زيادة عن اللزوم» في حاجة، اسأل: <b>هو بيحمي نفسه من إيه؟</b> ساعات الشطارة الزيادة بتبقى خوف من الفشل.</p>
+<p>في حياتك: اكتب أحلى صفة فيك، وبعدين اسأل: إمتى بتزيد لدرجة إنها تضرني؟</p>`,
+  terms:[["strength","نقطة قوة"],["flaw","عيب / نقطة ضعف في الشخصية"],["insecurity","عدم الأمان: إحساس إنك مش كفاية"],["prove yourself","تثبت نفسك"]]},
   gaps:[
     ["I can't ___ how this app works. Can you help me?","figure out"],
     ["We ___ milk, so I went to the shop.","ran out of"],
@@ -75,19 +98,24 @@ Without Hermione, Harry and Ron would probably have failed — not only their ex
     ["I was sick for a week, so now I have to ___ my classes.",["catch up with","put off","show off","run out of"],0,"<b>catch up with</b> = تلحق وتعوّض اللي فاتك."],
     ["\"We've run out of coffee\" means…",["We ran outside for coffee","We have no coffee left","We drank coffee while running","Coffee is too expensive"],1,"<b>run out of</b> + حاجة = الحاجة خلصت. We've run out of money = الفلوس خلصت."],
     ["Which sentence is correct?",["She came up a good idea.","She came with up a good idea.","She came up with a good idea.","She came a good idea up."],2,"الـ phrasal verb اللي من 3 كلمات بيفضل مع بعض: <b>come up with</b> + الحاجة."],
-    ["\"Let's put the meeting off\" — what does this mean?",["Cancel the meeting forever","Move the meeting to a later time","Start the meeting now","Turn off the lights"],1,"<b>put off</b> = تأجّل. وينفع تقسمها: put <u>the meeting</u> off أو put off <u>the meeting</u>."],
+    ["\"Let's put the meeting off\" — what does this mean?",["Cancel the meeting forever","Move the meeting to a later time","Start the meeting now","Turn off the lights"],1,"<b>put off</b> = تأجّل. وينفع تقسمها: put <b>the meeting</b> off أو put off <b>the meeting</b>."],
   ],
   order:[
     {en:"We ran out of time", ar:"الوقت خلص مننا"},
     {en:"Can you figure it out", ar:"تقدر تلاقي لها حل؟"},
     {en:"I need to catch up with my work", ar:"محتاج ألحق الشغل اللي فاتني"}
   ],
+  translate:[
+    {ar:"هيرميون دايمًا بتطلع بخطة لما الكل بيخلص منه الأفكار.", en:"Hermione always comes up with a plan when everyone runs out of ideas."},
+    {ar:"ماتأجلش الشغل لحد آخر يوم.", en:"Don't put off your work until the last day."},
+    {ar:"هي مش بتتمنظر، هي بس عايزة تثبت نفسها.", en:"She isn't showing off; she just wants to prove herself."}
+  ],
   shadow:["I can't figure it out.","We've run out of time.","Stop putting it off!"],
-  mission:["What's something you always put off? Why do you put it off, and how can you stop?","٣–٥ جمل. جرّب تستخدم put off و come up with."]
+  mission:["Write about your biggest strength. When does it help you? When does it become a flaw? Write 4–6 sentences with 2 phrasal verbs from this lesson (figure out, come up with, put off…).","مثال: My biggest strength is… It helps me figure out… But sometimes it becomes a flaw because…"]
 },
 {
   id:"hp-03", level:"B1", ar:"سنيب: لو كان… كان (الـ third conditional)", min:9,
-  intro:"<b>Snape</b> مدرس في Hogwarts: بارد، وظالم، والطلبة كلهم كانوا بيكرهوه، وخصوصًا هاري. بس آخر الحكاية كشفت إن قصته أحزن بكتير مما حد كان متخيل، وإن حياته كلها كانت «يا ريت لو…». من حكايته هنتعلم نتكلم عن الندم وعن ماضي ماحصلش: «لو كان… كان…» (الـ third conditional). دي من أكتر القواعد اللي الناس بتغلط فيها.",
+  intro:"Neville وHermione شخصيات واضحة. النهارده أصعب شخصية في السلسلة: <b>Snape</b>، مدرس في Hogwarts بارد وظالم، والطلبة كلهم بيكرهوه، وخصوصًا هاري. بس آخر الحكاية كشفت إن حياته كلها كانت «يا ريت لو…». هنتعلم نقرا الدافع الخفي ورا التصرفات، ونتكلم عن الندم بـ «لو كان… كان…» (الـ third conditional)، ودي من أكتر القواعد اللي الناس بتغلط فيها.",
   note:{title:"الندم عن حاجة في الماضي", html:
 `<p>لما تتكلم عن حاجة <b>ماحصلتش في الماضي</b> وتتخيل لو كانت حصلت:</p>
 <p class="en"><b>If + had + V3, … would have + V3</b></p>
@@ -113,6 +141,14 @@ When he was young, Snape was [bullied|bully] by Harry's father. He was also [sec
 Snape spent the rest of his life full of [regret]. He should have protected Lily, but he couldn't. So he decided to protect her son instead — even though he hated Harry's father.
 
 In the end, Harry found out that Snape had been [loyal] all along. Could Harry [forgive] him? He named his own son after him. That says everything.`},
+  skill:{name:"تحليل الدافع الخفي", title:"التصرف حاجة والدافع حاجة: إزاي تقرا Snape صح", html:
+`<p>أصعب الشخصيات هي الـ <span class="en">grey characters</span>: مش أبطال ومش أشرار. وعشان تفهمهم، افصل بين 3 حاجات:</p>
+<ul><li><b>التصرف</b> (<span class="en">behaviour</span>): اللي الناس شايفاه. Snape قاسي وظالم مع الطلبة.</li>
+<li><b>الدافع</b> (<span class="en">hidden motive</span>): اللي مستخبي. Snape كان بيحمي هاري في السر عشان حبه القديم لـ Lily، أم هاري.</li>
+<li><b>الجرح</b> (<span class="en">wound</span>): حاجة وجعته زمان وفضلت تحركه. اتنمّر عليه وهو صغير، وخسر Lily، وعاش بالندم.</li></ul>
+<p>⚠️ فهم الدافع مش معناه إنك تبرر الغلط. Snape كان بيحمي هاري، بس برضه كان بيظلم طلبة مالهمش ذنب زي Neville. الاتنين صح في نفس الوقت.</p>
+<p>💡 في حياتك: لما حد يعاملك وحش، قبل ما تحكم اسأل: إيه الجرح اللي ممكن يكون ورا ده؟ ده مش هيخليك تسكت على الغلط، بس هيخليك ترد بعقل.</p>`,
+  terms:[["hidden motive","دافع مستخبي"],["grey character","شخصية رمادية: مش طيبة ومش شريرة"],["wound","جرح قديم بيحرّك الشخصية"],["redemption","إن الشخصية تصلّح غلطها القديم"]]},
   gaps:[
     ["If I ___ harder, I would have passed the exam.","had studied"],
     ["If you had told me, I ___ you.","would have helped"],
@@ -130,12 +166,17 @@ In the end, Harry found out that Snape had been [loyal] all along. Could Harry [
     {en:"You should have told me", ar:"كان المفروض تقولّي"},
     {en:"I should have listened to you", ar:"كان المفروض أسمع كلامك"}
   ],
+  translate:[
+    {ar:"لو سنيب كان ألطف، حياته كانت هتبقى مختلفة.", en:"If Snape had been kinder, his life would have been different."},
+    {ar:"كان المفروض أسأل عن السبب قبل ما أحكم عليه.", en:"I should have asked why before I judged him."},
+    {ar:"هاري سامحه لما عرف الحقيقة.", en:"Harry forgave him when he found out the truth."}
+  ],
   shadow:["If I had known, I would have helped you.","You should have told me.","I shouldn't have said that."],
-  mission:["Think about a decision you regret. What should you have done? What would have happened if you had done it differently?","استخدم If I had… I would have… و I should have…"]
+  mission:["Think of a character, or someone you know, who seemed bad but had a hidden motive. What did they do? What was the real reason? Write 4–6 sentences with one 'If … had …, … would have …' sentence.","مثال: At first, I thought he was unfair. Later I found out that… If I had known, I would have…"]
 },
 {
   id:"hp-04", level:"B1", ar:"دوبي: المبني للمجهول (اتعمل / اتعامل)", min:8,
-  intro:"<b>Dobby</b> من الـ house-elves: مخلوقات سحرية صغيرة بتخدم العيلات الغنية من غير أجر ولا حرية، ومش من حقها تلبس هدوم حقيقية. والعيلة اللي كان بيخدمها، عيلة <b>Malfoy</b>، كانت بتعامله أوحش معاملة. حكايته مثالية للمبني للمجهول (passive): لما المهم هو اللي حصل للشخص، مش مين اللي عمله. «اتعامل، اتعاقب، اتحرر».",
+  intro:"شفنا الدافع الخفي عند Snape. النهارده شخصية صغيرة في الحجم وكبيرة في الشجاعة: <b>Dobby</b>، من الـ house-elves: مخلوقات سحرية بتخدم العيلات الغنية من غير أجر ولا حرية. عيلة <b>Malfoy</b> كانت بتعامله أوحش معاملة. حكايته مثالية للمبني للمجهول (passive): لما المهم هو اللي حصل للشخص، مش مين اللي عمله. «اتعامل، اتعاقب، اتحرر».",
   note:{title:"اتعمل / اتبنى / اتعامل", html:
 `<p>في العربي بنقول «الكوبري <b>اتبنى</b> سنة 90». في الإنجليزي:</p>
 <p class="en"><b>was / were + V3</b> (للماضي) — <b>is / are + V3</b> (للحاضر)</p>
@@ -157,7 +198,15 @@ A house-elf can only be set free if he is given clothes by his master. One day, 
 
 Dobby was so [grateful] that he decided to help Harry, no matter what. Years later, Harry and his friends were captured and locked in a dark room. Dobby appeared and saved them all. Sadly, he was killed during the escape.
 
-He was buried by Harry himself, without magic. On the stone, Harry wrote: "Here lies Dobby, a free elf."`},
+He was buried by Harry himself, without magic. The elf who was once treated like a slave died as a hero, and as a free elf. He was never given much in his life, but he chose to give everything.`},
+  skill:{name:"الظروف والاختيار", title:"اللي اتعمل فيك واللي إنت عملته: درس Dobby", html:
+`<p>أداة جديدة لتحليل أي شخصية: افصل بين <b>اللي اتعمل فيها</b> و<b>اللي هي اختارته</b>. والجميل إن الإنجليزي نفسه بيفرّق بينهم:</p>
+<ul><li><b>المبني للمجهول</b> = الظروف: <span class="en">Dobby was treated badly. He was punished.</span> هنا Dobby مش في إيده حاجة.</li>
+<li><b>المبني للمعلوم</b> = الاختيار: <span class="en">Dobby decided to help Harry. He saved them.</span> هنا هو صاحب القرار.</li></ul>
+<p>💡 قوس Dobby كله إنه اتنقل من جمل passive لجمل active. ده اسمه <span class="en">agency</span>: إنك تبقى صاحب قرارك. ونقطة التحوّل كانت شراب واحد!</p>
+<p>وفيه درس تاني: Dobby حس بامتنان (<span class="en">gratitude</span>) كبير لحد عامله باحترام، فرد الجميل بحياته. الاحترام البسيط بيفرق مع الناس أكتر ما تتخيل.</p>
+<p>في حياتك: احكي يومك بجملتين: واحدة عن حاجة «اتعملت فيك»، وواحدة عن حاجة «إنت اخترتها». ركّز على التانية.</p>`,
+  terms:[["agency","إنك صاحب قرارك وبتأثر في حياتك"],["circumstances","الظروف"],["gratitude","الامتنان"],["turning point","نقطة التحوّل"]]},
   gaps:[
     ["The Harry Potter books ___ by J.K. Rowling.","were written"],
     ["Dobby ___ a sock by Lucius Malfoy.","was given"],
@@ -176,7 +225,12 @@ He was buried by Harry himself, without magic. On the stone, Harry wrote: "Here 
     {en:"He was given a sock", ar:"اتداله شراب"},
     {en:"My bike was stolen yesterday", ar:"العجلة بتاعتي اتسرقت امبارح"}
   ],
+  translate:[
+    {ar:"دوبي اتعامل وحش سنين، بس في الآخر اتحرر.", en:"Dobby was treated badly for years, but in the end he was freed."},
+    {ar:"كان ممتن جدًا لدرجة إنه قرر يساعد هاري.", en:"He was so grateful that he decided to help Harry."},
+    {ar:"إحنا مش بنختار ظروفنا، بس بنختار هنعمل إيه بعدها.", en:"We don't choose our circumstances, but we choose what we do next."}
+  ],
   shadow:["Dobby was treated badly.","The match was cancelled.","English is spoken everywhere."],
-  mission:["Describe something that was invented, built, or created that you think is amazing. When was it made? Who was it made by?","استخدم was made / was invented / was created / is used."]
+  mission:["Tell a short story about a time something was done to you (you were helped, treated unfairly, given a chance…) and what YOU decided to do next. Use 2 passive and 2 active sentences (4–6 sentences).","جملتين passive للي اتعمل فيك (I was given… / I was treated…) وجملتين active للي إنت اخترته (So I decided…)."]
 }
 );

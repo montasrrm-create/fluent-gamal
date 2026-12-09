@@ -2,10 +2,11 @@
 // written answer to the lesson mission. Returns a SHORT verdict the lesson shows under the answer:
 //   { status: "correct" | "close" | "wrong", fixed: "corrected English" | "", note: "one or two Arabic lines" }
 // Answers are cached per exact input, so the same answer never costs the daily AI quota twice.
-export const CHECK_VERSION = "v2";
+export const CHECK_VERSION = "v3";
 // First model that answers wins; CHECK_MODEL (env) goes first when set.
-export const MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/google/gemma-3-12b-it", "@cf/meta/llama-3.1-8b-instruct-fast"];
-export const LIMITS = { answer: 700, ar: 300, ref: 300, q: 400, hint: 300, fixed: 700, note: 260 };
+// Compared on dev 2026-12-10: mistral-small gives the most specific Arabic notes; llama-3.3-70b is the fallback.
+export const MODELS = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fast"];
+export const LIMITS = { answer: 700, ar: 300, ref: 300, q: 400, hint: 300, fixed: 700, note: 260, part: 80 };
 const STATUS = ["correct", "close", "wrong"];
 const MONTH = 2592000;
 
@@ -41,18 +42,19 @@ export function validate(body) {
 }
 
 const SYS = `You are a warm, sharp English teacher for Egyptian learners. Reply with ONLY one JSON object, nothing else:
-{"status":"correct|close|wrong","fixed":"...","note":"..."}
+{"status":"correct|close|wrong","fixed":"...","note":"...","wrong":"...","right":"..."}
+"wrong" / "right": the single most important mistake: "wrong" = the exact words the learner wrote, "right" = the corrected words (English, 1–5 words each). Both "" when there is no mistake. Never put these two forms in the note.
 "note" MUST be written in Egyptian colloquial Arabic, in Arabic script (عامية مصرية), friendly, 1–2 short sentences, at most 30 words.
 Quote English words inside the Arabic as they are. No emoji. Never write the note in English.
 "fixed" is English only, never an explanation.`;
 
 const EX_T = `Examples of good replies:
-{"status":"close","fixed":"Our sales have grown every month.","note":"المعنى مظبوط. بس مع every month ومن زمان لحد دلوقتي بنقول have grown مش is grow."}
-{"status":"correct","fixed":"","note":"ترجمة مظبوطة وطبيعية، واستخدامك لـ turned out في مكانه بالظبط."}
-{"status":"wrong","fixed":"I'm asking for fifty thousand dollars.","note":"الجملة العربي بتتكلم عن إنك طالب فلوس، مش عن عربية. ركّز في المعنى الأول."}`;
+{"status":"close","fixed":"Our sales have grown every month.","note":"المعنى مظبوط. لما الحاجة بدأت زمان ولسه مستمرة بنستخدم present perfect.","wrong":"is grow","right":"have grown"}
+{"status":"correct","fixed":"","note":"ترجمة مظبوطة وطبيعية، واستخدامك لـ turned out في مكانه بالظبط.","wrong":"","right":""}
+{"status":"wrong","fixed":"I'm asking for fifty thousand dollars.","note":"الجملة العربي بتتكلم عن إنك طالب فلوس، مش عن عربية. ركّز في المعنى الأول.","wrong":"","right":""}`;
 const EX_M = `Examples of good replies:
-{"status":"close","fixed":"...the learner's text with small fixes...","note":"البداية قوية وعرّفت نفسك كويس. خلي بالك من s مع he/it: it reminds مش it remind."}
-{"status":"correct","fixed":"","note":"إجابة حلوة ومكتملة، وفيها أرقام واضحة. جرّب المرة الجاية تختم بسؤال للـ Sharks."}`;
+{"status":"close","fixed":"...the learner's text with small fixes...","note":"البداية قوية وعرّفت نفسك كويس. في المضارع مع he/she/it الفعل بياخد s في الآخر.","wrong":"it remind","right":"it reminds"}
+{"status":"correct","fixed":"","note":"إجابة حلوة ومكتملة، وفيها أرقام واضحة. جرّب المرة الجاية تختم بسؤال للـ Sharks.","wrong":"","right":""}`;
 
 export function messages(i) {
   if (i.mode === "translate") return [
@@ -100,7 +102,10 @@ export function parseReply(out) {
   if (!status || !note || !ARABIC.test(note)) return null;   // the note must be Arabic; otherwise try the next model
   let fixed = clean(r.fixed).slice(0, LIMITS.fixed);
   if (status === "correct" || ARABIC.test(fixed)) fixed = "";
-  return { status, fixed, note: note.replace(/\p{Extended_Pictographic}/gu, "").trim() };
+  const part = v => clean(v).slice(0, LIMITS.part);
+  let wrong = part(r.wrong), right = part(r.right);
+  if (!wrong || !right || wrong.toLowerCase() === right.toLowerCase() || ARABIC.test(wrong + right) || status === "correct") wrong = right = "";
+  return { status, fixed, note: note.replace(/\p{Extended_Pictographic}/gu, "").trim(), wrong, right };
 }
 
 export async function cacheUrl(origin, i) {

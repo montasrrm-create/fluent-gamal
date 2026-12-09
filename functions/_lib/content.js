@@ -256,11 +256,12 @@ const ORDER_AR = { "I will never give up": "عمري ما هستسلم", "She fo
 export function exampleLesson() {
   const L = JSON.parse(JSON.stringify(EXAMPLE_LESSON));
   const out = { id: "hp-p01", ar: L.ar, lvl: "A2", ...L };
-  out.id = "hp-p01"; out.lvl = "A2";
-  out.order = (L.order || []).map(en => ({ en, ar: ORDER_AR[en] || "" }));
+  out.id = "hp-p01"; out.lvl = LEVELS.includes(L.lvl) ? L.lvl : LEVELS.includes(L.level) ? L.level : "A2";
+  delete out.level;   // built-in files keep a legacy "level" next to lvl; uploads use lvl only
+  out.order = (L.order || []).map(o => typeof o === "string" ? { en: o, ar: ORDER_AR[o] || "" } : o);
   return out;
 }
-export function exampleGrammar() { return { ...JSON.parse(JSON.stringify(EXAMPLE_GRAMMAR)), id: "g-p-phrasal-2" }; }
+export function exampleGrammar() { const g = { ...JSON.parse(JSON.stringify(EXAMPLE_GRAMMAR)), id: "g-p-phrasal-2" }; delete g.level; return g; }
 export function authoringGuide(origin) {
   return `# FluentVibes — authoring guide (read fully before writing)
 
