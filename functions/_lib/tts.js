@@ -1,4 +1,6 @@
-// Text-to-speech for /api/tts: Workers AI (Deepgram Aura-2) -> MP3, cached forever per (version, model, voice, text).
+// Text-to-speech for /api/tts: Workers AI (Deepgram Aura-2) -> MP3, made ONCE per (version, model, voice, text) for all users:
+// saved permanently in D1 (functions/_lib/store.js), with the edge cache as a fast per-data-center copy in front.
+import { storeGet, storePut } from "./store.js";
 // Aura-2 has no speed parameter, so "slow" is done in the browser (playbackRate + preservesPitch) on the SAME audio:
 // one cached file serves both speeds. If a future model supports speed, set SERVER_SPEED and the key splits by speed.
 export const TTS_VERSION = "v1";                 // bump to regenerate every cached clip (new voice/model/settings)
@@ -32,7 +34,7 @@ export function validate(raw) {
 export async function cacheKey(origin, { voice, speed, text }) {
   const data = new TextEncoder().encode([TTS_VERSION, TTS_MODEL, voice, speed, text].join("|"));
   const hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", data))].map(b => b.toString(16).padStart(2, "0")).join("");
-  return { url: `${origin}/api/tts/__cache/${TTS_VERSION}/${hex}.mp3`, r2: `tts/${TTS_VERSION}/${voice}/${speed}/${hex}.mp3` };
+  return { url: `${origin}/api/tts/__cache/${TTS_VERSION}/${hex}.mp3`, r2: `tts/${TTS_VERSION}/${voice}/${speed}/${hex}.mp3`, db: `tts/${TTS_VERSION}/${hex}` };
 }
 
 // Workers AI returns a ReadableStream for Aura; accept the other shapes too (Response, bytes, {audio: base64}).
@@ -53,7 +55,8 @@ const err = (error, status) => new Response(JSON.stringify({ error }), { status,
 /**
  * GET /api/tts?text=...&slow=1
  * opts: { cache (Cache API object, default caches.default), waitUntil }
- * Lookup order: edge cache (per data center) -> R2 (optional env.TTS_BUCKET, global) -> Workers AI.
+ * Lookup order: edge cache (per data center) -> R2 (optional env.TTS_BUCKET) -> D1 store (global, permanent) -> Workers AI.
+ * A clip made by Workers AI is written to every layer, so the next user anywhere never costs the AI quota again.
  * Any non-200 tells the client to fall back to the browser voice.
  */
 export async function handleTts(request, env, opts = {}) {
@@ -69,7 +72,9 @@ export async function handleTts(request, env, opts = {}) {
   const cache = opts.cache !== undefined ? opts.cache : (globalThis.caches && globalThis.caches.default) || null;
   const later = p => { const q = Promise.resolve(p).catch(() => {}); if (opts.waitUntil) opts.waitUntil(q); return q; };
 
-  if (cache) {
+  // dev previews only: "x-skip-edge: 1" ignores the edge copy, to prove the permanent D1 copy serves other data centers
+  const skipEdge = /^dev\./.test(u.hostname) && request.headers.get("x-skip-edge") === "1";
+  if (cache && !skipEdge) {
     const hit = await cache.match(key.url).catch(() => null);
     if (hit) { const r = new Response(hit.body, hit); r.headers.set("x-tts", "hit"); return r; }
   }
@@ -82,6 +87,11 @@ export async function handleTts(request, env, opts = {}) {
       return audioRes(bytes, "r2");
     }
   }
+  const saved = await storeGet(env, key.db);
+  if (saved && saved.byteLength >= 200) {
+    if (cache) later(cache.put(key.url, audioRes(saved, "edge")));
+    return audioRes(saved, "db");
+  }
   if (!env.AI) return err("tts_unavailable", 503);
 
   let bytes;
@@ -93,5 +103,6 @@ export async function handleTts(request, env, opts = {}) {
   if (!bytes || bytes.byteLength < 200) return err("tts_empty", 502);   // never cache a broken clip
   if (cache) later(cache.put(key.url, audioRes(bytes, "edge")));
   if (bucket) later(bucket.put(key.r2, bytes, { httpMetadata: { contentType: "audio/mpeg" } }));
+  later(storePut(env, key.db, "tts", bytes));
   return audioRes(bytes, "ai");
 }

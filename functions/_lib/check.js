@@ -1,7 +1,8 @@
+import { sha256hex, storeGetJson, storePutJson } from "./store.js";
 // AI feedback for /api/check (Workers AI, free tier): the learner's Arabic → English translation, or their
 // written answer to the lesson mission. Returns a SHORT verdict the lesson shows under the answer:
 //   { status: "correct" | "close" | "wrong", fixed: "corrected English" | "", note: "one or two Arabic lines" }
-// Answers are cached per exact input, so the same answer never costs the daily AI quota twice.
+// Each correction is made once and saved for everyone (D1 store + edge cache): the same answer never costs the AI quota twice.
 export const CHECK_VERSION = "v5";
 // First model that answers wins; CHECK_MODEL (env) goes first when set.
 // Compared on dev 2026-12-10 (llama, mistral-small; gemma/qwen/gpt-oss did not answer in this format): llama-3.3-70b states the rules most accurately.
@@ -109,12 +110,15 @@ export function parseReply(out) {
   return { status, fixed, note: note.replace(/\p{Extended_Pictographic}/gu, "").trim(), wrong, right };
 }
 
+// The answer is keyed by its loose form (case, punctuation, spacing, contractions ignored), so "i'm happy"
+// and "I am happy." share one entry: the same correction for every user who writes it.
 export async function cacheUrl(origin, i) {
-  const data = new TextEncoder().encode(JSON.stringify([CHECK_VERSION, i.mode, i.lvl, i.ar || "", i.ref || "", i.q || "", i.hint || "", i.answer]));
-  const hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", data))].map(b => b.toString(16).padStart(2, "0")).join("");
+  const hex = await sha256hex(JSON.stringify([CHECK_VERSION, i.mode, i.lvl, i.ar || "", i.ref || "", i.q || "", i.hint || "", loose(i.answer) || i.answer]));
   return `${origin}/api/check/__cache/${CHECK_VERSION}/${hex}`;
 }
+const storeKey = url => "check/" + url.split("/__cache/")[1];
 
+const cachedJson = o => new Response(JSON.stringify(o), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${MONTH}` } });
 const json = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: {
   "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra } });
 
@@ -140,9 +144,17 @@ export async function handleCheck(request, env, opts = {}) {
   const trial = /^dev\./.test(new URL(request.url).hostname) && typeof body.model === "string" && /^@cf\/[\w.\/-]+$/.test(body.model) ? body.model : null;
   const cache = trial ? null : opts.cache !== undefined ? opts.cache : (globalThis.caches && globalThis.caches.default) || null;
   const key = await cacheUrl(new URL(request.url).origin, i);
-  if (cache) {
+  const later = p => { const q = Promise.resolve(p).catch(() => {}); if (opts.waitUntil) opts.waitUntil(q); return q; };
+  const skipEdge = /^dev\./.test(new URL(request.url).hostname) && request.headers.get("x-skip-edge") === "1";   // dev: test the D1 copy
+  if (cache && !skipEdge) {
     const hit = await cache.match(key).catch(() => null);
     if (hit) { const o = await hit.json().catch(() => null); if (o) return json({ ...o, src: "cache" }); }
+  }
+  // permanent copy shared by all users and data centers (D1); refill the edge copy from it
+  const saved = trial ? null : await storeGetJson(env, storeKey(key));
+  if (saved && saved.status) {
+    if (cache) later(cache.put(key, cachedJson(saved)));
+    return json({ ...saved, src: "db" });
   }
   if (!env.AI) return json({ error: "ai_unavailable" }, 503);
 
@@ -152,9 +164,9 @@ export async function handleCheck(request, env, opts = {}) {
     try { r = parseReply(await env.AI.run(model, { messages: messages(i), max_tokens: 400, temperature: 0.2 })); }
     catch (e) { r = null; }
     if (!r) continue;
-    if (cache) {
-      const p = cache.put(key, new Response(JSON.stringify(r), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${MONTH}` } })).catch(() => {});
-      if (opts.waitUntil) opts.waitUntil(p);
+    if (!trial) {
+      if (cache) later(cache.put(key, cachedJson(r)));
+      later(storePutJson(env, storeKey(key), "check", r));
     }
     return json({ ...r, src: "ai", model: model.split("/").pop() });
   }

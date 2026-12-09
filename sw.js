@@ -1,15 +1,31 @@
 // FluentVibes service worker: offline shell + daily reminder notifications (FCM data messages).
-const CACHE = "fv-v4";
+const CACHE = "fv-v5";
+// Lesson audio kept on the device: a clip never changes for the same text (the server versions its own keys),
+// so it is served from here, offline too, and only downloaded once per device. Capped at TTS_MAX clips.
+const TTS = "fv-tts-v1", TTS_MAX = 1500;
 const SHELL = ["/", "/index.html", "/lesson.html", "/grammar.html", "/review.html", "/profile.html", "/start.html", "/topics.html", "/manifest.webmanifest"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== TTS).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-// Network first (always fresh after a deploy), cache as the offline fallback. API calls are never cached.
+async function ttsFetch(req) {
+  const c = await caches.open(TTS);
+  const hit = await c.match(req);
+  if (hit) return hit;
+  const r = await fetch(req);
+  if (r.ok && /audio/.test(r.headers.get("content-type") || "")) {
+    await c.put(req, r.clone());
+    c.keys().then(ks => { if (ks.length > TTS_MAX) return Promise.all(ks.slice(0, ks.length - TTS_MAX).map(k => c.delete(k))); }).catch(() => {});
+  }
+  return r;
+}
+
+// Network first (always fresh after a deploy), cache as the offline fallback. Other API calls are never cached.
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
+  if (e.request.method === "GET" && u.origin === location.origin && u.pathname === "/api/tts") { e.respondWith(ttsFetch(e.request)); return; }
   if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/")) return;
   e.respondWith(fetch(e.request).then(r => {
     if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
