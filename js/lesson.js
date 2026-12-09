@@ -21,6 +21,9 @@
   const sayBtn = (label = "اسمع")=>`<button class="icon-btn say-btn" aria-label="${label}">${ic("volume-2")}</button>`;
   const fbOk = t=>`${ic("circle-check")}<span>${t}</span>`, fbBad = t=>`${ic("circle-x")}<span>${t}</span>`;
   const steps = [];
+  // warm the natural-voice clips so taps play instantly: story first (it plays first), then the rest the lesson says
+  prefetchSpeech([L.story && L.story.title, L.story && L.story.text, ...(L.note && L.note.ex || []), ...(L.words||[]).flatMap(w=>[w[0], w[2]]),
+    ...(L.shadow||[]), ...(L.gaps||[]).map(g=>g[0].replace("___", g[1])), ...(L.order||[])].filter(Boolean));
   const head = `<div class="eyebrow">${trackIcon(T)}<span>${T.name}</span><span class="dot">·</span><span>${L.min||8} دقايق</span>${L.lvl?`<span class="lvbadge">${L.lvl}</span>`:""}</div><h1>${arT(L.ar)}</h1>`;
 
   // --- story ---
@@ -37,10 +40,10 @@
     const pb = s.querySelector("[data-play]"), sp = s.querySelector("[data-speed]");
     let slow = false, playing = false;
     const setP = v=>{ playing = v; pb.innerHTML = v ? `${ic("pause","fill")}<span>وقّف</span>` : `${ic("play","fill")}<span>اسمع القصة</span>`; pb.classList.toggle("on", v); };
-    const read = ()=>speak(L.story.title+". "+plain, slow ? .75 : .92, ()=>setP(false));
-    pb.onclick = ()=>{ if (playing){ speechSynthesis.cancel(); setP(false); return; } read(); setP(true); };
+    const read = ()=>speakQueue([L.story.title, plain], slow ? .75 : .92, ()=>setP(false));
+    pb.onclick = ()=>{ if (playing){ stopSpeak(); setP(false); return; } read(); setP(true); };
     sp.onclick = ()=>{ slow = !slow; sp.classList.toggle("on", slow); sp.setAttribute("aria-pressed", slow);
-      toast(slow ? "هيقرا أبطأ" : "السرعة العادية", "info"); if (playing){ speechSynthesis.cancel(); read(); } };
+      toast(slow ? "هيقرا أبطأ" : "السرعة العادية", "info"); if (playing){ stopSpeak(); read(); setP(true); } };
     s.querySelectorAll(".story .w").forEach(w=>w.onclick=()=>{
       const d = lookup(w.dataset.k);
       document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on")); w.classList.add("on");
@@ -276,7 +279,7 @@
     const next = document.getElementById("next");
     next.innerHTML = `<span>${i===steps.length-2 ? "خلّص الدرس" : "كمّل"}</span>${ic("chevron-left")}`;
     next.onclick = ()=>show(cur+1);
-    closeSheet(); speechSynthesis.cancel(); if (ACTIVE_REC) ACTIVE_REC.stop();
+    closeSheet(); stopSpeak(); if (ACTIVE_REC) ACTIVE_REC.stop();
     window.scrollTo({top:0, behavior:"instant"});
     if (steps[i].onShow) steps[i].onShow();
     // remember the step so a refresh (or coming back later) resumes here; finished lesson starts fresh

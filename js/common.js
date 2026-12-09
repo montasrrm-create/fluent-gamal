@@ -342,22 +342,126 @@ function goNext(card){
   if (n) setTimeout(()=>n.scrollIntoView({behavior:"smooth", block:"center"}), 650);
 }
 
-// ===== TTS =====
+// ===== TTS: natural voice from /api/tts (Workers AI, cached), the browser voice only as a fallback =====
+// speak(text, rate, onend)      one line; rate < .8 = slow (same clip at 0.75x, pitch kept). Long text is split.
+// speakQueue(texts, rate, onend) reads sentence by sentence, fetching the next one while the current one plays.
+// stopSpeak()                    stops everything (audio + browser voice); pending callbacks are dropped.
+// prefetchSpeech(texts)          warms clips (e.g. when a lesson opens) so taps play instantly.
+const TTS_SLOW = 0.75, TTS_WAIT = 3500, TTS_MAX = 380, TTS_KEEP = 300;
+const TTS_CLIPS = new Map();            // clean text -> Promise<blob URL | null>
+const TTS_AUDIO = typeof Audio === "function" ? new Audio() : null;
+if (TTS_AUDIO) TTS_AUDIO.preload = "auto";
+let TTS_RUN = 0, TTS_DOWN_UNTIL = 0;    // RUN bumps on every play/stop; DOWN = server failing, use browser voice for a minute
+let TTS_END = null;                     // onend of what is playing now: also called when it gets interrupted (like speechSynthesis did)
+const TTS_PRE = []; let TTS_PRE_N = 0;
+
+// same cleanup as functions/_lib/tts.js normalizeText, plus dropping anything the server would refuse (emoji, Arabic)
+function ttsClean(t){
+  return String(t ?? "").replace(/[\[\]]|\|[^\]]*/g,"").replace(/[‘’ʼ`´]/g,"'").replace(/[“”«»]/g,'"')
+    .replace(/[–—]/g," - ").replace(/…/g,"...").replace(/[^A-Za-z0-9À-ÿ .,!?;:'"()&%$#+=\/\-]/g," ").replace(/\s+/g," ").trim();
+}
+function ttsSplit(text){
+  const out = [];
+  String(text ?? "").split(/\n+/).forEach(para=>{
+    ttsClean(para).replace(/([.!?]+["')]*)\s+/g, "$1\n").split("\n").forEach(s=>{
+      s = s.trim(); if (!s) return;
+      const prev = out[out.length-1];
+      if (prev && (/\b(Mr|Mrs|Ms|Dr|St|Mt|vs|etc)\.$/.test(prev) || !/[A-Za-z]{2}/.test(s)) && prev.length + s.length < TTS_MAX){ out[out.length-1] = prev+" "+s; return; }
+      while (s.length > TTS_MAX){
+        let cut = s.lastIndexOf(", ", TTS_MAX); if (cut < 40) cut = s.lastIndexOf(" ", TTS_MAX); if (cut < 1) cut = TTS_MAX;
+        out.push(s.slice(0, cut+1).trim()); s = s.slice(cut+1).trim();
+      }
+      if (/[A-Za-z]/.test(s)) out.push(s);
+    });
+  });
+  return out;
+}
+function ttsLoad(t){
+  let p = TTS_CLIPS.get(t);
+  if (p) return p;                        // already fetched clips keep working offline
+  if (!TTS_AUDIO || !t || Date.now() < TTS_DOWN_UNTIL || navigator.onLine === false) return Promise.resolve(null);
+  p = fetch("/api/tts?text="+encodeURIComponent(t))
+    .then(r=>{ if (!r.ok || !/audio/.test(r.headers.get("content-type")||"")) throw r.status; return r.blob(); })
+    .then(b=>URL.createObjectURL(b))
+    .catch(e=>{ if (e !== 400 && e !== 413){ TTS_CLIPS.delete(t); TTS_DOWN_UNTIL = Date.now()+60000; } return null; });
+  TTS_CLIPS.set(t, p);
+  if (TTS_CLIPS.size > TTS_KEEP){ const k = TTS_CLIPS.keys().next().value; TTS_CLIPS.get(k).then(u=>u && URL.revokeObjectURL(u)); TTS_CLIPS.delete(k); }
+  return p;
+}
+function prefetchSpeech(texts){
+  if (!TTS_AUDIO || (navigator.connection && navigator.connection.saveData)) return;
+  [].concat(texts||[]).forEach(x=>ttsSplit(x).forEach(t=>{ if (!TTS_CLIPS.has(t) && !TTS_PRE.includes(t)) TTS_PRE.push(t); }));
+  ttsPump();
+}
+function ttsPump(){
+  while (TTS_PRE_N < 2 && TTS_PRE.length){ TTS_PRE_N++; ttsLoad(TTS_PRE.shift()).finally(()=>{ TTS_PRE_N--; ttsPump(); }); }
+}
+
+// fallback: the device voice, preferring the natural/online ones, a little slower than default
 let VOICE = null;
 function pickVoice(){
-  const vs = speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
-  VOICE = vs.find(v=>/Google US English/i.test(v.name)) || vs.find(v=>/en-US/i.test(v.lang) && /natural|online/i.test(v.name))
-       || vs.find(v=>/en-US/i.test(v.lang)) || vs.find(v=>/en-GB/i.test(v.lang)) || vs[0] || null;
+  const vs = speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)), us = vs.filter(v=>/en[-_]US/i.test(v.lang));
+  VOICE = us.find(v=>/natural/i.test(v.name)) || us.find(v=>/online/i.test(v.name)) || vs.find(v=>/natural|online/i.test(v.name))
+       || us.find(v=>/Google US English/i.test(v.name)) || us.find(v=>/samantha|aria|jenny/i.test(v.name))
+       || us[0] || vs.find(v=>/en[-_]GB/i.test(v.lang)) || vs[0] || null;
 }
 if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function speak(text, rate = 0.92, onend){
-  if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/[\[\]]|\|[^\]]*/g,""));
-  u.lang = "en-US"; u.rate = rate; if (VOICE) u.voice = VOICE;
-  if (onend) u.onend = onend;
+function ttsBrowser(t, slow, done){
+  if (!("speechSynthesis" in window)){ done(); return; }
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = "en-US"; u.rate = slow ? .7 : .9; if (VOICE) u.voice = VOICE;
+  u.onend = u.onerror = done;
   speechSynthesis.speak(u);
 }
+function ttsPlayOne(t, slow, run, done){
+  const fin = ()=>{ if (run === TTS_RUN) done(); };
+  const toBrowser = ()=>{ if (run !== TTS_RUN) return; if (TTS_AUDIO) TTS_AUDIO.onended = TTS_AUDIO.onerror = null; ttsBrowser(t, slow, fin); };
+  let late = false;
+  const timer = setTimeout(()=>{ late = true; toBrowser(); }, TTS_WAIT);   // slow network: don't keep the learner waiting
+  ttsLoad(t).then(url=>{
+    clearTimeout(timer);
+    if (late || run !== TTS_RUN) return;
+    if (!url) return toBrowser();
+    const a = TTS_AUDIO;
+    a.onended = fin; a.onerror = toBrowser;
+    a.defaultPlaybackRate = slow ? TTS_SLOW : 1;
+    a.src = url;
+    a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = true;
+    a.playbackRate = slow ? TTS_SLOW : 1;
+    const pr = a.play();
+    if (pr) pr.catch(e=>{ if (e && e.name !== "AbortError") toBrowser(); });
+  });
+}
+function stopSpeak(){
+  TTS_RUN++;
+  const end = TTS_END; TTS_END = null; if (end) end();
+  if (TTS_AUDIO){ TTS_AUDIO.onended = TTS_AUDIO.onerror = null; TTS_AUDIO.pause(); }
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+function speakQueue(texts, rate = 0.92, onend){
+  stopSpeak();
+  const run = TTS_RUN, slow = rate < 0.8, list = [].concat(texts||[]).flatMap(x=>ttsSplit(x));
+  let i = 0;
+  TTS_END = onend || null;
+  const step = ()=>{
+    if (run !== TTS_RUN) return;
+    if (i >= list.length){ TTS_END = null; if (onend) onend(); return; }
+    const t = list[i++];
+    if (list[i]) ttsLoad(list[i]);          // next sentence downloads while this one plays
+    ttsPlayOne(t, slow, run, step);
+  };
+  step();
+}
+function speak(text, rate = 0.92, onend){ speakQueue([text], rate, onend); }
+function canSpeak(){ return !!TTS_AUDIO || "speechSynthesis" in window; }
+// iOS only lets an <audio> play later (after a fetch) if it was started once inside a tap: play 1 silent sample on the first tap
+function ttsUnlock(){
+  removeEventListener("pointerdown", ttsUnlock, true);
+  const a = TTS_AUDIO; if (!a || a.src) return;
+  a.src = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
+  const pr = a.play(); if (pr) pr.then(()=>{ if (a.src.startsWith("data:")) a.pause(); }).catch(()=>{});
+}
+addEventListener("pointerdown", ttsUnlock, true);
 
 // ===== Speech recognition =====
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -369,7 +473,7 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
   btn.onclick = ()=>{
     if (rec){ rec.stop(); return; }
     if (ACTIVE_REC) ACTIVE_REC.stop();
-    speechSynthesis.cancel();
+    stopSpeak();
     rec = new SR(); ACTIVE_REC = rec;
     rec.lang = lang; rec.continuous = continuous; rec.interimResults = true;
     const base = target && target.value ? target.value.trim()+" " : "";

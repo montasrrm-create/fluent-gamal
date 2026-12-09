@@ -54,7 +54,7 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
     const ok = Object.keys(FMT_W).filter(f=>f!==lastFmt &&
       !(f==="type" && (p.ans.split(" ").length > 4 || p.ans==="—")) &&
       !(f==="order" && (words < 4 || words > 13)) &&
-      !(f==="listen" && !("speechSynthesis" in window)) &&
+      !(f==="listen" && !canSpeak()) &&
       !(f==="translate" && !p.ar));
     let r = Math.random() * ok.reduce((s,f)=>s+FMT_W[f],0);
     for (const f of ok){ r -= FMT_W[f]; if (r <= 0) return f; }
@@ -64,7 +64,7 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
     bar.style.width = (done/total*100) + "%";
     if (!queue.length) return end();
     const q = queue.shift(), p = parseItem(q.u.items[q.i]), fmt = pickFmt(p); lastFmt = fmt;
-    speechSynthesis.cancel();
+    stopSpeak(); prefetchSpeech([p.full]);
     const head = `<div class="qtype">${ic(FMT_NAME[fmt][0])}<span>${FMT_NAME[fmt][1]}</span><span class="hint">${done+1}/${total}</span></div>`;
     const gapS = `${esc(p.pre)}<span class="gap">?</span>${esc(p.post)}`;
     const wrong3 = shuffle(p.wrong).slice(0,3);
