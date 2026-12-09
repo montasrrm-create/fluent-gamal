@@ -2,10 +2,10 @@
 // written answer to the lesson mission. Returns a SHORT verdict the lesson shows under the answer:
 //   { status: "correct" | "close" | "wrong", fixed: "corrected English" | "", note: "one or two Arabic lines" }
 // Answers are cached per exact input, so the same answer never costs the daily AI quota twice.
-export const CHECK_VERSION = "v4";
+export const CHECK_VERSION = "v5";
 // First model that answers wins; CHECK_MODEL (env) goes first when set.
-// Compared on dev 2026-12-10: mistral-small gives the most specific Arabic notes; llama-3.3-70b is the fallback.
-export const MODELS = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fast"];
+// Compared on dev 2026-12-10 (llama, mistral-small; gemma/qwen/gpt-oss did not answer in this format): llama-3.3-70b states the rules most accurately.
+export const MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.1-8b-instruct-fast"];
 export const LIMITS = { answer: 700, ar: 300, ref: 300, q: 400, hint: 300, fixed: 700, note: 260, part: 80 };
 const STATUS = ["correct", "close", "wrong"];
 const MONTH = 2592000;
@@ -62,7 +62,7 @@ export function messages(i) {
     { role: "system", content: SYS + `
 Task: the learner translated an Arabic sentence into English.
 - "correct": the meaning is right and the English is natural and grammatical (ANY good wording counts, not only the reference; ignore capitals and final punctuation).
-- "close": meaning right but a grammar/word mistake, or meaning slightly off.
+- "close": meaning right but a real grammar/word mistake, or meaning slightly off. A different but correct word choice (became vs turned out, want vs ask for) is NOT a mistake: that is "correct".
 - "wrong": meaning wrong or mostly not translated.
 - "fixed": "" when correct; otherwise the learner's sentence with the smallest corrections (keep their wording when possible).
 - "note": when correct, a short specific praise; otherwise the main mistake and the rule, simply.
