@@ -80,6 +80,7 @@ function addXP(n){
     S.streak.last = t;
   }
   saveS(); renderTop(true);
+  document.dispatchEvent(new Event("practiced"));            // daily-reminder bookkeeping (cloud.js)
 }
 
 /** Browse-mode header (home, gym hub). Focus pages (lesson, drill round, review) build their own minimal bar. */
@@ -91,7 +92,7 @@ function renderTop(bump){
     document.body.prepend(el);
   }
   el.innerHTML = `<div class="in">
-      <a class="brand" href="index.html" aria-label="Fluent Gamal — الرئيسية"><span class="logo">${ic("graduation-cap")}</span><span>Fluent Gamal</span></a>
+      <a class="brand" href="index.html" aria-label="FluentVibes — الرئيسية"><span class="logo"><img src="icons/icon-192.png" alt=""></span><span>FluentVibes</span></a>
       <div class="stats">
         <span class="stat" title="أيام ورا بعض">${ic("flame","t-reward")}<b>${streakNow()}</b></span>
         <span class="stat" id="xpPill" title="نقطك">${ic("star","t-reward fill")}<b>${S.xp}</b></span>
@@ -139,6 +140,7 @@ function openMenu(){
       <div class="hint">${lv.next ? `فاضل ${lv.next - S.xp} نقطة للمستوى الجاي` : "وصلت لآخر مستوى"}</div></div>
     <div class="m-block"><div class="m-title">${ic("target")} هدف كل يوم</div>
       <div class="seg" role="radiogroup" aria-label="هدف كل يوم">${[[30,"خفيف"],[50,"عادي"],[100,"جامد"],[200,"وحش"]].map(([g,n])=>`<button role="radio" aria-checked="${S.goal===g}" data-g="${g}" class="${S.goal===g?"on":""}">${g}<small>${n}</small></button>`).join("")}</div></div>
+    ${reminderBlock()}
     <label class="m-row switch"><span class="m-title">${ic("volume-2")} أصوات الصح والغلط</span><input type="checkbox" role="switch" data-m="snd" ${S.sound===false?"":"checked"}></label>
     ${u ? "" : `<div class="m-block"><div class="m-title">نسخة احتياطية</div><div class="m-links"><button class="txt" data-m="exp">${ic("download")} انسخ تقدمك</button><button class="txt" data-m="imp">${ic("upload")} رجّع نسخة</button></div></div>`}
     ${u ? `<button class="txt danger" data-m="out">${ic("log-out")} خروج من الحساب</button>` : ""}`;
@@ -153,15 +155,55 @@ function openMenu(){
   on("exp", e=>{ navigator.clipboard.writeText(btoa(unescape(encodeURIComponent(JSON.stringify(S))))); e.currentTarget.innerHTML = ic("check") + " اتنسخت، احفظها في مكان"; });
   on("imp", ()=>{ const t = prompt("الصق النسخة الاحتياطية هنا:"); if (!t) return;
     try{ localStorage.setItem(KEY, decodeURIComponent(escape(atob(t.trim())))); location.reload(); }catch(e){ alert("النسخة دي مش سليمة"); } });
+  const P = PU();
+  const sw = m.querySelector('[data-m="push"]');
+  if (sw) sw.onchange = async e=>{ e.target.disabled = true;
+    if (e.target.checked) await enableReminder(); else { await P.disable(); toast("وقّفنا التذكير اليومي"); }
+    openMenu(); };
+  const tm = m.querySelector('[data-m="ptime"]');
+  if (tm) tm.onchange = e=>{ P.setTime(e.target.value === "auto" ? null : +e.target.value).then(()=>toast("اتغيّر وقت التذكير", "ok")).catch(()=>toast("ماتغيّرش، جرّب تاني", "bad")); };
+  on("ptest", async e=>{ e.currentTarget.disabled = true; const j = await P.test().catch(()=>null);
+    toast(j && j.ok ? "اتبعت، بص على الإشعارات" : j && j.error === "slow_down" ? "استنى دقيقة وجرّب تاني" : "ماوصلش، جرّب كمان شوية", j && j.ok ? "ok" : "bad"); });
+  on("inst", ()=>{ closeMenu(); P.install(); });
   document.addEventListener("keydown", menuEsc);
   (m.querySelector("button,input") || m).focus();
+}
+function reminderBlock(){
+  const P = PU(); if (!P) return "";
+  const inst = P.canInstall ? `<button class="txt" data-m="inst">${ic("smartphone")} ثبّت التطبيق على جهازك</button>` : "";
+  if (P.needsInstall) return `<div class="m-block"><div class="m-title">${ic("bell")} تذكير يومي</div>
+    <div class="hint">على الآيفون: دوس <b>مشاركة</b> وبعدين <b>إضافة إلى الشاشة الرئيسية</b>، وافتح التطبيق من هناك عشان التذكير يشتغل.</div></div>`;
+  if (!P.canAsk) return inst ? `<div class="m-block">${inst}</div>` : "";
+  const t = P.min;
+  return `<div class="m-block">
+    <label class="m-row switch"><span class="m-title">${ic("bell")} تذكير يومي</span><input type="checkbox" role="switch" data-m="push" ${P.on ? "checked" : ""} ${P.denied ? "disabled" : ""}></label>
+    ${P.denied ? `<div class="hint">الإشعارات مقفولة للموقع ده من إعدادات المتصفح.</div>` : P.on ? `
+      <label class="m-row"><span class="hint">الوقت</span><select class="sel" data-m="ptime">
+        <option value="auto" ${t == null ? "selected" : ""}>تلقائي: في وقت مذاكرتك</option>
+        ${Array.from({length: 15}, (_, i)=>i + 8).map(h=>`<option value="${h*60}" ${t === h*60 ? "selected" : ""}>${hourLabel(h)}</option>`).join("")}
+      </select></label>
+      <button class="txt" data-m="ptest">${ic("bell")} ابعتلي تذكير تجربة</button>` : `<div class="hint">مرة واحدة في اليوم، ومش هنبعت لو ذاكرت خلاص.</div>`}
+    ${inst}</div>`;
 }
 function menuEsc(e){ if (e.key === "Escape") closeMenu(); }
 function closeMenu(){ ["menu","menuBg"].forEach(id=>{ const x = document.getElementById(id); if (x) x.remove(); }); document.removeEventListener("keydown", menuEsc); }
 document.addEventListener("cloud-change", ()=>{ if (document.getElementById("topbar")) renderTop(); if (document.getElementById("menu")) openMenu(); });
 
 /** Gentle sign-in nudge: only for guests who already have progress worth keeping; dismissing snoozes it a week. */
+const PU = ()=>window.PUSH || null;
+const hourLabel = h=>`${h % 12 || 12} ${h < 12 ? "الصبح" : h < 16 ? "الضهر" : h < 19 ? "العصر" : "بالليل"}`;
+/** Ask for the daily reminder once the learner has finished a lesson (never on first visit), like Duolingo. */
+function remindHTML(){
+  const P = PU();
+  if (!P || P.on || P.denied || Object.keys(S.done).length < 1 || (S.remindOff && S.remindOff > localDate())) return "";
+  if (P.needsInstall) return `<div class="nudge">${ic("bell")}<div>عشان نفكّرك كل يوم: دوس <b>مشاركة</b> وبعدين <b>إضافة إلى الشاشة الرئيسية</b>، وافتح التطبيق من هناك.</div>
+    <button class="icon-btn sm" data-nudge="rx" aria-label="مش دلوقتي">${ic("x")}</button></div>`;
+  if (!P.canAsk) return "";
+  return `<div class="nudge">${ic("bell")}<div>نفكّرك بكرة في نفس الوقت؟ <button class="txt" data-nudge="remind">فعّل التذكير اليومي</button></div>
+    <button class="icon-btn sm" data-nudge="rx" aria-label="مش دلوقتي">${ic("x")}</button></div>`;
+}
 function nudgeHTML(){
+  const r = remindHTML(); if (r) return r;
   const C = CL();
   if (!C.enabled || C.user || S.xp < 30 || (S.nudgeOff && S.nudgeOff > localDate())) return "";
   return `<div class="nudge">${ic("cloud")}<div>عندك <b>${S.xp}</b> نقطة على الجهاز ده بس. <button class="txt" data-nudge="in">احفظها على حسابك</button></div>
@@ -171,6 +213,15 @@ function wireNudge(box, redraw){
   const i = box.querySelector('[data-nudge="in"]'), x = box.querySelector('[data-nudge="x"]');
   if (i) i.onclick = ()=>CL().signIn();
   if (x) x.onclick = ()=>{ S.nudgeOff = addDays(7); saveS(); redraw(); };
+  const rx = box.querySelector('[data-nudge="rx"]'), rm = box.querySelector('[data-nudge="remind"]');
+  if (rx) rx.onclick = ()=>{ S.remindOff = addDays(3); saveS(); redraw(); };
+  if (rm) rm.onclick = ()=>enableReminder().then(redraw);
+}
+async function enableReminder(){
+  try{
+    if (await PU().enable(null)) toast("تمام، هنفكّرك كل يوم في وقت مذاكرتك", "ok");
+    else toast("الإشعارات اتقفلت. تقدر تفتحها من إعدادات المتصفح", "bad");
+  }catch(e){ toast("ماقدرناش نفعّل التذكير على الجهاز ده", "bad"); }
 }
 function syncHeader(){
   const el = document.getElementById("topbar") || document.getElementById("focusbar"); if (el) document.documentElement.style.setProperty("--hdr", el.offsetHeight + "px");

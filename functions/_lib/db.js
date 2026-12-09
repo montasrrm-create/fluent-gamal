@@ -22,3 +22,34 @@ export function db(env) {
     },
   };
 }
+
+// ----- daily reminders (push) -----
+export function pushDb(env) {
+  const D = env.DB;
+  return {
+    get(token) { return D.prepare(`SELECT * FROM push_devices WHERE token = ?1`).bind(token).first(); },
+    upsert(o) {
+      return D.prepare(
+        `INSERT INTO push_devices (token, user_id, tz, remind_min, auto_time, enabled, streak, last_active_day, created_at, updated_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, 1, ?6, ?7, ?8, ?8)
+         ON CONFLICT (token) DO UPDATE SET user_id = COALESCE(excluded.user_id, push_devices.user_id), tz = excluded.tz,
+           remind_min = excluded.remind_min, auto_time = excluded.auto_time, enabled = 1,
+           streak = excluded.streak, last_active_day = COALESCE(excluded.last_active_day, push_devices.last_active_day), updated_at = excluded.updated_at`
+      ).bind(o.token, o.uid, o.tz, o.remindMin, o.autoTime, o.streak, o.lastActiveDay, now()).run();
+    },
+    update(token, fields) {
+      const keys = Object.keys(fields);
+      const sets = keys.map((k, i) => `${k} = ?${i + 2}`).join(", ");
+      return D.prepare(`UPDATE push_devices SET ${sets}, updated_at = ?${keys.length + 2} WHERE token = ?1`)
+        .bind(token, ...keys.map(k => fields[k]), now()).run();
+    },
+    remove(token) { return D.prepare(`DELETE FROM push_devices WHERE token = ?1`).bind(token).run(); },
+    enabled() { return D.prepare(`SELECT * FROM push_devices WHERE enabled = 1`).all().then(r => r.results || []); },
+    stats() { return D.prepare(`SELECT * FROM push_stats`).all().then(r => r.results || []); },
+    countSent(t) {
+      return D.prepare(`INSERT INTO push_stats (template, sent, wins) VALUES (?1, 1, 0)
+        ON CONFLICT (template) DO UPDATE SET sent = push_stats.sent + 1`).bind(t).run();
+    },
+    countWin(t) { return D.prepare(`UPDATE push_stats SET wins = wins + 1 WHERE template = ?1`).bind(t).run(); },
+  };
+}

@@ -3,7 +3,9 @@
 // Signed in with Google (Firebase Auth) → progress is merged with the account copy and synced to D1 via /api (batched).
 // Firebase project "gamalwebsite" (montasrrm@gmail.com), Auth only (Google provider). Public values, safe to ship in the page.
 const FIREBASE_CONFIG = {apiKey: "AIzaSyC-7LdRq7zS9702NUwzy3picTAHnlS7E6g", authDomain: "gamalwebsite.firebaseapp.com",
-  projectId: "gamalwebsite", appId: "1:938952471982:web:c7d63c134a65e6b042043f"};
+  projectId: "gamalwebsite", appId: "1:938952471982:web:c7d63c134a65e6b042043f", messagingSenderId: "938952471982"};
+// Web Push certificate (public half of the VAPID pair) from Firebase console → Cloud Messaging.
+const VAPID_KEY = "BCFeqkT5k71z-mkFpdvBK99Ossgu3l7SsjiSqc_bINgDX9YNxef8OucuslVfI7K6xZtS5HBThZLOJ_1U9w9VRRo";
 const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
 const CLOUD = window.CLOUD = {enabled: !!FIREBASE_CONFIG, user: null, token: null, lastSync: null, error: false,
   signIn(){}, signOut(){}};
@@ -52,3 +54,81 @@ async function push(keepalive){
   }catch(e){ S_DIRTY = true; CLOUD.error = true; }
 }
 function emit(){ document.dispatchEvent(new Event("cloud-change")); }
+
+// ===== PWA + daily reminders (Firebase Cloud Messaging) =====
+// Device-local (not synced): the FCM token belongs to this browser. See NOTIFICATIONS.md.
+const PKEY = "fluent_push";
+const ps = ()=>{ try{ return JSON.parse(localStorage.getItem(PKEY)) || {}; }catch(e){ return {}; } };
+const psSave = o=>localStorage.setItem(PKEY, JSON.stringify(o));
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let swReg = null, installEvt = null;
+const PUSH = window.PUSH = {
+  get on(){ return !!ps().on; },
+  get min(){ return ps().min ?? null; },                        // null = automatic (follows practice time)
+  get canAsk(){ return !!VAPID_KEY && "Notification" in window && "serviceWorker" in navigator && "PushManager" in window; },
+  get denied(){ return "Notification" in window && Notification.permission === "denied"; },
+  get needsInstall(){ return isIOS && !standalone; },           // iOS only allows web push from the home-screen app
+  get canInstall(){ return !!installEvt; },
+  install(){ if (!installEvt) return; installEvt.prompt(); installEvt.userChoice.finally(()=>{ installEvt = null; emit(); }); },
+  enable, disable, setTime, test,
+};
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").then(r=>{ swReg = r; refresh(); }).catch(()=>{});
+addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); installEvt = e; emit(); });
+addEventListener("appinstalled", ()=>{ installEvt = null; emit(); });
+
+const papi = (sub, body)=>fetch("/api/push/" + sub, {method: "POST",
+  headers: Object.assign({"content-type": "application/json"}, CLOUD.token ? {authorization: "Bearer " + CLOUD.token} : {}),
+  body: JSON.stringify(body)});
+const tz = ()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Cairo"; }catch(e){ return "Africa/Cairo"; } };
+const lastActive = ()=>dailyXP() > 0 ? localDate() : (S.streak.last || null);
+
+async function fcmToken(){
+  const [{initializeApp, getApps, getApp}, M] = await Promise.all([import(SDK+"firebase-app.js"), import(SDK+"firebase-messaging.js")]);
+  if (!(await M.isSupported())) throw new Error("unsupported");
+  const app = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG);
+  const reg = swReg || await navigator.serviceWorker.ready;
+  return {token: await M.getToken(M.getMessaging(app), {vapidKey: VAPID_KEY, serviceWorkerRegistration: reg}), M, app};
+}
+async function enable(min = null){
+  if (!PUSH.canAsk) throw new Error("unsupported");
+  const perm = await Notification.requestPermission();
+  if (perm !== "granted") { emit(); return false; }
+  const {token} = await fcmToken();
+  const r = await papi("subscribe", {token, tz: tz(), remindMin: min, streak: streakNow(), lastActiveDay: lastActive()});
+  if (!r.ok) throw new Error("subscribe " + r.status);
+  psSave({on: true, token, min, pinged: dailyXP() > 0 ? localDate() : null});
+  emit(); return true;
+}
+async function disable(){
+  const p = ps();
+  if (p.token) papi("unsubscribe", {token: p.token}).catch(()=>{});
+  try{ const {M, app} = await fcmToken(); await M.deleteToken(M.getMessaging(app)); }catch(e){}
+  psSave({on: false}); emit();
+}
+async function setTime(min){
+  const p = ps(); if (!p.on) return;
+  p.min = min; psSave(p);
+  await papi("settings", {token: p.token, enabled: true, remindMin: min});
+}
+async function test(){ const p = ps(); if (p.on) return papi("test", {token: p.token}).then(r=>r.json()); }
+
+// On every page load: keep the token fresh, and tell the server about today's practice once.
+async function refresh(){
+  const p = ps();
+  if (!p.on || !PUSH.canAsk || Notification.permission !== "granted") return;
+  try{
+    const {token} = await fcmToken();
+    if (token !== p.token){ p.token = token; psSave(p);
+      await papi("subscribe", {token, tz: tz(), remindMin: p.min ?? null, streak: streakNow(), lastActiveDay: lastActive()}); }
+  }catch(e){}
+  ping();
+}
+function ping(){
+  const p = ps(); const day = localDate();
+  if (!p.on || !p.token || p.pinged === day || dailyXP() <= 0) return;
+  const d = new Date();
+  papi("activity", {token: p.token, day, min: d.getHours()*60 + d.getMinutes(), streak: streakNow()})
+    .then(r=>{ if (r.ok){ p.pinged = day; psSave(p); } else if (r.status === 404){ p.token = null; psSave(p); refresh(); } }).catch(()=>{});
+}
+document.addEventListener("practiced", ping);

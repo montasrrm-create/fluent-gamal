@@ -8,7 +8,7 @@
   document.body.classList.add("focus");
   if (!L){ main.innerHTML = `<div class="card center"><h2>الدرس ده مش موجود</h2><a class="primary" href="index.html">ارجع للرئيسية</a></div>`; return; }
   const T = trackOf(L.id);
-  document.title = `${L.ar} — Fluent Gamal`;
+  document.title = `${L.ar} — FluentVibes`;
   let lessonXP = 0;
   const xp = (n, msg)=>{ lessonXP += n; addXP(n); sfx("ok"); toast(`${msg ? msg+" · " : ""}+${n}`, "xp"); };
   const wordMap = {}; (L.words||[]).forEach(w=>wordMap[w[0].toLowerCase()] = w);
