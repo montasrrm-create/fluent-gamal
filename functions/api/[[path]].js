@@ -1,6 +1,7 @@
 // /api/* — Cloudflare Pages Function (a Worker deployed with the site on every push).
 import { verifyFirebaseToken } from "../_lib/auth.js";
 import { db, pushDb } from "../_lib/db.js";
+import { mergeState } from "../_lib/merge.js";
 import { decide, pick, fill, isWin, learnTime, localNow, sendFCM, GOODBYE } from "../_lib/push.js";
 import { FIREBASE_PROJECT_ID } from "../_lib/config.js";
 import { contentRoute, subscriptionRoute } from "../_lib/content-api.js";
@@ -41,7 +42,13 @@ export async function onRequest({ request, env, params }) {
     if (body.length > MAX_BODY) return json({ error: "too_large" }, 413);
     let o; try { o = JSON.parse(body); } catch { return json({ error: "bad_json" }, 400); }
     if (!o || typeof o.data !== "object" || o.data === null || Array.isArray(o.data)) return json({ error: "bad_body" }, 400);
-    await d.putProgress(user.uid, JSON.stringify(o.data));
+    // merge with what the account already has (another device may have saved since this one pulled)
+    const row = await d.getProgress(user.uid);
+    let prev = null; try { prev = row ? JSON.parse(row.data) : null; } catch {}
+    const merged = prev && typeof prev === "object" ? mergeState(o.data, prev) : o.data;
+    const out = JSON.stringify(merged);
+    if (out.length > MAX_BODY) return json({ error: "too_large" }, 413);
+    await d.putProgress(user.uid, out);
     return json({ ok: true });
   }
   return json({ error: "not_found" }, 404);

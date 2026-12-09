@@ -10,6 +10,7 @@ const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
 const CLOUD = window.CLOUD = {enabled: !!FIREBASE_CONFIG, user: null, token: null, lastSync: null, error: false,
   signIn(){}, signOut(){}};
 
+let pulledFor = null;   // uid whose account copy was merged in on this page load
 if (FIREBASE_CONFIG) start().catch(()=>{ CLOUD.error = true; emit(); });
 
 async function start(){
@@ -19,14 +20,15 @@ async function start(){
     console.error("sign-in failed:", e && e.code, e);
     if (e && e.code === "auth/popup-closed-by-user") return;
     toast("ماقدرناش نسجّل الدخول، جرّب تاني","bad"); });
-  CLOUD.signOut = async ()=>{ await push(); await A.signOut(auth); };
-  let pulledFor = null;
+  CLOUD.signOut = async ()=>{ await push(); await A.signOut(auth); };   // the progress stays on this device (now as a guest)
   A.onIdTokenChanged(auth, async u=>{
     CLOUD.user = u; CLOUD.token = u ? await u.getIdToken() : null;
-    if (u && pulledFor !== u.uid){ pulledFor = u.uid; await pull(); }
+    if (!u) pulledFor = null;
+    else if (pulledFor !== u.uid) await pull();
     emit();
   });
-  setInterval(()=>{ if (S_DIRTY) push(); }, 30000);                       // batched writes (free-tier friendly)
+  // batched writes (free-tier friendly); a failed first pull is retried before anything is written
+  setInterval(()=>{ if (CLOUD.user && pulledFor !== CLOUD.user.uid) pull().then(emit); else if (S_DIRTY) push(); }, 30000);
   setInterval(async ()=>{ if (CLOUD.user) CLOUD.token = await CLOUD.user.getIdToken(); }, 40*60*1000);
   addEventListener("pagehide", ()=>push(true));
   document.addEventListener("visibilitychange", ()=>{ if (document.hidden) push(true); });
@@ -35,18 +37,24 @@ async function start(){
 const api = (method, body, keepalive)=>fetch("/api/progress", {method, keepalive,
   headers: {authorization: "Bearer " + CLOUD.token, "content-type": "application/json"}, body: body && JSON.stringify(body)});
 
+// Sign-in never wipes anything: the guest progress on this device is MERGED with the account copy
+// (union of lessons, max XP, best SRS box, mistakes, interests/level by last edit), then saved back.
+// The server merges again on every PUT (functions/_lib/merge.js), so two devices can't overwrite each other.
+// Nothing is written to the account before the first successful pull (a failed GET must never lead to a blind PUT).
 async function pull(){
+  const uid = CLOUD.user && CLOUD.user.uid; if (!uid) return;
   try{
     const r = await api("GET"); if (!r.ok) throw new Error(r.status);
     const j = await r.json();
     const merged = mergeState(JSON.parse(JSON.stringify(S)), j.data);
     Object.keys(S).forEach(k=>delete S[k]); Object.assign(S, merged);
+    pulledFor = uid; CLOUD.error = false;
     saveS(); await push();
     renderTop(); document.dispatchEvent(new Event("progress-synced"));
   }catch(e){ CLOUD.error = true; }
 }
 async function push(keepalive){
-  if (!CLOUD.user || !CLOUD.token || !S_DIRTY) return;
+  if (!CLOUD.user || !CLOUD.token || !S_DIRTY || pulledFor !== CLOUD.user.uid) return;
   S_DIRTY = false;
   try{
     const r = await api("PUT", {data: S}, keepalive); if (!r.ok) throw new Error(r.status);

@@ -4,10 +4,16 @@ const S = Object.assign(
   {xp:0, done:{}, streak:{last:null,count:0}, daily:{date:null,xp:0}, srs:{}, missions:{}, goal:50},
   JSON.parse(localStorage.getItem(KEY) || "{}")
 );
+S.mist = S.mist || {}; S.cel = S.cel || {};
 function saveS(){ localStorage.setItem(KEY, JSON.stringify(S)); S_DIRTY = true; }
 let S_DIRTY = false;   // js/cloud.js syncs to the account (batched) when the user is signed in
+// S.profile = {interests:[track ids], level:"A2", onb:1 (onboarding finished), at:ms (last edit, wins on merge)}
+// S.cur     = {k:"l"|"g", id, step, at}  where "كمّل" resumes (lesson step or grammar unit)
+// S.mist    = {key: {t, q, opts, a, ..., ok, at} | {gone:1, at}}  wrong answers re-asked in review (gone = cleared)
+// S.cel     = {milestoneKey: date} celebrations already earned (the not-yet-shown queue is device-local: fluent_celq)
 
-/** Merge two progress objects (local guest progress + account copy) without losing anything. Pure function. */
+/** Merge two progress objects (local guest progress + account copy) without losing anything. Pure function.
+ *  Keep in sync with functions/_lib/merge.js (the server applies the same merge on every save). */
 function mergeState(a, b){
   if (!b) return a; if (!a) return b;
   const m = Object.assign({}, b, {goal: a.goal || b.goal, sound: a.sound !== undefined ? a.sound : b.sound});
@@ -17,7 +23,7 @@ function mergeState(a, b){
   for (const k in (a.missions||{})) if ((a.missions[k]||"").length > (m.missions[k]||"").length) m.missions[k] = a.missions[k];
   m.srs = Object.assign({}, b.srs);
   for (const k in (a.srs||{})){ const x = a.srs[k], y = m.srs[k];
-    if (!y || x.box > y.box || (x.box === y.box && x.due > y.due)) m.srs[k] = x; }
+    if (!y || (x.at && y.at ? x.at > y.at : x.box > y.box || (x.box === y.box && x.due > y.due))) m.srs[k] = x; }
   m.gram = Object.assign({}, b.gram);
   for (const u in (a.gram||{})){ const x = a.gram[u], y = m.gram[u];
     if (!y){ m.gram[u] = x; continue; }
@@ -27,6 +33,15 @@ function mergeState(a, b){
   m.streak = (sa.last||"") > (sb.last||"") ? sa : (sb.last||"") > (sa.last||"") ? sb : {last: sa.last||sb.last||null, count: Math.max(sa.count||0, sb.count||0)};
   const da = a.daily||{}, dbb = b.daily||{};
   m.daily = da.date === dbb.date ? {date: da.date, xp: Math.max(da.xp||0, dbb.xp||0)} : ((da.date||"") > (dbb.date||"") ? da : dbb);
+  const later = (x, y)=>!x ? y : !y ? x : (x.at||0) >= (y.at||0) ? x : y;
+  m.profile = later(a.profile, b.profile);
+  m.cur = later(a.cur, b.cur);
+  m.mist = Object.assign({}, b.mist);
+  for (const k in (a.mist||{})) m.mist[k] = later(a.mist[k], m.mist[k]);
+  m.cel = Object.assign({}, b.cel, a.cel);
+  ["lvlSeen","ptsSeen"].forEach(k=>{ if (a[k] != null || b[k] != null) m[k] = Math.max(a[k]||0, b[k]||0); });
+  if (a.goalHit || b.goalHit) m.goalHit = (a.goalHit||"") > (b.goalHit||"") ? a.goalHit : b.goalHit;
+  delete m.celQ;
   return m;
 }
 // ===== icons (Lucide) + text helpers: no emoji anywhere in the UI =====
@@ -42,9 +57,22 @@ function rich(html){
     .replace(/❌\uFE0F?/g, ic("circle-x","t-bad")).replace(/✅\uFE0F?|✔\uFE0F?/g, ic("circle-check","t-ok"))
     .replace(/⚠\uFE0F?/g, ic("triangle-alert","t-warn")).replace(/💡/g, ic("lightbulb","t-warn"))
     .replace(EMOJI, "").replace(/ {2,}/g, " ")
-    // isolate each English run inside Arabic text so bidi never scrambles "(know, like = أعتقد, need)"
+    // isolate each English run inside Arabic text so bidi never scrambles "(know, like = أعتقد, need)".
+    // <b>/</b> inside an English sentence stay part of the run ("some staff worry that <b>childcare</b> will…").
+    .replace(/<b>/g, "\uE000").replace(/<\/b>/g, "\uE001")
     .split(/(<[^>]*>|&[#a-z0-9]+;)/i).map(part => part.startsWith("<") || part.startsWith("&") ? part
-      : part.replace(/-?[A-Za-z][A-Za-z0-9'’-]*(?:[ ,.\/!?:;]+[A-Za-z0-9][A-Za-z0-9'’-]*)*/g, m => `<bdi>${m}</bdi>`)).join("");
+      : part.replace(/[\uE000\uE001]*-?[A-Za-z][A-Za-z0-9'’\uE000\uE001-]*(?:[ ,.\/!?:;\uE000\uE001]+[A-Za-z0-9\uE000\uE001][A-Za-z0-9'’\uE000\uE001-]*)*/g, bdiRun)).join("")
+    .replace(/\uE000/g, "<b>").replace(/\uE001/g, "</b>");
+}
+/** wrap one English run in <bdi>; bold markers that open or close outside the run are moved out of it */
+function bdiRun(m){
+  let pre = "", post = "";
+  const bal = x=>(x.match(/\uE000/g)||[]).length - (x.match(/\uE001/g)||[]).length;
+  while (/^[\uE000\uE001]/.test(m) && (m[0] === "\uE001" || bal(m) > 0)){ pre += m[0]; m = m.slice(1); }
+  while (/[\uE000\uE001]$/.test(m) && (m.slice(-1) === "\uE000" || bal(m) < 0)){ post = m.slice(-1) + post; m = m.slice(0, -1); }
+  if (bal(m) !== 0 || /\uE001[^\uE000]*$/.test(m.replace(/\uE000[^\uE001]*\uE001/g, "")))   // still crossing a tag: isolate piece by piece
+    return pre + m.split(/([\uE000\uE001])/).map(x=>/[A-Za-z]/.test(x) ? `<bdi>${x}</bdi>` : x).join("") + post;
+  return `${pre}<bdi>${m}</bdi>${post}`;
 }
 const arT = s => rich(esc(s));   // Arabic title with English bits isolated
 const TRACK_IC = {hp:"wand-sparkles", st:"briefcase-business", br:"mic-vocal", ps:"brain", ai:"bot", cm:"messages-square"};
@@ -83,7 +111,7 @@ function addXP(n){
   document.dispatchEvent(new Event("practiced"));            // daily-reminder bookkeeping (cloud.js)
 }
 
-/** Browse-mode header (home, gym hub). Focus pages (lesson, drill round, review) build their own minimal bar. */
+/** Browse-mode header (home, review hub, profile, topics). Focus pages (lesson, drill round, review session) build their own minimal bar. */
 function renderTop(bump){
   if (document.body.classList.contains("focus")){ syncHeader(); return; }
   let el = document.getElementById("topbar");
@@ -94,28 +122,26 @@ function renderTop(bump){
   el.innerHTML = `<div class="in">
       <a class="brand" href="index.html" aria-label="FluentVibes — الرئيسية"><span class="logo"><img src="icons/icon-192.png" alt=""></span><span>FluentVibes</span></a>
       <div class="stats">
-        <span class="stat" title="أيام ورا بعض">${ic("flame","t-reward")}<b>${streakNow()}</b></span>
-        <span class="stat" id="xpPill" title="نقطك">${ic("star","t-reward fill")}<b>${S.xp}</b></span>
-        <button class="me" id="meBtn" aria-label="حسابك والإعدادات" aria-haspopup="dialog">${meIcon()}</button>
+        <span class="stat" title="أيام ورا بعض" aria-label="${streakNow()} يوم ورا بعض">${ic("flame","t-reward")}<b>${streakNow()}</b></span>
+        <span class="stat" id="xpPill" title="نقطك" aria-label="${S.xp} نقطة">${ic("star","t-reward fill")}<b>${S.xp}</b></span>
+        <a class="me" id="meBtn" href="profile.html" aria-label="البروفايل والإعدادات" title="البروفايل">${meIcon()}</a>
       </div></div>`;
-  el.querySelector("#meBtn").onclick = openMenu;
   if (bump){ const p = document.getElementById("xpPill"); p.classList.add("bump"); setTimeout(()=>p.classList.remove("bump"),250); }
   syncHeader();
 }
 
-/** Bottom tab bar for browse pages: the 3 places people go every day, in thumb reach. */
+/** Bottom tab bar (phones) / side rail (desktop) — the same 3 places on every browse page. */
 function renderTabs(active){
   let el = document.getElementById("tabbar");
   if (!el){ el = document.createElement("nav"); el.id = "tabbar"; el.className = "tabbar"; el.setAttribute("aria-label","التنقل"); document.body.append(el); }
-  const due = srsDue().length;
-  const T = [["home","index.html","house","الرئيسية"],["gym","grammar.html","dumbbell","القواعد"],["review","review.html","layers","المراجعة"]];
+  document.body.classList.add("has-tabs");
+  const due = srsDue().length + mistakesDue().length;
+  const T = [["home","index.html","house","الرئيسية"],["review","review.html","layers","المراجعة"],["profile","profile.html","user","البروفايل"]];
   el.innerHTML = `<div class="in">${T.map(([k,h,i,n])=>`<a href="${h}" class="${k===active?"on":""}" ${k===active?'aria-current="page"':""}>
     <span class="ti">${ic(i)}${k==="review" && due ? `<span class="badge">${due > 99 ? "99+" : due}</span>` : ""}</span><span>${n}</span></a>`).join("")}</div>`;
   syncNav();
 }
 
-// ===== account + settings menu: everything used rarely lives here, not on the screen =====
-// Wide screens: a popover under the account button. Phones (<640px): a bottom sheet in thumb reach.
 const CL = ()=>window.CLOUD || {enabled:false};
 function meIcon(){
   const u = CL().user;
@@ -123,96 +149,14 @@ function meIcon(){
   if (u) return `<span>${esc((u.displayName || u.email || "?").trim()[0].toUpperCase())}</span>`;
   return ic("user");
 }
+const firstName = ()=>{ const u = CL().user; return u && u.displayName ? u.displayName.trim().split(/\s+/)[0] : ""; };
 // Latin digits everywhere in the UI (toLocaleTimeString("ar-EG") would switch to ٠١٢)
 const clock = d=>{ const h = d.getHours(); return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2,"0")} ${h < 12 ? "ص" : "م"}`; };
-/** Opens the menu, or redraws it in place (same scroll position, no animation) when it is already open. */
-function openMenu(){
-  let m = document.getElementById("menu");
-  const fresh = !m;
-  if (fresh){
-    const bg = document.createElement("div"); bg.className = "menu-bg"; bg.id = "menuBg"; bg.onclick = closeMenu;
-    m = document.createElement("div"); m.className = "menu"; m.id = "menu";
-    m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.tabIndex = -1; m.setAttribute("aria-label","حسابك والإعدادات");
-    document.body.append(bg, m);
-    document.documentElement.classList.add("menu-open");
-    document.addEventListener("keydown", menuEsc);
-  }
-  const keepY = m.scrollTop;
-  const C = CL(), u = C.user, lv = levelInfo();
-  const sync = C.error ? "المزامنة واقفة، هنجرّب تاني لوحدنا" : C.lastSync ? "اتحفظ الساعة " + clock(C.lastSync) : "تقدمك محفوظ على حسابك";
-  const pct = lv.next ? Math.round((S.xp - lv.base) / (lv.next - lv.base) * 100) : 100;
-  const level = `<div class="m-level"><div class="m-row"><span>المستوى: <b>${lv.name}</b></span>
-      <span class="hint">${lv.next ? `فاضل ${lv.next - S.xp} نقطة` : "آخر مستوى"}</span></div><div class="bar"><div style="width:${pct}%"></div></div></div>`;
-  m.innerHTML = `<div class="m-grab" aria-hidden="true"></div>
-    <div class="m-head">${u
-      ? `<span class="me big">${meIcon()}</span><div class="m-who"><b>${esc(u.displayName || u.email || "")}</b>
-           <div class="hint ${C.error ? "t-bad" : ""}">${ic(C.error ? "triangle-alert" : "cloud")}<span>${sync}</span></div></div>`
-      : `<div class="m-who"><b>حسابك والإعدادات</b></div>`}
-      <button class="icon-btn sm m-x" data-m="close" aria-label="اقفل">${ic("x")}</button></div>
-    ${C.enabled && !u ? `<div class="m-guest"><div class="m-title">${ic("cloud")}<span>تقدمك على الجهاز ده بس</span></div>
-        <div class="hint">سجّل دخول عشان نقطك ماتضيعش، وتكمّل من أي جهاز.</div>
-        <button class="primary" data-m="in">الدخول بحساب Google</button></div>` : ""}
-    ${level}
-    <div class="m-group">
-      <div class="m-item stack"><div class="m-title">${ic("target")}<span>هدف كل يوم</span></div>
-        <div class="seg" role="radiogroup" aria-label="هدف كل يوم">${[[30,"خفيف"],[50,"عادي"],[100,"جامد"],[200,"وحش"]].map(([g,n])=>
-          `<button role="radio" aria-checked="${S.goal===g}" data-g="${g}" class="${S.goal===g?"on":""}">${g}<small>${n}</small></button>`).join("")}</div></div>
-      ${reminderBlock()}
-      <label class="m-item switch"><span class="m-title">${ic("volume-2")}<span>أصوات الصح والغلط</span></span>
-        <input type="checkbox" role="switch" data-m="snd" ${S.sound===false?"":"checked"}></label>
-      ${PU() && PU().canInstall ? `<button class="m-item" data-m="inst"><span class="m-title">${ic("smartphone")}<span>ثبّت التطبيق على جهازك</span></span>${ic("chevron-left","chev")}</button>` : ""}
-    </div>
-    ${u ? `<button class="m-out" data-m="out">${ic("log-out")}<span>خروج من الحساب</span></button>` : ""}`;
-  if (fresh){
-    const mb = document.getElementById("meBtn");                 // anchor under the button (wide screens only; phones get the bottom sheet)
-    if (mb && innerWidth >= 640){ const r = mb.getBoundingClientRect(); m.style.left = Math.max(10, Math.min(r.left, innerWidth - m.offsetWidth - 10)) + "px"; }
-  } else m.classList.add("still");
-  m.scrollTop = keepY;
-  const on = (k, f)=>{ const b = m.querySelector(`[data-m="${k}"]`); if (b) b.onclick = f; };
-  on("close", closeMenu);
-  on("in", ()=>{ closeMenu(); C.signIn(); });
-  on("out", ()=>{ closeMenu(); C.signOut(); });
-  m.querySelector('[data-m="snd"]').onchange = e=>{ S.sound = e.target.checked; saveS(); if (S.sound) sfx("ok"); };
-  m.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ S.goal = +b.dataset.g; saveS(); renderTop(); openMenu();
-    document.dispatchEvent(new Event("progress-synced")); m.focus({preventScroll:true}); });
-  const P = PU();
-  const sw = m.querySelector('[data-m="push"]');
-  if (sw) sw.onchange = async e=>{ e.target.disabled = true;
-    if (e.target.checked) await enableReminder(); else { await P.disable(); toast("وقّفنا التذكير اليومي", "info"); }
-    if (document.getElementById("menu")) openMenu(); };
-  const tm = m.querySelector('[data-m="ptime"]');
-  if (tm) tm.onchange = e=>{ P.setTime(e.target.value === "auto" ? null : +e.target.value).then(()=>toast("اتغيّر وقت التذكير", "ok")).catch(()=>toast("ماتغيّرش، جرّب تاني", "bad")); };
-  on("ptest", async e=>{ const b = e.currentTarget; b.disabled = true; const j = await P.test().catch(()=>null);
-    toast(j && j.ok ? "اتبعت، بص على الإشعارات" : j && j.error === "slow_down" ? "استنى دقيقة وجرّب تاني" : "ماوصلش، جرّب كمان شوية", j && j.ok ? "ok" : "bad");
-    setTimeout(()=>{ b.disabled = false; }, 4000); });
-  on("inst", ()=>{ closeMenu(); P.install(); });
-  if (fresh) m.focus({preventScroll:true});   // focus inside the dialog (Esc / Tab work) without a ring on a random button
-}
-function reminderBlock(){
-  const P = PU(); if (!P) return "";
-  if (P.needsInstall) return `<div class="m-item stack"><div class="m-title">${ic("bell")}<span>تذكير يومي</span></div>
-    <div class="hint">على الآيفون: دوس <b>مشاركة</b> وبعدين <b>إضافة إلى الشاشة الرئيسية</b>، وافتح التطبيق من هناك عشان التذكير يشتغل.</div></div>`;
-  if (!P.canAsk) return "";
-  const t = P.min;
-  return `<div class="m-item stack">
-    <label class="switch m-row"><span class="m-title">${ic("bell")}<span>تذكير يومي</span></span><input type="checkbox" role="switch" data-m="push" ${P.on ? "checked" : ""} ${P.denied ? "disabled" : ""}></label>
-    ${P.denied ? `<div class="hint">الإشعارات مقفولة للموقع ده. افتحها من إعدادات المتصفح (علامة القفل جنب اللينك).</div>` : P.on ? `
-      <div class="m-sub"><select class="sel" data-m="ptime" aria-label="وقت التذكير">
-        <option value="auto" ${t == null ? "selected" : ""}>تلقائي: في وقت مذاكرتك</option>
-        ${Array.from({length: 15}, (_, i)=>i + 8).map(h=>`<option value="${h*60}" ${t === h*60 ? "selected" : ""}>${hourLabel(h)}</option>`).join("")}
-      </select><button class="txt" data-m="ptest">ابعت تجربة</button></div>` : `<div class="hint">مرة واحدة في اليوم، ومش هنبعت لو ذاكرت خلاص.</div>`}</div>`;
-}
-function menuEsc(e){ if (e.key === "Escape") closeMenu(); }
-function closeMenu(){
-  const had = document.getElementById("menu");
-  ["menu","menuBg"].forEach(id=>{ const x = document.getElementById(id); if (x) x.remove(); });
-  document.documentElement.classList.remove("menu-open");
-  document.removeEventListener("keydown", menuEsc);
-  const mb = document.getElementById("meBtn"); if (had && mb) mb.focus({preventScroll:true});
-}
-document.addEventListener("cloud-change", ()=>{ if (document.getElementById("topbar")) renderTop(); if (document.getElementById("menu")) openMenu(); });
+/** The old account popover is gone: everything lives on the profile page now. Kept so old callers still work. */
+function openMenu(){ location.href = "profile.html"; }
+function closeMenu(){}
+document.addEventListener("cloud-change", ()=>{ if (document.getElementById("topbar")) renderTop(); });
 
-/** Gentle sign-in nudge: only for guests who already have progress worth keeping; dismissing snoozes it a week. */
 const PU = ()=>window.PUSH || null;
 const hourLabel = h=>`${h % 12 || 12} ${h < 12 ? "الصبح" : h < 16 ? "الضهر" : h < 19 ? "العصر" : "بالليل"}`;
 /** Ask for the daily reminder once the learner has finished a lesson (never on first visit), like Duolingo. */
@@ -225,13 +169,15 @@ function remindHTML(){
   return `<div class="nudge">${ic("bell")}<div>نفكّرك بكرة في نفس الوقت؟ <button class="txt" data-nudge="remind">فعّل التذكير اليومي</button></div>
     <button class="icon-btn sm" data-nudge="rx" aria-label="مش دلوقتي">${ic("x")}</button></div>`;
 }
-function nudgeHTML(){
-  const r = remindHTML(); if (r) return r;
+/** Gentle sign-in offer: guests who finished a lesson (or the placement test); dismissing snoozes it a week. */
+function signInNudgeHTML(force){
   const C = CL();
-  if (!C.enabled || C.user || S.xp < 30 || (S.nudgeOff && S.nudgeOff > localDate())) return "";
-  return `<div class="nudge">${ic("cloud")}<div>عندك <b>${S.xp}</b> نقطة على الجهاز ده بس. <button class="txt" data-nudge="in">احفظها على حسابك</button></div>
+  if (!C.enabled || C.user || (!force && S.nudgeOff && S.nudgeOff > localDate())) return "";
+  if (!force && Object.keys(S.done).length < 1 && S.xp < 30) return "";
+  return `<div class="nudge">${ic("cloud")}<div>سجّل عشان تقدّمك يتحفظ على أي جهاز. <button class="txt" data-nudge="in">سجّل بحساب Google</button></div>
     <button class="icon-btn sm" data-nudge="x" aria-label="مش دلوقتي">${ic("x")}</button></div>`;
 }
+function nudgeHTML(){ return remindHTML() || signInNudgeHTML(); }
 function wireNudge(box, redraw){
   const i = box.querySelector('[data-nudge="in"]'), x = box.querySelector('[data-nudge="x"]');
   if (i) i.onclick = ()=>CL().signIn();
@@ -252,8 +198,10 @@ function syncHeader(){
 }
 // real height of the fixed bottom bar (incl. safe-area padding) → sheet sits exactly on it, content never hides under it
 function syncNav(){
-  const b = document.querySelector(".navbar,.review-btns,.tabbar");
-  if (b && !document.body.classList.contains("typing")) document.documentElement.style.setProperty("--navh", b.offsetHeight + "px");
+  if (document.body.classList.contains("typing")) return;
+  // the tab bar turns into a side rail on desktop (≥1024px): then nothing sits at the bottom
+  const b = [...document.querySelectorAll(".navbar,.review-btns,.tabbar")].find(x=>x.offsetHeight && getComputedStyle(x).display !== "none" && !(x.classList.contains("tabbar") && innerWidth >= 1024));
+  document.documentElement.style.setProperty("--navh", (b ? b.offsetHeight : 0) + "px");
 }
 addEventListener("resize", syncHeader); addEventListener("load", syncHeader);
 // on-screen keyboard: hide fixed bottom bars while typing so they don't cover the text box
@@ -279,6 +227,7 @@ function sfx(k){
   if (S.sound === false) return;
   try{
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
     const notes = k==="ok" ? [660,880] : k==="bad" ? [200,150] : k==="combo" ? [660,880,1100] : [523,659,784,1046];
     notes.forEach((f,j)=>{ const o=AC.createOscillator(), g=AC.createGain(), t=AC.currentTime + j*.09;
       o.type = k==="bad" ? "square" : "triangle"; o.frequency.value = f; o.connect(g); g.connect(AC.destination);
@@ -522,6 +471,7 @@ function srsAnswer(key, known){
   const c = S.srs[key]; if (!c) return;
   c.box = known ? Math.min(BOX_DAYS.length-1, c.box+1) : 0;
   c.due = known ? addDays(BOX_DAYS[c.box]) : localDate();
+  c.at = Date.now();   // last answer wins on merge (a forgotten word stays forgotten on every device)
   saveS();
 }
 
@@ -530,3 +480,120 @@ function shuffle(a){ return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).m
 function trackOf(id){ return TRACKS.find(t=>t.id===id.split("-")[0]); }
 function lessonById(id){ return LESSONS.find(l=>l.id===id); }
 function nextLesson(){ return ORDER.map(lessonById).find(l=>l && !S.done[l.id]); }
+
+// ===== mistakes: every wrong answer (lessons, drills, placement) comes back in review until it's right twice =====
+// payload: {t:"mcq", q:"English stem (___ = gap)", ar?:"Arabic prompt", opts:[...], a:"right option", say?, text?, why?, src?}
+//       or {t:"order", en:"English sentence", ar:"Arabic meaning"}
+const MIST_OK = 2;
+function mistake(key, payload){
+  if (!key || !payload) return;
+  S.mist[key] = Object.assign({}, payload, {ok: 0, at: Date.now()});
+  saveS();
+}
+/** right → one step closer to cleared (2 rights = gone); wrong → back to 0 */
+function mistakeAnswer(key, right){
+  const m = S.mist[key]; if (!m || m.gone) return;
+  if (right && (m.ok||0) + 1 >= MIST_OK) S.mist[key] = {gone: 1, at: Date.now()};
+  else { m.ok = right ? (m.ok||0) + 1 : 0; m.at = Date.now(); }
+  saveS();
+}
+function mistakesDue(){ return Object.entries(S.mist).filter(([,v])=>v && !v.gone && (v.t === "mcq" ? v.opts && v.opts.length > 1 : v.en)); }
+// cleared entries only exist so a merge with an older copy doesn't bring them back; forget them after 60 days
+(function(){ const old = Date.now() - 60*864e5; let ch = false;
+  for (const k in S.mist) if (S.mist[k] && S.mist[k].gone && S.mist[k].at < old){ delete S.mist[k]; ch = true; }
+  if (ch) localStorage.setItem(KEY, JSON.stringify(S)); })();
+
+// ===== celebrations: short, smooth, no emoji. Earned anywhere, shown at a calm moment (never mid-question) =====
+const CEFR = ["A1","A2","B1","B2","C1"];
+const RANK_LINE = ["", "", "بدأت تاخد على الإنجليزي. كمّل كده", "المذاكرة بقت عادة عندك، وده أهم حاجة", "إنت كده بتلمع",
+  "مستواك بقى يفرّح، الناس هتاخد بالها", "بطل بجد. الكلام بقى بيطلع منك أسهل", "أسطورة. قليلين اللي بيوصلوا هنا", "خلاص، قربت تتكلم زي أهلها"];
+// the queue is device-local (not in S, so it never syncs to another device)
+const CQ_KEY = "fluent_celq";
+const celQ = ()=>{ try{ return JSON.parse(localStorage.getItem(CQ_KEY)) || []; }catch(e){ return []; } };
+function celebrate(o){ const q = celQ(); q.push(o); localStorage.setItem(CQ_KEY, JSON.stringify(q.slice(-6))); }
+/** once-only milestone (key remembered in S.cel and synced, so it never repeats on another device) */
+function milestone(key, o){ if (S.cel[key]) return false; S.cel[key] = localDate(); celebrate(o); saveS(); return true; }
+function checkMilestones(){
+  const lv = levelInfo();
+  if (S.lvlSeen == null) S.lvlSeen = lv.idx;
+  if (lv.idx > S.lvlSeen){ S.lvlSeen = lv.idx;
+    celebrate({ic:"trophy", kicker:"اترقّيت", title:`بقيت «${lv.name}»`, line: RANK_LINE[lv.idx] || "كمّل، الجاي أحلى", big:1}); }
+  const k = Math.floor(S.xp / 250);
+  if (S.ptsSeen == null) S.ptsSeen = k;
+  if (k > S.ptsSeen){ S.ptsSeen = k;
+    if (!celQ().some(c=>c.big)) celebrate({ic:"star", kicker:"نقط", title:`${k*250} نقطة`, line:"كل نقطة دي جملة فهمتها أو كلمة اتعلمتها"}); }
+  if (dailyXP() >= S.goal && S.goalHit !== localDate()){ S.goalHit = localDate();
+    toast("خلّصت هدف النهارده", "ok");
+    celebrate({ic:"target", kicker:"هدف النهارده", title:"خلّصت هدفك", line:"كده يومك اتحسب. أي حاجة زيادة دي بونص"}); }
+  const st = streakNow();
+  [[3,"3 أيام ورا بعض","العادة بدأت تتبني. ماتقطعهاش"],[7,"أسبوع كامل","أسبوع من غير ما تفوّت يوم. ده التزام بجد"],
+   [30,"شهر كامل","30 يوم ورا بعض. إنت كده غيّرت حياتك فعلًا"],[100,"100 يوم","مية يوم. مفيش كلام يوصف ده"]]
+    .forEach(([n,t,l])=>{ if (st >= n) milestone("s"+n, {ic:"flame", kicker:"الـ streak", title:t, line:l}); });
+  saveS();
+}
+let CELE_ON = false; const CELE_AFTER = [];
+/** show queued celebrations one after another (call at calm points: page load, lesson end, round end); done() runs after the last */
+function flushCelebrations(done){
+  const q = celQ();
+  if (done) CELE_AFTER.push(done);
+  if (CELE_ON) return;
+  if (!q.length){ CELE_AFTER.splice(0).forEach(f=>f()); return; }
+  const o = q.shift(); localStorage.setItem(CQ_KEY, JSON.stringify(q));
+  CELE_ON = true;
+  const w = document.createElement("div"); w.className = "cele"; w.setAttribute("role","dialog"); w.setAttribute("aria-modal","true"); w.setAttribute("aria-label", o.title);
+  w.innerHTML = `<div class="cele-card"><div class="cele-ic">${ic(o.ic || "sparkles", o.ic === "star" ? "fill" : "")}</div>
+    ${o.kicker ? `<div class="cele-k">${arT(o.kicker)}</div>` : ""}<h2>${arT(o.title)}</h2><p class="muted">${arT(o.line || "")}</p>
+    <button class="primary wide" data-ok><span>${o.cta || "تمام"}</span>${ic("chevron-left")}</button></div>`;
+  document.body.append(w);
+  sfx(o.big ? "win" : "ok"); if (o.big) confetti();
+  requestAnimationFrame(()=>w.classList.add("in"));
+  const btn = w.querySelector("[data-ok]"); btn.focus({preventScroll:true});
+  const close = ()=>{ document.removeEventListener("keydown", key); w.classList.remove("in"); w.classList.add("out");
+    setTimeout(()=>{ w.remove(); CELE_ON = false; flushCelebrations(); }, 220); };
+  const key = e=>{ if (e.key === "Escape" || e.key === "Enter"){ e.preventDefault(); close(); } };
+  btn.onclick = close; w.onclick = e=>{ if (e.target === w) close(); };
+  document.addEventListener("keydown", key);
+}
+document.addEventListener("practiced", checkMilestones);
+// people who had progress before celebrations existed: start counting from where they are (no flood of old milestones)
+if (S.lvlSeen == null && S.xp > 0){
+  S.lvlSeen = levelInfo().idx; S.ptsSeen = Math.floor(S.xp / 250);
+  [3,7,30,100].forEach(n=>{ if (streakNow() >= n) S.cel["s"+n] = localDate(); });
+  if (Object.keys(S.done).length) S.cel.first = localDate();
+  localStorage.setItem(KEY, JSON.stringify(S));
+}
+
+// ===== soft UI click on choices, chips and buttons (WebAudio, respects the sounds setting) =====
+function tick(){
+  if (S.sound === false) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter();
+    o.type = "triangle"; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(700, t + .04);
+    f.type = "lowpass"; f.frequency.value = 2400;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .06);
+    o.connect(f); f.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + .07);
+  }catch(e){}
+}
+document.addEventListener("pointerdown", e=>{
+  if (e.button) return;
+  const b = e.target.closest("button,a.primary,a.secondary,a.row-item,a.unit,a.me,.tabbar a,.pick,label.switch,.seg button");
+  if (b && !b.disabled && !b.classList.contains("used")) tick();
+}, true);
+
+// ===== smooth show/hide for content that arrives later (no layout jump): the grid-rows 0fr → 1fr trick =====
+function reveal(el, html){
+  let inner = el.firstElementChild;
+  if (!inner || !inner.classList.contains("rv-in")){ el.classList.add("rv"); el.innerHTML = `<div class="rv-in"></div>`; inner = el.firstElementChild; }
+  if (html){ inner.innerHTML = html; requestAnimationFrame(()=>el.classList.add("open")); }
+  else { el.classList.remove("open"); setTimeout(()=>{ if (!el.classList.contains("open")) inner.innerHTML = ""; }, 320); }
+  return inner;
+}
+/** daily goal ring (SVG progress, primary colour) */
+function ringHTML(v, max, label){
+  const r = 26, c = 2*Math.PI*r, p = Math.max(0, Math.min(1, max ? v/max : 0));
+  return `<span class="ring" role="img" aria-label="${label || ""}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" class="ring-bg"/>
+    <circle cx="32" cy="32" r="${r}" class="ring-fg" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p)).toFixed(1)}"/></svg>
+    ${p >= 1 ? ic("check","ring-ic") : `<b>${Math.round(p*100)}%</b>`}</span>`;
+}
