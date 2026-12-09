@@ -2,7 +2,7 @@
 // written answer to the lesson mission. Returns a SHORT verdict the lesson shows under the answer:
 //   { status: "correct" | "close" | "wrong", fixed: "corrected English" | "", note: "one or two Arabic lines" }
 // Answers are cached per exact input, so the same answer never costs the daily AI quota twice.
-export const CHECK_VERSION = "v1";
+export const CHECK_VERSION = "v2";
 // First model that answers wins; CHECK_MODEL (env) goes first when set.
 export const MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/google/gemma-3-12b-it", "@cf/meta/llama-3.1-8b-instruct-fast"];
 export const LIMITS = { answer: 700, ar: 300, ref: 300, q: 400, hint: 300, fixed: 700, note: 260 };
@@ -40,10 +40,19 @@ export function validate(body) {
   return { input: i };
 }
 
-const SYS = `You are a warm, sharp English teacher for Egyptian Arabic speakers. You reply ONLY with one JSON object:
+const SYS = `You are a warm, sharp English teacher for Egyptian learners. Reply with ONLY one JSON object, nothing else:
 {"status":"correct|close|wrong","fixed":"...","note":"..."}
-- "note": Egyptian colloquial Arabic (عامية مصرية), friendly, at most 2 short sentences (max 30 words). English words inside it stay in English. No emoji.
-- "fixed": English only. Never explain in it.`;
+"note" MUST be written in Egyptian colloquial Arabic, in Arabic script (عامية مصرية), friendly, 1–2 short sentences, at most 30 words.
+Quote English words inside the Arabic as they are. No emoji. Never write the note in English.
+"fixed" is English only, never an explanation.`;
+
+const EX_T = `Examples of good replies:
+{"status":"close","fixed":"Our sales have grown every month.","note":"المعنى مظبوط. بس مع every month ومن زمان لحد دلوقتي بنقول have grown مش is grow."}
+{"status":"correct","fixed":"","note":"ترجمة مظبوطة وطبيعية، واستخدامك لـ turned out في مكانه بالظبط."}
+{"status":"wrong","fixed":"I'm asking for fifty thousand dollars.","note":"الجملة العربي بتتكلم عن إنك طالب فلوس، مش عن عربية. ركّز في المعنى الأول."}`;
+const EX_M = `Examples of good replies:
+{"status":"close","fixed":"...the learner's text with small fixes...","note":"البداية قوية وعرّفت نفسك كويس. خلي بالك من s مع he/it: it reminds مش it remind."}
+{"status":"correct","fixed":"","note":"إجابة حلوة ومكتملة، وفيها أرقام واضحة. جرّب المرة الجاية تختم بسؤال للـ Sharks."}`;
 
 export function messages(i) {
   if (i.mode === "translate") return [
@@ -53,16 +62,27 @@ Task: the learner translated an Arabic sentence into English.
 - "close": meaning right but a grammar/word mistake, or meaning slightly off.
 - "wrong": meaning wrong or mostly not translated.
 - "fixed": "" when correct; otherwise the learner's sentence with the smallest corrections (keep their wording when possible).
-- "note": when correct, a short specific praise; otherwise name the main mistake and why, simply.` },
-    { role: "user", content: `Arabic: ${i.ar}\nReference translation (one possible answer): ${i.ref || "-"}\nLearner (CEFR ${i.lvl}): ${i.answer}` },
+- "note": when correct, a short specific praise; otherwise the main mistake and the rule, simply.
+${EX_T}` },
+    { role: "user", content: `Arabic: ${i.ar}
+Reference translation (one possible answer): ${i.ref || "-"}
+Learner (CEFR ${i.lvl}): ${i.answer}
+
+Reply with the JSON only. The note in Egyptian Arabic.` },
   ];
   return [
     { role: "system", content: SYS + `
 Task: the learner wrote a short answer to a speaking/writing task in an English lesson. Judge the ENGLISH and whether it answers the task.
 - "correct": answers the task with no real mistakes. "close": answers it with some mistakes. "wrong": off-task or hard to understand.
 - "fixed": "" when correct; otherwise the learner's whole text with minimal corrections (keep their ideas, words and length; do not add new content).
-- "note": one specific praise of what they did well, then the single most useful improvement (grammar point, a better word, or what the task still needs).` },
-    { role: "user", content: `Task: ${i.q}${i.hint ? `\nTask hint (Arabic): ${i.hint}` : ""}\nLearner (CEFR ${i.lvl}):\n${i.answer}` },
+- "note": one specific praise of what they did well, then the single most useful improvement (a grammar point with the right form, a better word, or what the task still needs).
+${EX_M}` },
+    { role: "user", content: `Task: ${i.q}${i.hint ? `
+Task hint (Arabic): ${i.hint}` : ""}
+Learner (CEFR ${i.lvl}):
+${i.answer}
+
+Reply with the JSON only. The note in Egyptian Arabic.` },
   ];
 }
 
@@ -77,7 +97,7 @@ export function parseReply(out) {
   if (!r || typeof r !== "object") return null;
   const status = STATUS.includes(String(r.status).toLowerCase()) ? String(r.status).toLowerCase() : null;
   const note = clean(r.note).slice(0, LIMITS.note);
-  if (!status || !note) return null;
+  if (!status || !note || !ARABIC.test(note)) return null;   // the note must be Arabic; otherwise try the next model
   let fixed = clean(r.fixed).slice(0, LIMITS.fixed);
   if (status === "correct" || ARABIC.test(fixed)) fixed = "";
   return { status, fixed, note: note.replace(/\p{Extended_Pictographic}/gu, "").trim() };
@@ -128,7 +148,7 @@ export async function handleCheck(request, env, opts = {}) {
       const p = cache.put(key, new Response(JSON.stringify(r), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${MONTH}` } })).catch(() => {});
       if (opts.waitUntil) opts.waitUntil(p);
     }
-    return json({ ...r, src: "ai" });
+    return json({ ...r, src: "ai", model: model.split("/").pop() });
   }
   return json({ error: "ai_failed" }, 502);
 }

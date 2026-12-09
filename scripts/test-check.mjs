@@ -30,6 +30,7 @@ await test("parseReply: string with fences, object, junk", () => {
   assert.equal(parseReply({ response: "no json" }), null);
   assert.equal(parseReply({ response: '{"status":"great","note":"x"}' }), null);
   assert.equal(parseReply({ response: '{"status":"wrong","fixed":"","note":""}' }), null);
+  assert.equal(parseReply({ response: '{"status":"close","fixed":"x","note":"subject-verb agreement"}' }), null);
 });
 await test("messages carry the inputs", () => {
   const m = messages(validate(T).input); assert.equal(m.length, 2); assert.match(m[1].content, /خمسين/); assert.match(m[1].content, /50 thousand/);
