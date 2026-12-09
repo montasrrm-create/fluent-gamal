@@ -15,62 +15,156 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261209a">
+<link rel="stylesheet" href="css/style.css?v=20261210a">
 </head>
 <body>
-<main id="main">
-  <div class="flash-wrap"><div class="flash" id="flash"></div></div>
-</main>
-<div class="review-btns"><div class="in" id="btns"></div></div>
-<script src="data/tracks.js?v=20261209a"></script>
-<script src="js/icons.js?v=20261209a"></script>
-<script src="js/common.js?v=20261209a"></script>
-<script type="module" src="js/cloud.js?v=20261209a"></script>
+<main id="main"></main>
+<script src="data/tracks.js?v=20261210a"></script>
+<script src="js/icons.js?v=20261210a"></script>
+<script src="js/common.js?v=20261210a"></script>
+<script type="module" src="js/cloud.js?v=20261210a"></script>
 <script>
-// focus mode: ✕ + progress on top, the answer buttons at the bottom
-document.body.classList.add("focus");
-const fbar = document.createElement("header"); fbar.id = "focusbar"; fbar.className = "focusbar";
-fbar.innerHTML = `<div class="in"><a class="icon-btn" href="index.html" aria-label="اخرج من المراجعة">${ic("x")}</a>
-  <div class="bar"><div id="rbar"></div></div><span class="sname" id="count"></span>
-  <button class="icon-btn" id="flipMode" aria-label="اعكس اتجاه الكروت" title="اعكس الاتجاه">${ic("arrow-left-right")}</button></div>`;
-document.body.prepend(fbar); syncHeader();
-let mode = "en", queue = [], cur = null, cleared = 0, startN = 0;
-function load(all){
-  queue = shuffle(all ? Object.entries(S.srs) : srsDue()); startN = queue.length; cleared = 0;
+// Hub (browse mode, tab bar): words due (SRS) + "غلطاتك". A session switches to focus mode: ✕ + progress on top, the action at the bottom.
+const main = document.getElementById("main");
+let mode = "en";
+function browse(){
+  document.body.classList.remove("focus");
+  ["focusbar","rbtns"].forEach(id=>{ const x = document.getElementById(id); if (x) x.remove(); });
+  renderTop(); renderTabs("review");
+}
+function hub(){
+  browse();
+  const due = srsDue().length, total = Object.keys(S.srs).length, mist = mistakesDue().length;
+  const firstPrimary = mist ? "m" : due ? "w" : "";
+  main.innerHTML = `<h1 class="page-title">المراجعة</h1><p class="muted">دقيقتين هنا كل يوم بيثبّتوا اللي اتعلمته.</p>
+    <div class="rev-grid">
+    <div class="card rev-card"><div class="rev-h"><span class="tile-ic lg" style="--tc:var(--danger)">${ic("repeat-2")}</span>
+        <div class="grow"><b>غلطاتك</b><span class="hint">${mist ? `<bdi>${mist}</bdi> سؤال غلطت فيه. هنسألهولك لحد ما تجاوبه صح مرتين.` : "مفيش غلطات مستنياك. أي سؤال تغلط فيه هييجي هنا."}</span></div></div>
+      ${mist ? `<button class="${firstPrimary === "m" ? "primary" : "secondary"} wide" id="goM">${ic("repeat-2")}<span>راجع غلطاتك</span></button>` : ""}</div>
+    <div class="card rev-card"><div class="rev-h"><span class="tile-ic lg">${ic("layers")}</span>
+        <div class="grow"><b>الكلمات</b><span class="hint">${due ? `<bdi>${due}</bdi> كلمة ميعاد مراجعتها النهارده.` : total ? "مفيش كلمات ميعادها النهارده. ارجع بكرة." : "خلّص أول درس والكلمات هتظهر هنا."}</span></div></div>
+      ${due ? `<button class="${firstPrimary === "w" ? "primary" : "secondary"} wide" id="goW">${ic("layers")}<span>راجع الكلمات</span></button>`
+        : total ? `<button class="secondary wide" id="goAll">${ic("rotate-ccw")}<span>راجع كل الكلمات (<bdi>${total}</bdi>)</span></button>` : ""}</div>
+    </div>`;
+  const on = (id, f)=>{ const b = document.getElementById(id); if (b) b.onclick = f; };
+  on("goM", mistakes); on("goW", ()=>words(false)); on("goAll", ()=>words(true));
+  scrollTo({top:0, behavior:"instant"});
+  flushCelebrations();
+}
+function focusBar(extra){
+  document.body.classList.add("focus");
+  let fb = document.getElementById("focusbar");
+  if (!fb){ fb = document.createElement("header"); fb.id = "focusbar"; fb.className = "focusbar"; document.body.prepend(fb); }
+  fb.innerHTML = `<div class="in"><button class="icon-btn" id="quit" aria-label="اخرج من المراجعة">${ic("x")}</button>
+    <div class="bar"><div id="rbar"></div></div><span class="sname" id="count"></span>${extra || ""}</div>`;
+  document.getElementById("quit").onclick = hub;
+  let b = document.getElementById("rbtns");
+  if (!b){ b = document.createElement("div"); b.className = "review-btns"; b.id = "rbtns"; b.innerHTML = `<div class="in" id="btns"></div>`; document.body.append(b); }
+  syncHeader();
+}
+function progress(done, n){
+  document.getElementById("count").textContent = n ? `${Math.min(done + 1, n)}/${n}` : "";
+  document.getElementById("rbar").style.width = n ? (done / n * 100) + "%" : "0%";
+}
+function endScreen(icon, title, line){
+  progress(1, 1); document.getElementById("count").textContent = "";
+  main.innerHTML = `<div class="flash-wrap"><div class="flash"><div class="badge-ic ok pop">${ic(icon)}</div><h2>${title}</h2><p class="muted">${line}</p></div></div>`;
+  document.getElementById("btns").innerHTML = `<button class="primary" id="back">${ic("chevron-right")}<span>رجوع للمراجعة</span></button>`;
+  document.getElementById("back").onclick = hub;
+  syncNav(); setTimeout(()=>flushCelebrations(), 600);
+}
+
+// ----- words (Leitner SRS) -----
+function words(all){
+  focusBar(`<button class="icon-btn" id="flipMode" aria-label="اعكس اتجاه الكروت" title="اعكس الاتجاه">${ic("arrow-left-right")}</button>`);
+  let queue = shuffle(all ? Object.entries(S.srs) : srsDue()), startN = queue.length, cleared = 0;
+  document.getElementById("flipMode").onclick = ()=>{ mode = mode === "en" ? "ar" : "en"; toast(mode === "en" ? "من الإنجليزي للعربي" : "من العربي للإنجليزي (أصعب)", "info"); words(all); };
+  main.innerHTML = `<div class="flash-wrap"><div class="flash" id="flash"></div></div>`;
   next();
-}
-function next(){
-  const f = document.getElementById("flash"), b = document.getElementById("btns");
-  document.getElementById("count").textContent = queue.length ? `${startN - queue.length + 1}/${startN}` : "";
-  document.getElementById("rbar").style.width = startN ? ((startN - queue.length) / startN * 100) + "%" : "0%";   // nothing to review = empty bar, not a "finished" one
-  document.getElementById("flipMode").hidden = !queue.length;
-  if (!queue.length){
-    const total = Object.keys(S.srs).length;
-    f.innerHTML = total ? `<div class="badge-ic ok">${ic("circle-check")}</div><h2>مفيش مراجعة دلوقتي</h2><p class="muted">${cleared?`راجعت ${cleared} كلمة. `:""}ارجع بكرة.</p>`
-                        : `<div class="badge-ic">${ic("layers")}</div><h2>لسه مفيش كلمات</h2><p class="muted">خلّص أول درس والكلمات هتظهر هنا.</p>`;
-    b.innerHTML = total ? `<button class="secondary" id="all">${ic("rotate-ccw")}<span>راجع الكل (${total})</span></button><a class="primary" href="index.html">${ic("house")}<span>الرئيسية</span></a>` : `<a class="primary" href="index.html">${ic("house")}<span>الرئيسية</span></a>`;
-    const a = document.getElementById("all"); if (a) a.onclick = ()=>load(true);
-    syncNav(); return;
+  function next(){
+    const f = document.getElementById("flash"), b = document.getElementById("btns");
+    progress(startN - queue.length, startN);
+    if (!queue.length) return endScreen("circle-check", "خلّصت الكلمات", cleared ? `راجعت <bdi>${cleared}</bdi> كلمة. هتظهر لك تاني في الوقت المناسب.` : "ارجع بكرة.");
+    const cur = queue.shift(), [en, v] = cur;
+    f.classList.remove("fade-in"); void f.offsetWidth; f.classList.add("fade-in");
+    f.innerHTML = mode === "en" ? `<button class="front say en" data-say>${esc(en)}</button><div class="hint">${ic("volume-2")} دوس على الكلمة تسمعها</div>`
+                                : `<div class="front">${esc(v.ar)}</div><div class="hint">قولها بالإنجليزي في دماغك أو بصوت عالي</div>`;
+    if (mode === "en") speak(en, .85);
+    f.querySelectorAll("[data-say]").forEach(x=>x.onclick = ()=>speak(en, .85));
+    b.innerHTML = `<button class="primary" id="flip"><span>اقلب الكارت</span></button>`;
+    document.getElementById("flip").onclick = ()=>{
+      f.insertAdjacentHTML("beforeend", `<div class="back">${mode === "ar" ? `<button class="say-inline en" data-say2>${esc(en)}</button>` : ""}<div>${esc(v.ar)}</div>${v.ex ? `<button class="hint en say-inline" data-say3>${esc(v.ex)}</button>` : ""}</div>`);
+      f.querySelectorAll("[data-say2]").forEach(x=>x.onclick = ()=>speak(en, .85));
+      f.querySelectorAll("[data-say3]").forEach(x=>x.onclick = ()=>speak(v.ex, .85));
+      if (mode === "ar") speak(en, .85);
+      b.innerHTML = `<button class="secondary" id="no"><span>نسيتها</span></button><button class="primary" id="yes"><span>عرفتها</span></button>`;
+      document.getElementById("yes").onclick = ()=>{ srsAnswer(en, true); addXP(2); cleared++; next(); };
+      document.getElementById("no").onclick = ()=>{ srsAnswer(en, false); queue.push(cur); next(); };
+      syncNav();
+    };
+    syncNav();
   }
-  cur = queue.shift(); const [en, v] = cur;
-  f.innerHTML = mode==="en" ? `<button class="front say en" data-say>${esc(en)}</button><div class="hint">${ic("volume-2")} دوس على الكلمة تسمعها</div>`
-                            : `<div class="front">${esc(v.ar)}</div><div class="hint">قولها بالإنجليزي في دماغك أو بصوت عالي</div>`;
-  if (mode==="en") speak(en,.85);
-  f.querySelectorAll("[data-say]").forEach(x=>x.onclick=()=>speak(en,.85));
-  b.innerHTML = `<button class="primary" id="flip"><span>اقلب الكارت</span></button>`;
-  document.getElementById("flip").onclick = ()=>{
-    f.insertAdjacentHTML("beforeend", `<div class="back">${mode==="ar"?`<button class="say-inline en" data-say2>${esc(en)}</button>`:""}<div>${esc(v.ar)}</div>${v.ex?`<button class="hint en say-inline" data-say3>${esc(v.ex)}</button>`:""}</div>`);
-    f.querySelectorAll("[data-say2]").forEach(x=>x.onclick=()=>speak(en,.85));
-    f.querySelectorAll("[data-say3]").forEach(x=>x.onclick=()=>speak(v.ex,.85));
-    if (mode==="ar") speak(en,.85);
-    b.innerHTML = `<button class="secondary" id="no"><span>نسيتها</span></button><button class="primary" id="yes"><span>عرفتها</span></button>`;
-    document.getElementById("yes").onclick = ()=>{ srsAnswer(en,true); addXP(2); cleared++; next(); };
-    document.getElementById("no").onclick = ()=>{ srsAnswer(en,false); queue.push(cur); next(); };
-  };
-  syncNav();
 }
-document.getElementById("flipMode").onclick=()=>{ mode = mode==="en" ? "ar" : "en"; toast(mode==="en" ? "من الإنجليزي للعربي" : "من العربي للإنجليزي (أصعب)", "info"); load(false); };
-load(false);
+
+// ----- mistakes: re-ask every wrong answer until it's right twice -----
+function mistakes(){
+  focusBar();
+  const queue = shuffle(mistakesDue()), n = queue.length, again = new Set();
+  let done = 0, right = 0;
+  main.innerHTML = `<div class="mq" id="mq"></div>`;
+  next();
+  function next(){
+    progress(done, n + again.size);
+    const box = document.getElementById("mq"), b = document.getElementById("btns");
+    if (!queue.length) return endScreen(right ? "trophy" : "dumbbell", right ? "برافو عليك" : "كويس إنك جرّبت",
+      `جاوبت <bdi>${right}</bdi> صح. ${mistakesDue().length ? "اللي لسه محتاج تثبيت هيفضل هنا." : "كل غلطاتك اتقفلت."}`);
+    const [key, m] = queue.shift(); box.dataset.over = "";
+    b.innerHTML = `<button class="primary" id="nx" disabled><span>${m.t === "order" ? "رتّب الكلمات" : "اختار إجابة"}</span></button>`;
+    const fin = good=>{
+      mistakeAnswer(key, good); done++;
+      if (good){ right++; addXP(3); sfx("ok"); } else { sfx("bad"); if (!again.has(key)){ again.add(key); queue.push([key, S.mist[key]]); } }
+      const left = S.mist[key] && !S.mist[key].gone ? MIST_OK - (S.mist[key].ok || 0) : 0;
+      const fb = reveal(box.querySelector(".fbw"), `<div class="dfb ${good ? "ok" : "bad"}"><div class="dfb-h">${ic(good ? "circle-check" : "circle-x")}<b>${good ? (left ? "صح، مرة كمان وتتقفل" : "صح، كده اتقفلت") : "مش دي"}</b></div>
+        ${m.t === "order" || m.say ? `<button class="en say-line">${ic("volume-2")}<span>${esc(m.t === "order" ? m.en : m.say)}</span></button>` : ""}
+        ${m.why ? `<div class="tip">${ic("lightbulb")}<div>${rich(m.why)}</div></div>` : ""}</div>`);
+      const sl = fb.querySelector(".say-line"); if (sl) sl.onclick = ()=>speak(m.t === "order" ? m.en : m.say);
+      if (m.t === "order" || m.say) speak(m.t === "order" ? m.en : m.say);
+      const nx = document.getElementById("nx"); nx.disabled = false; nx.innerHTML = `<span>كمّل</span>${ic("chevron-left")}`; nx.onclick = next;
+      syncNav();
+    };
+    const src = m.src ? `<span class="hint">من: ${arT(m.src)}</span>` : "";
+    if (m.t === "order"){
+      const words = m.en.split(" ");
+      box.innerHTML = `<div class="card fade-in"><div class="qtype">${ic("list-ordered")}<span>رتّب الجملة</span>${src}</div>
+        ${m.ar ? `<div class="q ar-q">${arT(m.ar)}</div>` : ""}<div class="built"></div><div class="bank"></div><div class="fbw"></div></div>`;
+      const built = box.querySelector(".built"), bank = box.querySelector(".bank");
+      let over = false;
+      shuffle(words).forEach(w=>{ const ch = document.createElement("button"); ch.className = "chip"; ch.textContent = w; bank.append(ch);
+        ch.onclick = ()=>{ if (over) return; const x = document.createElement("button"); x.className = "chip"; x.textContent = w; built.append(x); ch.classList.add("used");
+          x.onclick = ()=>{ if (over) return; x.remove(); ch.classList.remove("used"); };
+          if (built.children.length === words.length){ over = true; fin([...built.children].map(c=>c.textContent).join(" ") === m.en); } }; });
+    } else {
+      const q = esc(m.q || "").replace(/_{2,}/, '<span class="gap">?</span>');
+      box.innerHTML = `<div class="card fade-in"><div class="qtype">${ic("repeat-2")}<span>${arT(m.ar || "اختار الصح")}</span>${src}</div>
+        ${m.text ? `<div class="card en passage">${esc(m.text)}</div>` : ""}
+        ${m.listen && m.say ? `<button class="secondary" data-say>${ic("volume-2")}<span>اسمع</span></button>` : ""}
+        <div class="en q strong">${q}</div>
+        <div class="opts">${shuffle(m.opts.slice()).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fbw"></div></div>`;
+      const sb = box.querySelector("[data-say]"); if (sb){ sb.onclick = ()=>speak(m.say); setTimeout(()=>speak(m.say), 300); }
+      box.querySelectorAll(".opt").forEach(o=>o.onclick = ()=>{
+        if (box.dataset.over === key) return; box.dataset.over = key;
+        const good = o.dataset.o === m.a;
+        box.querySelectorAll(".opt").forEach(x=>{ if (x.dataset.o === m.a) x.classList.add("right"); x.disabled = true; });
+        if (!good) o.classList.add("wrongpick");
+        fin(good);
+      });
+    }
+    scrollTo({top:0, behavior:"instant"});
+    syncNav();
+  }
+}
+document.addEventListener("progress-synced", ()=>{ if (!document.body.classList.contains("focus")) hub(); });
+hub();
 </script>
 </body>
 </html>

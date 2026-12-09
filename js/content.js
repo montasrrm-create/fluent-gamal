@@ -81,8 +81,8 @@ const CONTENT = (()=>{
       <p class="muted">اتأكد من النت وجرّب تاني.</p><button class="primary" data-retry>جرّب تاني</button> ${back}</div>`;
     const guest = err === "sign_in";
     return `<div class="card center locked"><div class="badge-ic">${ic("lock")}</div><h2>${what} من خطة Pro</h2>
-      <p class="muted">${guest ? "سجّل دخول الأول، وهنشوف خطتك." : "الخطة Pro جاية قريب."}</p>
-      <div class="btn-row">${guest ? `<button class="primary" data-signin>الدخول بحساب Google</button>` : ""}${back}</div></div>`;
+      <p class="muted">${guest ? "سجّل دخول الأول، وهنشوف خطتك." : "اشترك في Pro عشان تفتح المحتوى الجديد. مسارك المجاني شغال عادي."}</p>
+      <div class="btn-row">${guest ? `<button class="primary" data-signin>الدخول بحساب Google</button>` : `<a class="primary" href="profile.html#pro">اشترك في Pro</a>`}${back}</div></div>`;
   }
   function wireLocked(el){
     const s = el.querySelector("[data-signin]"), r = el.querySelector("[data-retry]");

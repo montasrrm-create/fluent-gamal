@@ -1,6 +1,6 @@
 // FluentVibes service worker: offline shell + daily reminder notifications (FCM data messages).
-const CACHE = "fv-v1";
-const SHELL = ["/", "/index.html", "/lesson.html", "/grammar.html", "/review.html", "/manifest.webmanifest"];
+const CACHE = "fv-v2";
+const SHELL = ["/", "/index.html", "/lesson.html", "/grammar.html", "/review.html", "/profile.html", "/start.html", "/topics.html", "/manifest.webmanifest"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => {
