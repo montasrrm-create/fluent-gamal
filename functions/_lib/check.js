@@ -138,7 +138,9 @@ export async function handleCheck(request, env, opts = {}) {
   }
   if (!env.AI) return json({ error: "ai_unavailable" }, 503);
 
-  const models = [...new Set([env.CHECK_MODEL, ...MODELS].filter(Boolean))];
+  // dev previews only: {"model":"@cf/..."} in the body tries that model first (for comparing models)
+  const trial = /^dev\./.test(new URL(request.url).hostname) && typeof body.model === "string" && /^@cf\/[\w.\/-]+$/.test(body.model) ? body.model : null;
+  const models = [...new Set([trial, env.CHECK_MODEL, ...MODELS].filter(Boolean))];
   for (const model of models) {
     let r = null;
     try { r = parseReply(await env.AI.run(model, { messages: messages(i), max_tokens: 400, temperature: 0.2 })); }
