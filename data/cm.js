@@ -1,8 +1,8 @@
 // Communication / speaking track — fluency tools for improvised speaking.
 LESSONS.push(
 {
-  id:"cm-01", ar:"إزاي تكسب وقت وإنت بتفكر (fillers)", min:7,
-  intro:"أكبر مشكلة في الكلام الارتجالي إنك بتسكت وإنت بتدوّر على الكلمة. الأجانب نفسهم بيستخدموا عبارات تكسب بيها وقت. اتعلمهم وهتتكلم بسلاسة أكتر.",
+  id:"cm-01", level:"A2", ar:"إزاي تكسب وقت وإنت بتفكر (fillers)", min:7,
+  intro:"أكبر مشكلة في الكلام الارتجالي إنك بتسكت وإنت بتدوّر على الكلمة. حتى أصحاب اللغة نفسهم بيستخدموا عبارات يكسبوا بيها وقت. اتعلمهم وهتتكلم بسلاسة أكتر.",
   note:{title:"عبارات تكسب بيها ثواني", html:
 `<p><b>تفكر</b>: <span class="en">Well… / Let me think… / Hmm, that's a good question.</span></p>
 <p><b>تدوّر على كلمة</b>: <span class="en">How can I say this… / What's the word… / It's like a…</span></p>
@@ -38,12 +38,15 @@ Notice: the speaker isn't perfect, but he never stops. He uses small phrases to 
     ["Someone asks a hard question. You say:",["…… (silence)","That's a good question. Let me think…","No.","I don't speak English."],1,"عبارة زي دي بتكسبك ثانيتين تفكر فيهم."],
     ["\"To be honest\" is used to…",["lie","say what you really think","finish a conversation","say hello"],1,"<b>to be honest</b> = بصراحة."],
   ],
-  order:["To be honest I'm not sure","Let me think about it"],
+  order:[
+    {en:"To be honest I'm not sure", ar:"بصراحة، أنا مش متأكد"},
+    {en:"Let me think about it", ar:"سيبني أفكر فيها"}
+  ],
   shadow:["Well, let me think about that.","To be honest, I'm not really sure.","How can I say this… it's kind of like a game."],
   mission:["Answer without stopping for 45–60 seconds: What's the best and worst thing about your city? Use at least 3 fillers.","الهدف إنك ماتسكتش. الغلط مش مشكلة، المهم إنك تكمّل."]
 },
 {
-  id:"cm-02", ar:"قول رأيك، واتفق واختلف بأدب", min:8,
+  id:"cm-02", level:"B1", ar:"قول رأيك، واتفق واختلف بأدب", min:8,
   intro:"العبارات اللي بتخليك تشارك في أي نقاش أو اجتماع، وتقول «لأ» من غير ما تبان قليل الذوق.",
   words:[
     ["I agree (with you)","أنا متفق معاك","I totally agree with you."],
@@ -53,11 +56,11 @@ Notice: the speaker isn't perfect, but he never stops. He uses small phrases to 
     ["on the other hand","من ناحية تانية","On the other hand, it's risky."],
     ["fair enough","ماشي / عندك حق","Fair enough, let's try it."],
   ],
-  note:{title:"لا تقول: I am agree ❌", html:
+  note:{title:"ماتقولش: I am agree", html:
 `<p>agree فعل مش صفة:</p>
 <p class="en">✅ I agree. ❌ I am agree.</p>
 <p class="en">✅ I don't agree / I disagree. ❌ I am not agree.</p>
-<p><b>اختلف بأدب</b> (الأجانب نادرًا مايقولوا «You're wrong»):</p>
+<p><b>اختلف بأدب</b> (أصحاب اللغة نادرًا مايقولوا «You're wrong» في وش حد):</p>
 <p class="en">I see your point, but… / I'm not so sure about that. / That's true, but on the other hand…</p>`,
   ex:["I totally agree with you.","I see your point, but I think it's too early.","Fair enough. Let's try it your way."]},
   story:{title:"The Team Meeting", text:
@@ -83,12 +86,15 @@ After a long discussion, Mai said, "OK, how about two weeks?" Omar smiled. "[Fai
     ["Polite way to disagree with your manager:",["You're wrong.","No way!","I see your point, but I have a different idea.","That's stupid."],2,"<b>I see your point, but…</b>"],
     ["\"Fair enough\" means…",["That's not fair","OK, that's reasonable","Enough talking","I'm angry"],1,"<b>fair enough</b> = ماشي، كلامك معقول."],
   ],
-  order:["I see your point but I disagree","I totally agree with you"],
+  order:[
+    {en:"I see your point but I disagree", ar:"فاهم قصدك، بس أنا مش موافق"},
+    {en:"I totally agree with you", ar:"أنا موافقك تمامًا"}
+  ],
   shadow:["I totally agree with you.","I see your point, but I'm not so sure.","On the other hand, it's a big risk."],
   mission:["Give your opinion: \"Is university necessary to be successful?\" Then imagine someone disagrees with you — answer them politely.","استخدم In my opinion و I see your point, but و On the other hand."]
 },
 {
-  id:"cm-03", ar:"احكي حكاية: كان بيحصل… وفجأة", min:8,
+  id:"cm-03", level:"A2", ar:"احكي حكاية: كان بيحصل… وفجأة", min:8,
   intro:"حكي القصص من أهم مهارات الكلام. هتتعلم ترتّب الأحداث وتستخدم الماضي البسيط مع الماضي المستمر.",
   note:{title:"كنت بعمل… لما حصل…", html:
 `<p><b>الخلفية (كان بيحصل)</b> ← <span class="en">was / were + ing</span><br>
@@ -125,13 +131,16 @@ But I laughed and said, "Sorry, she's more nervous than me." The interviewer lau
     ["While they ___ football, it started to rain.",["played","were playing","was playing","are playing"],1,"they ← <b>were</b> + ing."],
     ["Best word: \"We got lost three times. ___, we found the place.\"",["Suddenly","Eventually","While","When"],1,"<b>eventually</b> = في الآخر بعد مجهود أو وقت."],
   ],
-  order:["I was walking home when my phone rang","Suddenly everything went dark"],
+  order:[
+    {en:"I was walking home when my phone rang", ar:"كنت ماشي مروّح لما موبايلي رن"},
+    {en:"Suddenly everything went dark", ar:"فجأة الدنيا ضلمت"}
+  ],
   shadow:["I was walking home when my phone rang.","Suddenly, everything went dark.","Eventually, everything turned out fine."],
   mission:["Tell a short story about something funny, scary or embarrassing that happened to you. Use was/were + ing, when, suddenly and eventually.","اتكلم بالمايك دقيقة. ماتوقفش، واستخدم fillers لو احتجت."]
 },
 {
-  id:"cm-04", ar:"حروف الجر اللي بتلزق في الكلام", min:8,
-  intro:"إنت قلت إن حروف الجر بتضايقك. الحل إنك ماتحفظهاش لوحدها، تحفظها مع الكلمة اللي قبلها كقطعة واحدة.",
+  id:"cm-04", level:"A2", ar:"حروف الجر اللي بتلزق في الكلام", min:8,
+  intro:"حروف الجر (in و on و at و for…) بتلخبط ناس كتير. الحل إنك ماتحفظهاش لوحدها: احفظها مع الكلمة اللي قبلها كقطعة واحدة. هنشوفها في رسالة كتبها واحد لنفسه في المستقبل.",
   note:{title:"احفظها قطعة واحدة", html:
 `<p><b>فعل + حرف</b>: <span class="en">depend <b>on</b>, listen <b>to</b>, wait <b>for</b>, look <b>for</b>, think <b>about</b>, belong <b>to</b>, apply <b>for</b></span></p>
 <p><b>صفة + حرف</b>: <span class="en">good <b>at</b>, interested <b>in</b>, afraid <b>of</b>, proud <b>of</b>, married <b>to</b>, angry <b>with</b> (someone), excited <b>about</b></span></p>
@@ -172,7 +181,10 @@ One day, I'll [apply for|apply for] a job abroad, and I'll do the interview in E
     ["I applied ___ a job at Google.",["to","for","in","at"],1,"<b>apply for</b> + الوظيفة، و <b>apply to</b> + الشركة."],
     ["She's very proud ___ her son.",["on","about","of","with"],2,"<b>proud of</b>."],
   ],
-  order:["I'm interested in psychology and business","It depends on what you do every day"],
+  order:[
+    {en:"I'm interested in psychology and business", ar:"أنا مهتم بعلم النفس والبيزنس"},
+    {en:"It depends on what you do every day", ar:"ده بيعتمد على اللي بتعمله كل يوم"}
+  ],
   shadow:["I'm interested in psychology and business.","It depends on what you do every day.","I'm proud of how far I've come."],
   mission:["Write a short message to your future self (5–7 sentences). What are you interested in, good at, afraid of, and waiting for?","استخدم 5 تعبيرات على الأقل من الدرس."]
 }

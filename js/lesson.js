@@ -170,12 +170,13 @@
   // --- word order (checks itself when the last word is placed) ---
   if (L.order && L.order.length){
     const s = document.createElement("section");
-    s.innerHTML = `<div class="eyebrow">تمرين</div><h2>رتّب الجملة</h2><p class="muted">دوس على الكلمات بالترتيب، وهنصحّح لما تخلص. عايز تشيل كلمة؟ دوس عليها فوق.</p>`;
-    L.order.forEach((o,i)=>{
-      const sent = typeof o === "string" ? o : o.en;   // uploaded lessons: {en, ar}
+    s.innerHTML = `<div class="eyebrow">تمرين</div><h2>رتّب الجملة</h2><p class="muted">اقرا الجملة بالعربي، وبعدين دوس على الكلمات الإنجليزي بالترتيب الصح. هنصحّح لما تخلص، ولو عايز تشيل كلمة دوس عليها فوق.</p>`;
+    L.order.forEach((item,i)=>{
+      // item: ["English sentence", "الترجمة بالعربي"] (also {en, ar}); a plain string still works (no Arabic shown)
+      const [sent, ar] = typeof item === "string" ? [item, ""] : Array.isArray(item) ? item : [item.en, item.ar];
       const words = sent.split(" ");
       const c=document.createElement("div"); c.className="card has-reset";
-      c.innerHTML = `<div class="hint">${o.ar ? arT(o.ar) : `جملة ${i+1}`}</div><button class="icon-btn sm reset-ic" data-a="reset" aria-label="من الأول" title="من الأول">${ic("rotate-ccw")}</button><div class="built"></div><div class="bank"></div><div class="fb"></div>`;
+      c.innerHTML = `${ar ? `<div class="q ar-q" style="padding-inline-end:48px">${arT(ar)}</div>` : `<div class="hint">جملة ${i+1}</div>`}<button class="icon-btn sm reset-ic" data-a="reset" aria-label="من الأول" title="من الأول">${ic("rotate-ccw")}</button><div class="built"></div><div class="bank"></div><div class="fb"></div>`;
       const built=c.querySelector(".built"), bank=c.querySelector(".bank"), fb=c.querySelector(".fb");
       let tries=0, solved=false;
       function fill(){ built.innerHTML=""; bank.innerHTML="";

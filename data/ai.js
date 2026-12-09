@@ -1,8 +1,8 @@
 // AI & programming track.
 LESSONS.push(
 {
-  id:"ai-01", ar:"كلام الـ AI اللي بتسمعه كل يوم", min:8,
-  intro:"الكلمات اللي بتقابلها في أي فيديو أو مقال عن الذكاء الاصطناعي. بعد الدرس ده هتفهمها من غير ما تترجم.",
+  id:"ai-01", level:"B1", ar:"كلام الـ AI اللي بتسمعه كل يوم", min:8,
+  intro:"بتكتب سؤال لـ ChatGPT أو Claude، وفي ثانية يرد عليك كأنه بني آدم. بيعمل كده إزاي؟ هنا الكلمات اللي بتقابلها في أي فيديو أو مقال عن الذكاء الاصطناعي، وبعد الدرس ده هتفهمها من غير ما تترجم.",
   words:[
     ["prompt","الأمر / السؤال اللي بتكتبه للـ AI","Write a clear prompt."],
     ["model","النموذج","Claude is a large language model."],
@@ -30,17 +30,20 @@ So, will AI [replace] humans? Most experts think AI is a [tool]: people who lear
   ],
   quiz:[
     ["\"The AI hallucinated\" means…",["It saw a ghost","It gave false information confidently","It stopped working","It became smarter"],1,"<b>hallucinate</b> في الـ AI = يطلّع معلومة غلط وكأنها حقيقة."],
-    ["The model ___ on a huge dataset.",["trained","was trained","has train","is train"],1,"passive ← <b>was trained</b> (افتكر درس Dobby 😉)."],
+    ["The model ___ on a huge dataset.",["trained","was trained","has train","is train"],1,"passive ← <b>was trained</b>، لأن الموديل هو اللي اتدرّب، مش هو اللي درّب."],
     ["A \"dataset\" is…",["a date","a collection of data","a type of computer","a password"],1,"<b>dataset</b> = مجموعة بيانات."],
     ["People who use AI well will ___ people who don't.",["replace","place","repeat","return"],0,"<b>replace</b> = ياخد مكان."],
   ],
-  order:["The model was trained on a huge dataset","AI is a powerful tool"],
+  order:[
+    {en:"The model was trained on a huge dataset", ar:"الموديل اتدرّب على كمية بيانات ضخمة"},
+    {en:"AI is a powerful tool", ar:"الذكاء الاصطناعي أداة قوية"}
+  ],
   shadow:["Write a clear and specific prompt.","The model was trained on a huge dataset.","Sometimes AI models hallucinate."],
   mission:["Do you think AI will replace your job (or the job you want)? Why or why not?","٣–٥ جمل. جرّب تستخدم will و might."]
 },
 {
-  id:"ai-02", ar:"اقرا الـ docs: أوامر وتعليمات", min:8,
-  intro:"الـ documentation وصفحات الـ README مكتوبة بأسلوب الأمر. الدرس ده هيخليك تقرا أي setup guide وإنت فاهم.",
+  id:"ai-02", level:"A2", ar:"اقرا الـ docs: أوامر وتعليمات", min:8,
+  intro:"أي برنامج أو موقع جديد بييجي معاه دليل استخدام (documentation أو README)، ومكتوب كله بأسلوب الأوامر: اعمل كذا، واتأكد من كذا. الدرس ده هيخليك تقرا أي دليل تشغيل (setup guide) وإنت فاهم.",
   note:{title:"لغة التعليمات", html:
 `<p>التعليمات بتبدأ بالفعل على طول: <span class="en"><b>Install</b> the package. <b>Run</b> the command.</span></p>
 <p><b class="en">make sure</b> = اتأكد إن — <span class="en">Make sure you have Node 18 or later.</span></p>
@@ -80,12 +83,15 @@ When you're ready, [deploy] your app with one click. If something goes wrong, ch
     ["\"Make sure you save your work\" means…",["Save your work maybe","Be certain that you save your work","Don't save","Make your work"],1,"<b>make sure</b> = اتأكد."],
     ["\"Deploy\" means…",["delete the app","publish the app to a server","design the app","download the app"],1,"<b>deploy</b> = ترفع التطبيق على سيرفر والناس تقدر تستخدمه."],
   ],
-  order:["Make sure you have the latest version","Before running the app install the dependencies"],
+  order:[
+    {en:"Make sure you have the latest version", ar:"اتأكد إن عندك آخر نسخة"},
+    {en:"Before running the app install the dependencies", ar:"قبل ما تشغّل التطبيق، نزّل الحاجات اللي محتاجها"}
+  ],
   shadow:["Sign up for a free account.","Make sure you're logged in.","Before deploying, run the tests."],
   mission:["Explain how to do something you know well (cook a dish, install an app, use a tool) as step-by-step instructions.","استخدم First, then, make sure, before + ing."]
 },
 {
-  id:"ai-03", ar:"اشرح مشروعك: إزاي اتعمل", min:8,
+  id:"ai-03", level:"B1", ar:"اشرح مشروعك: إزاي اتعمل", min:8,
   intro:"لو هتشتغل فريلانس أو في شركة بره، لازم تعرف تشرح مشروعك بالإنجليزي: اتعمل بإيه، وبيعمل إيه، وإيه اللي اتعلمته.",
   words:[
     ["build","يبني","I built this app with React."],
@@ -128,12 +134,15 @@ When you're ready, [deploy] your app with one click. If something goes wrong, ch
     ["\"The server handles 1,000 requests\" means…",["It refuses them","It deals with them","It loses them","It holds them in hand"],1,"<b>handle</b> = يتعامل مع / يستحمل."],
     ["I ___ the bug yesterday.",["fix","fixed","have fixed yesterday","fixing"],1,"yesterday ← past simple: <b>fixed</b>."],
   ],
-  order:["It's an app that helps users learn","It was built with JavaScript"],
+  order:[
+    {en:"It's an app that helps users learn", ar:"ده تطبيق بيساعد المستخدمين يتعلموا"},
+    {en:"It was built with JavaScript", ar:"اتعمل بـ JavaScript"}
+  ],
   shadow:["It's a web app that helps small businesses.","It was built with JavaScript and Firebase.","The biggest challenge was speed."],
   mission:["Describe a project you've built or want to build (any project — tech or not). What is it, how was it made, and what was the biggest challenge?","اتبع الترتيب: what → how → challenge → result."]
 },
 {
-  id:"ai-04", ar:"مستقبل الـ AI: إديني رأيك وتوقّعك", min:8,
+  id:"ai-04", level:"B1", ar:"مستقبل الـ AI: إديني رأيك وتوقّعك", min:8,
   intro:"إزاي تتكلم عن المستقبل وتتوقع وتقول رأيك بثقة، وإنت فاهم الفرق بين will وgoing to وmight.",
   note:{title:"المستقبل بدرجات", html:
 `<p><b class="en">will</b> = توقّع أو رأي — <span class="en">AI <b>will</b> change everything.</span></p>
@@ -171,7 +180,10 @@ Both agreed on one thing: "[It depends on|it depends on] us. AI is going to be a
     ["Which is correct?",["It depends of you.","It depend on you.","It depends on you.","It's depend on you."],2,"<b>depend on</b>، مش depend of. ومع it لازم s: <b>depends</b>."],
     ["\"It's unlikely\" means…",["It will probably happen","It probably won't happen","It's impossible","I don't like it"],1,"<b>unlikely</b> = غالبًا مش هيحصل."],
   ],
-  order:["In my opinion AI will create new jobs","It depends on how we use it"],
+  order:[
+    {en:"In my opinion AI will create new jobs", ar:"في رأيي، الذكاء الاصطناعي هيعمل وظايف جديدة"},
+    {en:"It depends on how we use it", ar:"ده بيعتمد على إحنا هنستخدمه إزاي"}
+  ],
   shadow:["In my opinion, AI will create more jobs.","It depends on how we use it.","I'm going to learn how to use AI tools."],
   mission:["What will your life look like in 5 years? What are you going to do to get there? What might stop you?","استخدم will و going to و might، وعبارة رأي واحدة على الأقل."]
 }

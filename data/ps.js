@@ -1,8 +1,8 @@
 // Psychology / personality / relationships track.
 LESSONS.push(
 {
-  id:"ps-01", ar:"صفات الشخصية: حلّل أي حد", min:8,
-  intro:"إنت بتحب تحلّل الشخصيات. دي الكلمات اللي هتخليك تعمل كده بالإنجليزي، ومش هتقف عند good و bad.",
+  id:"ps-01", level:"B1", ar:"صفات الشخصية: حلّل أي حد", min:8,
+  intro:"بتحب تحلّل الناس اللي حواليك؟ هنا هتقابل <b>آدم</b> و<b>يوسف</b>: صاحبين عملوا شركة سوا، وشخصياتهم عكس بعض تمامًا. من حكايتهم هتاخد كلمات توصف بيها أي حد بالإنجليزي، ومش هتقف عند good و bad.",
   words:[
     ["confident","واثق من نفسه","She's confident when she speaks."],
     ["arrogant","مغرور / متكبر","He's so arrogant — he never listens."],
@@ -35,13 +35,16 @@ Both of them were [ambitious]. Their personalities were different, but that was 
     ["\"She's insecure\" means…",["She's not safe","She doubts herself","She's very confident","She's dangerous"],1,"<b>insecure</b> = عندها عدم ثقة في نفسها."],
     ["The opposite of introverted:",["shy","quiet","outgoing","stubborn"],2,"<b>outgoing</b> أو <b>extroverted</b>."],
   ],
-  order:["He is confident but a bit arrogant","She is shy but very reliable"],
+  order:[
+    {en:"He is confident but a bit arrogant", ar:"هو واثق من نفسه، بس مغرور شوية"},
+    {en:"She is shy but very reliable", ar:"هي خجولة، بس تقدر تعتمد عليها جدًا"}
+  ],
   shadow:["He's confident, but sometimes a bit arrogant.","She's an introvert, but she's very reliable.","I can be really stubborn."],
   mission:["Analyze your own personality. What are your strengths and weaknesses? Use at least 4 adjectives from this lesson.","مثال: I think I'm … but sometimes I can be …"]
 },
 {
-  id:"ps-02", ar:"العلاقات: اتعرّفنا، اتخانقنا، رجعنا", min:8,
-  intro:"إزاي تحكي عن علاقة أو صداقة بدأت، واتخانقت، ورجعت، بالإنجليزي بشكل طبيعي.",
+  id:"ps-02", level:"B1", ar:"العلاقات: اتعرّفنا، اتخانقنا، رجعنا", min:8,
+  intro:"<b>سارة</b> و<b>علي</b> اتعرّفوا في الجامعة، وبعدين اتخانقوا وبعدوا، ورجعوا تاني. من حكايتهم هتتعلم تحكي عن أي علاقة أو صحوبية بالإنجليزي بشكل طبيعي، من غير ترجمة حرفي من العربي.",
   words:[
     ["get along (with)","يتفاهم / علاقته كويسة بحد","I get along with my boss."],
     ["fall out (with)","يتخانق ويبعد عن حد","They fell out over money."],
@@ -78,17 +81,21 @@ They met, talked honestly, and [made up|make up]. Two months later, they [got ba
     ["Which is correct?",["We broke up for differences.","We broke up because of differences.","We broke up fore defrence.","We broke because differences."],1,"<b>because of</b> + اسم / <b>because</b> + جملة كاملة."],
     ["Opposite of \"get along with\":",["make up with","fall out with","open up to","look up to"],1,"<b>fall out with</b>."],
   ],
-  order:["We broke up because of our different mindsets","We got back together today","I don't know how but that's what happened"],
+  order:[
+    {en:"We broke up because of our different mindsets", ar:"انفصلنا بسبب اختلاف طريقة تفكيرنا"},
+    {en:"We got back together today", ar:"رجعنا لبعض النهارده"},
+    {en:"I don't know how but that's what happened", ar:"مش عارف إزاي، بس ده اللي حصل"}
+  ],
   shadow:["We broke up because we had different mindsets.","We made up and got back together.","It's hard for me to open up."],
-  mission:["Tell the story of a friendship or relationship that changed over time. How did you meet? Did you fall out or drift apart? What happened in the end?","استخدم 3 أفعال على الأقل من الدرس 💪"]
+  mission:["Tell the story of a friendship or relationship that changed over time. How did you meet? Did you fall out or drift apart? What happened in the end?","استخدم 3 أفعال على الأقل من الدرس."]
 },
 {
-  id:"ps-03", ar:"أكيد / ممكن / مستحيل: استنتج زي المحقق", min:8,
-  intro:"لما بتحلّل حد، إنت بتستنتج. الإنجليزي فيه أفعال مخصوص لدرجة تأكدك: must وmight وcan't.",
+  id:"ps-03", level:"B1", ar:"أكيد / ممكن / مستحيل: استنتج زي المحقق", min:8,
+  intro:"راجل داخل إنترفيو شغل: عرقان، وبيلمس وشه، ومش قادر يبص في عين حد. تقدر تقول عنه إيه؟ لما بتحلّل حد إنت بتستنتج، والإنجليزي فيه كلمات مخصوص بتقول قد إيه إنت متأكد: must و might و can't.",
   note:{title:"قد إيه إنت متأكد؟", html:
-`<p>🟢 <b class="en">must be</b> = أكيد (90%) — <span class="en">He's always smiling. He <b>must be</b> happy.</span></p>
-<p>🟡 <b class="en">might / may / could be</b> = ممكن (50%) — <span class="en">She <b>might be</b> tired.</span></p>
-<p>🔴 <b class="en">can't be</b> = مستحيل — <span class="en">He <b>can't be</b> 40. He looks 20!</span></p>
+`<p><b class="en">must be</b> = أكيد (90%) — <span class="en">He's always smiling. He <b>must be</b> happy.</span></p>
+<p><b class="en">might / may / could be</b> = ممكن (50%) — <span class="en">She <b>might be</b> tired.</span></p>
+<p><b class="en">can't be</b> = مستحيل — <span class="en">He <b>can't be</b> 40. He looks 20!</span></p>
 <p>⚠️ عكس <b>must be</b> هو <b>can't be</b>. ماتقولش mustn't be.</p>`,
   ex:["She must be really smart.","He might be lying.","That can't be true!","They must have argued."]},
   words:[
@@ -120,20 +127,24 @@ But [body language] can lie too. Some people are calm when they're lying, and ne
     ["\"He might be lying\" means…",["He's definitely lying","It's possible he's lying","He's not lying","He must lie"],1,"<b>might</b> = احتمال."],
     ["Which shows 50% certainty?",["must","can't","could","will"],2,"<b>could / might / may</b> = ممكن."],
   ],
-  order:["He must be really tired","That can't be true","She might be at home"],
+  order:[
+    {en:"He must be really tired", ar:"أكيد هو تعبان جدًا"},
+    {en:"That can't be true", ar:"مستحيل يكون ده صح"},
+    {en:"She might be at home", ar:"ممكن تكون في البيت"}
+  ],
   shadow:["You must be joking!","That can't be true.","He might be lying."],
   mission:["Think of a famous person (a YouTuber, a Shark, a rapper…). Analyze them: what must they be like in real life? What might they be hiding? What can't be true about them?","استخدم must be و might be و can't be."]
 },
 {
-  id:"ps-04", ar:"حلّل محتوى ومنصات: أدوات الربط", min:9,
-  intro:"عشان تحلّل وتجادل بشكل احترافي، محتاج أدوات تربط بيها الأفكار. دي من الحاجات اللي إنت نفسك قلت إنها بتضايقك.",
+  id:"ps-04", level:"B1", ar:"حلّل محتوى ومنصات: أدوات الربط", min:9,
+  intro:"ليه الناس بتقعد ساعات على TikTok مع إن كل فيديو ثواني؟ هنحلّل السؤال ده، وإنت بتتعلم أدوات الربط (although و however و therefore…) اللي بتخلي أي تحليل أو نقاش يبان احترافي.",
   note:{title:"اربط أفكارك زي المحترفين", html:
 `<p><b>تناقض</b>: <span class="en">however, although, but, while / whereas, despite (+ ing)</span></p>
 <p><b>سبب</b>: <span class="en">because (+ جملة), because of (+ اسم), since, due to</span></p>
 <p><b>نتيجة</b>: <span class="en">so, therefore, as a result</span></p>
 <p><b>إضافة</b>: <span class="en">also, in addition, moreover, on top of that</span></p>
 <p class="en"><b>Although</b> TikTok is fun, it's addictive. / TikTok is fun. <b>However</b>, it's addictive.</p>
-<p class="en"><b>Despite being</b> tired, he finished. (سؤال من الاختبار!)</p>`,
+<p class="en"><b>Despite being</b> tired, he finished.</p>`,
   ex:["Although the app is free, it makes millions.","YouTube rewards long videos, whereas TikTok rewards short ones.","Despite having millions of followers, he's not happy.","As a result, people spend hours scrolling."]},
   words:[
     ["however","لكن / ومع ذلك (في أول الجملة)","It's cheap. However, it's slow."],
@@ -161,12 +172,15 @@ Despite these problems, brands love the platform. A single video can reach milli
     ["The video was great. ___, nobody watched it.","However"],
   ],
   quiz:[
-    ["___ being exhausted, he finished the marathon.",["Although","Despite","However","Even"],1,"سؤال الاختبار 😉 <b>Despite</b> + ing / اسم. أما <b>Although</b> فلازم بعدها جملة: Although he was exhausted…"],
+    ["___ being exhausted, he finished the marathon.",["Although","Despite","However","Even"],1,"<b>Despite</b> + ing / اسم. أما <b>Although</b> فلازم بعدها جملة: Although he was exhausted…"],
     ["Which is correct?",["Although it's cheap, but it's bad.","Although it's cheap, it's bad.","Although cheap, but bad.","However it's cheap, it's bad."],1,"⚠️ ماتجمعش <b>although</b> و <b>but</b> في جملة واحدة. دي غلطة عربي شائعة («بالرغم… إلا إن»)."],
     ["The flight was delayed ___ a technical problem.",["because","due to","therefore","although"],1,"بعدها اسم ← <b>due to</b> أو <b>because of</b>."],
     ["High ___ means many likes, comments and shares.",["algorithm","engagement","addictive","valuation"],1,"<b>engagement</b> = التفاعل."],
   ],
-  order:["Although it's free it makes millions","However the app is very addictive"],
+  order:[
+    {en:"Although it's free it makes millions", ar:"رغم إنه ببلاش، بيكسب ملايين"},
+    {en:"However the app is very addictive", ar:"ومع ذلك، التطبيق بيسبب إدمان جامد"}
+  ],
   shadow:["Although the app is free, it makes billions.","However, it's extremely addictive.","Despite having millions of followers, he isn't happy."],
   mission:["Analyze your favourite platform or content creator. Why are they successful? What's the negative side? Use at least 4 linking words.","استخدم although و however و whereas و therefore. هنا هتحس إنك بتحلّل زي المحترفين."]
 }

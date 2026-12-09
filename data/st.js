@@ -1,8 +1,8 @@
 // Shark Tank / business track — invented pitches in the style of the show.
 LESSONS.push(
 {
-  id:"st-01", ar:"الـ Pitch: اعرض فكرتك في دقيقة", min:8,
-  intro:"إزاي رواد الأعمال بيعرضوا فكرتهم قدام المستثمرين، والأرقام بتتقال إزاي.",
+  id:"st-01", level:"A2", ar:"الـ Pitch: اعرض فكرتك في دقيقة", min:8,
+  intro:"<b>Shark Tank</b> برنامج أمريكي مشهور: صاحب مشروع صغير بيقف قدام 5 مستثمرين أغنيا، البرنامج بيسميهم «الـ Sharks» (أسماك القرش). بيعرض فكرته في دقايق، ويطلب مبلغ مقابل نسبة من شركته. لو الفكرة عجبتهم بيدّوله عرض، ولو ماعجبتهمش كل واحد بيقول «I'm out». العرض ده اسمه <b>pitch</b>. هنا هتتعلم كلام الـ pitch، وإزاي الأرقام الكبيرة بتتقال.",
   words:[
     ["pitch","عرض الفكرة (للمستثمرين)","She gave an amazing pitch."],
     ["investor","مستثمر","We're looking for an investor."],
@@ -42,19 +42,23 @@ Another Shark said, "I like you, and I like the numbers. I'll give you $100,000 
     ["\"I'm asking for $50,000 for 10%\". What's the valuation?",["$50,000","$500,000","$5,000,000","$5,000"],1,"لو 10% بـ 50 ألف، يبقى الـ 100% بـ <b>$500,000</b>. ده الـ valuation."],
     ["Our sales ___ every month since 2022.",["grow","grew","have grown","are growing"],2,"<b>since</b> + فعل بدأ في الماضي ولسه مستمر ← <b>have grown</b> (present perfect)."],
   ],
-  order:["I'm asking for fifty thousand dollars","Our sales have grown every month","Do we have a deal"],
+  order:[
+    {en:"I'm asking for fifty thousand dollars", ar:"أنا طالب خمسين ألف دولار"},
+    {en:"Our sales have grown every month", ar:"مبيعاتنا زادت كل شهر"},
+    {en:"Do we have a deal", ar:"اتفقنا؟"}
+  ],
   shadow:["I'm asking for one hundred thousand dollars for ten percent of my company.","Our revenue last year was half a million dollars.","Do we have a deal?"],
-  mission:["Invent a product and pitch it in 30–60 seconds. Say your name, the product, how much you're asking for, and why it's a great idea.","اتكلم بالمايك كأنك واقف قدام الـ Sharks 🦈"]
+  mission:["Invent a product and pitch it in 30–60 seconds. Say your name, the product, how much you're asking for, and why it's a great idea.","اتكلم بالمايك كأنك واقف قدام الـ Sharks."]
 },
 {
-  id:"st-02", ar:"التفاوض: «I'm out» ولا «Deal»؟", min:8,
-  intro:"عبارات التفاوض المؤدبة، والـ conditionals اللي بتستخدمها عشان تقول «لو… هـ…»",
+  id:"st-02", level:"B1", ar:"التفاوض: «I'm out» ولا «Deal»؟", min:8,
+  intro:"بعد الـ pitch بييجي أحلى جزء في Shark Tank: التفاوض. الـ Shark ممكن يقول «هديك الفلوس، بس عايز نسبة أكبر»، وصاحب المشروع يرد بعرض تاني، أو الـ Shark يقوم يقول <b>I'm out</b> (أنا مش داخل). هتتعلم عبارات التفاوض المؤدبة، وجمل «لو… هـ…» (conditionals).",
   note:{title:"لو… هـ… (الأول والتاني)", html:
 `<p><b>حاجة ممكن تحصل فعلًا</b> ← <span class="en"><b>If + present, will</b></span><br>
 <span class="en">If you give me 20%, I <b>will</b> invest.</span></p>
 <p><b>حاجة خيالية أو بعيدة</b> ← <span class="en"><b>If + past, would</b></span><br>
 <span class="en">If I <b>were</b> you, I <b>would</b> take the deal.</span> = لو أنا مكانك كنت خدت الصفقة.</p>
-<p>في الاختبار جاوبت سؤال <b>will stay</b> صح 👏. دلوقتي ضيف عليه <b>would</b>.</p>`,
+<p>النوع الأول (<b>will</b>) غالبًا إنت عارفه. دلوقتي ضيف عليه النوع التاني (<b>would</b>).</p>`,
   ex:["If you lower the price, I'll buy ten.","If I were you, I'd accept the offer.","If I had a million dollars, I'd start a company."]},
   words:[
     ["offer","عرض / يعرض","I'll make you an offer."],
@@ -90,15 +94,19 @@ The founder's partner whispered, "If I were you, I'd [accept] it. He has the exp
     ["If it rains tomorrow, we ___ the meeting online.",["would have","will have","had","have had"],1,"حاجة ممكن تحصل فعلًا بكرة ← <b>will</b>."],
     ["\"He made a counter-offer\" means…",["He accepted the first offer","He suggested a different deal","He left the room","He counted the money"],1,"<b>counter-offer</b> = عرض تاني بترد بيه على العرض الأولاني."],
   ],
-  order:["If I were you I would accept","Would you consider ten percent","I'm sorry but I'm out"],
+  order:[
+    {en:"If I were you I would accept", ar:"لو أنا مكانك، كنت وافقت"},
+    {en:"Would you consider ten percent", ar:"ممكن توافق على عشرة في المية؟"},
+    {en:"I'm sorry but I'm out", ar:"آسف، بس أنا مش داخل"}
+  ],
   shadow:["Would you consider fifteen percent?","If I were you, I'd take the deal.","It's too risky for me. I'm out."],
   mission:["Imagine a Shark offers you $200,000 for 40% of your business. Do you accept? Make a counter-offer and explain why.","استخدم Would you consider…? و If you…, I'll…"]
 },
 {
-  id:"st-03", ar:"احكي قصة نجاح: الـ present perfect", min:8,
-  intro:"الـ present perfect هو الزمن اللي بتستخدمه عشان تحكي عن إنجازات ماحددتش وقتها، وعن حاجة بدأت ولسه مستمرة. ده كمان غلطت فيه في الاختبار.",
+  id:"st-03", level:"A2", ar:"احكي قصة نجاح: الـ present perfect", min:8,
+  intro:"دي حكاية <b>منى</b>: بدأت مشروع حلويات صغير في مطبخ مامتها، ودلوقتي عندها 50 فرع. عشان تحكي عن إنجازات زي دي من غير ما تحدد إمتى حصلت، وعن حاجة بدأت ولسه مستمرة، بنستخدم الـ present perfect. ودي من القواعد اللي ناس كتير بتغلط فيها.",
   note:{title:"عملت / بقالي (have + V3)", html:
-`<p><b>بقالي… (حاجة بدأت ولسه مستمرة)</b>:<br><span class="en">I <b>have lived</b> here <b>since</b> 2020.</span> / <span class="en">for 3 years</span><br>❌ <span class="en">I live here since 2020</span> (ده غلطك في الاختبار)</p>
+`<p><b>بقالي… (حاجة بدأت ولسه مستمرة)</b>:<br><span class="en">I <b>have lived</b> here <b>since</b> 2020.</span> / <span class="en">for 3 years</span><br>❌ <span class="en">I live here since 2020</span> (غلطة مشهورة جدًا)</p>
 <p><b>إنجاز من غير ما تقول امتى</b>:<br><span class="en">We <b>have sold</b> 10,000 units.</span></p>
 <p>لو قلت الوقت بالظبط ← ماضي بسيط: <span class="en">We <b>sold</b> 3,000 units <b>last year</b>.</span></p>
 <p><b class="en">since</b> + نقطة في الزمن (2020، Monday) — <b class="en">for</b> + مدة (3 years، two months)</p>`,
@@ -128,18 +136,22 @@ Her advice? "Listen to your [customers]. They have taught me more than any busin
     ["___ you ever eaten sushi?","Have"],
   ],
   quiz:[
-    ["\"أنا بقالي ٣ سنين بشتغل هنا، بس لسه ماخدتش ترقية\" =",["I work here 3 years but I didn't take a promotion.","I have worked here for 3 years, but I still haven't been promoted.","I am working here since 3 years but not promoted.","I worked here for 3 years, but I don't get promoted."],1,"دي كانت جملة الترجمة في الاختبار 😉 <b>have worked … for</b> + <b>still haven't been promoted</b>."],
+    ["\"أنا بقالي ٣ سنين بشتغل هنا، بس لسه ماخدتش ترقية\" =",["I work here 3 years but I didn't take a promotion.","I have worked here for 3 years, but I still haven't been promoted.","I am working here since 3 years but not promoted.","I worked here for 3 years, but I don't get promoted."],1,"<b>have worked … for</b> للمدة اللي لسه مستمرة، و<b>still haven't been promoted</b> للحاجة اللي لسه ماحصلتش."],
     ["Which is correct?",["I have seen him yesterday.","I saw him yesterday.","I have saw him yesterday.","I seen him yesterday."],1,"yesterday وقت محدد في الماضي ← past simple: <b>saw</b>."],
     ["I've known her ___ 2015.",["for","since","from","ago"],1,"2015 نقطة في الزمن ← <b>since</b>."],
     ["So far, we ___ 300 customers.",["got","have got","get","are getting"],1,"<b>so far</b> = لحد دلوقتي ← present perfect."],
   ],
-  order:["I have lived here since twenty twenty","We have sold five thousand units","I haven't been promoted yet"],
+  order:[
+    {en:"I have lived here since twenty twenty", ar:"أنا ساكن هنا من سنة 2020"},
+    {en:"We have sold five thousand units", ar:"بعنا خمس آلاف قطعة لحد دلوقتي"},
+    {en:"I haven't been promoted yet", ar:"لسه ماخدتش ترقية"}
+  ],
   shadow:["I've worked here for three years.","We've sold more than ten thousand units so far.","Have you ever started a business?"],
   mission:["What have you achieved so far in your life or career? What haven't you done yet that you want to do?","استخدم I have… و I haven't… yet و since / for."]
 },
 {
-  id:"st-04", ar:"كلام البيزنس اللي بييجي مع بعض (collocations)", min:8,
-  intro:"الـ collocations هي كلمات بتيجي مع بعض دايمًا. في الاختبار ماعرفتش make progress. هنا هتتعلم أشهرهم في البيزنس.",
+  id:"st-04", level:"B1", ar:"كلام البيزنس اللي بييجي مع بعض (collocations)", min:8,
+  intro:"مش كل حكايات البيزنس نجاح. <b>كريم</b> جمع 2 مليون دولار لتطبيق توصيل أكل، وبعد سنة واحدة الشركة قفلت. من حكايته هتتعلم الـ collocations: كلمات بتيجي مع بعض دايمًا، زي make a decision و take a risk. ودي من أكتر الحاجات اللي بتفرّق بين كلام مترجم وكلام طبيعي.",
   note:{title:"make ولا do ولا take؟", html:
 `<p>في الإنجليزي فيه أفعال بتلزق في أسماء معينة، ومافيش قاعدة تحكمها. لازم تحفظهم كقطعة واحدة:</p>
 <p><b class="en">make</b>: a profit, money, a decision, a mistake, progress, a deal, an offer</p>
@@ -173,12 +185,16 @@ Today, he has a new company. "We're [making progress|make progress] slowly, but 
     ["He ___ a small restaurant in Alexandria.","runs"],
   ],
   quiz:[
-    ["She has ___ a lot of progress this year.",["did","made","taken","got"],1,"دي كانت سؤال في الاختبار 😉 <b>make progress</b>."],
+    ["She has ___ a lot of progress this year.",["did","made","taken","got"],1,"بنقول <b>make progress</b>، مش do progress."],
     ["I'm tired. Let's ___ a break.",["make","do","take","have done"],2,"<b>take a break</b>."],
     ["Which is correct?",["do a mistake","make a mistake","take a mistake","have a mistake"],1,"<b>make a mistake</b>. الخطأ الشائع بين العرب: ❌ do a mistake."],
     ["A good leader ___ responsibility for the team's failure.",["makes","does","takes","gives"],2,"<b>take responsibility</b>."],
   ],
-  order:["We need to make a decision","You have to take risks","She runs her own business"],
+  order:[
+    {en:"We need to make a decision", ar:"محتاجين ناخد قرار"},
+    {en:"You have to take risks", ar:"لازم تخاطر"},
+    {en:"She runs her own business", ar:"هي بتدير البيزنس بتاعها"}
+  ],
   shadow:["We need to make a decision today.","Everyone makes mistakes.","I'm making progress every day."],
   mission:["Talk about a big decision you made. Did you take a risk? Was it a mistake, or did it turn out well?","استخدم 3 collocations على الأقل من الدرس."]
 }

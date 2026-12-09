@@ -1,8 +1,8 @@
 // Battle rap track — original clean bars written for learning (no real lyrics).
 LESSONS.push(
 {
-  id:"br-01", ar:"القافية والنطق: الحروف اللي مابتتنطقش", min:8,
-  intro:"الراب كله قوافي. هنتعلم إزاي الكلمات اللي شكلها مختلف ممكن تبقى قافية واحدة، وإيه الحروف اللي بتتكتب ومابتتنطقش.",
+  id:"br-01", level:"A2", ar:"القافية والنطق: الحروف اللي مابتتنطقش", min:8,
+  intro:"الـ <b>battle rap</b> منافسة بين اتنين رابرز واقفين قصاد بعض قدام جمهور: كل واحد في دوره بيقول سطور مقفّاة (اسمها <b>bars</b>) يحفّل بيها على التاني، والجمهور بصريخه هو اللي بيحكم. أول سلاح هنا القافية والنطق: هتعرف إزاي كلمات شكلها مختلف تبقى قافية واحدة، وإيه الحروف اللي بتتكتب ومابتتنطقش.",
   note:{title:"الكتابة ≠ النطق", html:
 `<p>في الإنجليزي ساعات كلمتين يتكتبوا مختلف بس نطقهم قافية واحدة:</p>
 <p class="en"><b>night / light / bite / write</b> — كلهم بيتنطقوا «-ايت»</p>
@@ -10,7 +10,7 @@ LESSONS.push(
 <p><b>حروف مابتتنطقش (silent)</b>:<br>
 <span class="en"><b>k</b>now, <b>k</b>nife, <b>w</b>rite, ni<b>gh</b>t, ha<b>l</b>f, ta<b>l</b>k, lis<b>t</b>en</span><br>
 والـ <b>h</b> مابتتنطقش في <span class="en"><b>h</b>onest</span> و <span class="en"><b>h</b>our</span> (عشان كده بنقول <span class="en">an hour</span>).</p>
-<p>🎤 قول الكلمات دي بصوت عالي وحس بالإيقاع.</p>`,
+<p>قول الكلمات دي بصوت عالي وحس بالإيقاع.</p>`,
   ex:["I write every night, under the light.","I know the flow, so watch me go.","Talk is cheap, so listen and keep the beat."]},
   words:[
     ["flow","طريقة إلقاء الراب / التدفق","His flow is crazy."],
@@ -42,13 +42,16 @@ Everyone screamed. His [flow] was smooth, and every line had a [rhyme]. But his 
     ["In \"listen\", which letter is silent?",["l","s","t","n"],2,"<b>listen</b> = «ليسن». نفس الحكاية في often و castle."],
     ["Which pair rhymes?",["fight / eight","bite / write","great / meat","love / move"],1,"<b>bite</b> و <b>write</b> الاتنين «-آيت». أما eight فبتتنطق «إيت» (زي great)، فمش قافية مع fight."],
   ],
-  order:["I write every night under the light","Watch me go with the flow"],
+  order:[
+    {en:"I write every night under the light", ar:"بكتب كل ليلة تحت النور"},
+    {en:"Watch me go with the flow", ar:"اتفرّج عليّا وأنا ماشي مع الإيقاع"}
+  ],
   shadow:["I write every night, under the light.","My pen is a knife, and my words always bite.","I know the flow, so watch me go."],
   mission:["Write 2–4 lines of your own rap. Make them rhyme! Then say them with the mic.","مثال: I learn every day, I'm finding my way… اكتب عن نفسك أو عن رحلتك مع الإنجليزي."]
 },
 {
-  id:"br-02", ar:"كلام الشارع (slang) اللي هتسمعه في كل حتة", min:8,
-  intro:"الـ slang اللي بتسمعه في الأغاني ويوتيوب والميمز، ومعاه مرادفه «المحترم» اللي ينفع تقوله في الشغل.",
+  id:"br-02", level:"A2", ar:"كلام الشارع (slang) اللي هتسمعه في كل حتة", min:8,
+  intro:"اتنين رابرز بينهم خناقة بقالها شهور، وواحد فيهم نزّل أغنية كلها هجوم على التاني، والنت كله بيتكلم. من الحكاية دي هتاخد الـ slang اللي بتسمعه في الأغاني ويوتيوب والميمز، ومع كل كلمة البديل «المحترم» اللي ينفع في الشغل.",
   note:{title:"اختصارات بتتقال ومابتتكتبش (في الرسمي)", html:
 `<p class="en"><b>gonna</b> = going to — <b>wanna</b> = want to — <b>gotta</b> = have got to</p>
 <p class="en"><b>ain't</b> = am not / isn't / haven't — <b>y'all</b> = you all</p>
@@ -85,13 +88,17 @@ Fans said he was [salty]. "He [low-key] knows he lost," one person wrote. But ot
     ["Where is it OK to write \"wanna\"?",["In a job application","In a text to your friend","In a university essay","In an email to your boss"],1,"الـ slang للكلام والرسايل مع صحابك بس."],
     ["\"The vibe here is amazing\" means…",["The food is amazing","The feeling/atmosphere is amazing","The music is too loud","The price is good"],1,"<b>vibe</b> = الجو العام والإحساس اللي المكان بيديهولك."],
   ],
-  order:["I'm gonna win this","No cap this beat is lit","He's salty because he lost"],
+  order:[
+    {en:"I'm gonna win this", ar:"أنا هكسب دي"},
+    {en:"No cap this beat is lit", ar:"من غير كدب، الإيقاع ده نار"},
+    {en:"He's salty because he lost", ar:"هو متضايق عشان خسر"}
+  ],
   shadow:["No cap, this beat is lit.","I'm gonna win this battle.","He's just salty because he lost."],
   mission:["Describe your favourite rapper or song using at least 3 slang words from this lesson. Why do you like them?","مثال: Low-key, his flow is… / No cap, …"]
 },
 {
-  id:"br-03", ar:"التشبيه والمقارنة: سلاح الباتل", min:8,
-  intro:"أقوى bars بتقوم على التشبيه (like) والمقارنة (-er than، the -est). هتتعلمهم وتكتب bars بيهم.",
+  id:"br-03", level:"A2", ar:"التشبيه والمقارنة: سلاح الباتل", min:8,
+  intro:"في الباتل، عشان تكسب لازم تخلي خصمك يبان صغير. وأقوى سلاح للحكاية دي التشبيه (like) والمقارنة (-er than و the -est). هتتعلمهم، وتكتب bars بيهم بنفسك.",
   note:{title:"قارن واضرب", html:
 `<p><b>كلمة قصيرة</b> ← <span class="en">-er than / the -est</span>: <span class="en">fast → faster → the fastest</span></p>
 <p><b>كلمة طويلة</b> ← <span class="en">more … than / the most</span>: <span class="en">dangerous → more dangerous → the most dangerous</span></p>
@@ -129,20 +136,24 @@ The secret? Use simple words, but make them hit hard. A great comparison is shor
     ["This is ___ dangerous job in the world.",["the dangerousest","the most dangerous","more dangerous","most dangerous than"],1,"كلمة طويلة ← <b>the most</b> dangerous."],
     ["My life is ___ a movie.",["as","like","than","same"],1,"تشبيه مباشر ← <b>like</b> a movie."],
   ],
-  order:["I'm better than I was yesterday","My words hit like a truck","You're as fake as a filter"],
+  order:[
+    {en:"I'm better than I was yesterday", ar:"أنا أحسن من امبارح"},
+    {en:"My words hit like a truck", ar:"كلامي بيخبط زي التريلا"},
+    {en:"You're as fake as a filter", ar:"إنت مزيف زي فلتر الصور"}
+  ],
   shadow:["I'm better than I was yesterday.","My mind is sharp like a blade.","You're as fake as a filter."],
-  mission:["Write 4 battle bars against an imaginary opponent. Use at least one comparison (-er than / the best) and one simile (like / as … as). Keep it clean 😄","بعدين اتكلم بيهم بالمايك بإيقاع."]
+  mission:["Write 4 battle bars against an imaginary opponent. Use at least one comparison (-er than / the best) and one simile (like / as … as). Keep it clean!","بعدين اتكلم بيهم بالمايك بإيقاع."]
 },
 {
-  id:"br-04", ar:"الكلام السريع: إزاي الأجانب بيوصلوا الكلمات ببعض", min:8,
-  intro:"ده سبب إنك بتفهم وإنت بتقرا، بس لما حد بيتكلم بسرعة بتتوه. الأجانب بيوصلوا الكلمات ببعض (connected speech).",
+  id:"br-04", level:"A2", ar:"الكلام السريع: إزاي أصحاب اللغة بيوصلوا الكلمات ببعض", min:8,
+  intro:"بتفهم الإنجليزي وإنت بتقرا، بس لما حد بيتكلم بسرعة بتتوه؟ السبب إن أصحاب اللغة بيوصلوا الكلمات ببعض (connected speech). هنسمع اتنين رابرز بيدردشوا ورا الكواليس بعد الباتل.",
   note:{title:"اللي بيتكتب vs اللي بيتقال", html:
 `<p class="en">What are you doing? → <b>Whatcha doin'?</b></p>
 <p class="en">Let me see → <b>Lemme see</b> — Give me → <b>Gimme</b></p>
 <p class="en">I don't know → <b>I dunno</b> — kind of → <b>kinda</b> — sort of → <b>sorta</b></p>
-<p class="en">Did you eat? → <b>Didja eat?</b> / <b>Jeet?</b> 😄</p>
+<p class="en">Did you eat? → <b>Didja eat?</b> / <b>Jeet?</b></p>
 <p class="en">an apple → «a-napple» — turn it off → «tur-ni-toff»</p>
-<p>🎧 مش لازم تتكلم كده، بس لازم <b>تفهمها</b> لما تسمعها.</p>`,
+<p>مش لازم تتكلم كده، بس لازم <b>تفهمها</b> لما تسمعها.</p>`,
   ex:["Whatcha doing tonight?","Lemme think about it.","I dunno, man.","Gimme a second."]},
   words:[
     ["whatcha","what are you / what do you","Whatcha gonna do?"],
@@ -175,7 +186,10 @@ Real conversations are fast and full of these short forms. Listen to the story s
     ["\"I'm kinda busy\" means…",["I'm very busy","I'm a little busy","I'm not busy","I'm kind"],1,"<b>kinda</b> = شوية / نوعًا ما."],
     ["Which is fine in a job email?",["I dunno","Lemme know","Please let me know","Gimme info"],2,"في الرسمي: <b>Please let me know</b>."],
   ],
-  order:["Let me think about it","I don't know where he is"],
+  order:[
+    {en:"Let me think about it", ar:"سيبني أفكر فيها"},
+    {en:"I don't know where he is", ar:"معرفش هو فين"}
+  ],
   shadow:["Whatcha doing tonight?","Lemme think about it.","I dunno, I'm kinda tired."],
   mission:["Write a short text conversation (4–6 lines) between you and a friend making plans for tonight. Use at least 3 short forms.","مثال: A: Whatcha doing tonight? B: …"]
 }

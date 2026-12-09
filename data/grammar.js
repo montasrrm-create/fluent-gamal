@@ -2,8 +2,8 @@
 // Themes reuse the user's interests: hp (Hogwarts), st (Shark Tank), br (battle rap), ps (people), ai (tech), cm (daily talk).
 const GRAMMAR = [];
 GRAMMAR.push(
-{ id:"g-pres", t:"hp", lvl:"A2", en:"Present simple vs present continuous", ar:"المضارع البسيط ولا المستمر؟",
-  hook:"في Hogwarts فيه حاجات بتحصل <b>كل يوم</b> (روتين)، وحاجات بتحصل <b>دلوقتي حالًا</b> قدام عينك. كل واحدة ليها زمن.",
+{ id:"g-pres", t:"hp", lvl:"A2", level:"A2", en:"Present simple vs present continuous", ar:"المضارع البسيط ولا المستمر؟",
+  hook:"في Hogwarts، مدرسة السحر في هاري بوتر، فيه حاجات بتحصل <b>كل يوم</b> (روتين)، وحاجات بتحصل <b>دلوقتي حالًا</b> قدام عينك. كل واحدة ليها زمن.",
   rule:`<div class="formula">every day / usually / always → <i>he plays</i><br>now / look! / this week → <i>he is playing</i></div>
   <p>الأفعال اللي فيها «رأي أو إحساس» (know, like, want, think = أعتقد, believe, need) <b>مابتاخدش -ing</b> تقريبًا أبدًا.</p>`,
   ex:["Harry plays Quidditch every Saturday.","Look! Harry is flying over the lake.","I think Malfoy is jealous."],
@@ -25,7 +25,7 @@ GRAMMAR.push(
     ["Neville {needs} help with Potions.",["is needing","need","needing"],"نيفيل محتاج مساعدة في الجرعات."],
   ]},
 
-{ id:"g-past", t:"hp", lvl:"A2", en:"Past simple vs past continuous", ar:"الماضي البسيط والماضي المستمر",
+{ id:"g-past", t:"hp", lvl:"A2", level:"A2", en:"Past simple vs past continuous", ar:"الماضي البسيط والماضي المستمر",
   hook:"أي حكاية حلوة فيها <b>خلفية شغالة</b> (كان بيمشي…) وفجأة <b>حدث يقطعها</b> (لقى…). ده سر الحكي بالإنجليزي.",
   rule:`<div class="formula">was/were + <i>-ing</i> = الخلفية اللي كانت شغالة<br>past simple = الحدث اللي حصل وخلص</div>
   <p>والرابط بينهم: <b>when</b> قبل الحدث القصير، و <b>while</b> قبل الخلفية الطويلة.</p>`,
@@ -47,8 +47,8 @@ GRAMMAR.push(
     ["They {were flying} home when the car broke down.",["flew","fly","was flying"],"كانوا طايرين للبيت لما العربية عطلت."],
   ]},
 
-{ id:"g-pp", t:"st", lvl:"B1", en:"Present perfect vs past simple", ar:"Have done ولا did؟",
-  hook:"في Shark Tank أهم سؤال: «<b>بعت كام لحد دلوقتي؟</b>» ده present perfect. و«<b>بعت كام السنة اللي فاتت؟</b>» ده past simple.",
+{ id:"g-pp", t:"st", lvl:"B1", level:"B1", en:"Present perfect vs past simple", ar:"Have done ولا did؟",
+  hook:"في Shark Tank (البرنامج اللي أصحاب المشاريع بيعرضوا فيه أفكارهم على مستثمرين) أهم سؤال: «<b>بعت كام لحد دلوقتي؟</b>» ده present perfect. و«<b>بعت كام السنة اللي فاتت؟</b>» ده past simple.",
   rule:`<div class="formula">لحد دلوقتي / ever / never / already / yet → <i>have/has + V3</i><br>وقت محدد خلص (last year, in 2020, ago) → <i>V2</i></div>
   <p>لو ذكرت <b>إمتى بالظبط</b>، يبقى past simple على طول.</p>`,
   ex:["We have sold 10,000 units so far.","Last year we sold 4,000 units.","Have you ever pitched to investors?"],
@@ -69,7 +69,7 @@ GRAMMAR.push(
     ["{Has he signed} the deal yet?",["Did he signed","Has he sign","Is he signed"],"مضى على الصفقة ولا لسه؟"],
   ]},
 
-{ id:"g-since", t:"st", lvl:"B1", en:"For / since + present perfect continuous", ar:"بقالي قد إيه: for و since",
+{ id:"g-since", t:"st", lvl:"B1", level:"B1", en:"For / since + present perfect continuous", ar:"بقالي قد إيه: for و since",
   hook:"«<b>بقالي 3 سنين شغال على الفكرة دي</b>». الجملة دي بتتقال في كل pitch، وبيغلط فيها ناس كتير بالمضارع.",
   rule:`<div class="formula"><i>for</i> + مدة (for three years)<br><i>since</i> + بداية (since 2021, since March)<br>I <i>have been working</i> on it for 3 years.</div>
   <p>❌ I <b>am working</b> here since 2020 ← دي غلطة مشهورة عند العرب. الصح: <b>I have been working</b>.</p>`,
@@ -90,7 +90,7 @@ GRAMMAR.push(
     ["We {have been testing} the product since last summer.",["are testing","test","tested since"],"بنجرّب المنتج من الصيف اللي فات."],
   ]},
 
-{ id:"g-fut", t:"st", lvl:"B1", en:"will / going to / present continuous", ar:"المستقبل: will ولا going to؟",
+{ id:"g-fut", t:"st", lvl:"B1", level:"B1", en:"will / going to / present continuous", ar:"المستقبل: will ولا going to؟",
   hook:"المستثمر عايز يعرف خطتك. <b>going to</b> = خطة متقررة، و<b>will</b> = قرار لحظي أو توقع أو وعد.",
   rule:`<div class="formula">خطة / نية مسبقة → <i>I'm going to</i> expand<br>قرار دلوقتي / وعد / توقع → <i>I'll</i><br>ميعاد متفق عليه → <i>I'm meeting</i> them tomorrow</div>`,
   ex:["We're going to open a second factory next year.","OK, I'll give you 100k for 20%.","I'm meeting the bank on Monday."],
@@ -109,7 +109,7 @@ GRAMMAR.push(
     ["{Will} you invest if I lower the valuation?",["Are","Do","Going"],"هتستثمر لو نزّلت التقييم؟"],
   ]},
 
-{ id:"g-if1", t:"st", lvl:"B1", en:"First conditional (real deals)", ar:"الشرط الأول: لغة التفاوض",
+{ id:"g-if1", t:"st", lvl:"B1", level:"B1", en:"First conditional (real deals)", ar:"الشرط الأول: لغة التفاوض",
   hook:"«<b>لو اديتني 20%، هديك 200 ألف</b>». ده الشرط الأول، لغة أي صفقة حقيقية ممكن تحصل فعلًا.",
   rule:`<div class="formula">If + <i>present</i>, … <i>will</i> + verb</div>
   <p>❌ If you <b>will</b> give me… ← مافيش will بعد if. وممكن نستخدم <b>unless</b> = «إلا لو».</p>`,
@@ -129,7 +129,7 @@ GRAMMAR.push(
     ["If it {rains} tomorrow, we'll cancel the event.",["will rain","rained","rain"],"لو مطرت بكرة، هنلغي الإيفنت."],
   ]},
 
-{ id:"g-if2", t:"st", lvl:"B1", en:"Second conditional (imagine)", ar:"الشرط التاني: لو كنت Shark",
+{ id:"g-if2", t:"st", lvl:"B1", level:"B1", en:"Second conditional (imagine)", ar:"الشرط التاني: لو كنت Shark",
   hook:"«<b>لو كنت مليونير، كنت هستثمر في…</b>». تخيّل حاجة مش حقيقية دلوقتي. ودي من أمتع الأسئلة في الكلام.",
   rule:`<div class="formula">If + <i>past</i>, … <i>would</i> + verb</div>
   <p>مع كل الضمائر بنقول <b>If I were</b> (حتى I و he). و <b>If I were you, I'd…</b> = لو مكانك كنت…</p>`,
@@ -149,8 +149,8 @@ GRAMMAR.push(
     ["If it {were} cheaper, everyone would buy it.",["is","will be","be"],"لو كان أرخص كان الكل هيشتريه."],
   ]},
 
-{ id:"g-if3", t:"hp", lvl:"B2", en:"Third conditional (what if…)", ar:"الشرط التالت: لو ماكانش حصل…",
-  hook:"«<b>لو هاري ماكانش لقى الحجر، فولدمورت كان رجع</b>». كلام عن ماضي خلص وماينفعش يتغير، بس بنتخيل.",
+{ id:"g-if3", t:"hp", lvl:"B2", level:"B2", en:"Third conditional (what if…)", ar:"الشرط التالت: لو ماكانش حصل…",
+  hook:"«<b>لو كنت ذاكرت، كنت نجحت</b>». كلام عن ماضي خلص وماينفعش يتغير، بس بنتخيل لو كان حصل غير كده.",
   rule:`<div class="formula">If + <i>had + V3</i>, … <i>would have + V3</i></div>
   <p>في الكلام: <b>I'd have</b> = I would have، و <b>If I'd known</b> = If I had known.</p>`,
   ex:["If Harry hadn't found the stone, Voldemort would have returned.","If I'd known, I would have helped you."],
@@ -169,7 +169,7 @@ GRAMMAR.push(
     ["She wouldn't have been late if she {hadn't missed} the bus.",["didn't miss","wouldn't miss","hasn't missed"],"ماكانتش هتتأخر لو الأتوبيس مافاتهاش."],
   ]},
 
-{ id:"g-should", t:"hp", lvl:"B2", en:"should have / must have / can't have", ar:"كان المفروض… / أكيد… / مستحيل يكون…",
+{ id:"g-should", t:"hp", lvl:"B2", level:"B2", en:"should have / must have / can't have", ar:"كان المفروض… / أكيد… / مستحيل يكون…",
   hook:"بعد أي غلطة أو لغز في القصة: «<b>كان المفروض يقول</b>»، «<b>أكيد هو اللي عملها</b>»، «<b>مستحيل يكون هو</b>».",
   rule:`<div class="formula"><i>should have</i> + V3 = كان المفروض (ماحصلش)<br><i>must have</i> + V3 = أكيد حصل (استنتاج)<br><i>can't have</i> + V3 = مستحيل يكون حصل<br><i>might have</i> + V3 = يمكن حصل</div>
   <p>في الكلام بتتنطق: should've، must've، might've. وماتكتبهاش «should of».</p>`,
@@ -189,8 +189,8 @@ GRAMMAR.push(
     ["They lost. They {should have practised} more.",["should practised","must have practise","should have practise"],"خسروا. كان المفروض يتمرنوا أكتر."],
   ]},
 
-{ id:"g-deduce", t:"ps", lvl:"B1", en:"must / might / can't (right now)", ar:"المحقق: أكيد / يمكن / مستحيل",
-  hook:"إنت محقق 🕵️. بتبص على شخص وتستنتج من غير ما يتكلم: «<b>أكيد تعبان</b>»، «<b>يمكن متضايق</b>»، «<b>مستحيل يكون جعان</b>».",
+{ id:"g-deduce", t:"ps", lvl:"B1", level:"B1", en:"must / might / can't (right now)", ar:"المحقق: أكيد / يمكن / مستحيل",
+  hook:"إنت محقق. بتبص على شخص وتستنتج من غير ما يتكلم: «<b>أكيد تعبان</b>»، «<b>يمكن متضايق</b>»، «<b>مستحيل يكون جعان</b>».",
   rule:`<div class="formula"><i>must be</i> = أكيد (90%)<br><i>might / may / could be</i> = يمكن (50%)<br><i>can't be</i> = مستحيل (عكس must)</div>
   <p>❌ عكس must هنا مش mustn't. عكسها <b>can't</b>.</p>`,
   ex:["He's yawning. He must be tired.","She isn't answering. She might be busy.","He just ate. He can't be hungry."],
@@ -209,7 +209,7 @@ GRAMMAR.push(
     ["I'm not sure where Omar is. He {may be} at the gym.",["must is","can't be at","may being"],"مش متأكد عمر فين. يمكن في الجيم."],
   ]},
 
-{ id:"g-pass", t:"ai", lvl:"B1", en:"Passive voice", ar:"المبني للمجهول: الموديل اتدرّب",
+{ id:"g-pass", t:"ai", lvl:"B1", level:"B1", en:"Passive voice", ar:"المبني للمجهول: الموديل اتدرّب",
   hook:"في الـ docs وأخبار التكنولوجيا مش مهم <b>مين</b> عمل الحاجة، المهم <b>إيه اللي حصلها</b>: «The model <b>was trained</b> on…».",
   rule:`<div class="formula">be + <i>V3</i><br>is/are made · was/were made · has been made · will be made · can be made</div>
   <p>ولو عايز تقول مين اللي عمل: <b>by</b> … (The app was built <b>by</b> two students.)</p>`,
@@ -230,7 +230,7 @@ GRAMMAR.push(
     ["This video {was watched} ten million times.",["watched","was watching","has watched"],"الفيديو ده اتشاف 10 مليون مرة."],
   ]},
 
-{ id:"g-comp", t:"br", lvl:"A2", en:"Comparatives & superlatives", ar:"أنا أقوى منك: المقارنة",
+{ id:"g-comp", t:"br", lvl:"A2", level:"A2", en:"Comparatives & superlatives", ar:"أنا أقوى منك: المقارنة",
   hook:"الباتل راب كله مقارنات: «<b>I'm colder than</b> winter»، «<b>the best</b> in the game». المقارنة سلاح في الـ bars.",
   rule:`<div class="formula">قصيرة: cold → <i>colder than</i> → <i>the coldest</i><br>طويلة: dangerous → <i>more dangerous than</i> → <i>the most dangerous</i><br>شاذة: good → better → the best · bad → worse → the worst</div>
   <p>❌ more better ← غلط. better لوحدها.</p>`,
@@ -252,7 +252,7 @@ GRAMMAR.push(
   ]},
 );
 GRAMMAR.push(
-{ id:"g-rel", t:"ps", lvl:"B1", en:"Relative clauses: who / which / that / where", ar:"الشخص اللي… / الحاجة اللي…",
+{ id:"g-rel", t:"ps", lvl:"B1", level:"B1", en:"Relative clauses: who / which / that / where", ar:"الشخص اللي… / الحاجة اللي…",
   hook:"وإنت بتحلل الناس: «<b>الشخص اللي</b> دايمًا بيقاطعك»، «<b>المكان اللي</b> بترتاح فيه». «اللي» دي ليها 4 أشكال.",
   rule:`<div class="formula">ناس → <i>who</i> · حاجات → <i>which</i> · الاتنين → <i>that</i><br>مكان → <i>where</i> · ملكية → <i>whose</i></div>
   <p>❌ The man <b>which</b>… ← للناس بنقول who أو that.</p>`,
@@ -272,7 +272,7 @@ GRAMMAR.push(
     ["Everything {that} he said was a lie.",["what","who","where"],"كل اللي قاله كان كدب."],
   ]},
 
-{ id:"g-ger", t:"cm", lvl:"B1", en:"Gerund vs infinitive", ar:"enjoy doing ولا want to do؟",
+{ id:"g-ger", t:"cm", lvl:"B1", level:"B1", en:"Gerund vs infinitive", ar:"enjoy doing ولا want to do؟",
   hook:"«بحب <b>أتكلم</b>»، «عايز <b>أتعلم</b>»، «بطّلت <b>أدخّن</b>». في الإنجليزي كل فعل ليه ذوقه: ناس بتحب -ing، وناس بتحب to.",
   rule:`<div class="formula">enjoy, finish, avoid, mind, keep, stop, suggest → <i>-ing</i><br>want, need, decide, hope, plan, promise, refuse → <i>to + verb</i><br>بعد أي حرف جر (in, at, of, about, without) → <i>-ing</i></div>
   <p>like/love/hate ينفع معاهم الاتنين.</p>`,
@@ -294,7 +294,7 @@ GRAMMAR.push(
     ["They plan {to launch} in March.",["launching","launch","to launching"],"مخططين يطلقوا في مارس."],
   ]},
 
-{ id:"g-rep", t:"st", lvl:"B2", en:"Reported speech", ar:"هو قال إن…: الكلام المنقول",
+{ id:"g-rep", t:"st", lvl:"B1", level:"B1", en:"Reported speech", ar:"هو قال إن…: الكلام المنقول",
   hook:"بعد الحلقة بتحكي لصاحبك: «<b>الـ Shark قال إن التقييم عالي أوي</b>». لما تنقل كلام حد، الزمن بيرجع خطوة لورا.",
   rule:`<div class="formula">"I <i>am</i> out." → He said (that) he <i>was</i> out.<br>is → was · will → would · can → could · have done → had done<br>"Do you…?" → She asked <i>if</i> I…</div>
   <p><b>said</b> من غير حد، و <b>told</b> + شخص: He told <b>me</b> that…</p>`,
@@ -314,7 +314,7 @@ GRAMMAR.push(
     ["\"Call me tomorrow.\" → He told me {to call} him the next day.",["call","calling","that call"],"قالي أكلمه تاني يوم.","الأمر المنقول = told + شخص + to."],
   ]},
 
-{ id:"g-art", t:"ai", lvl:"A2", en:"Articles: a / an / the / —", ar:"a ولا the ولا ولا حاجة؟",
+{ id:"g-art", t:"ai", lvl:"A2", level:"A2", en:"Articles: a / an / the / —", ar:"a ولا the ولا ولا حاجة؟",
   hook:"أكتر حاجة بتفضح إن الكلام مترجم من العربي. القاعدة سهلة: <b>a</b> = واحد أي واحد، <b>the</b> = واحد معروف.",
   rule:`<div class="formula"><i>a</i> + صوت ساكن (a bug) · <i>an</i> + صوت متحرك (an app, an hour)<br><i>the</i> = حاجة اتكلمنا عنها أو واحدة بس (the internet)<br><i>—</i> = كلام عام بالجمع أو غير معدود (AI is…, Programmers love…)</div>`,
   ex:["I found a bug. The bug was in the login page.","AI is changing the world.","It takes an hour."],
@@ -334,7 +334,7 @@ GRAMMAR.push(
     ["She's {the} best developer on the team.",["a","an","—"],"هي أحسن مبرمجة في الفريق."],
   ]},
 
-{ id:"g-prep", t:"cm", lvl:"A2", en:"Prepositions of time & place: in / on / at", ar:"in ولا on ولا at؟",
+{ id:"g-prep", t:"cm", lvl:"A2", level:"A2", en:"Prepositions of time & place: in / on / at", ar:"in ولا on ولا at؟",
   hook:"ثلاث كلمات صغيرة بيغلط فيها الكل. احفظ <b>الهرم</b>: at للنقطة الصغيرة، on لليوم، in للحاجة الكبيرة.",
   rule:`<div class="formula">الوقت: <i>at</i> 5 pm / at night · <i>on</i> Monday / on May 3rd · <i>in</i> May / in 2025 / in the morning<br>المكان: <i>at</i> home / at work · <i>on</i> the table / on Instagram · <i>in</i> Cairo / in the room</div>`,
   ex:["See you at 5 on Friday.","I was born in 1998.","I saw it on YouTube."],
@@ -354,7 +354,7 @@ GRAMMAR.push(
     ["We met {in} 2019, in the summer.",["on","at","since"],"اتقابلنا سنة 2019، في الصيف."],
   ]},
 
-{ id:"g-q", t:"cm", lvl:"A2", en:"Making questions", ar:"إزاي تسأل سؤال صح",
+{ id:"g-q", t:"cm", lvl:"A2", level:"A2", en:"Making questions", ar:"إزاي تسأل سؤال صح",
   hook:"في العربي بنسأل بالنغمة بس: «إنت بتشتغل؟». في الإنجليزي لازم <b>مساعد</b> (do/does/did/are/have) يطلع قدام.",
   rule:`<div class="formula">(كلمة سؤال) + <i>do/does/did</i> + فاعل + فعل؟<br>Where <i>do</i> you work? · What <i>did</i> she say? · <i>Have</i> you finished?</div>
   <p>❌ Where you work? · ❌ What she said? ← المساعد ناقص.</p>`,
@@ -374,7 +374,7 @@ GRAMMAR.push(
     ["What {do you think} about AI?",["you think","are you think","does you think"],"رأيك إيه في الـ AI؟"],
   ]},
 
-{ id:"g-used", t:"ps", lvl:"B1", en:"used to / be used to / get used to", ar:"كنت زمان / متعوّد / بدأت أتعوّد",
+{ id:"g-used", t:"ps", lvl:"B1", level:"B1", en:"used to / be used to / get used to", ar:"كنت زمان / متعوّد / بدأت أتعوّد",
   hook:"تلات جمل شبه بعض ومعناهم مختلف خالص. ودول أكتر حاجة بتستخدمها وإنت بتحكي عن نفسك وإزاي اتغيرت.",
   rule:`<div class="formula"><i>used to</i> + verb = كنت زمان (ودلوقتي لأ)<br><i>be used to</i> + -ing = متعوّد<br><i>get used to</i> + -ing = بدأت أتعوّد</div>`,
   ex:["I used to be very shy.","I'm used to working at night.","You'll get used to speaking English."],
@@ -393,7 +393,7 @@ GRAMMAR.push(
     ["People {used to} write letters.",["were used to","are used to","use to"],"الناس زمان كانت بتكتب جوابات."],
   ]},
 
-{ id:"g-phr", t:"hp", lvl:"B1", en:"Phrasal verbs (Hogwarts edition)", ar:"phrasal verbs من قصص هوجورتس",
+{ id:"g-phr", t:"hp", lvl:"B1", level:"B1", en:"Phrasal verbs (Hogwarts edition)", ar:"phrasal verbs من قصص هوجورتس",
   hook:"فعل + حرف صغير = معنى جديد خالص. <b>give</b> = يدي، بس <b>give up</b> = يستسلم. هما سر إن كلامك يبقى natural.",
   rule:`<div class="formula">find <i>out</i> = يكتشف · give <i>up</i> = يستسلم · stand up <i>for</i> = يدافع عن<br>look <i>forward to</i> = مستني بحماس · run <i>out of</i> = يخلص منه · turn <i>out</i> = يطلع في الآخر<br>look <i>up to</i> = يقتدي بـ · put <i>off</i> = يأجل · get <i>over</i> = يتخطى · come <i>up with</i> = يطلع بفكرة</div>`,
   ex:["Neville never gave up.","It turned out that Snape was protecting Harry.","Fred and George came up with a crazy plan."],
@@ -414,7 +414,7 @@ GRAMMAR.push(
     ["Professor McGonagall {told off} the twins.",["told up","told on","told over"],"ماكجونجال زعقت للتوأم."],
   ]},
 
-{ id:"g-quant", t:"st", lvl:"A2", en:"much / many / a few / a little", ar:"كتير وقليل: much ولا many؟",
+{ id:"g-quant", t:"st", lvl:"A2", level:"A2", en:"much / many / a few / a little", ar:"كتير وقليل: much ولا many؟",
   hook:"الفلوس والوقت مابيتعدّوش (<b>much</b>)، والعملا والدولارات بيتعدّوا (<b>many</b>). الفرق ده بيبان في أي كلام بيزنس.",
   rule:`<div class="formula">معدود: <i>many</i> customers · <i>a few</i> ideas · <i>how many</i><br>غير معدود: <i>much</i> money/time · <i>a little</i> experience · <i>how much</i><br>الاتنين: a lot of · some · any</div>
   <p>money, time, information, advice, experience, feedback ← غير معدودة.</p>`,
@@ -434,7 +434,7 @@ GRAMMAR.push(
     ["Can I have {some} information about the product?",["an","many","a few"],"ممكن معلومات عن المنتج؟"],
   ]},
 
-{ id:"g-link", t:"ps", lvl:"B2", en:"although / despite / however / even though", ar:"رغم إن… / ومع ذلك",
+{ id:"g-link", t:"ps", lvl:"B2", level:"B2", en:"although / despite / however / even though", ar:"رغم إن… / ومع ذلك",
   hook:"التحليل الحلو فيه تناقض: «<b>رغم إنه</b> ناجح، <b>إلا إنه</b> مش مبسوط». الكلمات دي بتخلي كلامك يبان ناضج.",
   rule:`<div class="formula"><i>although / even though</i> + جملة كاملة (فاعل + فعل)<br><i>despite / in spite of</i> + اسم أو -ing<br>جملة. <i>However,</i> جملة تانية.</div>
   <p>❌ Despite he was rich ← غلط. ✔ Despite <b>being</b> rich / Although he was rich.</p>`,
@@ -454,8 +454,8 @@ GRAMMAR.push(
     ["{Despite} not having a degree, she became a senior developer.",["Although","Even though","However"],"رغم إنها مامعاهاش شهادة، بقت senior developer."],
   ]},
 
-{ id:"g-wish", t:"hp", lvl:"B2", en:"wish / if only", ar:"يا ريت: wish و if only",
-  hook:"قدام مرآة إيريسيد كل واحد بيشوف أمنيته. <b>I wish</b> = «يا ريت»، والزمن بيرجع خطوة لورا عشان الأمنية مش حقيقية.",
+{ id:"g-wish", t:"hp", lvl:"B2", level:"B2", en:"wish / if only", ar:"يا ريت: wish و if only",
+  hook:"في هاري بوتر فيه مراية سحرية (Mirror of Erised)، أي حد يبص فيها يشوف أكتر حاجة نفسه فيها. <b>I wish</b> = «يا ريت»، والزمن بيرجع خطوة لورا عشان الأمنية مش حقيقية.",
   rule:`<div class="formula">أمنية عن دلوقتي → I wish I <i>had</i> / <i>were</i> / <i>could</i><br>ندم على الماضي → I wish I <i>had done</i><br>متضايق من حد → I wish you <i>would</i> stop…</div>`,
   ex:["I wish I could do magic.","Harry wished his parents were alive.","I wish I had studied harder."],
   items:[
@@ -473,7 +473,7 @@ GRAMMAR.push(
     ["Do you ever wish you {were} someone else?",["are","will be","be"],"عمرك اتمنيت تكون حد تاني؟"],
   ]},
 
-{ id:"g-too", t:"br", lvl:"B1", en:"too / enough / so / such", ar:"أوي / كفاية / so و such",
+{ id:"g-too", t:"br", lvl:"B1", level:"B1", en:"too / enough / so / such", ar:"أوي / كفاية / so و such",
   hook:"التحفيل في الباتل: «إنت <b>too slow</b>»، «مش <b>good enough</b>»، «<b>such a</b> weak verse». الكلمات دي بتدي punch.",
   rule:`<div class="formula"><i>too</i> + صفة = زيادة عن اللزوم (too slow)<br>صفة + <i>enough</i> (good enough) · <i>enough</i> + اسم (enough time)<br><i>so</i> + صفة (so weak) · <i>such a</i> + صفة + اسم (such a weak verse)</div>`,
   ex:["You're too slow for this beat.","Your bars aren't good enough.","That was such a weak verse!"],

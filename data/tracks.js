@@ -1,7 +1,7 @@
 // Tracks + recommended order. Each data/<track>.js pushes lessons into LESSONS.
 const TRACKS = [
-  {id:"hp", emoji:"🪄", name:"عالم هاري بوتر", color:"#c0392b", desc:"phrasal verbs والأزمنة من قصص Hogwarts"},
-  {id:"st", emoji:"💼", name:"Shark Tank والبيزنس", color:"#16a085", desc:"تعرض فكرة، تتفاوض، وتتكلم أرقام وفلوس"},
+  {id:"hp", emoji:"🪄", name:"عالم هاري بوتر", color:"#c0392b", desc:"حكايات من مدرسة السحر في هاري بوتر: phrasal verbs والأزمنة"},
+  {id:"st", emoji:"💼", name:"Shark Tank والبيزنس", color:"#16a085", desc:"برنامج المستثمرين الشهير: تعرض فكرة، وتتفاوض، وتتكلم أرقام وفلوس"},
   {id:"br", emoji:"🎤", name:"الباتل راب", color:"#e67e22", desc:"نطق وقوافي وكلام الشارع، وتكتب bars بنفسك"},
   {id:"ps", emoji:"🧠", name:"تحليل الشخصيات والعلاقات", color:"#8e44ad", desc:"تحلل الناس والعلاقات والمحتوى بالإنجليزي"},
   {id:"ai", emoji:"🤖", name:"الـ AI والبرمجة", color:"#2980b9", desc:"تقرا docs وتتكلم تكنولوجيا"},

@@ -2,8 +2,8 @@
 // quiz item with correct index -1 = "what would YOU do?" (no wrong answer; the 4th field reveals what happened).
 LESSONS.push(
 {
-  id:"hp-05", lvl:"B2", ar:"لغز العصاية المسروقة 🕵️", min:10, drill:"g-should",
-  intro:"إنت المحقق. اقرا الأدلة كويس، وفي الآخر هتقول مين الحرامي، وإزاي عرفت.",
+  id:"hp-05", level:"B2", lvl:"B2", ar:"لغز العصاية المسروقة", min:10, drill:"g-should",
+  intro:"إنت المحقق النهارده! في Hogwarts، مدرسة السحر بتاعة هاري بوتر، عصاية <b>Professor Flitwick</b> اختفت من مكتبه، والعصاية للساحر زي الموبايل لينا، مايقدرش يستغنى عنها. عندنا 3 مشتبه فيهم: <b>Peeves</b> شبح شقي بيحب الفوضى، و<b>Draco Malfoy</b> طالب متكبر زعلان من درجته، وطالب جديد محدش يعرفه. وبيساعدوك في التحقيق هاري وصحابه: <b>Hermione</b> و<b>Ron</b> و<b>Neville</b>. اقرا الأدلة كويس، وفي الآخر قول مين الحرامي وعرفت إزاي.",
   words:[
     ["suspect","مشتبه فيه","There are three suspects."],
     ["evidence","دليل / أدلة","We don't have enough evidence."],
@@ -25,7 +25,7 @@ The third suspect was a new student called Tom Brix. Nobody knew him well. Hermi
 
 "He must have come from the greenhouses straight to the office," said Hermione. "That's not [evidence|evidence] enough," said Ron. "Lots of people go to the greenhouses."
 
-Then Neville gasped. "Wait — the greenhouses were locked on Friday. Only one person asked Professor Sprout for the key…"
+Then Neville gasped. "Wait — the greenhouses were locked on Friday. Only one person asked Professor Sprout, the plant teacher, for the key…"
 
 Everyone turned to Tom. He looked [guilty]. "OK, OK!" he said. "I only wanted to borrow it. I should have asked." He wasn't a bad person — just a very silly one. Nobody [accused|accuse (someone of)] Malfoy again… at least, not that week.`},
   note:{title:"المحقق بيتكلم عن الماضي", html:
@@ -45,15 +45,19 @@ Everyone turned to Tom. He looked [guilty]. "OK, OK!" he said. "I only wanted to
     ["Why can't Peeves be the thief?",["He loves Flitwick","He can't hold objects for long","He was at breakfast","He has no motive"],1,"Peeves بيوقّع الحاجات بعد ثواني، يبقى <b class='en'>he can't have carried it</b>."],
     ["\"He must have come from the greenhouses.\" How sure is Hermione?",["Not sure at all","50%","Almost 100%","She's joking"],2,"<b class='en'>must have</b> = استنتاج قوي جدًا من دليل."],
     ["Which sentence means 'it was a mistake not to ask'?",["I must have asked.","I should have asked.","I can't have asked.","I might have asked."],1,"<b class='en'>should have</b> = كان المفروض أعمل كده وماعملتش."],
-    ["You're the detective. What would YOU do with Tom?",["Report him to Dumbledore","Give him a second chance","Make him apologise to Flitwick in public","Ask for more evidence first"],-1,"في القصة، Flitwick سامحه بس خلاه ينضّف الفصل أسبوع 😄. فكّر تقول رأيك بالإنجليزي: <span class='en'>I would… because…</span>"],
+    ["You're the detective. What would YOU do with Tom?",["Report him to the headmaster","Give him a second chance","Make him apologise to Flitwick in public","Ask for more evidence first"],-1,"في القصة، Flitwick سامحه، بس خلاه ينضّف الفصل أسبوع. جرّب تقول رأيك بالإنجليزي: <span class='en'>I would… because…</span>"],
   ],
-  order:["He must have taken the wand","She can't have done it","I should have asked first"],
+  order:[
+    {en:"He must have taken the wand", ar:"أكيد هو اللي خد العصاية"},
+    {en:"She can't have done it", ar:"مستحيل تكون هي اللي عملتها"},
+    {en:"I should have asked first", ar:"كان المفروض أستأذن الأول"}
+  ],
   shadow:["He must have come from the greenhouses.","She can't have done it. She has an alibi.","I should have asked first."],
   mission:["Tell a short mystery from your own life (something got lost or broken). Who did it? Use must have / can't have / should have.","احكي موقف حصلك: حاجة ضاعت أو اتكسرت، ومين عملها؟ استخدم must have / can't have / should have."],
 },
 {
-  id:"hp-06", lvl:"B1+", ar:"قبعة التصنيف: إنت من أنهي بيت؟ 🎩", min:9, drill:"g-rel",
-  intro:"صفات شخصية مستوى أعلى، وفي الآخر القبعة هتختار بيتك على حسب إجاباتك.",
+  id:"hp-06", level:"B1", lvl:"B1+", ar:"قبعة التصنيف: إنت من أنهي بيت؟", min:9, drill:"g-rel",
+  intro:"أول ما أي طالب جديد يوصل Hogwarts، بيقعد على كرسي ويلبس <b>قبعة التصنيف</b> (Sorting Hat): قبعة سحرية بتتكلم، بتقرا شخصيتك وتختارلك واحد من 4 «بيوت» (زي الفرق في المدرسة): <b>Gryffindor</b> للشجعان، و<b>Hufflepuff</b> للأوفيا، و<b>Ravenclaw</b> للفضوليين اللي بيحبوا يفهموا، و<b>Slytherin</b> للطموحين اللي بيعرفوا يلفّوا. النهارده القبعة على راسك إنت، ومعاها هتتعلم صفات شخصية مستوى أعلى.",
   words:[
     ["ambitious","طموح (عايز يوصل لفوق)","Slytherins are very ambitious."],
     ["loyal","وفي / مخلص","Hufflepuffs are loyal to their friends."],
@@ -94,16 +98,20 @@ The hat goes quiet for a moment. "You are also [loyal]. You don't leave your fri
   quiz:[
     ["What's the difference between 'brave' and 'reckless'?",["No difference","Reckless = brave without thinking","Brave = afraid of everything","Reckless = very humble"],1,"<b class='en'>reckless</b> = شجاعة من غير تفكير، وده خطر."],
     ["'Cunning' is…",["always positive","always negative","smart in a tricky way","the same as honest"],2,"<b class='en'>cunning</b> = ذكي بطريقة فيها لف ومكر. ممكن تبقى مدح أو ذم حسب السياق."],
-    ["The hat asks: what do you want MORE?",["To win 🐍","To understand 🦅","To protect my people 🦡","To prove I'm brave 🦁"],-1,"مافيش إجابة غلط! 🐍 لو to win: <span class='en'>I'm ambitious.</span> 🦅 to understand: <span class='en'>I'm curious.</span> 🦡 protect: <span class='en'>I'm loyal.</span> 🦁 brave: <span class='en'>I'm brave.</span>"],
+    ["The hat asks: what do you want MORE?",["To win","To understand","To protect my people","To prove I'm brave"],-1,"مافيش إجابة غلط! to win يعني Slytherin: <span class='en'>I'm ambitious.</span> to understand يعني Ravenclaw: <span class='en'>I'm curious.</span> protect يعني Hufflepuff: <span class='en'>I'm loyal.</span> brave يعني Gryffindor: <span class='en'>I'm brave.</span>"],
     ["\"He's the kind of person ___ never apologises.\"",["which","who","where","whose"],1,"للناس: <b class='en'>who</b>."],
   ],
-  order:["She is someone who never gives up","I'm the kind of person who asks why","Brave people think before they act"],
+  order:[
+    {en:"She is someone who never gives up", ar:"هي واحدة عمرها ما بتستسلم"},
+    {en:"I'm the kind of person who asks why", ar:"أنا من النوع اللي بيسأل «ليه؟»"},
+    {en:"Brave people think before they act", ar:"الشجعان بيفكروا قبل ما يتصرفوا"}
+  ],
   shadow:["I'm the kind of person who needs to understand why.","Ambition is only a problem when it makes you arrogant.","Brave is good. Reckless is dangerous."],
   mission:["Which Hogwarts house are you, honestly? Describe yourself with 3 adjectives from this lesson and give one real example for each.","إنت من أنهي بيت بصراحة؟ وصف نفسك بـ 3 صفات من الدرس، ومع كل صفة موقف حقيقي."],
 },
 {
-  id:"st-05", lvl:"B2", ar:"التفاوض المتقدم: counteroffer و royalty 🦈", min:10, drill:"g-if2",
-  intro:"هنا الكلام اللي الـ Sharks بيقولوه لما الموضوع يسخن: عروض مضادة، و royalties، وإمتى تقوم تمشي.",
+  id:"st-05", level:"B2", lvl:"B2", ar:"التفاوض المتقدم: counteroffer و royalty", min:10, drill:"g-if2",
+  intro:"في Shark Tank، صاحب المشروع بيطلب فلوس من المستثمرين (الـ Sharks) مقابل نسبة من شركته. ولما أكتر من Shark يعجبه المشروع، التفاوض بيسخن. هنا هتتعلم كلام المرحلة دي: العرض المضاد (counteroffer)، والـ royalty (إن المستثمر ياخد مبلغ ثابت على كل قطعة بتتباع)، وإمتى تقوم وتمشي.",
   words:[
     ["counteroffer","عرض مضاد","She made a counteroffer of 15%."],
     ["royalty","نسبة على كل قطعة بتتباع","I want a $2 royalty on every unit."],
@@ -149,13 +157,17 @@ Laila looked at the second Shark. A royalty would hurt her cash flow, but she ke
     ["\"If you came down to 18%, I'd take it.\" Is the founder sure the Shark will agree?",["Yes, 100%","No — it's a polite suggestion","It's about the past","It's an order"],1,"الشرط التاني بيخلي العرض «اقتراح» مش أمر."],
     ["You're Laila. Which deal do you take?",["Shark 1: $150k for 25%","Shark 2: $150k for 10% + $3 royalty","No deal — walk away","Counter again: 12% + $1 royalty"],-1,"Laila اختارت الـ royalty عشان تحافظ على حصتها. قول اختيارك: <span class='en'>I'd take… because…</span>"],
   ],
-  order:["Would you do it for fifteen percent","If you came down I'd take it","That is a deal-breaker for me"],
+  order:[
+    {en:"Would you do it for fifteen percent", ar:"توافق تعملها بخمستاشر في المية؟"},
+    {en:"If you came down I'd take it", ar:"لو نزلت شوية، كنت هوافق"},
+    {en:"That is a deal-breaker for me", ar:"دي حاجة تبوّظ الصفقة بالنسبة لي"}
+  ],
   shadow:["Would you do it for fifteen percent?","If you came down to eighteen percent, I'd take your deal right now.","I'm ready to walk away."],
   mission:["You're on Shark Tank. A Shark offers $100k for 30% of your company. Make a polite counteroffer using 'Would you…?' and a second conditional.","إنت في Shark Tank وجالك عرض 100 ألف مقابل 30%. اعمل counteroffer مؤدب بـ Would you…? وجملة شرط تاني."],
 },
 {
-  id:"st-06", lvl:"B2", ar:"ليه قالوا «I'm out»؟ الـ red flags 🚩", min:10, drill:"g-rep",
-  intro:"هتسمع الأسباب الحقيقية اللي بتخلي المستثمر يرفض، وبعدين تحكيها بالـ reported speech.",
+  id:"st-06", level:"B2", lvl:"B2", ar:"ليه قالوا «I'm out»؟ الـ red flags", min:10, drill:"g-rep",
+  intro:"مش كل pitch في Shark Tank بيخلص بصفقة. هنا <b>كريم</b> عرض شركة جرابات موبايل قدام 5 Sharks، وكل واحد فيهم قال «I'm out» لسبب مختلف. هتعرف الأسباب الحقيقية اللي بتخلي المستثمر يرفض، وبعدين تحكي اللي اتقال بالـ reported speech.",
   words:[
     ["overvalued","متقيّم بأكتر من حقه","The company is overvalued."],
     ["saturated market","سوق مليان منافسين","Phone cases are a saturated market."],
@@ -197,13 +209,17 @@ The last Shark was kind. He said Karim was a great salesman but had a [cash flow
     ["Why was the customer acquisition cost a disaster?",["It was $0","It was higher than the price","It was a patent","The market was empty"],1,"بيصرف 40 عشان يبيع حاجة بـ 25. كل بيعة = خسارة."],
     ["You're a Shark. Would you invest in Karim if he fixed ONE thing first?",["Lower the valuation","Get a patent","Lower the acquisition cost","No — I'd never invest"],-1,"معظم الـ Sharks كانوا شايفين إن تكلفة جذب العميل هي المشكلة الأكبر. قول رأيك: <span class='en'>I'd invest if he…</span>"],
   ],
-  order:["She said the company was overvalued","He asked if he had a patent","Come back when you know your numbers"],
+  order:[
+    {en:"She said the company was overvalued", ar:"قالت إن الشركة متقيّمة بأكتر من حقها"},
+    {en:"He asked if he had a patent", ar:"سأله إذا كان عنده براءة اختراع"},
+    {en:"Come back when you know your numbers", ar:"ارجع لما تكون فاهم أرقامك كويس"}
+  ],
   shadow:["She said the company was overvalued.","He asked if Karim had a patent.","Your customer acquisition cost is higher than your price."],
   mission:["Retell Karim's pitch to a friend using reported speech. What did each Shark say?","احكي لصاحبك pitch كريم بالـ reported speech: كل Shark قال إيه؟"],
 },
 {
-  id:"br-05", lvl:"B1+", ar:"الـ Punchline: كلمة واحدة بمعنيين 🎤", min:9, drill:"g-comp",
-  intro:"إزاي الرابرز بيلعبوا بالكلمات: كلمات بتتنطق زي بعض، وكلمة ليها معنيين، وتشبيهات بتضرب.",
+  id:"br-05", level:"B1", lvl:"B1+", ar:"الـ Punchline: كلمة واحدة بمعنيين", min:9, drill:"g-comp",
+  intro:"الـ punchline هو السطر الأخير اللي بيخلي جمهور الباتل يصرخ، زي آخر جملة في النكتة. هتعرف إزاي الرابرز بيلعبوا بالكلمات: كلمتين نطقهم واحد، وكلمة ليها معنيين، وتشبيهات بتضرب.",
   words:[
     ["punchline","الجملة اللي بتضرب في الآخر","The punchline made the crowd scream."],
     ["wordplay","لعب بالكلمات","His wordplay is next level."],
@@ -241,15 +257,19 @@ But even great [bars] die without [flow]. If the rhythm is wrong, the punchline 
     ["\"I'm the storm in your sunny day.\" This is a…",["simile","metaphor","homophone","question"],1,"مافيهاش like ولا as، يبقى <b class='en'>metaphor</b>."],
     ["Which pair are homophones?",["cold / hot","right / write","fast / quick","bar / beat"],1,"<b class='en'>right</b> و <b class='en'>write</b> نفس النطق."],
     ["Why does a punchline usually come at the END of the line?",["Because rappers are lazy","So the surprise hits last","It's a grammar rule","Because of the beat only"],1,"الـ setup الأول وبعدين المفاجأة، زي النكتة بالظبط."],
-    ["Pick the line YOU like most:",["I'm colder than December.","Your bars are behind bars.","I'm the winter in your summer.","You need a brake — I'm the break you'll never get."],-1,"كلهم شغالين! التاني wordplay على كلمة bars (سطور / سجن). جرّب تكتب واحدة زيهم في المهمة 🎤"],
+    ["Pick the line YOU like most:",["I'm colder than December.","Your bars are behind bars.","I'm the winter in your summer.","You need a brake — I'm the break you'll never get."],-1,"كلهم شغالين! التاني wordplay على كلمة bars (سطور / سجن). جرّب تكتب واحدة زيهم في المهمة."],
   ],
-  order:["I'm colder than the winter","Your career is shorter than your bars","I'm as sharp as a knife"],
+  order:[
+    {en:"I'm colder than the winter", ar:"أنا أبرد من الشتا"},
+    {en:"Your career is shorter than your bars", ar:"مشوارك أقصر من سطورك"},
+    {en:"I'm as sharp as a knife", ar:"أنا حاد زي السكينة"}
+  ],
   shadow:["I'm colder than December.","Your bars belong behind bars.","A late punchline is like a late joke."],
   mission:["Write 4 bars about yourself: one comparative (than), one superlative (the most…), one simile (like/as) and one wordplay.","اكتب 4 bars عن نفسك: مقارنة (than)، وأفضلية (the most)، وتشبيه (like/as)، ولعب بالكلمات."],
 },
 {
-  id:"br-06", lvl:"B2", ar:"الرد الساحق: idioms للتحفيل بشياكة 🔥", min:9, drill:"g-too",
-  intro:"تعبيرات بيستخدمها الأجانب في الـ trash talk والرد، من غير شتايم.",
+  id:"br-06", level:"B2", lvl:"B2", ar:"الرد الساحق: idioms للتحفيل بشياكة", min:9, drill:"g-too",
+  intro:"قبل الباتل وأثناءه، الرابرز بيحفّلوا على بعض بكلام اسمه <b>trash talk</b>. هنا هتتعلم تعبيراته، وإزاي ترد بشياكة من غير شتايم. الحكاية عن <b>Ziko</b>: رابر كان ملك الساحة، ومستواه وقع، ورجع يواجه رابر صغير مغرور.",
   words:[
     ["all bark and no bite","كلام كتير ومافيش فعل","He's all bark and no bite."],
     ["out of your league","أعلى من مستواك","This battle is out of your league."],
@@ -292,15 +312,19 @@ Venom tried to [hold his own|hold your own], but his second round was too slow a
     ["\"It was ___ a strong round.\"",["so","such","too","enough"],1,"<b class='en'>such a</b> + صفة + اسم."],
     ["If someone talks trash to you, what's YOUR style?",["Stay calm and smile like Ziko","Hit back harder","Ignore them completely","Make a joke"],-1,"Ziko كسب بالهدوء. قول ستايلك: <span class='en'>I usually… because…</span>"],
   ],
-  order:["You are all bark and no bite","This stage is out of your league","You talk so much but say nothing"],
+  order:[
+    {en:"You are all bark and no bite", ar:"إنت كلام كتير ومفيش فعل"},
+    {en:"This stage is out of your league", ar:"المسرح ده أعلى من مستواك"},
+    {en:"You talk so much but say nothing", ar:"بتتكلم كتير أوي بس مابتقولش حاجة"}
+  ],
   shadow:["You're all bark and no bite.","You've got enough followers, but not enough bars.","It wasn't just a win. It was a comeback."],
   mission:["Write a polite but sharp comeback (4–6 lines) to someone who says your English is bad. Use too, enough, so and such.","اكتب رد قوي بس محترم (4–6 سطور) على حد قالك إنجليزيتك وحشة. استخدم too و enough و so و such."],
 },
 );
 LESSONS.push(
 {
-  id:"ps-05", lvl:"B2", ar:"Toxic ولا healthy؟ علامات الخطر في العلاقات 🚩", min:10, drill:"g-link",
-  intro:"الكلام اللي بيتقال في أي فيديو أو بودكاست عن العلاقات، وإزاي تحلل موقف بجملة فيها «رغم إن».",
+  id:"ps-05", level:"B2", lvl:"B2", ar:"Toxic ولا healthy؟ علامات الخطر في العلاقات", min:10, drill:"g-link",
+  intro:"<b>نور</b> وصلها 3 رسايل من الشخص اللي بتحبه، ومش عارفة هي اللي بتتخيل ولا فيه حاجة غلط فعلًا. هنا الكلام اللي بيتقال في أي فيديو أو بودكاست عن العلاقات، وإزاي تحلّل موقف بجملة فيها «رغم إن».",
   words:[
     ["gaslighting","إنه يخليك تشك في عقلك وذاكرتك","Saying 'that never happened' again and again is gaslighting."],
     ["boundaries","حدود شخصية","Healthy people respect your boundaries."],
@@ -316,7 +340,7 @@ LESSONS.push(
 
 Message one, from Adam: "You're so sensitive. I never said that. You always imagine things." Her friend frowned. "If he keeps saying things never happened, that's [gaslighting]. It makes you doubt your own memory."
 
-Message two: "Fine. Do whatever you want. I don't care 🙂". "That's [passive-aggressive|passive-aggressive]," her friend said. "He's angry, but he won't say it directly."
+Message two: "Fine. Do whatever you want. I don't care :)". "That's [passive-aggressive|passive-aggressive]," her friend said. "He's angry, but he won't say it directly."
 
 Message three: "Why didn't you answer in 5 minutes? Who were you with?" "That one is a [red flag|red flag / green flag]. Checking your phone and controlling your time — that's not love, that's control."
 
@@ -334,7 +358,7 @@ Nour looked at her phone for a long time. Then she wrote one sentence: "I need s
     ["She always encourages me. She's very ___.","supportive"],
     ["He says I imagine things that really happened. That's ___.","gaslighting"],
     ["Healthy people respect your ___.","boundaries"],
-    ["'Fine. Whatever 🙂' sounds so ___.","passive-aggressive"],
+    ["'Fine. Whatever.' sounds so ___.","passive-aggressive"],
     ["He's charming, but he uses people. He's ___.","manipulative"],
   ],
   quiz:[
@@ -343,13 +367,17 @@ Nour looked at her phone for a long time. Then she wrote one sentence: "I need s
     ["\"Walking on eggshells\" means…",["you feel relaxed","you're afraid to upset someone","you're cooking","you're angry"],1,"دايمًا خايف أي كلمة تزعّل الشخص التاني."],
     ["If you were Nour's friend, what would you advise?",["Talk to him directly","Take some time apart","End it","Give him one more chance"],-1,"مافيش إجابة واحدة صح في العلاقات. قول نصيحتك: <span class='en'>If I were you, I'd…</span>"],
   ],
-  order:["Healthy people respect your boundaries","Although he is sweet I feel unsafe","Don't take your friends for granted"],
+  order:[
+    {en:"Healthy people respect your boundaries", ar:"الناس الأسوياء بيحترموا حدودك"},
+    {en:"Although he is sweet I feel unsafe", ar:"رغم إنه لطيف، مش حاسة بالأمان"},
+    {en:"Don't take your friends for granted", ar:"ماتعتبرش وجود صحابك حاجة مضمونة"}
+  ],
   shadow:["Healthy people respect your boundaries.","Although he's sweet sometimes, I feel like I'm walking on eggshells.","That's not love. That's control."],
   mission:["Describe a red flag and a green flag you've seen in a friendship or at work. Use although, despite and however.","اوصف red flag و green flag شفتهم في صحوبية أو شغل. استخدم although و despite و however."],
 },
 {
-  id:"ps-06", lvl:"B1+", ar:"ليه الفيديو ده عمل viral؟ 📈", min:9, drill:"g-pass",
-  intro:"حلّل المحتوى زي صناع المحتوى المحترفين: الـ hook والـ retention والـ algorithm.",
+  id:"ps-06", level:"B1", lvl:"B1+", ar:"ليه الفيديو ده عمل viral؟", min:9, drill:"g-pass",
+  intro:"فيديو طوله 28 ثانية، اتصور في أوضة نوم بإضاءة وحشة، واتشاف 12 مليون مرة في 3 أيام. ليه؟ هنحلّله زي صناع المحتوى المحترفين: الـ hook والـ retention والـ algorithm.",
   words:[
     ["hook","أول ثواني بتشدّك","The hook is the first three seconds."],
     ["retention","قد إيه الناس بتكمّل الفيديو","Good retention means people watch till the end."],
@@ -390,13 +418,17 @@ Finally, it felt [authentic]. It wasn't filmed in a studio. It was filmed in a b
     ["Why did the controversial caption help?",["It was funny","It made people argue in the comments","It was short","It was in a studio"],1,"الجدل = كومنتات = engagement = الـ algorithm يزق الفيديو."],
     ["If YOU started a channel tomorrow, what would your niche be?",["AI & tech explained simply","Shark Tank-style business breakdowns","Battle rap reactions","Personality & relationships analysis"],-1,"كلهم niches حقيقية. قول ليه: <span class='en'>My niche would be… because…</span>"],
   ],
-  order:["The video was watched millions of times","Hooks are designed to create curiosity","People love authentic creators"],
+  order:[
+    {en:"The video was watched millions of times", ar:"الفيديو اتشاف ملايين المرات"},
+    {en:"Hooks are designed to create curiosity", ar:"الـ hooks معمولة عشان تخليك فضولي"},
+    {en:"People love authentic creators", ar:"الناس بتحب صناع المحتوى الحقيقيين"}
+  ],
   shadow:["The video was watched twelve million times.","Relatable videos are shared because people want to say 'this is so us'.","Hooks are designed to create a question in your head."],
   mission:["Pick a viral video you remember. Explain why it went viral using at least 4 words from this lesson and 2 passive sentences.","اختار فيديو viral فاكره، واشرح ليه انتشر بـ 4 كلمات من الدرس على الأقل وجملتين مبني للمجهول."],
 },
 {
-  id:"ai-05", lvl:"B1+", ar:"الـ Prompting زي المحترفين 🤖", min:9, drill:"g-ger",
-  intro:"الكلام اللي بتقراه في أي مقال عن الـ AI، وإزاي تكتب prompt محترم بالإنجليزي.",
+  id:"ai-05", level:"B1", lvl:"B1+", ar:"الـ Prompting زي المحترفين", min:9, drill:"g-ger",
+  intro:"الـ prompt هو الطلب اللي بتكتبه لأي AI. <b>سامي</b> كتب طلب من كلمتين وجاله رد ملوش لازمة، وصاحبته <b>منى</b> وريته الفرق. هنا الكلام اللي بتقراه في أي مقال عن الـ AI، وإزاي تكتب prompt محترم بالإنجليزي.",
   words:[
     ["prompt","التعليمات اللي بتكتبها للـ AI","Write a clear prompt."],
     ["context","الخلفية / المعلومات اللي حوالين الطلب","Give the model more context."],
@@ -439,13 +471,17 @@ Sami tried one more thing: a strange [edge case|edge case] — a coffee shop tha
     ["'Hallucinate' in AI means…",["it sees images","it invents false information confidently","it sleeps","it repeats the prompt"],1,"بيألّف معلومة غلط وبثقة. عشان كده بنطلب منه يقول «مش عارف»."],
     ["Which AI project would YOU build first?",["An English tutor that knows my interests","A bot that analyses Shark Tank pitches","A rap-lyrics rhyme helper","A personality analyser for chats"],-1,"كلهم ينفعوا مشاريع حقيقية. قول: <span class='en'>I'd build… because…</span>"],
   ],
-  order:["Avoid using technical words","Ask it to explain step by step","Give the model more context"],
+  order:[
+    {en:"Avoid using technical words", ar:"ابعد عن الكلمات التقنية"},
+    {en:"Ask it to explain step by step", ar:"اطلب منه يشرح خطوة بخطوة"},
+    {en:"Give the model more context", ar:"ادّي الموديل تفاصيل أكتر عن طلبك"}
+  ],
   shadow:["Give the model the role, the task, the audience and the format.","Avoid using technical words.","Your first prompt is rarely your best one."],
   mission:["Write a professional English prompt for an AI that teaches you English through your interests. Include role, task, audience, format and 2 rules (avoid…, keep…).","اكتب prompt احترافي بالإنجليزي لـ AI يعلّمك إنجليزي من اهتماماتك: الدور والمهمة والجمهور والشكل، وقاعدتين (avoid…، keep…)."],
 },
 {
-  id:"ai-06", lvl:"B2", ar:"قصة bug: الساعة 3 الفجر 🐛", min:10, drill:"g-past",
-  intro:"إزاي المبرمجين بيحكوا عن مشكلة حصلت (postmortem) بالإنجليزي، بأزمنة الماضي.",
+  id:"ai-06", level:"B2", lvl:"B2", ar:"قصة bug: الساعة 3 الفجر", min:10, drill:"g-past",
+  intro:"الساعة 3 الفجر، وصفحة الدفع في الموقع واقعة، والعملا مش عارفين يدفعوا. بعد أي مشكلة زي دي، المبرمجين بيكتبوا تقرير اسمه <b>postmortem</b>: إيه اللي حصل وليه. هتتعلم تحكيه بالإنجليزي بأزمنة الماضي.",
   words:[
     ["reproduce","تكرر الـ bug بنفسك","I can't reproduce the bug."],
     ["root cause","السبب الحقيقي","We finally found the root cause."],
@@ -486,13 +522,17 @@ They added a quick [workaround] that day, and the next week they [refactored|ref
     ["A workaround is…",["the final perfect fix","a temporary solution","a new feature","a type of test"],1,"حل مؤقت لحد ما الحل الحقيقي يجهز."],
     ["It's 3 a.m. and payments are failing. What do YOU do first?",["Roll back immediately","Find the root cause first","Wake up the whole team","Post a message to customers"],-1,"معظم الفرق بتعمل roll back الأول عشان توقف الخسارة، وبعدين تدوّر على السبب."],
   ],
-  order:["We rolled back the release","Somebody had updated the library","We should have run the tests"],
+  order:[
+    {en:"We rolled back the release", ar:"رجّعنا النسخة اللي قبلها"},
+    {en:"Somebody had updated the library", ar:"حد كان حدّث المكتبة قبلها"},
+    {en:"We should have run the tests", ar:"كان المفروض نشغّل الاختبارات"}
+  ],
   shadow:["The update caused a regression.","While he was searching for the root cause, customers were still losing money.","We should have run the payment tests before releasing."],
   mission:["Tell the story of a problem you solved (tech or not). Use past continuous for background, past simple for events, and had + V3 for something that happened before.","احكي مشكلة حلّيتها (برمجة أو أي حاجة): الخلفية بـ was/were + ing، والأحداث بالماضي البسيط، وحاجة حصلت قبلها بـ had + V3."],
 },
 {
-  id:"cm-05", lvl:"B1+", ar:"احكي حكاية تشدّ: الـ plot twist 🎬", min:9, drill:"g-past",
-  intro:"الحكي فن. هنا الكلمات اللي بتخلي الناس تستنى نهاية حكايتك.",
+  id:"cm-05", level:"B1", lvl:"B1+", ar:"احكي حكاية تشدّ: الـ plot twist", min:9, drill:"g-past",
+  intro:"الحكي فن، وأحلى حكاية هي اللي فيها مفاجأة في الآخر (plot twist). هنا حكاية واحد ركب عربية Uber غلط، والكلمات اللي بتخلي الناس مستنية نهاية حكايتك.",
   words:[
     ["all of a sudden","فجأة","All of a sudden, the lights went out."],
     ["it turned out (that)","طلع في الآخر إن","It turned out he was her brother."],
@@ -535,15 +575,19 @@ Then came the [plot twist]. Out of nowhere, the driver started laughing. "Mr. Ha
     ["Which phrase starts a story with a hook?",["In the end,","You won't believe what happened…","To make a long story short,","At first,"],1,"الجملة دي بتخلي اللي قدامك عايز يسمع."],
     ["\"It turned out the real Mr. Hassan ___ the same car.\"",["has ordered","had ordered","orders","was order"],1,"حاجة حصلت قبل اللحظة اللي بنحكي عنها = <b class='en'>had + V3</b>."],
     ["'To make a long story short' is used to…",["start a story","skip details and go to the end","ask a question","say sorry"],1,"بتقفز للخلاصة."],
-    ["Which ending would YOU choose for this story?",["They became friends","Gamal missed his flight","The driver was a famous actor","It was all a prank show"],-1,"مافيش غلط! جرّب تحكي نهايتك بـ <span class='en'>In the end, …</span>"],
+    ["Which ending would YOU choose for this story?",["They became friends","I missed my flight","The driver was a famous actor","It was all a prank show"],-1,"مافيش غلط! جرّب تحكي نهايتك بـ <span class='en'>In the end, …</span>"],
   ],
-  order:["You won't believe what happened","All of a sudden the lights went out","It turned out he was her brother"],
+  order:[
+    {en:"You won't believe what happened", ar:"مش هتصدّق اللي حصل"},
+    {en:"All of a sudden the lights went out", ar:"فجأة النور قطع"},
+    {en:"It turned out he was her brother", ar:"طلع في الآخر إنه أخوها"}
+  ],
   shadow:["You won't believe what happened to me last week.","All of a sudden, a white car stopped in front of me.","To make a long story short, we became friends."],
   mission:["Tell a short true (or invented) story with a plot twist. Use at least 5 phrases from this lesson.","احكي حكاية قصيرة (حقيقية أو متألفة) فيها plot twist، واستخدم 5 تعبيرات من الدرس على الأقل."],
 },
 {
-  id:"cm-06", lvl:"B2", ar:"اختلف بأدب: نقاش بمستوى عالي 🗣️", min:9, drill:"g-rep",
-  intro:"إزاي تقول «لأ، إنت غلطان» من غير ما تبان قليل الذوق، وتعبيرات النقاش المحترم.",
+  id:"cm-06", level:"B2", lvl:"B2", ar:"اختلف بأدب: نقاش بمستوى عالي", min:9, drill:"g-rep",
+  intro:"اتنين ضيوف في بودكاست بيتناقشوا: هل الـ AI هياخد شغلنا؟ من نقاشهم هتتعلم تقول «لأ، إنت غلطان» من غير ما تبان قليل الذوق، وتعبيرات النقاش المحترم.",
   words:[
     ["I see your point, but…","فاهم وجهة نظرك، بس…","I see your point, but I don't agree."],
     ["with all due respect","مع كامل احترامي","With all due respect, that's not true."],
@@ -589,7 +633,11 @@ At the end, the host asked what they had learned. Rana said she still believed m
     ["'To play devil's advocate' means…",["to be evil","to argue the other side for discussion","to agree completely","to stop talking"],1,"بتدافع عن رأي حتى لو مش مقتنع بيه عشان النقاش يتعمّق."],
     ["Will AI take most jobs? YOUR opinion:",["Yes, most jobs","Some jobs, but new ones will appear","No, it's just hype","It depends on how fast people learn"],-1,"قول رأيك بأدب: <span class='en'>I'd argue that… / To be fair, …</span>"],
   ],
-  order:["I see your point but I don't agree","With all due respect that's not true","Let's agree to disagree"],
+  order:[
+    {en:"I see your point but I don't agree", ar:"فاهم وجهة نظرك، بس مش موافق"},
+    {en:"With all due respect that's not true", ar:"مع كامل احترامي، ده مش صح"},
+    {en:"Let's agree to disagree", ar:"خلّينا نتفق إننا مختلفين"}
+  ],
   shadow:["I see your point, but I'd argue that new technology creates new jobs.","With all due respect, this time is different.","To be fair, it depends on how fast people learn."],
   mission:["Will AI take your future job? Give your opinion, then play devil's advocate against yourself. Use 5 phrases from this lesson.","الـ AI هياخد شغلك في المستقبل؟ قول رأيك، وبعدين العب devil's advocate ضد نفسك. استخدم 5 تعبيرات من الدرس."],
 },
