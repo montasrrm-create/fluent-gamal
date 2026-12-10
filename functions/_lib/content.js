@@ -1,6 +1,7 @@
 // AI-authored content: strict validators + the authoring guide served by the MCP tool get_authoring_guide.
 // The validators accept EXACTLY what js/lesson.js and js/drill.js can run, so a bad upload is refused
 // here with a message the authoring AI can fix from, instead of breaking a learner's screen.
+import { bidiLint } from "./bidi-lint.js";
 import { TRACK_IDS, TRACKS_INFO, BUILTIN_LESSON_IDS, BUILTIN_GRAMMAR_IDS, EXAMPLE_LESSON, EXAMPLE_GRAMMAR } from "./builtin-ids.js";
 
 // CEFR level of every uploaded item (required): content is picked by level after the placement test
@@ -78,6 +79,19 @@ function ctx() {
 const LESSON_KEYS = ["id", "ar", "lvl", "min", "intro", "drill", "words", "story", "note", "gaps", "quiz", "order", "shadow", "mission", "skill", "translate"];
 
 /** @returns {{ok:boolean, errors:string[]}} */
+// mixed Arabic/English writing rules (functions/_lib/bidi-lint.js): checked on every string of an upload,
+// so text that would show reversed or with the wrong punctuation never reaches the app
+const BIDI_MSG = {
+  W2: "Latin , ; ? right after an Arabic word: use the Arabic ، ؛ ؟",
+  W2b: "an Arabic sentence ending in ONE English word + \"?\": use ؟ (\"هل نحتاج Cache؟\")",
+  W1: "English word + الـ + English word reads reversed: keep the English term whole (\"عن الـSystem Architecture\")",
+  W8: "Arabic-Indic digits (٠-٩): use 0-9",
+};
+function bidiCheck(obj, E, path = "") {
+  if (typeof obj === "string") { for (const p of bidiLint(obj)) E.push(`${path || "text"}: ${BIDI_MSG[p.rule]} (near "${p.at}")`); return; }
+  if (obj && typeof obj === "object") for (const [k, v] of Object.entries(obj)) bidiCheck(v, E, path ? (Array.isArray(obj) ? `${path}[${k}]` : `${path}.${k}`) : k);
+}
+
 export function validateLesson(L) {
   const T = ctx(), E = T.errs;
   if (!T.obj("lesson", L, LESSON_KEYS)) return { ok: false, errors: E };
@@ -190,6 +204,7 @@ export function validateLesson(L) {
     if (T.plain(`${p}.ar`, o.ar, { min: 3, max: 200 }) && !ARABIC.test(o.ar)) E.push(`${p}.ar: must be an Arabic (Egyptian) sentence`);
     T.sentence(`${p}.en`, o.en, 200);
   });
+  bidiCheck(L, E);
   return { ok: E.length === 0, errors: E };
 }
 
@@ -235,6 +250,7 @@ export function validateGrammar(U) {
       if (it.length === 4) T.rich(`${p}[3]`, it[3], { max: 400 });
     });
   }
+  bidiCheck(U, E);
   return { ok: E.length === 0, errors: E };
 }
 
@@ -287,6 +303,10 @@ stores them as drafts, and the owner publishes them. Uploaded content is on the 
 - Plain-text fields: no HTML. Rich-HTML fields (listed below): only <b> <i> <em> <strong> <br> <p> <span> <div> <ul> <ol> <li> <small> <code>,
   attributes only class="en" (English inside Arabic) or class="formula" (on a <div> holding the rule formula).
 - English sentences: single spaces, normal punctuation, curly or straight apostrophes are both fine.
+- Arabic + English on one line (checked on upload; the app isolates English runs itself, so NEVER add <bdi>, dir= or
+  invisible direction marks): an Arabic sentence takes Arabic punctuation ، ؛ ؟ (an English sentence or quote keeps its own);
+  keep a multi-word English term whole in English order ("عن الـSystem Architecture", never "عن Architecture الـSystem");
+  put an Arabic word between two separate English names; digits are 0-9 (no ٠-٩).
 
 ## Tracks (themes)
 ${TRACKS_INFO.map(t => `- ${t.id}: ${t.name} — ${t.desc}${t.explicit ? " [EXPLICIT +18]" : ""}${t.casestudy ? " [CASE STUDY: real company]" : ""}`).join("\n")}

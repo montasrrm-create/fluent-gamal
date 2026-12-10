@@ -170,7 +170,7 @@ Her advice? "Listen to your [customers|customer]. They have taught me more than 
     ["___ you ever eaten sushi?","Have"],
   ],
   quiz:[
-    ["\"أنا بقالي ٣ سنين بشتغل هنا، بس لسه ماخدتش ترقية\" =",["I work here 3 years but I didn't take a promotion.","I have worked here for 3 years, but I still haven't been promoted.","I am working here since 3 years but not promoted.","I worked here for 3 years, but I don't get promoted."],1,"<b>have worked … for</b> للمدة اللي لسه مستمرة، و<b>still haven't been promoted</b> للحاجة اللي لسه ماحصلتش."],
+    ["\"أنا بقالي 3 سنين بشتغل هنا، بس لسه ماخدتش ترقية\" =",["I work here 3 years but I didn't take a promotion.","I have worked here for 3 years, but I still haven't been promoted.","I am working here since 3 years but not promoted.","I worked here for 3 years, but I don't get promoted."],1,"<b>have worked … for</b> للمدة اللي لسه مستمرة، و<b>still haven't been promoted</b> للحاجة اللي لسه ماحصلتش."],
     ["Which is correct?",["I have seen him yesterday.","I saw him yesterday.","I have saw him yesterday.","I seen him yesterday."],1,"yesterday وقت محدد في الماضي ← past simple: <b>saw</b>."],
     ["I've known her ___ 2015.",["for","since","from","ago"],1,"2015 نقطة في الزمن ← <b>since</b>."],
     ["So far, we ___ 300 customers.",["got","have got","get","are getting"],1,"<b>so far</b> = لحد دلوقتي ← present perfect."],

@@ -51,36 +51,184 @@ function ic(name, cls = ""){
   const p = (typeof ICONS !== "undefined" && ICONS[name]) || "";
   return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 }
-/** content HTML from the data files: meaningful markers → icons, every other emoji removed */
+/** content HTML from the data files: meaningful markers → icons, every other emoji removed, English runs isolated */
 function rich(html){
-  return String(html || "")
-    .replace(/❌\uFE0F?/g, ic("circle-x","t-bad")).replace(/✅\uFE0F?|✔\uFE0F?/g, ic("circle-check","t-ok"))
-    .replace(/⚠\uFE0F?/g, ic("triangle-alert","t-warn")).replace(/💡/g, ic("lightbulb","t-warn"))
+  return bidiHTML(String(html || "")
+    .replace(/❌️?/g, ic("circle-x","t-bad")).replace(/✅️?|✔️?/g, ic("circle-check","t-ok"))
+    .replace(/⚠️?/g, ic("triangle-alert","t-warn")).replace(/💡/g, ic("lightbulb","t-warn"))
     .replace(EMOJI, "").replace(/ {2,}/g, " ")
-    .replace(/[٠-٩]/g, d=>String(d.charCodeAt(0) - 0x660))   // one numeral system in the UI: Latin digits
-    // isolate each English run inside Arabic text so bidi never scrambles "(know, like = أعتقد, need)".
-    // <b>/</b> inside an English sentence stay part of the run ("some staff worry that <b>childcare</b> will…").
-    .replace(/<b>/g, "\uE000").replace(/<\/b>/g, "\uE001")
-    .split(/(<[^>]*>|&[#a-z0-9]+;)/i).map(part => part.startsWith("<") || part.startsWith("&") ? part
-      : part.replace(/[\uE000\uE001]*-?[A-Za-z][A-Za-z0-9'’\uE000\uE001-]*(?:[ ,.\/!?:;…\uE000\uE001]+[A-Za-z0-9\uE000\uE001][A-Za-z0-9'’\uE000\uE001-]*)*( ?…|[.!?…]+(?![A-Za-z0-9]))?/g, enRun)).join("")
-    .replace(/\uE000/g, "<b>").replace(/\uE001/g, "</b>");
+    .replace(/[٠-٩]/g, d=>String(d.charCodeAt(0) - 0x660)));   // one numeral system in the UI: Latin digits
 }
-/** an English sentence (3+ words) keeps its own full stop / "…" (otherwise RTL shows ".The new guy…");
+
+// ===== mixed Arabic + English: the "other" script is isolated, one <bdi> per RUN, so bidi never reorders it =====
+// In a right-to-left box every English run is isolated; in a left-to-right box (.en, .formula, options…) every Arabic run.
+// Why one per run: separate isolates side by side are laid out in the box's direction, so isolating word by word
+// (or tag by tag) shows "find out" as "out find". An English run = English words plus the neutral characters between
+// them (spaces , . / : ; ! ? + = → · – " …), ACROSS inline formatting (<b>, <i>, <span class="en">…) and entities (&amp;).
+// When a run crosses a tag boundary, the tags are closed before the <bdi> and reopened inside it, so the isolate stays
+// one piece and the HTML stays well nested. Brackets/quotes that open outside the run stay outside (mirroring).
+// Idempotent: an existing <bdi>/<code>/<kbd>/<svg> is an atom that is never wrapped again.
+// Used by rich() for data HTML (right-to-left), and by the page-wide observer below, which applies it to ANY element
+// on screen in the direction that element really has, whatever code (or static HTML) put the text there.
+// Private-use characters stand for markup while runs are found: U+E003 an atom, U+E010-E015 entities, U+E100+ one per tag.
+const BIDI_INLINE = /^<(\/?)(b|strong|i|em|u|small|span|mark|sup|sub|a|abbr|q|s)\b[^>]*>$/i;
+const BIDI_ENT = {"&amp;":"\uE010", "&lt;":"\uE011", "&gt;":"\uE012", "&nbsp;":"\uE015"};
+const BIDI_ENT_BACK = Object.fromEntries(Object.entries(BIDI_ENT).map(([k, v])=>[v, k]));
+const BIDI_T = "\\uE100-\\uF8FF";                                            // tag markers
+const BIDI_W0 = "A-Za-z0-9$\\u00C0-\\u024F\\uE003";                         // an English word starts with these
+const BIDI_W = BIDI_W0 + "'’%#@_\\-\\uE010-\\uE012" + BIDI_T;                // …and continues with these
+const BIDI_SEP = " \\uE015,.\\/!?:;…()\\[\\]+=*|·•–—→\"“”‘\\-" + BIDI_T;    // between words of the same run
+const BIDI_RUN = new RegExp(`[${BIDI_T}]*["“]?-?[${BIDI_W0}][${BIDI_W}]*(?:[${BIDI_SEP}]+[${BIDI_W0}][${BIDI_W}]*)*((?: ?…|[.!?…]+)["”]?(?![A-Za-z0-9])|["”](?![A-Za-z0-9]))?`, "g");
+const BIDI_AR = "\\u0621-\\u064A\\u066E-\\u06D3\\u06FA-\\u06FF";             // Arabic letters
+const BIDI_AW = BIDI_AR + "\\u0640\\u064B-\\u065F\\u0670\\u0660-\\u06690-9" + BIDI_T;
+const BIDI_ASEP = " \\uE015،؛؟«»,.:!()\\-–—/" + BIDI_T;
+const BIDI_ARUN = new RegExp(`[${BIDI_T}]*«?[${BIDI_AR}][${BIDI_AW}]*(?:[${BIDI_ASEP}0-9]*[${BIDI_ASEP}][${BIDI_ASEP}0-9]*[${BIDI_AR}][${BIDI_AW}]*)*([؟!.…»]+)?`, "g");
+const BIDI_HAS_AR = /[\u0600-\u06FF]/;
+const bidiIsTag = c=>c >= "\uE100" && c <= "\uF8FF";
+
+/** cut out <bdi>/<code>/<kbd>/<svg> elements (nesting-aware) so they are never wrapped twice */
+function bidiAtoms(html, atoms){
+  let out = "", i = 0;
+  const open = /<(bdi|code|kbd|svg)\b[^>]*>/gi;
+  for (let m; (m = open.exec(html)); ){
+    const name = m[1].toLowerCase(), re = new RegExp(`<(/?)${name}\\b[^>]*>`, "gi");
+    re.lastIndex = m.index; let depth = 0, end = -1;
+    for (let t; (t = re.exec(html)); ){ depth += t[1] ? -1 : 1; if (!depth){ end = re.lastIndex; break; } }
+    if (end < 0) break;                                    // unclosed: leave the rest as it is
+    out += html.slice(i, m.index) + "\uE003"; atoms.push(html.slice(m.index, end));
+    i = open.lastIndex = end;
+  }
+  return out + html.slice(i);
+}
+/** dir: the direction of the box the HTML is shown in ("rtl" default: isolate English; "ltr": isolate Arabic) */
+function bidiHTML(html, dir = "rtl"){
+  html = String(html ?? "");
+  const text = html.replace(/<[^>]*>/g, ""), ltr = dir === "ltr";
+  if (ltr ? !BIDI_HAS_AR.test(text) : !/[A-Za-z]/.test(text)) return html;
+  const atoms = [], T = [], stack = [];
+  let s = bidiAtoms(html, atoms).replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&(?:amp|lt|gt|nbsp);/g, m=>BIDI_ENT[m])
+    .replace(/<[^>]*>/g, t=>{
+      const m = t.match(BIDI_INLINE);
+      if (!m || T.length > 6000) return t;
+      const k = T.length, tag = {html:t, close:!!m[1], name:m[2].toLowerCase(), mate:-1};
+      T.push(tag);
+      if (!tag.close) stack.push(k);
+      else for (let j = stack.length - 1; j >= 0; j--) if (T[stack[j]].name === tag.name){ tag.mate = stack[j]; T[stack[j]].mate = k; stack.length = j; break; }
+      return String.fromCharCode(0xE100 + k);
+    });
+  // only the other script (an English-only text in an RTL box, or Arabic-only in an LTR box): one isolate per block
+  const mixed = ltr ? /[A-Za-z]/.test(s.replace(/\uE003/g, "")) : BIDI_HAS_AR.test(s);
+  const has = ltr ? x=>BIDI_HAS_AR.test(x) : x=>/[A-Za-z]/.test(x) || (x.match(/\uE003/g) || []).length > 1;
+  s = s.split(/(<[^>]*>)/).map(part=>part[0] === "<" || !has(part) ? part : !mixed ? bdiRun(part, T) : ltr ? bidiArRuns(part, T) : bidiRuns(part, T)).join("");
+  let ai = 0;
+  return s.replace(/[\uE003\uE010-\uE015\uE100-\uF8FF]/g, c=>c === "\uE003" ? atoms[ai++] : BIDI_ENT_BACK[c] || T[c.charCodeAt(0) - 0xE100].html);
+}
+/** a bracket that opens or closes outside the run splits it there (mirroring would put it on the wrong side) */
+function bidiBracketCut(m, again, startRe, endRe){
+  let d = 0, cut = -1;
+  for (let i = 0; i < m.length && cut < 0; i++){ if (m[i] === "(" || m[i] === "[") d++; else if (m[i] === ")" || m[i] === "]"){ if (d) d--; else cut = i; } }
+  if (cut < 0 && d){ for (let i = m.length - 1, e = 0; i >= 0; i--){ if (m[i] === ")" || m[i] === "]") e++; else if (m[i] === "(" || m[i] === "["){ if (e) e--; else { cut = i; break; } } } }
+  if (cut < 0) return null;
+  let j = cut + 1; while (j < m.length && !startRe.test(m[j])) j++;
+  let k = cut;     while (k > 0 && !endRe.test(m[k - 1])) k--;
+  return again(m.slice(0, k)) + m.slice(k, j) + again(m.slice(j));
+}
+function bidiRuns(text, T){
+  return text.replace(BIDI_RUN, (m, tail)=>{
+    const core = m.replace(/[\uE100-\uF8FF]/g, "");
+    if (!/[A-Za-z]/.test(core) && (core.match(/\uE003/g) || []).length < 2) return m;   // numbers only, or one atom (already isolated)
+    return bidiBracketCut(m, x=>bidiRuns(x, T), /[A-Za-z0-9$"\uE003]/, /[A-Za-z0-9$'’%\uE003\uE010-\uE012.!?…"]/) ?? enRun(m, tail, T);
+  });
+}
+function bidiArRuns(text, T){
+  return text.replace(BIDI_ARUN, m=>{
+    if ((m.match(/«/g) || []).length !== (m.match(/»/g) || []).length && m[0] === "«") return "«" + bidiArRuns(m.slice(1), T);
+    return bidiBracketCut(m, x=>bidiArRuns(x, T), new RegExp(`[${BIDI_AR}«]`), new RegExp(`[${BIDI_AR}\\u064B-\\u065F؟!.»]`)) ?? bdiRun(m, T);
+  });
+}
+/** an English sentence (capital + 3 words, or a quotation) keeps its own full stop / "…" (otherwise RTL shows ".The new guy…");
  *  a single word or a short phrase leaves the punctuation to the Arabic sentence around it */
-function enRun(m, tail){
-  if (!tail) return bdiRun(m);
+function enRun(m, tail, T){
+  const cnt = re=>(m.match(re) || []).length;
+  if (cnt(/"/g) % 2 || cnt(/“/g) !== cnt(/”/g)){               // a quote that opened/closes outside the run stays outside
+    if (/^["“]/.test(m)) return m[0] + enRun(m.slice(1), tail, T);
+    if (/["”]$/.test(m)) return enRun(m.slice(0, -1), tail && tail.slice(0, -1), T) + m.slice(-1);
+  }
+  if (!tail) return bdiRun(m, T);
   const core = m.slice(0, -tail.length);
-  return (core.trim().split(/\s+/).length >= 3 || tail.trim() === "…") ? bdiRun(m) : bdiRun(core) + tail;
+  const plain = core.replace(/[\uE100-\uF8FF]/g, "").trim();
+  const sentence = /^[A-Z]/.test(plain) && plain.split(/\s+/).filter(w=>/[A-Za-z]/.test(w)).length >= 3;
+  return (sentence || tail.trim() === "…" || /^["“]/.test(m)) ? bdiRun(m, T) : bdiRun(core, T) + tail;
 }
-/** wrap one English run in <bdi>; bold markers that open or close outside the run are moved out of it */
-function bdiRun(m){
-  let pre = "", post = "";
-  const bal = x=>(x.match(/\uE000/g)||[]).length - (x.match(/\uE001/g)||[]).length;
-  while (/^[\uE000\uE001]/.test(m) && (m[0] === "\uE001" || bal(m) > 0)){ pre += m[0]; m = m.slice(1); }
-  while (/[\uE000\uE001]$/.test(m) && (m.slice(-1) === "\uE000" || bal(m) < 0)){ post = m.slice(-1) + post; m = m.slice(0, -1); }
-  if (bal(m) !== 0 || /\uE001[^\uE000]*$/.test(m.replace(/\uE000[^\uE001]*\uE001/g, "")))   // still crossing a tag: isolate piece by piece
-    return pre + m.split(/([\uE000\uE001])/).map(x=>/[A-Za-z]/.test(x) ? `<bdi>${x}</bdi>` : x).join("") + post;
-  return `${pre}<bdi>${m}</bdi>${post}`;
+/** wrap one run in <bdi>, keeping the HTML well nested */
+function bdiRun(m, T){
+  const c = m.split(""), n = c.length, tag = x=>T[x.charCodeAt(0) - 0xE100];
+  const inRun = new Array(n).fill(false), st = [];             // which tags have their partner inside this run
+  c.forEach((x, i)=>{ if (!bidiIsTag(x)) return; if (!tag(x).close) st.push(i); else for (let j = st.length - 1; j >= 0; j--) if (tag(c[st[j]]).name === tag(x).name){ inRun[i] = inRun[st[j]] = true; st.length = j; break; } });
+  let a = 0, b = n;
+  while (a < b && (bidiIsTag(c[a]) && !inRun[a] || /[\s\uE015]/.test(c[a]))) a++;
+  while (b > a && (bidiIsTag(c[b - 1]) && !inRun[b - 1] || /[\s\uE015]/.test(c[b - 1]))) b--;
+  if (a >= b) return m;
+  const lone = [];
+  for (let i = a; i < b; i++) if (bidiIsTag(c[i]) && !inRun[i]) lone.push(c[i]);
+  const outer = lone.filter(x=>tag(x).close), inner = lone.filter(x=>!tag(x).close);
+  const opener = x=>{ const t = tag(x); return t.mate >= 0 ? String.fromCharCode(0xE100 + t.mate) : `<${t.name}>`; };
+  return c.slice(0, a).join("")
+    + outer.join("") + "<bdi>" + outer.slice().reverse().map(opener).join("")
+    + c.slice(a, b).join("")
+    + inner.slice().reverse().map(x=>`</${tag(x).name}>`).join("") + "</bdi>" + inner.join("")
+    + c.slice(b).join("");
+}
+
+// ===== safety net: the same isolation for EVERY text on screen, whatever code (or static HTML) put it there =====
+// Watches the page; any "leaf" element (text + plain formatting only) that mixes scripts gets bidiHTML in the
+// direction it really has (getComputedStyle): English isolated in RTL boxes, Arabic isolated in LTR boxes.
+// It runs inside the MutationObserver microtask, so before the browser paints (no flicker).
+// Skips form fields, code, svg, editable areas and anything marked data-nobidi.
+// It only rewrites elements whose child elements carry no attributes (class "en" at most), so no listener or
+// reference held by other code can be lost.
+const BIDI_LEAF_TAGS = new Set(["B","STRONG","I","EM","U","SMALL","SPAN","MARK","SUP","SUB","BDI","BR","CODE","KBD","ABBR","Q","S"]);
+const BIDI_SKIP = "script,style,textarea,input,select,option,pre,svg,code,[contenteditable],[data-nobidi]";
+function bidiPlainKids(el){
+  for (const c of el.children){
+    if (!BIDI_LEAF_TAGS.has(c.tagName)) return false;
+    if (c.tagName === "BDI") continue;
+    for (const a of c.attributes) if (!(a.name === "class" && a.value === "en" || a.name === "dir" || a.name === "lang")) return false;
+    if (c.children.length && !bidiPlainKids(c)) return false;
+  }
+  return true;
+}
+function bidiFixEl(el){
+  if (!el || el.nodeType !== 1 || !el.firstChild || el.tagName === "BDI") return;
+  const t = el.textContent;
+  if (!/[A-Za-z]/.test(t) && !BIDI_HAS_AR.test(t)) return;
+  if (el.closest(BIDI_SKIP) || !bidiPlainKids(el)) return;
+  const dir = getComputedStyle(el).direction;
+  if (dir !== "rtl" && dir !== "ltr") return;                  // detached / not rendered
+  const h = el.innerHTML, n = bidiHTML(h, dir);
+  if (n !== h) el.innerHTML = n;
+}
+function bidiScan(root){
+  if (!root || root.nodeType !== 1) return;
+  bidiFixEl(root);
+  root.querySelectorAll("*").forEach(bidiFixEl);
+}
+if (typeof MutationObserver === "function" && typeof document !== "undefined"){
+  const bidiObs = new MutationObserver(recs=>{
+    const todo = new Set();
+    for (const r of recs){
+      if (r.type === "characterData") todo.add(r.target.parentElement);
+      else { r.addedNodes.forEach(n=>todo.add(n.nodeType === 1 ? n : n.parentElement)); todo.add(r.target); }
+    }
+    todo.forEach(el=>{
+      if (!el || el.nodeType !== 1 || !el.isConnected) return;
+      bidiScan(el);
+      for (let p = el.parentElement, i = 0; p && i < 3; p = p.parentElement, i++) bidiFixEl(p);   // text added inside a <b>
+    });
+  });
+  const bidiStart = ()=>{ bidiScan(document.body); bidiObs.observe(document.body, {childList:true, subtree:true, characterData:true}); };
+  if (document.body) bidiStart(); else document.addEventListener("DOMContentLoaded", bidiStart);
 }
 const arT = s => rich(esc(s));   // Arabic title with English bits isolated
 const TRACK_IC = {hp:"wand-sparkles", st:"briefcase-business", br:"mic-vocal", ps:"brain", ai:"bot", cm:"messages-square", sl:"flame", mk:"target"};

@@ -5,7 +5,7 @@ GRAMMAR.push(
 { id:"g-pres", t:"hp", lvl:"A2", level:"A2", en:"Present simple vs present continuous", ar:"المضارع البسيط ولا المستمر؟",
   hook:"في Hogwarts، مدرسة السحر في هاري بوتر، فيه حاجات بتحصل <b>كل يوم</b> (روتين)، وحاجات بتحصل <b>دلوقتي حالًا</b> قدام عينك. كل واحدة ليها زمن.",
   rule:`<div class="formula">every day / usually / always → <i>he plays</i><br>now / look! / this week → <i>he is playing</i></div>
-  <p>الأفعال اللي فيها «رأي أو إحساس» (know, like, want, think = أعتقد, believe, need) <b>مابتاخدش -ing</b> تقريبًا أبدًا.</p>`,
+  <p>الأفعال اللي فيها «رأي أو إحساس» (know, like, want, think = أعتقد، believe, need) <b>مابتاخدش -ing</b> تقريبًا أبدًا.</p>`,
   ex:["Harry plays Quidditch every Saturday.","Look! Harry is flying over the lake.","I think Malfoy is jealous."],
   items:[
     ["Hermione {studies} in the library every evening.",["is studying","study","studying"],"هيرميون بتذاكر في المكتبة كل ليلة."],

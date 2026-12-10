@@ -236,6 +236,6 @@ Despite these problems, brands love the platform. A single video can reach milli
     {ar:"إنستجرام بيوريك الناس اللي متابعهم، في حين إن تيك توك بيوريك ناس غريبة.", en:"Instagram shows you people you follow, whereas TikTok shows you strangers."}
   ],
   shadow:["Although the app is free, it makes billions.","However, it's extremely addictive.","Despite having millions of followers, he isn't happy."],
-  mission:["Analyse your own phone habits. Which app takes most of your time, and why is it so addictive? What's good, what's bad, and what limit will you set? Use 4 linking words (although, however, therefore, whereas, due to).","٤–٦ جمل. مثال: Although Instagram helps me…, it's very addictive due to… Therefore, I will…"]
+  mission:["Analyse your own phone habits. Which app takes most of your time, and why is it so addictive? What's good, what's bad, and what limit will you set? Use 4 linking words (although, however, therefore, whereas, due to).","4–6 جمل. مثال: Although Instagram helps me…, it's very addictive due to… Therefore, I will…"]
 }
 );

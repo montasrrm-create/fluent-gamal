@@ -474,7 +474,7 @@ Nour looked at her phone for a long time. Then she wrote one sentence: "I need s
     {ar:"مرة واحدة تبقى غلطة، بس لو اتكررت تبقى red flag.", en:"Once is a mistake, but if it keeps happening, it's a red flag."}
   ],
   shadow:["Healthy people respect your boundaries.","Although he's sweet sometimes, I feel like I'm walking on eggshells.","That's not love. That's control."],
-  mission:["Write the boundary message you'd send in a situation that bothers you (a friend who's always late, a coworker who takes credit, a relative who compares you…). Explain the problem calmly and say what you need. Use although or however.","٤–٦ جمل. ابدأ بإحساسك: I feel… when… Although I…, I need… من غير اتهام ولا شتيمة."],
+  mission:["Write the boundary message you'd send in a situation that bothers you (a friend who's always late, a coworker who takes credit, a relative who compares you…). Explain the problem calmly and say what you need. Use although or however.","4–6 جمل. ابدأ بإحساسك: I feel… when… Although I…, I need… من غير اتهام ولا شتيمة."],
 },
 {
   id:"ps-06", level:"B1", lvl:"B1+", ar:"ليه الفيديو ده عمل viral؟", min:9, drill:"g-pass",
@@ -540,7 +540,7 @@ Finally, it felt [authentic]. It wasn't filmed in a studio. It was filmed in a b
     {ar:"العناوين المثيرة للجدل معمولة عشان تعصّبك وتخليك تكتب كومنت.", en:"Controversial titles are designed to make you angry and comment."}
   ],
   shadow:["The video was watched twelve million times.","Relatable videos are shared because people want to say 'this is so us'.","Hooks are designed to create a question in your head."],
-  mission:["Plan your own 30-second video. Write the hook (first line), say who it's relatable for, how you'll keep retention, and one question for engagement. Use 2 passive sentences (It will be filmed…, It is designed to…).","٤–٦ جمل. مثال: My hook would be: '…'. It is designed to make people curious. It will be filmed in…"],
+  mission:["Plan your own 30-second video. Write the hook (first line), say who it's relatable for, how you'll keep retention, and one question for engagement. Use 2 passive sentences (It will be filmed…, It is designed to…).","4–6 جمل. مثال: My hook would be: '…'. It is designed to make people curious. It will be filmed in…"],
 },
 {
   id:"ai-05", level:"B1", lvl:"B1+", ar:"الـ Prompting زي المحترفين", min:9, drill:"g-ger",
