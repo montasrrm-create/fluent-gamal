@@ -76,7 +76,7 @@ function ctx() {
 }
 
 // ---------- lesson ----------
-const LESSON_KEYS = ["id", "ar", "lvl", "min", "intro", "drill", "words", "story", "note", "gaps", "quiz", "order", "shadow", "mission", "skill", "translate"];
+const LESSON_KEYS = ["id", "ar", "lvl", "min", "intro", "drill", "words", "story", "note", "gaps", "quiz", "order", "shadow", "mission", "skill", "translate", "gloss", "clips"];
 
 /** @returns {{ok:boolean, errors:string[]}} */
 // mixed Arabic/English writing rules (functions/_lib/bidi-lint.js): checked on every string of an upload,
@@ -120,7 +120,38 @@ export function validateLesson(L) {
     if (w.length === 3) T.sentence(`${p}[2]`, w[2], 160);
   });
 
-  // story: {title, text} with [shown] or [shown|word] links to the words list
+  // gloss (optional, ≤40): [english, arabic] — harder words, phrasal verbs and slang in the story that are NOT practised.
+  // They are tappable in the story like lesson words (the learner always sees the meaning), but stay out of the exercises.
+  const gkeys = new Set();
+  if (L.gloss !== undefined && T.arr("gloss", L.gloss, { min: 1, max: 40 })) L.gloss.forEach((g, i) => {
+    const p = `gloss[${i}]`;
+    if (!Array.isArray(g) || g.length !== 2) { E.push(`${p}: must be ["english", "arabic meaning"]`); return; }
+    if (T.plain(`${p}[0]`, g[0], { max: 40 })) {
+      const k = g[0].toLowerCase();
+      if (keys.has(k)) E.push(`${p}[0]: "${g[0]}" is already in words (keep it in one list)`);
+      else if (gkeys.has(k)) E.push(`${p}[0]: duplicate "${g[0]}"`);
+      gkeys.add(k);
+    }
+    T.plain(`${p}[1]`, g[1], { max: 80 });
+  });
+
+  // clips (optional, 1–8): moments of an official YouTube video played inside the lesson (the real voice and words,
+  // never written out), each with our own Arabic explanation and the key words: {yt, start, end, title, html, terms?}
+  if (L.clips !== undefined && T.arr("clips", L.clips, { min: 1, max: 8 })) L.clips.forEach((c, i) => {
+    const p = `clips[${i}]`;
+    if (!T.obj(p, c, ["yt", "start", "end", "title", "html", "terms"])) return;
+    if (!(typeof c.yt === "string" && /^[A-Za-z0-9_-]{11}$/.test(c.yt))) E.push(`${p}.yt: the 11-character YouTube video id`);
+    T.int(`${p}.start`, c.start, 0, 36000);
+    if (!(Number.isInteger(c.end) && c.end > c.start && c.end - c.start <= 90)) E.push(`${p}.end: seconds, after start, at most 90 s later`);
+    T.plain(`${p}.title`, c.title, { max: 100 });
+    T.rich(`${p}.html`, c.html, { max: 1400 });
+    if (c.terms !== undefined && T.arr(`${p}.terms`, c.terms, { min: 1, max: 10 })) c.terms.forEach((t, j) => {
+      if (!Array.isArray(t) || t.length !== 2) E.push(`${p}.terms[${j}]: must be ["english", "arabic meaning"]`);
+      else { T.plain(`${p}.terms[${j}][0]`, t[0], { max: 40 }); T.plain(`${p}.terms[${j}][1]`, t[1], { max: 80 }); }
+    });
+  });
+
+  // story: {title, text} with [shown] or [shown|word] links to the words list (or the gloss)
   if (T.obj("story", L.story, ["title", "text"])) {
     T.plain("story.title", L.story.title, { max: 100 });
     const tx = L.story.text;
@@ -132,9 +163,11 @@ export function validateLesson(L) {
       for (const m of links) {
         const shown = m[1], key = (m[2] || m[1]).toLowerCase();
         if (shown !== shown.trim() || (m[2] && m[2] !== m[2].trim())) E.push(`story.text: "[${m[0].slice(1, -1)}]" has spaces next to [ ] or |`);
-        if (!keys.has(key)) E.push(`story.text: "${m[0]}" does not match any words[i][0]. ${m[2] ? `"${m[2]}" must equal a word exactly` : `Write it as [${shown}|base word] where base word equals a words[i][0] exactly`} (words: ${[...keys].join(", ")})`);
+        if (!keys.has(key) && !gkeys.has(key)) E.push(`story.text: "${m[0]}" does not match any words[i][0] or gloss[i][0]. ${m[2] ? `"${m[2]}" must equal a word exactly` : `Write it as [${shown}|base word] where base word equals a words[i][0] exactly`} (words: ${[...keys].join(", ")})`);
       }
       const used = new Set(links.map(m => (m[2] || m[1]).toLowerCase()));
+      const gunused = [...gkeys].filter(k => !used.has(k));
+      if (gunused.length) E.push(`story.text: every gloss entry must be linked in the story (not linked: ${gunused.join(", ")})`);
       const unused = [...keys].filter(k => !used.has(k));
       if (keys.size && unused.length > Math.floor(keys.size / 2)) E.push(`story.text: most lesson words never appear as links in the story (missing: ${unused.join(", ")})`);
     }
@@ -331,6 +364,14 @@ Fields (unknown fields are rejected):
   Tappable lesson words: [word] when the shown text equals words[i][0], or [shown form|word] when it differs
   (e.g. [gave up|give up], [clues|clue]). The part after | must equal a words[i][0] exactly (case-insensitive).
   No other [ ] | characters in the text. Link at least 3 and most of the lesson words.
+- gloss (optional, 1–40): [["english", "arabic meaning"]] — every OTHER word or phrase in the story a learner at this level may
+  not know: anything above A2, every phrasal verb (get over, figure out, show off… — known verb + known particle is still a NEW
+  word), idioms and slang. Link each one in the story like a lesson word ([shown] or [shown form|gloss word]); the learner taps it
+  and sees the meaning. Gloss words are not practised in the exercises. Harder words are welcome, as long as they are glossed.
+- clips (optional, 1–8): [{"yt": "11-char YouTube id of the OFFICIAL upload", "start": seconds, "end": seconds (≤90 s after start),
+  "title": "plain Arabic", "html": "rich Arabic ≤1400: what happens, the angle/wordplay and why it lands — in our words, never
+  the lyrics or lines written out", "terms": [["english word or short phrase", "arabic"]] (optional, ≤10)}]. Played inside the
+  lesson right after the story, so the learner hears the real moment.
 - note (optional): {title: plain Arabic, html: rich Arabic explanation of the grammar idea, ex: [1–5 English example sentences]}.
 - gaps (required, 3–10): ["sentence with ___ (exactly three underscores, once)", "answer"]. All answers of the lesson are offered as the choices for every gap, so use at least 2 different answers.
 - quiz (required, 2–8): ["question", ["option", ... 2–5], correctIndex (0-based) or -1 for an opinion question, "why (rich Arabic, optional but recommended)"].

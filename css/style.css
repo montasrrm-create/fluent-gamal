@@ -734,3 +734,10 @@ textarea.mic-target{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(i
 .help-hint{display:flex;flex:1 1 100%;align-items:flex-start;gap:6px;color:var(--text-2);font-size:.9rem;line-height:1.6;min-height:var(--tap);padding-top:10px}
 .help-hint .ic{width:18px;height:18px;flex:none;margin-top:3px;color:var(--primary-text)}
 .help-en{display:block;text-align:left;color:var(--text);font-weight:600;letter-spacing:.02em}
+
+/* lesson clips: the official video, started at the right second (16:9, loaded only on tap) */
+.clip h3{margin:0 0 10px}
+.clip-frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--card2, rgba(255,255,255,.04));display:grid;place-items:center;margin-bottom:12px}
+.clip-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.clip-play{display:inline-flex;gap:8px;align-items:center}
+.clip .terms{display:flex;flex-direction:column;gap:6px;margin-top:10px}

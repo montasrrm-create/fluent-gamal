@@ -1,0 +1,48 @@
+# آخر تحديث: 2026-12-10
+# Words our learners (Egyptian Arabic speakers) know even though the frequency list rates them rare,
+# and the app's own terms. Used by scripts/vocab-check.mjs. One word per line. Add with judgment only.
+# Egyptian / Arabic words used in stories
+koshary
+molokhia
+wala
+haga
+habibi
+yalla
+inshallah
+# everyday words the list under-rates
+pen
+pocket
+notebook
+laptop
+burger
+sandwich
+fries
+cookie
+homework
+headphones
+sneakers
+suitcase
+relax
+grandma
+grandpa
+tall
+loud
+whoa
+oh
+okay
+ok
+mic
+rap
+rapper
+lion
+hungry
+nervous
+calm
+sunny
+lazy
+boring
+o'clock
+grammar
+lesson
+haircut
+dorm

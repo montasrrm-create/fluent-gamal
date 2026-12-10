@@ -39,9 +39,11 @@
   let lessonXP = 0;
   const xp = (n, msg)=>{ lessonXP += n; addXP(n); sfx("ok"); toast(`${msg ? msg+" · " : ""}+${n}`, "xp"); };
   const wordMap = {}; (L.words||[]).forEach(w=>wordMap[w[0].toLowerCase()] = w);
+  const glossMap = {}; (L.gloss||[]).forEach(g=>glossMap[g[0].toLowerCase()] = g);   // extra meanings: tappable, not practised
   // tolerant lookup: plural / past forms ("clues", "launched") still find the lesson word
   const lookup = k=>{
     if (wordMap[k]) return wordMap[k];
+    if (glossMap[k]) return glossMap[k];
     const base = k.replace(/(ies)$/,"y").replace(/(es|s|ed|d)$/,"");
     return Object.values(wordMap).find(w=>{ const t = w[0].toLowerCase(); return t.startsWith(base) || t.startsWith(k) || k.startsWith(t.split(/[ (/]/)[0]); });
   };
@@ -98,6 +100,22 @@
         if (r.bottom > limit) scrollBy({top: r.bottom - limit, behavior:"smooth"}); });
     });
     steps.push({el:s, name:"القصة"});
+  }
+
+  // --- clips: the real moment from the official video (played here, never written out) + our explanation ---
+  if (L.clips && L.clips.length){
+    const s = document.createElement("section");
+    s.innerHTML = `<div class="eyebrow">${ic("play")}<span>من الأصل</span></div><h2>اسمع اللحظة الحقيقية</h2>
+      <p class="muted">كل لقطة بتشتغل من الفيديو الرسمي عند الثانية المظبوطة. اسمعها مرة، اقرا الشرح، وبعدين اسمعها تاني وإنت فاهم.</p>
+      ${L.clips.map((c,i)=>`<div class="card clip" data-i="${i}"><h3>${arT(c.title)}</h3>
+        <div class="clip-frame"><button class="secondary clip-play" type="button">${ic("play","fill")}<span>شغّل اللقطة</span><span class="hint"><bdi>${Math.floor(c.start/60)}:${String(c.start%60).padStart(2,"0")}</bdi></span></button></div>
+        <div class="clip-text">${rich(c.html)}</div>
+        ${(c.terms||[]).length ? `<div class="terms">${c.terms.map(t=>`<button class="term" data-say="${esc(t[0])}">${ic("volume-2")}<span class="en">${esc(t[0])}</span><span class="muted">${esc(t[1])}</span></button>`).join("")}</div>` : ""}</div>`).join("")}`;
+    s.querySelectorAll(".clip").forEach(el=>{ const c = L.clips[+el.dataset.i];
+      el.querySelector(".clip-play").onclick = ()=>{ stopSpeak();
+        el.querySelector(".clip-frame").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.yt)}?start=${c.start}&end=${c.end}&autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${esc(c.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`; };
+      el.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say,.85)); });
+    steps.push({el:s, name:"الأصل"});
   }
 
   // --- skill: what the story teaches beyond English (business sense, character analysis, persuasion…) ---
