@@ -289,7 +289,12 @@ stores them as drafts, and the owner publishes them. Uploaded content is on the 
 - English sentences: single spaces, normal punctuation, curly or straight apostrophes are both fine.
 
 ## Tracks (themes)
-${TRACKS_INFO.map(t => `- ${t.id}: ${t.name} — ${t.desc}${t.explicit ? " [EXPLICIT +18]" : ""}`).join("\n")}
+${TRACKS_INFO.map(t => `- ${t.id}: ${t.name} — ${t.desc}${t.explicit ? " [EXPLICIT +18]" : ""}${t.casestudy ? " [CASE STUDY: real company]" : ""}`).join("\n")}
+
+Case-study tracks (${TRACKS_INFO.filter(t => t.casestudy).map(t => t.id).join(", ") || "none"}) are the one exception to "no real people": they teach from a real company's documented history.
+Tell only well-documented facts (with the year), never invent dialogue, thoughts or quotes for real people (living or dead), quote at most one short famous line
+(slogan or tagline, under 12 words), and never reproduce ad scripts, speeches, lyrics or book passages. Invented scenes may use only fictional characters,
+e.g. a learner-like founder applying the lesson to their own project. Use company and product names as plain text: no logos.
 
 Explicit (+18) tracks (${TRACKS_INFO.filter(t => t.explicit).map(t => t.id).join(", ") || "none"}): the learner opted in and confirmed their age, so teach the language as it is really used,
 uncensored: swear words, sexual and crude slang, insults, and slurs spelled out in full (never f*ck). Explain how strong each word is, who can say it,

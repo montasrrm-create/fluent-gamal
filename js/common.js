@@ -83,7 +83,7 @@ function bdiRun(m){
   return `${pre}<bdi>${m}</bdi>${post}`;
 }
 const arT = s => rich(esc(s));   // Arabic title with English bits isolated
-const TRACK_IC = {hp:"wand-sparkles", st:"briefcase-business", br:"mic-vocal", ps:"brain", ai:"bot", cm:"messages-square", sl:"flame"};
+const TRACK_IC = {hp:"wand-sparkles", st:"briefcase-business", br:"mic-vocal", ps:"brain", ai:"bot", cm:"messages-square", sl:"flame", mk:"target"};
 // explicit tracks (+18 language): opt-in only, never part of the default interests
 const isExplicit = t=>!!(t && t.explicit);
 const adultBadge = t=>isExplicit(t) ? `<span class="lvbadge adult-badge">+18</span>` : "";
