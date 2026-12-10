@@ -34,6 +34,7 @@
       <div class="grow"><span class="hint">خطتك</span><b class="sub-plan">${plan === "pro" ? "Pro" : "المجانية"}</b></div></div>`;
     if (!u) return head("free") + `<p class="hint">كل الدروس والقواعد الموجودة دلوقتي مجانية. Pro فيه محتوى جديد بيتضاف كل شوية.</p>
       ${CL().enabled ? `<button class="secondary wide" data-a="in">${ic("cloud")}<span>سجّل دخول الأول عشان تشترك</span></button>` : ""}`;
+    if (!SUB){ const o = acctSnap(); if (o && o.user.uid === u.uid && o.sub) SUB = Object.assign({}, o.sub, {cached: 1}); }   // last confirmed plan, shown at once
     if (!SUB) return `<div class="skel" style="height:58px"></div><div class="skel" style="height:18px;width:70%"></div><div class="skel" style="height:48px"></div>`;
     const pro = SUB.plan === "pro", hist = SUB.history || [];
     const ST = {active:"شغال", ended:"خلص", upcoming:"هيبدأ بعدين", revoked:"اتلغى"};
@@ -47,14 +48,21 @@
   }
   async function loadSub(){
     const C = CL(), uid = C.user ? C.user.uid : null;
-    if (!uid || subFor === uid || subBusy) return;
-    subBusy = true; SUB = null;
+    if (!uid || C.pending || !C.token || subFor === uid || subBusy) return;   // needs the real sign-in (a token)
+    subBusy = true;
+    if (SUB && !SUB.cached) SUB = null;              // another account: never show the previous one's plan
+    const before = JSON.stringify(SUB && {...SUB, cached: 0});
     try{
       const r = await fetch("/api/me/subscription", {headers: {authorization: "Bearer " + C.token}});
       if (!r.ok) throw r.status;
-      SUB = await r.json();
-    }catch(e){ SUB = {plan: (typeof CONTENT !== "undefined" && CONTENT.state.plan === "pro") ? "pro" : "free", history: [], err: 1, email: C.user.email}; }
+      SUB = await r.json(); acctSet(uid, "sub", SUB);
+    }catch(e){
+      const o = acctSnap();                          // server hiccup: the last confirmed plan beats a guess
+      SUB = o && o.user.uid === uid && o.sub ? Object.assign({}, o.sub, {err: 1})
+        : {plan: (typeof CONTENT !== "undefined" && CONTENT.state.plan === "pro") ? "pro" : "free", history: [], err: 1, email: C.user.email};
+    }
     subFor = uid; subBusy = false;
+    if (JSON.stringify({...SUB, cached: 0}) === before) return;   // same as what is on screen: no redraw, no flicker
     // after subscribing, Pro content opens right away (no reload, progress untouched)
     if (!SUB.err && typeof CONTENT !== "undefined" && CONTENT.state.plan !== SUB.plan){ CONTENT.state.plan = SUB.plan; document.dispatchEvent(new Event("content-change")); }
     const box = document.getElementById("sub"); if (box){ box.innerHTML = subHTML(); box.classList.add("fade-in"); wire(box); }

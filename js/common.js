@@ -305,7 +305,28 @@ function renderTabs(active){
   syncNav();
 }
 
-const CL = ()=>window.CLOUD || {enabled:false};
+// ===== the account, shown right away (no "ضيف" / "المجانية" flash while Firebase loads) =====
+// cloud.js (Firebase) needs 1-2 s before it knows who is signed in. Until then CL() answers from the device's copy of
+// the last confirmed account (name, photo, email, plan, subscription), written by cloud.js / content.js / profile.js on
+// every confirmation and removed on sign-out. A real guest has no copy, so a guest is shown as a guest at once.
+// Once Firebase answers (CLOUD.ready) its word is final. The copy never holds a token: anything that needs the server
+// waits for the real state (pending: true).
+const ACCT_KEY = "fv-acct";
+const acctSnap = ()=>{ try { const o = JSON.parse(localStorage.getItem(ACCT_KEY) || "null"); return o && o.user && o.user.uid ? o : null; } catch { return null; } };
+function acctRemember(u){
+  const o = acctSnap(), same = o && o.user.uid === u.uid;
+  try { localStorage.setItem(ACCT_KEY, JSON.stringify({user:{uid:u.uid, displayName:u.displayName || "", email:u.email || "", photoURL:u.photoURL || ""},
+    plan: same ? o.plan : undefined, sub: same ? o.sub : undefined})); } catch {}
+}
+function acctForget(){ try { localStorage.removeItem(ACCT_KEY); } catch {} }
+function acctSet(uid, k, v){ const o = acctSnap(); if (!o || o.user.uid !== uid) return; o[k] = v; try { localStorage.setItem(ACCT_KEY, JSON.stringify(o)); } catch {} }
+const CL = ()=>{
+  const C = window.CLOUD;
+  if (C && C.ready) return C;
+  const snap = acctSnap();
+  return Object.assign({enabled:true, lastSync:null, error:false}, C || {}, {user: snap ? snap.user : null, token: null, pending: true,
+    signIn(){ if (window.CLOUD) window.CLOUD.signIn(); }, signOut(){ if (window.CLOUD) return window.CLOUD.signOut(); }});
+};
 function meIcon(){
   const u = CL().user;
   if (u && u.photoURL) return `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`;
@@ -617,7 +638,8 @@ addEventListener("pointerdown", ttsUnlock, true);
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const REC_OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
 const STT_KEY = "fv-stt";
-const STT_MAX_MS = 60000, STT_PREVIEW_MS = 2000, STT_PREVIEW_UNTIL = 45000;
+// previews re-send everything said so far (cost grows with the square of the length), so they stop after 25 s
+const STT_MAX_MS = 60000, STT_PREVIEW_MS = 2500, STT_PREVIEW_UNTIL = 25000;
 let ACTIVE_MIC = null;               // the session that owns the microphone right now
 const liveBroken = ()=>{ try { const v = JSON.parse(localStorage.getItem(STT_KEY) || "null"); return !!(v && v.rec && Date.now() - v.at < 30*864e5); } catch { return false; } };
 const markLiveBroken = why=>{ try { localStorage.setItem(STT_KEY, JSON.stringify({rec:1, at:Date.now(), why})); } catch {} };
@@ -626,11 +648,33 @@ function recMime(){
     if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t;
   return "";
 }
+// server transcription down (AI allowance used up / model errors): remembered for 10 min in this tab, so the next tap
+// goes straight to the browser's own engine when there is one — even on a device where it failed before.
+const STT_DOWN_KEY = "fv-stt-down";
+const sttDown = ()=>{ try { return Date.now() < +(sessionStorage.getItem(STT_DOWN_KEY) || 0); } catch { return false; } };
+const markSttDown = ()=>{ try { sessionStorage.setItem(STT_DOWN_KEY, String(Date.now() + 10*60000)); } catch {} };
+/** Upload a recording. Throws an Error whose message says WHY: offline | network | timeout | ai_quota | ai_down | <server code> */
 async function sttUpload(blob, signal){
-  const r = await fetch("/api/stt", {method:"POST", headers:{"content-type": (blob.type || "audio/webm").split(";")[0]}, body:blob, signal});
+  if (navigator.onLine === false) throw new Error("offline");
+  let r;
+  try { r = await fetch("/api/stt", {method:"POST", headers:{"content-type": (blob.type || "audio/webm").split(";")[0]}, body:blob, signal}); }
+  catch (e){ throw new Error(e && e.name === "AbortError" ? "timeout" : navigator.onLine === false ? "offline" : "network"); }
   const j = await r.json().catch(()=>({}));
-  if (!r.ok) throw new Error(j.error || "stt_" + r.status);
+  if (!r.ok){
+    const code = j.error === "ai_quota" ? "ai_quota" : r.status >= 500 ? "ai_down" : (j.error || "stt_" + r.status);
+    if (code === "ai_quota" || code === "ai_down") markSttDown();
+    throw new Error(code);
+  }
   return String(j.text || "").trim();
+}
+// what the learner reads when the recording could not be turned into text: the real reason + what to do now
+function sttFailText(code){
+  const type = "اكتب الجملة بإيدك، أو استخدم المايك اللي في كيبورد موبايلك.";
+  return code === "offline" ? "إنت مش متصل بالنت دلوقتي، فمش هنقدر نحوّل صوتك لكلام. " + type
+       : code === "network" || code === "timeout" ? "الاتصال بالسيرفر اتقطع أو كان بطيء جدًا. تسجيلك محفوظ: ابعته تاني، أو " + type
+       : code === "ai_quota" || code === "ai_down" ? "خدمة تحويل الصوت لكلام واقفة مؤقتًا عندنا (المشكلة مش في النت عندك). " + type
+       : code === "too_long" ? "التسجيل أطول من اللازم. قول الجملة لوحدها تاني."
+       : "حصلت مشكلة عندنا وإحنا بنحوّل صوتك لكلام. " + type;
 }
 
 /** Attach a mic button that writes English speech into a textarea (target) and/or calls onFinal(text).
@@ -686,7 +730,7 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     const fallback = (why, persist = true)=>{       // this device's engine does not work: remember, carry on with "rec"
       if (s.done || s.engine !== "live") return;
       if (s.stopped){ s.text = s.text || fin; return finish(s); }   // the learner pressed stop: never start recording behind their back
-      if (persist) markLiveBroken(why);             // a passing network / busy-mic error only switches this one time
+      if (persist && !s.retriedLive) markLiveBroken(why);   // a passing network / busy-mic error only switches this one time
       clearInterval(s.tick);
       try { r.onend = r.onerror = r.onresult = null; r.abort(); } catch {}
       clearTimeout(s.watch);
@@ -735,6 +779,26 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     try { r.start(); } catch { fallback("start_failed"); }
   }
 
+  // transcription failed: keep what was heard, say why, and offer to send the SAME recording again (no re-speaking).
+  // Least bad when the server is down and this device has the browser engine: the next tap uses that engine.
+  function failed(s, code){
+    const blob = s.blob, had = (s.text || "").trim();
+    finish(s, (had ? "ده اللي لحقنا نكتبه قبل ما الاتصال يقف، راجعه. " : "") + esc(sttFailText(code))
+      + (blob && code !== "too_long" ? ` <button type="button" class="txt mic-retry">${ic("rotate-ccw")}<span>ابعت التسجيل تاني</span></button>` : ""));
+    const rb = note && note.querySelector(".mic-retry");
+    if (rb) rb.onclick = async ()=>{
+      rb.disabled = true; rb.innerHTML = `<span class="spin" aria-hidden="true"></span><span>بنبعته…</span>`;
+      try {
+        const t = await sttUpload(blob);
+        if (!t){ status("مسمعناش كلام واضح في التسجيل. قرّب الموبايل من بُقّك واتكلم تاني.", "msg"); return; }
+        if (target){ target.value = ((target.value.trim() ? target.value.trim() + " " : "") + t).trim(); target.dispatchEvent(new Event("input")); status(""); }
+        else status(`<span class="mic-words en">${esc(t)}</span>`);
+        if (onFinal) onFinal(t);
+      } catch (e){ status(esc(sttFailText(e && e.message)), "msg"); }
+    };
+    if (target && (code === "ai_quota" || code === "ai_down" || code === "offline")) setTimeout(()=>target.focus({preventScroll:true}), 50);
+  }
+
   // ---------- engine 2: record + Whisper (/api/stt) ----------
   async function startRec(s, switched){
     ui(s, "starting");
@@ -779,22 +843,38 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
       busy = true; sent = chunks.length;
       try {
         const t = await sttUpload(new Blob(chunks, {type}), s.abort.signal);
+        s.previewOk = true;
         if (!s.done && s.state === "listening" && t){
           s.heard = true; stable = t === s.text ? stable + 1 : 0; show(s, t);
           if (!continuous && !s.levelKnown && stable >= 1) s.stop();   // one sentence, levels unknown: the words stopped changing
         }
-      } catch {}
+      } catch (e){
+        const code = e && e.message;
+        // the server can't transcribe at all right now: tell the learner at once (keeping what was recorded)
+        if (!s.done && s.state === "listening" && !s.previewOk && (code === "ai_quota" || code === "ai_down")){
+          s.failCode = code; busy = false; return s.stop();
+        }
+      }
       busy = false;
     };
     mr.ondataavailable = e=>{ if (e.data && e.data.size) chunks.push(e.data); };
     mr.onstop = async ()=>{
       if (s.done) return;
       if (peak < 0.06) return finish(s, "مسمعتش صوت. قرّب الموبايل من بُقّك واتكلم بصوت أعلى.");
+      s.blob = new Blob(chunks, {type});
+      if (s.failCode) return failed(s, s.failCode);
       ui(s, "processing"); status(`<span class="mic-say">بكتب كلامك…</span>`, "msg");
-      const ctl = new AbortController(), to = setTimeout(()=>ctl.abort(), 20000);
-      try { s.text = await sttUpload(new Blob(chunks, {type}), ctl.signal); finish(s); }
-      catch { finish(s, s.text ? "النت بطيء، ده اللي لحقنا نكتبه. راجعه أو اتكلم تاني." : "ماقدرناش نكتب كلامك (النت؟). جرّب تاني."); }
-      finally { clearTimeout(to); }
+      // one quiet retry for a dropped connection or a passing server error (not when the AI allowance is used up)
+      for (let attempt = 0; ; attempt++){
+        const ctl = new AbortController(), to = setTimeout(()=>ctl.abort(), 20000);
+        try { s.text = await sttUpload(s.blob, ctl.signal); clearTimeout(to); return finish(s, s.text ? "" : "مسمعناش كلام واضح في التسجيل. قرّب الموبايل من بُقّك واتكلم تاني."); }
+        catch (e){
+          clearTimeout(to);
+          const code = e && e.message;
+          if (attempt === 0 && /^(network|timeout|ai_down)$/.test(code) && !s.done){ await new Promise(r=>setTimeout(r, 1200)); continue; }
+          return failed(s, code);
+        }
+      }
     };
     s.stop = ()=>{
       clearInterval(s.tick);
@@ -825,7 +905,8 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     if (ACTIVE_MIC && ACTIVE_MIC.stop) ACTIVE_MIC.stop();
     stopSpeak();
     const s = S1 = ACTIVE_MIC = {base: target && target.value.trim() ? target.value.trim() + " " : "", text:"", t0:Date.now(), heard:false};
-    s.engine = SR && !liveBroken() ? "live" : "rec";
+    s.engine = SR && (!liveBroken() || sttDown()) ? "live" : "rec";
+    s.retriedLive = s.engine === "live" && liveBroken();
     ui(s, "starting"); status("ثانية…", "msg");
     if (REC_OK){ try { const AC = window.AudioContext || window.webkitAudioContext; if (AC){ s.ctx = new AC(); s.ctx.resume().catch(()=>{}); } } catch {} }   // inside the tap: allowed to run
     if (s.engine === "live") startLive(s); else startRec(s, false);
@@ -851,7 +932,12 @@ function spellNumbers(s){
       return numWords(n) + (d ? " point " + d.split("").map(x=>NUM_SMALL[+x]).join(" ") : "");
     });
 }
-function normWords(s){ return spellNumbers(s.toLowerCase()).replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean); }
+// contractions are compared in full ("I'm" = "I am", "don't" = "do not"); "'s" stays (it can be "is", "has" or a possessive)
+function expandContractions(s){
+  return s.replace(/\bwon't\b/g, "will not").replace(/\bcan't\b/g, "can not").replace(/\bcannot\b/g, "can not").replace(/\bshan't\b/g, "shall not")
+    .replace(/n't\b/g, " not").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/'d\b/g, " would").replace(/\bi'm\b/g, "i am");
+}
+function normWords(s){ return expandContractions(spellNumbers(s.toLowerCase()).replace(/[’']/g,"'")).replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean); }
 function compareSpeech(target, said){
   const T = normWords(target), A = normWords(said);
   // LCS on words

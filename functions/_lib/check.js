@@ -1,3 +1,4 @@
+import { isQuota } from "./ai-errors.js";
 import { sha256hex, storeGetJson, storePutJson } from "./store.js";
 // AI feedback for /api/check (Workers AI, free tier): the learner's Arabic → English translation, or their
 // written answer to the lesson mission. Returns a SHORT verdict the lesson shows under the answer:
@@ -168,10 +169,11 @@ export async function handleCheck(request, env, opts = {}) {
   if (!env.AI) return json({ error: "ai_unavailable" }, 503);
 
   const models = [...new Set([trial, env.CHECK_MODEL, ...MODELS].filter(Boolean))];
+  const errs = [];
   for (const model of models) {
     let r = null;
     try { r = parseReply(await env.AI.run(model, { messages: messages(i), max_tokens: 400, temperature: 0.2 })); }
-    catch (e) { r = null; }
+    catch (e) { r = null; errs.push(e); }
     if (!r) continue;
     if (!trial) {
       if (cache) later(cache.put(key, cachedJson(r)));
@@ -179,5 +181,6 @@ export async function handleCheck(request, env, opts = {}) {
     }
     return json({ ...r, src: "ai", model: model.split("/").pop() });
   }
+  if (errs.length === models.length && errs.every(isQuota)) return json({ error: "ai_quota" }, 503);
   return json({ error: "ai_failed" }, 502);
 }

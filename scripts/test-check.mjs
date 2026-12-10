@@ -61,4 +61,10 @@ await test("all models fail → 502; no AI binding → 503; cross-site → 403; 
   assert.equal((await handleCheck(req(M, { "sec-fetch-site": "cross-site" }), {}, { cache: null })).status, 403);
   assert.equal((await handleCheck(req("{oops"), {}, { cache: null })).status, 400);
 });
+await test("AI allowance used up on every model → 503 ai_quota; mixed failures stay 502", async () => {
+  const q = () => new Error("4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan");
+  const r = await handleCheck(req(M), { AI: fakeAI([q(), q(), q()]) }, { cache: null });
+  assert.equal(r.status, 503); assert.equal((await r.json()).error, "ai_quota");
+  assert.equal((await handleCheck(req(M), { AI: fakeAI([q(), new Error("boom"), q()]) }, { cache: null })).status, 502);
+});
 console.log(`\n${passed} passed`);

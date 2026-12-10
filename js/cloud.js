@@ -23,8 +23,10 @@ async function start(){
   CLOUD.signOut = async ()=>{ await push(); await A.signOut(auth); };   // the progress stays on this device (now as a guest)
   A.onIdTokenChanged(auth, async u=>{
     CLOUD.user = u; CLOUD.token = u ? await u.getIdToken() : null;
+    CLOUD.ready = true;                                  // from here on the pages trust CLOUD, not the device copy (common.js CL)
+    if (u) acctRemember(u); else acctForget();
     if (!u) pulledFor = null;
-    else if (pulledFor !== u.uid) await pull();
+    else if (pulledFor !== u.uid){ emit(); await pull(); }   // show who it is now; the progress merge follows
     emit();
   });
   // batched writes (free-tier friendly); a failed first pull is retried before anything is written

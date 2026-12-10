@@ -36,4 +36,9 @@ await test("both models failing gives 502", async () => {
   const env = ai(() => { throw new Error("down"); });
   assert.equal((await handleStt(req(audio), env)).status, 502);
 });
+await test("AI allowance used up gives 503 ai_quota (the app says so plainly, and switches engine)", async () => {
+  const env = ai(() => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan"); });
+  const r = await handleStt(req(audio), env);
+  assert.equal(r.status, 503); assert.equal((await r.json()).error, "ai_quota");
+});
 console.log(`\n${passed} passed${process.exitCode ? ", SOME FAILED" : ""}`);

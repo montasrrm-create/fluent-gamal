@@ -25,15 +25,19 @@ const CONTENT = (()=>{
     if (preview && adminKey()) h["x-admin-key"] = adminKey();
     return h; };
 
-  const st = {items: [], plan: "guest", loaded: false};
+  const snap = acctSnap();
+  const st = {items: [], plan: snap && snap.plan || "guest", loaded: false};   // last confirmed plan: Pro stays open, no lock flash
   let planFor;
   async function refreshPlan(){
     const C = window.CLOUD, uid = C && C.user ? C.user.uid : null;
+    if (!C || !C.ready) return false;               // sign-in not known yet (or its script failed): keep the last confirmed plan
     if (uid === planFor) return false;
     planFor = uid;
     if (!uid || !C.token){ st.plan = "guest"; return true; }
     try{ const r = await fetch("/api/content/me", {headers: {authorization: "Bearer " + C.token}});
-      st.plan = r.ok ? ((await r.json()).plan || "free") : "free"; }catch(e){ st.plan = "free"; }
+      if (r.ok){ st.plan = (await r.json()).plan || "free"; acctSet(uid, "plan", st.plan); }
+      else if (st.plan === "guest") st.plan = "free"; }        // server hiccup: keep the last known plan
+    catch(e){ if (st.plan === "guest") st.plan = "free"; }
     return true;
   }
   const emit = ()=>document.dispatchEvent(new Event("content-change"));
@@ -59,7 +63,10 @@ const CONTENT = (()=>{
       const r = await fetch("/api/content/item/" + encodeURIComponent(id), {headers: headers()});
       const j = await r.json().catch(()=>({}));
       if (r.ok && j.data) return j;
-      return {error: j.error || (r.status === 404 ? "not_found" : "offline")};
+      const err = j.error || (r.status === 404 ? "not_found" : "offline");
+      // signed in on this device but the sign-in service did not load: that's a connection problem, not "sign in"
+      if (err === "sign_in" && !(window.CLOUD && CLOUD.ready) && acctSnap()) return {error: "offline"};
+      return {error: err};
     }catch(e){ return {error: "offline"}; }
   }
   /** fetch every published grammar unit this user may open into GRAMMAR (so stars, mix, drills just work) */

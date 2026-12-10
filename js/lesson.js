@@ -249,7 +249,8 @@
         const answer = ta.value.trim();
         if (answer.split(/\s+/).length < 2){ toast("اكتب الجملة كلها الأول", "info"); ta.focus(); return; }
         tries++; busy(btn, true);
-        const r = await aiCheck({mode:"translate", ar:t.ar, ref:t.en, answer, lvl:L.lvl||L.level});
+        let r = await aiCheck({mode:"translate", ar:t.ar, ref:t.en, answer, lvl:L.lvl||L.level});
+        if (!r.status && r.error !== "not_english") r = {...r, ...localCheck(answer, t.en)};
         busy(btn, false);
         out.innerHTML = aiFeedback(r, {ref:t.en, answer});
         wireSay(out);
@@ -350,22 +351,42 @@
   }});
 
   // --- helpers ---
+  // error codes: offline | network | timeout | ai_quota | ai_down | not_english | … ; one quiet retry for a passing failure
   async function aiCheck(body){
-    if (!navigator.onLine) return {error:"offline"};
     if (isExplicit(T)) body.style = "slang";        // slang lessons: street English counts as correct, no "fixing" it to formal
-    const ac = new AbortController(), tm = setTimeout(()=>ac.abort(), 25000);
-    try {
-      const r = await fetch("/api/check", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body), signal:ac.signal});
-      const j = await r.json().catch(()=>({}));
-      return r.ok ? j : {error: j.error || "http_"+r.status};
-    } catch(e){ return {error:"network"}; } finally { clearTimeout(tm); }
+    for (let attempt = 0; ; attempt++){
+      if (navigator.onLine === false) return {error:"offline"};
+      const ac = new AbortController(), tm = setTimeout(()=>ac.abort(), 25000);
+      let res;
+      try {
+        const r = await fetch("/api/check", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body), signal:ac.signal});
+        const j = await r.json().catch(()=>({}));
+        res = r.ok ? j : {error: j.error === "ai_quota" ? "ai_quota" : r.status >= 500 ? "ai_down" : (j.error || "http_"+r.status)};
+      } catch(e){ res = {error: e && e.name === "AbortError" ? "timeout" : navigator.onLine === false ? "offline" : "network"}; }
+      finally { clearTimeout(tm); }
+      if (res.error && attempt === 0 && /^(network|ai_down)$/.test(res.error)){ await new Promise(r=>setTimeout(r, 1200)); continue; }
+      return res;
+    }
   }
+  // no AI verdict: compare word by word with the lesson's own translation, so the learner still gets real feedback
+  function localCheck(answer, ref){
+    const c = compareSpeech(ref, answer);
+    return c.score >= 100 ? {status:"correct", note:"إجابتك مطابقة للترجمة بالظبط.", src:"local"} : {local:c};
+  }
+  const AI_WHY = {offline:"إنت مش متصل بالنت دلوقتي، فالتصحيح بالـ AI مش متاح.",
+    network:"الاتصال بالسيرفر اتقطع، فالتصحيح بالـ AI مالحقش يرد.", timeout:"التصحيح بالـ AI اتأخر جدًا في الرد.",
+    ai_quota:"مصحّح الـ AI واقف مؤقتًا عندنا (المشكلة مش في النت عندك).", ai_down:"مصحّح الـ AI واقف مؤقتًا عندنا (المشكلة مش في النت عندك)."};
   // feedback box: verdict + short Arabic note + corrected English; offline/quota → show the reference instead
   function aiFeedback(r, {ref, answer}){
     const sayRow = (label, en)=>`<div class="fixrow"><span class="hint">${label}</span><button class="say-line" data-say="${esc(en)}">${ic("volume-2")}<span class="en">${esc(en)}</span></button></div>`;
     if (!r || r.error || !r.status){
-      const msg = r && r.error==="offline" ? "إنت مش متصل بالنت، فالتصحيح مش متاح دلوقتي." : r && r.error==="not_english" ? "اكتب الإجابة بالإنجليزي عشان نقدر نصحّحها." : "التصحيح بالـ AI مش متاح دلوقتي، جرّب كمان شوية.";
-      return `<div class="aibox neutral"><div class="aihead">${ic("info")}<span>${msg}</span></div>${ref ? sayRow("قارن بالترجمة دي:", ref) : ""}</div>`;
+      if (r && r.error === "not_english") return `<div class="aibox neutral"><div class="aihead">${ic("info")}<span>اكتب الإجابة بالإنجليزي عشان نقدر نصحّحها.</span></div></div>`;
+      const why = (r && AI_WHY[r.error]) || "مصحّح الـ AI مش متاح دلوقتي.";
+      if (r && r.local) return `<div class="aibox neutral"><div class="aihead">${ic("info")}<span>${why} قارنّا إجابتك بالترجمة بتاعة الدرس:</span></div>
+        <div class="cmp-line" dir="ltr">${r.local.html}</div>
+        <p class="ainote">${r.local.score >= 80 ? "قريبة جدًا. الكلمات اللي متعلّم عليها ناقصة أو مختلفة عندك." : "الكلمات اللي متعلّم عليها ناقصة أو مختلفة عندك."} لو كتبتها بطريقة تانية صح، ممكن تكون صح برضه. دوس «صحّح تاني» بعد شوية يصحّحها الـ AI.</p>
+        ${sayRow("الترجمة:", ref)}</div>`;
+      return `<div class="aibox neutral"><div class="aihead">${ic("info")}<span>${why} إجابتك محفوظة، دوس «صحّح تاني» بعد شوية.</span></div>${ref ? sayRow("قارن بالترجمة دي:", ref) : ""}</div>`;
     }
     const head = {correct:[ "circle-check", "صح", "ok"], close:["triangle-alert","قريب جدًا","close"], wrong:["circle-x","محتاجة تتظبط","bad"]}[r.status];
     const alt = ref && r.status!=="correct" ? sayRow("ترجمة تانية صح:", ref) : ref && r.status==="correct" && answer && answer.toLowerCase().replace(/[.!?]$/,"")!==ref.toLowerCase().replace(/[.!?]$/,"") ? sayRow("ممكن تقولها كمان:", ref) : "";

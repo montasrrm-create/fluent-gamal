@@ -1,3 +1,4 @@
+import { isQuota } from "./ai-errors.js";
 // Text-to-speech for /api/tts: Workers AI (Deepgram Aura-2) -> MP3, made ONCE per (version, model, voice, text) for all users:
 // saved permanently in D1 (functions/_lib/store.js), with the edge cache as a fast per-data-center copy in front.
 import { storeGet, storePut } from "./store.js";
@@ -98,7 +99,7 @@ export async function handleTts(request, env, opts = {}) {
   try {
     bytes = await toBytes(await env.AI.run(TTS_MODEL, { text: v.text, speaker: voice, encoding: "mp3" }));
   } catch (e) {
-    return err("tts_failed", 502);
+    return isQuota(e) ? err("ai_quota", 503) : err("tts_failed", 502);
   }
   if (!bytes || bytes.byteLength < 200) return err("tts_empty", 502);   // never cache a broken clip
   if (cache) later(cache.put(key.url, audioRes(bytes, "edge")));

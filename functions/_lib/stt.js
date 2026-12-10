@@ -1,3 +1,4 @@
+import { isQuota } from "./ai-errors.js";
 // Speech-to-text for /api/stt: the learner's spoken English -> text, with Workers AI Whisper.
 // The mic button (js/common.js micButton) records with MediaRecorder and sends the audio here when the browser has no
 // working speech engine (Android phones without Google's speech service, Firefox, some iPhones), and every few seconds
@@ -30,7 +31,7 @@ export async function handleStt(request, env) {
   const buf = await request.arrayBuffer();
   if (buf.byteLength > MAX_BYTES) return json({ error: "too_long" }, 413);
   if (buf.byteLength < MIN_BYTES) return json({ text: "" });
-  const tries = [];
+  const tries = [], errs = [];
   for (const model of STT_MODELS) {
     try {
       const input = model.includes("turbo") ? { audio: b64(buf), language: "en", task: "transcribe", vad_filter: true }
@@ -38,7 +39,8 @@ export async function handleStt(request, env) {
       const r = await env.AI.run(model, input);
       if (r && typeof r.text === "string") return json({ text: cleanText(r.text), model });
       tries.push(model + ": no text");
-    } catch (e) { tries.push(model + ": " + String(e && e.message || e).slice(0, 120)); }
+    } catch (e) { errs.push(e); tries.push(model + ": " + String(e && e.message || e).slice(0, 120)); }
   }
+  if (errs.length === STT_MODELS.length && errs.every(isQuota)) return json({ error: "ai_quota", detail: tries }, 503);
   return json({ error: "stt_failed", detail: tries }, 502);
 }
