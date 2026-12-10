@@ -139,6 +139,7 @@ body.focus .topbar,body.focus .tabbar{display:none}
 main{max-width:860px;margin:0 auto;padding:16px 16px calc(var(--navh,var(--nav)) + 28px)}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin:12px 0}
 .card.solved{opacity:.7}
+.card.solved:has(.aifb:not(:empty)){opacity:1}
 .eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:var(--text-3);font-size:.85rem;font-weight:500;margin-bottom:2px}
 .eyebrow .dot{opacity:.6}
 .lvbadge{display:inline-block;font-size:.72rem;font-weight:600;border:1px solid var(--border-2);border-radius:99px;padding:0 8px;color:var(--text-2);line-height:1.6;margin-inline-start:6px;vertical-align:middle}
@@ -307,7 +308,7 @@ details.rule>div{padding-bottom:12px}
 .built{min-height:56px;border:1.5px dashed var(--border-2);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;direction:ltr;align-items:flex-start;align-content:flex-start}
 .has-reset{position:relative}
 .reset-ic{position:absolute;top:8px;left:8px}
-textarea{width:100%;min-height:150px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+textarea{width:100%;min-height:150px;resize:none;overflow-y:hidden;display:block;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;font-size:16px}
 input.en::placeholder,textarea.en::placeholder{direction:rtl;text-align:right}
 textarea:focus{border-color:var(--primary);outline:none}
 .score{font-size:1.3rem;font-weight:700}
@@ -727,3 +728,9 @@ textarea.mic-target{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(i
 .cmp-line span.hit{color:var(--success)}
 .cmp-line span.miss{color:var(--danger);text-decoration:underline wavy;text-underline-offset:4px}
 .mic-retry{margin-inline-start:6px;vertical-align:middle}
+/* stuck helpers (stage S): hint / show the answer / skip, quiet text buttons under an exercise */
+.help-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:8px}
+.help-row .txt{font-size:.9rem;font-weight:600}
+.help-hint{display:flex;flex:1 1 100%;align-items:flex-start;gap:6px;color:var(--text-2);font-size:.9rem;line-height:1.6;min-height:var(--tap);padding-top:10px}
+.help-hint .ic{width:18px;height:18px;flex:none;margin-top:3px;color:var(--primary-text)}
+.help-en{display:block;text-align:left;color:var(--text);font-weight:600;letter-spacing:.02em}

@@ -108,18 +108,19 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
     else if (fmt==="type"){
       box.innerHTML = head + `<div class="en q">${gapS}</div><div class="hint">المعنى: ${arT(p.ar)}</div>
         <div class="type-row"><input class="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الكلمة الناقصة"><button class="primary">تأكد</button></div>
-        <button class="txt" data-hint>${ic("lightbulb")}<span>لمحة</span></button>`;
+        <div class="help-row"><button class="txt" data-hint>${ic("lightbulb")}<span>لمحة</span></button><button class="txt" data-idk>${ic("eye")}<span>مش عارف، وريني الإجابة</span></button></div>`;
       const inp = box.querySelector("input"), go = box.querySelector(".primary");
       const check = ()=>{ if (box.dataset.done || !inp.value.trim()) return;
         const good = normAns(inp.value) === normAns(p.ans);
         inp.classList.add(good ? "ok" : "bad"); inp.blur(); fin(good); };
       go.onclick = check; inp.onkeydown = e=>{ if (e.key==="Enter") check(); };
+      box.querySelector("[data-idk]").onclick = e=>{ if (box.dataset.done) return; e.currentTarget.closest(".help-row").remove(); inp.classList.add("bad"); inp.readOnly = true; fin(false); };
       box.querySelector("[data-hint]").onclick = e=>{ e.currentTarget.innerHTML = ic("lightbulb") + `<span>بتبدأ بـ: <b class="en">${esc(p.ans.split(" ").map(w=>w[0]+"…").join(" "))}</b></span>`; };
     }
     else if (fmt==="order"){
       const words = p.full.split(" ");
       box.innerHTML = head + `<div class="q ar-q">${arT(p.ar)}</div><div class="hint">رتّب الكلمات بالإنجليزي. عايز تشيل كلمة؟ دوس عليها فوق.</div><div class="built"></div><div class="bank"></div>
-        <button class="txt" data-r>${ic("rotate-ccw")}<span>من الأول</span></button>`;
+        <div class="help-row"><button class="txt" data-r>${ic("rotate-ccw")}<span>من الأول</span></button><button class="txt" data-idk>${ic("eye")}<span>مش عارف، وريني الإجابة</span></button></div>`;
       const built = box.querySelector(".built"), bank = box.querySelector(".bank");
       const fill = ()=>{ built.innerHTML = ""; bank.innerHTML = "";
         shuffle(words).forEach(w=>{ const ch=document.createElement("button"); ch.className="chip"; ch.textContent=w; bank.append(ch);
@@ -128,6 +129,7 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
             if (built.children.length === words.length) fin([...built.children].map(x=>x.textContent).join(" ") === p.full); }; }); holdBuilt(built, words); };
       fill();
       box.querySelector("[data-r]").onclick = ()=>{ if (!box.dataset.done) fill(); };
+      box.querySelector("[data-idk]").onclick = e=>{ if (box.dataset.done) return; e.currentTarget.closest(".help-row").remove(); bank.style.display = "none"; fin(false); };
     }
     box.dataset.done = "";
     host.scrollIntoView({behavior:"smooth", block:"start"});

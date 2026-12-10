@@ -15,15 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261210t">
+<link rel="stylesheet" href="css/style.css?v=20261210u">
 </head>
 <body>
 <main id="main"></main>
-<script src="data/tracks.js?v=20261210t"></script>
-<script src="js/errlog.js?v=20261210t"></script>
-<script src="js/icons.js?v=20261210t"></script>
-<script src="js/common.js?v=20261210t"></script>
-<script type="module" src="js/cloud.js?v=20261210t"></script>
+<script src="data/tracks.js?v=20261210u"></script>
+<script src="js/errlog.js?v=20261210u"></script>
+<script src="js/icons.js?v=20261210u"></script>
+<script src="js/common.js?v=20261210u"></script>
+<script type="module" src="js/cloud.js?v=20261210u"></script>
 <script>
 // Hub (browse mode, tab bar): words due (SRS) + "غلطاتك". A session switches to focus mode: ✕ + progress on top, the action at the bottom.
 const main = document.getElementById("main");
@@ -122,11 +122,11 @@ function mistakes(){
         `جاوبت <bdi>${right}</bdi> صح. ${left ? `فاضل <bdi>${left}</bdi> ${left === 1 ? "سؤال" : "أسئلة"} محفوظين في «غلطاتك»، هيرجعولك المرة الجاية لحد ما تجاوبهم صح.` : "كل غلطاتك اتقفلت."}`); }
     const [key, m] = queue.shift(); box.dataset.over = "";
     b.innerHTML = `<button class="primary" id="nx" disabled><span>${m.t === "order" ? "رتّب الكلمات" : "اختار إجابة"}</span></button>`;
-    const fin = good=>{
+    const fin = (good, idk)=>{
       mistakeAnswer(key, good); done++;
       if (good){ right++; addXP(3); sfx("ok"); } else { sfx("bad"); if (!again.has(key)){ again.add(key); queue.push([key, S.mist[key]]); } }
       const left = S.mist[key] && !S.mist[key].gone ? MIST_OK - (S.mist[key].ok || 0) : 0;
-      const fb = reveal(box.querySelector(".fbw"), `<div class="dfb ${good ? "ok" : "bad"}"><div class="dfb-h">${ic(good ? "circle-check" : "circle-x")}<b>${good ? (left ? "صح، مرة كمان وتتقفل" : "صح، كده اتقفلت") : "مش دي. الصح متعلّم عليه"}</b></div>
+      const fb = reveal(box.querySelector(".fbw"), `<div class="dfb ${good ? "ok" : "bad"}"><div class="dfb-h">${ic(good ? "circle-check" : "circle-x")}<b>${good ? (left ? "صح، مرة كمان وتتقفل" : "صح، كده اتقفلت") : idk ? "دي الإجابة الصح، متعلّم عليها" : "مش دي. الصح متعلّم عليه"}</b></div>
         ${good ? "" : `<div class="hint">مش هننساها: ${again.has(key) && queue.some(([k])=>k === key) ? "هتيجيلك تاني في آخر المراجعة دي، و" : ""}هتفضل في «غلطاتك» لحد ما تجاوبها صح مرتين.</div>`}
         ${m.t === "order" || m.say ? `<button class="en say-line">${ic("volume-2")}<span>${esc(m.t === "order" ? m.en : m.say)}</span></button>` : ""}
         ${m.why ? `<div class="tip">${ic("lightbulb")}<div>${rich(m.why)}</div></div>` : ""}</div>`);
@@ -139,28 +139,32 @@ function mistakes(){
     if (m.t === "order"){
       const words = m.en.split(" ");
       box.innerHTML = `<div class="card fade-in"><div class="qtype">${ic("list-ordered")}<span>رتّب الجملة</span>${src}</div>
-        ${m.ar ? `<div class="q ar-q">${arT(m.ar)}</div>` : ""}<div class="built"></div><div class="bank"></div><div class="fbw"></div></div>`;
+        ${m.ar ? `<div class="q ar-q">${arT(m.ar)}</div>` : ""}<div class="built"></div><div class="bank"></div><div class="help-row"><button type="button" class="txt" data-idk>${ic("eye")}<span>مش عارف، وريني الإجابة</span></button></div><div class="fbw"></div></div>`;
       const built = box.querySelector(".built"), bank = box.querySelector(".bank");
       let over = false;
       shuffle(words).forEach(w=>{ const ch = document.createElement("button"); ch.className = "chip"; ch.textContent = w; bank.append(ch);
         ch.onclick = ()=>{ if (over) return; const x = document.createElement("button"); x.className = "chip"; x.textContent = w; built.append(x); ch.classList.add("used");
           x.onclick = ()=>{ if (over) return; x.remove(); ch.classList.remove("used"); };
-          if (built.children.length === words.length){ over = true; fin([...built.children].map(c=>c.textContent).join(" ") === m.en); } }; });
+          if (built.children.length === words.length){ over = true; box.querySelector(".help-row")?.remove(); fin([...built.children].map(c=>c.textContent).join(" ") === m.en); } }; });
+      box.querySelector("[data-idk]").onclick = ()=>{ if (over) return; over = true; box.querySelector(".help-row").remove();
+        built.innerHTML = words.map(w=>`<button class="chip" disabled>${esc(w)}</button>`).join(""); bank.style.display = "none"; fin(false, true); };
     } else {
       const q = esc(m.q || "").replace(/_{2,}/, '<span class="gap">?</span>');
       box.innerHTML = `<div class="card fade-in"><div class="qtype">${ic("repeat-2")}<span>${arT(m.ar || "اختار الصح")}</span>${src}</div>
         ${m.text ? `<div class="card en passage">${esc(m.text)}</div>` : ""}
         ${m.listen && m.say ? `<button class="secondary" data-say>${ic("volume-2")}<span>اسمع</span></button>` : ""}
         <div class="en q strong">${q}</div>
-        <div class="opts">${shuffle(m.opts.slice()).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fbw"></div></div>`;
+        <div class="opts">${shuffle(m.opts.slice()).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="help-row"><button type="button" class="txt" data-idk>${ic("eye")}<span>مش عارف، وريني الإجابة</span></button></div><div class="fbw"></div></div>`;
       const sb = box.querySelector("[data-say]"); if (sb){ sb.onclick = ()=>speak(m.say); setTimeout(()=>speak(m.say), 300); }
       box.querySelectorAll(".opt").forEach(o=>o.onclick = ()=>{
         if (box.dataset.over === key) return; box.dataset.over = key;
         const good = o.dataset.o === m.a;
         box.querySelectorAll(".opt").forEach(x=>{ if (x.dataset.o === m.a) x.classList.add("right"); x.disabled = true; });
         if (!good) o.classList.add("wrongpick");
-        fin(good);
+        box.querySelector(".help-row")?.remove(); fin(good);
       });
+      box.querySelector("[data-idk]").onclick = ()=>{ if (box.dataset.over === key) return; box.dataset.over = key; box.querySelector(".help-row").remove();
+        box.querySelectorAll(".opt").forEach(x=>{ if (x.dataset.o === m.a) x.classList.add("right"); x.disabled = true; }); fin(false, true); };
     }
     scrollTo({top:0, behavior:"instant"});
     syncNav();
