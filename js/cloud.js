@@ -2,7 +2,11 @@
 // Guest mode is the default: everything works without signing in (progress in localStorage).
 // Signed in with Google (Firebase Auth) → progress is merged with the account copy and synced to D1 via /api (batched).
 // Firebase project "gamalwebsite" (montasrrm@gmail.com), Auth only (Google provider). Public values, safe to ship in the page.
-const FIREBASE_CONFIG = {apiKey: "AIzaSyC-7LdRq7zS9702NUwzy3picTAHnlS7E6g", authDomain: "gamalwebsite.firebaseapp.com",
+// Google's sign-in window names the authDomain ("continue to …"). On our own sites the auth helper pages are served from
+// the site itself (functions/_middleware.js proxies /__/auth/* to Firebase), and the OAuth client lists both
+// https://fluent-gamal.pages.dev/__/auth/handler and the dev one as redirect URIs. Anywhere else (localhost) → Firebase's.
+const AUTH_DOMAIN = /^(dev\.)?fluent-gamal\.pages\.dev$/.test(location.hostname) ? location.hostname : "gamalwebsite.firebaseapp.com";
+const FIREBASE_CONFIG = {apiKey: "AIzaSyC-7LdRq7zS9702NUwzy3picTAHnlS7E6g", authDomain: AUTH_DOMAIN,
   projectId: "gamalwebsite", appId: "1:938952471982:web:c7d63c134a65e6b042043f", messagingSenderId: "938952471982"};
 // Web Push certificate (public half of the VAPID pair) from Firebase console → Cloud Messaging.
 const VAPID_KEY = "BCFeqkT5k71z-mkFpdvBK99Ossgu3l7SsjiSqc_bINgDX9YNxef8OucuslVfI7K6xZtS5HBThZLOJ_1U9w9VRRo";
