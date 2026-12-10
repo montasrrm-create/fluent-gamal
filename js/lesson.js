@@ -50,7 +50,7 @@
   const steps = [];
   // warm the natural-voice clips so taps play instantly: story first (it plays first), then the rest the lesson says
   prefetchSpeech([L.story && L.story.title, L.story && L.story.text, ...(L.note && L.note.ex || []), ...(L.words||[]).flatMap(w=>[w[0], w[2]]),
-    ...(L.shadow||[]), ...(L.gaps||[]).map(g=>g[0].replace("___", g[1])), ...(L.order||[])].filter(Boolean));
+    ...(L.shadow||[]), ...(L.gaps||[]).map(g=>g[0].replace("___", g[1])), ...(L.order||[]).map(o=>typeof o === "string" ? o : Array.isArray(o) ? o[0] : o && o.en)].filter(Boolean));   // same list: scripts/warm-tts.mjs
   const head = `<div class="eyebrow">${trackIcon(T)}<span>${T.name}</span><span class="dot">·</span><span>${L.min||8} دقايق</span>${L.lvl?`<span class="lvbadge">${L.lvl}</span>`:""}</div><h1>${arT(L.ar)}</h1>`;
 
   // --- story ---

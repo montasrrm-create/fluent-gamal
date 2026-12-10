@@ -1,0 +1,17 @@
+# Daily: fill the permanent lesson-audio store with what today's free Workers AI quota has left.
+# 23:15 UTC = shortly before the quota resets at 00:00 UTC, so learners' own use always comes first.
+name: warm lesson audio
+on:
+  schedule:
+    - cron: "15 23 * * *"
+  workflow_dispatch: {}
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/warm-tts.mjs https://fluent-gamal.pages.dev
