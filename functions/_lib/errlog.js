@@ -67,7 +67,8 @@ function normEvent(e, source) {
   const n = Number.isInteger(e.n) && e.n > 0 ? Math.min(e.n, 1000) : 1;
   let at = typeof e.at === "string" && !isNaN(Date.parse(e.at)) ? new Date(e.at) : new Date();
   if (Math.abs(Date.now() - at) > 7 * 864e5) at = new Date();      // a device clock far off: use the server's
-  return { source, code, msg: str(e.msg, CUT.msg), stack: str(e.stack, CUT.stack), page: cleanPage(e.page), n,
+  return { source, code, msg: str(e.msg, CUT.msg), stack: str(e.stack, CUT.stack),
+    page: source === "server" ? str(e.page, CUT.where) : cleanPage(e.page), n,
     dev: str(e.dev, CUT.dev), ua: str(e.ua, CUT.ua), ver: str(e.ver, CUT.ver), at: at.toISOString() };
 }
 

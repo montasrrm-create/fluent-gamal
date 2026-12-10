@@ -70,6 +70,7 @@ const rows = env => { try { return env.DB._db.prepare("SELECT * FROM errors ORDE
   ok(r.includes("server_ai_quota") && r.includes("server_unauthorized") && r.includes("server_not_found"), "AI, auth and not-found answers are logged", r);
   ok(!r.includes("server_pro_required") && !r.includes("server_sign_in") && r.length === 4, "normal answers (Pro needed, guest) and successes are not", r);
   ok(rows(env).find(x => x.code === "server_ai_quota").msg.includes("4006"), "the AI's own error detail is kept");
+  ok(rows(env).find(x => x.code === "server_ai_quota").page === "GET /api/stt", "server errors name the method and path as is");
 }
 
 // ---------- POST /api/log ----------
