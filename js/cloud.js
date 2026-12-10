@@ -8,15 +8,20 @@ const FIREBASE_CONFIG = {apiKey: "AIzaSyC-7LdRq7zS9702NUwzy3picTAHnlS7E6g", auth
 const VAPID_KEY = "BCFeqkT5k71z-mkFpdvBK99Ossgu3l7SsjiSqc_bINgDX9YNxef8OucuslVfI7K6xZtS5HBThZLOJ_1U9w9VRRo";
 const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
 const CLOUD = window.CLOUD = {enabled: !!FIREBASE_CONFIG, user: null, token: null, lastSync: null, error: false,
-  signIn(){}, signOut(){}};
+  signIn(){ if (typeof signInSheet === "function") signInSheet(); }, google: null, signOut(){}};
 
 let pulledFor = null;   // uid whose account copy was merged in on this page load
 if (FIREBASE_CONFIG) start().catch(e=>{ CLOUD.error = true; if (window.logErr) logErr("auth_load_failed", (e && e.message) || String(e)); emit(); });
 
+// always show the account chooser (a learner may have more than one Google account on the phone)
+function gProvider(A){ const p = new A.GoogleAuthProvider(); p.setCustomParameters({prompt: "select_account"}); return p; }
+
 async function start(){
   const [{initializeApp}, A] = await Promise.all([import(SDK+"firebase-app.js"), import(SDK+"firebase-auth.js")]);
   const auth = A.getAuth(initializeApp(FIREBASE_CONFIG));
-  CLOUD.signIn = ()=>A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch(e=>{
+  // signIn() = our sheet (common.js signInSheet) → its button calls google() = the Firebase popup, inside the tap
+  CLOUD.signIn = ()=>signInSheet();
+  CLOUD.google = ()=>A.signInWithPopup(auth, gProvider(A)).catch(e=>{
     console.error("sign-in failed:", e && e.code, e);
     if (e && /popup-closed-by-user|cancelled-popup-request/.test(e.code)) return;
     if (window.logErr) logErr("auth_signin_failed", (e && e.code) || (e && e.message) || String(e));

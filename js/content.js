@@ -95,7 +95,7 @@ const CONTENT = (()=>{
   }
   function wireLocked(el){
     const s = el.querySelector("[data-signin]"), r = el.querySelector("[data-retry]");
-    if (s) s.onclick = ()=>window.CLOUD && CLOUD.signIn();
+    if (s) s.onclick = ()=>signInSheet();
     if (r) r.onclick = ()=>location.reload();
     if (s) document.addEventListener("cloud-change", ()=>{ if (window.CLOUD && CLOUD.user) location.reload(); });
   }
