@@ -214,9 +214,9 @@
       let tries=0, solved=false;
       function fill(){ built.innerHTML=""; bank.innerHTML="";
         shuffle(words.map((w,k)=>[w,k])).forEach(([w])=>{ const ch=document.createElement("button"); ch.className="chip"; ch.textContent=w; bank.append(ch);
-          ch.onclick=()=>{ if(solved) return; const b=document.createElement("button"); b.className="chip"; b.textContent=w; built.append(b); ch.classList.add("used");
+          ch.onclick=()=>{ if(solved) return; reserveBuilt(built, words); const b=document.createElement("button"); b.className="chip"; b.textContent=w; built.append(b); ch.classList.add("used");
             b.onclick=()=>{ if(solved) return; b.remove(); ch.classList.remove("used"); fb.innerHTML=""; fb.className="fb"; };
-            if (built.children.length===words.length) check(); }; }); }
+            if (built.children.length===words.length) check(); }; }); holdBuilt(built, words); }
       fill();
       c.querySelector('[data-a=reset]').onclick=()=>{ if(!solved){ fill(); fb.innerHTML=""; fb.className="fb"; } };
       function check(){
@@ -427,11 +427,15 @@
     if (steps[i].onShow) steps[i].onShow();
     // remember the step so a refresh, home "كمّل" or another device resumes exactly here; a finished lesson starts fresh
     if (i === steps.length-1) localStorage.removeItem(POS_KEY);
-    else { localStorage.setItem(POS_KEY, i); S.cur = {k:"l", id:L.id, step:i, at:Date.now()}; saveS(); }
+    else { localStorage.setItem(POS_KEY, i); if (ON_PATH){ S.cur = {k:"l", id:L.id, step:i, at:Date.now()}; saveS(); } }
     sessionStorage.removeItem(SCROLL_KEY);
     syncHeader();
   }
   const POS_KEY = "fluent_pos_" + L.id, SCROLL_KEY = "fluent_scroll_" + L.id;
+  // part of the personal path? opened from it (home "كمّل", the path list, "next" after a lesson), already the path's
+  // place, or simply the path's next lesson. Anything else (profile, topics, a shared link) must not move the path.
+  const ON_PATH = new URLSearchParams(location.search).get("from") === "path" || (S.cur && S.cur.k === "l" && S.cur.id === L.id)
+    || (!S.cur && typeof pathNext === "function" && (()=>{ try { const n = pathNext(); return !!(n && n.kind === "lesson" && n.id === L.id); } catch { return false; } })());
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   const savedY = +sessionStorage.getItem(SCROLL_KEY) || 0;   // read before show() clears it
   const fromCur = S.cur && S.cur.k === "l" && S.cur.id === L.id ? +S.cur.step : null;

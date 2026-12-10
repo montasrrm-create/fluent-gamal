@@ -77,7 +77,9 @@ function pathNext(){
   }
   return pathList().find(x=>!x.done) || null;
 }
-function pathHref(x){ return !x ? "index.html" : x.kind === "lesson" ? "lesson.html?id=" + encodeURIComponent(x.id) : "grammar.html?u=" + encodeURIComponent(x.id) + "&go=1"; }
+// "from=path" / "go=1" mark a step opened from the personal path: only those move the home "كمّل" (S.cur). A lesson opened
+// from the profile, topics or a link keeps its own step on this device but never takes over the path's place.
+function pathHref(x){ return !x ? "index.html" : x.kind === "lesson" ? "lesson.html?id=" + encodeURIComponent(x.id) + "&from=path" : "grammar.html?u=" + encodeURIComponent(x.id) + "&go=1"; }
 /** how far the learner is through their own level (for the home card and the "level finished" milestone) */
 function levelProgress(lv = startLevel()){
   const items = pathList().filter(x=>x.level === lv && (x.kind === "gram" || interests().includes(x.track)));

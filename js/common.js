@@ -468,6 +468,32 @@ function closeSheet(){
   document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"));
 }
 
+// Word-order boxes: the answer box (.built) gets the height it will need for ALL the words before the first one lands,
+// so it never grows a line while the learner taps (that pushed the word bank down and the next fast tap hit the wrong
+// word). Measured with invisible copies at the box's real width; re-measured if the width changes (rotation).
+function reserveBuilt(built, words){
+  const w = built.clientWidth;
+  if (!w || +built.dataset.rw === w) return;
+  const ghost = document.createElement("div");
+  ghost.style.cssText = "visibility:hidden;position:absolute;top:0;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none";
+  ghost.innerHTML = words.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+  const keep = built.style.minHeight; built.style.minHeight = "";
+  const pos = built.style.position; built.style.position = "relative";
+  built.append(ghost);
+  const cs = getComputedStyle(built), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+  ghost.style.width = built.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + "px";
+  ghost.style.left = cs.paddingLeft;
+  const h = Math.ceil(ghost.getBoundingClientRect().height + pad);
+  ghost.remove(); built.style.position = pos;
+  built.style.minHeight = Math.max(h, parseFloat(keep) || 0) + "px";
+  built.dataset.rw = w;
+}
+/** reserve as soon as the box is on screen (lesson steps start hidden), and again when its width changes */
+function holdBuilt(built, words){
+  reserveBuilt(built, words);
+  if (window.ResizeObserver && !built._ro){ built._ro = new ResizeObserver(()=>reserveBuilt(built, words)); built._ro.observe(built); }
+}
+
 // scroll the next unsolved card into view (one-handed flow on phones)
 function goNext(card){
   let n = card.nextElementSibling;
@@ -495,6 +521,12 @@ const TTS_CLIPS = new Map();            // clean text -> Promise<blob URL | null
 const TTS_AUDIO = typeof Audio === "function" ? new Audio() : null;
 if (TTS_AUDIO) TTS_AUDIO.preload = "auto";
 let TTS_RUN = 0, TTS_DOWN_UNTIL = 0;    // RUN bumps on every play/stop; DOWN = server failing, use browser voice for a minute
+// The server makes NEW clips with Workers AI's daily allowance (resets 00:00 UTC); stored clips are served without it.
+// When it says the allowance is used up, the sentence plays in the device voice right away (no retry pause, no
+// "server down" minute), and the next sentences still ask the server, because stored ones keep the natural voice.
+const TTS_QUOTA_KEY = "fv-tts-quota";
+function ttsQuotaSeen(){ try { return Date.now() < +(sessionStorage.getItem(TTS_QUOTA_KEY) || 0); } catch { return false; } }
+function ttsQuotaMark(){ const d = new Date(); d.setUTCHours(24, 0, 0, 0); try { sessionStorage.setItem(TTS_QUOTA_KEY, String(d.getTime())); } catch {} }
 let TTS_END = null;                     // onend of what is playing now: also called when it gets interrupted (like speechSynthesis did)
 const TTS_PRE = []; let TTS_PRE_N = 0;
 
@@ -541,10 +573,14 @@ function ttsLoad(t){
   if (p) return p;                        // already fetched clips keep working offline
   if (!TTS_AUDIO || !t || Date.now() < TTS_DOWN_UNTIL || navigator.onLine === false) return Promise.resolve(null);
   p = fetch("/api/tts?text="+encodeURIComponent(t))
-    .then(r=>{ if (!r.ok || !/audio/.test(r.headers.get("content-type")||"")) throw r.status; return r.blob(); })
+    .then(async r=>{ if (!r.ok || !/audio/.test(r.headers.get("content-type")||"")){
+      const j = await r.json().catch(()=>({}));
+      throw j.error === "ai_quota" ? "quota" : r.status; } return r.blob(); })
     .then(b=>ttsPadTail(b)).then(b=>URL.createObjectURL(b))
-    .catch(e=>{ if (e !== 400 && e !== 413){ TTS_CLIPS.delete(t); TTS_DOWN_UNTIL = Date.now()+60000;
-      if (window.logErr) logErr("tts_failed", typeof e === "number" ? "HTTP " + e : navigator.onLine === false ? "offline" : (e && e.message) || String(e)); } return null; });
+    .catch(e=>{
+      if (e === "quota"){ TTS_CLIPS.delete(t); if (!ttsQuotaSeen()) { ttsQuotaMark(); if (window.logErr) logErr("tts_quota", "new sentences use the device voice until 00:00 UTC"); } return null; }
+      if (e !== 400 && e !== 413){ TTS_CLIPS.delete(t); TTS_DOWN_UNTIL = Date.now()+60000;
+        if (window.logErr) logErr("tts_failed", typeof e === "number" ? "HTTP " + e : navigator.onLine === false ? "offline" : (e && e.message) || String(e)); } return null; });
   TTS_CLIPS.set(t, p);
   if (TTS_CLIPS.size > TTS_KEEP){ const k = TTS_CLIPS.keys().next().value; TTS_CLIPS.get(k).then(u=>u && URL.revokeObjectURL(u)); TTS_CLIPS.delete(k); }
   return p;
@@ -568,10 +604,18 @@ function pickVoice(){
 }
 if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function ttsBrowser(t, slow, done){
-  if (!("speechSynthesis" in window)){ done(); return; }
+  if (!("speechSynthesis" in window)){ if (window.logErr) logErr("tts_no_device_voice", "no speechSynthesis"); done(); return; }
+  if (!VOICE) pickVoice();
   const u = new SpeechSynthesisUtterance(t);
   u.lang = "en-US"; u.rate = Math.min(1, ttsRate(slow) + 0.05); if (VOICE) u.voice = VOICE;
-  u.onend = u.onerror = done;
+  let over = false, started = false;
+  const end = ()=>{ if (over) return; over = true; clearTimeout(guard); done(); };
+  u.onstart = ()=>{ started = true; };
+  u.onend = end;
+  u.onerror = e=>{ if (e && !/interrupted|canceled/.test(e.error) && window.logErr) logErr("tts_device_" + (e.error || "error"), VOICE ? VOICE.name : "no English voice"); end(); };
+  // some Android/Chrome builds never start or never fire onend: never leave the play button stuck
+  const guard = setTimeout(()=>{ if (!started && window.logErr) logErr("tts_device_silent", VOICE ? VOICE.name : "no English voice"); if (!started) end(); }, 4000);
+  if (speechSynthesis.paused) speechSynthesis.resume();   // Chrome can come back from a background tab paused
   speechSynthesis.speak(u);
 }
 function ttsPlayOne(t, slow, run, done){
@@ -619,6 +663,7 @@ function canSpeak(){ return !!TTS_AUDIO || "speechSynthesis" in window; }
 // iOS only lets an <audio> play later (after a fetch) if it was started once inside a tap: play 1 silent sample on the first tap
 function ttsUnlock(){
   removeEventListener("pointerdown", ttsUnlock, true);
+  if ("speechSynthesis" in window){ try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.rate = 2; speechSynthesis.speak(u); } catch {} }
   const a = TTS_AUDIO; if (!a || a.src) return;
   a.src = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
   const pr = a.play(); if (pr) pr.then(()=>{ if (a.src.startsWith("data:")) a.pause(); }).catch(()=>{});

@@ -123,9 +123,9 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
       const built = box.querySelector(".built"), bank = box.querySelector(".bank");
       const fill = ()=>{ built.innerHTML = ""; bank.innerHTML = "";
         shuffle(words).forEach(w=>{ const ch=document.createElement("button"); ch.className="chip"; ch.textContent=w; bank.append(ch);
-          ch.onclick=()=>{ if (box.dataset.done) return; const b=document.createElement("button"); b.className="chip"; b.textContent=w; built.append(b); ch.classList.add("used");
+          ch.onclick=()=>{ if (box.dataset.done) return; reserveBuilt(built, words); const b=document.createElement("button"); b.className="chip"; b.textContent=w; built.append(b); ch.classList.add("used");
             b.onclick=()=>{ if (box.dataset.done) return; b.remove(); ch.classList.remove("used"); };
-            if (built.children.length === words.length) fin([...built.children].map(x=>x.textContent).join(" ") === p.full); }; }); };
+            if (built.children.length === words.length) fin([...built.children].map(x=>x.textContent).join(" ") === p.full); }; }); holdBuilt(built, words); };
       fill();
       box.querySelector("[data-r]").onclick = ()=>{ if (!box.dataset.done) fill(); };
     }
