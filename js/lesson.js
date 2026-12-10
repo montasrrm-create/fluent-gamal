@@ -250,7 +250,7 @@
         if (answer.split(/\s+/).length < 2){ toast("اكتب الجملة كلها الأول", "info"); ta.focus(); return; }
         tries++; busy(btn, true);
         let r = await aiCheck({mode:"translate", ar:t.ar, ref:t.en, answer, lvl:L.lvl||L.level});
-        if (!r.status && r.error !== "not_english") r = {...r, ...localCheck(answer, t.en)};
+        if (!r.status && r.error !== "not_english"){ const lc = localCheck(answer, t.en); r = lc.status ? lc : {...r, ...lc}; }
         busy(btn, false);
         out.innerHTML = aiFeedback(r, {ref:t.en, answer});
         wireSay(out);
