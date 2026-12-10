@@ -76,6 +76,27 @@
   // pages that exist; anything else is a broken link (the host would otherwise show the home page silently)
   const PAGES = /^\/(index|lesson|grammar|review|profile|start|topics|practice)?(\.html)?$/;
   if (!PAGES.test(location.pathname)) logErr("page_not_found", location.pathname, {stack: document.referrer ? "from " + document.referrer.split("?")[0].replace(location.origin, "") : ""});
+  // layout guard: anything wider than the screen (text that pushed its card out) is reported once per page, with the
+  // element, so a missed case is found from the log and not from a learner's screenshot. Checked after load and after taps.
+  let ovDone = false, ovT = 0;
+  const desc = el => el.tagName.toLowerCase() + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : "");
+  function overflowCheck(){
+    if (ovDone || document.hidden) return;
+    const W = document.documentElement.clientWidth;
+    for (const el of document.body.querySelectorAll("main *, .sheet *, .signin *")){
+      const r = el.getBoundingClientRect();
+      if (!r.width || (r.right <= W + 2 && r.left >= -2)) continue;
+      let p = el.parentElement, clipped = false;                  // inside a box that scrolls or clips on purpose: fine
+      while (p && p !== document.body){ if (/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX)) { clipped = true; break; } p = p.parentElement; }
+      if (clipped) continue;
+      ovDone = true;
+      const path = [desc(el), el.parentElement ? desc(el.parentElement) : ""].filter(Boolean).reverse().join(" > ");
+      logErr("layout_overflow", path + " [" + Math.round(r.left) + "," + Math.round(r.right) + " of " + W + "]", {stack: (el.textContent || "").trim().slice(0, 120)});
+      return;
+    }
+  }
+  const ovLater = ()=>{ clearTimeout(ovT); ovT = setTimeout(()=>(window.requestIdleCallback || setTimeout)(overflowCheck), 1500); };
+  addEventListener("load", ovLater); addEventListener("click", ovLater, true);
   setTimeout(flush, 5000);                                         // leftovers from an earlier visit
   window.logErr = logErr;
 })();

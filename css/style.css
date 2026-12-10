@@ -608,7 +608,7 @@ h1,h2,h3{letter-spacing:0}
 .qtype{color:var(--text);flex-wrap:wrap;row-gap:2px;line-height:1.5}
 .qtype>.ic{color:var(--primary-text)}
 .qtype>span:not(.hint){flex:0 1 auto;min-width:0}
-.qtype .hint{white-space:nowrap;font-weight:500}
+.qtype .hint{font-weight:500;min-width:0}      /* the source line can be long: it wraps, never pushes the card wider */
 /* answered options: keep right/wrong fully visible, dim the rest; a ✓ / ✕ mark so colour is never the only signal */
 .opt{position:relative;color:var(--text)}
 .opt:disabled{opacity:1;cursor:default}
@@ -778,3 +778,20 @@ textarea.mic-target{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(i
 .opt.ar-opt{direction:rtl;text-align:right}
 .prac-story{max-width:720px;margin:0 auto}
 .prac-end .xp-line{margin:4px 0}
+
+/* =====================================================================
+   No horizontal overflow, anywhere (Gamal 2026-12-11). Text that is too long for its box goes to a new line; it never
+   pushes a card or the page wider than the screen.
+   1. flex and grid children may shrink below their content (the browser default min-width:auto is what let a long
+      line push its card out). :where() = zero specificity, so every explicit min-width above still wins.
+   2. long words, links and English runs break when they would not fit.
+   3. media never wider than its box; code wraps.
+   4. last guard: the page itself never scrolls sideways (clip keeps position:sticky working, unlike hidden).
+   errlog.js reports any page that still overflows (layout_overflow) with the element that caused it.
+   ===================================================================== */
+:where(*){min-width:0}
+:where(.ic, svg, img, .mini-btn, .qn, .badge){flex-shrink:0}
+body{overflow-wrap:anywhere}
+:where(img, video, iframe, canvas, svg, table){max-width:100%}
+:where(pre, code){white-space:pre-wrap}
+html, body{overflow-x:clip}
