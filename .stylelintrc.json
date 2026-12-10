@@ -1,0 +1,12 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "declaration-no-important": true,
+    "selector-max-id": 0,
+    "selector-max-compound-selectors": 3,
+    "selector-class-pattern": null,
+    "color-no-hex": [true, { "message": "Use a token from src/styles/tokens.css (var(--…))" }],
+    "property-disallowed-list": [["left", "right", "margin-left", "margin-right", "padding-left", "padding-right"], { "message": "Use logical properties (inset-inline-start, margin-inline-…): the app is RTL" }]
+  },
+  "overrides": [{ "files": ["src/styles/tokens.css"], "rules": { "color-no-hex": null } }]
+}

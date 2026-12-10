@@ -1,0 +1,39 @@
+/* آخر تحديث: 2026-12-11
+   Page-wide rules only: box model, the body, and the no-horizontal-overflow guarantee. Everything else lives in a
+   component's own *.module.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;            /* flex/grid children may shrink: long text wraps instead of pushing its box wider */
+}
+
+html,
+body {
+  overflow-x: clip;        /* the page never scrolls sideways (clip keeps position: sticky working) */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: anywhere; /* a word or English run longer than its box breaks instead of overflowing */
+}
+
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+[hidden] {
+  display: none;
+}

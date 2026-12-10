@@ -1,0 +1,39 @@
+{
+  "name": "fluentvibes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && stylelint \"src/**/*.css\" && depcruise src --config .dependency-cruiser.cjs",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "new:exercise": "node tools/new-exercise.mjs",
+    "codemap": "node tools/codemap.mjs",
+    "predev": "node tools/gen-registry.mjs",
+    "prebuild": "node tools/gen-registry.mjs",
+    "pretest": "node tools/gen-registry.mjs",
+    "precheck": "node tools/gen-registry.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@preact/preset-vite": "^2.10.6",
+    "@testing-library/preact": "^3.2.6",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.16.0",
+    "happy-dom": "^21.0.4",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "preact": "^11.3.0",
+    "zod": "^4.6.7"
+  }
+}

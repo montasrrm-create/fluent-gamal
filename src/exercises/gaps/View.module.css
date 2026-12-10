@@ -1,0 +1,19 @@
+.sentence {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.gap {
+  display: inline-block;
+  min-inline-size: 72px;
+  border-block-end: 2px solid var(--primary);
+  color: var(--primary-text);
+  font-weight: 700;
+  text-align: center;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-2);
+}

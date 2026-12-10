@@ -1,0 +1,48 @@
+/* آخر تحديث: 2026-12-11
+   Design tokens: the ONLY place colours, radii, spacing and fonts are defined. Components use var(--…) only
+   (stylelint refuses hex colours anywhere else). Palette "wave-spark", contrast numbers in _brand/BRAND.md.
+   One meaning per colour: primary = actions + progress · reward = points/streak · success/danger = right/wrong answers. */
+:root {
+  color-scheme: dark;
+
+  /* surfaces and text */
+  --bg: #12142A;
+  --surface: #191C37;
+  --surface-2: #1F2343;
+  --surface-3: #282D52;
+  --border: #2C3156;
+  --border-2: #40467A;
+  --text: #EEF0FA;
+  --text-2: #B4B8D6;
+  --text-3: #9097BE;
+
+  /* meaning colours */
+  --primary: #F9C23C;
+  --primary-hover: #FFD266;
+  --primary-soft: rgb(249 194 60 / 14%);
+  --on-primary: #1E1604;
+  --primary-text: #FAC94F;
+  --focus: #FFE4A3;
+  --reward: #FF9554;
+  --success: #3FD9A7;
+  --success-soft: rgb(63 217 167 / 14%);
+  --danger: #FF6B87;
+  --danger-soft: rgb(255 107 135 / 13%);
+  --selection: rgb(249 194 60 / 32%);
+
+  /* shape and motion */
+  --r-sm: 10px;
+  --r: 14px;
+  --r-lg: 20px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --tap: 44px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow: 0 10px 30px rgb(4 5 15 / 45%);
+
+  /* type */
+  --font: "Readex Pro", "IBM Plex Sans Arabic", system-ui, "Segoe UI", tahoma, sans-serif;
+}
