@@ -74,7 +74,7 @@
   addEventListener("online", ()=>setTimeout(flush, 1000));
   addEventListener("pagehide", flush);
   // pages that exist; anything else is a broken link (the host would otherwise show the home page silently)
-  const PAGES = /^\/(index|lesson|grammar|review|profile|start|topics)?(\.html)?$/;
+  const PAGES = /^\/(index|lesson|grammar|review|profile|start|topics|practice)?(\.html)?$/;
   if (!PAGES.test(location.pathname)) logErr("page_not_found", location.pathname, {stack: document.referrer ? "from " + document.referrer.split("?")[0].replace(location.origin, "") : ""});
   setTimeout(flush, 5000);                                         // leftovers from an earlier visit
   window.logErr = logErr;
