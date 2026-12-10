@@ -717,20 +717,36 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     const mr = s.mr = new MediaRecorder(s.stream, mime ? {mimeType:mime} : undefined);
     const type = mr.mimeType || mime || "audio/webm";
     s.abort = new AbortController();
-    // sound level: drives the bars (so the learner SEES they are heard), silence detection, and "nothing was said"
+    // sound level: drives the bars (so the learner SEES they are heard), silence detection, and "nothing was said".
+    // The AudioContext is made in the tap itself (browsers keep one made later paused, iPhones always). If it still
+    // does not run, levels are UNKNOWN: then nothing is judged by level (the audio is always sent, the bars just
+    // animate, and one-sentence mode stops when the transcript stops changing) — never a false "I heard nothing".
     let peak = 0, lastLoud = 0;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
-      s.ctx = new AC(); const an = s.ctx.createAnalyser(); an.fftSize = 512;
-      s.ctx.createMediaStreamSource(s.stream).connect(an);
-      const buf = new Uint8Array(an.fftSize);
-      s.level = ()=>{ an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); return m / 128; };
-    } catch { s.level = ()=>0.2; }
-    let sent = 0, busy = false, lastPrev = 0;
+      if (!s.ctx && AC) s.ctx = new AC();
+      if (s.ctx && s.ctx.state !== "running") await Promise.race([s.ctx.resume(), new Promise(r=>setTimeout(r, 400))]);
+      s.levelKnown = !!s.ctx && s.ctx.state === "running";
+      if (s.levelKnown){
+        const an = s.ctx.createAnalyser(); an.fftSize = 512;
+        s.ctx.createMediaStreamSource(s.stream).connect(an);
+        const buf = new Uint8Array(an.fftSize);
+        s.level = ()=>{ an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); return m / 128; };
+      }
+    } catch { s.levelKnown = false; }
+    if (!s.levelKnown){ s.level = ()=>0; peak = 1; }
+    if (s.done){ s.stream.getTracks().forEach(t=>t.stop()); return; }
+    let sent = 0, busy = false, lastPrev = 0, stable = 0;
     const preview = async ()=>{                     // transcribe what was said so far (words appear while speaking)
       if (busy || s.done || s.state !== "listening" || chunks.length === sent || Date.now() - s.t0 > STT_PREVIEW_UNTIL || peak < 0.06) return;
       busy = true; sent = chunks.length;
-      try { const t = await sttUpload(new Blob(chunks, {type}), s.abort.signal); if (!s.done && s.state === "listening" && t) show(s, t); } catch {}
+      try {
+        const t = await sttUpload(new Blob(chunks, {type}), s.abort.signal);
+        if (!s.done && s.state === "listening" && t){
+          s.heard = true; stable = t === s.text ? stable + 1 : 0; show(s, t);
+          if (!continuous && !s.levelKnown && stable >= 1) s.stop();   // one sentence, levels unknown: the words stopped changing
+        }
+      } catch {}
       busy = false;
     };
     mr.ondataavailable = e=>{ if (e.data && e.data.size) chunks.push(e.data); };
@@ -750,16 +766,19 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     };
     mr.start(1000);
     s.t0 = Date.now(); ui(s, "listening"); listening(s);
+    if (!s.levelKnown && note) note.classList.add("mic-st-anim");
     const bars = ()=>note && note.querySelectorAll(".mic-meter i");
     s.tick = setInterval(()=>{
       const lv = s.level(); peak = Math.max(peak, lv);
       if (lv > 0.08){ lastLoud = Date.now(); if (!s.heard){ s.heard = true; } }
-      const b = bars(); if (b && b.length) b.forEach((x, i)=>x.style.transform = `scaleY(${Math.min(1, 0.18 + lv * (1.6 + (i % 3) * 0.5))})`);
+      if (s.levelKnown){ const b = bars(); if (b && b.length) b.forEach((x, i)=>x.style.transform = `scaleY(${Math.min(1, 0.18 + lv * (1.6 + (i % 3) * 0.5))})`); }
+      else if (note && !note.classList.contains("mic-st-anim")) note.classList.add("mic-st-anim");
       const tEl = note && note.querySelector(".mic-time"); if (tEl) tEl.textContent = fmt(Date.now() - s.t0);
       const say = note && note.querySelector(".mic-say"); if (say && s.heard && s.state === "listening") say.textContent = "سامعك… كمّل";
       if (Date.now() - lastPrev >= STT_PREVIEW_MS){ lastPrev = Date.now(); preview(); }
       // one sentence (shadowing): stop by itself 1.4 s after the learner stops talking
-      if (!continuous && s.heard && Date.now() - lastLoud > 1400) s.stop();
+      if (!continuous && s.levelKnown && s.heard && Date.now() - lastLoud > 1400) s.stop();
+      if (!continuous && Date.now() - s.t0 > 15000) s.stop();      // one sentence never needs more than 15 s
     }, 100);
     s.maxT = setTimeout(()=>{ if (!s.done && s.state === "listening"){ toast("وقفنا عند دقيقة، ابعت ده وكمّل في تسجيل تاني", "info"); s.stop(); } }, STT_MAX_MS);
   }
@@ -771,6 +790,7 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     const s = S1 = ACTIVE_MIC = {base: target && target.value.trim() ? target.value.trim() + " " : "", text:"", t0:Date.now(), heard:false};
     s.engine = SR && !liveBroken() ? "live" : "rec";
     ui(s, "starting"); status("ثانية…", "msg");
+    if (REC_OK){ try { const AC = window.AudioContext || window.webkitAudioContext; if (AC){ s.ctx = new AC(); s.ctx.resume().catch(()=>{}); } } catch {} }   // inside the tap: allowed to run
     if (s.engine === "live") startLive(s); else startRec(s, false);
   };
 }

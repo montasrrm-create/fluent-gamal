@@ -1,5 +1,5 @@
 // FluentVibes service worker: offline shell + daily reminder notifications (FCM data messages).
-const CACHE = "fv-v11";
+const CACHE = "fv-v12";
 // Lesson audio kept on the device: a clip never changes for the same text (the server versions its own keys),
 // so it is served from here, offline too, and only downloaded once per device. Capped at TTS_MAX clips.
 const TTS = "fv-tts-v1", TTS_MAX = 1500;
