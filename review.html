@@ -15,14 +15,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261210m">
+<link rel="stylesheet" href="css/style.css?v=20261210n">
 </head>
 <body>
 <main id="main"></main>
-<script src="data/tracks.js?v=20261210m"></script>
-<script src="js/icons.js?v=20261210m"></script>
-<script src="js/common.js?v=20261210m"></script>
-<script type="module" src="js/cloud.js?v=20261210m"></script>
+<script src="data/tracks.js?v=20261210n"></script>
+<script src="js/icons.js?v=20261210n"></script>
+<script src="js/common.js?v=20261210n"></script>
+<script type="module" src="js/cloud.js?v=20261210n"></script>
 <script>
 // Hub (browse mode, tab bar): words due (SRS) + "غلطاتك". A session switches to focus mode: ✕ + progress on top, the action at the bottom.
 const main = document.getElementById("main");
@@ -116,15 +116,17 @@ function mistakes(){
   function next(){
     progress(done, n + again.size);
     const box = document.getElementById("mq"), b = document.getElementById("btns");
-    if (!queue.length) return endScreen(right ? "trophy" : "dumbbell", right ? "برافو عليك" : "كويس إنك جرّبت",
-      `جاوبت <bdi>${right}</bdi> صح. ${mistakesDue().length ? "اللي لسه محتاج تثبيت هيفضل هنا." : "كل غلطاتك اتقفلت."}`);
+    if (!queue.length){ const left = mistakesDue().length;
+      return endScreen(right ? "trophy" : "dumbbell", right ? "برافو عليك" : "كويس إنك جرّبت",
+        `جاوبت <bdi>${right}</bdi> صح. ${left ? `فاضل <bdi>${left}</bdi> ${left === 1 ? "سؤال" : "أسئلة"} محفوظين في «غلطاتك»، هيرجعولك المرة الجاية لحد ما تجاوبهم صح.` : "كل غلطاتك اتقفلت."}`); }
     const [key, m] = queue.shift(); box.dataset.over = "";
     b.innerHTML = `<button class="primary" id="nx" disabled><span>${m.t === "order" ? "رتّب الكلمات" : "اختار إجابة"}</span></button>`;
     const fin = good=>{
       mistakeAnswer(key, good); done++;
       if (good){ right++; addXP(3); sfx("ok"); } else { sfx("bad"); if (!again.has(key)){ again.add(key); queue.push([key, S.mist[key]]); } }
       const left = S.mist[key] && !S.mist[key].gone ? MIST_OK - (S.mist[key].ok || 0) : 0;
-      const fb = reveal(box.querySelector(".fbw"), `<div class="dfb ${good ? "ok" : "bad"}"><div class="dfb-h">${ic(good ? "circle-check" : "circle-x")}<b>${good ? (left ? "صح، مرة كمان وتتقفل" : "صح، كده اتقفلت") : "مش دي"}</b></div>
+      const fb = reveal(box.querySelector(".fbw"), `<div class="dfb ${good ? "ok" : "bad"}"><div class="dfb-h">${ic(good ? "circle-check" : "circle-x")}<b>${good ? (left ? "صح، مرة كمان وتتقفل" : "صح، كده اتقفلت") : "مش دي. الصح متعلّم عليه"}</b></div>
+        ${good ? "" : `<div class="hint">مش هننساها: ${again.has(key) && queue.some(([k])=>k === key) ? "هتيجيلك تاني في آخر المراجعة دي، و" : ""}هتفضل في «غلطاتك» لحد ما تجاوبها صح مرتين.</div>`}
         ${m.t === "order" || m.say ? `<button class="en say-line">${ic("volume-2")}<span>${esc(m.t === "order" ? m.en : m.say)}</span></button>` : ""}
         ${m.why ? `<div class="tip">${ic("lightbulb")}<div>${rich(m.why)}</div></div>` : ""}</div>`);
       const sl = fb.querySelector(".say-line"); if (sl) sl.onclick = ()=>speak(m.t === "order" ? m.en : m.say);
