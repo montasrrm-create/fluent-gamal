@@ -164,4 +164,22 @@ await test("every lesson/drill sentence splits into chunks the server accepts", 
   console.log(`      ${box.LESSONS.length} lessons, ${chunks.size} unique clips, ${chars} chars total (one full cache fill)`);
 });
 
+await test("client: every MP3 clip gets ~0.3 s of silent frames in its own format (end of words never clipped)", async () => {
+  const src = fs.readFileSync(root + "js/common.js", "utf8");
+  const consts = src.match(/^const MP3_KBPS[^\n]*\n^const MP3_HZ[^\n]*$/m)[0];
+  const box = vm.createContext({ Blob, Uint8Array, Array });
+  vm.runInContext(`${consts}\nasync ${grab("ttsPadTail")}\nthis.ttsPadTail = ttsPadTail;`, box);
+  const aura = new Uint8Array(7344); aura.set([0xFF, 0xF3, 0x64, 0xC4]);           // the voice's real header: MPEG-2 L3, 48 kbps, 24 kHz, mono
+  const out = new Uint8Array(await (await box.ttsPadTail(new Blob([aura], { type: "audio/mpeg" }))).arrayBuffer());
+  assert.equal(out.length, 7344 + 13 * 144);                                        // 13 frames x 24 ms = 0.31 s
+  assert.deepEqual([...out.slice(7344, 7348)], [0xFF, 0xF3, 0x64, 0xC4]);
+  assert.ok(out.slice(7348, 7344 + 144).every(x => x === 0));
+  const m1 = new Uint8Array(5000); m1.set([0xFF, 0xFB, 0x92, 0x64]);               // MPEG-1 L3 128 kbps 44.1 kHz stereo-ish header
+  const o1 = new Uint8Array(await (await box.ttsPadTail(new Blob([m1]))).arrayBuffer());
+  assert.equal((o1.length - 5000) % 417, 0); assert.ok(o1.length > 5000);
+  for (const odd of [new Uint8Array([0x49, 0x44, 0x33, 3, 0]), new Uint8Array([0x4F, 0x67, 0x67, 0x53]), new Uint8Array(0)]) {
+    const b = new Blob([odd]); assert.equal(await box.ttsPadTail(b), b);              // ID3 / Ogg / empty: untouched
+  }
+});
+
 console.log(`\n${passed} passed${process.exitCode ? ", some FAILED" : ""}`);

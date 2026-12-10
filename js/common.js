@@ -203,7 +203,11 @@ function bidiFixEl(el){
   if (!el || el.nodeType !== 1 || !el.firstChild || el.tagName === "BDI") return;
   const t = el.textContent;
   if (!/[A-Za-z]/.test(t) && !BIDI_HAS_AR.test(t)) return;
-  if (el.closest(BIDI_SKIP) || !bidiPlainKids(el)) return;
+  if (el.closest(BIDI_SKIP)) return;
+  // an "English" box whose text actually starts in Arabic (e.g. a quiz prompt «"جملة عربي" =») reads right-to-left:
+  // left-aligned LTR scrambled its quotes and "=". Decided by the first strong letter, so it follows the content.
+  if (el.classList.contains("en")){ const m = t.match(/[A-Za-z\u0600-\u06FF]/); el.classList.toggle("ar-led", !!m && !/[A-Za-z]/.test(m[0])); }
+  if (!bidiPlainKids(el)) return;
   const dir = getComputedStyle(el).direction;
   if (dir !== "rtl" && dir !== "ltr") return;                  // detached / not rendered
   const h = el.innerHTML, n = bidiHTML(h, dir);
@@ -494,13 +498,30 @@ function ttsSplit(text){
   });
   return out;
 }
+// The voice clips (MP3) end right on the last sound, and browsers drop the final frame or two of an MP3 (more so when
+// it plays slowed down), which clipped the end of words. So every clip gets ~0.3 s of silent frames appended, in the
+// clip's own format (read from its first frame header): whatever gets dropped is silence. Unknown formats are left as-is.
+const MP3_KBPS = {1:[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320], 2:[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160]};
+const MP3_HZ = {3:[44100,48000,32000], 2:[22050,24000,16000], 0:[11025,12000,8000]};
+async function ttsPadTail(blob, sec = 0.3){
+  try{
+    const h = new Uint8Array(await blob.slice(0, 4).arrayBuffer());
+    const ver = (h[1]>>3)&3, layer = (h[1]>>1)&3;               // ver 3 = MPEG-1, 2 = MPEG-2, 0 = MPEG-2.5; layer 1 = Layer III
+    if (h.length < 4 || h[0] !== 0xFF || (h[1]&0xE0) !== 0xE0 || layer !== 1 || ver === 1) return blob;
+    const br = MP3_KBPS[ver === 3 ? 1 : 2][h[2]>>4]*1000, hz = (MP3_HZ[ver]||[])[(h[2]>>2)&3];
+    if (!br || !hz) return blob;
+    const size = Math.floor((ver === 3 ? 144 : 72)*br/hz), n = Math.ceil(sec*hz/(ver === 3 ? 1152 : 576));
+    const f = new Uint8Array(size); f[0] = 0xFF; f[1] = h[1]|1; f[2] = h[2]&0xFD; f[3] = h[3];   // no CRC, no padding byte; all-zero body = silence
+    return new Blob([blob, ...Array(n).fill(f)], {type: blob.type || "audio/mpeg"});
+  }catch(e){ return blob; }
+}
 function ttsLoad(t){
   let p = TTS_CLIPS.get(t);
   if (p) return p;                        // already fetched clips keep working offline
   if (!TTS_AUDIO || !t || Date.now() < TTS_DOWN_UNTIL || navigator.onLine === false) return Promise.resolve(null);
   p = fetch("/api/tts?text="+encodeURIComponent(t))
     .then(r=>{ if (!r.ok || !/audio/.test(r.headers.get("content-type")||"")) throw r.status; return r.blob(); })
-    .then(b=>URL.createObjectURL(b))
+    .then(b=>ttsPadTail(b)).then(b=>URL.createObjectURL(b))
     .catch(e=>{ if (e !== 400 && e !== 413){ TTS_CLIPS.delete(t); TTS_DOWN_UNTIL = Date.now()+60000; } return null; });
   TTS_CLIPS.set(t, p);
   if (TTS_CLIPS.size > TTS_KEEP){ const k = TTS_CLIPS.keys().next().value; TTS_CLIPS.get(k).then(u=>u && URL.revokeObjectURL(u)); TTS_CLIPS.delete(k); }
