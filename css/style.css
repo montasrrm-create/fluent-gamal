@@ -304,7 +304,7 @@ details.rule summary::-webkit-details-marker{display:none}
 details.rule summary .chev{margin-inline-start:auto;transition:transform .2s}
 details.rule[open] summary .chev{transform:rotate(180deg)}
 details.rule>div{padding-bottom:12px}
-.built{min-height:56px;border:1.5px dashed var(--border-2);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.built{min-height:56px;border:1.5px dashed var(--border-2);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;direction:ltr;align-items:flex-start;align-content:flex-start}
 .has-reset{position:relative}
 .reset-ic{position:absolute;top:8px;left:8px}
 textarea{width:100%;min-height:150px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;font-size:16px}
