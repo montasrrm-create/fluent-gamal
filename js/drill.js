@@ -28,7 +28,7 @@ function unitStars(u){
   return m >= .9 ? 3 : m >= .6 ? 2 : m >= .25 ? 1 : 0;
 }
 const starTxt = n=>starsHTML(n);   // icon stars (no emoji)
-const TRACK_PRAISE = {hp:"التعويذة اشتغلت", st:"Deal!", br:"Bars!"};
+const TRACK_PRAISE = {hp:"التعويذة اشتغلت", st:"Deal!", br:"Bars!", sl:"No cap!"};
 
 /**
  * Run one round inside `host`.

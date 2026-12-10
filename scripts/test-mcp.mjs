@@ -124,7 +124,7 @@ ok(r.body.result.tools.every(t => t.description && t.inputSchema && t.inputSchem
 let t = await tool("get_authoring_guide", {});
 ok(t.text.includes("hp-p01") && t.text.includes("g-p-phrasal-2") && t.text.includes('"ar": "عمري ما هستسلم"') && t.text.includes(`${HOST}/lesson.html?id=`) && /emoji/i.test(t.text), "get_authoring_guide: examples + rules + host preview URL");
 t = await tool("list_tracks", {});
-ok(t.data.length === 6 && t.data[0].builtin_lessons.length > 0, "list_tracks");
+ok(t.data.length >= 7 && t.data[0].builtin_lessons.length > 0 && t.data.some(x => x.id === "sl" && x.explicit), "list_tracks");
 
 console.log("validators accept the real built-in examples");
 ok(validateLesson(lesson).ok, "hp-01 (as hp-p01) is valid", validateLesson(lesson).errors);

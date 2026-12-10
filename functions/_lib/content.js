@@ -289,7 +289,11 @@ stores them as drafts, and the owner publishes them. Uploaded content is on the 
 - English sentences: single spaces, normal punctuation, curly or straight apostrophes are both fine.
 
 ## Tracks (themes)
-${TRACKS_INFO.map(t => `- ${t.id}: ${t.name} — ${t.desc}`).join("\n")}
+${TRACKS_INFO.map(t => `- ${t.id}: ${t.name} — ${t.desc}${t.explicit ? " [EXPLICIT +18]" : ""}`).join("\n")}
+
+Explicit (+18) tracks (${TRACKS_INFO.filter(t => t.explicit).map(t => t.id).join(", ") || "none"}): the learner opted in and confirmed their age, so teach the language as it is really used,
+uncensored: swear words, sexual and crude slang, insults, and slurs spelled out in full (never f*ck). Explain how strong each word is, who can say it,
+and where it would get you in trouble; slurs are taught so the learner recognises them and knows not to use them. All other tracks stay clean.
 
 ## A) Lesson  (tool: upsert_lesson)
 id: "<track>-p<n or slug>" e.g. "hp-p01", "st-p-pricing" (lowercase). The track prefix decides where it appears.

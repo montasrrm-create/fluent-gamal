@@ -700,3 +700,7 @@ button.loading{opacity:.8;cursor:progress}
 .wr-pair .ic{width:15px;height:15px}
 .wr-bad{background:var(--danger-soft);color:var(--danger)} .wr-bad s{text-decoration-thickness:1.5px}
 .wr-good{background:var(--success-soft);color:var(--success)}
+
+/* explicit (+18) track */
+.adult-badge{border-color:#FF8A5B;color:#FF8A5B;font-weight:700}
+.adult-gate p{text-align:start;line-height:1.8}

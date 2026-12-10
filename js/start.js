@@ -49,7 +49,7 @@
     const sel = new Set((S.profile && S.profile.interests) || []);
     screen(`<h1>بتحب إيه؟</h1><p class="muted">اختار موضوع أو أكتر. الدروس هتيجي منهم، وتقدر تغيّرهم بعدين من البروفايل.</p>
       <div class="picks" role="group" aria-label="المواضيع">${TRACKS.map(t=>`<button class="pick ${sel.has(t.id) ? "on" : ""}" data-t="${t.id}" aria-pressed="${sel.has(t.id)}">
-        ${trackIcon(t, true)}<span class="grow"><b>${arT(t.name)}</b><span class="hint">${rich(t.desc)}</span></span><span class="pick-check">${ic("check")}</span></button>`).join("")}</div>
+        ${trackIcon(t, true)}<span class="grow"><b>${arT(t.name)}${adultBadge(t)}</b><span class="hint">${rich(t.desc)}</span></span><span class="pick-check">${ic("check")}</span></button>`).join("")}</div>
       <div class="onb-cta sticky"><button class="primary wide big" id="go"></button></div>`);
     const go = main.querySelector("#go");
     const upd = ()=>{ go.disabled = !sel.size; go.innerHTML = sel.size ? `<span>${only ? "احفظ" : "كمّل"}</span>${ic("chevron-left")}` : `<span>اختار موضوع واحد على الأقل</span>`; };

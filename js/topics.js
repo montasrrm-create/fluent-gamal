@@ -16,7 +16,7 @@
         const open = openId === t.id, mine = interests().includes(t.id);
         return `<div class="track acc ${open ? "open" : ""}" data-t="${t.id}">
           <button class="acc-h" aria-expanded="${open}" aria-controls="tr-${t.id}">${trackIcon(t, true)}
-            <span class="grow"><b>${arT(t.name)}${mine ? `<span class="lvbadge">من اهتماماتك</span>` : ""}</b><span class="hint"><bdi>${dn}</bdi> من <bdi>${ls.length}</bdi> دروس</span>
+            <span class="grow"><b>${arT(t.name)}${adultBadge(t)}${mine ? `<span class="lvbadge">من اهتماماتك</span>` : ""}</b><span class="hint"><bdi>${dn}</bdi> من <bdi>${ls.length}</bdi> دروس</span>
             <span class="bar"><span style="width:${ls.length ? dn/ls.length*100 : 0}%"></span></span></span>${ic("chevron-down","chev")}</button>
           <div class="acc-b" id="tr-${t.id}"><div class="rv-in"><p class="hint desc">${rich(t.desc)}</p>
             <ol>${all.map(l=>`<li><a href="lesson.html?id=${encodeURIComponent(l.id)}"><span class="lt">${arT(l.ar)}<span class="lvbadge">${l.level}</span>${l.tier === "pro" ? CONTENT.badge(l.locked) : ""}</span>

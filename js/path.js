@@ -15,11 +15,13 @@ const hasContent = ()=>typeof CONTENT !== "undefined";
   const cnt = {}; done.forEach(l=>{ cnt[lvOf(l)] = (cnt[lvOf(l)]||0) + 1; });
   const level = Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a] || CEFR.indexOf(b)-CEFR.indexOf(a))[0] || "A2";
   const ints = [...new Set(done.map(l=>l.id.split("-")[0]))];
-  S.profile = Object.assign({}, S.profile, {interests: ints.length ? ints : TRACKS.map(t=>t.id), level, onb: 1, inferred: 1, at: Date.now()});
+  S.profile = Object.assign({}, S.profile, {interests: ints.length ? ints : safeTracks(), level, onb: 1, inferred: 1, at: Date.now()});
   saveS();
 })();
 function needsOnboarding(){ return !(S.profile && S.profile.onb); }
-function interests(){ const i = S.profile && S.profile.interests; return i && i.length ? i : TRACKS.map(t=>t.id); }
+/** the default set of tracks: everything except explicit (+18) ones, which only an explicit choice adds */
+function safeTracks(){ return TRACKS.filter(t=>!t.explicit).map(t=>t.id); }
+function interests(){ const i = S.profile && S.profile.interests; return i && i.length ? i : safeTracks(); }
 
 /** every lesson the user can open: built-ins in recommended order, then uploaded ones they may open */
 function allLessons(withLocked){
@@ -57,8 +59,9 @@ function pathList(){
       if ((k+1) % PATH_EVERY === 0 && gi < units.length){ out.push(G(units[gi])); used.add(units[gi++].id); } });
     units.slice(gi).forEach(u=>{ out.push(G(u)); used.add(u.id); });
   });
-  // then the other tracks, so the path never runs dry while there is content left
-  levels.forEach(lv=>ls.filter(l=>l.level === lv && !used.has(l.id)).forEach(l=>{ out.push(L(l)); used.add(l.id); }));
+  // then the other tracks, so the path never runs dry while there is content left (never an explicit track nobody chose)
+  const optIn = l=>ints.includes(l.track) || !isExplicit(trackOf(l.id));
+  levels.forEach(lv=>ls.filter(l=>l.level === lv && !used.has(l.id) && optIn(l)).forEach(l=>{ out.push(L(l)); used.add(l.id); }));
   return out;
 }
 /** next step: an unfinished lesson/unit the learner was in the middle of comes first */
@@ -83,5 +86,6 @@ function levelProgress(lv = startLevel()){
 /** Pro items the free user would get at their level (teaser only; never part of the free path) */
 function proTeaser(){
   if (!hasContent() || CONTENT.state.plan === "pro") return 0;
-  return [...allLessons(true), ...allUnits(true)].filter(x=>x.locked && x.tier === "pro").length;
+  const ints = interests();
+  return [...allLessons(true), ...allUnits(true)].filter(x=>x.locked && x.tier === "pro" && (ints.includes(x.track) || !isExplicit(TRACKS.find(t=>t.id === x.track)))).length;
 }

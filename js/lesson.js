@@ -7,7 +7,7 @@
   document.body.classList.add("focus");
   const missing = ()=>{ main.innerHTML = `<div class="card empty-state fade-in"><div class="badge-ic">${ic("search")}</div><h2>الدرس ده مش موجود</h2>
     <p class="muted">يمكن اللينك قديم أو الدرس اتشال. مسارك مستنيك في الرئيسية.</p><a class="primary wide" href="index.html">${ic("house")}<span>ارجع للرئيسية</span></a></div>`; };
-  if (lessonById(id)) return run(lessonById(id));
+  if (lessonById(id)) return start(lessonById(id));
   // not built in → uploaded lesson from the server (js/content.js): may be Pro-only or a draft preview
   if (!id || typeof CONTENT === "undefined" || !trackOf(id)) return missing();
   main.innerHTML = `<div class="skel" style="height:22px;width:40%"></div><div class="skel" style="height:34px;width:75%"></div><div class="skel" style="height:220px"></div>`;
@@ -15,8 +15,23 @@
     if (!j.data){ main.innerHTML = CONTENT.lockedHTML(j.error, "lesson"); CONTENT.wireLocked(main); return; }
     const d = j.data.drill;
     if (d && typeof GRAMMAR !== "undefined" && !GRAMMAR.some(u=>u.id === d)){ const g = await CONTENT.item(d); if (g.data) GRAMMAR.push(g.data); }
-    main.innerHTML = ""; run(j.data);
+    main.innerHTML = ""; start(j.data);
   });
+
+  // explicit (+18) track: the learner confirms once (saved in the profile, synced) before its first lesson
+  function start(L){
+    if (!isExplicit(trackOf(L.id)) || (S.profile && S.profile.adult)) return run(L);
+    main.innerHTML = `<div class="card empty-state adult-gate fade-in"><div class="badge-ic">${ic("triangle-alert")}</div>
+      <h2>تنبيه: ألفاظ صريحة <bdi>(+18)</bdi></h2>
+      <p>المسار ده بيعلّمك إنجليزي الشارع والراب والإنترنت زي ما بيتقال بجد: شتايم، وألفاظ جنسية، وإهانات، وكلمات عنصرية بنشرحها عشان تفهمها لما تسمعها وتعرف إمتى ماتقولهاش.</p>
+      <p class="muted">مفيش رقابة على الكلام هنا، لأن ده الهدف. لو سنّك أقل من 18 أو مش مرتاح للكلام ده، ارجع واختار مسار تاني.</p>
+      <div class="sec-actions"><button class="primary wide" id="adult-ok"><span>أنا فوق 18، كمّل</span>${ic("chevron-left")}</button>
+        <a class="secondary" href="index.html">${ic("house")}<span>رجوع</span></a></div></div>`;
+    main.querySelector("#adult-ok").onclick = ()=>{
+      S.profile = Object.assign({}, S.profile, {adult: 1, at: Date.now()}); saveS();
+      main.innerHTML = ""; run(L);
+    };
+  }
 
   function run(L){
   const T = trackOf(L.id);
@@ -337,6 +352,7 @@
   // --- helpers ---
   async function aiCheck(body){
     if (!navigator.onLine) return {error:"offline"};
+    if (isExplicit(T)) body.style = "slang";        // slang lessons: street English counts as correct, no "fixing" it to formal
     const ac = new AbortController(), tm = setTimeout(()=>ac.abort(), 25000);
     try {
       const r = await fetch("/api/check", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body), signal:ac.signal});

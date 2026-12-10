@@ -83,7 +83,10 @@ function bdiRun(m){
   return `${pre}<bdi>${m}</bdi>${post}`;
 }
 const arT = s => rich(esc(s));   // Arabic title with English bits isolated
-const TRACK_IC = {hp:"wand-sparkles", st:"briefcase-business", br:"mic-vocal", ps:"brain", ai:"bot", cm:"messages-square"};
+const TRACK_IC = {hp:"wand-sparkles", st:"briefcase-business", br:"mic-vocal", ps:"brain", ai:"bot", cm:"messages-square", sl:"flame"};
+// explicit tracks (+18 language): opt-in only, never part of the default interests
+const isExplicit = t=>!!(t && t.explicit);
+const adultBadge = t=>isExplicit(t) ? `<span class="lvbadge adult-badge">+18</span>` : "";
 const trackIcon = (t, big)=>`<span class="tile-ic${big?" lg":""}" style="--tc:${t.color}">${ic(TRACK_IC[t.id] || "book-open")}</span>`;
 const starsHTML = n=>`<span class="stars" aria-label="${n} من 3 نجوم">${[0,1,2].map(i=>ic("star", i<n ? "fill" : "")).join("")}</span>`;
 

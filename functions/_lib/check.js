@@ -28,6 +28,7 @@ export function validate(body) {
   const mode = body.mode;
   if (mode !== "translate" && mode !== "mission") return { error: "bad_mode", status: 400 };
   const i = { mode, answer: clean(body.answer), lvl: /^(A1|A2|B1|B2)\+?$/.test(body.lvl || "") ? body.lvl : "B1" };
+  if (body.style === "slang") i.style = "slang";   // street-slang lessons (explicit track): judge as natural slang
   if (!i.answer) return { error: "empty", status: 400 };
   if (i.answer.length > LIMITS.answer) return { error: "too_long", status: 413 };
   if (!LATIN.test(i.answer)) return { error: "not_english", status: 422 };
@@ -58,16 +59,24 @@ const EX_M = `Examples of good replies:
 {"status":"close","fixed":"...the learner's text with small fixes...","note":"البداية قوية وعرّفت نفسك كويس. لما بتوصف حاجة بتحصل دلوقتي مع I لازم am قبل الفعل اللي بـ ing.","wrong":"I asking","right":"I am asking"}
 {"status":"correct","fixed":"","note":"إجابة حلوة ومكتملة، وفيها أرقام واضحة. جرّب المرة الجاية تختم بسؤال للـ Sharks.","wrong":"","right":""}`;
 
+const SLANG = `
+THIS IS A STREET-SLANG LESSON (African American English, hip-hop, internet and UK slang, swearing). Judge whether the English is NATURAL SLANG that a native speaker would say, not textbook English.
+- Slang grammar is CORRECT here: ain't, finna, gonna/wanna, habitual "be" (he be working), dropped is/are (he tired), double negatives (I don't want nothing), y'all, innit. Never "fix" these to formal English.
+- Swear words and crude words are normal here: keep them, never censor them with stars, never lecture about politeness.
+- "close" = slang used with the wrong meaning or in an unnatural way; put the natural slang in "fixed" and "right".
+- The one exception: the learner is Egyptian, so if they write the n-word (nigga/nigger), the note says this is the one word not to say, and "fixed" removes it.`;
+const sys = (i, task) => SYS + (i.style === "slang" ? SLANG : "") + task;
+
 export function messages(i) {
   if (i.mode === "translate") return [
-    { role: "system", content: SYS + `
+    { role: "system", content: sys(i, `
 Task: the learner translated an Arabic sentence into English.
 - "correct": the meaning is right and the English is natural and grammatical (ANY good wording counts, not only the reference; ignore capitals and final punctuation).
 - "close": meaning right but a real grammar/word mistake, or meaning slightly off. A different but correct word choice (became vs turned out, want vs ask for) is NOT a mistake: that is "correct".
 - "wrong": meaning wrong or mostly not translated.
 - "fixed": "" when correct; otherwise the learner's sentence with the smallest corrections (keep their wording when possible).
 - "note": when correct, a short specific praise; otherwise the main mistake and the rule, simply.
-${EX_T}` },
+${EX_T}`) },
     { role: "user", content: `Arabic: ${i.ar}
 Reference translation (one possible answer): ${i.ref || "-"}
 Learner (CEFR ${i.lvl}): ${i.answer}
@@ -75,12 +84,12 @@ Learner (CEFR ${i.lvl}): ${i.answer}
 Reply with the JSON only. The note in Egyptian Arabic.` },
   ];
   return [
-    { role: "system", content: SYS + `
+    { role: "system", content: sys(i, `
 Task: the learner wrote a short answer to a speaking/writing task in an English lesson. Judge the ENGLISH and whether it answers the task.
 - "correct": answers the task with no real mistakes. "close": answers it with some mistakes. "wrong": off-task or hard to understand.
 - "fixed": "" when correct; otherwise the learner's whole text with minimal corrections (keep their ideas, words and length; do not add new content).
 - "note": one specific praise of what they did well, then the single most useful improvement (a grammar point with the right form, a better word, or what the task still needs).
-${EX_M}` },
+${EX_M}`) },
     { role: "user", content: `Task: ${i.q}${i.hint ? `
 Task hint (Arabic): ${i.hint}` : ""}
 Learner (CEFR ${i.lvl}):
@@ -113,7 +122,7 @@ export function parseReply(out) {
 // The answer is keyed by its loose form (case, punctuation, spacing, contractions ignored), so "i'm happy"
 // and "I am happy." share one entry: the same correction for every user who writes it.
 export async function cacheUrl(origin, i) {
-  const hex = await sha256hex(JSON.stringify([CHECK_VERSION, i.mode, i.lvl, i.ar || "", i.ref || "", i.q || "", i.hint || "", loose(i.answer) || i.answer]));
+  const hex = await sha256hex(JSON.stringify([CHECK_VERSION, i.mode, i.lvl, i.ar || "", i.ref || "", i.q || "", i.hint || "", loose(i.answer) || i.answer, ...(i.style ? [i.style] : [])]));
   return `${origin}/api/check/__cache/${CHECK_VERSION}/${hex}`;
 }
 const storeKey = url => "check/" + url.split("/__cache/")[1];
