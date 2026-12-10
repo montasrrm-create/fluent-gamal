@@ -653,6 +653,7 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     let fin = "";
     const fallback = (why, persist = true)=>{       // this device's engine does not work: remember, carry on with "rec"
       if (s.done || s.engine !== "live") return;
+      if (s.stopped){ s.text = s.text || fin; return finish(s); }   // the learner pressed stop: never start recording behind their back
       if (persist) markLiveBroken(why);             // a passing network / busy-mic error only switches this one time
       clearInterval(s.tick);
       try { r.onend = r.onerror = r.onresult = null; r.abort(); } catch {}
@@ -660,8 +661,10 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
       if (REC_OK){ s.engine = "rec"; s.text = ""; startRec(s, true); }
       else finish(s, "التسجيل مش شغال على الجهاز ده. اكتب إجابتك بإيدك.");
     };
-    s.watch = setTimeout(()=>{ if (!s.audio) fallback("no_audio"); }, 3500);
-    r.onstart = ()=>{ ui(s, "listening"); listening(s);
+    // never started (the permission prompt can take a while, so this one is long and not remembered)
+    s.watch = setTimeout(()=>{ if (!s.started) fallback("no_start", false); }, 12000);
+    r.onstart = ()=>{ s.started = true; ui(s, "listening"); listening(s);
+      clearTimeout(s.watch); s.watch = setTimeout(()=>{ if (!s.audio) fallback("no_audio"); }, 3500);   // started but no microphone sound
       s.tick = setInterval(()=>{ const t = note && note.querySelector(".mic-time"); if (t) t.textContent = fmt(Date.now() - s.t0); }, 500); };
     r.onaudiostart = ()=>{ s.audio = true; clearTimeout(s.watch); };
     r.onspeechstart = ()=>{ s.heard = true; if (s.state === "listening") listening(s); };
@@ -682,15 +685,18 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
         // a refused mic permission vs. a missing speech service (Android without Google's engine reports this too)
         let st = "prompt"; try { st = (await navigator.permissions.query({name:"microphone"})).state; } catch {}
         if (st === "denied") return finish(s, "المايك مقفول للموقع ده. افتح إعدادات الموقع (علامة القفل جنب اللينك) واسمح بالمايك.");
+        return fallback(e.error, st === "granted");   // mic allowed but the engine refused: that is the engine
       }
       fallback(e.error, !/^(network|audio-capture)$/.test(e.error));   // service-not-allowed, language-not-supported…
     };
     r.onend = ()=>{
       if (s.engine !== "live") return;
-      if (!s.audio && !fin) return fallback("ended_silent");
-      s.text = fin; finish(s);
+      if (!s.audio && !fin && !s.stopped) return fallback("ended_silent");
+      if (fin.trim()) s.text = fin;                 // else keep the last interim words (some engines end without a final)
+      finish(s);
     };
     s.stop = ()=>{                                  // the button: stop now, and never wait more than 1.5 s
+      s.stopped = true;
       try { r.stop(); } catch {}
       s.kill = setTimeout(()=>{ try { r.abort(); } catch {} s.text = s.text || fin; finish(s); }, 1500);
     };
