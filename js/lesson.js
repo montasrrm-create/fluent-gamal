@@ -122,16 +122,16 @@
     const cEn = m.querySelector('[data-c=en]'), cAr = m.querySelector('[data-c=ar]');
     let pe=null, pa=null, done=0;
     shuffle(ws).forEach(w=>{ const t=document.createElement("button"); t.className="tile"; t.textContent=w[0]; t.dataset.k=w[0]; cEn.append(t);
-      t.onclick=()=>{ cEn.querySelectorAll(".tile").forEach(x=>x.classList.remove("sel")); t.classList.add("sel"); pe=t; speak(w[0],.85); chk(); }; });
+      t.onclick=()=>{ cEn.querySelectorAll(".tile").forEach(x=>x.classList.remove("picked")); t.classList.add("picked"); pe=t; speak(w[0],.85); chk(); }; });
     shuffle(ws).forEach(w=>{ const t=document.createElement("button"); t.className="tile"; t.textContent=w[1]; t.dataset.k=w[0]; cAr.append(t);
-      t.onclick=()=>{ cAr.querySelectorAll(".tile").forEach(x=>x.classList.remove("sel")); t.classList.add("sel"); pa=t; chk(); }; });
+      t.onclick=()=>{ cAr.querySelectorAll(".tile").forEach(x=>x.classList.remove("picked")); t.classList.add("picked"); pa=t; chk(); }; });
     function chk(){
       if(!pe||!pa) return;
-      if (pe.dataset.k===pa.dataset.k){ [pe,pa].forEach(x=>{x.classList.remove("sel");x.classList.add("ok")}); done++;
+      if (pe.dataset.k===pa.dataset.k){ [pe,pa].forEach(x=>{x.classList.remove("picked");x.classList.add("ok")}); done++;
         xp(5, done===ws.length ? "كلها صح" : ""); if (done===ws.length) pulseNext(); }
       else { const w = L.words.find(x=>x[0]===pe.dataset.k);
         if (w) mistake(`L:${L.id}:w:${w[0]}`, {t:"mcq", ar:"معناها إيه؟", q:w[0], say:w[0], opts:shuffle([w[1], ...shuffle(L.words.filter(x=>x!==w)).slice(0,3).map(x=>x[1])]), a:w[1], src:L.ar});
-        [pe,pa].forEach(x=>{x.classList.add("wrong"); setTimeout(()=>x.classList.remove("wrong","sel"),350)}); toast("جرّب تاني","bad"); }
+        [pe,pa].forEach(x=>{x.classList.add("wrong"); setTimeout(()=>x.classList.remove("wrong","picked"),350)}); toast("جرّب تاني","bad"); }
       pe=pa=null;
     }
     steps.push({el:m, name:"توصيل"});

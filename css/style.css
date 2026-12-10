@@ -274,7 +274,7 @@ body.typing .navbar,body.typing .review-btns,body.typing .tabbar{display:none}
 .col{display:grid;gap:8px;align-content:start}
 .tile{background:var(--surface-2);border:1.5px solid var(--border);border-radius:12px;padding:8px 6px;min-height:54px;display:flex;align-items:center;justify-content:center;
   font-size:.92rem;line-height:1.35;word-break:break-word;text-align:center;transition:.15s}
-.tile.sel{border-color:var(--primary);background:var(--primary-soft)}
+.tile.picked{border-color:var(--primary);background:var(--primary-soft)}
 .tile.ok{border-color:var(--success);background:var(--success-soft);opacity:.45;pointer-events:none}
 .tile.wrong{border-color:var(--danger);animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
