@@ -1,0 +1,35 @@
+.tile {
+  min-block-size: var(--tap);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-3);
+  border: 1.5px solid var(--border-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.tile:disabled {
+  cursor: default;
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.used {
+  visibility: hidden;
+}
+
+.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.right {
+  border-color: var(--success);
+  background: var(--success-soft);
+}

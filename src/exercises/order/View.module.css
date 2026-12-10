@@ -1,0 +1,68 @@
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.meaning {
+  margin: 0;
+  font-size: 1.1rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.reset {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--tap);
+  block-size: var(--tap);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.reset:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.line,
+.bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.line {
+  min-block-size: calc(var(--tap) + 2 * var(--space-2));
+  padding: var(--space-2);
+  border: 1.5px dashed var(--border-2);
+  border-radius: var(--r);
+}
+
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.ok {
+  color: var(--success);
+}
+
+.bad {
+  color: var(--danger);
+}
+
+.hole {
+  inline-size: calc(var(--tap) * 1.5);
+  min-block-size: var(--tap);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--r-sm);
+}

@@ -1,0 +1,19 @@
+// Old lesson (data/*.js) → this step's data. Old field: `words: [english, arabic, example?][]`.
+// The example sentence (3rd element) is not part of this step. Pure; undefined when there is nothing to convert.
+import type { WordsData } from "./kind";
+
+type Word = WordsData["items"][number];
+
+function toWord(w: unknown): Word | undefined {
+  if (!Array.isArray(w)) return undefined;
+  const [en, ar] = w as unknown[];
+  if (typeof en !== "string" || typeof ar !== "string") return undefined;
+  const e = en.trim(), a = ar.trim();
+  return e && a ? { en: e, ar: a } : undefined;
+}
+
+export function fromLegacy(L: Record<string, unknown>): WordsData | undefined {
+  if (!Array.isArray(L.words)) return undefined;
+  const items = L.words.map(toWord).filter((w): w is Word => w !== undefined);
+  return items.length ? { items } : undefined;
+}

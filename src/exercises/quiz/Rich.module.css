@@ -1,0 +1,41 @@
+.rich {
+  line-height: 1.7;
+}
+
+.rich p,
+.rich ul,
+.rich ol {
+  margin-block: 0 var(--space-2);
+}
+
+.rich ul,
+.rich ol {
+  padding-inline-start: var(--space-4);
+}
+
+.en {
+  font-weight: inherit;
+}
+
+.formula {
+  padding-inline: var(--space-1);
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+}
+
+.icon {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.bad {
+  color: var(--danger);
+}
+
+.ok {
+  color: var(--success);
+}
+
+.warn {
+  color: var(--reward);
+}

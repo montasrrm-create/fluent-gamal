@@ -1,0 +1,41 @@
+.term {
+  display: inline;
+}
+
+.word {
+  display: inline;
+  padding: 0 var(--space-1);
+  border: 0;
+  border-block-end: 2px dotted var(--primary);
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  box-decoration-break: clone;
+}
+
+.word:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.on {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.meaning {
+  display: inline-block;
+  max-inline-size: 100%;
+  margin-inline: var(--space-1);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 0.9em;
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
