@@ -572,39 +572,200 @@ function ttsUnlock(){
 addEventListener("pointerdown", ttsUnlock, true);
 
 // ===== Speech recognition =====
+// ===== speaking: one mic button, two engines =====
+// "live": the browser's own speech engine (SpeechRecognition): the words appear while you speak, no server cost.
+// "rec" : MediaRecorder + POST /api/stt (Workers AI Whisper): works on every phone/browser, no Google speech service
+//         needed. The recording so far is transcribed every ~2 s while you speak (words appear with a short delay)
+//         and once more on stop (final text).
+// "live" is used when the browser has it and it never failed on this device. If it fails to start (no audio within
+// 3.5 s, an engine/service error, or it ends before hearing anything) the device is remembered (localStorage fv-stt)
+// and the SAME tap carries on with "rec", so the learner just keeps talking.
+// Every state change goes through one function, and "stop" always finishes within 1.5 s even when the engine never
+// answers (some Android phones never fire onend), so the button can never get stuck on "وقّف".
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let ACTIVE_REC = null;
-/** Attach a mic button that appends English speech to a textarea (or calls onFinal). */
+const REC_OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const STT_KEY = "fv-stt";
+const STT_MAX_MS = 60000, STT_PREVIEW_MS = 2000, STT_PREVIEW_UNTIL = 45000;
+let ACTIVE_MIC = null;               // the session that owns the microphone right now
+const liveBroken = ()=>{ try { const v = JSON.parse(localStorage.getItem(STT_KEY) || "null"); return !!(v && v.rec && Date.now() - v.at < 30*864e5); } catch { return false; } };
+const markLiveBroken = why=>{ try { localStorage.setItem(STT_KEY, JSON.stringify({rec:1, at:Date.now(), why})); } catch {} };
+function recMime(){
+  for (const t of ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", "audio/ogg"])
+    if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t;
+  return "";
+}
+async function sttUpload(blob, signal){
+  const r = await fetch("/api/stt", {method:"POST", headers:{"content-type": (blob.type || "audio/webm").split(";")[0]}, body:blob, signal});
+  const j = await r.json().catch(()=>({}));
+  if (!r.ok) throw new Error(j.error || "stt_" + r.status);
+  return String(j.text || "").trim();
+}
+
+/** Attach a mic button that writes English speech into a textarea (target) and/or calls onFinal(text).
+ *  note: the small line under it, used for the live status (level bars, timer, messages).
+ *  continuous:false = one sentence (shadowing): stops by itself after the learner goes quiet. */
 function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
-  if (!SR){ btn.disabled = true; if (note) note.textContent = "الكلام بالمايك شغال في Chrome بس."; return; }
-  let rec = null;
-  btn.onclick = ()=>{
-    if (rec){ rec.stop(); return; }
-    if (ACTIVE_REC) ACTIVE_REC.stop();
-    stopSpeak();
-    rec = new SR(); ACTIVE_REC = rec;
-    rec.lang = lang; rec.continuous = continuous; rec.interimResults = true;
-    const base = target && target.value ? target.value.trim()+" " : "";
+  if (!SR && !REC_OK){ btn.disabled = true; if (note) note.textContent = "المتصفح ده مابيسجّلش صوت، اكتب بإيدك."; return; }
+  const label = btn.innerHTML;
+  let S1 = null;                     // current session
+
+  const status = (html, cls = "")=>{ if (note){ note.innerHTML = html; note.className = note.className.replace(/\s*mic-st-\S+/g, "") + (cls ? " mic-st-" + cls : ""); } };
+  const meter = ()=>`<span class="mic-meter" aria-hidden="true">${"<i></i>".repeat(5)}</span>`;
+  const listening = (s)=>status(`${meter()}<span class="mic-say">${s.heard ? "سامعك… كمّل" : "بسمعك… اتكلم بالإنجليزي"}</span><span class="mic-time">${fmt(Date.now() - s.t0)}</span>`
+    + (target ? "" : `<span class="mic-words en">${esc(s.text || "")}</span>`), s.engine === "live" ? "live mic-st-anim" : "live");
+  const fmt = ms=>{ const t = Math.floor(ms / 1000); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  const show = (s, text)=>{                       // words so far → textarea (or the note when there is none)
+    s.text = text;
+    if (target){ target.value = (s.base + text).trimStart(); target.scrollTop = target.scrollHeight; }
+    else if (note){ const w = note.querySelector(".mic-words") || note.appendChild(Object.assign(document.createElement("span"), {className:"mic-words en"})); w.textContent = text; }
+  };
+  const ui = (s, state)=>{
+    s.state = state;
+    btn.classList.toggle("on", state === "listening" || state === "starting");
+    btn.disabled = state === "processing";
+    btn.innerHTML = state === "listening" || state === "starting" ? ic("square","fill") + "<span>وقّف</span>"
+                  : state === "processing" ? `<span class="spin" aria-hidden="true"></span><span>بكتب كلامك…</span>` : label;
+    if (target){ target.readOnly = state !== "idle"; target.classList.toggle("mic-target", state === "listening" || state === "processing"); }
+  };
+
+  /** end of a session: final text in place, UI back to idle, onFinal called once */
+  function finish(s, msg){
+    if (s.done) return; s.done = true;
+    clearInterval(s.tick); clearTimeout(s.kill); clearTimeout(s.watch); clearTimeout(s.maxT);
+    if (s.stream) s.stream.getTracks().forEach(t=>t.stop());
+    if (s.ctx) s.ctx.close().catch(()=>{});
+    if (s.abort) s.abort.abort();
+    if (ACTIVE_MIC === s) ACTIVE_MIC = null;
+    if (S1 === s) S1 = null;
+    ui(s, "idle");
+    const text = (s.text || "").trim();
+    if (target){ target.value = (s.base + text).trim(); target.dispatchEvent(new Event("input")); }
+    if (msg) status(msg, "msg");
+    else if (!text) status("مسمعتش كلام. قرّب الموبايل من بُقّك واتكلم بصوت واضح.", "msg");
+    else status(target ? "" : `<span class="mic-words en">${esc(text)}</span>`);
+    if (onFinal) onFinal(text);
+  }
+
+  // ---------- engine 1: the browser's speech recognition ----------
+  function startLive(s){
+    const r = s.sr = new SR();
+    r.lang = lang; r.continuous = continuous; r.interimResults = true; r.maxAlternatives = 1;
     let fin = "";
-    const label = btn.innerHTML;
-    rec.onresult = e=>{
+    const fallback = (why, persist = true)=>{       // this device's engine does not work: remember, carry on with "rec"
+      if (s.done || s.engine !== "live") return;
+      if (persist) markLiveBroken(why);             // a passing network / busy-mic error only switches this one time
+      clearInterval(s.tick);
+      try { r.onend = r.onerror = r.onresult = null; r.abort(); } catch {}
+      clearTimeout(s.watch);
+      if (REC_OK){ s.engine = "rec"; s.text = ""; startRec(s, true); }
+      else finish(s, "التسجيل مش شغال على الجهاز ده. اكتب إجابتك بإيدك.");
+    };
+    s.watch = setTimeout(()=>{ if (!s.audio) fallback("no_audio"); }, 3500);
+    r.onstart = ()=>{ ui(s, "listening"); listening(s);
+      s.tick = setInterval(()=>{ const t = note && note.querySelector(".mic-time"); if (t) t.textContent = fmt(Date.now() - s.t0); }, 500); };
+    r.onaudiostart = ()=>{ s.audio = true; clearTimeout(s.watch); };
+    r.onspeechstart = ()=>{ s.heard = true; if (s.state === "listening") listening(s); };
+    r.onresult = e=>{
+      s.audio = true; s.heard = true;
       let tmp = "";
       for (let i = e.resultIndex; i < e.results.length; i++){
-        const r = e.results[i];
-        if (r.isFinal) fin += r[0].transcript.trim()+" "; else tmp += r[0].transcript;
+        const x = e.results[i];
+        if (x.isFinal) fin += x[0].transcript.trim() + " "; else tmp += x[0].transcript;
       }
-      if (target) target.value = base + fin + tmp;
-      if (note && !target) note.textContent = (fin+tmp).trim();
+      show(s, fin + tmp);
+      listening(s);
     };
-    rec.onstart = ()=>{ btn.classList.add("on"); btn.innerHTML = ic("square","fill") + " وقّف"; if (note && target) note.textContent = "بسمعك…"; };
-    rec.onerror = e=>{ if (note) note.textContent = e.error==="not-allowed" ? "اسمح للمتصفح يستخدم المايك (علامة القفل جنب اللينك)." :
-                         e.error==="no-speech" ? "مسمعتش حاجة، جرّب تاني." : "مشكلة في المايك: "+e.error; };
-    rec.onend = ()=>{
-      btn.classList.remove("on"); btn.innerHTML = label; rec = null; ACTIVE_REC = null;
-      if (target){ target.value = (base+fin).trim(); target.dispatchEvent(new Event("input")); if (note && note.textContent==="بسمعك…") note.textContent=""; }
-      if (onFinal) onFinal(fin.trim());
+    r.onerror = async e=>{
+      if (e.error === "aborted") return;
+      if (e.error === "no-speech") return finish(s, "مسمعتش حاجة. دوس على المايك واتكلم على طول.");
+      if (e.error === "not-allowed"){
+        // a refused mic permission vs. a missing speech service (Android without Google's engine reports this too)
+        let st = "prompt"; try { st = (await navigator.permissions.query({name:"microphone"})).state; } catch {}
+        if (st === "denied") return finish(s, "المايك مقفول للموقع ده. افتح إعدادات الموقع (علامة القفل جنب اللينك) واسمح بالمايك.");
+      }
+      fallback(e.error, !/^(network|audio-capture)$/.test(e.error));   // service-not-allowed, language-not-supported…
     };
-    rec.start();
+    r.onend = ()=>{
+      if (s.engine !== "live") return;
+      if (!s.audio && !fin) return fallback("ended_silent");
+      s.text = fin; finish(s);
+    };
+    s.stop = ()=>{                                  // the button: stop now, and never wait more than 1.5 s
+      try { r.stop(); } catch {}
+      s.kill = setTimeout(()=>{ try { r.abort(); } catch {} s.text = s.text || fin; finish(s); }, 1500);
+    };
+    try { r.start(); } catch { fallback("start_failed"); }
+  }
+
+  // ---------- engine 2: record + Whisper (/api/stt) ----------
+  async function startRec(s, switched){
+    ui(s, "starting");
+    status(switched ? "ثانية… بنشغّل التسجيل" : "ثانية…", "msg");
+    try { s.stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}}); }
+    catch (e){
+      return finish(s, e && e.name === "NotAllowedError" ? "المايك مقفول للموقع ده. افتح إعدادات الموقع (علامة القفل جنب اللينك) واسمح بالمايك."
+                     : e && e.name === "NotFoundError" ? "مفيش مايك متوصّل بالجهاز." : "المايك مش شغال دلوقتي، جرّب تاني.");
+    }
+    if (s.done){ s.stream.getTracks().forEach(t=>t.stop()); return; }
+    const mime = recMime(), chunks = [];
+    const mr = s.mr = new MediaRecorder(s.stream, mime ? {mimeType:mime} : undefined);
+    const type = mr.mimeType || mime || "audio/webm";
+    s.abort = new AbortController();
+    // sound level: drives the bars (so the learner SEES they are heard), silence detection, and "nothing was said"
+    let peak = 0, lastLoud = 0;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      s.ctx = new AC(); const an = s.ctx.createAnalyser(); an.fftSize = 512;
+      s.ctx.createMediaStreamSource(s.stream).connect(an);
+      const buf = new Uint8Array(an.fftSize);
+      s.level = ()=>{ an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); return m / 128; };
+    } catch { s.level = ()=>0.2; }
+    let sent = 0, busy = false, lastPrev = 0;
+    const preview = async ()=>{                     // transcribe what was said so far (words appear while speaking)
+      if (busy || s.done || s.state !== "listening" || chunks.length === sent || Date.now() - s.t0 > STT_PREVIEW_UNTIL || peak < 0.06) return;
+      busy = true; sent = chunks.length;
+      try { const t = await sttUpload(new Blob(chunks, {type}), s.abort.signal); if (!s.done && s.state === "listening" && t) show(s, t); } catch {}
+      busy = false;
+    };
+    mr.ondataavailable = e=>{ if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = async ()=>{
+      if (s.done) return;
+      if (peak < 0.06) return finish(s, "مسمعتش صوت. قرّب الموبايل من بُقّك واتكلم بصوت أعلى.");
+      ui(s, "processing"); status(`<span class="mic-say">بكتب كلامك…</span>`, "msg");
+      const ctl = new AbortController(), to = setTimeout(()=>ctl.abort(), 20000);
+      try { s.text = await sttUpload(new Blob(chunks, {type}), ctl.signal); finish(s); }
+      catch { finish(s, s.text ? "النت بطيء، ده اللي لحقنا نكتبه. راجعه أو اتكلم تاني." : "ماقدرناش نكتب كلامك (النت؟). جرّب تاني."); }
+      finally { clearTimeout(to); }
+    };
+    s.stop = ()=>{
+      clearInterval(s.tick);
+      try { if (mr.state !== "inactive") mr.stop(); else mr.onstop(); } catch { mr.onstop(); }
+      s.kill = setTimeout(()=>{ if (s.state !== "processing") finish(s); }, 1500);   // the recorder never answered
+    };
+    mr.start(1000);
+    s.t0 = Date.now(); ui(s, "listening"); listening(s);
+    const bars = ()=>note && note.querySelectorAll(".mic-meter i");
+    s.tick = setInterval(()=>{
+      const lv = s.level(); peak = Math.max(peak, lv);
+      if (lv > 0.08){ lastLoud = Date.now(); if (!s.heard){ s.heard = true; } }
+      const b = bars(); if (b && b.length) b.forEach((x, i)=>x.style.transform = `scaleY(${Math.min(1, 0.18 + lv * (1.6 + (i % 3) * 0.5))})`);
+      const tEl = note && note.querySelector(".mic-time"); if (tEl) tEl.textContent = fmt(Date.now() - s.t0);
+      const say = note && note.querySelector(".mic-say"); if (say && s.heard && s.state === "listening") say.textContent = "سامعك… كمّل";
+      if (Date.now() - lastPrev >= STT_PREVIEW_MS){ lastPrev = Date.now(); preview(); }
+      // one sentence (shadowing): stop by itself 1.4 s after the learner stops talking
+      if (!continuous && s.heard && Date.now() - lastLoud > 1400) s.stop();
+    }, 100);
+    s.maxT = setTimeout(()=>{ if (!s.done && s.state === "listening"){ toast("وقفنا عند دقيقة، ابعت ده وكمّل في تسجيل تاني", "info"); s.stop(); } }, STT_MAX_MS);
+  }
+
+  btn.onclick = ()=>{
+    if (S1){ if (S1.state === "listening" || S1.state === "starting"){ (S1.stop || (()=>finish(S1)))(); } return; }
+    if (ACTIVE_MIC && ACTIVE_MIC.stop) ACTIVE_MIC.stop();
+    stopSpeak();
+    const s = S1 = ACTIVE_MIC = {base: target && target.value.trim() ? target.value.trim() + " " : "", text:"", t0:Date.now(), heard:false};
+    s.engine = SR && !liveBroken() ? "live" : "rec";
+    ui(s, "starting"); status("ثانية…", "msg");
+    if (s.engine === "live") startLive(s); else startRec(s, false);
   };
 }
 

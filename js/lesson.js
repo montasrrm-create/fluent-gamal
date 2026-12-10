@@ -400,7 +400,7 @@
     const next = document.getElementById("next");
     next.innerHTML = `<span>${i===steps.length-2 ? "خلّص الدرس" : "كمّل"}</span>${ic("chevron-left")}`;
     next.onclick = ()=>show(cur+1);
-    closeSheet(); stopSpeak(); if (ACTIVE_REC) ACTIVE_REC.stop();
+    closeSheet(); stopSpeak(); if (ACTIVE_MIC && ACTIVE_MIC.stop) ACTIVE_MIC.stop();
     window.scrollTo({top:0, behavior:"instant"});
     if (steps[i].onShow) steps[i].onShow();
     // remember the step so a refresh, home "كمّل" or another device resumes exactly here; a finished lesson starts fresh

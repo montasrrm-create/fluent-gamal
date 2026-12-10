@@ -704,3 +704,19 @@ button.loading{opacity:.8;cursor:progress}
 /* explicit (+18) track */
 .adult-badge{border-color:#FF8A5B;color:#FF8A5B;font-weight:700}
 .adult-gate p{text-align:start;line-height:1.8}
+
+/* ===== mic status: level bars + timer while recording (js/common.js micButton) ===== */
+.mic-st-live{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--primary-text-2);font-weight:600}
+.mic-st-msg{display:flex;align-items:center;gap:8px}
+.mic-meter{display:inline-flex;align-items:center;gap:3px;height:18px;flex:none}
+.mic-meter i{width:4px;height:18px;border-radius:2px;background:var(--primary);transform:scaleY(.18);transform-origin:center;transition:transform 90ms linear}
+.mic-st-anim .mic-meter i{animation:micbar 1s ease-in-out infinite}
+.mic-st-anim .mic-meter i:nth-child(2){animation-delay:-.2s}.mic-st-anim .mic-meter i:nth-child(3){animation-delay:-.4s}
+.mic-st-anim .mic-meter i:nth-child(4){animation-delay:-.6s}.mic-st-anim .mic-meter i:nth-child(5){animation-delay:-.8s}
+@keyframes micbar{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(.9)}}
+.mic-time{font-variant-numeric:tabular-nums;color:var(--text-2);font-weight:500;direction:ltr;unicode-bidi:isolate;margin-inline-start:auto}
+.mic-words{flex-basis:100%;color:var(--text);font-weight:500}
+.mic-words:empty{display:none}
+textarea.mic-target{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 22%,transparent)}
+.mic.on{border-color:#ff6b6b;color:#ff8a8a;background:color-mix(in srgb,#ff6b6b 12%,transparent)}
+@media (prefers-reduced-motion:reduce){.mic-st-anim .mic-meter i{animation-duration:2.5s}}
