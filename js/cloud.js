@@ -11,27 +11,29 @@ const CLOUD = window.CLOUD = {enabled: !!FIREBASE_CONFIG, user: null, token: nul
   signIn(){}, signOut(){}};
 
 let pulledFor = null;   // uid whose account copy was merged in on this page load
-if (FIREBASE_CONFIG) start().catch(()=>{ CLOUD.error = true; emit(); });
+if (FIREBASE_CONFIG) start().catch(e=>{ CLOUD.error = true; if (window.logErr) logErr("auth_load_failed", (e && e.message) || String(e)); emit(); });
 
 async function start(){
   const [{initializeApp}, A] = await Promise.all([import(SDK+"firebase-app.js"), import(SDK+"firebase-auth.js")]);
   const auth = A.getAuth(initializeApp(FIREBASE_CONFIG));
   CLOUD.signIn = ()=>A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch(e=>{
     console.error("sign-in failed:", e && e.code, e);
-    if (e && e.code === "auth/popup-closed-by-user") return;
+    if (e && /popup-closed-by-user|cancelled-popup-request/.test(e.code)) return;
+    if (window.logErr) logErr("auth_signin_failed", (e && e.code) || (e && e.message) || String(e));
     toast("ماقدرناش نسجّل الدخول، جرّب تاني","bad"); });
   CLOUD.signOut = async ()=>{ await push(); await A.signOut(auth); };   // the progress stays on this device (now as a guest)
   A.onIdTokenChanged(auth, async u=>{
     CLOUD.user = u; CLOUD.token = u ? await u.getIdToken() : null;
     CLOUD.ready = true;                                  // from here on the pages trust CLOUD, not the device copy (common.js CL)
     if (u) acctRemember(u); else acctForget();
+    if (u && !CLOUD.token && window.logErr) logErr("auth_no_token", "signed in but no id token");
     if (!u) pulledFor = null;
     else if (pulledFor !== u.uid){ emit(); await pull(); }   // show who it is now; the progress merge follows
     emit();
   });
   // batched writes (free-tier friendly); a failed first pull is retried before anything is written
   setInterval(()=>{ if (CLOUD.user && pulledFor !== CLOUD.user.uid) pull().then(emit); else if (S_DIRTY) push(); }, 30000);
-  setInterval(async ()=>{ if (CLOUD.user) CLOUD.token = await CLOUD.user.getIdToken(); }, 40*60*1000);
+  setInterval(async ()=>{ if (CLOUD.user) try { CLOUD.token = await CLOUD.user.getIdToken(); } catch(e){ if (window.logErr) logErr("auth_token_refresh_failed", (e && e.code) || String(e)); } }, 40*60*1000);
   addEventListener("pagehide", ()=>push(true));
   document.addEventListener("visibilitychange", ()=>{ if (document.hidden) push(true); });
 }
@@ -53,7 +55,7 @@ async function pull(){
     pulledFor = uid; CLOUD.error = false;
     saveS(); await push();
     renderTop(); document.dispatchEvent(new Event("progress-synced"));
-  }catch(e){ CLOUD.error = true; }
+  }catch(e){ CLOUD.error = true; if (window.logErr) logErr("sync_pull_failed", navigator.onLine === false ? "offline" : (e && e.message) || String(e)); }
 }
 async function push(keepalive){
   if (!CLOUD.user || !CLOUD.token || !S_DIRTY || pulledFor !== CLOUD.user.uid) return;
@@ -61,7 +63,7 @@ async function push(keepalive){
   try{
     const r = await api("PUT", {data: S}, keepalive); if (!r.ok) throw new Error(r.status);
     CLOUD.lastSync = new Date(); CLOUD.error = false; emit();
-  }catch(e){ S_DIRTY = true; CLOUD.error = true; }
+  }catch(e){ S_DIRTY = true; CLOUD.error = true; if (!keepalive) if (window.logErr) logErr("sync_push_failed", navigator.onLine === false ? "offline" : (e && e.message) || String(e)); }
 }
 function emit(){ document.dispatchEvent(new Event("cloud-change")); }
 

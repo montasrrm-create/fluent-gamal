@@ -365,6 +365,7 @@
       } catch(e){ res = {error: e && e.name === "AbortError" ? "timeout" : navigator.onLine === false ? "offline" : "network"}; }
       finally { clearTimeout(tm); }
       if (res.error && attempt === 0 && /^(network|ai_down)$/.test(res.error)){ await new Promise(r=>setTimeout(r, 1200)); continue; }
+      if (res.error && res.error !== "offline" && res.error !== "not_english" && window.logErr) logErr("check_" + res.error, (body.mode || "check") + (attempt ? " after retry" : ""));
       return res;
     }
   }

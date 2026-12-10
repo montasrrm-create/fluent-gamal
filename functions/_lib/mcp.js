@@ -6,12 +6,14 @@ import { contentDb, subsDb } from "./db.js";
 import { checkAdminKey } from "./content-api.js";
 import { validateLesson, validateGrammar, metaOf, sizeError, authoringGuide, grammarIdRe } from "./content.js";
 import { TRACKS_INFO, BUILTIN_LESSONS, BUILTIN_GRAMMAR } from "./builtin-ids.js";
+import { errorReport, errorEvents, KEEP_DAYS } from "./errlog.js";
 
 export const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const SERVER_INFO = { name: "fluentvibes-content", title: "FluentVibes content", version: "1.0.0" };
 const INSTRUCTIONS = "Write and upload English lessons and grammar units (also tests) for FluentVibes, an app for Egyptian Arabic speakers. " +
   "Always call get_authoring_guide first and follow it exactly; then list_content to avoid duplicates. Uploads are drafts unless publish:true. " +
-  "The owner also manages Pro subscriptions here (grant_pro / revoke_pro / list_subscriptions) by the learner's Google email.";
+  "The owner also manages Pro subscriptions here (grant_pro / revoke_pro / list_subscriptions) by the learner's Google email, " +
+  "and watches what breaks for learners with error_report (problems grouped, most widespread first) and error_events (the raw events of one problem).";
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -85,6 +87,23 @@ export const TOOLS = [
   { name: "list_subscriptions", title: "List Pro subscriptions",
     description: "Subscription periods (email, months, starts_at, ends_at, note, revoked_at, active). Optional filters: email, active.",
     inputSchema: { type: "object", additionalProperties: false, properties: { email: STR("Only this email."), active: { type: "boolean", description: "true = only the period running now, false = ended, revoked or upcoming (stacked) periods." } } },
+    annotations: RO },
+  { name: "error_report", title: "Errors learners hit (grouped)",
+    description: "Every failure learners meet is logged automatically: browser JavaScript errors, unknown pages, mic/recording and speech-to-text failures (mic_*), AI correction failures (check_*), voice (tts_*), lessons that fail to load (lesson_*), sign-in and sync problems (auth_*, sync_*), and every failed server answer or crash (server_*, incl. 401/403/404/5xx). " +
+      "This returns them grouped by problem (fp = fingerprint), sorted by how many devices were affected, with event counts, signed-in users affected, first/last seen, an example message and page, plus totals and a per-day trend. " +
+      "Use it to find what breaks most and problems nobody reported. Then call error_events with an fp for details (stack, browser, times). code accepts * as wildcard, e.g. mic_* or server_*.",
+    inputSchema: { type: "object", additionalProperties: false, properties: {
+      days: { type: "integer", minimum: 1, maximum: KEEP_DAYS, description: "Look back this many days (default 7, max 90)." },
+      source: { type: "string", enum: ["client", "server"], description: "Only browser-side or only server-side errors." },
+      code: STR("Only this error code, * = wildcard (e.g. mic_*, check_ai_quota, server_*)."),
+      limit: { type: "integer", minimum: 1, maximum: 100, description: "Groups to return (default 20)." } } },
+    annotations: RO },
+  { name: "error_events", title: "Error events (details)",
+    description: "Raw logged error events, newest first: time, code, message, stack, page, repeats (n), uid (only when signed in), device id, browser (ua) and site version. Filter by fp (from error_report) or by uid; with no filter, the latest events of everything.",
+    inputSchema: { type: "object", additionalProperties: false, properties: {
+      fp: STR("Fingerprint of one problem, from error_report."), uid: STR("Only this learner (Firebase uid)."),
+      days: { type: "integer", minimum: 1, maximum: KEEP_DAYS, description: "Look back this many days (default 7)." },
+      limit: { type: "integer", minimum: 1, maximum: 200, description: "Events to return (default 30)." } } },
     annotations: RO },
 ];
 
@@ -176,6 +195,12 @@ async function callTool(env, origin, name, a) {
       const t = new Date().toISOString();
       const rows = await subsDb(env).list({ email, active: typeof a.active === "boolean" ? a.active : null });
       return text({ count: rows.length, items: rows.map(x => ({ ...x, active: !x.revoked_at && x.ends_at > t && x.starts_at <= t })) });
+    }
+    case "error_report": return text(await errorReport(env, { days: a.days, source: ["client", "server"].includes(a.source) ? a.source : null,
+      code: typeof a.code === "string" && a.code ? a.code.slice(0, 60) : null, limit: a.limit }));
+    case "error_events": {
+      const rows = await errorEvents(env, { fp: typeof a.fp === "string" ? a.fp.slice(0, 32) : null, uid: typeof a.uid === "string" ? a.uid.slice(0, 128) : null, days: a.days, limit: a.limit });
+      return text({ count: rows.length, items: rows });
     }
     case "delete_content": {
       const n = typeof a.id === "string" ? await C.remove(a.id) : 0;

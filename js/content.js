@@ -81,6 +81,7 @@ const CONTENT = (()=>{
   const badge = lock=>`<span class="lvbadge pro-badge">${lock ? ic("lock") : ""}<span>Pro</span></span>`;
   /** locked / missing state for a lesson or grammar unit (kind: "lesson" | "grammar") */
   function lockedHTML(err, kind = "lesson"){
+    if (window.logErr && err !== "sign_in" && err !== "pro_required") logErr(kind + "_" + err, location.search.replace(/[?&]key=[^&]*/, ""));
     const what = kind === "lesson" ? "الدرس ده" : "التمرين ده";
     const back = kind === "lesson" ? `<a class="secondary" href="index.html">${ic("house")}<span>الرئيسية</span></a>` : `<a class="secondary" href="grammar.html">${ic("dumbbell")}<span>كل القواعد</span></a>`;
     if (err === "not_found") return `<div class="card empty-state fade-in"><div class="badge-ic">${ic("search")}</div><h2>${what} مش موجود</h2>

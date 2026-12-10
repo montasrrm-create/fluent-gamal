@@ -374,7 +374,7 @@ async function enableReminder(){
   try{
     if (await PU().enable(null)) toast("تمام، هنفكّرك كل يوم في وقت مذاكرتك", "ok");
     else toast("الإشعارات اتقفلت. تقدر تفتحها من إعدادات المتصفح", "bad");
-  }catch(e){ toast("ماقدرناش نفعّل التذكير على الجهاز ده", "bad"); }
+  }catch(e){ if (window.logErr) logErr("push_enable_failed", (e && e.message) || String(e)); toast("ماقدرناش نفعّل التذكير على الجهاز ده", "bad"); }
 }
 function syncHeader(){
   const el = document.getElementById("topbar") || document.getElementById("focusbar"); if (el) document.documentElement.style.setProperty("--hdr", el.offsetHeight + "px");
@@ -543,7 +543,8 @@ function ttsLoad(t){
   p = fetch("/api/tts?text="+encodeURIComponent(t))
     .then(r=>{ if (!r.ok || !/audio/.test(r.headers.get("content-type")||"")) throw r.status; return r.blob(); })
     .then(b=>ttsPadTail(b)).then(b=>URL.createObjectURL(b))
-    .catch(e=>{ if (e !== 400 && e !== 413){ TTS_CLIPS.delete(t); TTS_DOWN_UNTIL = Date.now()+60000; } return null; });
+    .catch(e=>{ if (e !== 400 && e !== 413){ TTS_CLIPS.delete(t); TTS_DOWN_UNTIL = Date.now()+60000;
+      if (window.logErr) logErr("tts_failed", typeof e === "number" ? "HTTP " + e : navigator.onLine === false ? "offline" : (e && e.message) || String(e)); } return null; });
   TTS_CLIPS.set(t, p);
   if (TTS_CLIPS.size > TTS_KEEP){ const k = TTS_CLIPS.keys().next().value; TTS_CLIPS.get(k).then(u=>u && URL.revokeObjectURL(u)); TTS_CLIPS.delete(k); }
   return p;
@@ -590,7 +591,7 @@ function ttsPlayOne(t, slow, run, done){
     a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = true;
     a.playbackRate = rate;
     const pr = a.play();
-    if (pr) pr.catch(e=>{ if (e && e.name !== "AbortError") toBrowser(); });
+    if (pr) pr.catch(e=>{ if (e && e.name !== "AbortError"){ if (window.logErr) logErr("tts_play_failed", e.name + ": " + e.message); toBrowser(); } });
   });
 }
 function stopSpeak(){
@@ -729,13 +730,14 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     let fin = "";
     const fallback = (why, persist = true)=>{       // this device's engine does not work: remember, carry on with "rec"
       if (s.done || s.engine !== "live") return;
+      if (window.logErr) logErr("mic_live_" + why, "switching to recording");
       if (s.stopped){ s.text = s.text || fin; return finish(s); }   // the learner pressed stop: never start recording behind their back
       if (persist && !s.retriedLive) markLiveBroken(why);   // a passing network / busy-mic error only switches this one time
       clearInterval(s.tick);
       try { r.onend = r.onerror = r.onresult = null; r.abort(); } catch {}
       clearTimeout(s.watch);
       if (REC_OK){ s.engine = "rec"; s.text = ""; startRec(s, true); }
-      else finish(s, "التسجيل مش شغال على الجهاز ده. اكتب إجابتك بإيدك.");
+      else { if (window.logErr) logErr("mic_unsupported", "no live engine and no MediaRecorder"); finish(s, "التسجيل مش شغال على الجهاز ده. اكتب إجابتك بإيدك."); }
     };
     // never started (the permission prompt can take a while, so this one is long and not remembered)
     s.watch = setTimeout(()=>{ if (!s.started) fallback("no_start", false); }, 12000);
@@ -756,11 +758,12 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     };
     r.onerror = async e=>{
       if (e.error === "aborted") return;
-      if (e.error === "no-speech") return finish(s, "مسمعتش حاجة. دوس على المايك واتكلم على طول.");
+      if (e.error === "no-speech"){ if (window.logErr) logErr("mic_no_speech", "live engine heard nothing"); return finish(s, "مسمعتش حاجة. دوس على المايك واتكلم على طول."); }
       if (e.error === "not-allowed"){
         // a refused mic permission vs. a missing speech service (Android without Google's engine reports this too)
         let st = "prompt"; try { st = (await navigator.permissions.query({name:"microphone"})).state; } catch {}
-        if (st === "denied") return finish(s, "المايك مقفول للموقع ده. افتح إعدادات الموقع (علامة القفل جنب اللينك) واسمح بالمايك.");
+        if (st === "denied"){ if (window.logErr) logErr("mic_denied", "microphone permission refused");
+          return finish(s, "المايك مقفول للموقع ده. افتح إعدادات الموقع (علامة القفل جنب اللينك) واسمح بالمايك."); }
         return fallback(e.error, st === "granted");   // mic allowed but the engine refused: that is the engine
       }
       fallback(e.error, !/^(network|audio-capture)$/.test(e.error));   // service-not-allowed, language-not-supported…
@@ -782,6 +785,7 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
   // transcription failed: keep what was heard, say why, and offer to send the SAME recording again (no re-speaking).
   // Least bad when the server is down and this device has the browser engine: the next tap uses that engine.
   function failed(s, code){
+    if (window.logErr) logErr("mic_" + (code || "failed"), s.engine === "rec" ? "recording upload" : "live");
     const blob = s.blob, had = (s.text || "").trim();
     finish(s, (had ? "ده اللي لحقنا نكتبه قبل ما الاتصال يقف، راجعه. " : "") + esc(sttFailText(code))
       + (blob && code !== "too_long" ? ` <button type="button" class="txt mic-retry">${ic("rotate-ccw")}<span>ابعت التسجيل تاني</span></button>` : ""));
@@ -794,7 +798,7 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
         if (target){ target.value = ((target.value.trim() ? target.value.trim() + " " : "") + t).trim(); target.dispatchEvent(new Event("input")); status(""); }
         else status(`<span class="mic-words en">${esc(t)}</span>`);
         if (onFinal) onFinal(t);
-      } catch (e){ status(esc(sttFailText(e && e.message)), "msg"); }
+      } catch (e){ if (window.logErr) logErr("mic_retry_" + ((e && e.message) || "failed"), "resend recording"); status(esc(sttFailText(e && e.message)), "msg"); }
     };
     if (target && (code === "ai_quota" || code === "ai_down" || code === "offline")) setTimeout(()=>target.focus({preventScroll:true}), 50);
   }
@@ -860,7 +864,7 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     mr.ondataavailable = e=>{ if (e.data && e.data.size) chunks.push(e.data); };
     mr.onstop = async ()=>{
       if (s.done) return;
-      if (peak < 0.06) return finish(s, "مسمعتش صوت. قرّب الموبايل من بُقّك واتكلم بصوت أعلى.");
+      if (peak < 0.06){ if (window.logErr) logErr("mic_silent_recording", "peak " + peak.toFixed(3)); return finish(s, "مسمعتش صوت. قرّب الموبايل من بُقّك واتكلم بصوت أعلى."); }
       s.blob = new Blob(chunks, {type});
       if (s.failCode) return failed(s, s.failCode);
       ui(s, "processing"); status(`<span class="mic-say">بكتب كلامك…</span>`, "msg");
