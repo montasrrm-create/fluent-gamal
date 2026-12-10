@@ -53,7 +53,10 @@
   const initials = en=>`بتبدأ كده:<bdi class="en help-en" dir="ltr">${esc(en.trim().split(/\s+/).map((w,k)=>k===0 ? w : w[0] + "…").join(" "))}</bdi>`;
   const revealBox = en=>`<div class="aibox neutral"><div class="aihead">${ic("eye")}<span>ولا يهمك، دي الإجابة. اسمعها وقولها بصوت عالي.</span></div>
     <div class="fixrow"><button class="say-line" data-say="${esc(en)}">${ic("volume-2")}<span class="en">${esc(en)}</span></button></div>
-    <p class="ainote">هترجعلك في «غلطاتك» في المراجعة لحد ما تثبت.</p></div>`;
+    <p class="ainote">اتحفظت في «سبتها لبعدين» في المراجعة، ترجعلها وقت ما تحب.</p></div>`;
+  // «سبتها لبعدين»: a card left without an answer (skipped, «مش عارف», or «كمّل» pressed past it) is saved with skip:1
+  // and comes back in review under its own heading. c._later runs once, when the learner moves on from the step.
+  function later(c, key, payload, run){ c._later = ()=>{ c._later = null; if (!c.classList.contains("solved")) run ? run() : mistake(key, {...payload, skip:1}); }; }
   function wireHelp(c, {hint, reveal}){
     const row = c.querySelector(".help-row"); if (!row) return;
     const h = row.querySelector("[data-help=hint]");
@@ -160,9 +163,10 @@
       c.innerHTML = `<div class="en q"><span class="qn">${i+1}</span>${esc(g[0]).replace("___",'<span class="gap">?</span>')}</div>
         <div class="bank">${shuffle(opts).map(o=>`<button class="chip">${esc(o)}</button>`).join("")}</div><div class="fb"></div>${helpRow(false)}`;
       let tries=0, solved=false;
-      const gapMistake = ()=>mistake(`L:${L.id}:g:${i}`, {t:"mcq", ar:"كمّل الجملة", q:g[0], opts:shuffle([g[1], ...shuffle(opts.filter(o=>o!==g[1])).slice(0,3)]), a:g[1], say:g[0].replace("___",g[1]), src:L.ar});
+      const gapMistake = skip=>mistake(`L:${L.id}:g:${i}`, {t:"mcq", ar:"كمّل الجملة", q:g[0], opts:shuffle([g[1], ...shuffle(opts.filter(o=>o!==g[1])).slice(0,3)]), a:g[1], say:g[0].replace("___",g[1]), src:L.ar, ...(skip ? {skip:1} : {})});
+      later(c, `L:${L.id}:g:${i}`, null, ()=>gapMistake(1));
       wireHelp(c, {reveal: ()=>{
-        if (solved) return; solved=true; if (!tries) gapMistake();
+        if (solved) return; solved=true; c._later = null; gapMistake(1);
         c.querySelector(".gap").textContent=g[1]; c.querySelector(".bank").style.display="none";
         const fb=c.querySelector(".fb"); fb.className="fb"; fb.innerHTML=`${ic("eye")}<span>الإجابة: <span class="en">${esc(g[1])}</span>. هترجعلك في المراجعة.</span>`;
         c.classList.add("solved"); speak(g[0].replace("___",g[1])); goNext(c); checkAll(s, pulseNext);
@@ -188,6 +192,7 @@
       const c=document.createElement("div"); c.className="card";
       c.innerHTML = `${q[2]===-1?`<div class="qtype">${ic("circle-help")}<span>إنت تختار إيه؟</span><span class="hint">مافيش إجابة غلط</span></div>`:""}<div class="en q strong"><span class="qn">${i+1}</span>${esc(q[0])}</div><div class="opts">${q[1].map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="fb"></div>`;
       let answered=false;
+      if (q[2] !== -1) later(c, `L:${L.id}:q:${i}`, {t:"mcq", ar:"اختار الصح", q:q[0], opts:q[1].slice(), a:q[1][q[2]], why:q[3]||"", src:L.ar});
       c.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{
         if (answered) return; answered=true; const k=+o.dataset.k, fb=c.querySelector(".fb");
         if (q[2] === -1){ o.classList.add("right"); fb.className="fb ok"; fb.innerHTML=fbOk("ده اختيارك"); xp(5); }
@@ -232,8 +237,9 @@
       c.innerHTML = `${ar ? `<div class="q ar-q" style="padding-inline-end:48px">${arT(ar)}</div>` : `<div class="hint">جملة ${i+1}</div>`}<button class="icon-btn sm reset-ic" data-a="reset" aria-label="من الأول" title="من الأول">${ic("rotate-ccw")}</button><div class="built"></div><div class="bank"></div><div class="fb"></div>${helpRow()}`;
       const built=c.querySelector(".built"), bank=c.querySelector(".bank"), fb=c.querySelector(".fb");
       let tries=0, solved=false;
+      later(c, `L:${L.id}:o:${i}`, {t:"order", en:sent, ar:ar||"", src:L.ar});
       wireHelp(c, {hint: ()=>initials(sent), reveal: ()=>{
-        if (solved) return; solved=true; if (!tries) mistake(`L:${L.id}:o:${i}`, {t:"order", en:sent, ar:ar||"", src:L.ar});
+        if (solved) return; solved=true; c._later = null; mistake(`L:${L.id}:o:${i}`, {t:"order", en:sent, ar:ar||"", src:L.ar, skip:1});
         built.innerHTML = words.map(w=>`<button class="chip">${esc(w)}</button>`).join(""); bank.style.display="none"; c.querySelector(".reset-ic").remove();
         fb.className="fb"; fb.innerHTML=`${ic("eye")}<span>دي الإجابة. هترجعلك في المراجعة.</span>`; speak(sent);
         c.classList.add("solved"); goNext(c); checkAll(s, pulseNext);
@@ -271,9 +277,10 @@
       const ta = c.querySelector("textarea"), btn = c.querySelector("[data-check]"), out = c.querySelector(".aifb");
       micButton({btn:c.querySelector(".mic"), note:c.querySelector("[data-n]"), target:ta});
       let tries = 0, scored = false;
+      later(c, `L:${L.id}:t:${i}`, {t:"order", en:t.en, ar:t.ar, src:L.ar});
       wireHelp(c, {hint: ()=>initials(t.en), reveal: ()=>{
         if (ACTIVE_MIC && ACTIVE_MIC.stop) ACTIVE_MIC.stop();
-        if (!scored){ scored = true; mistake(`L:${L.id}:t:${i}`, {t:"order", en:t.en, ar:t.ar, src:L.ar}); }
+        scored = true; c._later = null; mistake(`L:${L.id}:t:${i}`, {t:"order", en:t.en, ar:t.ar, src:L.ar, skip:1});
         out.innerHTML = revealBox(t.en); wireSay(out); speak(t.en, .9);
         c.classList.add("solved"); btn.innerHTML = `${ic("wand-sparkles")}<span>صحّح إجابتي برضه</span>`;
         goNext(c); checkAll(s, pulseNext);
@@ -309,7 +316,9 @@
         <div class="act-row"><button class="secondary mic">${ic("mic")}<span>قول</span></button><button class="mini-btn say-btn">${ic("volume-2")}<span>اسمع</span></button><button class="mini-btn" data-slow title="اسمع أبطأ">${ic("snail")}<span>أبطأ</span></button></div>
         <div class="hint en" data-heard></div><div class="diff en"></div><div class="fb"></div>
         <div class="help-row"><button type="button" class="txt" data-skip>${ic("chevrons-left")}<span>مش قادر أقولها دلوقتي، تخطّاها</span></button></div>`;
+      later(c, `L:${L.id}:s:${i}`, {t:"say", en:sent, src:L.ar});
       c.querySelector("[data-skip]").onclick=()=>{ if (ACTIVE_MIC && ACTIVE_MIC.stop) ACTIVE_MIC.stop(); c.querySelector(".help-row").remove(); c.classList.add("solved");
+        c._later = null; mistake(`L:${L.id}:s:${i}`, {t:"say", en:sent, src:L.ar, skip:1}); toast("اتحفظت في «سبتها لبعدين» في المراجعة", "info");
         let n=c.nextElementSibling; while (n && !n.classList.contains("card")) n=n.nextElementSibling; if (n) goNext(c); else pulseNext(); };
       c.querySelector(".say-btn").onclick=()=>speak(sent,.9);
       c.querySelector("[data-slow]").onclick=()=>speak(sent,.7);
@@ -451,6 +460,7 @@
   segs.forEach(b=>b.onclick=()=>{ const j=+b.dataset.j; if (j<=reached && j!==cur) show(j); });
   function show(i){
     if (i < 0 || i >= steps.length) return;
+    if (i > cur && steps[cur]) steps[cur].el.querySelectorAll(".card").forEach(c=>c._later && c._later());
     cur=i; reached=Math.max(reached,i);
     steps.forEach((st,j)=>st.el.classList.toggle("active",j===i));
     segs.forEach((b,j)=>{ b.classList.toggle("on",j<=reached); b.classList.toggle("cur",j===i); b.disabled = j>reached; });

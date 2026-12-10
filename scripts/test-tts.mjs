@@ -127,7 +127,7 @@ await test("TTS_VOICE env override (only known voices)", async () => {
 const common = fs.readFileSync(root + "js/common.js", "utf8");
 const grab = name => { const m = common.match(new RegExp(`function ${name}\\(.*?\\r?\\n}\\r?\\n`, "s")); assert.ok(m, name); return m[0]; };
 const ctx = vm.createContext({ TTS_MAX: 380 });
-vm.runInContext(`const TTS_MAX = 380;\n${grab("ttsClean")}\n${grab("ttsSplit")}\nthis.ttsClean = ttsClean; this.ttsSplit = ttsSplit;`, ctx);
+vm.runInContext(`const TTS_MAX = 380;\n${grab("ttsClean")}\n${grab("ttsLively")}\n${grab("ttsSplit")}\nthis.ttsClean = ttsClean; this.ttsSplit = ttsSplit;`, ctx);
 const { ttsClean, ttsSplit } = ctx;
 
 await test("client split: sentences, abbreviations, decimals, long text", () => {
@@ -136,6 +136,9 @@ await test("client split: sentences, abbreviations, decimals, long text", () => 
   assert.deepEqual([...ttsSplit("He said \"Stop.\" Then he left.")], ["He said \"Stop.\"", "Then he left."]);
   assert.ok(ttsSplit(("word ".repeat(30) + ", ").repeat(5)).every(s => s.length <= 400));
   assert.deepEqual([...ttsSplit("😀 مرحبا")], []);
+  assert.deepEqual([...ttsSplit("profit")], ["Profit!"]);            // a lone word is said lively, not flat
+  assert.deepEqual([...ttsSplit("clever rhymes")], ["Clever rhymes!"]);
+  assert.deepEqual([...ttsSplit("Profit.")], ["Profit."]);
 });
 await test("client clean == server normalise (same cache entry), and server accepts it", () => {
   for (const s of ["“Don’t” — stop…", "It [was|be] fine 😀.", "Café au lait, please."]) {

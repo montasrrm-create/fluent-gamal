@@ -114,7 +114,7 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
         const good = normAns(inp.value) === normAns(p.ans);
         inp.classList.add(good ? "ok" : "bad"); inp.blur(); fin(good); };
       go.onclick = check; inp.onkeydown = e=>{ if (e.key==="Enter") check(); };
-      box.querySelector("[data-idk]").onclick = e=>{ if (box.dataset.done) return; e.currentTarget.closest(".help-row").remove(); inp.classList.add("bad"); inp.readOnly = true; fin(false); };
+      box.querySelector("[data-idk]").onclick = e=>{ if (box.dataset.done) return; box.dataset.idk = "1"; e.currentTarget.closest(".help-row").remove(); inp.classList.add("bad"); inp.readOnly = true; fin(false); };
       box.querySelector("[data-hint]").onclick = e=>{ e.currentTarget.innerHTML = ic("lightbulb") + `<span>بتبدأ بـ: <b class="en">${esc(p.ans.split(" ").map(w=>w[0]+"…").join(" "))}</b></span>`; };
     }
     else if (fmt==="order"){
@@ -129,9 +129,9 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
             if (built.children.length === words.length) fin([...built.children].map(x=>x.textContent).join(" ") === p.full); }; }); holdBuilt(built, words); };
       fill();
       box.querySelector("[data-r]").onclick = ()=>{ if (!box.dataset.done) fill(); };
-      box.querySelector("[data-idk]").onclick = e=>{ if (box.dataset.done) return; e.currentTarget.closest(".help-row").remove(); bank.style.display = "none"; fin(false); };
+      box.querySelector("[data-idk]").onclick = e=>{ if (box.dataset.done) return; box.dataset.idk = "1"; e.currentTarget.closest(".help-row").remove(); bank.style.display = "none"; fin(false); };
     }
-    box.dataset.done = "";
+    box.dataset.done = ""; box.dataset.idk = "";
     host.scrollIntoView({behavior:"smooth", block:"start"});
   }
 
@@ -150,7 +150,7 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
     } else {
       combo = 0; st.b[q.i] = 0; sfx("bad");
       mistake(`G:${q.u.id}:${q.i}`, {t:"mcq", ar: p.ar ? "كمّل الجملة: " + p.ar : "كمّل الجملة", q: clean(p.pre + "___" + p.post),
-        opts: shuffle([p.ans, ...shuffle(p.wrong).slice(0,3)]).map(optLabel), a: optLabel(p.ans), say: p.full, why: p.tip, src: q.u.ar});
+        opts: shuffle([p.ans, ...shuffle(p.wrong).slice(0,3)]).map(optLabel), a: optLabel(p.ans), say: p.full, why: p.tip, src: q.u.ar, ...(box.dataset.idk ? {skip:1} : {})});
       if (!back.has(key)){ back.add(key); queue.splice(Math.min(2, queue.length), 0, q); total++; }
     }
     saveS();

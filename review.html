@@ -15,15 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261210u">
+<link rel="stylesheet" href="css/style.css?v=20261210v">
 </head>
 <body>
 <main id="main"></main>
-<script src="data/tracks.js?v=20261210u"></script>
-<script src="js/errlog.js?v=20261210u"></script>
-<script src="js/icons.js?v=20261210u"></script>
-<script src="js/common.js?v=20261210u"></script>
-<script type="module" src="js/cloud.js?v=20261210u"></script>
+<script src="data/tracks.js?v=20261210v"></script>
+<script src="js/errlog.js?v=20261210v"></script>
+<script src="js/icons.js?v=20261210v"></script>
+<script src="js/common.js?v=20261210v"></script>
+<script type="module" src="js/cloud.js?v=20261210v"></script>
 <script>
 // Hub (browse mode, tab bar): words due (SRS) + "غلطاتك". A session switches to focus mode: ✕ + progress on top, the action at the bottom.
 const main = document.getElementById("main");
@@ -35,20 +35,23 @@ function browse(){
 }
 function hub(){
   browse();
-  const due = srsDue().length, total = Object.keys(S.srs).length, mist = mistakesDue().length;
-  const firstPrimary = mist ? "m" : due ? "w" : "";
+  const due = srsDue().length, total = Object.keys(S.srs).length, mist = dueOf(false).length, lat = dueOf(true).length;
+  const firstPrimary = mist ? "m" : due ? "w" : lat ? "l" : "";
   main.innerHTML = `<h1 class="page-title">المراجعة</h1><p class="muted">دقيقتين هنا كل يوم بيثبّتوا اللي اتعلمته.</p>
     <div class="rev-grid">
     <div class="card rev-card"><div class="rev-h"><span class="tile-ic lg" style="--tc:var(--danger)">${ic("repeat-2")}</span>
         <div class="grow"><b>غلطاتك</b><span class="hint">${mist ? `<bdi>${mist}</bdi> سؤال غلطت فيه. هنسألهولك لحد ما تجاوبه صح مرتين.` : "مفيش غلطات مستنياك. أي سؤال تغلط فيه هييجي هنا."}</span></div></div>
       ${mist ? `<button class="${firstPrimary === "m" ? "primary" : "secondary"} wide" id="goM">${ic("repeat-2")}<span>راجع غلطاتك</span></button>` : ""}</div>
+    <div class="card rev-card"><div class="rev-h"><span class="tile-ic lg" style="--tc:var(--reward)">${ic("bookmark")}</span>
+        <div class="grow"><b>سبتها لبعدين</b><span class="hint">${lat ? `<bdi>${lat}</bdi> ${lat === 1 ? "تمرين" : "تمارين"} عدّيته أو دوست فيه «مش عارف». مستنيينك هنا وقت ما تحب.` : "أي تمرين تتخطّاه أو تدوس فيه «مش عارف» هيستناك هنا، فاتخطّى وإنت مرتاح."}</span></div></div>
+      ${lat ? `<button class="${firstPrimary === "l" ? "primary" : "secondary"} wide" id="goL">${ic("bookmark")}<span>اتمرّن عليهم</span></button>` : ""}</div>
     <div class="card rev-card"><div class="rev-h"><span class="tile-ic lg">${ic("layers")}</span>
         <div class="grow"><b>الكلمات</b><span class="hint">${due ? `<bdi>${due}</bdi> كلمة ميعاد مراجعتها النهارده.` : total ? "مفيش كلمات ميعادها النهارده. ارجع بكرة." : "خلّص أول درس والكلمات هتظهر هنا."}</span></div></div>
       ${due ? `<button class="${firstPrimary === "w" ? "primary" : "secondary"} wide" id="goW">${ic("layers")}<span>راجع الكلمات</span></button>`
         : total ? `<button class="secondary wide" id="goAll">${ic("rotate-ccw")}<span>راجع كل الكلمات (<bdi>${total}</bdi>)</span></button>` : ""}</div>
     </div>`;
   const on = (id, f)=>{ const b = document.getElementById(id); if (b) b.onclick = f; };
-  on("goM", mistakes); on("goW", ()=>words(false)); on("goAll", ()=>words(true));
+  on("goM", ()=>mistakes(false)); on("goL", ()=>mistakes(true)); on("goW", ()=>words(false)); on("goAll", ()=>words(true));
   scrollTo({top:0, behavior:"instant"});
   flushCelebrations();
 }
@@ -108,35 +111,57 @@ function words(all){
 }
 
 // ----- mistakes: re-ask every wrong answer until it's right twice -----
-function mistakes(){
+// later = «سبتها لبعدين»: the ones the learner skipped / said «مش عارف» to (skip:1), kept apart from real mistakes
+const dueOf = later=>mistakesDue().filter(([,v])=>!!v.skip === later);
+function mistakes(later){
   focusBar();
-  const queue = shuffle(mistakesDue()), n = queue.length, again = new Set();
+  const queue = shuffle(dueOf(later)), n = queue.length, again = new Set();
+  const box0 = later ? "«سبتها لبعدين»" : "«غلطاتك»";
   let done = 0, right = 0;
   main.innerHTML = `<div class="mq" id="mq"></div>`;
   next();
   function next(){
     progress(done, n + again.size);
     const box = document.getElementById("mq"), b = document.getElementById("btns");
-    if (!queue.length){ const left = mistakesDue().length;
+    if (!queue.length){ const left = dueOf(later).length;
       return endScreen(right ? "trophy" : "dumbbell", right ? "برافو عليك" : "كويس إنك جرّبت",
-        `جاوبت <bdi>${right}</bdi> صح. ${left ? `فاضل <bdi>${left}</bdi> ${left === 1 ? "سؤال" : "أسئلة"} محفوظين في «غلطاتك»، هيرجعولك المرة الجاية لحد ما تجاوبهم صح.` : "كل غلطاتك اتقفلت."}`); }
+        `جاوبت <bdi>${right}</bdi> صح. ${left ? `فاضل <bdi>${left}</bdi> ${left === 1 ? "سؤال" : "أسئلة"} محفوظين في ${box0}، هيرجعولك المرة الجاية لحد ما تجاوبهم صح.` : later ? "خلّصت كل اللي كنت سايبه." : "كل غلطاتك اتقفلت."}`); }
     const [key, m] = queue.shift(); box.dataset.over = "";
-    b.innerHTML = `<button class="primary" id="nx" disabled><span>${m.t === "order" ? "رتّب الكلمات" : "اختار إجابة"}</span></button>`;
+    b.innerHTML = `<button class="primary" id="nx" disabled><span>${m.t === "order" ? "رتّب الكلمات" : m.t === "say" ? "قول الجملة" : "اختار إجابة"}</span></button>`;
     const fin = (good, idk)=>{
       mistakeAnswer(key, good); done++;
       if (good){ right++; addXP(3); sfx("ok"); } else { sfx("bad"); if (!again.has(key)){ again.add(key); queue.push([key, S.mist[key]]); } }
       const left = S.mist[key] && !S.mist[key].gone ? MIST_OK - (S.mist[key].ok || 0) : 0;
       const fb = reveal(box.querySelector(".fbw"), `<div class="dfb ${good ? "ok" : "bad"}"><div class="dfb-h">${ic(good ? "circle-check" : "circle-x")}<b>${good ? (left ? "صح، مرة كمان وتتقفل" : "صح، كده اتقفلت") : idk ? "دي الإجابة الصح، متعلّم عليها" : "مش دي. الصح متعلّم عليه"}</b></div>
-        ${good ? "" : `<div class="hint">مش هننساها: ${again.has(key) && queue.some(([k])=>k === key) ? "هتيجيلك تاني في آخر المراجعة دي، و" : ""}هتفضل في «غلطاتك» لحد ما تجاوبها صح مرتين.</div>`}
-        ${m.t === "order" || m.say ? `<button class="en say-line">${ic("volume-2")}<span>${esc(m.t === "order" ? m.en : m.say)}</span></button>` : ""}
+        ${good ? "" : `<div class="hint">مش هننساها: ${again.has(key) && queue.some(([k])=>k === key) ? "هتيجيلك تاني في آخر المراجعة دي، و" : ""}هتفضل في ${box0} لحد ما تجاوبها صح مرتين.</div>`}
+        ${m.t === "order" || m.t === "say" || m.say ? `<button class="en say-line">${ic("volume-2")}<span>${esc(m.en || m.say)}</span></button>` : ""}
         ${m.why ? `<div class="tip">${ic("lightbulb")}<div>${rich(m.why)}</div></div>` : ""}</div>`);
-      const sl = fb.querySelector(".say-line"); if (sl) sl.onclick = ()=>speak(m.t === "order" ? m.en : m.say);
-      if (m.t === "order" || m.say) speak(m.t === "order" ? m.en : m.say);
+      const sl = fb.querySelector(".say-line"); if (sl) sl.onclick = ()=>speak(m.en || m.say);
+      if (m.t === "order" || m.say) speak(m.en || m.say);
       const nx = document.getElementById("nx"); nx.disabled = false; nx.innerHTML = `<span>كمّل</span>${ic("chevron-left")}`; nx.onclick = next;
       syncNav();
     };
     const src = m.src ? `<span class="hint">من: ${arT(m.src)}</span>` : "";
-    if (m.t === "order"){
+    if (m.t === "say"){         // a speaking line the learner skipped: listen, then say it (70% = right, like the lesson)
+      box.innerHTML = `<div class="card fade-in"><div class="qtype">${ic("mic")}<span>قول ورايا</span>${src}</div>
+        <div class="en q strong">${esc(m.en)}</div>
+        <div class="act-row"><button class="secondary mic">${ic("mic")}<span>قول</span></button><button class="mini-btn say-btn">${ic("volume-2")}<span>اسمع</span></button><button class="mini-btn" data-slow>${ic("snail")}<span>أبطأ</span></button></div>
+        <div class="hint en" data-heard></div><div class="diff en"></div>
+        <div class="help-row"><button type="button" class="txt" data-idk>${ic("chevrons-left")}<span>مش دلوقتي، سيبها لبعدين</span></button></div><div class="fbw"></div></div>`;
+      let over = false;
+      box.querySelector(".say-btn").onclick = ()=>speak(m.en, .9);
+      box.querySelector("[data-slow]").onclick = ()=>speak(m.en, .7);
+      setTimeout(()=>{ if (!over) speak(m.en, .9); }, 300);
+      micButton({btn: box.querySelector(".mic"), note: box.querySelector("[data-heard]"), continuous: false, onFinal: said=>{
+        if (!said || over) return;
+        const r = compareSpeech(m.en, said);
+        box.querySelector(".diff").innerHTML = r.html + ` <b>${r.score}%</b>`;
+        if (r.score >= 70){ over = true; box.querySelector(".help-row")?.remove(); fin(true); }
+        else sfx("bad");
+      }});
+      box.querySelector("[data-idk]").onclick = ()=>{ if (over) return; over = true; if (ACTIVE_MIC && ACTIVE_MIC.stop) ACTIVE_MIC.stop();
+        stopSpeak(); done++; next(); };      // still saved: not counted as wrong, just left for later
+    } else if (m.t === "order"){
       const words = m.en.split(" ");
       box.innerHTML = `<div class="card fade-in"><div class="qtype">${ic("list-ordered")}<span>رتّب الجملة</span>${src}</div>
         ${m.ar ? `<div class="q ar-q">${arT(m.ar)}</div>` : ""}<div class="built"></div><div class="bank"></div><div class="help-row"><button type="button" class="txt" data-idk>${ic("eye")}<span>مش عارف، وريني الإجابة</span></button></div><div class="fbw"></div></div>`;

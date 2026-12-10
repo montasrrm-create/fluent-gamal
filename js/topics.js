@@ -5,7 +5,7 @@
   function draw(){
     renderTop(); renderTabs("profile");
     const nx = pathNext();
-    if (openId === null) openId = nx && nx.kind === "lesson" ? nx.track : "";
+    if (openId === null) openId = "";   // every topic starts closed: the learner opens the one they want (Gamal, 2026-12-10)
     const units = allUnits(true), gStars = GRAMMAR.reduce((s,u)=>s + unitStars(u), 0);
     main.innerHTML = `<a class="txt back-link" href="profile.html">${ic("chevron-right")}<span>البروفايل</span></a>
       <h1 class="page-title">كل المواضيع</h1><p class="muted">مسارك في الرئيسية بيختار لك لوحده. هنا تقدر تختار أي درس بنفسك.</p>

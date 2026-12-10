@@ -16,7 +16,7 @@ const dry = process.argv.includes("--dry");
 const common = fs.readFileSync(root + "js/common.js", "utf8");
 const grab = name => common.match(new RegExp(`function ${name}\\(.*?\\r?\\n}\\r?\\n`, "s"))[0];
 const ctx = vm.createContext({});
-vm.runInContext(`const TTS_MAX = 380;\n${grab("ttsClean")}\n${grab("ttsSplit")}\nthis.ttsSplit = ttsSplit;`, ctx);
+vm.runInContext(`const TTS_MAX = 380;\n${grab("ttsClean")}\n${grab("ttsLively")}\n${grab("ttsSplit")}\nthis.ttsSplit = ttsSplit;`, ctx);
 
 const box = vm.createContext({ console });
 const files = fs.readdirSync(root + "data").filter(f => f.endsWith(".js") && f !== "placement.js").sort((a, b) => (b === "tracks.js") - (a === "tracks.js"));

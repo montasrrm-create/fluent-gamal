@@ -583,6 +583,11 @@ function ttsClean(t){
   return String(t ?? "").replace(/[\[\]]|\|[^\]]*/g,"").replace(/[‘’ʼ`´]/g,"'").replace(/[“”«»]/g,'"')
     .replace(/[–—]/g," - ").replace(/…/g,"...").replace(/[^A-Za-z0-9À-ÿ .,!?;:'"()&%$#+=\/\-]/g," ").replace(/\s+/g," ").trim();
 }
+// A lone word ("profit") read bare comes out flat and bored (list-reading tone); the same word said as a little
+// exclamation ("Profit!") gets the lively intonation the voice has in sentences. 1-2 words without end punctuation only.
+function ttsLively(s){
+  return /^[A-Za-z][A-Za-z'\-]*( [A-Za-z][A-Za-z'\-]*)?$/.test(s) ? s[0].toUpperCase() + s.slice(1) + "!" : s;
+}
 function ttsSplit(text){
   const out = [];
   String(text ?? "").split(/\n+/).forEach(para=>{
@@ -594,7 +599,7 @@ function ttsSplit(text){
         let cut = s.lastIndexOf(", ", TTS_MAX); if (cut < 40) cut = s.lastIndexOf(" ", TTS_MAX); if (cut < 1) cut = TTS_MAX;
         out.push(s.slice(0, cut+1).trim()); s = s.slice(cut+1).trim();
       }
-      if (/[A-Za-z]/.test(s)) out.push(s);
+      if (/[A-Za-z]/.test(s)) out.push(ttsLively(s));
     });
   });
   return out;
@@ -776,7 +781,8 @@ function liveText(results){
 const liveBroken = ()=>liveBrokenAt(lsJSON(STT_KEY), Date.now());
 const markLiveFail = (why, definitive)=>lsSet(STT_KEY, liveFailNext(lsJSON(STT_KEY), why, definitive, Date.now()));
 const markLiveOk = ()=>{ if (localStorage.getItem(STT_KEY)) lsSet(STT_KEY, null); };
-const sttDown = ()=>{ const v = lsJSON(STT_DOWN_KEY); return !!(v && Date.now() < v.until); };
+// the voice (TTS) and transcription share ONE daily AI allowance: a voice "quota" means transcription is out too
+const sttDown = ()=>{ const v = lsJSON(STT_DOWN_KEY); return !!(v && Date.now() < v.until) || (typeof ttsQuotaSeen === "function" && ttsQuotaSeen()); };
 const markSttDown = code=>{ const until = sttDownUntil(code, Date.now()); if (until) lsSet(STT_DOWN_KEY, {until, code}); };
 const SERVER_DOWN = /^(ai_quota|ai_down|network|timeout|offline)$/;
 function recMime(){
@@ -889,8 +895,14 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     };
     // never started (the permission prompt can take a while, so this one is long and not counted against the device)
     s.watch = setTimeout(()=>{ if (!s.started) fallback("no_start", null); }, 12000);
-    r.onstart = ()=>{ s.started = true; ui(s, "listening"); listening(s);
-      clearTimeout(s.watch); s.watch = setTimeout(()=>{ if (!s.audio) fallback("no_audio", "guess"); }, 5000);   // started, but no sound event at all
+    // Started: from here the ENGINE decides (it ends by itself, or says no-speech). No guessing from missing sound
+    // events: Android's engine often sends none until the first words (2026-12-10: a working engine was dropped after
+    // 5 s for "no_audio" and the tap went to the server, which was out of allowance → "the mic does not record").
+    // The only safety net: an engine that stays silent for 20 s is ended (the button never stays on "وقّف").
+    r.onstart = ()=>{ s.started = true; s.tStart = Date.now(); ui(s, "listening"); listening(s);
+      clearTimeout(s.watch); s.watch = setTimeout(()=>{ if (!s.audio && !s.done && s.engine === "live"){
+        if (window.logErr) logErr("mic_live_silent", "no sound and no words for 20 s");
+        markLiveFail("silent", false); try { r.onend = null; r.abort(); } catch {} finish(s, "مسمعتش صوت. دوس على المايك تاني واتكلم على طول، أو اكتب الجملة بإيدك."); } }, 20000);
       s.tick = setInterval(()=>{ const t = note && note.querySelector(".mic-time"); if (t) t.textContent = fmt(Date.now() - s.t0); }, 500); };
     r.onaudiostart = r.onsoundstart = heard;
     r.onspeechstart = ()=>{ heard(); s.heard = true; if (s.state === "listening") listening(s); };
@@ -916,7 +928,12 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     };
     r.onend = ()=>{
       if (s.engine !== "live") return;
-      if (!s.audio && !fin && !s.text && !s.stopped) return fallback("ended_silent", "guess");
+      // ended at once with nothing at all = the engine did not really run → recording; ended later = nobody spoke
+      if (!s.audio && !fin && !s.text && !s.stopped){
+        if (!s.tStart || Date.now() - s.tStart < 1500) return fallback("ended_silent", "guess");
+        if (window.logErr) logErr("mic_no_speech", "live engine ended without words");
+        return finish(s, "مسمعتش حاجة. دوس على المايك واتكلم على طول.");
+      }
       if (fin && !(s.text || "").startsWith(fin)) s.text = fin;   // else keep the trailing interim words too (some engines end without a final)
       finish(s);
     };
