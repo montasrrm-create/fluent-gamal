@@ -738,7 +738,12 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
     if (s.done){ s.stream.getTracks().forEach(t=>t.stop()); return; }
     let sent = 0, busy = false, lastPrev = 0, stable = 0;
     const preview = async ()=>{                     // transcribe what was said so far (words appear while speaking)
-      if (busy || s.done || s.state !== "listening" || chunks.length === sent || Date.now() - s.t0 > STT_PREVIEW_UNTIL || peak < 0.06) return;
+      if (busy || s.done || s.state !== "listening") return;
+      if (chunks.length === sent){                 // no new audio since the last look (the track went quiet)
+        if (!continuous && !s.levelKnown && s.text) s.stop();
+        return;
+      }
+      if (Date.now() - s.t0 > STT_PREVIEW_UNTIL || peak < 0.06) return;
       busy = true; sent = chunks.length;
       try {
         const t = await sttUpload(new Blob(chunks, {type}), s.abort.signal);
@@ -796,7 +801,25 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
 }
 
 // ===== text compare for shadowing =====
-function normWords(s){ return s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean); }
+// numbers are compared as words: the speech engines write "$50,000" / "5%" where the lesson may say "fifty thousand dollars"
+const NUM_SMALL = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const NUM_TENS = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function numWords(n){
+  if (n < 20) return NUM_SMALL[n];
+  if (n < 100) return NUM_TENS[Math.floor(n / 10)] + (n % 10 ? " " + NUM_SMALL[n % 10] : "");
+  if (n < 1000) return NUM_SMALL[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + numWords(n % 100) : "");
+  for (const [v, w] of [[1e9,"billion"],[1e6,"million"],[1e3,"thousand"]]) if (n >= v) return numWords(Math.floor(n / v)) + " " + w + (n % v ? " " + numWords(n % v) : "");
+  return String(n);
+}
+function spellNumbers(s){
+  return s.replace(/\$\s?(\d[\d,]*(?:\.\d+)?)/g, "$1 dollars").replace(/(\d[\d,]*(?:\.\d+)?)\s?%/g, "$1 percent")
+    .replace(/\d[\d,]*(?:\.\d+)?/g, m=>{
+      const [i, d] = m.replace(/,/g, "").split("."); const n = +i;
+      if (!Number.isFinite(n) || n >= 1e12) return m;
+      return numWords(n) + (d ? " point " + d.split("").map(x=>NUM_SMALL[+x]).join(" ") : "");
+    });
+}
+function normWords(s){ return spellNumbers(s.toLowerCase()).replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean); }
 function compareSpeech(target, said){
   const T = normWords(target), A = normWords(said);
   // LCS on words
