@@ -81,6 +81,10 @@
         <div class="seg" role="radiogroup" aria-label="هدف كل يوم">${[[30,"خفيف"],[50,"عادي"],[100,"جامد"],[200,"وحش"]].map(([g,n])=>
           `<button role="radio" aria-checked="${S.goal===g}" data-g="${g}" class="${S.goal===g?"on":""}">${g}<small>${n}</small></button>`).join("")}</div>
         <div class="hint">عدد النقط اللي عايز تجمعها كل يوم. التمرين الواحد بيجيب حوالي 50.</div></div>
+      <div class="m-item stack"><div class="m-title">${ic("gauge")}<span>سرعة النطق</span></div>
+        <div class="seg" role="radiogroup" aria-label="سرعة النطق">${Object.entries(TTS_SPEEDS).map(([k, v])=>{ const on = (S.speed || TTS_SPEED_DEFAULT) === k;
+          return `<button role="radio" aria-checked="${on}" data-sp="${k}" class="${on?"on":""}">${v.n}<small>${v.h.replace("حوالي ", "").replace(" كلمة في الدقيقة", " كلمة/د")}</small></button>`; }).join("")}</div>
+        <div class="hint">كل الأصوات في التطبيق بتمشي على السرعة دي، وزرار «أبطأ» بيبطّأها أكتر. دوس على أي سرعة وهتسمع مثال.</div></div>
       ${reminderBlock()}
       <label class="m-item switch"><span class="m-title">${ic("volume-2")}<span class="grow"><span>الأصوات</span><span class="hint">الكليك، والصح والغلط</span></span></span>
         <input type="checkbox" role="switch" data-m="snd" ${S.sound===false?"":"checked"}></label>
@@ -117,6 +121,9 @@
     root.querySelectorAll("[data-g]").forEach(b=>b.onclick = ()=>{ S.goal = +b.dataset.g; saveS();
       root.querySelectorAll("[data-g]").forEach(x=>{ const o = x === b; x.classList.toggle("on", o); x.setAttribute("aria-checked", o); });
       toast(`هدفك بقى ${S.goal} نقطة في اليوم`, "info"); });
+    root.querySelectorAll("[data-sp]").forEach(b=>b.onclick = ()=>{ S.speed = b.dataset.sp; saveS();
+      root.querySelectorAll("[data-sp]").forEach(x=>{ const o = x === b; x.classList.toggle("on", o); x.setAttribute("aria-checked", o); });
+      speak("Hi! Is this speed comfortable for you? Great, let's keep going."); });
     const sw = root.querySelector('[data-m="push"]');
     if (sw) sw.onchange = async e=>{ e.target.disabled = true;
       if (e.target.checked) await enableReminder(); else { await P.disable(); toast("وقّفنا التذكير اليومي", "info"); }

@@ -16,7 +16,7 @@ let S_DIRTY = false;   // js/cloud.js syncs to the account (batched) when the us
  *  Keep in sync with functions/_lib/merge.js (the server applies the same merge on every save). */
 function mergeState(a, b){
   if (!b) return a; if (!a) return b;
-  const m = Object.assign({}, b, {goal: a.goal || b.goal, sound: a.sound !== undefined ? a.sound : b.sound});
+  const m = Object.assign({}, b, {goal: a.goal || b.goal, sound: a.sound !== undefined ? a.sound : b.sound, speed: a.speed || b.speed});
   m.xp = Math.max(a.xp||0, b.xp||0);
   m.done = Object.assign({}, a.done, b.done);
   m.missions = Object.assign({}, b.missions);
@@ -451,11 +451,21 @@ function goNext(card){
 }
 
 // ===== TTS: natural voice from /api/tts (Workers AI, cached), the browser voice only as a fallback =====
-// speak(text, rate, onend)      one line; rate < .8 = slow (same clip at 0.75x, pitch kept). Long text is split.
+// speak(text, rate, onend)      one line; rate < .8 = slow ("أبطأ"). Long text is split.
+// Pace: Aura-2 speaks at ~175-220 words/min (measured 2026-12-10) — faster than everyday native speech (~150) and
+// well above what learners follow (110-140). The model has no speed setting, so the browser plays the SAME cached
+// clip slower with the pitch kept (the intonation of questions/surprise stays). The learner picks the pace in the
+// profile (S.speed, synced); "أبطأ" is 0.78x of that pace. One place for every speaker button: ttsRate().
 // speakQueue(texts, rate, onend) reads sentence by sentence, fetching the next one while the current one plays.
 // stopSpeak()                    stops everything (audio + browser voice); pending callbacks are dropped.
 // prefetchSpeech(texts)          warms clips (e.g. when a lesson opens) so taps play instantly.
-const TTS_SLOW = 0.75, TTS_WAIT = 3500, TTS_MAX = 380, TTS_KEEP = 300;
+const TTS_SPEEDS = {calm:{r:0.68, n:"هادي", h:"حوالي 130 كلمة في الدقيقة"}, normal:{r:0.8, n:"عادي", h:"حوالي 150 كلمة في الدقيقة"}, native:{r:1, n:"سريع", h:"سرعة الصوت الأصلية"}};
+const TTS_SPEED_DEFAULT = "normal";
+function ttsRate(slow){
+  const k = typeof S === "object" && S && TTS_SPEEDS[S.speed] ? S.speed : TTS_SPEED_DEFAULT, r = TTS_SPEEDS[k].r;
+  return slow ? Math.max(0.55, Math.round(r * 0.78 * 100) / 100) : r;
+}
+const TTS_WAIT = 3500, TTS_MAX = 380, TTS_KEEP = 300;
 const TTS_CLIPS = new Map();            // clean text -> Promise<blob URL | null>
 const TTS_AUDIO = typeof Audio === "function" ? new Audio() : null;
 if (TTS_AUDIO) TTS_AUDIO.preload = "auto";
@@ -517,7 +527,7 @@ if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged =
 function ttsBrowser(t, slow, done){
   if (!("speechSynthesis" in window)){ done(); return; }
   const u = new SpeechSynthesisUtterance(t);
-  u.lang = "en-US"; u.rate = slow ? .7 : .9; if (VOICE) u.voice = VOICE;
+  u.lang = "en-US"; u.rate = Math.min(1, ttsRate(slow) + 0.05); if (VOICE) u.voice = VOICE;
   u.onend = u.onerror = done;
   speechSynthesis.speak(u);
 }
@@ -532,10 +542,11 @@ function ttsPlayOne(t, slow, run, done){
     if (!url) return toBrowser();
     const a = TTS_AUDIO;
     a.onended = fin; a.onerror = toBrowser;
-    a.defaultPlaybackRate = slow ? TTS_SLOW : 1;
+    const rate = ttsRate(slow);
+    a.defaultPlaybackRate = rate;
     a.src = url;
     a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = true;
-    a.playbackRate = slow ? TTS_SLOW : 1;
+    a.playbackRate = rate;
     const pr = a.play();
     if (pr) pr.catch(e=>{ if (e && e.name !== "AbortError") toBrowser(); });
   });

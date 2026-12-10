@@ -3,7 +3,7 @@
 // union of finished lessons, max XP, newest SRS answer, mistakes / profile / resume point by last edit.
 export function mergeState(a, b){
   if (!b) return a; if (!a) return b;
-  const m = Object.assign({}, b, {goal: a.goal || b.goal, sound: a.sound !== undefined ? a.sound : b.sound});
+  const m = Object.assign({}, b, {goal: a.goal || b.goal, sound: a.sound !== undefined ? a.sound : b.sound, speed: a.speed || b.speed});
   m.xp = Math.max(a.xp||0, b.xp||0);
   m.done = Object.assign({}, a.done, b.done);
   m.missions = Object.assign({}, b.missions);
