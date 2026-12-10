@@ -9,7 +9,7 @@ LESSONS.push(
 <p><b>توضّح</b>: <span class="en">I mean… / What I'm trying to say is…</span></p>
 <p><b>صراحة</b>: <span class="en">To be honest… / Actually…</span></p>
 <p>💡 لو مش فاكر الكلمة، <b>اوصفها</b>: <span class="en">"It's the thing you use to open a bottle"</span> بدل ما تسكت.</p>`,
-  ex:["Well, let me think about that.","To be honest, I'm not sure.","How can I say this… it's like a small car.","What I'm trying to say is that I need more time."]},
+  ex:["Well, let me think.","To be honest, I'm not sure.","How can I say this… it's like a small car.","What I'm trying to say is that I need more time."]},
   words:[
     ["well…","طيب… / بص…","Well, it depends."],
     ["let me think","خليني أفكر","Hmm, let me think."],
@@ -18,15 +18,16 @@ LESSONS.push(
     ["actually","في الحقيقة","Actually, I've never been there."],
     ["kind of like","حاجة زي","It's kind of like a game."],
   ],
+  gloss:[["meetup","تجمّع لناس شغالة في نفس المجال"],["startup","شركة ناشئة"],["hmm","امم (وإنت بتفكر)"]],
   story:{title:"A Real Conversation", text:
-`At his first tech meetup, Omar was standing alone with a cup of coffee. A woman with a sticker on her laptop that said "Ship it!" smiled at him.
+`At his first tech [meetup], Omar was standing alone with a cup of coffee. A woman with a sticker on her laptop that said "Ship it!" smiled at him.
 
 "Hi, I'm Mai. So, what do you do?"
 "[Well…|well…], I'm Omar. I'm a developer. [I mean|I mean], I build websites and apps, mostly for small businesses. What about you?"
-"I run a small startup. We make a study app. Do you enjoy your work?"
+"I run a small [startup]. We make a study app. Do you enjoy your work?"
 "[To be honest|to be honest], it depends on the day. Some days it's amazing, some days it's… how can I say this… [kind of like|kind of like] fighting with a computer for ten hours."
 "Ha! I know that feeling. What's the hardest part?"
-"Hmm, [let me think]. [Actually|actually], it's not the code. It's understanding what the client really wants. How do you deal with that in your startup?"
+"[Hmm], [let me think]. [Actually|actually], it's not the code. It's understanding what the client really wants. How do you deal with that in your startup?"
 
 They talked for twenty minutes. Before she left, Mai gave him her card. "We're hiring," she said.
 
@@ -41,28 +42,28 @@ Notice: Omar isn't perfect, but he never stops. He uses small phrases to think, 
 <p><b>في حياتك</b>: في أي تعارف (شغل، كورس، فرح) جرّب المعادلة 3 مرات ورا بعض. Omar طلع من الدردشة دي بفرصة شغل.</p>`,
     terms:[["small talk","دردشة خفيفة مع حد لسه متعرف عليه"],["follow-up question","سؤال بيكمّل على كلام اللي قدامك"],["open question","سؤال مفتوح إجابته مش yes أو no"],["networking","إنك تعمل علاقات في مجالك"]]},
   gaps:[
-    ["___, I've never tried sushi. Is it good?","Actually"],
-    ["Hmm, ___ about it and I'll tell you tomorrow.","let me think"],
+    ["___, I've never tried Japanese food. Is it good?","Actually"],
+    ["Hmm, ___. I'll tell you tomorrow.","let me think"],
     ["___, I didn't like the movie. It was boring.","To be honest"],
     ["It's a good job. ___, the salary isn't great, but I like it.","I mean"],
   ],
   quiz:[
-    ["You forgot the word \"corkscrew\". Best strategy:",["Stop talking","Say it in Arabic","Describe it: \"the thing you use to open a bottle\"","Change the topic"],2,"وصف الحاجة أحسن بكتير من السكوت."],
+    ["You forgot the English word for \"فتّاحة\". Best strategy:",["Stop talking","Say it in Arabic","Describe it: \"the thing you use to open a bottle\"","Change the topic"],2,"وصف الحاجة أحسن بكتير من السكوت."],
     ["Someone asks a hard question. You say:",["…… (silence)","That's a good question. Let me think…","No.","I don't speak English."],1,"عبارة زي دي بتكسبك ثانيتين تفكر فيهم."],
     ["\"To be honest\" is used to…",["lie","say what you really think","finish a conversation","say hello"],1,"<b>to be honest</b> = بصراحة."],
     ["Mai asks: \"Do you enjoy your work?\" Which answer keeps the chat going?",["Yes.","No.","Yes, mostly. I love building apps. What about you?","Maybe."],2,"جاوب، زوّد تفصيلة، رجّع سؤال: كده الكلام مايقفش."],
   ],
   order:[
     {en:"To be honest I'm not sure", ar:"بصراحة، أنا مش متأكد"},
-    {en:"Let me think about it", ar:"سيبني أفكر فيها"}
+    {en:"Hmm let me think", ar:"امم، خليني أفكر"}
   ],
   translate:[
     {ar:"بصراحة، شغلي حلو، بس ساعات بيبقى صعب. وإنت بتشتغل إيه؟", en:"To be honest, my job is nice, but sometimes it's hard. What do you do?"},
     {ar:"أقصد إن أصعب حاجة مش الكود، إنما فهم العميل.", en:"I mean, the hardest part isn't the code, it's understanding the client."},
     {ar:"خليني أفكر… هو حاجة زي لعبة بس للمذاكرة.", en:"Let me think… it's kind of like a game, but for studying."}
   ],
-  shadow:["Well, let me think about that.","To be honest, I'm not really sure.","How can I say this… it's kind of like a game."],
-  mission:["You meet someone new at an event. They ask: \"So, what do you do?\" Write your side of the chat in 4–6 sentences: answer, add a detail, ask a question back, and use at least 3 fillers (well, I mean, to be honest…).","طبّق المعادلة: جاوب، زوّد تفصيلة، رجّع سؤال مفتوح (What أو How). واستخدم 3 fillers على الأقل عشان ماتسكتش."]
+  shadow:["Well, let me think.","To be honest, I'm not really sure.","How can I say this… it's kind of like a game."],
+  mission:["You meet someone new at an event. They ask: \"So, what do you do?\" Write your side of the chat in 4–6 sentences: answer, add a detail, ask a question back, and use at least 3 of these: well, I mean, to be honest…","طبّق المعادلة: جاوب، زوّد تفصيلة، رجّع سؤال مفتوح (What أو How). واستخدم 3 fillers على الأقل عشان ماتسكتش."]
 },
 {
   id:"cm-02", level:"B1", ar:"قول رأيك، واتفق واختلف بأدب", min:8,
@@ -72,7 +73,7 @@ Notice: Omar isn't perfect, but he never stops. He uses small phrases to think, 
     ["I see your point, but…","فاهم قصدك، بس…","I see your point, but it's expensive."],
     ["I'm not so sure about that","مش متأكد من ده (= مش موافق بأدب)","Hmm, I'm not so sure about that."],
     ["exactly","بالظبط","Exactly! That's what I mean."],
-    ["on the other hand","من ناحية تانية","On the other hand, it's risky."],
+    ["on the other hand","من ناحية تانية","On the other hand, it's expensive."],
     ["fair enough","ماشي / عندك حق","Fair enough, let's try it."],
   ],
   note:{title:"ماتقولش: I am agree", html:
@@ -82,16 +83,17 @@ Notice: Omar isn't perfect, but he never stops. He uses small phrases to think, 
 <p><b>اختلف بأدب</b> (أصحاب اللغة نادرًا مايقولوا «You're wrong» في وش حد):</p>
 <p class="en">I see your point, but… / I'm not so sure about that. / That's true, but on the other hand…</p>`,
   ex:["I totally agree with you.","I see your point, but I think it's too early.","Fair enough. Let's try it your way."]},
+  gloss:[["startup","شركة ناشئة"],["come back","يرجع تاني"],["competitor","المنافس"]],
   story:{title:"The Team Meeting", text:
-`It was Omar's first team meeting at Mai's startup.
+`It was Omar's first team meeting at Mai's [startup].
 
 "I think we should launch the app next week," said Mai.
 
 "[Exactly|exactly]! We're ready," said Hassan. "[I agree|I agree (with you)] with Mai."
 
-Omar wasn't convinced, but he was new. He took a breath. "[I see your point, but|I see your point, but…] there are still some bugs. If users see them on day one, they won't come back."
+Omar wasn't convinced, but he was new. He took a breath. "[I see your point, but|I see your point, but…] there are still some bugs. If users see them on day one, they won't [come back]."
 
-"That's true," Mai replied. "[On the other hand|on the other hand], if we wait too long, our competitor might launch first."
+"That's true," Mai replied. "[On the other hand|on the other hand], if we wait too long, our [competitor] might launch first."
 
 "[I'm not so sure about that|I'm not so sure about that]," said Omar. "Their app still looks far from ready."
 
@@ -112,7 +114,7 @@ After a long discussion, Mai said, "OK, how about two weeks? We fix the bugs, an
   ],
   quiz:[
     ["Which is correct?",["I am agree with you.","I agree with you.","I agreeing with you.","I am agreed you."],1,"<b>I agree</b> من غير am."],
-    ["Polite way to disagree with your manager:",["You're wrong.","No way!","I see your point, but I have a different idea.","That's stupid."],2,"<b>I see your point, but…</b>"],
+    ["Best way to disagree with your manager:",["You're wrong.","No way!","I see your point, but I have a different idea.","That's stupid."],2,"<b>I see your point, but…</b>"],
     ["\"Fair enough\" means…",["That's not fair","OK, that's reasonable","Enough talking","I'm angry"],1,"<b>fair enough</b> = ماشي، كلامك معقول."],
     ["Why did the meeting end well?",["Omar stayed silent","Mai gave an order","Both listened and found a compromise","Hassan agreed with everyone"],2,"كل واحد اعترف بنقطة التاني، ووصلوا لحل وسط: أسبوعين."],
   ],
@@ -143,19 +145,20 @@ After a long discussion, Mai said, "OK, how about two weeks? We fix the bugs, an
     ["while","وإحنا / في الوقت اللي","While I was driving, I saw him."],
     ["eventually","في الآخر (بعد وقت)","Eventually, we found the hotel."],
     ["after that","بعد كده","After that, we went home."],
-    ["realise","يكتشف / ياخد باله","I realised I had lost my wallet."],
+    ["realise","يكتشف / ياخد باله","I realised I had lost my phone."],
     ["embarrassing","محرج","It was so embarrassing!"],
   ],
+  gloss:[["wake up","يصحى من النوم"],["metro","المترو"],["turn off","يقفل (جهاز)"]],
   story:{title:"The Worst Interview Ever", text:
-`At lunch, Hassan asked, "Omar, how did you get this job, anyway?" Omar laughed and told him the story.
+`At lunch, Hassan asked Omar, "How did you get this job, anyway?" Omar laughed and told him the story.
 
-"Two months ago, I had my interview here, with Mai. I was really nervous, and I couldn't sleep. [After that|after that], of course, I woke up late.
+"Two months ago, I had my interview here, with Mai. I was really nervous, and I couldn't sleep. [After that|after that], of course, I [woke up|wake up] late.
 
-I was running to the metro [while|while] I was eating a sandwich. [Suddenly], I dropped it on my white shirt. There was no time to change.
+I was running to the [metro] [while|while] I was eating a sandwich. [Suddenly], I dropped it on my white shirt. There was no time to change.
 
 When I arrived, Mai was waiting. While I was explaining my experience, I [realised|realise] that my phone was ringing loudly. It was my mum. It was so [embarrassing]!
 
-But I said sorry, turned it off, smiled and said, 'She's more nervous than me.' Mai laughed too, and I continued talking about my projects. [Eventually], I got the job. Later, Mai told me that moment was the reason she chose me: 'You stayed calm under pressure.'"
+But I said sorry, [turned it off|turn off], smiled and said, 'She's more nervous than me.' Mai laughed too, and I continued talking about my projects. [Eventually], I got the job. Later, Mai told me that moment was the reason she chose me: 'You stayed calm under pressure.'"
 
 Hassan smiled. "So your mum got you the job."`},
   skill:{name:"التصرف في المواقف المحرجة", title:"الموقف باظ قدام الناس؟ اعترف، اضحك، كمّل", html:
@@ -167,14 +170,14 @@ Hassan smiled. "So your mum got you the job."`},
 <p><b>في حياتك</b>: نسيت كلمة في presentation، أو اتلخبطت في الإنجليزي قدام حد؟ <span class="en">Sorry, let me try that again</span> + ابتسامة + كمّل. ولما تحكي الموقف بعدين، رتّبه: الخلفية بـ <span class="en">was + ing</span>، والحدث المفاجئ بالماضي البسيط.</p>`,
     terms:[["self-deprecating humour","هزار خفيف على نفسك"],["under pressure","تحت الضغط"],["break the ice","تكسر الحرج أو التوتر"]]},
   gaps:[
-    ["I was watching TV ___ the lights went out.","when"],
+    ["I was watching TV ___ my phone rang.","when"],
     ["___ I was cooking, my friend called.","While"],
     ["We waited for hours. ___, the bus arrived.","Eventually"],
     ["I was walking home when it ___ to rain.","started"],
     ["When I got to the station, I ___ I had lost my ticket.","realised"],
   ],
   quiz:[
-    ["I ___ a shower when the doorbell rang.",["took","was taking","am taking","take"],1,"خلفية مستمرة ← <b>was taking</b>، والجرس حدث مفاجئ ← <b>rang</b>."],
+    ["I ___ a shower when my phone rang.",["took","was taking","am taking","take"],1,"خلفية مستمرة ← <b>was taking</b>، والجرس حدث مفاجئ ← <b>rang</b>."],
     ["While they ___ football, it started to rain.",["played","were playing","was playing","are playing"],1,"they ← <b>were</b> + ing."],
     ["Best word: \"We got lost three times. ___, we found the place.\"",["Suddenly","Eventually","While","When"],1,"<b>eventually</b> = في الآخر بعد مجهود أو وقت."],
     ["Omar's phone rang in the interview. What saved the moment?",["He pretended it wasn't his phone","He said sorry, made a small joke about himself and continued","He left the room","He blamed his mum"],1,"اعترف، اضحك على نفسك، كمّل. Mai افتكرت الهدوء، مش الغلطة."],
@@ -188,8 +191,8 @@ Hassan smiled. "So your mum got you the job."`},
     {ar:"كان محرج جدًا، بس ضحكت وكمّلت كلامي.", en:"It was so embarrassing, but I laughed and continued talking."},
     {ar:"في الآخر خدت الشغلانة، عشان فضلت هادي تحت الضغط.", en:"Eventually, I got the job because I stayed calm under pressure."}
   ],
-  shadow:["I was walking home when my phone rang.","Suddenly, everything went dark.","Eventually, everything turned out fine."],
-  mission:["Tell a short story (5–6 sentences) about an embarrassing moment, real or invented. Use was/were + ing for the background, when or suddenly for the surprise, and show how you saved the moment: admit it, laugh, continue.","رتّب الحكاية: خلفية (I was walking…)، حدث مفاجئ (Suddenly…)، وإزاي اتصرفت (اعترفت، ضحكت، كمّلت)، ونهاية بـ Eventually."]
+  shadow:["I was walking home when my phone rang.","Suddenly, everything went dark.","Eventually, everything was fine."],
+  mission:["Tell a short story (5–6 sentences) about an embarrassing moment, real or not. Use was/were + walking, eating… for the background, when or suddenly for the surprise, and show how you saved the moment: admit it, laugh, continue.","رتّب الحكاية: خلفية (I was walking…)، حدث مفاجئ (Suddenly…)، وإزاي اتصرفت (اعترفت، ضحكت، كمّلت)، ونهاية بـ Eventually."]
 },
 {
   id:"cm-04", level:"A2", ar:"حروف الجر اللي بتلزق في الكلام", min:8,
@@ -212,16 +215,17 @@ Hassan smiled. "So your mum got you the job."`},
     ["apply for","يقدّم على","I applied for a job."],
     ["listen to","يسمع لـ","Listen to me!"],
   ],
+  gloss:[["analyse","يحلّل"],["meetup","تجمّع لناس شغالة في نفس المجال"],["practise","يتمرّن"]],
   story:{title:"A Message to My Future Self", text:
 `Dear future me,
 
-Right now, I'm [interested in|interested in] so many things: business, psychology, AI and rap. I'm [good at|good at] analysing people, but I'm still [afraid of|afraid of] speaking English in front of others. Still, last month, at my first tech meetup, I talked to a stranger in English for twenty minutes, and nothing bad happened. That stranger is now my boss!
+Right now, I'm [interested in|interested in] so many things: business, psychology, AI and rap. I'm [good at|good at] [analysing|analyse] people, but I'm still [afraid of|afraid of] speaking English in front of others. Still, last month, at my first tech [meetup], I talked to a stranger in English for twenty minutes, and nothing bad happened. That stranger is now my boss!
 
-I've decided to stop [waiting for|wait for] the "perfect moment". Every day, I [listen to|listen to] English, I practise speaking, and I write a little. My success doesn't [depend on|depend on] talent — it depends on what I do every day.
+I've decided to stop [waiting for|wait for] the "perfect moment". Every day, I [listen to|listen to] English, I [practise] speaking, and I write a little. My success doesn't [depend on|depend on] talent — it depends on what I do every day.
 
 One day, I'll [apply for|apply for] a job abroad, and I'll do the interview in English without fear. When that happens, I want you to remember this message — and be [proud of|proud of] how far we've come.
 
-Omar`},
+— Omar`},
   skill:{name:"تقديم نفسك", title:"Tell me about yourself: عرّف نفسك في 30 ثانية بحاضر وماضي ومستقبل", html:
 `<p>أشهر سؤال في أي إنترفيو أو تعارف: <span class="en">Tell me about yourself</span>. ناس كتير بتحكي حياتها من ابتدائي. الأحسن <b>3 أجزاء في 30 ثانية</b>، ورسالة Omar فيها التلاتة:</p>
 <ol><li><b>الحاضر</b>: إنت مين وبتحب إيه. <span class="en">I'm interested in… / I'm good at…</span></li>

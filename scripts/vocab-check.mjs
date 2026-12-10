@@ -47,7 +47,9 @@ function forms(w) {                       // the word and its likely base forms
 }
 const IRREG = { went: "go", gone: "go", got: "get", gotten: "get", took: "take", taken: "take", came: "come", gave: "give", given: "give", made: "make", put: "put", ran: "run", set: "set", broke: "break", broken: "break", brought: "bring", caught: "catch", cut: "cut", dug: "dig", did: "do", done: "do", drew: "draw", drove: "drive", ate: "eat", fell: "fall", found: "find", grew: "grow", held: "hold", hit: "hit", hung: "hang", kept: "keep", knew: "know", laid: "lay", led: "lead", left: "leave", let: "let", lay: "lie", lit: "light", met: "meet", paid: "pay", read: "read", rode: "ride", rang: "ring", rose: "rise", said: "say", saw: "see", seen: "see", sold: "sell", sent: "send", shook: "shake", shot: "shoot", showed: "show", shown: "show", shut: "shut", sat: "sit", slept: "sleep", spoke: "speak", spoken: "speak", stood: "stand", stuck: "stick", swore: "swear", sworn: "swear", told: "tell", thought: "think", threw: "throw", thrown: "throw", tore: "tear", torn: "tear", woke: "wake", wore: "wear", worn: "wear", won: "win", wound: "wind", wrote: "write", written: "write", sped: "speed", spun: "spin", split: "split", blew: "blow", blown: "blow", bit: "bite", bitten: "bite", built: "build", burnt: "burn", dealt: "deal", dove: "dive", fed: "feed", felt: "feel", fought: "fight", fled: "flee", flew: "fly", froze: "freeze", hid: "hide", hurt: "hurt", lost: "lose", meant: "mean", quit: "quit", sank: "sink", slid: "slide", stole: "steal", struck: "strike", swept: "sweep", taught: "teach", understood: "understand", wept: "weep", is: "be", was: "be", were: "be", been: "be", am: "be", are: "be", has: "have", had: "have" };
 const lemma = w => IRREG[w] || forms(w).find(f => PV_VERBS.includes(f)) || w;
-const zipf = w => Math.max(...forms(w).map(f => ZIPF[f] || 0), IRREG[w] ? ZIPF[IRREG[w]] || 0 : 0);
+// British spellings score ~0 in the list: also try the American form (practise → practice, colour → color, analyse → analyze)
+const us = w => [w, w.replace(/ise(s|d)?$/, "ize$1").replace(/ising$/, "izing").replace(/yse(s|d)?$/, "yze$1").replace(/ysing$/, "yzing").replace(/our(s|ful|ed|ing)?$/, "or$1").replace(/^practis/, "practic").replace(/tre$/, "ter")];
+const zipf = w => Math.max(...us(w).flatMap(forms).map(f => ZIPF[f] || 0), IRREG[w] ? ZIPF[IRREG[w]] || 0 : 0);
 
 /** every English text of a lesson, labelled; story links are kept apart (they are covered by definition) */
 function texts(L) {
@@ -70,6 +72,7 @@ export function checkLesson(L) {
   const keys = [...(L.words || []).map(w => w[0]), ...(L.gloss || []).map(g => g[0])].map(lc);
   const keyWords = new Set(keys.flatMap(k => k.split(/[^a-z']+/)).filter(Boolean).flatMap(forms));
   const keyPhrases = keys.map(k => k.replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim());
+  keyPhrases.push(...keyPhrases.map(k => k.replace(/ (it|them|him|her|me|us|you|this|that|things|everything) / , " ")));
   // names: words that start with a capital letter mid-sentence anywhere in the lesson
   const names = new Set();
   for (const [, t] of texts(L)) for (const m of t.replace(/\[[^\]]*\]/g, " ").matchAll(/\b([A-Z][a-zA-Z]+)(?:'s)?\b/g)) {

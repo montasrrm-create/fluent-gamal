@@ -6,21 +6,22 @@ LESSONS.push(
   words:[
     ["give up","يستسلم / يبطّل","Don't give up on your dreams."],
     ["stand up for","يدافع عن (حد أو حاجة)","Always stand up for your friends."],
-    ["stand up to","يقف قصاد حد ويواجهه","He stood up to the bully."],
+    ["stand up to","يقف قصاد حد ويواجهه","He stood up to the bigger boys."],
     ["find out","يكتشف / يعرف معلومة جديدة","I found out the truth last night."],
     ["look up to","يعتبره قدوة","I look up to my father."],
     ["turn out","يطلع في الآخر / يتضح إن","The test turned out to be easy."],
     ["clumsy","أخرق / إيده تقيلة","I'm so clumsy — I broke another glass."],
     ["brave","شجاع","You were really brave today."],
   ],
+  gloss:[["wizard","ساحر"],["forgetful","كتير النسيان"]],
   story:{title:"Neville Longbottom: The Boy Who Never Gave Up", text:
 `When Neville first arrived at Hogwarts, nobody expected much from him. He was [clumsy], he forgot everything, and he was scared of almost everyone — especially Professor Snape. Some days, he just wanted to [give up].
 
 But Neville had something special. He always [stood up for|stand up for] what was right. In his first year, he even [stood up to|stand up to] his own friends when he thought they were breaking the rules.
 
-Over the years, Neville [found out|find out] that being [brave] doesn't mean you're never afraid. He [looked up to|look up to] his parents, who had fought against dark wizards, and he wanted to make them proud.
+As the years passed, Neville [found out|find out] that being [brave] doesn't mean you're never afraid. He [looked up to|look up to] his parents, who had fought against dark [wizards|wizard], and he wanted to make them proud.
 
-In the end, the shy, forgetful boy [turned out|turn out] to be one of the bravest heroes of the whole story.`},
+In the end, the shy, [forgetful] boy [turned out|turn out] to be one of the bravest heroes of the whole story.`},
   skill:{name:"قوس تطوّر الشخصية", title:"3 أسئلة تحلل بيها أي شخصية: Neville كمثال", html:
 `<p>أي شخصية حلوة في قصة (أو في الحياة) تقدر تفهمها بـ 3 أسئلة:</p>
 <ol><li><b>عايز إيه؟</b> (<span class="en">motivation</span>): Neville كان عايز يخلّي أهله فخورين بيه.</li>
@@ -30,16 +31,16 @@ In the end, the shy, forgetful boy [turned out|turn out] to be one of the braves
 <p>في حياتك: لو حاسس إنك «مش هيطلع منك حاجة»، اسأل نفسك الـ 3 أسئلة، واختار موقف صغير واحد الأسبوع ده تبقى فيه أشجع حبة صغيرين.</p>`,
   terms:[["motivation","الدافع: الشخص عايز إيه"],["fear","الخوف اللي بيحرّك الشخصية"],["character arc","قوس التطوّر: الشخصية اتغيرت إزاي من الأول للآخر"],["growth","النمو / التطوّر"]]},
   gaps:[
-    ["Hermione never ___ when a spell was difficult. She practised until she got it right.","gave up"],
+    ["Hermione never ___ when a spell was difficult. She tried again and again until she got it right.","gave up"],
     ["In the end, Harry ___ that Snape had been protecting him all along.","found out"],
     ["Ron ___ his older brothers, especially Bill and Charlie.","looked up to"],
-    ["Harry ___ Draco, the school bully, when he was laughing at Neville.","stood up to"],
+    ["Harry ___ Draco when Draco was laughing at Neville.","stood up to"],
     ["Hermione always ___ the younger students when people laughed at them.","stood up for"],
-    ["Their kind new teacher ___ to be a werewolf!","turned out"],
+    ["Their kind new teacher ___ to be a wolf at night!","turned out"],
   ],
   quiz:[
     ["My boss shouted at everyone, but Sara ___ him. She told him he was wrong.",["stood up for","stood up to","looked up to","gave up"],1,"<b>stand up to</b> = تواجه حد أقوى منك. أما <b>stand up for</b> فمعناها تدافع عن حد تاني أو عن فكرة."],
-    ["\"I look up to my brother\" means…",["I'm taller than my brother","I respect and admire my brother","I'm looking at my brother","I help my brother"],1,"<b>look up to</b> = تعتبره قدوة. عكسها <b>look down on</b> = تبص له من فوق وتحتقره."],
+    ["\"I look up to my brother\" means…",["I'm taller than my brother","I respect my brother and want to be like him","I'm looking at my brother","I help my brother"],1,"<b>look up to</b> = تعتبره قدوة. عكسها <b>look down on</b> = تبص له من فوق وتحتقره."],
     ["The party ___ to be really boring.",["found out","gave up","turned out","stood up"],2,"<b>turn out to be</b> = يطلع في الآخر. مثال: The new guy turned out to be funny."],
     ["How did you ___ about the surprise party?",["find out","turn out","give up","look up"],0,"<b>find out about</b> = تعرف بخبر أو بحاجة كانت مستخبية."],
   ],
@@ -54,7 +55,7 @@ In the end, the shy, forgetful boy [turned out|turn out] to be one of the braves
     {ar:"أنا معتبر أهلي قدوة عشان عمرهم ما استسلموا.", en:"I look up to my parents because they never gave up."}
   ],
   shadow:["Don't give up.","I look up to my parents.","He turned out to be really brave."],
-  mission:["Pick a character you love (book, film, series or game). Answer the 3 questions: What do they want? What are they afraid of? How did they change? Write 4–6 sentences with 2 phrasal verbs from this lesson.","اختار شخصية بتحبها وجاوب على الـ 3 أسئلة. مثلًا: At first, he was… but he turned out to be… He never gave up because…"]
+  mission:["Pick a character you love (book, film, series or game). Answer the 3 questions: What do they want? What are they afraid of? How did they change? Write 4–6 sentences with 2 of the new words from this lesson (stand up to, find out…).","اختار شخصية بتحبها وجاوب على الـ 3 أسئلة. مثلًا: At first, he was… but he turned out to be… He never gave up because…"]
 },
 {
   id:"hp-02", level:"B1", ar:"هيرميون: البنت اللي بتلاقي حل لكل حاجة", min:8,
@@ -68,14 +69,15 @@ In the end, the shy, forgetful boy [turned out|turn out] to be one of the braves
     ["catch up (with)","يلحق / يعوّض اللي فاته","I need to catch up with my work."],
     ["show off","يتمنظر / يستعرض","He's always showing off his car."],
   ],
+  gloss:[["chess","الشطرنج"],["wizard","ساحر"]],
   story:{title:"Hermione Granger: The Girl With a Plan", text:
-`Hermione was the kind of student who never [put off] her homework. While Ron and Harry were playing chess, she was in the library, [looking into|look into] old books that most students had never opened.
+`Hermione was the kind of student who never [put off] her homework. While Ron and Harry were playing [chess], she was in the library, [looking into|look into] old books that most students had never opened.
 
 Some people thought she was [showing off|show off]. She always raised her hand first and she knew every answer. But when her friends were in trouble, Hermione was the one who [figured out|figure out] what was really going on.
 
 When they [ran out of|run out of] ideas, she [came up with|come up with] a new plan. When Harry missed lessons because of his adventures, she helped him [catch up|catch up (with)]. She even helped Neville, who was always losing his homework.
 
-But there was something behind all that hard work. Hermione's parents weren't wizards, and she always felt she had to prove she belonged at Hogwarts. When she made a mistake, she was much harder on herself than anyone else was.
+But there was something behind all that hard work. Hermione's parents weren't [wizards|wizard], and she always felt she had to prove she belonged at Hogwarts. When she made a mistake, she was much harder on herself than anyone else was.
 
 Without Hermione, Harry and Ron would probably have failed — not only their exams, but their whole mission.`},
   skill:{name:"نقطة القوة ونقطة الضعف", title:"ليه أحلى صفة فيك ممكن تبقى عيبك؟ Hermione كمثال", html:
@@ -96,9 +98,9 @@ Without Hermione, Harry and Ron would probably have failed — not only their ex
   ],
   quiz:[
     ["I was sick for a week, so now I have to ___ my classes.",["catch up with","put off","show off","run out of"],0,"<b>catch up with</b> = تلحق وتعوّض اللي فاتك."],
-    ["\"We've run out of coffee\" means…",["We ran outside for coffee","We have no coffee left","We drank coffee while running","Coffee is too expensive"],1,"<b>run out of</b> + حاجة = الحاجة خلصت. We've run out of money = الفلوس خلصت."],
+    ["\"We've run out of coffee\" means…",["We ran outside for coffee","We have no coffee left","We had coffee while running","Coffee is too expensive"],1,"<b>run out of</b> + حاجة = الحاجة خلصت. We've run out of money = الفلوس خلصت."],
     ["Which sentence is correct?",["She came up a good idea.","She came with up a good idea.","She came up with a good idea.","She came a good idea up."],2,"الـ phrasal verb اللي من 3 كلمات بيفضل مع بعض: <b>come up with</b> + الحاجة."],
-    ["\"Let's put the meeting off\" — what does this mean?",["Cancel the meeting forever","Move the meeting to a later time","Start the meeting now","Turn off the lights"],1,"<b>put off</b> = تأجّل. وينفع تقسمها: put <b>the meeting</b> off أو put off <b>the meeting</b>."],
+    ["\"Let's put the meeting off\" — what does this mean?",["Cancel the meeting forever","Move the meeting to a later time","Start the meeting now","Close the door"],1,"<b>put off</b> = تأجّل. وينفع تقسمها: put <b>the meeting</b> off أو put off <b>the meeting</b>."],
   ],
   order:[
     {en:"We ran out of time", ar:"الوقت خلص مننا"},
@@ -111,7 +113,7 @@ Without Hermione, Harry and Ron would probably have failed — not only their ex
     {ar:"هي مش بتتمنظر، هي بس عايزة تثبت نفسها.", en:"She isn't showing off; she just wants to prove herself."}
   ],
   shadow:["I can't figure it out.","We've run out of time.","Stop putting it off!"],
-  mission:["Write about your biggest strength. When does it help you? When does it become a flaw? Write 4–6 sentences with 2 phrasal verbs from this lesson (figure out, come up with, put off…).","مثال: My biggest strength is… It helps me figure out… But sometimes it becomes a flaw because…"]
+  mission:["Write about your biggest strength. When does it help you? When does it become a weakness? Write 4–6 sentences with 2 of the new words from this lesson (figure out, come up with, put off…).","مثال: My biggest strength is… It helps me figure out… But sometimes it becomes a flaw because…"]
 },
 {
   id:"hp-03", level:"B1", ar:"سنيب: لو كان… كان (الـ third conditional)", min:9,
@@ -133,14 +135,15 @@ Without Hermione, Harry and Ron would probably have failed — not only their ex
     ["forgive","يسامح","Can you forgive me?"],
     ["unfair","ظالم / مش عادل","That's so unfair!"],
   ],
+  gloss:[["sadder","أحزن (حزين أكتر)"],["find out","يكتشف / يعرف الحقيقة"]],
   story:{title:"Severus Snape: A Life of 'What If'", text:
-`Snape was one of the most hated teachers at Hogwarts. He was cold, [unfair], and he seemed to enjoy making students feel stupid. But his story was much sadder than anyone knew.
+`Snape was one of the most hated teachers at Hogwarts. He was cold, [unfair], and he seemed to enjoy making students feel stupid. But his story was much [sadder] than anyone knew.
 
 When he was young, Snape was [bullied|bully] by Harry's father. He was also [secretly] in love with Lily, Harry's mother. If he had been kinder, maybe Lily would have chosen him. If he hadn't joined the dark side, maybe she wouldn't have died.
 
 Snape spent the rest of his life full of [regret]. He should have protected Lily, but he couldn't. So he decided to protect her son instead — even though he hated Harry's father.
 
-In the end, Harry found out that Snape had been [loyal] all along. Could Harry [forgive] him? He named his own son after him. That says everything.`},
+In the end, Harry [found out|find out] that Snape had been [loyal] all along. Could Harry [forgive] him? He named his own son after him. That says everything.`},
   skill:{name:"تحليل الدافع الخفي", title:"التصرف حاجة والدافع حاجة: إزاي تقرا Snape صح", html:
 `<p>أصعب الشخصيات هي الـ <span class="en">grey characters</span>: مش أبطال ومش أشرار. وعشان تفهمهم، افصل بين 3 حاجات:</p>
 <ul><li><b>التصرف</b> (<span class="en">behaviour</span>): اللي الناس شايفاه. Snape قاسي وظالم مع الطلبة.</li>
@@ -156,7 +159,7 @@ In the end, Harry found out that Snape had been [loyal] all along. Could Harry [
     ["If I ___ my phone at home, I would have called you.","hadn't left"],
   ],
   quiz:[
-    ["\"لو كنت صحيت بدري، ماكنتش اتأخرت\" =",["If I woke up early, I wouldn't be late.","If I had woken up early, I wouldn't have been late.","If I would wake up early, I wouldn't late.","If I have woken up early, I won't be late."],1,"ماضي ماحصلش ← <b>If + had + V3</b>، والنتيجة <b>would have + V3</b>."],
+    ["\"لو كنت ذاكرت، كنت نجحت\" =",["If I studied, I would pass.","If I had studied, I would have passed.","If I would study, I would passed.","If I have studied, I will pass."],1,"ماضي ماحصلش ← <b>If + had + V3</b>، والنتيجة <b>would have + V3</b>."],
     ["Which is correct?",["If I would know, I would tell you.","If I had known, I would have told you.","If I knew, I would have tell you.","If I had know, I would told you."],1,"ممنوع <b>would</b> بعد <b>if</b>. والتصريف التالت: know → <b>known</b>، tell → <b>told</b>."],
     ["\"You should have asked me\" means…",["You must ask me now","It was a good idea to ask me, but you didn't","You asked me","You will ask me"],1,"<b>should have + V3</b> = كان المفروض تعمل كده بس ماعملتش."],
     ["If Snape ___ kinder, Lily might have chosen him.",["was","had been","would be","has been"],1,"التصريف التالت من be هو <b>been</b> ← <b>had been</b>."],
@@ -169,10 +172,10 @@ In the end, Harry found out that Snape had been [loyal] all along. Could Harry [
   translate:[
     {ar:"لو سنيب كان ألطف، حياته كانت هتبقى مختلفة.", en:"If Snape had been kinder, his life would have been different."},
     {ar:"كان المفروض أسأل عن السبب قبل ما أحكم عليه.", en:"I should have asked why before I judged him."},
-    {ar:"هاري سامحه لما عرف الحقيقة.", en:"Harry forgave him when he found out the truth."}
+    {ar:"هاري سامحه لما عرف الحقيقة.", en:"Harry decided to forgive him when he found out the truth."}
   ],
   shadow:["If I had known, I would have helped you.","You should have told me.","I shouldn't have said that."],
-  mission:["Think of a character, or someone you know, who seemed bad but had a hidden motive. What did they do? What was the real reason? Write 4–6 sentences with one 'If … had …, … would have …' sentence.","مثال: At first, I thought he was unfair. Later I found out that… If I had known, I would have…"]
+  mission:["Think of a character, or someone you know, who seemed bad but had a hidden reason. What did they do? What was the real reason? Write 4–6 sentences with one 'If … had …, … would have …' sentence.","مثال: At first, I thought he was unfair. Later I found out that… If I had known, I would have…"]
 },
 {
   id:"hp-04", level:"B1", ar:"دوبي: المبني للمجهول (اتعمل / اتعامل)", min:8,
@@ -191,8 +194,9 @@ In the end, Harry found out that Snape had been [loyal] all along. Could Harry [
     ["sock","شراب","He lost one sock."],
     ["grateful","ممتن / شاكر","I'm really grateful for your help."],
   ],
+  gloss:[["house-elf","قزم خدّام في عالم هاري بوتر"],["terribly","بشكل فظيع"]],
   story:{title:"Dobby: Free at Last", text:
-`Dobby was a house-elf. For years, he [was treated|be treated] terribly by his [owners|owner], the Malfoy family. He [was punished|be punished] for every small mistake, and he was never allowed to wear real clothes.
+`Dobby was a [house-elf]. For years, he [was treated|be treated] [terribly] by his [owners|owner], the Malfoy family. He [was punished|be punished] for every small mistake, and he was never allowed to wear real clothes.
 
 A house-elf can only be set free if he is given clothes by his master. One day, Harry tricked Lucius Malfoy into giving Dobby a [sock]. Dobby [was freed|be freed]!
 
@@ -218,7 +222,7 @@ He was buried by Harry himself, without magic. The elf who was once treated like
     ["\"الموبايل ده اتعمل في الصين\" =",["This phone made in China.","This phone was made in China.","This phone has made in China.","This phone is make in China."],1,"لازم <b>was</b> + التصريف التالت <b>made</b>."],
     ["Which is passive?",["Harry saved Dobby.","Dobby saved Harry.","Dobby was saved by Harry.","Harry was saving Dobby."],2,"Dobby هو اللي اتعمل فيه الفعل ← <b>was saved by</b>."],
     ["The new iPhone ___ next month.",["will release","will be released","is releasing","released"],1,"المستقبل في الـ passive: <b>will be + V3</b>."],
-    ["Millions of videos ___ to YouTube every day.",["upload","are uploaded","is uploaded","uploaded"],1,"videos جمع ← <b>are</b> + uploaded."],
+    ["Millions of videos ___ on YouTube every day.",["watch","are watched","is watched","watched"],1,"videos جمع ← <b>are</b> + watched."],
   ],
   order:[
     {en:"The book was written by Rowling", ar:"الكتاب اتكتب بإيد Rowling"},

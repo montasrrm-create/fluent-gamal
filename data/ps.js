@@ -10,7 +10,7 @@ LESSONS.push(
     ["ambitious","طموح","She's very ambitious."],
     ["introverted / an introvert","انطوائي","Introverts need time alone."],
     ["outgoing","اجتماعي / منفتح","He's outgoing and makes friends fast."],
-    ["reliable","يُعتمد عليه","He's reliable — he always shows up."],
+    ["reliable","يُعتمد عليه","He's reliable — he's never late."],
     ["insecure","مش واثق من نفسه / عنده عدم أمان","She feels insecure about her looks."],
     ["empathetic","بيحس بالناس","A good doctor is empathetic."],
   ],
@@ -34,7 +34,7 @@ Both of them were [ambitious]. Their personalities were different, but that was 
   gaps:[
     ["He never changes his mind, even when he's wrong. He's so ___.","stubborn"],
     ["She talks to everyone at parties. She's very ___.","outgoing"],
-    ["You can always count on him. He's really ___.","reliable"],
+    ["You can always trust him. He's really ___.","reliable"],
     ["He thinks he's better than everyone. He's ___.","arrogant"],
     ["She wants to be the CEO in five years. She's very ___.","ambitious"],
   ],
@@ -54,7 +54,7 @@ Both of them were [ambitious]. Their personalities were different, but that was 
     {ar:"الفريق الناجح فيه ناس شخصياتهم بتكمّل بعض.", en:"A successful team has people whose personalities complete each other."}
   ],
   shadow:["He's confident, but sometimes a bit arrogant.","She's an introvert, but she's very reliable.","I can be really stubborn."],
-  mission:["Describe a friend or family member fairly: 2 strengths and 1 weakness. For each trait, say when it shows and give a real example. Use at least 4 adjectives from this lesson (4–6 sentences).","مثال: My brother is reliable. Last month he… But he can be stubborn when… (الصفة + الموقف + المثال)"]
+  mission:["Describe a friend or family member fairly: 2 strengths and 1 weakness. For each one, say when it shows and give a real example. Use at least 4 words from this lesson (4–6 sentences).","مثال: My brother is reliable. Last month he… But he can be stubborn when… (الصفة + الموقف + المثال)"]
 },
 {
   id:"ps-02", level:"B1", ar:"العلاقات: اتعرّفنا، اتخانقنا، رجعنا", min:8,
@@ -91,17 +91,17 @@ They met, talked honestly, and [made up|make up]. Two months later, they [got ba
 <p>أو: <span class="en">We broke up because we <b>had different mindsets</b>, but today we <b>got back together</b>. I don't know how or why, but <b>that's what happened</b>.</span></p>`,
   ex:["We broke up because we had different mindsets.","We got back together today.","I don't know how or why, but that's what happened."]},
   gaps:[
-    ["I ___ with my coworkers — we're like a family.","get along"],
+    ["I ___ with the people at work — we're like a family.","get along"],
     ["They ___ after five years together. It was sad.","broke up"],
     ["We argued yesterday, but we ___ this morning.","made up"],
     ["He finds it hard to ___ about his feelings.","open up"],
     ["We were best friends in school, but we ___ over time.","drifted apart"],
   ],
   quiz:[
-    ["\"رجعنا لبعض\" =",["We came back.","We returned together.","We got back together.","We went back."],2,"<b>get back together</b> هو التعبير الطبيعي للعلاقات."],
-    ["\"They fell out\" means…",["They fell down","They had an argument and stopped being friends","They went outside","They fell in love"],1,"<b>fall out with</b> = تتخانق مع حد ومابقتوش زي الأول."],
-    ["Which is correct?",["We broke up for differences.","We broke up because of differences.","We broke up fore defrence.","We broke because differences."],1,"<b>because of</b> + اسم / <b>because</b> + جملة كاملة."],
-    ["Opposite of \"get along with\":",["make up with","fall out with","open up to","look up to"],1,"<b>fall out with</b>."],
+    ["\"رجعنا لبعض\" =",["We met again.","We returned together.","We got back together.","We went home."],2,"<b>get back together</b> هو التعبير الطبيعي للعلاقات."],
+    ["\"They fell out\" means…",["They fell on the ground","They had an argument and stopped being friends","They went outside","They fell in love"],1,"<b>fall out with</b> = تتخانق مع حد ومابقتوش زي الأول."],
+    ["Which is correct?",["We broke up for differences.","We broke up because of differences.","We broke up of differences.","We broke because differences."],1,"<b>because of</b> + اسم / <b>because</b> + جملة كاملة."],
+    ["Opposite of \"get along with\":",["make up with","fall out with","open up to","get back together with"],1,"<b>fall out with</b>."],
   ],
   order:[
     {en:"We broke up because of our different mindsets", ar:"انفصلنا بسبب اختلاف طريقة تفكيرنا"},
@@ -134,14 +134,15 @@ They met, talked honestly, and [made up|make up]. Two months later, they [got ba
     ["avoid eye contact","يتجنب يبص في العين","Liars often avoid eye contact."],
     ["nervous","متوتر","I'm nervous before exams."],
   ],
+  gloss:[["inexperienced","معندوش خبرة"],["look for","يدوّر على"],["beginner","مبتدئ"],["introvert","انطوائي"]],
   story:{title:"Reading People", text:
 `A man walks into a job interview with Youssef, the quiet founder from our first lesson. He's sweating, he keeps touching his face, and he [avoids eye contact|avoid eye contact]. What can we say about him?
 
-He [must be|must be] [nervous] — that's the easy part. But why? He [might be|might be] inexperienced. He [might be|might be] hiding something. Or maybe he just really needs the job.
+He [must be|must be] [nervous] — that's the easy part. But why? He [might be|might be] [inexperienced]. He [might be|might be] hiding something. Or maybe he just really needs the job.
 
-Good analysts look for [clues|clue]. His shoes are expensive, but old. His CV says "manager", but he talks like a beginner. "He [can't be|can't be] a real manager," Youssef thinks.
+Good analysts [look for] [clues|clue]. His shoes are expensive, but old. His CV says "manager", but he talks like a [beginner]. "He [can't be|can't be] a real manager," Youssef thinks.
 
-But [body language] can lie too. Some people are calm when they're lying, and nervous when they're telling the truth. Youssef knows this well — he's an introvert, and he used to sweat in interviews too. So he doesn't judge too fast. He smiles and asks one more question: "Tell me about the hardest project you've ever managed."`},
+But [body language] can lie too. Some people are calm when they're lying, and nervous when they're telling the truth. Youssef knows this well — he's an [introvert], and he used to sweat in interviews too. So he doesn't judge too fast. He smiles and asks one more question: "Tell me about the hardest project you've ever managed."`},
   skill:{name:"قراءة الناس من غير ظلم", title:"لاحظ، خمّن، اتأكد: اقرا لغة الجسد من غير ما تتسرع", html:
 `<p>لغة الجسد (<span class="en">body language</span>) مفيدة، بس خطيرة لو صدقتها على طول. المحلل الشاطر بيمشي 3 خطوات:</p>
 <ol><li><b>لاحظ</b> (<span class="en">observe</span>): عرق، بيلمس وشه، مش بيبص في العين. دي ملاحظات، مش أحكام.</li>
@@ -158,10 +159,10 @@ But [body language] can lie too. Some people are calm when they're lying, and ne
     ["She keeps looking at the floor. She's probably ___.","nervous"],
   ],
   quiz:[
-    ["He has five cars and a big house. He ___ rich.",["must be","can't be","might not","mustn't be"],0,"كل الأدلة بتقول كده ← <b>must be</b>."],
+    ["He has five cars and a big house. He ___ rich.",["must be","can't be","might not","isn't"],0,"كل الأدلة بتقول كده ← <b>must be</b>."],
     ["She didn't study at all. She ___ the top student.",["must be","can't be","is must","might being"],1,"مستحيل ← <b>can't be</b>."],
     ["\"He might be lying\" means…",["He's definitely lying","It's possible he's lying","He's not lying","He must lie"],1,"<b>might</b> = احتمال."],
-    ["Which shows 50% certainty?",["must","can't","could","will"],2,"<b>could / might / may</b> = ممكن."],
+    ["Which one means \"maybe\"?",["must","can't","could","will"],2,"<b>could / might / may</b> = ممكن."],
   ],
   order:[
     {en:"He must be really tired", ar:"أكيد هو تعبان جدًا"},
@@ -174,7 +175,7 @@ But [body language] can lie too. Some people are calm when they're lying, and ne
     {ar:"دليل واحد مش كفاية عشان تحكم على حد.", en:"One clue isn't enough to judge a person fairly."}
   ],
   shadow:["You must be joking!","That can't be true.","He might be lying."],
-  mission:["Describe a time you misread someone's body language (or someone misread yours). What did you notice? What did you think? What was the truth? Use must be, might be and can't be (4–6 sentences).","مثال: My friend avoided eye contact, so I thought he must be angry. But he might just be shy…"]
+  mission:["Describe a time you read someone's body language wrong (or someone read yours wrong). What did you notice? What did you think? What was the truth? Use must be, might be and can't be (4–6 sentences).","مثال: My friend avoided eye contact, so I thought he must be angry. But he might just be shy…"]
 },
 {
   id:"ps-04", level:"B1", ar:"حلّل محتوى ومنصات: أدوات الربط", min:9,
@@ -186,10 +187,10 @@ But [body language] can lie too. Some people are calm when they're lying, and ne
 <p><b>إضافة</b>: <span class="en">also, in addition, moreover, on top of that</span></p>
 <p class="en"><b>Although</b> TikTok is fun, it's addictive. / TikTok is fun. <b>However</b>, it's addictive.</p>
 <p class="en"><b>Despite being</b> tired, he finished.</p>`,
-  ex:["Although the app is free, it makes millions.","YouTube rewards long videos, whereas TikTok rewards short ones.","Despite having millions of followers, he's not happy.","As a result, people spend hours scrolling."]},
+  ex:["Although the app is free, it makes millions.","YouTube rewards long videos, whereas TikTok rewards short ones.","Despite having millions of followers, he's not happy.","As a result, people spend hours on their phones."]},
   words:[
     ["however","لكن / ومع ذلك (في أول الجملة)","It's cheap. However, it's slow."],
-    ["although","بالرغم إن","Although it rained, we went out."],
+    ["although","بالرغم إن","Although it rained, we played football."],
     ["whereas","في حين إن","I like tea, whereas she likes coffee."],
     ["therefore","وعشان كده / بالتالي","He was late. Therefore, he missed it."],
     ["due to","بسبب","The flight was delayed due to the weather."],
@@ -197,10 +198,11 @@ But [body language] can lie too. Some people are calm when they're lying, and ne
     ["engagement","التفاعل","This post has high engagement."],
     ["addictive","بيسبب إدمان","Social media is very addictive."],
   ],
+  gloss:[["swipe","تقليب الفيديو بصباعك"]],
   story:{title:"Why Is TikTok So Addictive?", text:
 `TikTok has over a billion users. [Although] most videos are only a few seconds long, people spend hours on the app every day. Why?
 
-The secret is the [algorithm]. Instagram mostly shows you content from people you follow, [whereas] TikTok shows you content it thinks you will like — even from strangers. [Therefore], every swipe feels like a surprise.
+The secret is the [algorithm]. Instagram mostly shows you content from people you follow, [whereas] TikTok shows you content it thinks you will like — even from strangers. [Therefore], every [swipe] feels like a surprise.
 
 [However], this design has a dark side. The app is extremely [addictive], [due to] the constant rewards our brain receives. Creators also feel pressure: [engagement] drops quickly if they don't post every day.
 
@@ -224,7 +226,7 @@ Despite these problems, brands love the platform. A single video can reach milli
     ["___ being exhausted, he finished the marathon.",["Although","Despite","However","Even"],1,"<b>Despite</b> + ing / اسم. أما <b>Although</b> فلازم بعدها جملة: Although he was exhausted…"],
     ["Which is correct?",["Although it's cheap, but it's bad.","Although it's cheap, it's bad.","Although cheap, but bad.","However it's cheap, it's bad."],1,"⚠️ ماتجمعش <b>although</b> و <b>but</b> في جملة واحدة. دي غلطة عربي شائعة («بالرغم… إلا إن»)."],
     ["The flight was delayed ___ a technical problem.",["because","due to","therefore","although"],1,"بعدها اسم ← <b>due to</b> أو <b>because of</b>."],
-    ["High ___ means many likes, comments and shares.",["algorithm","engagement","addictive","valuation"],1,"<b>engagement</b> = التفاعل."],
+    ["High ___ means many likes, comments and shares.",["algorithm","engagement","addictive","profit"],1,"<b>engagement</b> = التفاعل."],
   ],
   order:[
     {en:"Although it's free it makes millions", ar:"رغم إنه ببلاش، بيكسب ملايين"},

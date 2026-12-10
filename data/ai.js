@@ -5,14 +5,15 @@ LESSONS.push(
   intro:"<b>سامي</b> لسه بيبدأ يتعلم برمجة، وسأل صاحبته <b>نور</b> المبرمجة: «ChatGPT ده بيعرف كل حاجة إزاي؟». ردها هو القصة دي. هتفهم الـ AI بيشتغل إزاي من جوه، وإمتى تصدّقه وإمتى تراجعه، والكلمات اللي بتقابلها في أي فيديو أو مقال عن الذكاء الاصطناعي. سامي ونور هيكملوا معاك في الدروس الجاية.",
   words:[
     ["prompt","الأمر / السؤال اللي بتكتبه للـ AI","Write a clear prompt."],
-    ["model","النموذج","Claude is a large language model."],
+    ["model","النموذج","ChatGPT is a large language model."],
     ["train","يدرّب","The model was trained on text."],
     ["dataset","مجموعة البيانات","They used a huge dataset."],
     ["accurate","دقيق","The answer wasn't accurate."],
     ["hallucinate","يألّف معلومة غلط (الـ AI)","AI models sometimes hallucinate."],
-    ["replace","يحل محل / يستبدل","Will AI replace programmers?"],
+    ["replace","يحل محل / يستبدل","Will AI replace teachers?"],
     ["tool","أداة","AI is a powerful tool."],
   ],
+  gloss:[["invent","يألّف / يخترع"]],
   story:{title:"How Does an AI Chatbot Work?", text:
 `"How does it know everything?" Sami asked. Nour, a software developer, smiled. "It doesn't know everything. Let me explain."
 
@@ -20,7 +21,7 @@ When you type a [prompt] into an AI chatbot, it feels like magic. But what's rea
 
 An AI [model] is a huge program that has been [trained|train] on a massive [dataset] — billions of pages of text from books and websites. During training, it learns patterns: which words usually come after other words, and how ideas connect.
 
-That's why AI can write emails, code, and even poems. But it isn't perfect. Sometimes the answer isn't [accurate], and sometimes the model [hallucinates|hallucinate] — it confidently invents facts that aren't true.
+That's why AI can write emails, code, and even poems. But it isn't perfect. Sometimes the answer isn't [accurate], and sometimes the model [hallucinates|hallucinate] — it confidently [invents|invent] facts that aren't true.
 
 So, will AI [replace] humans? Most experts think AI is a [tool]: people who learn to use it well will replace people who don't.
 
@@ -65,7 +66,7 @@ So, will AI [replace] humans? Most experts think AI is a [tool]: people who lear
 <p><b class="en">make sure</b> = اتأكد إن — <span class="en">Make sure you have Node 18 or later.</span></p>
 <p><b class="en">Before / After + ing</b>: <span class="en"><b>Before running</b> the app, <b>install</b> the dependencies.</span></p>
 <p><b class="en">If … , …</b>: <span class="en"><b>If</b> you get an error, <b>restart</b> the server.</span></p>`,
-  ex:["Make sure you're logged in.","Before deploying, run the tests.","If it doesn't work, clear the cache."]},
+  ex:["Make sure you're logged in.","Before deploying, run the tests.","If it doesn't work, close it and try again."]},
   words:[
     ["set up","يجهّز / يظبط","Set up your account first."],
     ["sign up","يعمل حساب جديد","Sign up for free."],
@@ -76,14 +77,15 @@ So, will AI [replace] humans? Most experts think AI is a [tool]: people who lear
     ["deploy","ينشر (الموقع / التطبيق)","Deploy to production."],
     ["requirement","متطلب","Check the requirements first."],
   ],
+  gloss:[["dashboard","لوحة التحكم"],["dependencies","المكتبات اللي المشروع محتاجها"],["npm install","أمر بينزّل المكتبات"],["upload","يرفع (ملف على النت)"],["npm run dev","أمر بيشغّل المشروع على جهازك"],["browser","المتصفح (Chrome مثلًا)"]],
   story:{title:"Getting Started", text:
 `Welcome! This guide will help you [set up] the project in five minutes.
 
-1. [Sign up|sign up] for a free account, then [log in|log in] to the dashboard.
+1. [Sign up|sign up] for a free account, then [log in|log in] to the [dashboard].
 2. [Make sure|make sure] your computer meets the [requirements|requirement]: Node.js 18 or later.
-3. [Install] the dependencies by [running|run] npm install.
-4. Before starting the server, copy the example environment file and add your API key. Never share this key or upload it to GitHub.
-5. Run npm run dev and open the local link in your browser.
+3. [Install] the [dependencies] by [running|run] [npm install].
+4. Before starting the server, copy the example environment file and add your API key. Never share this key or [upload] it to GitHub.
+5. Run [npm run dev] and open the local link in your [browser].
 
 When you're ready, [deploy] your app with one click. If something goes wrong, check the logs or open an issue on GitHub.`},
   skill:{name:"قراية الـ docs", title:"الـ README مش رواية: اقراه بالترتيب ده وهتوفّر ساعات", html:
@@ -100,10 +102,10 @@ When you're ready, [deploy] your app with one click. If something goes wrong, ch
     ["It takes 5 minutes to ___ the project.","set up"],
   ],
   quiz:[
-    ["\"Sign up\" vs \"log in\":",["Same thing","Sign up = create a new account; log in = enter an existing one","Log in = create account","Sign up = log out"],1,"<b>sign up</b> مرة واحدة أول مرة، وبعد كده <b>log in</b> كل مرة."],
+    ["\"Sign up\" vs \"log in\":",["Same thing","Sign up = create a new account; log in = enter an existing one","Log in = create account","Sign up = leave the app"],1,"<b>sign up</b> مرة واحدة أول مرة، وبعد كده <b>log in</b> كل مرة."],
     ["Before ___ the app, install the dependencies.",["run","to run","running","ran"],2,"بعد <b>before / after</b> بنحط <b>-ing</b>."],
     ["\"Make sure you save your work\" means…",["Save your work maybe","Be certain that you save your work","Don't save","Make your work"],1,"<b>make sure</b> = اتأكد."],
-    ["\"Deploy\" means…",["delete the app","publish the app to a server","design the app","download the app"],1,"<b>deploy</b> = ترفع التطبيق على سيرفر والناس تقدر تستخدمه."],
+    ["\"Deploy\" means…",["remove the app","put the app on a server for people to use","design the app","download the app"],1,"<b>deploy</b> = ترفع التطبيق على سيرفر والناس تقدر تستخدمه."],
   ],
   order:[
     {en:"Make sure you have the latest version", ar:"اتأكد إن عندك آخر نسخة"},
@@ -115,7 +117,7 @@ When you're ready, [deploy] your app with one click. If something goes wrong, ch
     {ar:"لو ظهرلك error، اقرا الرسالة كويس وبعدين دوّر عليها.", en:"If you get an error, read the message carefully and then search for it."}
   ],
   shadow:["Sign up for a free account.","Make sure you're logged in.","Before deploying, run the tests."],
-  mission:["Write a short README with 4–6 steps for something you know well (an app, a recipe, a game). Start each step with a verb, and include one requirement, one 'Make sure…', one 'Before + -ing' and one 'If you get an error…' tip.","كل خطوة تبدأ بفعل: Install / Open / Add. واكتب متطلب واحد، و Make sure، و Before + ing، ونصيحة لو حصل error."]
+  mission:["Write a short README with 4–6 steps for something you know well (an app, a meal, a game). Start each step with an action word (Install, Open, Add…), and include one requirement, one 'Make sure…', one 'Before running…' and one 'If you get an error…' tip.","كل خطوة تبدأ بفعل: Install / Open / Add. واكتب متطلب واحد، و Make sure، و Before + ing، ونصيحة لو حصل error."]
 },
 {
   id:"ai-03", level:"B1", ar:"اشرح مشروعك: إزاي اتعمل", min:8,
@@ -135,11 +137,12 @@ When you're ready, [deploy] your app with one click. If something goes wrong, ch
 <p><b>2. اتعمل إزاي</b>: <span class="en">It <b>was built with</b> … / I <b>used</b> … for …</span></p>
 <p><b>3. التحدي</b>: <span class="en">The biggest challenge was … , so I …</span></p>
 <p><b>4. النتيجة</b>: <span class="en">As a result, … / Now it handles …</span></p>`,
-  ex:["It's a web app that helps users learn English.","It was built with JavaScript.","The biggest challenge was speech recognition.","As a result, users can practise speaking."]},
+  ex:["It's a web app that helps users learn English.","It was built with JavaScript.","The biggest challenge was speech recognition.","As a result, users can practice speaking."]},
+  gloss:[["dashboard","لوحة التحكم"]],
   story:{title:"Interview: 'Tell Me About Your Project'", text:
 `The interviewer looked at Sami's CV. "So, tell me about a project you're proud of."
 
-Sami took a breath. "Sure. It's a web app that helps small shops manage their orders. I [built|build] it with Next.js and Firebase. The main [feature] is a dashboard where the owner can see all orders in real time."
+Sami took a breath. "Sure. It's a web app that helps small shops manage their orders. I [built|build] it with Next.js and Firebase. The main [feature] is a [dashboard] where the owner can see all orders in real time."
 
 "Interesting. What was the biggest [challenge]?"
 

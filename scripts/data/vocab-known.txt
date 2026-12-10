@@ -46,3 +46,23 @@ grammar
 lesson
 haircut
 dorm
+# numbers (the list rates spelled-out numbers low)
+twenty
+thirty
+forty
+fifty
+sixty
+seventy
+eighty
+ninety
+hundred
+thousand
+million
+# everyday / digital
+polite
+beginner
+browser
+upload
+delete
+supermarket
+hmm

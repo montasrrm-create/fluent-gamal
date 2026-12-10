@@ -5,7 +5,7 @@ LESSONS.push(
   intro:"<b>Shark Tank</b> برنامج أمريكي مشهور: صاحب مشروع صغير بيقف قدام 5 مستثمرين أغنيا، البرنامج بيسميهم «الـ Sharks» (أسماك القرش). بيعرض فكرته في دقايق، ويطلب مبلغ مقابل نسبة من شركته. لو الفكرة عجبتهم بيدّوله عرض، ولو ماعجبتهمش كل واحد بيقول «I'm out». العرض ده اسمه <b>pitch</b>. هنا هتتعلم كلام الـ pitch، وإزاي الأرقام الكبيرة بتتقال.",
   words:[
     ["pitch","عرض الفكرة (للمستثمرين)","She gave an amazing pitch."],
-    ["investor","مستثمر","We're looking for an investor."],
+    ["investor","مستثمر","We need an investor."],
     ["stake / equity","حصة / نسبة في الشركة","I'm offering a 10% stake."],
     ["valuation","تقييم الشركة (بكام)","That's a crazy valuation!"],
     ["revenue","الإيرادات (كل الفلوس اللي دخلت)","Our revenue last year was $500,000."],
@@ -13,14 +13,15 @@ LESSONS.push(
     ["sales","المبيعات","Our sales doubled this year."],
     ["deal","اتفاق / صفقة","Do we have a deal?"],
   ],
+  gloss:[["snack","سناكس / أكل خفيف"],["lean forward","يميل لقدّام"],["come back","يرجع تاني"]],
   story:{title:"The Pitch: 'SnackBox'", text:
 `"Hi Sharks! My name is Omar, and I'm the founder of SnackBox. Today I'm asking for $100,000 for a 10% [stake|stake / equity] in my company."
 
-"SnackBox is a monthly box of healthy snacks from different countries. Last year, our [revenue] was $400,000, and we made a [profit] of $60,000. Our [sales] have grown every month for two years."
+"SnackBox is a monthly box of healthy [snacks|snack] from different countries. Last year, our [revenue] was $400,000, and we made a [profit] of $60,000. Our [sales] have grown every month for two years."
 
-Nadia, the Shark who loves numbers, leaned forward. "Wait. $100,000 for 10%? That means you think your company is worth one million dollars. That's a big [valuation] for a snack box."
+Nadia, the Shark who loves numbers, [leaned forward|lean forward]. "Wait. $100,000 for 10%? That means you think your company is worth one million dollars. That's a big [valuation] for a snack box."
 
-Omar smiled. "I know. But we already have 5,000 customers, and 40% of them come back every month."
+Omar smiled. "I know. But we already have 5,000 customers, and 40% of them [come back] every month."
 
 Then Victor, the Shark who makes the most deals, said, "I like you, and I like the numbers. I'll give you $100,000 — but for 20%." Omar thought for a moment and said, "[Deal]!"`},
   skill:{name:"حسبة الاستثمار", title:"الشركة دي تسوى كام؟ احسبها في 3 خطوات زي الـ Sharks", html:
@@ -36,7 +37,7 @@ Then Victor, the Shark who makes the most deals, said, "I like you, and I like t
 <p><span class="en">$1,500,000</span> = <b class="en">one point five million dollars</b> / <b class="en">a million and a half</b></p>
 <p><span class="en">10%</span> = <b class="en">ten percent</b> — ماتقولش «percentage» هنا.</p>
 <p>الجملة الأشهر في البرنامج: <b class="en">I'm asking for [money] for [X]% of my company.</b></p>`,
-  ex:["I'm asking for fifty thousand dollars for ten percent.","Our revenue is two point three million dollars.","We made a profit of eighty thousand dollars."]},
+  ex:["I'm asking for twenty thousand dollars for ten percent.","Our revenue is two point three million dollars.","We made a profit of thirty thousand dollars."]},
   gaps:[
     ["I'm ___ $200,000 for 15% of my company.","asking for"],
     ["Our ___ was $1 million, but after costs our profit was only $50,000.","revenue"],
@@ -46,22 +47,22 @@ Then Victor, the Shark who makes the most deals, said, "I like you, and I like t
   ],
   quiz:[
     ["What's the difference between revenue and profit?",["They're the same","Revenue is all the money in; profit is what's left after costs","Profit is bigger than revenue","Revenue is only online sales"],1,"<b>revenue</b> = كل الفلوس اللي دخلت. <b>profit</b> = اللي فضل بعد ما دفعت كل المصاريف."],
-    ["How do you say $250,000?",["two hundreds fifty thousands dollars","two hundred and fifty thousand dollars","two hundred fifty thousands dollar","two and half hundred dollars"],1,"hundred و thousand و million مابياخدوش s لما يكون قبلهم رقم."],
+    ["How do you say $220,000?",["two hundreds twenty thousands dollars","two hundred and twenty thousand dollars","two hundred twenty thousands dollar","twenty-two thousand dollars"],1,"hundred و thousand و million مابياخدوش s لما يكون قبلهم رقم."],
     ["\"I'm asking for $50,000 for 10%\". What's the valuation?",["$50,000","$500,000","$5,000,000","$5,000"],1,"لو 10% بـ 50 ألف، يبقى الـ 100% بـ <b>$500,000</b>. ده الـ valuation."],
     ["Our sales ___ every month since 2022.",["grow","grew","have grown","are growing"],2,"<b>since</b> + فعل بدأ في الماضي ولسه مستمر ← <b>have grown</b> (present perfect)."],
   ],
   order:[
-    {en:"I'm asking for fifty thousand dollars", ar:"أنا طالب خمسين ألف دولار"},
+    {en:"I'm asking for twenty thousand dollars", ar:"أنا طالب عشرين ألف دولار"},
     {en:"Our sales have grown every month", ar:"مبيعاتنا زادت كل شهر"},
     {en:"Do we have a deal", ar:"اتفقنا؟"}
   ],
   translate:[
     {ar:"أنا طالب مية ألف دولار مقابل عشرة في المية من شركتي.", en:"I'm asking for one hundred thousand dollars for ten percent of my company."},
-    {ar:"إيراداتنا كانت أربعمية ألف، بس ربحنا كان ستين ألف بس.", en:"Our revenue was four hundred thousand, but our profit was only sixty thousand."},
+    {ar:"إيراداتنا كانت أربعمية ألف، بس ربحنا كان ستين ألف بس.", en:"Our revenue was $400,000, but our profit was only $60,000."},
     {ar:"لو عشرة في المية بمية ألف، يبقى الشركة تسوى مليون.", en:"If ten percent costs a hundred thousand, the company is worth a million."}
   ],
   shadow:["I'm asking for one hundred thousand dollars for ten percent of my company.","Our revenue last year was half a million dollars.","Do we have a deal?"],
-  mission:["Pitch your own product to the Sharks in 4–6 sentences. Say your name and product, your revenue and profit (invent the numbers), how much you're asking for and for what percent, and the valuation that means.","اخترع منتج واعرضه: الإيرادات والربح، وطالب كام مقابل كام في المية. والتقييم = المبلغ ÷ النسبة، مثلًا 50 ألف مقابل 10% = 500 ألف."]
+  mission:["Pitch your own product to the Sharks in 4–6 sentences. Say your name and product, your revenue and profit (any numbers you like), how much you're asking for and for what percent, and the valuation that means.","اخترع منتج واعرضه: الإيرادات والربح، وطالب كام مقابل كام في المية. والتقييم = المبلغ ÷ النسبة، مثلًا 50 ألف مقابل 10% = 500 ألف."]
 },
 {
   id:"st-02", level:"B1", ar:"التفاوض: «I'm out» ولا «Deal»؟", min:8,
@@ -77,11 +78,12 @@ Then Victor, the Shark who makes the most deals, said, "I like you, and I like t
     ["offer","عرض / يعرض","I'll make you an offer."],
     ["counter-offer","عرض مضاد","He made a counter-offer of 25%."],
     ["I'm out","أنا مش داخل / انسحبت","Sorry, it's too risky. I'm out."],
-    ["risky","فيه مخاطرة","Investing in crypto is risky."],
+    ["risky","فيه مخاطرة","Starting a new business is risky."],
     ["accept","يقبل","I accept your offer."],
     ["reject / turn down","يرفض","She turned down the offer."],
     ["take a risk","يخاطر","You have to take risks to succeed."],
   ],
+  gloss:[["whisper","يوشوش / يتكلم بصوت واطي"]],
   story:{title:"The Negotiation", text:
 `Tamer, the founder of a fitness app, was asking for $300,000 for 5%. The Sharks looked at each other.
 
@@ -93,7 +95,7 @@ The founder took a deep breath. "That's too much. Would you consider 12%?" This 
 
 "If you give me 15%, I'll do it right now," the Shark replied.
 
-The founder's partner whispered, "If I were you, I'd [accept] it. He has the experience we need." But the founder [turned down|reject / turn down] the offer. Six months later, the app was sold for ten million dollars. Sometimes you have to [take a risk].`},
+The founder's partner [whispered|whisper], "If I were you, I'd [accept] it. He has the experience we need." But the founder [turned down|reject / turn down] the offer. Six months later, the app was sold for ten million dollars. Sometimes you have to [take a risk].`},
   skill:{name:"التفاوض", title:"التفاوض مش خناقة: اعرف أرقامك التلاتة قبل ما تدخل", html:
 `<p>تامر طلب <span class="en">$300,000</span> مقابل <span class="en">5%</span> (يعني تقييم 6 مليون)، وفيكتور عرض <span class="en">20%</span> (تقييم مليون ونص بس). الفرق كبير، فبدأ التفاوض.</p>
 <p><b>قاعدة التلات أرقام</b> قبل أي تفاوض (صفقة، مرتب، سعر عربية):</p>
@@ -111,7 +113,7 @@ The founder's partner whispered, "If I were you, I'd [accept] it. He has the exp
   ],
   quiz:[
     ["\"لو أنا مكانك، كنت رفضت\" =",["If I am you, I will refuse.","If I were you, I would refuse.","If I was you, I will refuse.","If I would be you, I refuse."],1,"العبارة الثابتة: <b>If I were you, I would…</b> (بنستخدم were حتى مع I)."],
-    ["Polite way to negotiate:",["Give me 10%. Now!","Would you consider 10%?","You must take 10%.","10% or nothing, stupid."],1,"<b>Would you consider…?</b> طريقة مؤدبة إنك تقترح رقم تاني."],
+    ["Best way to ask for a better deal:",["Give me 10%. Now!","Would you consider 10%?","You must take 10%.","10% or nothing, stupid."],1,"<b>Would you consider…?</b> طريقة مؤدبة إنك تقترح رقم تاني."],
     ["If it rains tomorrow, we ___ the meeting online.",["would have","will have","had","have had"],1,"حاجة ممكن تحصل فعلًا بكرة ← <b>will</b>."],
     ["\"He made a counter-offer\" means…",["He accepted the first offer","He suggested a different deal","He left the room","He counted the money"],1,"<b>counter-offer</b> = عرض تاني بترد بيه على العرض الأولاني."],
   ],
@@ -126,7 +128,7 @@ The founder's partner whispered, "If I were you, I'd [accept] it. He has the exp
     {ar:"ده فيه مخاطرة كبيرة بالنسبة لي، فأنا مش داخل.", en:"It's too risky for me, so I'm out."}
   ],
   shadow:["Would you consider fifteen percent?","If I were you, I'd take the deal.","It's too risky for me. I'm out."],
-  mission:["A Shark offers you $200,000 for 40% of your business, but you wanted 20%. Write your reply in 4–6 sentences: thank them, make a counter-offer with 'Would you consider…?', add one 'If you…, I'll…' trade, and say your walk-away point.","قبل ما تكتب حدد أرقامك التلاتة: المثالي والمقبول ورقم المشي. وماتتنازلش من غير مقابل: If you…, I'll…"]
+  mission:["A Shark offers you $200,000 for 40% of your business, but you wanted 20%. Write your reply in 4–6 sentences: thank them, make a counter-offer with 'Would you consider…?', add one 'If you…, I'll…' trade, and say the lowest offer you will accept.","قبل ما تكتب حدد أرقامك التلاتة: المثالي والمقبول ورقم المشي. وماتتنازلش من غير مقابل: If you…, I'll…"]
 },
 {
   id:"st-03", level:"A2", ar:"احكي قصة نجاح: الـ present perfect", min:8,
@@ -138,7 +140,7 @@ The founder's partner whispered, "If I were you, I'd [accept] it. He has the exp
 <p><b class="en">since</b> + نقطة في الزمن (2020، Monday) — <b class="en">for</b> + مدة (3 years، two months)</p>`,
   ex:["I have worked here for three years.","We have just launched our new app.","Have you ever started a business?","She hasn't been promoted yet."]},
   words:[
-    ["founder","مؤسس","He's the founder of a startup."],
+    ["founder","مؤسس","He's the founder of a small company."],
     ["launch","يطلق (منتج / خدمة)","We launched the app in May."],
     ["grow / growth","يكبر / نمو","The company has grown fast."],
     ["customer","عميل / زبون","We have 2,000 customers."],
@@ -146,10 +148,11 @@ The founder's partner whispered, "If I were you, I'd [accept] it. He has the exp
     ["get promoted","ياخد ترقية","I haven't been promoted yet."],
     ["so far","لحد دلوقتي","So far, we've sold 500 units."],
   ],
+  gloss:[["dessert","حلويات"],["cupcake","كب كيك"]],
   story:{title:"From a Small Kitchen to 50 Stores", text:
-`Mona is the [founder] of a small dessert brand. She started in her mother's kitchen in 2019, and in 2021 Nadia, the Shark who loves numbers, invested in her. Since then, she has [achieved|achieve] things she never imagined.
+`Mona is the [founder] of a small [dessert] brand. She started in her mother's kitchen in 2019, and in 2021 Nadia, the Shark who loves numbers, invested in her. Since then, she has [achieved|achieve] things she never imagined.
 
-"We have opened 50 stores, and we have sold more than two million cupcakes [so far]," she says proudly. "We [launched|launch] our online shop in 2021, and it has [grown|grow / growth] every single month. Half of our orders come from people who have bought from us before."
+"We have opened 50 stores, and we have sold more than two million [cupcakes|cupcake] [so far]," she says proudly. "We [launched|launch] our online shop in 2021, and it has [grown|grow / growth] every single month. Half of our orders come from people who have bought from us before."
 
 But it hasn't always been easy. "I have made a lot of mistakes. I've lost money, I've hired the wrong people, and I've cried in my car many times."
 
@@ -167,7 +170,7 @@ Her advice? "Listen to your [customers|customer]. They have taught me more than 
     ["We have sold 5,000 units ___ we launched.","since"],
     ["She has lived in Cairo ___ ten years.","for"],
     ["We ___ our app last May.","launched"],
-    ["___ you ever eaten sushi?","Have"],
+    ["___ you ever visited Alexandria?","Have"],
   ],
   quiz:[
     ["\"أنا بقالي 3 سنين بشتغل هنا، بس لسه ماخدتش ترقية\" =",["I work here 3 years but I didn't take a promotion.","I have worked here for 3 years, but I still haven't been promoted.","I am working here since 3 years but not promoted.","I worked here for 3 years, but I don't get promoted."],1,"<b>have worked … for</b> للمدة اللي لسه مستمرة، و<b>still haven't been promoted</b> للحاجة اللي لسه ماحصلتش."],
@@ -248,6 +251,6 @@ Today, he's working on a new idea: phone cases. "We're [making progress|make pro
     {ar:"الشركة كانت بتصرف كل شهر أكتر من اللي بتكسبه.", en:"The company was spending more than it was making every month."}
   ],
   shadow:["We need to make a decision today.","Everyone makes mistakes.","I'm making progress every day."],
-  mission:["Your startup has $300,000 and spends $25,000 a month. Write 4–6 sentences to your team: say how many months of runway you have, one mistake you made, and one decision you will make now. Use at least three collocations (make, take, do, run, raise).","الـ runway = 300,000 ÷ 25,000 = 12 شهر. استخدم make a decision و take responsibility وأي collocation تانية من الدرس."]
+  mission:["Your startup has $300,000 and spends $25,000 a month. Write 4–6 sentences to your team: say how many months your money will last, one mistake you made, and one decision you will make now. Use at least three word pairs from this lesson (make, take, do, run, raise).","الـ runway = 300,000 ÷ 25,000 = 12 شهر. استخدم make a decision و take responsibility وأي collocation تانية من الدرس."]
 }
 );
