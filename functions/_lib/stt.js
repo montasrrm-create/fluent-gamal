@@ -24,6 +24,8 @@ export function cleanText(t) {
 }
 
 export async function handleStt(request, env) {
+  // AI off for learners until there is revenue (Gamal 2026-12-10): the app uses the browser's own speech engine
+  if (env.AI_FEATURES !== "on") return json({ error: "ai_off" }, 503);
   if (!env.AI) return json({ error: "no_ai" }, 503);
   const type = (request.headers.get("content-type") || "").toLowerCase();
   if (!TYPES.test(type)) return json({ error: "bad_type" }, 415);

@@ -40,31 +40,31 @@ await test("messages carry the inputs", () => {
   assert.match(messages(validate(M).input)[1].content, /smart bottle/);
 });
 await test("exact reference answer: no AI call", async () => {
-  const AI = fakeAI([]); const r = await handleCheck(req({ ...T, answer: "i am asking for fifty thousand dollars" }), { AI }, { cache: fakeCache() });
+  const AI = fakeAI([]); const r = await handleCheck(req({ ...T, answer: "i am asking for fifty thousand dollars" }), { AI, AI_FEATURES: "on" }, { cache: fakeCache() });
   const j = await r.json(); assert.equal(r.status, 200); assert.equal(j.status, "correct"); assert.equal(AI.calls.length, 0);
 });
 await test("AI reply is returned, then served from cache", async () => {
   const AI = fakeAI([{ response: '{"status":"close","fixed":"I want fifty thousand dollars.","note":"dollar هنا جمع: dollars."}' }]); const cache = fakeCache();
-  const r1 = await handleCheck(req(T), { AI }, { cache }); const j1 = await r1.json();
+  const r1 = await handleCheck(req(T), { AI, AI_FEATURES: "on" }, { cache }); const j1 = await r1.json();
   assert.equal(j1.status, "close"); assert.equal(j1.src, "ai"); assert.equal(AI.calls[0].model, MODELS[0]);
-  const r2 = await handleCheck(req(T), { AI }, { cache }); const j2 = await r2.json();
+  const r2 = await handleCheck(req(T), { AI, AI_FEATURES: "on" }, { cache }); const j2 = await r2.json();
   assert.equal(j2.src, "cache"); assert.equal(AI.calls.length, 1);
 });
 await test("falls through to the next model on error / bad JSON; CHECK_MODEL first", async () => {
   const AI = fakeAI([new Error("down"), { response: "sorry" }, { response: '{"status":"close","fixed":"It reminds you.","note":"تمام"}' }]);
-  const r = await handleCheck(req(M), { AI, CHECK_MODEL: "@cf/x/custom" }, { cache: null });
+  const r = await handleCheck(req(M), { AI, AI_FEATURES: "on", CHECK_MODEL: "@cf/x/custom" }, { cache: null });
   assert.equal(r.status, 200); assert.deepEqual(AI.calls.map(c => c.model).slice(0, 2), ["@cf/x/custom", MODELS[0]]);
 });
 await test("all models fail → 502; no AI binding → 503; cross-site → 403; bad json → 400", async () => {
-  assert.equal((await handleCheck(req(M), { AI: fakeAI([new Error(), new Error(), new Error()]) }, { cache: null })).status, 502);
+  assert.equal((await handleCheck(req(M), { AI_FEATURES: "on", AI: fakeAI([new Error(), new Error(), new Error()]) }, { cache: null })).status, 502);
   assert.equal((await handleCheck(req(M), {}, { cache: null })).status, 503);
   assert.equal((await handleCheck(req(M, { "sec-fetch-site": "cross-site" }), {}, { cache: null })).status, 403);
   assert.equal((await handleCheck(req("{oops"), {}, { cache: null })).status, 400);
 });
 await test("AI allowance used up on every model → 503 ai_quota; mixed failures stay 502", async () => {
   const q = () => new Error("4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan");
-  const r = await handleCheck(req(M), { AI: fakeAI([q(), q(), q()]) }, { cache: null });
+  const r = await handleCheck(req(M), { AI_FEATURES: "on", AI: fakeAI([q(), q(), q()]) }, { cache: null });
   assert.equal(r.status, 503); assert.equal((await r.json()).error, "ai_quota");
-  assert.equal((await handleCheck(req(M), { AI: fakeAI([q(), new Error("boom"), q()]) }, { cache: null })).status, 502);
+  assert.equal((await handleCheck(req(M), { AI_FEATURES: "on", AI: fakeAI([q(), new Error("boom"), q()]) }, { cache: null })).status, 502);
 });
 console.log(`\n${passed} passed`);

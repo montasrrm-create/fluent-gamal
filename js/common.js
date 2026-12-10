@@ -780,8 +780,13 @@ addEventListener("pointerdown", ttsUnlock, true);
 //  - live ends after one sentence on phones (like keyboard voice typing; continuous mode repeats words on Android).
 // Every state change goes through one function, and "stop" always finishes within 1.5 s even when the engine never
 // answers (some Android phones never fire onend), so the button can never get stuck on "وقّف".
+// ===== AI switch (Gamal, 2026-12-10): no AI for learners until there is revenue. Off = the mic uses ONLY the browser's
+// own speech engine (no recording sent to /api/stt), translations are compared with the lesson's translation (no
+// /api/check verdict), the mission gets non-AI feedback. The natural voice (/api/tts) stays: stored clips cost nothing.
+// Turn on again (and set AI_FEATURES=on on the server) when Workers Paid is worth it.
+const AI_ON = false;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const REC_OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const REC_OK = AI_ON && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
 const MIC_PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || ""));
 const STT_KEY = "fv-stt", STT_DOWN_KEY = "fv-stt-down";
 // previews re-send everything said so far (cost grows with the square of the length), so they stop after 25 s
@@ -796,6 +801,16 @@ function liveBrokenAt(v, now){ return !!(v && typeof v.pts === "number" && v.pts
 function liveFailNext(v, why, definitive, now){
   const old = v && typeof v.pts === "number" && now - v.at < LIVE_FAIL_DAYS*864e5 ? v.pts : 0;
   return {pts: old + (definitive ? 1 : 0.5), at: now, why};
+}
+/** translation without AI: the lesson's translation + the learner's answer compared word by word. No right/wrong
+ *  verdict (a different wording can be right too); only "very close" when it nearly matches. c = compareSpeech(ref, answer) */
+function transCompareHTML(c, ref){
+  const say = `<button class="say-line" data-say="${esc(ref)}">${ic("volume-2")}<span class="en">${esc(ref)}</span></button>`;
+  return `<div class="aibox neutral"><div class="aihead">${ic("languages")}<span>${c.score >= 85 ? "قريبة جدًا من الترجمة الأصلية" : "دي الترجمة الأصلية، قارن بيها إجابتك"}</span></div>
+    <div class="fixrow">${say}</div>
+    <div class="hint">إجابتك قصاد الأصلية، والمتعلّم عليه مختلف أو ناقص عندك:</div>
+    <div class="cmp-line" dir="ltr">${c.html}</div>
+    <p class="ainote">لو قلتها بطريقة تانية بنفس المعنى تبقى صح برضه. المهم المعنى يوصل، واسمع الأصلية وقولها بصوت عالي.</p></div>`;
 }
 /** pure: until when the server transcription counts as down (the AI allowance comes back at 00:00 UTC) */
 function sttDownUntil(code, now){
@@ -925,8 +940,12 @@ function micButton({btn, note, lang="en-US", target, onFinal, continuous=true}){
       if (weight && !s.noGesture) markLiveFail(why, weight === "def");
       s.liveFailed = true;
       if (s.noGesture) return finish(s, "دوس على المايك تاني وقول الجملة، أو اكتبها بإيدك.");
-      if (!REC_OK){ if (window.logErr) logErr("mic_unsupported", "live failed and no MediaRecorder");
-        return finish(s, "التسجيل مش شغال على الجهاز ده. اكتب إجابتك بإيدك، أو استخدم المايك اللي في كيبورد موبايلك."); }
+      if (!REC_OK){   // browser engine only (AI off): say what really happened and what to do
+        const kb = "، أو اكتب بإيدك، أو استخدم المايك اللي في كيبورد موبايلك.";
+        return finish(s, why === "network" ? "محرّك الكلام في الموبايل محتاج نت. اتأكد إنك متصل، ودوس على المايك تاني" + kb
+          : why === "audio-capture" ? "المايك مش متاح دلوقتي، ممكن يكون فيه برنامج تاني بيستخدمه. اقفله ودوس تاني" + kb
+          : why === "no_start" ? "المايك ماشتغلش. لو ظهرلك طلب إذن المايك وافق عليه، ودوس تاني" + kb
+          : "محرّك الكلام في المتصفح ده مش شغال. جرّب من Google Chrome" + kb); }
       if (sttDown()) return finish(s, weight === "def"
         ? "محرّك الكلام في المتصفح ده مش شغال، وخدمة تحويل الصوت عندنا واقفة مؤقتًا. اكتب الجملة بإيدك، أو استخدم المايك اللي في كيبورد موبايلك."
         : "مسمعتش صوت من المايك. دوس على المايك تاني واتكلم على طول، أو اكتب الجملة بإيدك.");

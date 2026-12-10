@@ -377,7 +377,7 @@ function practiceHomeHTML(){
     const t = L.translate[i], key = `L:${L.id}:t:${i}`, payload = {t:"order", en:t.en, ar:t.ar, src:L.ar};
     box.innerHTML = `<div class="card fade-in">${qhead(L)}<div class="q ar-q">${arT(t.ar)}</div>
       <textarea class="en short" rows="2" dir="ltr" placeholder="اكتب الترجمة هنا…" aria-label="ترجمتك" autocapitalize="sentences" spellcheck="false"></textarea>
-      <div class="act-row"><button class="secondary" data-check>${ic("wand-sparkles")}<span>صحّح</span></button><button class="mini-btn mic" aria-label="اتكلم">${ic("mic")}</button></div>
+      <div class="act-row"><button class="secondary" data-check>${ic(AI_ON ? "wand-sparkles" : "languages")}<span>${AI_ON ? "صحّح" : "قارن بالأصلية"}</span></button><button class="mini-btn mic" aria-label="اتكلم">${ic("mic")}</button></div>
       <div class="hint" data-n></div><div class="aifb" aria-live="polite"></div>${helpRow()}</div>`;
     const c = box.firstElementChild, ta = c.querySelector("textarea"), btn = c.querySelector("[data-check]"), out = c.querySelector(".aifb");
     micButton({btn:c.querySelector(".mic"), note:c.querySelector("[data-n]"), target:ta});
@@ -401,9 +401,10 @@ function practiceHomeHTML(){
         xp(st === "correct" ? (tries === 1 ? 8 : 4) : st === "close" ? 4 : 2, st === "correct" ? "ترجمة مظبوطة" : "");
         if (st !== "correct") mistake(key, payload);
         settle(st === "correct" || st === "close"); }
-      else if (!st && r && r.local && !scored){ scored = true; xp(2); settle(false); }   // no AI verdict: compared with the lesson's translation, like the lesson
+      else if (!st && r && r.local && !scored){ scored = true; c.querySelector(".help-row")?.remove();   // no AI: compared with the lesson's translation
+        xp(r.local.score >= 85 ? 6 : 3); if (r.local.score < 60) mistake(key, payload); settle(r.local.score >= 85); }   // no AI verdict: compared with the lesson's translation, like the lesson
       if (st === "correct") sfx("ok"); else if (st) sfx("bad");
-      btn.innerHTML = `${ic("rotate-ccw")}<span>صحّح تاني</span>`;
+      btn.innerHTML = `${ic("rotate-ccw")}<span>${AI_ON ? "صحّح تاني" : "قارن تاني"}</span>`;
       setTimeout(()=>out.scrollIntoView({behavior:"smooth", block:"nearest"}), 80);
     };
   }
@@ -434,6 +435,7 @@ function practiceHomeHTML(){
 
   // ---- AI check (same logic as js/lesson.js; copied because lesson.js keeps it inside its own closure) ----
   async function aiCheck(body, L){
+    if (!AI_ON) return {error:"ai_off"};      // no AI for now: compared locally (common.js transCompareHTML)
     if (isExplicit(trackOf(L.id))) body.style = "slang";
     for (let attempt = 0; ; attempt++){
       if (navigator.onLine === false) return {error:"offline"};
@@ -459,6 +461,7 @@ function practiceHomeHTML(){
     ai_quota:"مصحّح الـ AI واقف مؤقتًا عندنا (المشكلة مش في النت عندك).", ai_down:"مصحّح الـ AI واقف مؤقتًا عندنا (المشكلة مش في النت عندك)."};
   function aiFeedback(r, {ref, answer}){
     const sayRow = (label, en)=>`<div class="fixrow"><span class="hint">${label}</span><button class="say-line" data-say="${esc(en)}">${ic("volume-2")}<span class="en">${esc(en)}</span></button></div>`;
+    if (r && r.error === "ai_off" && r.local) return transCompareHTML(r.local, ref);
     if (!r || r.error || !r.status){
       if (r && r.error === "not_english") return `<div class="aibox neutral"><div class="aihead">${ic("info")}<span>اكتب الإجابة بالإنجليزي عشان نقدر نصحّحها.</span></div></div>`;
       const why = (r && AI_WHY[r.error]) || "مصحّح الـ AI مش متاح دلوقتي.";

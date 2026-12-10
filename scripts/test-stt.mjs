@@ -4,7 +4,7 @@ import { handleStt, cleanText, STT_MODELS, MAX_BYTES } from "../functions/_lib/s
 let passed = 0;
 const test = async (name, fn) => { try { await fn(); passed++; console.log("ok  ", name); } catch (e) { console.error("FAIL", name, "\n", e.message); process.exitCode = 1; } };
 const req = (body, type = "audio/webm") => new Request("https://x/api/stt", { method: "POST", headers: { "content-type": type }, body });
-const ai = (fn) => ({ AI: { calls: [], async run(m, i) { this.calls.push([m, i]); return fn(m, i); } } });
+const ai = (fn) => ({ AI_FEATURES: "on", AI: { calls: [], async run(m, i) { this.calls.push([m, i]); return fn(m, i); } } });
 const audio = new Uint8Array(5000).fill(7);
 
 await test("transcribes with the first model, English forced", async () => {
@@ -42,3 +42,11 @@ await test("AI allowance used up gives 503 ai_quota (the app says so plainly, an
   assert.equal(r.status, 503); assert.equal((await r.json()).error, "ai_quota");
 });
 console.log(`\n${passed} passed${process.exitCode ? ", SOME FAILED" : ""}`);
+
+// AI switched off (Gamal 2026-12-10): the server answers ai_off and never calls the model
+{
+  const { handleStt: h } = await import("../functions/_lib/stt.js");
+  let called = 0;
+  const res = await h(new Request("https://x/api/stt", { method: "POST", headers: { "content-type": "audio/webm" }, body: new Uint8Array(2000) }), { AI: { run(){ called++; } } });
+  if (res.status !== 503 || (await res.json()).error !== "ai_off" || called) { console.log("FAIL ai_off gate"); process.exitCode = 1; } else console.log("ok   AI off: /api/stt answers ai_off without calling the model");
+}

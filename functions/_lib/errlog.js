@@ -99,7 +99,10 @@ export const logServer = (env, code, msg, where, extra = {}) =>
 
 const json = (o, status) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
-const NORMAL = new Set(["sign_in", "pro_required"]);
+// ai_off: AI switched off on purpose; ai_quota on /api/tts: the free allowance ran out, the app speaks with the device
+// voice (logged ONCE per learner by the client as tts_quota — the server copy was 500+ identical rows a day)
+const NORMAL = new Set(["sign_in", "pro_required", "ai_off"]);
+const NORMAL_AT = { "ai_quota": /^GET \/api\/tts$/ };
 /** wrap a Pages Function handler: exceptions → 500 {error:"server_error"} + logged; every 4xx/5xx answer is logged with its
  *  error code (auth refused, not found, AI down, quota…) except the NORMAL ones */
 export function withErrorLog(handler) {
@@ -121,7 +124,7 @@ export function withErrorLog(handler) {
         if (j && typeof j.error === "string") code = j.error;
         if (j && j.detail) msg = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail); } catch {}
       // answers that are the product working as designed, not a failure: a guest asked for their plan, a free user opened a Pro item
-      if (!NORMAL.has(code)) later(logServer(env, "server_" + code, (msg ? msg + " " : "") + "(HTTP " + res.status + ")", where, { ua }));
+      if (!NORMAL.has(code) && !(NORMAL_AT[code] && NORMAL_AT[code].test(where))) later(logServer(env, "server_" + code, (msg ? msg + " " : "") + "(HTTP " + res.status + ")", where, { ua }));
     }
     return res;
   };

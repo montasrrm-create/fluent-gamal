@@ -166,6 +166,8 @@ export async function handleCheck(request, env, opts = {}) {
     if (cache) later(cache.put(key, cachedJson(saved)));
     return json({ ...saved, src: "db" });
   }
+  // AI off for learners until there is revenue (Gamal 2026-12-10): stored verdicts above still answer; nothing new is generated
+  if (env.AI_FEATURES !== "on") return json({ error: "ai_off" }, 503);
   if (!env.AI) return json({ error: "ai_unavailable" }, 503);
 
   const models = [...new Set([trial, env.CHECK_MODEL, ...MODELS].filter(Boolean))];
