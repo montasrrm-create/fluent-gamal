@@ -14,7 +14,7 @@ const items = files.map(f => ({ f, o: JSON.parse(readFileSync(join(dir, f), "utf
 let bad = 0;
 for (const { f, o } of items) {
   const grammar = String(o.id || "").startsWith("g-p-");
-  const errs = [...(grammar ? validateGrammar(o) : validateLesson(o)), ...[sizeError(o)].filter(Boolean)];
+  const errs = [...(grammar ? validateGrammar(o) : validateLesson(o)).errors, ...[sizeError(o)].filter(Boolean)];
   if (errs.length) { bad++; console.log(`✗ ${f}\n  - ${errs.join("\n  - ")}`); } else console.log(`✓ ${f}  (${o.id})`);
 }
 if (bad) { console.log(`\n${bad} file(s) with errors`); process.exit(1); }
