@@ -1,0 +1,53 @@
+// The services' contracts, in one file, so every implementation and every caller agree on the same shapes.
+// Each service is built by a create*() factory that RECEIVES what it depends on (no globals inside a service):
+// tests pass fakes, src/services/app.ts wires the real ones once for the whole app.
+// Layer rule: services import only @schema and each other's contracts — never ui/exercises/features/pages.
+
+/** a small key/value store over localStorage; never throws (private mode, quota full) */
+export interface Store {
+  /** parsed JSON, or null when missing or unreadable */
+  read(key: string): unknown;
+  /** false when the browser refused (quota, private mode) */
+  write(key: string, value: unknown): boolean;
+  remove(key: string): void;
+}
+
+/** what callers get back from the network: never a thrown error */
+export type ApiResult<T> =
+  | { ok: true; status: number; data: T }
+  | { ok: false; status: number; error: string };   // error: the server's {error} code, or "offline" / "timeout" / "network"
+
+export interface Api {
+  get<T = unknown>(path: string, opts?: { timeoutMs?: number }): Promise<ApiResult<T>>;
+  send<T = unknown>(method: "POST" | "PUT" | "DELETE", path: string, body?: unknown, opts?: { timeoutMs?: number; keepalive?: boolean }): Promise<ApiResult<T>>;
+  /** raw bytes (audio) */
+  blob(path: string, opts?: { timeoutMs?: number }): Promise<ApiResult<Blob>>;
+}
+
+export interface SpeakOptions { rate?: number }
+
+export interface Audio {
+  /** resolves when the speech ends, is stopped, or failed (failures are logged, not thrown) */
+  speak(text: string, opts?: SpeakOptions): Promise<void>;
+  /** stop anything speaking now */
+  stop(): void;
+  /** short feedback sound; silent when the learner turned sounds off */
+  sfx(name: "right" | "wrong" | "done"): void;
+}
+
+export type ListenError = "unsupported" | "denied" | "no-mic" | "network" | "no-speech" | "aborted";
+export type ListenResult = { ok: true; text: string } | { ok: false; error: ListenError };
+
+export interface Speech {
+  readonly supported: boolean;
+  /** one utterance in English; never throws */
+  listen(opts?: { maxMs?: number }): Promise<ListenResult>;
+  stop(): void;
+}
+
+export interface ErrLog {
+  /** a known failure: code like "tts_failed"; msg never contains what the learner typed or said */
+  log(code: string, msg?: string, extra?: { stack?: string }): void;
+  /** send what is queued now (page hide) */
+  flush(): Promise<void>;
+}

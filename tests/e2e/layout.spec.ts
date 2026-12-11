@@ -32,3 +32,31 @@ test("gallery: every type fits the screen", async ({ page }) => {
   expect(errors).toEqual([]);
   expect(await overflowing(page)).toEqual([]);
 });
+
+// The demo lesson, step by step: every screen of the runner must fit too (skipping moves through all items).
+// Layout only: no sound, no microphone. The device APIs are removed before the page loads, so the services take their
+// "this device can't" path (which must not break the screen either). Real audio in headless Chrome crashed the browser.
+const NO_AUDIO = () => {
+  for (const k of ["speechSynthesis", "SpeechSynthesisUtterance", "AudioContext", "webkitAudioContext", "SpeechRecognition", "webkitSpeechRecognition"]) {
+    Object.defineProperty(window, k, { value: undefined, configurable: true });
+  }
+  HTMLMediaElement.prototype.play = () => Promise.reject(new Error("no audio in tests"));
+};
+
+test("lesson: every step and the end screen fit the screen", async ({ page }) => {
+  await page.addInitScript(NO_AUDIO);
+  const errors: string[] = [];
+  page.on("pageerror", e => errors.push(e.message));
+  await page.goto("/src/pages/lesson/index.html");
+  await page.waitForSelector("[data-src='features/lesson/LessonRunner.tsx'] [data-src]");
+  for (let i = 0; i < 60; i++) {
+    await page.waitForTimeout(150);
+    expect(await overflowing(page), `screen ${i}`).toEqual([]);
+    if (await page.locator("[data-src='features/lesson/LessonEnd.tsx']").count()) break;
+    const next = page.getByRole("button", { name: /^(كمّل|تخطّى، سيبه لبعدين|خلصت القصة)$/ }).first();
+    if (await next.count()) await next.click();
+    else await page.getByRole("button").filter({ hasText: /عرفتها|خلصت/ }).first().click();
+  }
+  await expect(page.locator("[data-src='features/lesson/LessonEnd.tsx']")).toBeVisible();
+  expect(errors).toEqual([]);
+});

@@ -1,0 +1,69 @@
+// The saved progress, in the SAME shape the old app keeps under localStorage "fluent_v1" (see js/common.js top).
+// Every field falls back on its own: one broken field never wipes the rest, and fields this file does not know
+// (added by the old app or a later version) survive a read → write round trip untouched.
+import { z } from "zod";
+
+export const STORAGE_KEY = "fluent_v1";
+
+/** a map where a broken entry is dropped alone (the old code could not use it either), never the whole map */
+function tolerantRecord<T extends z.ZodType>(entry: T) {
+  return z.record(z.string(), z.unknown()).catch({}).transform(raw => {
+    const out: Record<string, z.output<T>> = {};
+    for (const [k, v] of Object.entries(raw)) {
+      const p = entry.safeParse(v);
+      if (p.success) out[k] = p.data;
+    }
+    return out;
+  });
+}
+
+const optNum = z.number().optional().catch(undefined);
+const optStr = z.string().optional().catch(undefined);
+
+/** S.done[id]: finished lesson. The old code only checks truthiness, so `true` (very old saves) still counts as done */
+const DoneEntry = z.union([z.looseObject({ date: optStr, xp: optNum }), z.literal(true)]);
+/** S.srs[word]: {ar, ex, box, due:"YYYY-MM-DD", at?} */
+const SrsEntry = z.looseObject({ box: optNum, due: optStr, at: optNum });
+/** S.gram[unit]: {b:{index: best}, rounds, best} */
+const GramEntry = z.looseObject({ b: z.record(z.string(), z.number()).optional().catch(undefined), rounds: optNum, best: optNum });
+/** S.mist[key]: {t, q, opts, a, ..., ok, at, skip?} or {gone:1, at} once cleared */
+const MistEntry = z.looseObject({ t: optStr, ok: optNum, at: optNum, gone: optNum, skip: optNum });
+/** S.profile / S.cur: last edit wins on merge (`at` in ms) */
+const Stamped = z.looseObject({ at: optNum });
+
+const StateSchema = z.looseObject({
+  xp: z.number().catch(0),
+  done: tolerantRecord(DoneEntry),
+  streak: z.object({ last: z.string().nullable().catch(null), count: z.number().catch(0) }).catch({ last: null, count: 0 }),
+  daily: z.object({ date: z.string().nullable().catch(null), xp: z.number().catch(0) }).catch({ date: null, xp: 0 }),
+  srs: tolerantRecord(SrsEntry),
+  missions: tolerantRecord(z.string()),
+  goal: z.number().catch(50),
+  mist: tolerantRecord(MistEntry),
+  cel: tolerantRecord(z.string()),
+  gram: tolerantRecord(GramEntry).optional(),
+  profile: Stamped.nullable().optional().catch(undefined),
+  cur: Stamped.nullable().optional().catch(undefined),
+  sound: z.boolean().optional().catch(undefined),
+  speed: optNum,
+  lvlSeen: optNum,
+  ptsSeen: optNum,
+  goalHit: optStr,
+});
+
+export type State = z.output<typeof StateSchema>;
+export type DoneEntry = z.output<typeof DoneEntry>;
+export type MistEntry = z.output<typeof MistEntry>;
+
+/** a learner who never practised: the same defaults the old app starts from */
+export function emptyState(): State {
+  return { xp: 0, done: {}, streak: { last: null, count: 0 }, daily: { date: null, xp: 0 }, srs: {}, missions: {}, goal: 50, mist: {}, cel: {} };
+}
+
+/** whatever was saved (or nothing) → a usable State; never throws */
+export function parseState(raw: unknown): State {
+  const base: Record<string, unknown> = { ...emptyState() };
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) Object.assign(base, raw);
+  const p = StateSchema.safeParse(base);
+  return p.success ? p.data : emptyState();
+}

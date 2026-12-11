@@ -1,0 +1,43 @@
+import { createDeviceVoice, DEVICE_GUARD_MS, pickVoice } from "./voice";
+import { FakeSynth, FakeUtterance, fakeLog } from "./fakes";
+
+test("picks a natural US voice first, then any English one, never another language", () => {
+  const v = (name: string, lang: string) => ({ name, lang });
+  expect(pickVoice([v("Ar", "ar-EG"), v("Alex", "en-US"), v("Aria Natural", "en-US")])?.name).toBe("Aria Natural");
+  expect(pickVoice([v("Ar", "ar-EG"), v("Daniel", "en-GB")])?.name).toBe("Daniel");
+  expect(pickVoice([v("Ar", "ar-EG")])).toBeNull();
+});
+
+test("speaks in English a little faster than the clip rate, capped at 1, and resolves at the end", async () => {
+  const synth = new FakeSynth(), log = fakeLog();
+  synth.paused = true;
+  const say = createDeviceVoice({ synth, Utterance: FakeUtterance, log });
+  const p = say("Hello.", 0.8);
+  const u = synth.spoken[0]!;
+  expect([u.text, u.lang, u.voice?.name]).toEqual(["Hello.", "en-US", "Google US English"]);
+  expect(u.rate).toBeCloseTo(0.85);
+  expect(synth.resumes).toBe(1);
+  synth.finish();
+  await p;
+  void say("x", 1);
+  expect(synth.spoken[1]!.rate).toBe(1);
+});
+
+test("never stuck: a voice that never starts ends after the guard", async () => {
+  vi.useFakeTimers();
+  const synth = new FakeSynth(), log = fakeLog();
+  const p = createDeviceVoice({ synth, Utterance: FakeUtterance, log })("Hi.", 0.8);
+  vi.advanceTimersByTime(DEVICE_GUARD_MS);
+  await p;
+  expect(log.codes).toEqual(["tts_device_silent"]);
+  vi.useRealTimers();
+});
+
+test("an interruption is not logged, a real error is; no device voice at all is logged", async () => {
+  const synth = new FakeSynth(), log = fakeLog();
+  const say = createDeviceVoice({ synth, Utterance: FakeUtterance, log });
+  const a = say("a", 1); synth.error("interrupted"); await a;
+  const b = say("b", 1); synth.error("synthesis-failed"); await b;
+  await createDeviceVoice({ log })("c", 1);
+  expect(log.codes).toEqual(["tts_device_synthesis-failed", "tts_no_device_voice"]);
+});

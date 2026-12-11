@@ -1,0 +1,13 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: 640px;
+  margin-inline: auto;
+  padding: var(--space-3);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
