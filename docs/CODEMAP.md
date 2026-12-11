@@ -22,13 +22,15 @@
 | `src/pages/gallery/` | المعرض: كل أنواع الأسئلة من الـ fixtures، للناس ولفحص Playwright | `Gallery.module.css`، `Gallery.tsx`، `README.md`، `TypeSample.tsx`، `index.html`، `main.tsx` |
 | `src/pages/lesson/` | (مفيش README) | `demo.ts`، `index.html`، `main.tsx` |
 | `src/schema/` | `src/schema/` — شكل البيانات (Zod) | `README.md`، `lesson.ts`، `level.ts`، `result.ts`، `step.ts`، `text.ts` |
-| `src/services/` | `src/services/`: الخدمات من غير UI | `README.md`، `app.ts`، `contracts.ts` |
+| `src/services/` | `src/services/`: الخدمات من غير UI | `README.md`، `app.ts`، `contracts.ts`، `session.test.ts`، `session.ts` |
 | `src/services/api/` | api: المكان الوحيد اللي بيعمل fetch. بيرجّع ApiResult، وفيه timeout وتوكن الدخول | `README.md`، `api.test.ts`، `api.ts` |
 | `src/services/audio/` | audio: النطق وأصوات الصح والغلط (`Audio` في `contracts.ts`) | `README.md`، `audio.test.ts`، `audio.ts`، `cache.test.ts`، `cache.ts`، `fakes.ts`، `loader.test.ts`، `loader.ts`، `pad.test.ts`، `pad.ts`، `sfx.test.ts`، `sfx.ts`، `text.test.ts`، `text.ts`، `tts.test.ts`، `tts.ts`، `unlock.ts`، `voice.test.ts`، `voice.ts`، `win.test.ts`، `win.ts` |
+| `src/services/auth/` | auth: تسجيل الدخول بجوجل (`Auth` في `contracts.ts`) | `README.md`، `auth.test.ts`، `auth.ts`، `config.test.ts`، `config.ts`، `fakes.ts`، `firebase.ts`، `remembered.test.ts`، `remembered.ts` |
 | `src/services/errlog/` | errlog: سجل الأخطاء من المتصفح لـ `/api/log` | `README.md`، `errlog.test.ts`، `errlog.ts`، `event.test.ts`، `event.ts`، `listen.test.ts`، `listen.ts`، `overflow.test.ts`، `overflow.ts`، `queue.test.ts`، `queue.ts`، `send.test.ts`، `send.ts` |
 | `src/services/progress/` | `progress/`: تقدّم المتعلّم بنفس شكل الموقع القديم | `README.md`، `merge.test.ts`، `merge.ts`، `progress.test.ts`، `progress.ts`، `rules.test.ts`، `rules.ts`، `state.test.ts`، `state.ts` |
 | `src/services/speech/` | speech: المايك بمحرّك المتصفح (`Speech` في `contracts.ts`) | `README.md`، `errors.test.ts`، `errors.ts`، `fakes.ts`، `recognition.test.ts`، `recognition.ts`، `speech.test.ts`، `speech.ts`، `text.test.ts`، `text.ts`، `win.ts` |
 | `src/services/storage/` | storage: المكان الوحيد اللي بيلمس localStorage، ومابيرميش أخطاء أبدًا | `README.md`، `store.test.ts`، `store.ts` |
+| `src/services/sync/` | `sync/`: مزامنة التقدّم مع حساب المتعلّم | `README.md`، `fakes.ts`، `rules.test.ts`، `rules.ts`، `sync.test.ts`، `sync.ts`، `transfer.ts` |
 | `src/styles/` | الـ tokens (ألوان، مسافات، خطوط) وقواعد الصفحة العامة بس | `README.md`، `base.css`، `tokens.css` |
 | `src/ui/` | components عامة بيستخدمها أي نوع سؤال أو صفحة | `README.md` |
 | `src/ui/Button/` | Button: زرار التطبيق (primary، وsecondary، وghost)، وكل الأزرار بتستخدمه | `Button.module.css`، `Button.tsx`، `README.md` |

@@ -15,10 +15,22 @@ export function createStore(backend: Backend | null): Store {
         return null;
       }
     },
+    readText(key) {
+      try { return backend?.getItem(key) ?? null; } catch { return null; }
+    },
     write(key, value) {
       try {
         if (!backend) return false;
         backend.setItem(key, JSON.stringify(value));
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    writeText(key, value) {
+      try {
+        if (!backend) return false;
+        backend.setItem(key, value);
         return true;
       } catch {
         return false;

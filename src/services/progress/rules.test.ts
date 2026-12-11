@@ -1,5 +1,5 @@
 import { emptyState, type State } from "./state";
-import { addXP, answerMistake, clearMistake, dayBefore, localDate, markLessonDone, pruneGone, recordMistake, saveForLater, GONE_KEEP_MS } from "./rules";
+import { addWords, addXP, answerMistake, clearMistake, dayBefore, localDate, markLessonDone, pruneGone, recordMistake, saveForLater, GONE_KEEP_MS } from "./rules";
 
 const with_ = (p: Partial<State>): State => ({ ...emptyState(), ...p });
 
@@ -73,4 +73,12 @@ describe("mistakes", () => {
     const clean = with_({ mist: { open: { at: 0 } } });
     expect(pruneGone(clean, now)).toBe(clean);
   });
+});
+
+test("addWords: new words due today, known words untouched (like srsAdd)", () => {
+  const s0 = { ...emptyState(), srs: { coffee: { ar: "قهوة", ex: "", box: 3, due: "2026-12-20", at: 5 } } };
+  const s1 = addWords(s0, [["coffee", "قهوة"], ["tea", "شاي", "I like tea."]], "2026-12-11");
+  expect(s1.srs["coffee"]).toEqual(s0.srs.coffee);
+  expect(s1.srs["tea"]).toEqual({ ar: "شاي", ex: "I like tea.", box: 0, due: "2026-12-11" });
+  expect(addWords(s1, [["tea", "شاي"]], "2026-12-12")).toBe(s1);
 });

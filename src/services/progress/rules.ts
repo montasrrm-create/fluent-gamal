@@ -77,3 +77,12 @@ export function pruneGone(s: State, now: number): State {
   const keep = Object.entries(s.mist).filter(([, v]) => !(v.gone && v.at !== undefined && v.at < old));
   return keep.length === Object.keys(s.mist).length ? s : { ...s, mist: Object.fromEntries(keep) };
 }
+
+/** a finished lesson's words join word review (S.srs), due today; words already there keep their box and history */
+export function addWords(s: State, words: readonly (readonly [string, string, string?])[], today: string): State {
+  const fresh = words.filter(([en]) => !s.srs[en]);
+  if (!fresh.length) return s;
+  const srs = { ...s.srs };
+  for (const [en, ar, ex] of fresh) srs[en] = { ar, ex: ex ?? "", box: 0, due: today };
+  return { ...s, srs };
+}

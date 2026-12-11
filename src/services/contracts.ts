@@ -7,8 +7,12 @@
 export interface Store {
   /** parsed JSON, or null when missing or unreadable */
   read(key: string): unknown;
+  /** the raw string as stored (old values that were never JSON, e.g. the device id); null when missing */
+  readText(key: string): string | null;
   /** false when the browser refused (quota, private mode) */
   write(key: string, value: unknown): boolean;
+  /** store a raw string, kept readable by code that never used JSON for it */
+  writeText(key: string, value: string): boolean;
   remove(key: string): void;
 }
 
@@ -50,4 +54,32 @@ export interface ErrLog {
   log(code: string, msg?: string, extra?: { stack?: string }): void;
   /** send what is queued now (page hide) */
   flush(): Promise<void>;
+}
+
+/** the signed-in learner (never holds a token) */
+export interface AuthUser { uid: string; name: string; email: string; photo: string }
+
+export type AuthState =
+  | { status: "loading"; remembered: AuthUser | null }   // Firebase hasn't answered yet; `remembered` = last confirmed account on this device
+  | { status: "guest" }
+  | { status: "signed-in"; user: AuthUser };
+
+export interface Auth {
+  state(): AuthState;
+  subscribe(listener: (s: AuthState) => void): () => void;
+  /** current ID token (fresh), or null for guests and while loading */
+  token(): Promise<string | null>;
+  /** the Google window; call inside a tap. "cancelled" = the learner closed it (not an error) */
+  signInWithGoogle(): Promise<"ok" | "cancelled" | "failed">;
+  /** progress stays on this device as a guest */
+  signOut(): Promise<void>;
+}
+
+export type SyncStatus = "off" | "pulling" | "synced" | "pending" | "error";
+
+export interface Sync {
+  status(): SyncStatus;
+  subscribe(listener: (s: SyncStatus) => void): () => void;
+  /** send now (sign-out, page hide); keepalive survives the page closing */
+  push(opts?: { keepalive?: boolean }): Promise<void>;
 }

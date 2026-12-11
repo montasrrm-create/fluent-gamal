@@ -18,3 +18,13 @@ test("a refusing browser never throws", () => {
   expect(() => s.remove("a")).not.toThrow();
   expect(createStore(null).write("a", 1)).toBe(false);
 });
+
+test("raw text stays raw (values the old app never stored as JSON)", () => {
+  const b = memoryBackend({ "fv-dev": "abc123" });
+  const s = createStore(b);
+  expect(s.readText("fv-dev")).toBe("abc123");
+  expect(s.read("fv-dev")).toBeNull();
+  expect(s.writeText("k", "v")).toBe(true);
+  expect(b.dump().k).toBe("v");
+  expect(createStore(null).readText("x")).toBeNull();
+});

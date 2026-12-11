@@ -18,8 +18,9 @@ export function saveQueue(store: Store, q: QueuedEvent[]): void {
 
 /** this browser's random id (10 chars), made once; "nostore" when storage refuses */
 export function deviceId(store: Store, random: () => number): string {
-  const v = store.read(DEV_KEY);
-  if ((typeof v === "string" && v) || typeof v === "number") return String(v);
+  // a raw string, exactly like js/errlog.js stores it, so a device keeps its id across the old and new app
+  const raw = store.readText(DEV_KEY);
+  if (raw) return raw;
   const dev = random().toString(36).slice(2, 12);
-  return store.write(DEV_KEY, dev) ? dev : "nostore";
+  return store.writeText(DEV_KEY, dev) ? dev : "nostore";
 }
