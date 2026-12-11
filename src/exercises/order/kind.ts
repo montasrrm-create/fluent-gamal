@@ -39,4 +39,6 @@ export default defineKind<OrderData, OrderItem>({
   schema: OrderData,
   items: data => data.items.map(toItem),
   itemKey: (_item, i) => String(i),
+  hint: item => item.en.split(" ")[0] + " …",
+  reveal: item => item.en,
 });

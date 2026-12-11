@@ -2,6 +2,7 @@
 // terms (tap → Arabic meaning in a bubble + the term is spoken), and «خلصت القصة». The text is parsed into
 // elements by parse.ts, never injected as HTML.
 import { useMemo, useState, useId } from "preact/hooks";
+import { Button } from "@ui/Button/Button";
 import { Card } from "@ui/Card/Card";
 import { Icon } from "@ui/Icon/Icon";
 import { useCapabilities } from "../_core/capabilities";
@@ -56,10 +57,11 @@ export default function StoryView({ data, onDone }: ContentViewProps<StoryData>)
 
   return (
     <div data-src={__FILE__} class={css.story}>
-      <button type="button" class={css.listen} aria-pressed={playing} onClick={toggle}>
-        <Icon name={playing ? "pause" : "play"} />
-        <span>{playing ? "وقّف" : "اسمع القصة"}</span>
-      </button>
+      <div class={css.listen}>
+        <Button icon={playing ? "pause" : "play"} pressed={playing} onClick={toggle}>
+          {playing ? "وقّف" : "اسمع القصة"}
+        </Button>
+      </div>
       <p class={css.hint}>
         <Icon name="hand" />
         <span>دوس على أي كلمة ملوّنة، هتسمعها وتشوف معناها جنبها.</span>
@@ -70,10 +72,7 @@ export default function StoryView({ data, onDone }: ContentViewProps<StoryData>)
           <StoryText paras={paras} meanings={meanings} idBase={idBase} onOpen={shown => void speak(shown)} />
         </article>
       </Card>
-      <button type="button" class={css.done} onClick={onDone}>
-        <Icon name="circle-check" />
-        <span>خلصت القصة</span>
-      </button>
+      <Button variant="primary" block icon="circle-check" onClick={onDone}>خلصت القصة</Button>
     </div>
   );
 }

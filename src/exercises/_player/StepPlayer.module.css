@@ -1,0 +1,10 @@
+.step {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.count {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 0.9rem;
+}

@@ -9,8 +9,8 @@
 |---|---|
 | `kind.ts` | الاسم والأيقونة، والـ schema (الاختيارات لازم تبقى مختلفة، و`answer` رقم اختيار أو `null`)، وتقسيم الخطوة لأسئلة |
 | `check.ts` | التصحيح (pure)، والاختبار بتاعه في `check.test.ts` |
-| `View.tsx` + `View.module.css` | شكل السؤال الواحد، وزرار يقرا السؤال الإنجليزي بصوت عالي (من `useCapabilities`) |
-| `richParse.ts` + `Rich.tsx` | بيعرض الشرح (rich HTML) من غير `dangerouslySetInnerHTML`، والاختبار في `richParse.test.ts`. مكانه الصح بعدين `src/ui` |
+| `View.tsx` + `View.module.css` | شكل السؤال الواحد، وزرار يقرا السؤال الإنجليزي بصوت عالي (`SpeakButton` من `_core`) |
+| (`@ui/Rich/Rich`) | الشرح (rich HTML) بيتعرض بيه من غير `dangerouslySetInnerHTML`، والاختبار بتاعه هناك |
 | `legacy.ts` | بيحوّل `quiz` من الدرس القديم للشكل الجديد (`-1` بيبقى `null`)، والاختبار على دروس حقيقية من `data/` |
 | `fixture.ts` | مثال للبيانات (tests، والمعرض، وPlaywright)، وفيه سؤال طويل واختيارات طويلة |
 

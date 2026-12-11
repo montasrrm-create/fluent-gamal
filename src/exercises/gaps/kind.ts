@@ -31,4 +31,5 @@ export default defineKind<GapsData, GapItem>({
     });
   },
   itemKey: (_item, i) => String(i),
+  reveal: item => item.before + item.answer + item.after,
 });

@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
 import type { ItemResult } from "@schema/result";
 import { CapabilitiesProvider, type Capabilities, type Heard } from "../_core/capabilities";
-import ShadowView, { SLOW_RATE } from "./View";
+import { SLOW_RATE } from "../_core/SpeakButton";
+import ShadowView from "./View";
 
 const item = { en: "I want to go home" };
 
@@ -22,7 +23,7 @@ test("listen buttons speak at normal and slow rate", () => {
   const { speak } = setup({});
   fireEvent.click(screen.getByText("اسمع"));
   fireEvent.click(screen.getByText("اسمع ببطء"));
-  expect(speak.mock.calls).toEqual([[item.en], [item.en, { rate: SLOW_RATE }]]);
+  expect(speak.mock.calls).toEqual([[item.en, undefined], [item.en, { rate: SLOW_RATE }]]);
 });
 
 test("a low score is wrong and marks the missed words; a retry at 100% is right with tries 2", async () => {

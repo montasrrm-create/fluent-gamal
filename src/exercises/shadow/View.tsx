@@ -1,22 +1,20 @@
 // قول ورايا, one item: hear the sentence (normal or slow), say it into the mic, see a score and the missed words.
 // 70% or more = right. No mic on the device → the learner says it aloud and taps «قلتها» (verdict "done").
 import { useState } from "preact/hooks";
+import { Button } from "@ui/Button/Button";
 import { Card } from "@ui/Card/Card";
-import { Icon } from "@ui/Icon/Icon";
+import { WordDiff } from "@ui/WordDiff/WordDiff";
 import type { ExerciseViewProps } from "../_core/view";
-import { useCapabilities } from "../_core/capabilities";
+import { SpeakButton } from "../_core/SpeakButton";
+import { useListen } from "../_core/useListen";
 import type { ShadowItem } from "./kind";
 import { checkShadow, feedback, saidAloud, type ShadowCheck } from "./check";
-import { WordDiff } from "./WordDiff";
 import css from "./View.module.css";
 
 type Phase =
   | { at: "idle" }
-  | { at: "listening" }
   | { at: "nothing" }
   | { at: "scored"; check: ShadowCheck; heard: string };
-
-export const SLOW_RATE = 0.7;
 
 function Outcome({ phase }: { phase: Phase }) {
   if (phase.at === "nothing") return <p class={css.note}>مسمعتش حاجة، دوس على المايك تاني</p>;
@@ -36,25 +34,21 @@ function Outcome({ phase }: { phase: Phase }) {
 }
 
 export default function ShadowView({ item, onResult }: ExerciseViewProps<ShadowItem>) {
-  const caps = useCapabilities();
   const [phase, setPhase] = useState<Phase>({ at: "idle" });
   const [tries, setTries] = useState(0);
   const [solved, setSolved] = useState(false);
 
-  const listen = async () => {
-    setPhase({ at: "listening" });
-    const heard = await caps.listen();
-    const text = heard?.text.trim() ?? "";
-    if (!text) { setPhase({ at: "nothing" }); return; }
+  const { canListen, listening, listen } = useListen(text => {
+    if (text === null) { setPhase({ at: "nothing" }); return; }
     const check = checkShadow(item, text, tries + 1);
     setTries(tries + 1);
     setPhase({ at: "scored", check, heard: text });
     if (solved) return;   // already counted: more tries are practice only
     if (check.result.verdict === "right") setSolved(true);
     onResult(check.result);
-  };
+  });
+  const start = () => { setPhase({ at: "idle" }); void listen(); };
   const said = () => { setSolved(true); onResult(saidAloud()); };
-  const listening = phase.at === "listening";
 
   return (
     <Card tone={solved ? "right" : "plain"}>
@@ -62,23 +56,17 @@ export default function ShadowView({ item, onResult }: ExerciseViewProps<ShadowI
         <p class={css.sentence} lang="en" dir="ltr">{item.en}</p>
         {item.ar && <p class={css.meaning}>{item.ar}</p>}
         <div class={css.listenRow}>
-          <button type="button" class={css.btn} onClick={() => void caps.speak(item.en)}>
-            <Icon name="ear" /><span>اسمع</span>
-          </button>
-          <button type="button" class={css.btn} onClick={() => void caps.speak(item.en, { rate: SLOW_RATE })}>
-            <Icon name="snail" /><span>اسمع ببطء</span>
-          </button>
+          <SpeakButton text={item.en} look="button" />
+          <SpeakButton text={item.en} look="button" slow />
         </div>
-        {caps.canListen ? (
-          <button type="button" class={css.mic} disabled={listening} aria-busy={listening} onClick={() => void listen()}>
-            <Icon name="mic" /><span>{listening ? "بسمعك…" : "قول الجملة"}</span>
-          </button>
+        {canListen ? (
+          <Button variant="primary" size="lg" block icon="mic" busy={listening} onClick={start}>
+            {listening ? "بسمعك…" : "قول الجملة"}
+          </Button>
         ) : (
           <>
             <p class={css.note}>المايك مش متاح على الجهاز ده. اسمع الجملة وقولها بصوت عالي</p>
-            <button type="button" class={css.mic} disabled={solved} onClick={said}>
-              <Icon name="check" /><span>قلتها</span>
-            </button>
+            <Button variant="primary" size="lg" block icon="check" disabled={solved} onClick={said}>قلتها</Button>
           </>
         )}
         <div aria-live="polite"><Outcome phase={phase} /></div>

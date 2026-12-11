@@ -3,8 +3,8 @@
 import { useState } from "preact/hooks";
 import { Card } from "@ui/Card/Card";
 import { Choice, type ChoiceState } from "@ui/Choice/Choice";
-import { Icon } from "@ui/Icon/Icon";
-import { useCapabilities } from "../_core/capabilities";
+import { Button } from "@ui/Button/Button";
+import { SpeakButton } from "../_core/SpeakButton";
 import type { ExerciseViewProps } from "../_core/view";
 import type { WordsItem } from "./kind";
 import { checkWords, type SelfReport } from "./check";
@@ -16,7 +16,6 @@ const REPORTS: { report: SelfReport; label: string }[] = [
 ];
 
 export default function WordsView({ item, onResult }: ExerciseViewProps<WordsItem>) {
-  const { speak } = useCapabilities();
   const [shown, setShown] = useState(false);
   const [report, setReport] = useState<SelfReport | null>(null);
 
@@ -32,14 +31,10 @@ export default function WordsView({ item, onResult }: ExerciseViewProps<WordsIte
     <Card tone={tone}>
       <div data-src={__FILE__} class={css.head}>
         <p class={css.word} lang="en" dir="ltr">{item.en}</p>
-        <button type="button" class={css.say} onClick={() => void speak(item.en, { rate: 0.85 })}>
-          <Icon name="volume-2" label="اسمع الكلمة" />
-        </button>
+        <SpeakButton text={item.en} rate={0.85} label="اسمع الكلمة" />
       </div>
       {shown ? <p class={css.meaning}>{item.ar}</p> : (
-        <button type="button" class={css.reveal} onClick={() => setShown(true)}>
-          <Icon name="eye" /><span>وريني المعنى</span>
-        </button>
+        <Button variant="ghost" block icon="eye" onClick={() => setShown(true)}>وريني المعنى</Button>
       )}
       {shown && (
         <div class={css.reports}>

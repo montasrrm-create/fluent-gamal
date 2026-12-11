@@ -23,6 +23,10 @@ export interface StepKind<D = unknown, I = unknown> {
   items?(data: D): I[];
   /** stable id of an item inside its step, for mistakes / saved-for-later */
   itemKey?(item: I, index: number): string;
+  /** «لمحة»: a nudge that does not give the answer away (e.g. first letters). Omit = no hint button. */
+  hint?(item: I): string;
+  /** «وريني الإجابة»: the full answer, shown when the learner gives up. Omit = no reveal button. */
+  reveal?(item: I): string;
 }
 
 /** any registered kind (method syntax above keeps StepKind<X, Y> assignable to this) */

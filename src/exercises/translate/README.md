@@ -11,8 +11,8 @@
 |---|---|
 | `kind.ts` | الاسم والأيقونة، والـ schema (`ar` + `en`)، وكل جملة سؤال لوحدها (`items`) |
 | `check.ts` | المقارنة (pure) بـ `compareSentences`، والاختبار في `check.test.ts` |
-| `View.tsx` + `View.module.css` | شكل السؤال الواحد |
-| `Compare.tsx` | صندوق المقارنة بعد «قارن بالأصلية» |
+| `View.tsx` + `View.module.css` | شكل السؤال الواحد: زراير `@ui/Button` (المايك والـ listen من `_core/useListen`) |
+| `Compare.tsx` | صندوق المقارنة بعد «قارن بالأصلية»: الترجمة بـ `_core/SpeakButton` (look="line") والكلمات بـ `@ui/WordDiff` |
 | `legacy.ts` | تحويل حقل `translate` من الدروس القديمة (`data/*.js`)، والاختبار في `legacy.test.ts` على كل الدروس القديمة |
 | `fixture.ts` | مثال للبيانات (فيه جملة طويلة)، للـ tests وصفحة المعرض وفحص Playwright |
 

@@ -8,7 +8,7 @@
 |---|---|
 | `kind.ts` | الاسم والأيقونة (`book-open`)، والـ schema (من 4 لـ 14 كلمة، ومفيش كلمة متكررة)، وكل كلمة = سؤال، والـ `itemKey` هو الكلمة نفسها |
 | `check.ts` | التصحيح (pure): «كنت عارفها» = `right`، «مكنتش عارفها» = `wrong`. الاختبار في `check.test.ts` |
-| `View.tsx` + `View.module.css` | شكل الكارت الواحد. الصوت من `useCapabilities().speak` بس |
+| `View.tsx` + `View.module.css` | شكل الكارت الواحد. زرار السماعة `SpeakButton` (من `_core`)، وزرار «وريني المعنى» `Button` (من `@ui`)، وأزرار التقييم `Choice` |
 | `legacy.ts` | `fromLegacy(L)`: بيحوّل `L.words` من الدروس القديمة (`[english, arabic, example]`) لـ `{items: [{en, ar}]}`، والجملة المثال بتتشال. الاختبار في `legacy.test.ts` على درس حقيقي (`data/hp.js`، `hp-01`) |
 | `fixture.ts` | مثال للبيانات، وفيه كلمة طويلة عشان مشاكل الالتفاف تبان |
 

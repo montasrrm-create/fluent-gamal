@@ -10,7 +10,7 @@ import type { ExerciseViewProps } from "../_core/view";
 import type { OrderItem } from "./kind";
 import { checkOrder } from "./check";
 import { isFull, placeTile, removeTile, type Slots } from "./slots";
-import { Tile, type TileState } from "./Tile";
+import { Tile, type TileState } from "@ui/Tile/Tile";
 import css from "./View.module.css";
 
 export default function OrderView({ item, onResult }: ExerciseViewProps<OrderItem>) {

@@ -6,26 +6,21 @@ import { Card } from "@ui/Card/Card";
 import { Choice, type ChoiceState } from "@ui/Choice/Choice";
 import { Icon } from "@ui/Icon/Icon";
 import type { ExerciseViewProps } from "../_core/view";
-import { useCapabilities } from "../_core/capabilities";
+import { SpeakButton } from "../_core/SpeakButton";
 import type { QuizItem } from "./kind";
 import { checkQuiz } from "./check";
-import { Rich } from "./Rich";
+import { Rich } from "@ui/Rich/Rich";
 import css from "./View.module.css";
 
 const langOf = (s: string): "ar" | "en" => (ARABIC.test(s) ? "ar" : "en");
 const dirOf = (s: string): "rtl" | "ltr" => (ARABIC.test(s) ? "rtl" : "ltr");
 
 function Question({ q }: { q: string }) {
-  const { speak } = useCapabilities();
   const english = langOf(q) === "en";
   return (
     <div data-src={__FILE__} class={css.question}>
       <p class={css.prompt} lang={langOf(q)} dir={dirOf(q)}>{q}</p>
-      {english && (
-        <button type="button" class={css.speak} aria-label="اسمع السؤال" title="اسمع السؤال" onClick={() => void speak(q)}>
-          <Icon name="volume-2" />
-        </button>
-      )}
+      {english && <SpeakButton text={q} label="اسمع السؤال" />}
     </div>
   );
 }

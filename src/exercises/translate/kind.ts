@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { arabic, english } from "@schema/text";
 import { defineKind } from "../_core/kind";
+import { initials } from "../_core/hints";
 
 const Item = z.object({
   ar: arabic(160),
@@ -25,4 +26,6 @@ export default defineKind<TranslateData, TranslateItem>({
   schema: TranslateData,
   items: data => data.items,
   itemKey: (_item, i) => String(i),
+  hint: item => initials(item.en),
+  reveal: item => item.en,
 });

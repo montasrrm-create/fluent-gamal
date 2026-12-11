@@ -1,0 +1,25 @@
+// The help under every exercise item, the same for all types: «لمحة» (if the type gives hints),
+// «وريني الإجابة» (if it can reveal) or «مش عارف». Giving up sends the item to «سبتها لبعدين».
+// The buttons go once the item is settled; a hint or revealed answer stays visible.
+import { useState } from "preact/hooks";
+import { Button } from "@ui/Button/Button";
+import type { AnyKind } from "../_core/kind";
+import css from "./HelpRow.module.css";
+
+interface Props { kind: AnyKind; item: unknown; settled: boolean; onGiveUp: () => void }
+
+export function HelpRow({ kind, item, settled, onGiveUp }: Props) {
+  const [hint, setHint] = useState<string | null>(null);
+  const [answer, setAnswer] = useState<string | null>(null);
+  const giveUp = () => { if (kind.reveal) setAnswer(kind.reveal(item)); onGiveUp(); };
+  return (
+    <div data-src={__FILE__} class={css.row}>
+      {!settled && <div class={css.buttons}>
+        {kind.hint && !hint && <Button variant="ghost" icon="lightbulb" onClick={() => setHint(kind.hint?.(item) ?? null)}>لمحة</Button>}
+        <Button variant="ghost" icon={kind.reveal ? "eye" : "circle-help"} onClick={giveUp}>{kind.reveal ? "وريني الإجابة" : "مش عارف"}</Button>
+      </div>}
+      {hint && !answer && <p class={css.hint} lang="en" dir="ltr">{hint}</p>}
+      {answer && <p class={css.answer} lang="en" dir="ltr">{answer}</p>}
+    </div>
+  );
+}

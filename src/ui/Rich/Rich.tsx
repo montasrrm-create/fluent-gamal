@@ -1,6 +1,6 @@
 // Renders whitelisted rich HTML as real elements (no dangerouslySetInnerHTML): parseRich() → Preact nodes.
 // class="en" / "formula" pieces are English: lang="en" dir="ltr", which also isolates them inside Arabic text.
-// Candidate for src/ui/Rich (the old app's rich() had the same job).
+// Shared by every type and page that shows an explanation or a tip.
 import { h, type ComponentChildren } from "preact";
 import { Icon } from "@ui/Icon/Icon";
 import { parseRich, type RichNode } from "./richParse";

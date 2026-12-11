@@ -1,0 +1,18 @@
+.diff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+}
+
+.hit {
+  color: var(--text);
+}
+
+.miss {
+  padding-inline: var(--space-1);
+  border-block-end: 2px solid var(--danger);
+  border-radius: var(--r-sm);
+  background: var(--danger-soft);
+  color: var(--text);
+}
