@@ -9,9 +9,10 @@
     <p class="muted">يمكن اللينك قديم أو الدرس اتشال. مسارك مستنيك في الرئيسية.</p><a class="primary wide" href="index.html">${ic("house")}<span>ارجع للرئيسية</span></a></div>`; };
   if (lessonById(id)) return start(lessonById(id));
   // not built in → uploaded lesson from the server (js/content.js): may be Pro-only or a draft preview
-  if (!id || typeof CONTENT === "undefined" || !trackOf(id)) return missing();
+  if (!id || typeof CONTENT === "undefined") return missing();
   main.innerHTML = `<div class="skel" style="height:22px;width:40%"></div><div class="skel" style="height:34px;width:75%"></div><div class="skel" style="height:220px"></div>`;
-  CONTENT.item(id).then(async j=>{
+  // a track created on the server is not in data/tracks.js: load the catalog first, then decide the lesson is missing
+  (trackOf(id) ? Promise.resolve() : CONTENT.load()).then(()=>trackOf(id) ? CONTENT.item(id) : {error: "not_found"}).then(async j=>{
     if (!j.data){ main.innerHTML = CONTENT.lockedHTML(j.error, "lesson"); CONTENT.wireLocked(main); return; }
     const d = j.data.drill;
     if (d && typeof GRAMMAR !== "undefined" && !GRAMMAR.some(u=>u.id === d)){ const g = await CONTENT.item(d); if (g.data) GRAMMAR.push(g.data); }

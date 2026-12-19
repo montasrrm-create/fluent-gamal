@@ -1,10 +1,10 @@
 // /api/content/* — AI-authored content for the client.
-//   GET /api/content/catalog   published items, metadata only (public, short cache)
+//   GET /api/content/catalog   published items (metadata only) + created tracks that have one (public, short cache)
 //   GET /api/content/me        {plan, ends_at} of the signed-in user (Bearer Firebase token)
 //   GET /api/me/subscription   {plan, ends_at, email, history[]} for the profile page (see subscriptionRoute)
 //   GET /api/content/item/:id  full data if published AND (tier free OR caller is Pro); admin key (x-admin-key) also sees drafts
 // Pro bodies never leave the server for free users or guests.
-import { contentDb, subsDb } from "./db.js";
+import { contentDb, subsDb, trackDb } from "./db.js";
 
 export const json = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra } });
@@ -62,7 +62,9 @@ export async function contentRoute(sub, request, env, verify) {
 
   if (sub === "catalog") {
     const items = await C.catalog();
-    return json({ items }, 200, { "cache-control": "public, max-age=60" });
+    // tracks the owner created (create_track) that already have a published item; built-in tracks live in the client (data/tracks.js)
+    const tracks = (await trackDb(env).listPublic()).map(t => ({ id: t.id, name: t.name, desc: t.desc, icon: t.icon, color: t.color, sort: t.sort }));
+    return json({ items, tracks }, 200, { "cache-control": "public, max-age=60" });
   }
   if (sub === "me") {
     const u = await userOf();

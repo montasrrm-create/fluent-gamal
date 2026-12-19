@@ -15,7 +15,11 @@ const RICH_MARKERS = /❌\uFE0F?|✅\uFE0F?|✔\uFE0F?|⚠\uFE0F?|💡/gu;
 const RICH_TAGS = new Set(["b", "i", "em", "strong", "br", "span", "div", "p", "ul", "ol", "li", "small", "code", "s"]);
 const RICH_CLASSES = new Set(["en", "formula"]);
 
-export const lessonIdRe = new RegExp(`^(${TRACK_IDS.join("|")})-p[a-z0-9]+(-[a-z0-9]+)*$`);
+export const lessonIdRegex = (ids = TRACK_IDS) => new RegExp(`^(${ids.join("|")})-p[a-z0-9]+(-[a-z0-9]+)*$`);
+export const lessonIdRe = lessonIdRegex();
+/** id of a track created with create_track: lowercase letters/digits, no dash (lesson ids start with "<track>-p"); "g" is the grammar prefix */
+export const trackIdRe = /^[a-z][a-z0-9]{1,11}$/;
+const NEW_TRACK_HINT = "a lesson needs an existing track: if this is a NEW subject, call create_track first (never reuse a track of a different subject)";
 export const grammarIdRe = /^g-p-[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // ---------- small checkers (each pushes "path: problem" into errs) ----------
@@ -92,12 +96,12 @@ function bidiCheck(obj, E, path = "") {
   if (obj && typeof obj === "object") for (const [k, v] of Object.entries(obj)) bidiCheck(v, E, path ? (Array.isArray(obj) ? `${path}[${k}]` : `${path}.${k}`) : k);
 }
 
-export function validateLesson(L) {
+export function validateLesson(L, trackIds = TRACK_IDS) {
   const T = ctx(), E = T.errs;
   if (!T.obj("lesson", L, LESSON_KEYS)) return { ok: false, errors: E };
 
-  if (typeof L.id !== "string" || !lessonIdRe.test(L.id))
-    E.push(`id: must look like "<track>-p<number or slug>", e.g. "hp-p01" or "st-p-negotiation-2" (lowercase; track one of ${TRACK_IDS.join(", ")})`);
+  if (typeof L.id !== "string" || !lessonIdRegex(trackIds).test(L.id))
+    E.push(`id: must look like "<track>-p<number or slug>", e.g. "hp-p01" or "st-p-negotiation-2" (lowercase; track one of ${trackIds.join(", ")}; ${NEW_TRACK_HINT})`);
   else if (BUILTIN_LESSON_IDS.includes(L.id)) E.push(`id: "${L.id}" is a built-in lesson id`);
   T.plain("ar", L.ar, { min: 3, max: 120 });
   if (!LEVELS.includes(L.lvl)) E.push(`lvl: required CEFR level, one of ${LEVELS.join(", ")}`);
@@ -244,12 +248,12 @@ export function validateLesson(L) {
 // ---------- grammar unit (also used for tests / exams) ----------
 const GRAMMAR_KEYS = ["id", "t", "lvl", "en", "ar", "hook", "rule", "ex", "items"];
 
-export function validateGrammar(U) {
+export function validateGrammar(U, trackIds = TRACK_IDS) {
   const T = ctx(), E = T.errs;
   if (!T.obj("unit", U, GRAMMAR_KEYS)) return { ok: false, errors: E };
   if (typeof U.id !== "string" || !grammarIdRe.test(U.id)) E.push(`id: must look like "g-p-<slug>", e.g. "g-p-mixed-cond" or "g-p-test-b1-1" (lowercase letters, digits, dashes)`);
   else if (BUILTIN_GRAMMAR_IDS.includes(U.id)) E.push(`id: "${U.id}" is a built-in unit id`);
-  if (!TRACK_IDS.includes(U.t)) E.push(`t: must be a track id: ${TRACK_IDS.join(", ")}`);
+  if (!trackIds.includes(U.t)) E.push(`t: must be an existing track id: ${trackIds.join(", ")} (${NEW_TRACK_HINT})`);
   if (!LEVELS.includes(U.lvl)) E.push(`lvl: required CEFR level, one of ${LEVELS.join(", ")}`);
   T.plain("en", U.en, { max: 100 });
   T.plain("ar", U.ar, { min: 3, max: 120 });
@@ -311,20 +315,23 @@ export function exampleLesson() {
   return out;
 }
 export function exampleGrammar() { const g = { ...JSON.parse(JSON.stringify(EXAMPLE_GRAMMAR)), id: "g-p-phrasal-2" }; delete g.level; return g; }
-export function authoringGuide(origin) {
+export function authoringGuide(origin, extraTracks = []) {
+  const allTracks = [...TRACKS_INFO, ...extraTracks];
   return `# FluentVibes — authoring guide (read fully before writing)
 
 FluentVibes teaches English to Egyptian Arabic speakers (level A2 → B1, some B2) through stories in themes they love.
 You write NEW lessons and grammar units; the server validates them against the exact shape the app's engine runs,
-stores them as drafts, and the owner publishes them. Uploaded content is on the paid "pro" plan by default.
+publishes them right away (a draft only when the owner asks for one), and tells you the final status and track. Uploaded content is on the paid "pro" plan by default.
 
 ## Workflow
-1. Call list_tracks (themes) and list_content (what already exists — do not duplicate topics).
-2. Write the object exactly as specified below. Prefer one upsert per lesson/unit.
-3. Call upsert_lesson / upsert_grammar_unit. If it returns errors, fix every listed path and call again with the full object.
-4. It is saved as a draft unless you pass publish:true (only when the owner asked to publish). Give the owner the preview_url.
+Read the rules in resource fluentvibes://content-rules (or prompt content_management_rules) too: they are the same for every AI.
+1. Call list_tracks (themes) and list_content (what already exists). For a NEW subject also call check_content_similarity and tell the owner about any overlap (a warning, never a reason to merge or skip).
+2. A new independent subject gets its OWN track: call create_track first. Never put a new subject into an existing track unless the owner explicitly asks.
+3. Write the object exactly as specified below. Prefer one upsert per lesson/unit.
+4. Call upsert_lesson / upsert_grammar_unit. If it returns errors, fix every listed path and call again with the full object.
+5. New items are PUBLISHED by default. Pass publish:false only when the owner explicitly asked for a draft. The answer says the real status and track (read back from the database): report exactly that, and do not say it is live before ok:true.
    Drafts only show to someone whose browser has the admin key: open the preview once with &key=<admin key> appended; it is remembered on that browser.
-5. Re-uploading the same id replaces the content and keeps its current status/tier unless you pass publish / tier.
+6. Re-uploading the same id replaces the content and keeps its current status/tier unless you pass publish / tier. Changing the track of existing content is only done with move_content, when the owner asks.
 
 ## House style (mandatory)
 - Explanations, meanings, titles, hints: Egyptian colloquial Arabic (عامية مصرية), friendly, short. English stays English inside the Arabic.
@@ -342,7 +349,7 @@ stores them as drafts, and the owner publishes them. Uploaded content is on the 
   put an Arabic word between two separate English names; digits are 0-9 (no ٠-٩).
 
 ## Tracks (themes)
-${TRACKS_INFO.map(t => `- ${t.id}: ${t.name} — ${t.desc}${t.explicit ? " [EXPLICIT +18]" : ""}${t.casestudy ? " [CASE STUDY: real company]" : ""}`).join("\n")}
+${allTracks.map(t => `- ${t.id}: ${t.name} — ${t.desc}${t.explicit ? " [EXPLICIT +18]" : ""}${t.casestudy ? " [CASE STUDY: real company]" : ""}`).join("\n")}
 
 Case-study tracks (${TRACKS_INFO.filter(t => t.casestudy).map(t => t.id).join(", ") || "none"}) are the one exception to "no real people": they teach from a real company's documented history.
 Tell only well-documented facts (with the year), never invent dialogue, thoughts or quotes for real people (living or dead), quote at most one short famous line

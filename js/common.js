@@ -239,7 +239,7 @@ const TRACK_IC = {hp:"wand-sparkles", st:"briefcase-business", br:"mic-vocal", p
 // explicit tracks (+18 language): opt-in only, never part of the default interests
 const isExplicit = t=>!!(t && t.explicit);
 const adultBadge = t=>isExplicit(t) ? `<span class="lvbadge adult-badge">+18</span>` : "";
-const trackIcon = (t, big)=>`<span class="tile-ic${big?" lg":""}" style="--tc:${t.color}">${ic(TRACK_IC[t.id] || "book-open")}</span>`;
+const trackIcon = (t, big)=>`<span class="tile-ic${big?" lg":""}" style="--tc:${t.color}">${ic(TRACK_IC[t.id] || (typeof ICONS !== "undefined" && ICONS[t.icon] ? t.icon : "book-open"))}</span>`;
 const starsHTML = n=>`<span class="stars" aria-label="${n} من 3 نجوم">${[0,1,2].map(i=>ic("star", i<n ? "fill" : "")).join("")}</span>`;
 
 function localDate(d = new Date()){
