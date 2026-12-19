@@ -16,7 +16,8 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 // ---------- fake D1 ----------
 function fakeD1() {
   const db = new DatabaseSync(":memory:");
-  for (const m of ["0001_init.sql", "0003_content.sql", "0006_tracks.sql"]) db.exec(readFileSync(root + "migrations/" + m, "utf8"));
+  // 0006_tracks.sql is NOT run on purpose: the tracks table is created on first use
+  for (const m of ["0001_init.sql", "0003_content.sql"]) db.exec(readFileSync(root + "migrations/" + m, "utf8"));
   const stmt = (sql, args = []) => ({
     bind: (...a) => stmt(sql, a.map(v => (v === undefined ? null : v))),
     first: async col => { const r = db.prepare(sql).get(...args); return r ? (col ? r[col] : { ...r }) : null; },
