@@ -1,7 +1,7 @@
 // Visual-order audit of the REAL app in a real browser (Chrome): every page, every grammar unit, every step of every lesson,
 // at phone and desktop widths. It measures where each Arabic/English character lands on screen (tools/bidi-kit) and fails on
 // reversed English, detached punctuation, wrong alignment, Arabic inside a left-to-right box.
-//   node scripts/audit-bidi.mjs [--widths 390,1280] [--only lessons|grammar|pages] [--shots dir] [--fail-on error|warn]
+//   node scripts/audit-bidi.mjs [--url https://deployed-site/] [--widths 390,1280] [--only lessons|grammar|pages] [--shots dir] [--fail-on error|warn]
 // Needs Chrome installed (no download). Uses a local static server; no network.
 import http from "node:http";
 import { readFileSync, existsSync, statSync } from "node:fs";
@@ -21,7 +21,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { "content-type": MIME[extname(f)] || "application/octet-stream" }).end(readFileSync(f));
 }).listen(0, "127.0.0.1");
 await new Promise(r => server.once("listening", r));
-const base = `http://127.0.0.1:${server.address().port}/`;
+const base = args.url ? args.url.replace(/\/?$/, "/") : `http://127.0.0.1:${server.address().port}/`;
 
 const { GRAMMAR, LESSONS } = loadBuiltins();
 const lessonSteps = async (page, audit) => {                  // walk every step of the lesson, audit each
