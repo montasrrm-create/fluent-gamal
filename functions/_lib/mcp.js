@@ -4,6 +4,7 @@
 //   Authorization: Bearer <key>   or   /mcp/<key>   or   /mcp?key=<key>   (many chat UIs only accept a URL)
 import { contentDb, subsDb, trackDb } from "./db.js";
 import { checkAdminKey } from "./content-api.js";
+import { normalizeContent } from "./bidi-text.js";
 import { validateLesson, validateGrammar, metaOf, sizeError, authoringGuide, grammarIdRe, trackIdRe } from "./content.js";
 import { TRACK_IDS, TRACKS_INFO, BUILTIN_LESSONS, BUILTIN_GRAMMAR } from "./builtin-ids.js";
 import { RULES_TEXT, INSTRUCTIONS, similarity } from "./rules.js";
@@ -48,6 +49,10 @@ export const TOOLS = [
     inputSchema: { type: "object", additionalProperties: false, properties: {
       kind: { type: "string", enum: ["lesson", "grammar"] }, track: STR("Track id, e.g. hp"), status: { type: "string", enum: ["draft", "published"] } } },
     annotations: RO },
+  { name: "normalize_content", title: "Clean the Arabic/English text of stored content",
+    description: "Re-applies the server's text rules (invisible direction marks, <bdi>/dir/style, Arabic-Indic digits, Latin ? , ; after Arabic words, spacing) to content that is already stored. Dry run by default (shows what would change); apply:true stores it. Status, track, tier and order are never changed. Optional filters: id, kind, track, status.",
+    inputSchema: { type: "object", additionalProperties: false, properties: { id: ID, kind: { type: "string", enum: ["lesson", "grammar"] }, track: { type: "string" }, status: { type: "string", enum: ["draft", "published"] }, apply: { type: "boolean", description: "true = store the corrections; default false = report only" } } },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true } },
   { name: "get_content", title: "Get one uploaded item",
     description: "Full stored object of an uploaded lesson or grammar unit (drafts included), e.g. to edit it and upload again.",
     inputSchema: { type: "object", properties: { id: ID }, required: ["id"], additionalProperties: false }, annotations: RO },
@@ -171,6 +176,10 @@ const simWarning = r => r.similar ? { note: "Similar existing topics found. Tell
 async function upsert(env, origin, kind, obj, args) {
   const C = contentDb(env);
   if (typeof obj === "string") { try { obj = JSON.parse(obj); } catch { return text({ ok: false, errors: [`${kind}: must be a JSON object, not a string`] }, true); } }
+  // Mixed Arabic/English hygiene is done by the SERVER, whatever model wrote the text: invisible marks, <bdi>/dir/style, Arabic-Indic digits,
+  // Latin ? , ; after Arabic words and spacing are corrected here, before validation and storage, and the answer says what was changed.
+  const nz = obj && typeof obj === "object" ? normalizeContent(obj) : { data: obj, fixes: [], summary: null };
+  obj = nz.data;
   const { extra, ids } = await trackList(env);
   const v = kind === "lesson" ? validateLesson(obj, ids) : validateGrammar(obj, ids);
   const big = v.ok && sizeError(obj);
@@ -209,7 +218,8 @@ async function upsert(env, origin, kind, obj, args) {
     track: back.track, track_name: trackName(extra, back.track),
     preview_url: previewUrl(origin, kind, back.id),
     ...(published ? { public_url: kind === "lesson" ? `${origin}/lesson.html?id=${back.id}` : `${origin}/grammar.html?u=${back.id}`, topics_url: `${origin}/topics.html` } : { note: PREVIEW_NOTE }),
-    ...(warnings ? { similar_content: warnings } : {}) });
+    ...(warnings ? { similar_content: warnings } : {}),
+    ...(nz.summary ? { text_normalized: { ...nz.summary, note: "The server corrected these mechanical Arabic/English text issues before storing. Write them right next time: Arabic punctuation (، ؛ ؟) in Arabic sentences, Western digits, no <bdi>/dir/style/invisible marks (rule 13 in fluentvibes://content-rules)." } } : {}) });
 }
 
 async function callTool(env, origin, name, a) {
@@ -301,10 +311,29 @@ async function callTool(env, origin, name, a) {
       const items = await C.list({ kind: a.kind ?? null, track: a.track ?? null, status: a.status ?? null });
       return text({ count: items.length, items });
     }
+    case "normalize_content": {
+      // backfill: re-applies the text rules to what is already stored. Dry run unless apply:true. Never touches status/track/tier/sort.
+      const items = (await C.list({ kind: a.kind ?? null, track: a.track ?? null, status: a.status ?? null })).filter(i => !a.id || i.id === a.id);
+      const report = [];
+      for (const it of items) {
+        const row = await C.get(it.id), r = normalizeContent(JSON.parse(row.data));
+        if (!r.fixes.length) continue;
+        const entry = { id: it.id, kind: it.kind, fixes: r.fixes.length, by_rule: r.summary.by_rule, examples: r.summary.examples.slice(0, 3) };
+        if (a.apply === true) {
+          const meta = metaOf(it.kind, r.data), data = JSON.stringify(r.data);
+          await C.upsert({ ...row, ...meta, tier: row.tier, status: row.status, sort: row.sort, data });
+          const back = await C.get(it.id);
+          entry.applied = !!back && back.status === row.status && back.track === row.track && back.tier === row.tier && back.data === data;
+        }
+        report.push(entry);
+      }
+      return text({ ok: true, applied: a.apply === true, checked: items.length, changed: report.length, items: report,
+        ...(a.apply === true ? {} : { note: "Dry run: nothing was stored. Send apply:true to store the corrections (status, track, tier and order are never changed)." }) });
+    }
     case "get_content": {
       const r = typeof a.id === "string" && await C.get(a.id);
       if (!r) return text({ ok: false, error: `no uploaded item "${a.id}"` }, true);
-      return text({ ...r, data: JSON.parse(r.data), preview_url: previewUrl(origin, r.kind, r.id) });
+      return text({ ...r, data: normalizeContent(JSON.parse(r.data)).data, preview_url: previewUrl(origin, r.kind, r.id) });
     }
     case "upsert_lesson": return upsert(env, origin, "lesson", a.lesson, a);
     case "upsert_grammar_unit": return upsert(env, origin, "grammar", a.unit, a);

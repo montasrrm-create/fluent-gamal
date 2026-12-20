@@ -15,12 +15,15 @@ export const RULES = [
   "After uploading, verify that the content exists and report its actual publication status and track (the tool answer is read back from the database).",
   "Do not claim that a track or lesson was created or published until the server confirms success (ok:true).",
   "Avoid unnecessary confirmation questions. Follow the owner's established defaults and execute the requested work.",
+  "Write Arabic + English text so it reads correctly (the server fixes the mechanical part, but word order is yours): Arabic sentences take Arabic punctuation (، ؛ ؟); keep a multi-word English term whole and in English word order (\"عن الـSystem Architecture\", never \"عن Architecture الـSystem\"); Western digits only; never add <bdi>, dir=, lang=, style= or invisible direction marks (the app isolates English runs by itself); keep an English example sentence in its own field or quotes instead of splicing it into the middle of an Arabic sentence.",
 ];
 
 export const RULES_TEXT = "FluentVibes Content Management Rules\n\n" + RULES.map((r, i) => `${i + 1}. ${r}`).join("\n") +
   "\n\nWhat the server itself enforces: new items are published unless publish:false; a lesson/unit must belong to an existing track" +
   " (ids are '<track>-p...'), so a new subject needs create_track first; the track of existing content changes only through move_content;" +
-  " every upload answer returns the status and track read back from the database; new items return similarity warnings (they never block).";
+  " every upload answer returns the status and track read back from the database; new items return similarity warnings (they never block)." +
+  " Text hygiene (rule 13) is enforced too: the server normalizes every string before storing it (invisible marks, <bdi>/dir/style, Arabic-Indic digits, Latin ? , ; after Arabic words, spacing),"+
+  " answers with text_normalized listing what it changed, and rejects the one thing it cannot fix by machine (English word + الـ + English word); stored content is normalized again when served; normalize_content backfills old rows.";
 
 export const INSTRUCTIONS = "Write and manage English lessons and grammar units (also tests) for FluentVibes, an app for Egyptian Arabic speakers. " +
   "Always call get_authoring_guide first and follow it exactly. Before creating anything call list_tracks and list_content, and check_content_similarity for a new subject. " +
@@ -28,6 +31,7 @@ export const INSTRUCTIONS = "Write and manage English lessons and grammar units 
   "every new independent subject gets its OWN track via create_track, never merged into an existing track unless the owner says so; " +
   "warn the owner about similar existing topics but still do what was asked; never move or change existing content silently (move_content only on request); " +
   "after uploading report the status and track the server returned and never claim success before ok:true. Do not ask needless confirmation questions. " +
+  "TEXT: in Arabic sentences use Arabic punctuation (، ؛ ؟), keep multi-word English terms whole and in English word order (\"عن الـSystem Architecture\"), Western digits only, never <bdi>/dir/style/invisible marks: the server normalizes text itself and reports text_normalized, but cannot fix word order. " +
   "The owner also manages Pro subscriptions here (grant_pro / revoke_pro / list_subscriptions) by the learner's Google email, " +
   "and watches what breaks for learners with error_report (problems grouped, most widespread first) and error_events (the raw events of one problem).";
 

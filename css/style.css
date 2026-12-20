@@ -380,7 +380,8 @@ textarea:focus{border-color:var(--primary);outline:none}
 .unit:active{background:var(--surface-2)}
 .rule{background:var(--surface-2);border-radius:var(--r);padding:14px;margin:12px 0;line-height:1.85}
 .rule b{color:var(--primary-text-2)}
-.formula{direction:ltr;text-align:center;font-weight:700;font-size:1rem;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;margin:8px 0;line-height:1.6}
+.formula{text-align:center;font-weight:700;font-size:1rem;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;margin:8px 0;line-height:1.6}
+.formula .fl{display:block}
 .formula i{font-style:normal;color:var(--primary-text-2)}
 .unit-stat{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
 .back-link{margin:0 -4px 6px}

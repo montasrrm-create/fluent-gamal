@@ -14,8 +14,9 @@ const pick = re => { const m = src.match(re); assert.ok(m, String(re)); return m
 const ctx = vm.createContext({});
 vm.runInContext([
   pick(/const BIDI_INLINE[\s\S]*?\nfunction bdiRun[\s\S]*?\n}\n/),
-  "this.bidiHTML = bidiHTML;"].join("\n"), ctx);
-const B = ctx.bidiHTML;
+  pick(/function bidiLines[\s\S]*?\n}\n/),
+  "this.bidiHTML = bidiHTML; this.bidiLines = bidiLines;"].join("\n"), ctx);
+const B = ctx.bidiHTML, LINES = ctx.bidiLines;
 let passed = 0;
 const test = (name, fn) => { try { fn(); passed++; console.log("ok  ", name); } catch (e) { console.error("FAIL", name, "\n", e.message); process.exitCode = 1; } };
 const bdis = h => (h.match(/<bdi>/g) || []).length;
@@ -37,7 +38,7 @@ test("numbers alone and Arabic alone are untouched", () => {
   for (const s of ["سنة 1997 كانت صعبة", "45% من العملاء", "مفيش إنجليزي هنا", "من <bdi>6</bdi> دروس"]) assert.equal(B(s), s);
 });
 test("sentence punctuation: English sentence keeps its own, a word leaves it to Arabic", () => {
-  assert.equal(B("قال: So what?"), "قال: <bdi>So what?</bdi>".replace("<bdi>So what?</bdi>", "<bdi>So what</bdi>?"));
+  assert.equal(B("قال: So what?"), "قال: <bdi>So what?</bdi>");
   assert.equal(B("ابدأ بـ Neville never gave up. وبعدين"), "ابدأ بـ <bdi>Neville never gave up.</bdi> وبعدين");
   assert.equal(B("هل نحتاج Cache؟"), "هل نحتاج <bdi>Cache</bdi>؟");
 });
@@ -53,14 +54,14 @@ test("block tags split runs; bold around Arabic is kept", () => {
 test("runs that cross tags stay ONE isolate and the HTML stays well nested", () => {
   assert.equal(B(`مثال: <span class="en"><b>Before running</b> the app, <b>install</b> it.</span>`), `مثال: <span class="en"><bdi><b>Before running</b> the app, <b>install</b> it.</bdi></span>`);
   assert.equal(B("Hello world."), "<bdi>Hello world.</bdi>");   // English only, in an RTL box
-  assert.equal(B("المستقبل في الـ passive: <b>will be</b> + V3."), "المستقبل في الـ <bdi>passive: <b>will be</b> + V3</bdi>.");
+  assert.equal(B("المستقبل في الـ passive: <b>will be</b> + V3."), "المستقبل في الـ <bdi>passive: <b>will be</b> + V3.</bdi>");
   const h = B(`كلمة قصيرة ← <span class="en">-er than / the -est</span>: <span class="en">fast</span> → <span class="en">faster</span>`);
   assert.equal(bdis(h), 1);
   assert.equal(h, `كلمة قصيرة ← <bdi><span class="en">-er than / the -est</span>: <span class="en">fast</span> → <span class="en">faster</span></bdi>`);
 });
 test("brackets and quotes opened in Arabic stay outside the isolate", () => {
   assert.equal(B("الخلفية (past continuous): الناس"), "الخلفية (<bdi>past continuous</bdi>): الناس");
-  assert.equal(B("قال «So what?» وسكت"), "قال «<bdi>So what</bdi>?» وسكت");
+  assert.equal(B("قال «So what?» وسكت"), "قال «<bdi>So what?</bdi>» وسكت");
   assert.equal(B(`قال "So what?" وسكت`), `قال <bdi>"So what?"</bdi> وسكت`);
   assert.equal(B("القاعدة: is → was (في الماضي)"), "القاعدة: <bdi>is → was</bdi> (في الماضي)");
 });
@@ -113,5 +114,37 @@ test("uploads are refused when the Arabic/English writing rules are broken", () 
   assert.equal(ok.errors.filter(e => /Arabic|English|digits/.test(e) && /near/.test(e)).length, 0, ok.errors.join("\n"));
   const bad = JSON.parse(JSON.stringify(EXAMPLE_GRAMMAR)); bad.hook = "هل نحتاج Cache? فكّر فيها";
   assert.ok(validateGrammar(bad).errors.some(e => /^hook: .*؟/.test(e)), validateGrammar(bad).errors.join("\n"));
+});
+
+test("trailing . : , ; ! ? stay WITH the English word (no \".punch\" / \":Pitch\" in an RTL line)", () => {
+  assert.equal(B("بتدي punch."), "بتدي <bdi>punch.</bdi>");
+  assert.equal(B("Pitch: كلام"), "<bdi>Pitch:</bdi> كلام");
+  assert.equal(B("However, ده مهم"), "<bdi>However,</bdi> ده مهم");
+  assert.equal(B("الحد الأقصى 50."), "الحد الأقصى <bdi>50.</bdi>");
+  assert.equal(B("أول should've، تاني must've"), "أول <bdi>should\u2019ve</bdi>، تاني <bdi>must\u2019ve</bdi>".replace(/\u2019/g, "'"));
+});
+test("a formula box: every line takes the direction of what it says", () => {
+  const f = LINES('<div class="formula">should have + V3 = كان المفروض (ماحصلش)<br>ever / never → have + V3<br>ناس → who</div>');
+  assert.match(f, /<span class="fl" dir="rtl">should have \+ V3 = كان المفروض \(ماحصلش\)<\/span>/);
+  assert.match(f, /<span class="fl" dir="ltr">ever \/ never → have \+ V3<\/span>/);
+  assert.match(f, /<span class="fl" dir="rtl">ناس ← who<\/span>/);          // the arrow points the way the line reads
+  assert.equal(LINES(f), f);                                                // idempotent
+  assert.equal(LINES("<p>مش formula</p>"), "<p>مش formula</p>");
+});
+test("Arabic next to an English isolate that already exists is isolated alone (never wrapped together with it)", () => {
+  assert.equal(B("<bdi><b>flow / though</b></bdi> — كلهم «-أو»", "ltr"), "<bdi><b>flow / though</b></bdi> — <bdi>كلهم «-أو»</bdi>");
+});
+test("numeric expressions are one isolate: 150,000 ÷ 0.25 = 600, 4–6, 2026-11-03, 10% = 500, 10:30", () => {
+  assert.equal(B("الناتج 150,000 ÷ 0.25 = 600 كويس"), "الناتج <bdi>150,000 ÷ 0.25 = 600</bdi> كويس");
+  assert.equal(B("المدى 4–6 دقايق"), "المدى <bdi>4–6</bdi> دقايق");
+  assert.equal(B("التاريخ 2026-11-03 مهم"), "التاريخ <bdi>2026-11-03</bdi> مهم");
+  assert.equal(B("مقابل 10% = 500 ألف"), "مقابل <bdi>10% = 500</bdi> ألف");
+  assert.equal(B("عندي 3 كتب و5 أقلام"), "عندي 3 كتب و5 أقلام");   // plain numbers are left alone
+});
+test("an English template with Arabic placeholders in [ ] is ONE isolate", () => {
+  assert.equal(B("الوصفة: You're as [صفة] as [حاجة] ده"), "الوصفة: <bdi>You're as [صفة] as [حاجة]</bdi> ده");
+});
+test("an ellipsis followed by a full stop stays together, and two English sentences in a row merge into one isolate", () => {
+  assert.equal(B("قول: I have… since… / for…. I have made mistakes, but…"), "قول: <bdi>I have… since… / for…. I have made mistakes, but…</bdi>");
 });
 console.log(`\n${passed} passed${process.exitCode ? ", SOME FAILED" : ""}`);

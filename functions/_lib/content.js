@@ -343,8 +343,10 @@ Read the rules in resource fluentvibes://content-rules (or prompt content_manage
 - Plain-text fields: no HTML. Rich-HTML fields (listed below): only <b> <i> <em> <strong> <br> <p> <span> <div> <ul> <ol> <li> <small> <code>,
   attributes only class="en" (English inside Arabic) or class="formula" (on a <div> holding the rule formula).
 - English sentences: single spaces, normal punctuation, curly or straight apostrophes are both fine.
-- Arabic + English on one line (checked on upload; the app isolates English runs itself, so NEVER add <bdi>, dir= or
-  invisible direction marks): an Arabic sentence takes Arabic punctuation ، ؛ ؟ (an English sentence or quote keeps its own);
+- Arabic + English on one line (the SERVER normalizes every string before storing it and lists the changes in "text_normalized":
+  it removes <bdi>/dir/lang/style and invisible direction marks, turns ٠-٩ into 0-9, turns Latin ? , ; after an Arabic word into ؟ ، ؛ and fixes spacing;
+  it REJECTS English-word + الـ + English-word, which no machine can reorder; the app isolates English runs itself, so NEVER add <bdi>, dir= or
+  invisible direction marks; stored content is normalized again whenever it is served): an Arabic sentence takes Arabic punctuation ، ؛ ؟ (an English sentence or quote keeps its own);
   keep a multi-word English term whole in English order ("عن الـSystem Architecture", never "عن Architecture الـSystem");
   put an Arabic word between two separate English names; digits are 0-9 (no ٠-٩).
 

@@ -352,7 +352,7 @@ r = await rpc("resources/list");
 ok(r.body.result.resources.some(x => x.uri === "fluentvibes://content-rules"), "resource fluentvibes://content-rules listed");
 r = await rpc("resources/read", { uri: "fluentvibes://content-rules" });
 const rtxt = r.body.result.contents[0].text;
-ok(rtxt.includes("12. ") && rtxt.includes("Always publish newly created content by default.") && rtxt.includes("Never silently change the track"), "resource holds all 12 rules");
+ok(rtxt.includes("13. ") && rtxt.includes("Arabic punctuation") && rtxt.includes("Always publish newly created content by default.") && rtxt.includes("Never silently change the track"), "resource holds all 13 rules (13 = Arabic/English text)");
 r = await rpc("resources/read", { uri: "fluentvibes://nope" });
 ok(r.body.error && r.body.error.code === -32002, "unknown resource -> error");
 r = await rpc("prompts/list");
@@ -364,6 +364,36 @@ ok(t.text.includes("PUBLISHED by default") && t.text.includes("create_track") &&
 r = await rpc("tools/list");
 ok(["create_track", "get_track", "update_track", "move_content", "check_content_similarity"].every(x => r.body.result.tools.some(y => y.name === x)), "tools/list has the 5 new tools");
 ok(r.body.result.tools.find(x => x.name === "upsert_lesson").inputSchema.properties.publish.description.includes("PUBLISHED"), "publish parameter description says published by default");
+
+console.log("text hygiene: the server normalizes whatever the AI wrote");
+const dirty = L2("st-ptext1", "مقارنة ?");
+dirty.intro = "\u200Fاستخدم <bdi>Cache</bdi> هنا, وعندك ٣ حالات";
+t = await tool("upsert_lesson", { lesson: dirty });
+ok(t.data.ok && t.data.text_normalized && t.data.text_normalized.count >= 4 && t.data.text_normalized.note.includes("rule 13"), "dirty text is accepted, fixed, and the answer lists what changed", t.data);
+c = await content("item/st-ptext1", { adminKey: KEY });
+ok(c.body.data.ar === "مقارنة؟" && c.body.data.intro === "استخدم Cache هنا، وعندك 3 حالات", "stored and served text is clean (Arabic ؟ ، digits, no bdi, no invisible marks)", c.body.data);
+t = await tool("get_content", { id: "st-ptext1" });
+ok(t.data.data.intro === "استخدم Cache هنا، وعندك 3 حالات", "get_content returns clean text");
+const w1 = L2("st-ptext2", "عن Architecture الـSystem");
+t = await tool("upsert_lesson", { lesson: w1 });
+ok(t.res.isError && t.data.errors.some(e => e.includes("Architecture")), "word order (W1) cannot be fixed by machine: refused with the fix spelled out", t.data);
+t = await tool("upsert_lesson", { lesson: L2("st-ptext3", "درس نضيف تمامًا") });
+ok(t.data.ok && !t.data.text_normalized, "clean text: no text_normalized noise");
+// an old row written before the rules (raw SQL) is served clean and can be backfilled
+env.DB._db.prepare("UPDATE content SET data = ? WHERE id = 'st-ptext3'").run(JSON.stringify({ ...JSON.parse(env.DB._db.prepare("SELECT data FROM content WHERE id='st-ptext3'").get().data), intro: "قديم, وبه ٧ عناصر" }));
+c = await content("item/st-ptext3", { adminKey: KEY });
+ok(c.body.data.intro === "قديم، وبه 7 عناصر", "a row stored dirty is served clean");
+t = await tool("normalize_content", { id: "st-ptext3" });
+ok(t.data.ok && t.data.applied === false && t.data.changed === 1 && t.data.note.includes("Dry run"), "normalize_content is a dry run by default", t.data);
+ok(JSON.parse(env.DB._db.prepare("SELECT data FROM content WHERE id='st-ptext3'").get().data).intro === "قديم, وبه ٧ عناصر", "dry run stored nothing");
+t = await tool("normalize_content", { id: "st-ptext3", apply: true });
+ok(t.data.applied === true && t.data.items[0].applied === true, "apply:true stores the corrections and reads them back", t.data);
+ok(JSON.parse(env.DB._db.prepare("SELECT data FROM content WHERE id='st-ptext3'").get().data).intro === "قديم، وبه 7 عناصر", "database now holds the clean text");
+ok(dbRow("st-ptext3").status === "published" && dbRow("st-ptext3").track === "st", "backfill never touches status or track");
+c = await content("catalog", {});
+ok(c.body.items.every(i => !/[٠-٩]|[\u200E\u200F]/.test(i.title)), "catalog titles are clean");
+r = await rpc("tools/list");
+ok(r.body.result.tools.some(x => x.name === "normalize_content"), "tools/list has normalize_content");
 
 console.log("delete");
 t = await tool("delete_content", { id: "hp-p01" });
