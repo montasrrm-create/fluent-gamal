@@ -14,6 +14,11 @@ export const readingService = (repo: ContentRepository, tracks: TracksService, s
     const items = (await repo.catalog()).map(i => ({ ...i, title: normalizeText(i.title).text }));
     return { items, tracks: (await tracks.listPublic()).map(({ id, name, desc, icon, color, sort }) => ({ id, name, desc, icon, color, sort })) };
   },
+  /** a published item as learners get it, whatever its plan: for the server's own use, never for an answer */
+  async published(id: string): Promise<{ kind: string; data: unknown } | null> {
+    const row = await repo.get(id);
+    return row?.status === "published" ? { kind: row.kind, data: normalizeContent(JSON.parse(row.data) as unknown).data } : null;
+  },
   /** @returns the item, and whether everyone may cache it */
   async item(id: string, reader: Reader): Promise<{ body: unknown; isPublic: boolean }> {
     const row = await repo.get(id);

@@ -1,0 +1,58 @@
+# Every night: record the lesson sentences that have no voice yet, with a free voice, on GitHub's free machines.
+# No secret: the site recognises this workflow by the token GitHub signs for it (server/modules/identity/githubJob.ts).
+name: record lesson voices
+on:
+  schedule:
+    - cron: "15 1 * * *"
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: How many machines share the work (1 to 8)
+        default: "1"
+permissions:
+  contents: read
+  id-token: write
+concurrency: voice
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - id: list
+        env:
+          PARTS: ${{ inputs.parts || '1' }}
+        run: |
+          [[ "$PARTS" =~ ^[1-8]$ ]] || exit 1
+          echo "list=$(seq 1 "$PARTS" | sed "s#\$#/$PARTS#" | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+  record:
+    needs: split
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.split.outputs.list) }}
+    env:
+      PART: ${{ matrix.part }}
+      SITE: https://fluent-gamal.pages.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Is anything missing?
+        id: look
+        run: |
+          set -o pipefail
+          node tools/voice/record.mjs "$SITE" --part "$PART" --dry | tee look.txt
+          grep -qE "uploaded: 0 of .* built-in: 0 of " look.txt || echo "work=yes" >> "$GITHUB_OUTPUT"
+      - if: steps.look.outputs.work == 'yes'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          npm ci --prefix tools/voice
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+      - if: steps.look.outputs.work == 'yes'
+        run: node tools/voice/record.mjs "$SITE" --part "$PART" --minutes 320

@@ -19,7 +19,7 @@ export function stampRelease(outDir: string): Plugin {
         const sw = `${outDir}/sw.js`;
         if (!building || !existsSync(sw)) return;
         const pages = readdirSync(outDir).filter(f => f.endsWith(".html") && f !== "404.html").sort();
-        const assets = readdirSync(`${outDir}/assets`).filter(f => /\.(js|css)$/.test(f)).sort();
+        const assets = readdirSync(`${outDir}/assets`).filter(f => /\.(js|css)$/.test(f) && !f.startsWith("worker-")).sort();   // the listening engine is fetched only by who asks for it
         const content = readdirSync(`${outDir}/content`, { recursive: true, encoding: "utf8" }).map(f => f.replaceAll("\\", "/")).filter(f => f.endsWith(".json")).sort();
         const text = [...pages, ...content.map(f => `content/${f}`)].map(f => readFileSync(`${outDir}/${f}`, "utf8")).join("");
         const release = createHash("sha256").update(text).update(assets.join()).digest("hex").slice(0, 10);

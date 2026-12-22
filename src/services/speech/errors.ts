@@ -15,7 +15,7 @@ export function toListenError(code: string): ListenError {
   return MAP[code] ?? "unsupported";
 }
 
-/** the engine itself does not work here: a pluggable fallback (recording + server) may take over */
+/** the engine itself does not work here (some browsers have one that only ever answers "network"): a recording takes over */
 export function engineFailed(e: ListenError): boolean {
-  return e === "unsupported";
+  return e === "unsupported" || e === "network";
 }

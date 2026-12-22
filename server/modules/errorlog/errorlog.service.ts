@@ -1,4 +1,4 @@
-import { fingerprint, toEvent, type Source } from "./event.ts";
+import { fingerprint, hideSecrets, toEvent, type Source } from "./event.ts";
 import type { ErrorlogRepository } from "./errorlog.repository.ts";
 
 export const KEEP_DAYS = 90;
@@ -28,6 +28,7 @@ export const errorlogService = (repo: ErrorlogRepository | null) => ({
   /** groups of the same problem, most widespread first; code accepts * as wildcard */
   async report(o: { days?: unknown; source?: string | null; code?: string | null; limit?: unknown }) {
     const filter = { since: daysAgo(clamp(o.days, 7, KEEP_DAYS)), source: o.source, code: o.code?.replace(/\*/g, "%") };
+    await need(repo).rewritePages("%/mcp/%", hideSecrets);
     return { days: Number(o.days) || 7, ...await need(repo).report(filter, clamp(o.limit, 20, 100)) };
   },
   /** raw events of one group or one learner (or the latest of everything), newest first */

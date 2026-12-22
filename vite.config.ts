@@ -34,6 +34,8 @@ export default defineConfig({
       "@services": at("./src/services"),
       "@ui": at("./src/ui"),
       "@features": at("./src/features"),
+      // the listening engine without its graphics-card part: half the size (Cloudflare Pages refuses files over 25 MB)
+      "onnxruntime-web/webgpu": "onnxruntime-web/wasm",
     },
   },
   define: { __BUILD__: JSON.stringify(pkg.version) },

@@ -45,7 +45,7 @@ export interface Audio {
   readonly canSpeak: boolean;
 }
 
-export type ListenError = "unsupported" | "denied" | "no-mic" | "network" | "no-speech" | "aborted" | "server";
+export type ListenError = "unsupported" | "denied" | "no-mic" | "network" | "no-speech" | "aborted" | "server" | "download";
 export type ListenResult = { ok: true; text: string } | { ok: false; error: ListenError };
 
 export interface Speech {
@@ -53,6 +53,8 @@ export interface Speech {
   /** one utterance in English; never throws. onOpen: the microphone is really open now (permission given), speak */
   listen(opts?: { maxMs?: number; onOpen?: () => void }): Promise<ListenResult>;
   stop(): void;
+  /** after the error "download": fetch the engine that runs on this device (once), then listen() works. share: 0…1 */
+  prepare(onProgress: (share: number) => void): Promise<boolean>;
 }
 
 export interface ErrLog {

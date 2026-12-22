@@ -11,6 +11,8 @@ export const generatedService = (repo: GeneratedRepository | null) => {
   };
   return {
     get, put,
+    /** which of these keys are stored (unlike the rest this one throws: "nothing is stored" must never be a guess) */
+    which: async (keys: string[]): Promise<Set<string>> => new Set(repo ? await repo.which(keys) : []),
     async getJson(key: string): Promise<unknown> {
       const bytes = await get(key);
       if (!bytes) return null;

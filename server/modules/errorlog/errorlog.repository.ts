@@ -41,6 +41,11 @@ export const errorlogRepository = (db: Database) => ({
   /** saves the events and, when asked, drops the ones older than `pruneBefore` */
   save: (events: StoredEvent[], pruneBefore: string | null) => db.batch([...events.map(insert),
     ...(pruneBefore ? [{ sql: `DELETE FROM errors WHERE at < ?1`, args: [pruneBefore] }] : [])]),
+  /** rewrites addresses kept from before secrets were hidden */
+  async rewritePages(like: string, clean: (page: string) => string): Promise<void> {
+    const old = await withTable(db, CREATE, () => db.all<{ page: string }>(`SELECT DISTINCT page FROM errors WHERE page LIKE ?1`, like));
+    for (const { page } of old) if (clean(page) !== page) await db.run(`UPDATE errors SET page = ?2 WHERE page = ?1`, page, clean(page));
+  },
   report: (f: Filter, limit: number) => withTable(db, CREATE, async () => {
     const w = where(f);
     const totals = await db.first(`SELECT COALESCE(SUM(n),0) AS events, COUNT(DISTINCT fp) AS groups,

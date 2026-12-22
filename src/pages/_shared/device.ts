@@ -36,6 +36,7 @@ export function deviceFrom(audio: Audio, speech: Speech, keep: Partial<Pick<Capa
       if (!r.ok) return { problem: r.error === "aborted" ? "no-speech" : r.error };
       return r.text.trim() ? { text: r.text.trim() } : { problem: "no-speech" };
     },
+    prepareListening: onProgress => speech.prepare(onProgress),
     canListen: speech.supported,
   };
 }

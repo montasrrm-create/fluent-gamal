@@ -1,4 +1,5 @@
 import type { MediaRecorderLike, MicWin } from "./recorder";
+import type { Ear } from "./onDevice/ear";
 import { createSpeech, type Transcriber } from "./speech";
 import { FakeRec, fakeLog } from "./fakes";
 
@@ -51,7 +52,8 @@ test("no engine, or an engine that does not work here → a recording goes to th
   const sp = createSpeech({ log: fakeLog(), win: { SpeechRecognition: FakeRec }, mic: mic(), server: s });
   const p = sp.listen(); FakeRec.last.fail("service-not-allowed");
   expect(await p).toEqual({ ok: true, text: "hello" });
-  const q = sp.listen(); FakeRec.last.fail("not-allowed");
+  const again = createSpeech({ log: fakeLog(), win: { SpeechRecognition: FakeRec }, mic: mic(), server: s });
+  const q = again.listen(); FakeRec.last.fail("not-allowed");
   expect(await q).toEqual({ ok: false, error: "denied" });
   expect(s.transcribe).toHaveBeenCalledTimes(2);
 });
@@ -75,4 +77,28 @@ test("every failure of the recording keeps its reason and is logged", async () =
   expect(await createSpeech({ log, win: {}, mic: mic(), server: server({ text: " " }) }).listen()).toEqual({ ok: false, error: "no-speech" });
   await flush();
   expect(log.codes).toEqual(["mic_rec_denied", "mic_stt_server"]);
+});
+
+const earWith = (ready: boolean, text = "from the device"): Ear => ({ ready: () => Promise.resolve(ready), prepare: () => Promise.resolve(true), transcribe: vi.fn(() => Promise.resolve({ text })) });
+
+test("no working engine: offers the one for this device, and only when online", async () => {
+  const make = (online: boolean) => createSpeech({ log: fakeLog(), win: {}, mic: mic(), ear: earWith(false), online: () => online });
+  expect(make(true).supported).toBe(true);
+  expect(await make(true).listen()).toEqual({ ok: false, error: "download" });
+  expect(await make(false).listen()).toEqual({ ok: false, error: "unsupported" });
+});
+
+test("once fetched, the device engine is used before the server, and the broken browser engine is not asked again", async () => {
+  const s = server({ text: "from the server" });
+  const sp = createSpeech({ log: fakeLog(), win: { SpeechRecognition: FakeRec }, mic: mic(), server: s, ear: earWith(true) });
+  const p = sp.listen(); FakeRec.last.fail("network");                                  // some browsers always answer this
+  expect(await p).toEqual({ ok: true, text: "from the device" });
+  expect(await sp.listen()).toEqual({ ok: true, text: "from the device" });
+  expect([FakeRec.all.length, vi.mocked(s.transcribe).mock.calls.length]).toEqual([1, 0]);
+});
+
+test("the network is really gone and nothing is on the device: says so", async () => {
+  const sp = createSpeech({ log: fakeLog(), win: { SpeechRecognition: FakeRec }, mic: mic(), ear: earWith(false), online: () => false });
+  const p = sp.listen(); FakeRec.last.fail("network");
+  expect(await p).toEqual({ ok: false, error: "network" });
 });

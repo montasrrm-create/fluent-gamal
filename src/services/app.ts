@@ -10,6 +10,8 @@ import { createAudio } from "./audio/audio";
 import type { AudioWin } from "./audio/win";
 import { createSpeech } from "./speech/speech";
 import { browserMic, micAllowed } from "./speech/browserMic";
+import { createEar, type EarWorker } from "./speech/onDevice/ear";
+import { toSamples } from "./speech/onDevice/samples";
 import { serverTranscriber } from "./speech/server";
 import type { SpeechWin } from "./speech/win";
 import { createProgress, type Progress } from "./progress/progress";
@@ -56,6 +58,12 @@ function speechWin(): SpeechWin {
   return { SpeechRecognition: w.SpeechRecognition ?? w.webkitSpeechRecognition };
 }
 
+/** undefined where the browser cannot run the listening engine */
+function earOf(store: Store, log: ErrLog) {
+  if (typeof Worker === "undefined" || typeof WebAssembly === "undefined" || typeof OfflineAudioContext === "undefined") return undefined;
+  return createEar({ store, log, samples: toSamples, worker: () => new Worker(new URL("./speech/onDevice/worker.ts", import.meta.url), { type: "module" }) as EarWorker });
+}
+
 export function createServices(version: string): Services {
   const store = createStore(browserBackend());
   // the token comes from auth, which needs the log, which needs the api: `auth` is read when a request is made
@@ -70,7 +78,7 @@ export function createServices(version: string): Services {
   const progress = createProgress({ store, now: Date.now });
   const sync = createSync({ auth, api, progress, log, timers: { every }, onPageHide });
   const audio = createAudio({ api, log, soundOn: () => progress.get().sound !== false, rate: asked => rateFor(progress.get().speed, asked), win: audioWin() });
-  const speech = createSpeech({ log, win: speechWin(), mic: browserMic(), server: serverTranscriber(api), micAllowed });
+  const speech = createSpeech({ log, win: speechWin(), mic: browserMic(), server: serverTranscriber(api), ear: earOf(store, log), online: () => navigator.onLine !== false, micAllowed });
   const account = auth;
   const content = createContent({
     api, accountReady: () => accountReady(account),

@@ -1,4 +1,4 @@
-آخر تحديث: 2026-12-22
+آخر تحديث: 2026-12-23
 
 # الـ architecture: فين كل حاجة
 
@@ -31,6 +31,7 @@
 | feature جديدة (بحث، دفع، محادثات) | فولدر جديد في `server/modules/`، وتسجيله في `server/container.ts` و`server/app.ts` |
 | قاعدة بيانات تانية | adapter جديد في `server/core/db/`، وسطر في `connect.ts`، وسطر في `scripts/lib/engines.mjs` عشان نفس الاختبارات تمشي عليها |
 | شركة AI أو صوت تانية | adapter جديد في `server/core/ai/`، وسطر في `providers.ts`، والاختيار بـ `AI_PROVIDER` |
+| صوت الدروس المتسجّل | `tools/voice/` بيسجّل، و`server/modules/speech/recordings.*` بيستقبل ويخزّن، و`.github/workflows/voice.yml` بيشغّله كل ليلة. السبب في `decisions/0006-free-voice-and-ear.md` |
 | استضافة تانية | ملف في `server/platform/`: ‏`pages.ts` لـ Cloudflare، و`node.ts` لأي سيرفر عليه Node. ملفات الـ VPS في `deploy/vps/` |
 | نقل البيانات من قاعدة لقاعدة | `scripts/move-database.mjs` |
 
@@ -50,6 +51,7 @@
 | رسالة غلط في رفع درس | `src/schema/` أو `src/exercises/<type>/kind.ts` (الرسالة بتقول الـ path) |
 | درس أو قاعدة مدمجة | `content/`، وبعدين `npm run content:convert` |
 | صفحة | `src/pages/<name>/`، والشغل نفسه في `src/features/<name>/` |
+| المايك: محرّك الجهاز لما المتصفح مايبقاش عنده | `src/services/speech/onDevice/`، والكارت اللي بيعرض التحميل `src/exercises/_core/MicDownload.tsx` |
 | الـ service worker (من غير نت، والإشعارات) | `public/sw.js`، و`tools/release-plugin.ts` بيملا قايمة الملفات |
 | أيقونة جديدة | `tools/icons.json`، وبعدين `node tools/gen-icons.mjs` |
 | لون، مسافة، خط | `src/styles/tokens.css` بس |

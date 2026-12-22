@@ -12,7 +12,7 @@ import { feedbackRoutes } from "./modules/feedback/index.ts";
 import { mcpRoutes } from "./modules/mcp/index.ts";
 import { notificationRoutes } from "./modules/notifications/index.ts";
 import { progressRoutes } from "./modules/progress/index.ts";
-import { sttRoutes, ttsRoutes } from "./modules/speech/index.ts";
+import { recordingRoutes, sttRoutes, ttsRoutes } from "./modules/speech/index.ts";
 import { subscriptionRoutes } from "./modules/subscriptions/index.ts";
 
 function api(): Hono<AppEnv> {
@@ -21,6 +21,7 @@ function api(): Hono<AppEnv> {
     .route("/progress", progressRoutes())
     .route("/me", subscriptionRoutes())
     .route("/content", contentRoutes())
+    .route("/recordings", recordingRoutes())
     .route("/push", notificationRoutes());
   return new Hono<AppEnv>()
     .get("/health", c => json({ ok: true, db: c.var.services.hasDatabase, auth: true, tts: c.var.services.tts.available() }))

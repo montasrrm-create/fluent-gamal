@@ -4,7 +4,7 @@ const RELEASE = "dev", FILES = [];
 const CACHE = "fv-" + RELEASE;
 // Lesson audio kept on the device: a clip never changes for the same text (the server versions its own keys),
 // so it is served from here, offline too, and only downloaded once per device. Capped at TTS_MAX clips.
-const TTS = "fv-tts-v1", TTS_MAX = 1500;
+const TTS = "fv-tts-v2", TTS_MAX = 1500;
 
 /** one page has one key: "/lesson.html?id=1", "/lesson" → "/lesson" (the host redirects .html to the short address) */
 const pageKey = path => path.replace(/\.html$/, "").replace(/^\/index$/, "/");
@@ -21,14 +21,14 @@ self.addEventListener("install", e => {
   self.skipWaiting();
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== TTS).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("fv-") && k !== CACHE && k !== TTS).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 async function ttsFetch(req) {
   const c = await caches.open(TTS);
   const hit = await c.match(req);
   if (hit) return hit;
-  const r = await fetch(req);
+  const r = await fetch(req, { cache: "no-cache" });       // not the browser's own copy: a lesson may have its recorded voice by now
   if (r.ok && /audio/.test(r.headers.get("content-type") || "")) {
     await c.put(req, r.clone());
     c.keys().then(ks => { if (ks.length > TTS_MAX) return Promise.all(ks.slice(0, ks.length - TTS_MAX).map(k => c.delete(k))); }).catch(() => {});

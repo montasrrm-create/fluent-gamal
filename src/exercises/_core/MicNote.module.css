@@ -11,3 +11,13 @@
 .note:empty {
   display: none;
 }
+
+.download {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.download > [role="progressbar"] {
+  inline-size: 100%;
+}

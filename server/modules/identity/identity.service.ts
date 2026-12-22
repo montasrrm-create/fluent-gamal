@@ -1,9 +1,12 @@
 import { sha256hex } from "../../core/crypto/encoding.ts";
 import { unauthorized } from "../../core/http/errors.ts";
+import type { VerifyJob } from "./githubJob.ts";
 import type { IdentityRepository } from "./identity.repository.ts";
 import type { SignedInUser, VerifyToken } from "./user.ts";
 
-export const identityService = (repo: IdentityRepository, verify: VerifyToken) => ({
+export const identityService = (repo: IdentityRepository, verify: VerifyToken, isOurJob: VerifyJob) => ({
+  /** our own GitHub job, by the token GitHub signs for it */
+  isOurJob,
   /** the signed-in user, or 401 */
   async requireUser(token: string): Promise<SignedInUser> {
     try { return await verify(token); } catch { throw unauthorized(); }

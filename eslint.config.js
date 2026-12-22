@@ -37,6 +37,10 @@ export default tseslint.config(
     languageOptions: { globals: { process: "readonly", console: "readonly", URL: "readonly", module: "writable", require: "readonly" } },
   },
   {
+    files: ["tools/voice/*.mjs"],
+    languageOptions: { globals: { fetch: "readonly", setTimeout: "readonly", Buffer: "readonly" } },
+  },
+  {
     files: ["**/*.test.{ts,tsx}", "tests/**"],
     rules: { "@typescript-eslint/no-non-null-assertion": "off", "max-lines-per-function": "off" },
   },

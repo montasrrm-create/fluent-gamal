@@ -11,7 +11,7 @@ export interface Heard {
 }
 
 /** why listening gave nothing (the words shown are in MicNote) */
-export type MicProblem = "denied" | "no-mic" | "network" | "server" | "no-speech" | "unsupported";
+export type MicProblem = "denied" | "no-mic" | "network" | "server" | "no-speech" | "unsupported" | "download";
 
 export interface Capabilities {
   /** say an English sentence; resolves when finished; false = the device could not say it */
@@ -24,6 +24,8 @@ export interface Capabilities {
   sfx(name: "right" | "wrong" | "done" | "combo"): void;
   /** listen to the learner once: the text, or why there is none. onOpen: the mic is open now, they can talk */
   listen(onOpen?: () => void): Promise<Heard | { problem: MicProblem }>;
+  /** after the problem "download": fetch the listening engine once. onProgress: 0…1; false = it did not work */
+  prepareListening(onProgress: (share: number) => void): Promise<boolean>;
   /** can this device listen at all? (no speech engine → the type offers typing instead) */
   canListen: boolean;
   /** what the learner writes in an open task, kept until they come back (nothing is kept in tests) */
@@ -39,6 +41,7 @@ export const NO_DEVICE: Capabilities = {
   canSpeak: false,
   sfx: () => undefined,
   listen: () => Promise.resolve({ problem: "unsupported" }),
+  prepareListening: () => Promise.resolve(false),
   canListen: false,
   draft: { read: () => "", save: () => undefined },
   rounds: { read: () => null, save: () => undefined },

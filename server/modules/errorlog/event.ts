@@ -1,5 +1,5 @@
 // One logged failure: cleaning, cutting and grouping. Pure.
-// Privacy: no learner text is ever logged; admin keys and tokens are removed from page URLs.
+// Privacy: no learner text is ever logged; admin keys and tokens are hidden wherever they appear (hideSecrets).
 import { sha256hex } from "../../core/crypto/encoding.ts";
 import { isObject } from "../../core/http/request.ts";
 
@@ -11,9 +11,15 @@ export interface ErrorEvent {
 const CUT = { code: 60, msg: 300, stack: 1500, page: 200, ua: 200, ver: 40, dev: 40, where: 200 };
 const WEEK = 7 * 864e5;
 
+/** the admin key inside an MCP address, and any key or token in a link or a header → * */
+export const hideSecrets = (text: string): string => text
+  .replace(/(\/mcp\/)[^\s/?#"'<>)*]+/g, "$1*")
+  .replace(/([?&](?:key|token|auth|code|access_token|id_token)=)[^&\s"'<>)#]+/gi, "$1*")
+  .replace(/(\bBearer\s+)[\w.~+/=-]{8,}/gi, "$1*");
+
 function cut(v: unknown, max: number): string | null {
   // eslint-disable-next-line no-control-regex -- control characters are exactly what is removed here
-  return v == null ? null : String(v).replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").slice(0, max) || null;
+  return v == null ? null : hideSecrets(String(v)).replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").slice(0, max) || null;
 }
 /** page path without secrets: drops key= (admin key) and token-like params */
 export function cleanPage(page: unknown): string | null {
