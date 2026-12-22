@@ -1,4 +1,4 @@
-import { KILL_MS, NO_START_MS, recognize, SILENT_MS } from "./recognition";
+import { KILL_MS, NO_START_MS, QUIET_MS, recognize, SILENT_MS } from "./recognition";
 import { FakeRec, fakeLog } from "./fakes";
 
 beforeEach(() => { FakeRec.reset(); vi.useFakeTimers(); });
@@ -57,4 +57,14 @@ test("stop() keeps the words when the engine ends; abort() drops them", async ()
   const b = start(); b.r.begin(); b.r.say(["no", true]);
   b.s.abort();
   expect(await b.s.result).toEqual({ ok: false, error: "aborted" });
+});
+
+test("the engine has the words but never ends: finished QUIET_MS after the last NEW word", async () => {
+  const { s, r } = start(); r.begin(); r.say(["I look", false]);
+  vi.advanceTimersByTime(QUIET_MS - 1); r.say(["I look up", false]);       // still talking: the wait starts again
+  vi.advanceTimersByTime(QUIET_MS - 1); expect(r.stopped).toBe(0);
+  r.say(["I look up", true]); vi.advanceTimersByTime(1);                    // the same words again are not talking
+  expect(r.stopped).toBe(1);
+  r.end();
+  expect(await s.result).toEqual({ ok: true, text: "I look up" });
 });

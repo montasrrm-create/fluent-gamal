@@ -1,12 +1,13 @@
 // One listening session on the browser's engine (en-US, one utterance, like the phone keyboard's voice typing).
-// The ENGINE decides when it ends; the timers are only safety nets so the mic button can never get stuck:
+// The engine may end it; if it has the words but keeps waiting, we end it QUIET_MS after the last new word.
+// The other timers are safety nets so the mic button can never get stuck:
 // never started in NO_START_MS (slow permission prompt) / no sound for SILENT_MS / maxMs reached / stop() unanswered.
 import type { ErrLog, ListenResult } from "../contracts";
 import { toListenError } from "./errors";
 import { endText, liveText } from "./text";
 import type { RecognitionCtor, RecognitionLike } from "./win";
 
-export const NO_START_MS = 12000, SILENT_MS = 20000, KILL_MS = 1500;
+export const NO_START_MS = 12000, SILENT_MS = 20000, KILL_MS = 1500, QUIET_MS = 2500;
 
 export interface RecSession {
   result: Promise<ListenResult>;
@@ -25,12 +26,14 @@ interface St {
   fin: string; all: string;
   started: boolean; audio: boolean; done: boolean;
   timers: ReturnType<typeof setTimeout>[];
+  quiet?: ReturnType<typeof setTimeout>;
 }
 
 function finish(st: St, res: ListenResult): void {
   if (st.done) return;
   st.done = true;
   st.timers.forEach(clearTimeout);
+  clearTimeout(st.quiet);
   const r = st.r;
   r.onstart = r.onaudiostart = r.onsoundstart = r.onspeechstart = r.onend = null;
   r.onresult = null; r.onerror = null;
@@ -63,7 +66,14 @@ function attach(st: St): void {
       kill(st, () => ({ ok: false, error: "no-speech" }));
     }, SILENT_MS));
   };
-  r.onresult = e => { heard(); const t = liveText(e.results); st.fin = t.fin; st.all = t.all; };
+  r.onresult = e => {
+    heard();
+    const t = liveText(e.results), isNew = t.all !== st.all;
+    st.fin = t.fin; st.all = t.all;
+    if (!isNew) return;
+    clearTimeout(st.quiet);
+    st.quiet = setTimeout(() => stopSoon(st), QUIET_MS);
+  };
   r.onerror = e => {
     const error = toListenError(e.error);
     if (error === "no-speech") { finish(st, heardOrNothing(st, "live engine heard nothing")); return; }
