@@ -1,8 +1,14 @@
 // The bridge between services and exercises: turns the audio and speech services into the Capabilities that
 // exercises use. Lives in pages because only pages may see both layers.
 import { NO_DEVICE, type Capabilities } from "@exercises/_core/capabilities";
-import type { Audio, Speech } from "@services/contracts";
+import type { Audio, Speech, Store } from "@services/contracts";
 import { toast } from "@ui/Toast/toast";
+
+/** rounds left in the middle, on this device (like the place in a lesson) */
+export const roundsIn = (store: Store): Capabilities["rounds"] => ({
+  read: name => store.read(`fluent_round_${name}`),
+  save: (name, round) => { if (round === null) store.remove(`fluent_round_${name}`); else store.write(`fluent_round_${name}`, round); },
+});
 
 const TELL_AGAIN_MS = 60_000;
 
@@ -15,17 +21,18 @@ function tellIfSilent(now: () => number = Date.now): (heard: boolean) => boolean
   };
 }
 
-export function deviceFrom(audio: Audio, speech: Speech, draft: Capabilities["draft"] = NO_DEVICE.draft): Capabilities {
+export function deviceFrom(audio: Audio, speech: Speech, keep: Partial<Pick<Capabilities, "draft" | "rounds">> = {}): Capabilities {
   const told = tellIfSilent();
   return {
     speak: async (text, opts) => told(await audio.speak(text, opts)),
     stop: () => { audio.stop(); speech.stop(); },
     canSpeak: audio.canSpeak,
-    draft,
+    draft: keep.draft ?? NO_DEVICE.draft,
+    rounds: keep.rounds ?? NO_DEVICE.rounds,
     sfx: name => audio.sfx(name),
-    listen: async () => {
+    listen: async onOpen => {
       audio.stop();                                    // the phone gives the sound to one of them at a time
-      const r = await speech.listen();
+      const r = await speech.listen(onOpen && { onOpen });
       if (!r.ok) return { problem: r.error === "aborted" ? "no-speech" : r.error };
       return r.text.trim() ? { text: r.text.trim() } : { problem: "no-speech" };
     },

@@ -6,14 +6,15 @@ import { TabBar, type Tab } from "./TabBar";
 import { TopBar } from "./TopBar";
 import css from "./Shell.module.css";
 
-interface Props { progress: Progress; auth: Auth; tab: Tab; children: ReactNode }
+/** `waiting`: how much review has for this learner */
+interface Props { progress: Progress; auth: Auth; tab: Tab; waiting: number; children: ReactNode }
 
-export function Shell({ progress, auth, tab, children }: Props) {
+export function Shell({ progress, auth, tab, waiting, children }: Props) {
   return (
     <div data-src={__FILE__} className={css.shell}>
       <TopBar progress={progress} auth={auth} />
       {children}
-      <TabBar progress={progress} tab={tab} />
+      <TabBar tab={tab} waiting={waiting} />
     </div>
   );
 }

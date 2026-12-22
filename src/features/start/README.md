@@ -2,5 +2,5 @@
 
 # `start/`: البداية
 
-- `Welcome` ثم `Interests` ثم `TestIntro` ثم `PlacementTest` ثم `Result`.
-- `placement.ts`: قواعد اختبار المستوى، من غير شاشة.
+- `Welcome` ثم `Interests` (موضوع واحد على الأقل) ثم أول درس على طول. مفيش اختبار مستوى.
+- `?step=interests` بيغيّر الاهتمامات بعدين (و`&to=home` بيرجع للرئيسية). `?step=test` القديم بيروح للرئيسية.

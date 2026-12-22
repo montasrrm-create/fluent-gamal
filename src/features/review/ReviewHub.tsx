@@ -31,9 +31,19 @@ function wordsText(w: Waiting): ReactNode {
   if (w.due) return <>{countedNoun(w.due, "كلمة", "كلمات")} ميعاد مراجعتها النهارده.</>;
   return w.words ? "مفيش كلمات ميعادها النهارده. ارجع بكرة." : "خلّص أول درس والكلمات هتظهر هنا.";
 }
-const laterText = (n: number): ReactNode =>
-  (n ? <>{countedNoun(n, "تمرين", "تمارين")} عدّيته أو دوست فيه «وريني الإجابة». مستنيينك هنا وقت ما تحب.</>
-    : "أي تمرين تتخطّاه أو تدوس فيه «وريني الإجابة» هيستناك هنا، فاتخطّى وإنت مرتاح.");
+/** 2–10 take a plural noun, which the pronouns after it must follow (feminine singular for things) */
+const isPlural = (n: number) => n >= 2 && n <= 10;
+
+function mistakesText(n: number): ReactNode {
+  if (!n) return "مفيش غلطات مستنياك. أي سؤال تغلط فيه هييجي هنا.";
+  const rest = isPlural(n) ? "غلطت فيها. هنسألهالك لحد ما تجاوبها صح مرتين." : "غلطت فيه. هنسألهولك لحد ما تجاوبه صح مرتين.";
+  return <>{countedNoun(n, "سؤال", "أسئلة")} {rest}</>;
+}
+function laterText(n: number): ReactNode {
+  if (!n) return "أي تمرين تتخطّاه أو تدوس فيه «وريني الإجابة» هيستناك هنا، فاتخطّى وإنت مرتاح.";
+  const rest = isPlural(n) ? "عدّيتها أو دوست فيها «وريني الإجابة». مستنياك هنا وقت ما تحب." : "عدّيته أو دوست فيه «وريني الإجابة». مستنيك هنا وقت ما تحب.";
+  return <>{countedNoun(n, "تمرين", "تمارين")} {rest}</>;
+}
 
 export function ReviewHub({ waiting: w, onStart }: { waiting: Waiting; onStart: (s: Session) => void }) {
   const first = mostUseful(w);
@@ -42,7 +52,7 @@ export function ReviewHub({ waiting: w, onStart }: { waiting: Waiting; onStart: 
   return (
     <div data-src={__FILE__} className={css.hub}>
       <Part icon="repeat-2" title="غلطاتك" action={w.mistakes ? go("mistakes", "راجع غلطاتك") : undefined}>
-        {w.mistakes ? <>{countedNoun(w.mistakes, "سؤال", "أسئلة")} غلطت فيه. هنسألهولك لحد ما تجاوبه صح مرتين.</> : "مفيش غلطات مستنياك. أي سؤال تغلط فيه هييجي هنا."}
+        {mistakesText(w.mistakes)}
       </Part>
       <Part icon="bookmark" title="سبتها لبعدين" action={w.later ? go("later", "اتمرّن عليهم") : undefined}>
         {laterText(w.later)}

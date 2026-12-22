@@ -5,7 +5,7 @@ import css from "./Start.module.css";
 
 const NEXT: { icon: IconName; text: string }[] = [
   { icon: "sparkles", text: "تختار المواضيع اللي تهمّك" },
-  { icon: "gauge", text: "اختبار صغير يعرف مستواك" },
+  { icon: "graduation-cap", text: "تبدأ من السهل وتطلع واحدة واحدة" },
   { icon: "target", text: "وبعدها تمرين ورا تمرين على قدّك" },
 ];
 

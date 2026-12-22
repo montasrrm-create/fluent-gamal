@@ -1,6 +1,6 @@
-// Which unit is open and which word Tab lands on; arrows walk the words, Escape or a tap on empty space closes.
+// Which unit is open and which word Tab lands on; arrows walk the words. Closing is the card's own work (MeaningCard).
 import { sideFor, type CardSide } from "../_core/MeaningCard";
-import { useCallback, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useCallback, useRef, useState, type KeyboardEvent } from "react";
 
 export interface Picked { p: number; unit: number; token: number; side: CardSide }
 
@@ -18,10 +18,10 @@ export function useSelection(first: { p: number; token: number }) {
 
   const word = (id: string) => root.current?.querySelector<HTMLElement>(`[data-w="${id}"]`);
   const close = () => {
-    if (picked) word(`${picked.p}:${picked.token}`)?.focus();
+    if (picked) word(`${picked.p}:${picked.token}`)?.focus({ preventScroll: true });
     setPicked(null);
   };
-  const walk = (e: KeyboardEvent) => {
+  const onKeyDown = (e: KeyboardEvent) => {
     const step = STEP[e.key], here = (e.target as HTMLElement).dataset.w;
     if (step === undefined || here === undefined) return;
     const all = [...(root.current?.querySelectorAll<HTMLElement>("[data-w]") ?? [])];
@@ -33,13 +33,5 @@ export function useSelection(first: { p: number; token: number }) {
     next.focus();
   };
 
-  const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === "Escape" && picked) close();
-    else walk(e);
-  };
-  const onClick = (e: MouseEvent) => {
-    if (!(e.target as Element).closest("[data-w], [data-card], button")) setPicked(null);
-  };
-
-  return { root, picked, rover, onPick, close, onKeyDown, onClick };
+  return { root, picked, rover, onPick, close, onKeyDown };
 }

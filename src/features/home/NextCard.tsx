@@ -23,14 +23,16 @@ interface Props {
 const hintOf = (s: PathStep): string =>
   s.resume ? "هتكمّل من نفس المكان اللي وقفت فيه" : s.kind === "lesson" ? `${countedNoun(s.minutes, "دقيقة", "دقايق")}: قصة، وكلمات، وتمارين` : "شرح القاعدة، وبعدين أسئلة سريعة";
 
+/** everything open in the chosen topics is finished: offer more, never bring another topic unasked */
 function AllDone() {
   return (
     <Card>
       <div data-src={__FILE__} className={css.box}>
         <span className={css.badge}><Icon name="trophy" /></span>
-        <h2 className={css.title}>خلّصت كل اللي عندنا</h2>
-        <p className={css.hint}>دروس جديدة جاية قريب. لحد ما تنزل، المراجعة مستنياك.</p>
-        <LinkButton href={HREF.review} variant="primary" size="lg" block icon="layers">روح للمراجعة</LinkButton>
+        <h2 className={css.title}>خلّصت كل دروس مواضيعك</h2>
+        <p className={css.hint}>ضيف موضوع تاني يعجبك، أو راجع اللي فات. والجديد هينزل هنا.</p>
+        <LinkButton href={HREF.interests} variant="primary" size="lg" block icon="sparkles">ضيف مواضيع</LinkButton>
+        <LinkButton href={HREF.topics} block icon="map">كل المواضيع</LinkButton>
       </div>
     </Card>
   );

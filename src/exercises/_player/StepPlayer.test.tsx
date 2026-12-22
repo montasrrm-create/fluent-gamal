@@ -35,7 +35,9 @@ test("a wrong pick keeps the item open; «وريني الإجابة» shows the 
   expect(onItem).not.toHaveBeenCalled();
   expect(screen.getByText("تخطّى")).toBeTruthy();
   fireEvent.click(screen.getByText("وريني الإجابة"));
-  expect(screen.getByText("I drink coffee every morning before work.")).toBeTruthy();
+  const right = screen.getByText("drink", { selector: "button *, button" }).closest("button")!;    // shown in place: marked, and nothing can be picked now
+  expect(right.disabled).toBe(true);
+  expect(document.querySelector("p[lang=en]")!.textContent).toBe("I drink coffee every morning before work.");
   expect(onItem).toHaveBeenLastCalledWith("0", ends("later", "g:0"));
   expect(screen.getByText("كمّل")).toBeTruthy();
 });

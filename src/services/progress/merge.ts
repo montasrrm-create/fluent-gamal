@@ -7,12 +7,14 @@ type Rec<T> = Record<string, T>;
 interface SrsLike { at?: number; box?: number; due?: string | number; [k: string]: unknown }
 interface GramLike { b?: Rec<number>; rounds?: number; best?: number; [k: string]: unknown }
 interface StampedLike { at?: number; [k: string]: unknown }
+interface PracLike extends StampedLike { n?: number; s?: string[] }
 
 /** the fields the merge reads; anything else is carried over from `b` untouched */
 export interface Mergeable {
   xp?: number; done?: Rec<unknown>; missions?: Rec<string>; srs?: Rec<SrsLike>; gram?: Rec<GramLike>;
   streak?: { last?: string | null; count?: number }; daily?: { date?: string | null; xp?: number };
   profile?: StampedLike | null; cur?: StampedLike | null; mist?: Rec<StampedLike>; cel?: Rec<unknown>;
+  own?: Rec<unknown>; prac?: Rec<PracLike>;
   goal?: number; sound?: unknown; speed?: number | string | undefined; lvlSeen?: number | null; ptsSeen?: number | null; goalHit?: string;
   [k: string]: unknown;
 }
@@ -70,6 +72,18 @@ function mergeMist(a: Mergeable, b: Mergeable): Rec<StampedLike> {
   return m;
 }
 
+/** per type the later round wins; within one cycle what either device has seen stays seen */
+function mergePrac(a: Rec<PracLike> = {}, b: Rec<PracLike> = {}): Rec<PracLike> {
+  const m: Rec<PracLike> = Object.assign({}, b);
+  for (const k in a) {
+    const x = a[k] as PracLike, y = m[k];
+    if (!y) { m[k] = x; continue; }
+    const win = later(x, y) as PracLike, other = win === x ? y : x;
+    m[k] = (win.n || 0) === (other.n || 0) ? { ...win, s: [...new Set([...(win.s || []), ...(other.s || [])])] } : win;
+  }
+  return m;
+}
+
 function mergeCounters(a: Mergeable, b: Mergeable, m: Mergeable): void {
   (["lvlSeen", "ptsSeen"] as const).forEach(k => { if (a[k] != null || b[k] != null) m[k] = Math.max(a[k] || 0, b[k] || 0); });
   if (a.goalHit || b.goalHit) m.goalHit = (a.goalHit || "") > (b.goalHit || "") ? a.goalHit : b.goalHit;
@@ -91,6 +105,8 @@ export function mergeState<T extends Mergeable>(a: T | null | undefined, b: T | 
   m.mist = mergeMist(a, b);
   m.cel = Object.assign({}, b.cel, a.cel);
   mergeCounters(a, b, m);
+  if (a.own || b.own) m.own = Object.assign({}, b.own, a.own);
+  if (a.prac || b.prac) m.prac = mergePrac(a.prac, b.prac);
   delete m.celQ;
   return m as T;
 }

@@ -14,6 +14,8 @@ export interface Play { kind: AnyKind; item: unknown; key: string }
 
 interface Props<P extends Play> {
   plays: P[];
+  /** the item to open first (a round left in the middle) */
+  startAt?: number | undefined;
   onItem: (play: P, record: ItemRecord) => void;
   /** called when another item comes on screen */
   onMove?: ((index: number) => void) | undefined;
@@ -33,8 +35,8 @@ function OnePlay({ play, onSettled, onNext }: { play: Play; onSettled: (r: ItemR
   );
 }
 
-export function SequencePlayer<P extends Play>({ plays, onItem, onMove, onDone }: Props<P>) {
-  const [index, setIndex] = useState(0);
+export function SequencePlayer<P extends Play>({ plays, onItem, onMove, onDone, startAt = 0 }: Props<P>) {
+  const [index, setIndex] = useState(startAt);
   const play = plays[index];
   if (!play) return null;
   const report = (results: ItemResult[]) => {

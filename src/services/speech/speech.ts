@@ -30,9 +30,9 @@ export function createSpeech(d: SpeechDeps): Speech {
   const Ctor = d.win.SpeechRecognition, { mic, server, log } = d;
   let current: Running | null = null;
 
-  async function viaServer(maxMs: number, why: ListenError): Promise<ListenResult> {
+  async function viaServer(maxMs: number, why: ListenError, onOpen: () => void): Promise<ListenResult> {
     if (!mic || !server || !await server.ready()) return { ok: false, error: why };
-    const r = record(mic, maxMs);
+    const r = record(mic, maxMs, onOpen);
     current = r;
     const got = await r.result;
     if ("error" in got) { log.log(`mic_rec_${got.error}`, "recording"); return { ok: false, error: got.error }; }
@@ -41,20 +41,20 @@ export function createSpeech(d: SpeechDeps): Speech {
     return said.text.trim() ? { ok: true, text: said.text.trim() } : { ok: false, error: "no-speech" };
   }
 
-  async function viaEngine(maxMs: number): Promise<ListenResult> {
+  async function viaEngine(maxMs: number, onOpen: () => void): Promise<ListenResult> {
     if (!Ctor) return { ok: false, error: "unsupported" };
-    const s = recognize(Ctor, maxMs, log);
+    const s = recognize(Ctor, maxMs, log, onOpen);
     current = s;
     const res = await s.result;
     if (!res.ok && res.error === "denied" && await d.micAllowed?.()) return { ok: false, error: "unsupported" };
     return res;
   }
 
-  async function listen(opts?: { maxMs?: number }): Promise<ListenResult> {
-    const maxMs = opts?.maxMs ?? DEFAULT_MAX_MS;
+  async function listen(opts?: { maxMs?: number; onOpen?: () => void }): Promise<ListenResult> {
+    const maxMs = opts?.maxMs ?? DEFAULT_MAX_MS, onOpen = opts?.onOpen ?? (() => undefined);
     current?.abort();
-    const res = await viaEngine(maxMs);
-    return !res.ok && engineFailed(res.error) ? viaServer(maxMs, res.error) : res;
+    const res = await viaEngine(maxMs, onOpen);
+    return !res.ok && engineFailed(res.error) ? viaServer(maxMs, res.error, onOpen) : res;
   }
 
   return {

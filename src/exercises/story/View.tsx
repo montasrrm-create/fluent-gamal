@@ -45,8 +45,7 @@ export default function StoryView({ data, onDone }: ContentViewProps<StoryData>)
 
   const pick = (o: Open | null) => { setOpen(o); if (o) void speak(o.word); };
   return (
-    <div data-src={__FILE__} className={css.story} onKeyDown={e => { if (e.key === "Escape") setOpen(null); }}
-      onClick={e => { if (!(e.target as Element).closest("[role=button], [data-card], button")) setOpen(null); }}>
+    <div data-src={__FILE__} className={css.story}>
       <div className={css.listen}>
         <Button icon={playing ? "pause" : "play"} pressed={playing} onClick={toggle}>
           {playing ? "وقّف" : "اسمع القصة"}

@@ -2,6 +2,7 @@
 // whatever the author (or an AI) wrote and wherever the tags are. lines.ts decides WHERE; this file cuts the HTML there,
 // closing the open inline tags before the cut and opening them again after it.
 // The break is written as <span class="ln"></span> (Rich draws it as a line with a little space).
+import { wordsThenArabic } from "./direction";
 import { AR, cutsOf, type Cut } from "./lines";
 
 const INLINE = /^<\/?(?:b|strong|i|em|u|small|span|code|s|bdi)\b/i;
@@ -53,7 +54,7 @@ function once(html: string): string {
 /** <p class="en"> that is really an Arabic line about English words: it reads right to left like its neighbours */
 const unboxArabic = (html: string): string => html.replace(/<(p|div|li) class="en">([\s\S]*?)<\/\1>/g, (all, tag: string, body: string) => {
   const plain = body.replace(/<[^>]*>/g, ""), arabic = (plain.match(/[\u0600-\u06FF]/g) ?? []).length, latin = (plain.match(/[A-Za-z]/g) ?? []).length;
-  return arabic * 2 > latin ? `<${tag}>${body}</${tag}>` : all;                          // a short gloss after a sentence stays
+  return arabic * 2 > latin || wordsThenArabic(plain) ? `<${tag}>${body}</${tag}>` : all;                          // a short gloss after a sentence stays
 });
 
 /** a new line can show another one (a list after a heading), so it goes on until nothing changes */

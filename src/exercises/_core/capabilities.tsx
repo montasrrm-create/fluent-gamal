@@ -22,12 +22,14 @@ export interface Capabilities {
   canSpeak: boolean;
   /** a short feedback sound (silent when the learner turned sounds off) */
   sfx(name: "right" | "wrong" | "done" | "combo"): void;
-  /** listen to the learner once: the text, or why there is none */
-  listen(): Promise<Heard | { problem: MicProblem }>;
+  /** listen to the learner once: the text, or why there is none. onOpen: the mic is open now, they can talk */
+  listen(onOpen?: () => void): Promise<Heard | { problem: MicProblem }>;
   /** can this device listen at all? (no speech engine → the type offers typing instead) */
   canListen: boolean;
   /** what the learner writes in an open task, kept until they come back (nothing is kept in tests) */
   draft: { read(): string; save(text: string): void };
+  /** a round left in the middle, by name; null = nothing to continue (nothing is kept in tests) */
+  rounds: { read(name: string): unknown; save(name: string, round: unknown): void };
 }
 
 /** default: silent and deaf. Tests and the gallery use it; real pages provide the services. */
@@ -39,6 +41,7 @@ export const NO_DEVICE: Capabilities = {
   listen: () => Promise.resolve({ problem: "unsupported" }),
   canListen: false,
   draft: { read: () => "", save: () => undefined },
+  rounds: { read: () => null, save: () => undefined },
 };
 
 const Ctx = createContext<Capabilities>(NO_DEVICE);

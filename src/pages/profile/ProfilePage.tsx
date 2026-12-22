@@ -4,8 +4,8 @@ import { IdentityCard } from "@features/profile/IdentityCard";
 import { PlanCard } from "@features/profile/PlanCard";
 import { savedLine } from "@features/profile/saved";
 import { Settings } from "@features/profile/Settings";
-import { Shell } from "@features/shell/Shell";
 import { HREF } from "@services/path/links";
+import { lockedCount } from "@services/path/path";
 import { profileOf } from "@services/progress/profile";
 import type { State } from "@services/progress/state";
 import { signOut } from "@services/session";
@@ -19,8 +19,9 @@ import { countedNoun } from "@ui/text/count";
 import { useBusy } from "@ui/hooks/useBusy";
 import { useLoaded, useStore } from "@ui/hooks/useStore";
 import { useApp } from "../_shared/app";
+import { AppShell } from "../_shared/AppShell";
 import { turnReminderOn } from "../_shared/Nudges";
-import { useCelebrateOnOpen } from "../_shared/usePath";
+import { useCelebrateOnOpen, usePath } from "../_shared/usePath";
 import css from "./ProfilePage.module.css";
 
 const SAMPLE = "Hi! Is this speed comfortable for you? Great, let's keep going.";
@@ -33,19 +34,18 @@ function useAccount() {
 }
 
 function Plan() {
-  const app = useApp(), { user, confirmed } = useAccount();
+  const app = useApp(), { user, confirmed } = useAccount(), path = usePath();
   const loaded = useLoaded(() => (confirmed ? app.billing.load() : Promise.resolve(null)), `${user?.uid ?? ""} ${String(confirmed)}`);
   const cached = app.billing.cached();
   // after subscribing, Pro content opens right away
   useEffect(() => { if (loaded?.sub && !loaded.stale && loaded.sub.plan !== app.plan.get()) void app.plan.refresh(); }, [loaded]);
-  return <PlanCard email={user ? user.email : null} view={loaded ?? (cached ? { sub: cached, stale: false } : null)} onSignIn={app.signIn} />;
+  return <PlanCard locked={path ? lockedCount(path) : undefined} email={user ? user.email : null} view={loaded ?? (cached ? { sub: cached, stale: false } : null)} onSignIn={app.signIn} />;
 }
 
 function Learning({ state }: { state: State }) {
   return (
     <Section title="التعلّم">
       <RowLink href={HREF.topics} start={<Icon name="map" />} title="كل المواضيع" hint="اختار درس بنفسك" />
-      <RowLink href={`${HREF.start}?step=test`} start={<Icon name="gauge" />} title="أعد اختبار المستوى" hint={state.profile?.["tested"] ? undefined : "لسه ماعملتوش"} />
       <RowLink href={`${HREF.start}?step=interests`} start={<Icon name="sparkles" />} title="غيّر اهتماماتك" hint={topics(profileOf(state).interests.length)} />
     </Section>
   );
@@ -74,7 +74,7 @@ export function ProfilePage() {
   useCelebrateOnOpen(true);
   useEffect(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, []);
   return (
-    <Shell progress={app.progress} auth={app.auth} tab="profile">
+    <AppShell tab="profile">
       <Page wide title="البروفايل">
         <div data-src={__FILE__} className={css.grid}>
           <div className={css.column}>
@@ -86,6 +86,6 @@ export function ProfilePage() {
           <div className={css.column}><Choices state={state} />{user && <SignOut />}</div>
         </div>
       </Page>
-    </Shell>
+    </AppShell>
   );
 }

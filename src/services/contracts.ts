@@ -50,8 +50,8 @@ export type ListenResult = { ok: true; text: string } | { ok: false; error: List
 
 export interface Speech {
   readonly supported: boolean;
-  /** one utterance in English; never throws */
-  listen(opts?: { maxMs?: number }): Promise<ListenResult>;
+  /** one utterance in English; never throws. onOpen: the microphone is really open now (permission given), speak */
+  listen(opts?: { maxMs?: number; onOpen?: () => void }): Promise<ListenResult>;
   stop(): void;
 }
 

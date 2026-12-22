@@ -8,20 +8,21 @@ const TONE = { "circle-x": css.bad, "circle-check": css.ok, "triangle-alert": cs
 
 const textOf = (nodes: RichNode[]): string => nodes.map(n => (n.kind === "text" ? n.text : n.kind === "el" ? textOf(n.children) : "")).join("");
 
-/** a short English phrase stays on one line: cut in two, its halves would sit at opposite ends of an Arabic line */
+/** a short English phrase or a sum stays on one line: cut in two, its halves would sit at opposite ends of an Arabic line */
 const WHOLE_MAX = 22;
 
 /** an isolated run in English says so, for screen readers and fonts */
-const isEnglishRun = (n: Extract<RichNode, { kind: "el" }>) => {
-  if (n.tag !== "bdi") return false;
-  const text = textOf(n.children);
-  return /[A-Za-z]/.test(text) && !/[\u0600-\u06FF]/.test(text);
-};
+const isEnglishRun = (n: Extract<RichNode, { kind: "el" }>) => isLtrRun(n) && /[A-Za-z]/.test(textOf(n.children));
+
+/** an isolated run with no Arabic: English, or a sum ("60 ÷ 400 = 15%") */
+function isLtrRun(n: Extract<RichNode, { kind: "el" }>): boolean {
+  return n.tag === "bdi" && !/[\u0600-\u06FF]/.test(textOf(n.children));
+}
 
 /** class, language and direction of one element */
 function attributes(n: Extract<RichNode, { kind: "el" }>) {
   const english = n.classes.includes("en") || n.classes.includes("ex"), run = isEnglishRun(n);
-  const whole = run && textOf(n.children).length <= WHOLE_MAX ? css.whole : "";
+  const whole = isLtrRun(n) && textOf(n.children).length <= WHOLE_MAX ? css.whole : "";
   return {
     className: [...n.classes.map(c => css[c]), whole].filter(Boolean).join(" ") || undefined,
     lang: english || run ? "en" : undefined,

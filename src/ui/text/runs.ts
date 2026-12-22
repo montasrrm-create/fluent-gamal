@@ -62,15 +62,20 @@ const AR_END = new RegExp(`[${AR_LETTERS}\\u064B-\\u065F؟!.»]`);
 /** numbers only: "150 ÷ 3 = 50", "4–6", "2026-11-03" are expressions (one isolate); a plain number is not */
 const isExpression = (core: string) => /[÷×=+<>*−–/]|\d[-:]\d/.test(core);
 
-/** "مستوى B1: 0 من 13": the number after the mark belongs to the Arabic that follows, not to the English word */
+/** "مستوى B1: 0 من 13": the number after the mark belongs to the Arabic that follows, not to the English word.
+ *  "الـ profit margin: 60 ÷ 400 = 15%": a sum after the mark is a piece of its own, or it breaks in two lines at "=" */
 const WORD_THEN_NUMBER = /^(.*[A-Za-z][^\s]*[:;,])([\uE100-\uF8FF]*\s+[\uE100-\uF8FF]*\d[\d.,%]*[\uE100-\uF8FF]*)$/;
+const WORD_THEN_SUM = /^(.*[A-Za-z][^\s]*:)([\uE100-\uF8FF]*\s+[\uE100-\uF8FF]*[$(]*\d[^A-Za-z]*)$/;
+
+/** the same place on a second pass, when both sides are isolated already: they stay two pieces */
+const DONE_THEN_SUM = new RegExp(`^(.*${ATOM}[\uE100-\uF8FF]*:)(\\s+[\uE100-\uF8FF]*${ATOM}.*)$`);
 
 export function englishRuns(text: string, tags: TagTable): string {
   return text.replace(EN_RUN, (m: string) => {
     const core = m.replace(/[\uE100-\uF8FF]/g, "");
     if (!/[A-Za-z]/.test(core) && countAtoms(core) < 2) return isExpression(core) ? englishRun(m, tags) : m;
-    const cut = WORD_THEN_NUMBER.exec(m);
-    if (cut) return englishRun(cut[1] ?? "", tags) + (cut[2] ?? "");
+    const cut = WORD_THEN_NUMBER.exec(m) ?? WORD_THEN_SUM.exec(m) ?? DONE_THEN_SUM.exec(m);
+    if (cut) return englishRun(cut[1] ?? "", tags) + englishRuns(cut[2] ?? "", tags);
     return splitAtBracket(m, x => englishRuns(x, tags), EN_START, EN_END) ?? englishRun(m, tags);
   });
 }

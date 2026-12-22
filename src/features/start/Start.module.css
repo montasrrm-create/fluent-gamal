@@ -1,6 +1,5 @@
 .screen,
-.interests,
-.question {
+.interests {
   display: grid;
   gap: var(--space-4);
 }
@@ -15,14 +14,8 @@
   border-radius: var(--r-lg);
 }
 
-.badge {
-  color: var(--primary-text);
-  font-size: 3rem;
-}
-
 .title,
-.text,
-.head {
+.text {
   margin: 0;
 }
 
@@ -102,15 +95,4 @@
   inset-block-end: 0;
   padding-block: var(--space-3) calc(var(--space-3) + var(--safe-b));
   background: var(--bg);
-}
-
-.head {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.head > span {
-  flex: none;
-  color: var(--text-3);
 }

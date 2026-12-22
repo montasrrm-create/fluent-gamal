@@ -10,6 +10,13 @@ export interface OrderCheck {
   wrongAt: number[];
 }
 
+/** the tiles in the order of the right sentence (a repeated word uses each of its tiles once) */
+export function rightLine(item: OrderItem): number[] {
+  const line: number[] = [];
+  for (const w of wordsOf(item.en)) line.push(item.tiles.findIndex((t, k) => t === w && !line.includes(k)));
+  return line;
+}
+
 export function checkOrder(item: OrderItem, placed: string[]): OrderCheck {
   if (sameAnswer(item.en, placed.join(" "))) return { verdict: "right", wrongAt: [] };
   const target = wordsOf(item.en);

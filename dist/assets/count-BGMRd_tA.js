@@ -1,0 +1,1 @@
+var e=e=>e.endsWith(`ة`)?`${e.slice(0,-1)}تين`:`${e}ين`;function t(t,n,r){return t===2&&!n.includes(` `)?e(n):`${t} ${t>=2&&t<=10?r:n}`}export{t};

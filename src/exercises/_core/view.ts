@@ -4,6 +4,9 @@ import type { ItemResult } from "@schema/result";
 
 export interface ExerciseViewProps<I> {
   item: I;
+  /** the learner asked for the answer: show it in place (the right option marked, the pairs joined) and take no more answers.
+   *  A type that does this says `revealInPlace` in its kind.ts */
+  revealed?: boolean;
   /** called once per answer (a retry calls it again with tries + 1) */
   onResult: (r: ItemResult) => void;
 }

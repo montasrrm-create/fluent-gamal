@@ -37,7 +37,7 @@ function watchSilence(level: () => number, end: (spoke: boolean) => void): () =>
   return () => clearInterval(id);
 }
 
-export function record(win: MicWin, maxMs: number): Recording {
+export function record(win: MicWin, maxMs: number, onOpen: () => void = () => undefined): Recording {
   let finish: (dropped?: ListenError) => void = () => { early = "aborted"; };
   let early: ListenError | null = null;
   const run = async (): Promise<Recorded> => {
@@ -55,6 +55,7 @@ export function record(win: MicWin, maxMs: number): Recording {
       rec.onstop = () => { meter?.close(); free(); resolve(dropped ? { error: dropped } : { blob: new Blob(parts, { type: rec.mimeType || "audio/webm" }) }); };
       if (meter) unwatch = watchSilence(() => meter.level(), spoke => finish(spoke ? undefined : "no-speech"));
       rec.start();
+      onOpen();
     });
   };
   return { result: run(), stop: () => finish(), abort: () => finish("aborted") };

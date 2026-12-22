@@ -9,6 +9,8 @@ export const HREF = {
   unit: (id: string) => `grammar.html?u=${q(id)}`,
   type: (type: string) => `practice.html?type=${q(type)}`,
   pro: "profile.html#pro",
+  /** choose topics, then come back home */
+  interests: "start.html?step=interests&to=home",
 } as const;
 
 export const stepHref = (s: PathStep | null): string =>

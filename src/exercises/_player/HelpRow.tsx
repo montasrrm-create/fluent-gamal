@@ -21,7 +21,7 @@ export function HelpRow({ kind, item, settled, onGiveUp, onSkip }: Props) {
   const [hint, setHint] = useState<string | null>(null);
   const [answer, setAnswer] = useState<string | null>(null);
   const solution = kind.reveal?.(item) ?? null;
-  const giveUp = () => { setAnswer(solution); onGiveUp(); };
+  const giveUp = () => { if (!kind.revealInPlace) setAnswer(solution); onGiveUp(); };
   return (
     <div data-src={__FILE__} className={css.row}>
       {!settled && <div className={css.buttons}>
@@ -29,7 +29,7 @@ export function HelpRow({ kind, item, settled, onGiveUp, onSkip }: Props) {
         {solution !== null && <Button variant="ghost" icon="eye" onClick={giveUp}>وريني الإجابة</Button>}
         {onSkip && <Button variant="ghost" icon="chevron-left" onClick={onSkip}>تخطّى</Button>}
       </div>}
-      {hint && !answer && <p className={css.hint} lang="en" dir="ltr">{hint}</p>}
+      {hint && !settled && <p className={css.hint}><b>لمحة:</b> <bdi lang="en" dir="ltr">{hint}</bdi></p>}
       {answer && <Answer text={answer} />}
     </div>
   );

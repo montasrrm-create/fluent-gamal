@@ -1,1 +1,0 @@
-import{C as e,D as t,w as n}from"./Page-4or08T5b.js";var r={icon:`_icon_1y5bk_1`},i=t();function a({track:t}){let a=t?.icon??``;return(0,i.jsx)(`span`,{"data-src":`ui/TrackIcon/TrackIcon.tsx`,className:r.icon,style:t?.color?{"--track":t.color}:void 0,children:(0,i.jsx)(e,{name:n(a)?a:`book-open`})})}export{a as t};

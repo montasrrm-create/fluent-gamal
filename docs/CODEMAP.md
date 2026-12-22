@@ -28,15 +28,15 @@
 | `src/features/grammar/` | `grammar/`: مكتبة القواعد | `GrammarHub.module.css`، `GrammarHub.tsx`، `README.md`، `UnitIntro.module.css`، `UnitIntro.tsx` |
 | `src/features/home/` | `home/`: الرئيسية | `DayCard.module.css`، `DayCard.tsx`، `NextCard.module.css`، `NextCard.tsx`، `README.md` |
 | `src/features/lesson/` | (مفيش README) | `AdultGate.tsx`، `DrillStage.module.css`، `DrillStage.tsx`، `LessonEnd.module.css`، `LessonEnd.tsx`، `LessonHead.module.css`، `LessonHead.tsx`، `LessonRunner.test.tsx`، `LessonRunner.tsx`، `Segments.module.css`، `Segments.tsx`، `run.test.ts`، `run.ts`، `stages.ts` |
-| `src/features/practice/` | `practice/`: اتمرّن على نوع واحد | `PracticeRound.tsx`، `PracticeTiles.module.css`، `PracticeTiles.tsx`، `README.md`، `practice.test.ts`، `rank.ts`، `round.ts` |
+| `src/features/practice/` | `practice/`: اتمرّن على نوع واحد | `PracticeRound.module.css`، `PracticeRound.tsx`، `PracticeTiles.module.css`، `PracticeTiles.tsx`، `README.md`، `practice.test.ts`، `rank.ts`، `round.ts` |
 | `src/features/profile/` | `profile/`: البروفايل | `IdentityCard.module.css`، `IdentityCard.tsx`، `PlanCard.module.css`، `PlanCard.tsx`، `README.md`، `Reminder.tsx`، `Settings.module.css`، `Settings.tsx`، `hours.ts`، `plan.ts`، `profile.test.ts`، `saved.ts` |
 | `src/features/review/` | `review/`: المراجعة | `MistakesRound.tsx`، `README.md`، `ReviewHub.module.css`، `ReviewHub.tsx`، `WordsRound.module.css`، `WordsRound.tsx`، `queue.test.ts`، `queue.ts` |
 | `src/features/shell/` | `shell/`: إطار صفحات التصفح | `CelebrationHost.tsx`، `README.md`، `Shell.module.css`، `Shell.tsx`، `SignInSheet.module.css`، `SignInSheet.tsx`، `TabBar.module.css`، `TabBar.tsx`، `TopBar.module.css`، `TopBar.tsx` |
-| `src/features/start/` | `start/`: البداية | `Interests.tsx`، `PlacementTest.tsx`، `README.md`، `Result.tsx`، `Start.module.css`، `TestIntro.tsx`، `Welcome.tsx`، `placement.test.ts`، `placement.ts` |
+| `src/features/start/` | `start/`: البداية | `Interests.tsx`، `README.md`، `Start.module.css`، `Welcome.tsx` |
 | `src/features/topics/` | `topics/`: كل المواضيع | `README.md`، `TrackList.module.css`، `TrackList.tsx` |
 | `src/pages/` | صفحات HTML، كل صفحة في فولدر فيه index.html وmain.tsx | `README.md` |
 | `src/pages/404/` | (مفيش README) | `NotFoundPage.tsx`، `index.html`، `main.tsx` |
-| `src/pages/_shared/` | `src/pages/_shared/`: حاجات مشتركة بين الصفحات | `Frame.tsx`، `Nudges.tsx`، `README.md`، `app.ts`، `device.test.ts`، `device.ts`، `mount.tsx`، `usePath.ts` |
+| `src/pages/_shared/` | `src/pages/_shared/`: حاجات مشتركة بين الصفحات | `AppShell.tsx`، `Frame.tsx`، `Nudges.tsx`، `README.md`، `app.ts`، `device.test.ts`، `device.ts`، `mount.tsx`، `usePath.ts` |
 | `src/pages/gallery/` | المعرض: كل أنواع الأسئلة من الـ fixtures، للناس ولفحص Playwright | `Gallery.module.css`، `Gallery.tsx`، `README.md`، `TypeSample.tsx`، `index.html`، `main.tsx` |
 | `src/pages/grammar/` | (مفيش README) | `DrillRound.tsx`، `GrammarPage.tsx`، `index.html`، `main.tsx` |
 | `src/pages/home/` | (مفيش README) | `HomePage.module.css`، `HomePage.tsx`، `index.html`، `main.tsx` |
@@ -46,7 +46,7 @@
 | `src/pages/review/` | (مفيش README) | `ReviewPage.tsx`، `index.html`، `main.tsx` |
 | `src/pages/start/` | (مفيش README) | `StartPage.tsx`، `index.html`، `main.tsx` |
 | `src/pages/topics/` | (مفيش README) | `TopicsPage.tsx`، `index.html`، `main.tsx` |
-| `src/schema/` | `src/schema/` — شكل البيانات (Zod) | `README.md`، `catalog.ts`، `grammar.ts`، `lesson.ts`، `level.ts`، `mistake.ts`، `placement.ts`، `result.ts`، `step.ts`، `text.ts`، `tolerant.ts` |
+| `src/schema/` | `src/schema/` — شكل البيانات (Zod) | `README.md`، `catalog.ts`، `grammar.ts`، `lesson.ts`، `level.ts`، `mistake.ts`، `result.ts`، `step.ts`، `text.ts`، `tolerant.ts` |
 | `src/services/` | `src/services/`: الخدمات من غير UI | `README.md`، `app.ts`، `contracts.ts`، `session.test.ts`، `session.ts` |
 | `src/services/api/` | api: المكان الوحيد اللي بيعمل fetch. بيرجّع ApiResult، وفيه timeout وتوكن الدخول | `README.md`، `api.test.ts`، `api.ts` |
 | `src/services/audio/` | audio: النطق وأصوات الصح والغلط (`Audio` في `contracts.ts`) | `README.md`، `audio.test.ts`، `audio.ts`، `cache.test.ts`، `cache.ts`، `fakes.ts`، `loader.test.ts`، `loader.ts`، `pad.test.ts`، `pad.ts`، `sfx.test.ts`، `sfx.ts`، `speed.ts`، `text.test.ts`، `text.ts`، `tts.test.ts`، `tts.ts`، `unlock.ts`، `voice.test.ts`، `voice.ts`، `warm.test.ts`، `warm.ts`، `win.test.ts`، `win.ts` |
@@ -54,8 +54,8 @@
 | `src/services/billing/` | `billing/`: اشتراك المتعلم | `README.md`، `subscription.ts` |
 | `src/services/content/` | content: منين الدروس بتيجي | `README.md`، `cards.ts`، `content.test.ts`، `content.ts`، `counts.ts`، `plan.test.ts`، `plan.ts`، `preview.ts` |
 | `src/services/errlog/` | errlog: سجل الأخطاء من المتصفح لـ `/api/log` | `README.md`، `errlog.test.ts`، `errlog.ts`، `event.test.ts`، `event.ts`، `listen.test.ts`، `listen.ts`، `overflow.test.ts`، `overflow.ts`، `queue.test.ts`، `queue.ts`، `send.test.ts`، `send.ts` |
-| `src/services/path/` | `path/`: المسار الشخصي وعناوين الصفحات | `README.md`، `links.ts`، `path.ts` |
-| `src/services/progress/` | `progress/`: تقدّم المتعلّم بنفس شكل الموقع القديم | `README.md`، `celebrations.ts`، `gram.ts`، `levels.ts`، `merge.test.ts`، `merge.ts`، `milestones.ts`، `mistakes.ts`، `place.ts`، `profile.ts`، `progress.test.ts`، `progress.ts`، `rules.test.ts`، `rules.ts`، `snooze.ts`، `srs.ts`، `state.test.ts`، `state.ts` |
+| `src/services/path/` | `path/`: المسار الشخصي وعناوين الصفحات | `README.md`، `links.ts`، `path.ts`، `scope.test.ts`، `scope.ts` |
+| `src/services/progress/` | `progress/`: تقدّم المتعلّم بنفس شكل الموقع القديم | `README.md`، `celebrations.ts`، `gram.ts`، `levels.ts`، `merge.test.ts`، `merge.ts`، `milestones.ts`، `mistakes.ts`، `place.ts`، `practice.ts`، `profile.ts`، `progress.test.ts`، `progress.ts`، `rules.test.ts`، `rules.ts`، `snooze.ts`، `srs.ts`، `state.test.ts`، `state.ts` |
 | `src/services/push/` | `push/`: التذكير اليومي وتثبيت التطبيق | `README.md`، `device.ts`، `keep.ts`، `push.test.ts`، `push.ts`، `types.ts`، `win.ts` |
 | `src/services/speech/` | speech: المايك بمحرّك المتصفح (`Speech` في `contracts.ts`) | `README.md`، `browserMic.ts`، `errors.test.ts`، `errors.ts`، `fakes.ts`، `recognition.test.ts`، `recognition.ts`، `recorder.test.ts`، `recorder.ts`، `server.ts`، `speech.test.ts`، `speech.ts`، `text.test.ts`، `text.ts`، `win.ts` |
 | `src/services/storage/` | storage: المكان الوحيد اللي بيلمس localStorage، ومابيرميش أخطاء أبدًا | `README.md`، `store.test.ts`، `store.ts` |

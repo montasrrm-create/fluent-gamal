@@ -37,6 +37,7 @@ export default defineKind<GapsData, GapItem>({
   },
   itemKey: (_item, i) => String(i),
   reveal: sentence,
+  revealInPlace: true,
   why: item => item.why,
   points: { retry: 3 },
   mistakes: (item, key) => [{

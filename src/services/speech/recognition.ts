@@ -19,6 +19,8 @@ export interface RecSession {
 interface St {
   r: RecognitionLike;
   log: ErrLog;
+  /** told once, when the engine has really started (after the permission) */
+  onOpen: () => void;
   resolve: (x: ListenResult) => void;
   fin: string; all: string;
   started: boolean; audio: boolean; done: boolean;
@@ -54,6 +56,7 @@ function attach(st: St): void {
   r.onaudiostart = r.onsoundstart = r.onspeechstart = heard;
   r.onstart = () => {
     st.started = true;
+    st.onOpen();
     st.timers.push(setTimeout(() => {
       if (st.audio || st.done) return;
       st.log.log("mic_live_silent", "no sound and no words for 20 s");
@@ -77,13 +80,13 @@ function stopSoon(st: St): void {
   st.timers.push(setTimeout(() => kill(st, () => heardOrNothing(st, "engine did not answer stop")), KILL_MS));
 }
 
-export function recognize(Ctor: RecognitionCtor, maxMs: number, log: ErrLog): RecSession {
+export function recognize(Ctor: RecognitionCtor, maxMs: number, log: ErrLog, onOpen: () => void = () => undefined): RecSession {
   let st: St | null = null;
   const result = new Promise<ListenResult>(resolve => {
     let r: RecognitionLike;
     try { r = new Ctor(); } catch { log.log("mic_live_start_failed", "constructor threw"); resolve({ ok: false, error: "unsupported" }); return; }
     r.lang = "en-US"; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
-    const s: St = (st = { r, log, resolve, fin: "", all: "", started: false, audio: false, done: false, timers: [] });
+    const s: St = (st = { r, log, onOpen, resolve, fin: "", all: "", started: false, audio: false, done: false, timers: [] });
     attach(s);
     s.timers.push(setTimeout(() => {
       if (s.started || s.audio) return;

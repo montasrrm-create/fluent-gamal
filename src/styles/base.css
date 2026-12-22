@@ -37,3 +37,8 @@ iframe {
 [hidden] {
   display: none;
 }
+
+/* links are never underlined (docs/DESIGN-SYSTEM.md): one rule here, so a new link cannot forget it */
+a {
+  text-decoration: none;
+}

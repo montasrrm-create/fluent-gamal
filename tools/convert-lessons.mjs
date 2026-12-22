@@ -2,7 +2,6 @@
 // Builds the files the app downloads from content/ (the single source, in the shape lessons are uploaded in):
 //   public/content/lessons/<id>.json   one lesson, validated by validateLesson (same rules as the app and MCP)
 //   public/content/grammar/<id>.json   one grammar unit (schema/grammar)
-//   public/content/placement.json      the level test's questions
 //   public/content/catalog.json        tracks + every lesson's and unit's card; lessons in the recommended order
 // Prints, per lesson, what failed validation and which old parts have no converter yet. Exit 1 = something is invalid.
 // Usage: npm run content:convert      (re-run after changing a converter or anything in content/; output is deterministic)
@@ -22,7 +21,6 @@ try {
   const { validateLesson } = await vite.ssrLoadModule("/src/exercises/validate.ts");
   const { unitFromLegacy } = await vite.ssrLoadModule("/src/exercises/_drill/legacyUnit.ts");
   const { practiceCounts } = await vite.ssrLoadModule("/src/exercises/_player/practice.ts");
-  const { PlacementBank } = await vite.ssrLoadModule("/src/schema/placement.ts");
   const old = loadBuiltins();
 
   const lessonCard = raw => {
@@ -44,10 +42,8 @@ try {
   fresh("grammar/");
   const lessons = old.LESSONS.flatMap(lessonCard), grammar = old.GRAMMAR.flatMap(unitCard);
   const tracks = old.TRACKS.map(t => ({ id: t.id, name: t.name, desc: t.desc, color: t.color, icon: t.icon, ...(t.explicit ? { explicit: true } : {}) }));
-  const bank = PlacementBank.safeParse(old.PLACEMENT);
-  if (bank.success) write("placement.json", bank.data); else bad.push(`placement: ${bank.error.message}`);
   write("catalog.json", { tracks, lessons, grammar });
-  console.log(`${lessons.length}/${old.LESSONS.length} lessons, ${grammar.length}/${old.GRAMMAR.length} grammar units, ${bank.data?.length ?? 0} placement questions`);
+  console.log(`${lessons.length}/${old.LESSONS.length} lessons, ${grammar.length}/${old.GRAMMAR.length} grammar units`);
   for (const [k, ids] of Object.entries(skippedAll)) console.log(`no converter yet for "${k}" (${ids.length} lessons)`);
 } finally {
   await vite.close();

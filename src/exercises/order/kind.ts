@@ -44,6 +44,7 @@ export default defineKind<OrderData, OrderItem>({
   itemKey: (_item, i) => String(i),
   hint: item => item.en.split(" ")[0] + " …",
   reveal: item => item.en,
+  revealInPlace: true,
   why: item => item.why,
   points: { firstTry: 15 },
   mistakes: (item, key) => [{ id: `o:${key}`, mistake: { t: "order", en: item.en, ar: item.ar, why: item.why } }],

@@ -1,0 +1,1 @@
+import{O as e}from"./Page-BMpB_FsJ.js";var t={group:`_group_1684b_1`},n=e();function r({children:e}){return(0,n.jsx)(`div`,{"data-src":`ui/Choice/ChoiceGroup.tsx`,className:t.group,children:e})}export{r as t};

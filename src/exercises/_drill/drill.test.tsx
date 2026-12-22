@@ -4,8 +4,10 @@ import { createStore, memoryBackend } from "@services/storage/store";
 import { createProgress } from "@services/progress/progress";
 import { unitStars } from "@services/progress/gram";
 import { Drill } from "./Drill";
+import { CapabilitiesProvider, NO_DEVICE } from "../_core/capabilities";
 import { buildQuestion, eligible } from "./formats";
 import { normalizeTyped, parseItem, withOption } from "./item";
+import { unpackRound } from "./place";
 import { accuracy, answer, poolOf, startRound } from "./round";
 import unitJson from "../../../public/content/grammar/g-pres.json";
 
@@ -56,4 +58,23 @@ test("the component: an answer shows why and is saved; the round ends with the r
   expect(screen.getByText("من أول مرة")).toBeTruthy();
   expect(progress.get().gram?.[one.id]?.rounds).toBe(1);
   expect(unitStars(progress.get(), one.id, 4)).toBe(0);
+});
+
+test("leaving a round in the middle: it continues at the same question with the same score, and a finished one is forgotten", () => {
+  const kept = new Map<string, unknown>(), pool = poolOf([unit]);
+  const rounds = { read: (n: string) => kept.get(n) ?? null, save: (n: string, r: unknown) => { if (r === null) kept.delete(n); else kept.set(n, JSON.parse(JSON.stringify(r))); } };
+  const open = () => render(<CapabilitiesProvider value={{ ...NO_DEVICE, rounds }}><Drill pool={pool} questions={3} progress={createProgress({ store: createStore(memoryBackend({})), now: () => 1e12 })} onDone={() => undefined} /></CapabilitiesProvider>);
+  const reveal = () => { fireEvent.click(screen.getByText("وريني الإجابة")); };
+  const first = open();
+  expect(screen.getByText("1/3")).toBeTruthy();
+  reveal();
+  first.unmount();
+  const second = open();                             // the shown one comes back later: 4 in all, this is the second
+  expect(screen.getByText("2/4")).toBeTruthy();
+  second.unmount();
+  expect(unpackRound({ queue: ["gone:1"], done: 1 }, pool)).toBeNull();
+  expect(unpackRound("junk", pool)).toBeNull();
+  open();
+  for (let i = 0; i < 12 && screen.queryByText("وريني الإجابة"); i++) { reveal(); fireEvent.click(screen.getByText(/^(كمّل|النتيجة)$/)); }
+  expect(kept.size).toBe(0);
 });

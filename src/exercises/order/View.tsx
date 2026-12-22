@@ -8,18 +8,19 @@ import { Icon } from "@ui/Icon/Icon";
 import { useCapabilities } from "../_core/capabilities";
 import type { ExerciseViewProps } from "../_core/view";
 import type { OrderItem } from "./kind";
-import { checkOrder } from "./check";
+import { checkOrder, rightLine } from "./check";
 import { isFull, placeTile, removeTile, type Slots } from "./slots";
 import { Tile, type TileState } from "@ui/Tile/Tile";
 import { Mixed } from "@ui/Mixed/Mixed";
 import css from "./View.module.css";
 
-export default function OrderView({ item, onResult }: ExerciseViewProps<OrderItem>) {
+export default function OrderView({ item, onResult, revealed = false }: ExerciseViewProps<OrderItem>) {
   const { speak } = useCapabilities();
   const [placed, setPlaced] = useState<Slots>([]);    // tile indices (or holes), in answer order
   const [marked, setMarked] = useState<number[]>([]); // tiles that sat in a wrong place at the last check
   const [tries, setTries] = useState(0);
-  const [solved, setSolved] = useState(false);
+  const [solved, setSolved] = useState(false), open = solved || revealed;
+  const shown = revealed ? rightLine(item) : placed;
 
   const check = (line: number[]) => {
     const r = checkOrder(item, line.map(t => item.tiles[t] ?? ""));
@@ -39,29 +40,29 @@ export default function OrderView({ item, onResult }: ExerciseViewProps<OrderIte
     setMarked(marked.filter(x => x !== t));
   };
   const reset = () => { setPlaced([]); setMarked([]); };
-  const lineState = (t: number): TileState => (solved ? "right" : marked.includes(t) ? "wrong" : "idle");
+  const lineState = (t: number): TileState => (open ? "right" : marked.includes(t) ? "wrong" : "idle");
 
   return (
     <Card tone={solved ? "right" : "plain"}>
       <div data-src={__FILE__} className={css.head}>
         <p className={css.meaning}><Mixed text={item.ar} /></p>
-        {!solved && (
+        {!open && (
           <button type="button" className={css.reset} onClick={reset} disabled={!placed.length} aria-label="من الأول" title="من الأول">
             <Icon name="rotate-ccw" />
           </button>
         )}
       </div>
       <div className={css.line} lang="en" dir="ltr" aria-label="الإجابة">
-        {placed.map((t, k) => (t === null
+        {shown.map((t, k) => (t === null
           ? <span key={`hole-${k}`} className={css.hole} aria-hidden="true" />
-          : <Tile key={t} state={lineState(t)} disabled={solved} onTap={() => unplace(t)}>{item.tiles[t]}</Tile>))}
+          : <Tile key={t} state={lineState(t)} disabled={open} onTap={() => unplace(t)}>{item.tiles[t]}</Tile>))}
       </div>
-      {!solved && (
+      {!open && (
         <div className={css.bank} lang="en" dir="ltr" aria-label="الكلمات">
           {item.tiles.map((w, t) => <Tile key={t} state={placed.includes(t) ? "used" : "idle"} onTap={() => place(t)}>{w}</Tile>)}
         </div>
       )}
-      <Feedback solved={solved} wrong={marked.length > 0 && !solved} />
+      <Feedback solved={solved} wrong={marked.length > 0 && !open} />
     </Card>
   );
 }

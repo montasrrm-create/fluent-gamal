@@ -31,6 +31,8 @@ export interface StepKind<D = unknown, I = unknown> {
   hint?(item: I): string;
   /** «وريني الإجابة»: the full answer, shown when the learner gives up (one line per "\n"). Omit or null = no such button: with nothing to show there is only «تخطّى». */
   reveal?(item: I): string | null;
+  /** the View itself shows the answer when `revealed` is true, so the player adds no answer box under it */
+  revealInPlace?: boolean;
   /** «ليه؟»: why this is the answer (rich Arabic). Shown by the player after EVERY answer, right or wrong. */
   why?(item: I): string | undefined;
   /** what review needs to ask this item again; `missed` = the parts reported wrong (ItemResult.missed).

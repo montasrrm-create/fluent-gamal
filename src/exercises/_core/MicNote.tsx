@@ -13,7 +13,7 @@ const TEXT: Record<MicProblem, string> = {
   "unsupported": `المتصفح ده مش بيحوّل الصوت لكلام. افتح الموقع من Google Chrome، ${TYPE}`,
 };
 
-const LIVE: Partial<Record<MicState, string>> = { open: "اتكلم، سامعك. لما تخلّص دوس على المايك تاني.", working: "بشوف قلت إيه…" };
+const LIVE: Partial<Record<MicState, string>> = { asking: "بفتح المايك… لو ظهرت رسالة من المتصفح، اسمح بالمايك.", open: "اتكلم، سامعك. لما تخلّص دوس على المايك تاني.", working: "بشوف قلت إيه…" };
 
 /** `state`: for the small mic beside a text box, which has no words of its own */
 export function MicNote({ problem, state = "off" }: { problem: MicProblem | null; state?: MicState }) {

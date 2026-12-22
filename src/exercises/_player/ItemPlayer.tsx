@@ -29,10 +29,10 @@ export function ItemPlayer({ kind, View, item, itemKey, onResults, onSkip }: Pro
     setResults(next);
     onResults(itemKey, next, isSettled(next));
   };
-  const settled = isSettled(results);
+  const settled = isSettled(results), revealed = results.at(-1)?.verdict === "unknown";
   return (
     <div data-src={__FILE__} className={css.item} data-item={itemKey}>
-      <View key={itemKey} item={item} onResult={add} />
+      <View key={itemKey} item={item} onResult={add} revealed={revealed} />
       <HelpRow kind={kind} item={item} settled={settled} onSkip={onSkip} onGiveUp={() => add({ verdict: "unknown", tries: results.length + 1 })} />
       {settled && <Why html={kind.why?.(item)} />}
     </div>

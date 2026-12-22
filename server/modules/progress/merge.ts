@@ -7,9 +7,11 @@ interface Gram { b?: Dict<number>; rounds?: number; best?: number }
 interface Streak { last?: string | null; count?: number }
 interface Daily { date?: string; xp?: number }
 type Edited = { at?: number } | null | undefined;
+interface Prac { at?: number; n?: number; s?: string[] }
 export interface ProgressState extends Dict<unknown> {
   xp?: number; goal?: unknown; sound?: unknown; speed?: unknown;
   done?: Dict<unknown>; missions?: Dict<string>; srs?: Dict<Srs>; gram?: Dict<Gram>; mist?: Dict<Edited>; cel?: Dict<unknown>;
+  own?: Dict<unknown>; prac?: Dict<Prac>;
   streak?: Streak; daily?: Daily; profile?: Edited; cur?: Edited; goalHit?: string; lvlSeen?: number; ptsSeen?: number;
 }
 
@@ -54,6 +56,24 @@ function mergeMistakes(a: Dict<Edited> = {}, b: Dict<Edited> = {}): Dict<Edited>
   return out;
 }
 
+/** per type the later round wins; within one cycle what either device has seen stays seen */
+function mergePrac(a: Dict<Prac> = {}, b: Dict<Prac> = {}): Dict<Prac> {
+  const out = { ...b };
+  for (const [k, x] of Object.entries(a)) {
+    const y = out[k];
+    if (!y) { out[k] = x; continue; }
+    const win = later(x, y) as Prac, other = win === x ? y : x;
+    out[k] = (win.n || 0) === (other.n || 0) ? { ...win, s: [...new Set([...(win.s || []), ...(other.s || [])])] } : win;
+  }
+  return out;
+}
+
+/** fields that exist only once something wrote them */
+function mergeExtras(a: ProgressState, b: ProgressState, m: ProgressState): void {
+  if (a.own || b.own) m.own = { ...b.own, ...a.own };
+  if (a.prac || b.prac) m.prac = mergePrac(a.prac, b.prac);
+}
+
 export function mergeState(a: ProgressState, b: ProgressState): ProgressState {
   const m: ProgressState = { ...b, goal: a.goal || b.goal, sound: a.sound !== undefined ? a.sound : b.sound, speed: a.speed || b.speed,
     xp: max(a.xp, b.xp), done: { ...a.done, ...b.done }, missions: mergeMissions(a.missions, b.missions),
@@ -61,6 +81,7 @@ export function mergeState(a: ProgressState, b: ProgressState): ProgressState {
     profile: later(a.profile, b.profile), cur: later(a.cur, b.cur), mist: mergeMistakes(a.mist, b.mist), cel: { ...b.cel, ...a.cel } };
   for (const k of ["lvlSeen", "ptsSeen"] as const) if (a[k] != null || b[k] != null) m[k] = max(a[k], b[k]);
   if (a.goalHit || b.goalHit) m.goalHit = (a.goalHit || "") > (b.goalHit || "") ? a.goalHit : b.goalHit;
+  mergeExtras(a, b, m);
   delete m.celQ;
   return m;
 }

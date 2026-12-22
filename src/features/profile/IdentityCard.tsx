@@ -1,8 +1,7 @@
-// Who is learning: picture, name, whether progress is saved, level, points, days in a row, rank.
+// Who is learning: picture, name, whether progress is saved, points, days in a row, rank.
 import type { ReactNode } from "react";
 import type { AuthUser } from "@services/contracts";
 import { rankOf, streakNow } from "@services/progress/levels";
-import { profileOf } from "@services/progress/profile";
 import type { State } from "@services/progress/state";
 import { Avatar } from "@ui/Avatar/Avatar";
 import { Card } from "@ui/Card/Card";
@@ -37,7 +36,6 @@ export function IdentityCard({ user, state: s, today, sync }: { user: AuthUser |
       <div data-src={__FILE__} className={css.box}>
         <Who user={user} sync={sync} />
         <dl className={css.stats}>
-          <Stat value={profileOf(s).level ?? "—"}>مستواك</Stat>
           <Stat value={s.xp}>نقطة</Stat>
           <Stat value={days}>{`${daysWord(days)} ورا بعض`}</Stat>
         </dl>

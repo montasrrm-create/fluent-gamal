@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ItemResult } from "@schema/result";
 import { CapabilitiesProvider, NO_DEVICE, type Capabilities, type Heard, type MicProblem } from "../_core/capabilities";
 import { SLOW_RATE } from "../_core/SpeakButton";
@@ -58,8 +58,11 @@ test.each<[MicProblem, RegExp]>([["no-speech", /مسمعتش كلام/], ["denie
 
 test("a second tap while listening ends it", () => {
   const stop = vi.fn();
-  setup({ stop, listen: () => new Promise(() => undefined) });
+  let opened: () => void = () => undefined;
+  setup({ stop, listen: onOpen => { opened = onOpen ?? opened; return new Promise(() => undefined); } });
   fireEvent.click(screen.getByText("قول الجملة"));
+  expect(screen.getByText("بفتح المايك…").closest("button")!.getAttribute("aria-busy")).toBe("true");   // the permission question may be open: not "talk" yet
+  act(() => opened());
   const live = screen.getByText("اتكلم، سامعك").closest("button")!;
   expect(live.getAttribute("aria-busy")).toBeNull();                 // an open mic is not "loading"
   fireEvent.click(live);

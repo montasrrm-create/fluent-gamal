@@ -31,14 +31,14 @@ export default function PassageView({ data, onDone }: ContentViewProps<PassageDa
   const paras = useMemo(() => analyse(data.text, data.glossary).paras, [data.text, data.glossary]);
   const parts = useMemo(() => [data.title, ...paras.map(p => p.text)], [data.title, paras]);
   const start = paras[0]?.unitOf.findIndex(u => u >= 0) ?? 0;
-  const { root, picked, rover, onPick, close, onKeyDown, onClick } = useSelection({ p: 0, token: start });
+  const { root, picked, rover, onPick, close, onKeyDown } = useSelection({ p: 0, token: start });
   const { speak } = useCapabilities();
   const pick = useCallback((p: number, u: number, token: number) => { onPick(p, u, token); void speak(paras[p]?.units[u]?.label ?? ""); }, [paras, onPick, speak]);
   const unit = picked ? paras[picked.p]?.units[picked.unit] : undefined;
 
   return (
     <div data-src={__FILE__} ref={root} className={css.passage}
-      onKeyDown={onKeyDown} onClick={onClick}>
+      onKeyDown={onKeyDown}>
       <Listen parts={parts} />
       <p className={css.hint}>
         <Icon name="hand" />

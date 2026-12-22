@@ -12,6 +12,7 @@ import { Feedback } from "./Feedback";
 import { buildQuestion, FORMATS, pickFormat, type Format, type Question } from "./formats";
 import { parseItem, type DrillSentence } from "./item";
 import { QuestionView } from "./Questions";
+import { packRound, roundName, unpackRound } from "./place";
 import { recordAnswer, recordRound } from "./record";
 import { accuracy, answer, comboTimes, comboUp, startRound, type PoolItem, type Round } from "./round";
 import css from "./Drill.module.css";
@@ -36,9 +37,10 @@ function ask(r: Round, last: Format | null, caps: Capabilities): Asked | null {
 
 function useDrill({ pool, questions, progress, onFinish }: Props) {
   const caps = useCapabilities();
-  const [round, setRound] = useState(() => startRound(pool, questions, q => itemStrength(progress.get(), q.unit.id, q.index)));
+  const name = useMemo(() => roundName(pool, questions), []);
+  const [round, setRound] = useState(() => unpackRound(caps.rounds.read(name), pool) ?? startRound(pool, questions, q => itemStrength(progress.get(), q.unit.id, q.index)));
   const [asked, setAsked] = useState(() => ask(round, null, caps));
-  const [good, setGood] = useState<boolean | null>(null);
+  const [good, setGood] = useState<boolean | null>(null), [shown, setShown] = useState(false);
   const [result, setResult] = useState<DrillResult | null>(null);
   const units = useMemo(() => [...new Map(pool.map(x => [x.unit.id, x.unit])).values()], []);
 
@@ -48,7 +50,9 @@ function useDrill({ pool, questions, progress, onFinish }: Props) {
     recordAnswer(progress, asked.item, { good: ok, gaveUp, points: next.points }, Date.now());
     caps.sfx(!ok ? "wrong" : comboUp(next.round.combo) ? "combo" : "right");
     setRound(next.round);
+    caps.rounds.save(name, next.round.queue.length ? packRound(next.round) : null);
     setGood(ok);
+    setShown(gaveUp);
     void caps.speak(asked.p.full);
   };
   const end = () => {
@@ -64,7 +68,7 @@ function useDrill({ pool, questions, progress, onFinish }: Props) {
     setAsked(next);
     setGood(null);
   };
-  return { round, asked, good, result, onAnswer, onNext };
+  return { round, asked, good, shown, result, onAnswer, onNext };
 }
 
 function Combo({ combo }: { combo: number }) {
@@ -74,20 +78,20 @@ function Combo({ combo }: { combo: number }) {
 }
 
 export function Drill(props: Props) {
-  const { round, asked, good, result, onAnswer, onNext } = useDrill(props);
+  const { round, asked, good, shown, result, onAnswer, onNext } = useDrill(props);
   if (result) return <DrillEnd result={result} onAgain={props.onAgain} onDone={props.onDone} />;
   if (!asked) return null;
   const f = FORMATS[asked.q.format];
   return (
     <div data-src={__FILE__} className={css.drill}>
       <div className={css.head}><ProgressBar value={round.done / Math.max(1, round.total)} label="تقدّمك في الجولة" /><Combo combo={round.combo} /></div>
-      <Card tone={good === null ? "plain" : good ? "right" : "wrong"}>
+      <Card tone={good === null || shown ? "plain" : good ? "right" : "wrong"}>
         <div className={css.stack}>
           <p className={css.kind}><Icon name={f.icon} /><span>{f.name}</span><bdi className={css.count}>{asked.n + 1}/{round.total}</bdi></p>
           <QuestionView key={asked.n} p={asked.p} q={asked.q} answered={good !== null} onAnswer={onAnswer} />
         </div>
       </Card>
-      {good !== null && <Feedback p={asked.p} good={good} track={asked.item.unit.track} rule={asked.item.unit.rule} last={!round.queue.length} onNext={onNext} />}
+      {good !== null && <Feedback p={asked.p} good={good} shown={shown} track={asked.item.unit.track} rule={asked.item.unit.rule} last={!round.queue.length} onNext={onNext} />}
     </div>
   );
 }

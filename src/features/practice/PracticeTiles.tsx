@@ -7,10 +7,16 @@ import css from "./PracticeTiles.module.css";
 
 interface Tile { href: string; icon: IconName; name: string; blurb: string; count: string }
 
-export function PracticeTiles({ counts, units }: { counts: Record<string, number>; units: number }) {
+interface Props { counts: Record<string, number>; seen: Record<string, number>; units: number }
+
+/** «24 من 96 سؤال»; just the total before the first one */
+const progressOf = (seen: number, total: number, one: string, many: string): string =>
+  (seen > 0 ? `${Math.min(seen, total)} من ${countedNoun(total, one, many)}` : countedNoun(total, one, many));
+
+export function PracticeTiles({ counts, seen, units }: Props) {
   const types = practiceKinds().filter(k => counts[k.type]).map((k): Tile => ({
     href: HREF.type(k.type), icon: isIconName(k.icon) ? k.icon : "puzzle", name: k.name, blurb: k.blurb,
-    count: countedNoun(counts[k.type] ?? 0, k.practice?.one ?? "", k.practice?.many ?? ""),
+    count: progressOf(seen[k.type] ?? 0, counts[k.type] ?? 0, k.practice?.one ?? "", k.practice?.many ?? ""),
   }));
   const grammar: Tile = { href: HREF.grammar, icon: "dumbbell", name: "القواعد", blurb: "شرح القاعدة، وبعدين أسئلة سريعة", count: countedNoun(units, "قاعدة", "قواعد") };
   return (

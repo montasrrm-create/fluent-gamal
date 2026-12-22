@@ -8,7 +8,7 @@ export interface Checked { ok: boolean; errors: string[] }
 /** why:false = content stored before explanations became required (moving it to another track) */
 export interface CheckOptions { why?: boolean }
 
-/** CEFR level of every item (required): content is picked by level after the placement test */
+/** CEFR level of every item (required): content is ordered by level, easiest first */
 export const LEVELS = ["A1", "A2", "B1", "B2"];
 export const GRAMMAR_ID = /^g-p-[a-z0-9]+(-[a-z0-9]+)*$/;
 const MAX_JSON = 200 * 1024;

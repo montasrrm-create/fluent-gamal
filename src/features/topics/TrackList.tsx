@@ -4,7 +4,7 @@ import type { LessonCard, Track } from "@schema/catalog";
 import { isLocked } from "@services/content/plan";
 import { HREF } from "@services/path/links";
 import type { PathInput } from "@services/path/path";
-import { profileOf } from "@services/progress/profile";
+import { topicGroups } from "@services/path/scope";
 import { AdultBadge, Badge, ProBadge } from "@ui/Badge/Badge";
 import { Icon } from "@ui/Icon/Icon";
 import { Mixed } from "@ui/Mixed/Mixed";
@@ -52,12 +52,11 @@ function TrackRow({ track: t, path, open, onToggle }: { track: Track; path: Path
   );
 }
 
-/** «من اهتماماتك» is a heading, not a badge on every row; with no interests (or all of them) there is one list */
+/** «من اهتماماتك» is a heading, not a badge on every row; with none or all of them chosen there is one list */
 function groupsOf(path: PathInput): { title: string; tracks: Track[] }[] {
-  // only what the learner picked: interestsOf() falls back to every track, which would make the heading meaningless
-  const all = path.catalog.tracks, liked = profileOf(path.state).interests, mine = all.filter(t => liked.includes(t.id));
-  if (!mine.length || mine.length === all.length) return [{ title: "المسارات", tracks: all }];
-  return [{ title: "من اهتماماتك", tracks: mine }, { title: "مسارات تانية", tracks: all.filter(t => !liked.includes(t.id)) }];
+  const { mine, others } = topicGroups(path);
+  if (!mine.length || !others.length) return [{ title: "المسارات", tracks: path.catalog.tracks }];
+  return [{ title: "من اهتماماتك", tracks: mine }, { title: "مواضيع تانية", tracks: others }];
 }
 
 export function TrackList({ path }: { path: PathInput }) {

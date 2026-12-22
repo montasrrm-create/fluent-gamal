@@ -1,4 +1,4 @@
-// One multiple-choice question outside a lesson (review, the level test): instruction, passage, listening, the
+// One multiple-choice question outside a lesson (review): instruction, passage, listening, the
 // options in random order. Answers once; the right option is always shown afterwards.
 import { useEffect, useMemo, useState } from "react";
 import type { McqMistake } from "@schema/mistake";

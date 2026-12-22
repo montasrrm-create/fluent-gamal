@@ -14,14 +14,18 @@ const PRAISE = ["صح", "تمام كده", "برافو", "وحش"];
 /** a line from the rule's own world, only on that track */
 const TRACK_PRAISE: Record<string, string> = { hp: "التعويذة اشتغلت", st: "Deal!", br: "Bars!", sl: "No cap!" };
 
-interface Props { p: DrillSentence; good: boolean; track: string; rule: string; last: boolean; onNext: () => void }
+/** three endings: right · not right · the learner asked to see it (no red: nothing was answered) */
+const LOOK = { good: { icon: "circle-check", box: css.good }, shown: { icon: "eye", box: "" }, bad: { icon: "circle-x", box: css.bad } } as const;
 
-export function Feedback({ p, good, track, rule, last, onNext }: Props) {
+interface Props { p: DrillSentence; good: boolean; shown: boolean; track: string; rule: string; last: boolean; onNext: () => void }
+
+export function Feedback({ p, good, shown, track, rule, last, onNext }: Props) {
   const { speak } = useCapabilities();
   const praise = useMemo(() => pickOne([...PRAISE, ...(TRACK_PRAISE[track] ? [TRACK_PRAISE[track]] : [])]) ?? "صح", []);
+  const end = good ? "good" : shown ? "shown" : "bad", words = { good: praise, shown: "الإجابة الصح", bad: "مش دي" }[end];
   return (
-    <div data-src={__FILE__} className={`${css.feedback} ${good ? css.good : css.bad}`} role="status">
-      <p className={css.verdict}><Icon name={good ? "circle-check" : "circle-x"} /><b><Mixed text={good ? praise : "مش دي"} /></b></p>
+    <div data-src={__FILE__} className={`${css.feedback} ${LOOK[end].box ?? ""}`} role="status">
+      <p className={css.verdict}><Icon name={LOOK[end].icon} /><b><Mixed text={words} /></b></p>
       <button type="button" className={css.say} onClick={() => void speak(p.full)} aria-label={`اسمع: ${p.full}`}>
         <Icon name="volume-2" />
         <span lang="en" dir="ltr">{p.pre}<b className={css.answer}>{optionLabel(p.answer)}</b>{p.post}</span>

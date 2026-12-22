@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useCapabilities, type MicProblem } from "./capabilities";
 
-/** off → open (talk now) → working (you finished, the text is on its way) → off */
-export type MicState = "off" | "open" | "working";
+/** off → asking (the browser opens the mic, perhaps with a permission question) → open (talk now) → working (you finished, the text is on its way) → off */
+export type MicState = "off" | "asking" | "open" | "working";
 
 export function useListen(heard: (text: string) => void) {
   const caps = useCapabilities();
@@ -12,11 +12,11 @@ export function useListen(heard: (text: string) => void) {
   const [problem, setProblem] = useState<MicProblem | null>(null);
   const listen = async () => {
     if (mic === "open") { setMic("working"); caps.stop(); return; }
-    if (mic === "working") return;
+    if (mic !== "off") return;
     setProblem(null);
-    setMic("open");
+    setMic("asking");
     try {
-      const r = await caps.listen();
+      const r = await caps.listen(() => setMic("open"));
       if ("text" in r) heard(r.text); else setProblem(r.problem);
     } finally {
       setMic("off");

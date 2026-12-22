@@ -8,9 +8,9 @@ import type { GapItem } from "./kind";
 import { checkGap } from "./check";
 import css from "./View.module.css";
 
-export default function GapsView({ item, onResult }: ExerciseViewProps<GapItem>) {
+export default function GapsView({ item, onResult, revealed = false }: ExerciseViewProps<GapItem>) {
   const [wrong, setWrong] = useState<string[]>([]);
-  const [solved, setSolved] = useState(false);
+  const [solved, setSolved] = useState(false), open = solved || revealed;
 
   const pick = (c: string) => {
     const verdict = checkGap(item, c);
@@ -19,12 +19,12 @@ export default function GapsView({ item, onResult }: ExerciseViewProps<GapItem>)
     onResult({ verdict, tries });
   };
   const stateOf = (c: string): ChoiceState =>
-    solved ? (c === item.answer ? "right" : "dim") : wrong.includes(c) ? "wrong" : "idle";
+    open ? (c === item.answer ? "right" : "dim") : wrong.includes(c) ? "wrong" : "idle";
 
   return (
     <Card tone={solved ? "right" : "plain"}>
       <p data-src={__FILE__} className={css.sentence} lang="en" dir="ltr">
-        {item.before}<span className={css.gap}>{solved ? item.answer : " "}</span>{item.after}
+        {item.before}<span className={css.gap}>{open ? item.answer : " "}</span>{item.after}
       </p>
       <ChoiceGroup>
         {item.choices.map(c => <Choice key={c} state={stateOf(c)} text={c} onPick={() => pick(c)} />)}

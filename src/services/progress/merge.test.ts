@@ -30,6 +30,11 @@ const ties: [Mergeable, Mergeable] = [
     srs: { w: { box: 1, due: "2026-12-01" } }, mist: { k: { at: 3, v: "b" } }, ptsSeen: null },
 ];
 
+const prac: [Mergeable, Mergeable] = [
+  { own: { "hp-01": 5 }, prac: { gaps: { at: 9, n: 1, s: ["a:0", "a:1"], q: ["a:1"], i: 1 }, quiz: { at: 2, n: 0, s: ["x:0"] }, order: { s: ["o:0"] } } },
+  { own: { "g-pp": 7 }, prac: { gaps: { at: 5, n: 1, s: ["a:1", "b:0"] }, quiz: { at: 8, n: 1, s: ["y:0"] }, words: { at: 1, s: [] } } },
+];
+
 const fixtures: [string, Mergeable | null | undefined, Mergeable | null | undefined][] = [
   ["full vs other", full, other],
   ["ties on every last-edit field", ...ties],
@@ -46,6 +51,8 @@ const fixtures: [string, Mergeable | null | undefined, Mergeable | null | undefi
   ["sound false must win over true", { sound: false }, { sound: true }],
   ["gram with no b and no rounds", { gram: { u: { best: 2 } } }, { gram: { u: { b: { "1": 2 } } } }],
   ["goalHit / counters on one side", { goalHit: "2026-12-01", ptsSeen: 4 }, { lvlSeen: 3 }],
+  ["own and practice rounds", ...prac],
+  ["practice on one side", prac[0], full],
   ["xp zero / goal zero", { xp: 0, goal: 0 }, { goal: 0 }],
 ];
 
@@ -75,4 +82,11 @@ test("pure: inputs are not changed, celQ dropped, unknown fields kept", () => {
   expect(m.celQ).toBeUndefined();
   expect(m["other"]).toBe(true);
   expect(m.done).toEqual({ "a-1": other.done!["a-1"], "b-1": other.done!["b-1"] });
+});
+
+test("practice: the later round wins, seen items of the same cycle add up, a newer cycle does not", () => {
+  const m = mergeState(clone(prac[0]), clone(prac[1]))!;
+  expect(m.prac?.["gaps"]).toEqual({ at: 9, n: 1, s: ["a:0", "a:1", "b:0"], q: ["a:1"], i: 1 });
+  expect(m.prac?.["quiz"]).toEqual({ at: 8, n: 1, s: ["y:0"] });
+  expect(m.own).toEqual({ "hp-01": 5, "g-pp": 7 });
 });

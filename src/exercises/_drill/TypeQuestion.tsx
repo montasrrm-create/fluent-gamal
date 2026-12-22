@@ -6,7 +6,7 @@ import { normalizeTyped, type DrillSentence } from "./item";
 import { Gap } from "./Gap";
 import css from "./Drill.module.css";
 
-interface Props { p: DrillSentence; answered: boolean; onAnswer: (good: boolean, gaveUp?: boolean) => void }
+interface Props { p: DrillSentence; answered: boolean; onAnswer: (good: boolean) => void }
 
 const firstLetters = (s: string) => s.split(" ").map(w => `${w.charAt(0)}…`).join(" ");
 
@@ -25,7 +25,6 @@ export function TypeQuestion({ p, answered, onAnswer }: Props) {
           <div className={css.row}>
             {hint ? <p className={css.hint}>بتبدأ بـ: <b lang="en" dir="ltr">{firstLetters(p.answer)}</b></p>
               : <Button variant="ghost" icon="lightbulb" onClick={() => setHint(true)}>لمحة</Button>}
-            <Button variant="ghost" icon="eye" onClick={() => onAnswer(false, true)}>وريني الإجابة</Button>
           </div>
         </>
       )}

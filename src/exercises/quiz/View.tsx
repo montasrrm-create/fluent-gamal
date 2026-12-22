@@ -22,7 +22,7 @@ function Question({ q }: { q: string }) {
   );
 }
 
-export default function QuizView({ item, onResult }: ExerciseViewProps<QuizItem>) {
+export default function QuizView({ item, onResult, revealed = false }: ExerciseViewProps<QuizItem>) {
   const [picked, setPicked] = useState<number | null>(null);
   const opinion = item.answer === null;
 
@@ -33,7 +33,7 @@ export default function QuizView({ item, onResult }: ExerciseViewProps<QuizItem>
   };
   const right = opinion ? picked : item.answer;
   const stateOf = (k: number): ChoiceState =>
-    picked === null ? "idle" : k === right ? "right" : k === picked ? "wrong" : "dim";
+    picked === null && !revealed ? "idle" : k === right ? "right" : k === picked ? "wrong" : "dim";
   const tone = picked === null || opinion ? "plain" : picked === item.answer ? "right" : "wrong";
 
   return (

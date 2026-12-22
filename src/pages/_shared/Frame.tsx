@@ -9,7 +9,7 @@ import type { Progress } from "@services/progress/progress";
 import { toast } from "@ui/Toast/toast";
 import { Toasts } from "@ui/Toast/Toasts";
 import { AppContext, type App } from "./app";
-import { deviceFrom } from "./device";
+import { deviceFrom, roundsIn } from "./device";
 
 /** any points earned, anywhere → a small «+10» */
 function usePointToasts(progress: Progress): void {
@@ -32,7 +32,7 @@ export function Frame({ services, children }: { services: Services; children: Re
     signIn: () => { if (services.auth.state().status !== "signed-in") setSignIn(true); },
     celebrate: () => setMoment(m => m + 1),
   }), []);
-  const device = useMemo(() => deviceFrom(services.audio, services.speech), []);
+  const device = useMemo(() => deviceFrom(services.audio, services.speech, { rounds: roundsIn(services.store) }), []);
   usePointToasts(services.progress);
   return (
     <AppContext.Provider value={app}>

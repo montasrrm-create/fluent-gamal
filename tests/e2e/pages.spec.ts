@@ -77,26 +77,41 @@ test("grammar: a round from the rule to the stars, with a reason after every ans
   await looksRight(page, "drill-end", errors);
 });
 
-test("first visit: home → welcome → interests → level test → a level and a first exercise", async ({ page }) => {
+test("first visit: home → welcome → interests → straight to the first lesson; only what was chosen", async ({ page }) => {
   const errors = await openAs(page, null, "/index.html");
   await page.waitForURL(/start/);
   await looksRight(page, "start-welcome", errors);
   await button(page, "يلا نبدأ").click();
-  await button(page, /هاري بوتر/).click();
+  await expect(button(page, "اختار موضوع واحد على الأقل")).toBeDisabled();
+  await button(page, /Shark Tank/).click();
   await looksRight(page, "start-interests", errors);
-  await button(page, "كمّل").click();
-  await looksRight(page, "start-intro", errors);
-  await button(page, "ابدأ الاختبار").click();
-  for (let i = 0; i < 16 && !(await page.getByText(/^مستواك/).count()); i++) {
-    await page.locator("button[data-state=idle]").first().click();
-    await expect(page.locator("[data-src='ui/Why/Why.tsx']")).toBeVisible();
-    if (i === 0) await looksRight(page, "start-question", errors);
-    await button(page, "كمّل").click();
-  }
-  await expect(page.getByRole("heading", { name: /مستواك/ })).toBeVisible();
-  await looksRight(page, "start-result", errors);
-  await page.getByRole("link", { name: "يلا أول تمرين" }).click();
-  await page.waitForURL(/lesson|grammar/);
+  await button(page, "يلا أول درس").click();
+  await page.waitForURL(/lesson.*id=st-/);
+  await page.goto("/index.html");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("أهلًا");
+  await expect(page.getByText("مستواك")).toHaveCount(0);
+  await expect(page.getByText("هاري بوتر")).toHaveCount(0);
+});
+
+test("the removed level test's address goes home", async ({ page }) => {
+  await openAs(page, LEARNER, "/start.html?step=test");
+  await page.waitForURL(u => !u.pathname.includes("start"));
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("أهلًا");
+});
+
+test("practice: leaving in the middle comes back to the same question", async ({ page }) => {
+  const errors = await openAs(page, LEARNER, "/practice.html?type=gaps");
+  const count = page.getByText(/^\d+ من \d+$/), item = page.locator("[data-item]");
+  for (let i = 0; i < 3; i++) await button(page, /^تخطّى$/).first().click();
+  await expect(count).toHaveText("4 من 8");
+  const asked = await item.innerText();
+  await button(page, "اخرج من التمرين").click();
+  await page.waitForURL(u => !u.pathname.includes("practice"));
+  await expect(page.getByText(/^3 من \d+/).first()).toBeVisible();   // the tile shows how far they got
+  await page.goto("/practice.html?type=gaps");
+  await expect(count).toHaveText("4 من 8");
+  expect((await item.innerText()).split("\n")[0]).toBe(asked.split("\n")[0]);
+  await looksRight(page, "practice-resumed", errors);
 });
 
 test("profile: settings are kept", async ({ page }) => {

@@ -2,6 +2,7 @@
 // these keep the rules from changing by accident.
 import { directionOf } from "./direction";
 import { isolate } from "./isolate";
+import { cutsOf } from "./lines";
 import { formulaLines, LINE_BREAK as B, tidy } from "./tidy";
 
 test.each([
@@ -32,4 +33,11 @@ test("a formula box: each line takes its own direction", () => {
 test("direction follows the content", () => {
   expect(directionOf("night / light: كلهم بيتنطقوا ايت")).toBe("rtl");
   expect(directionOf("Hello there")).toBe("ltr");
+});
+
+test("three sentences that came out wrong on a phone (2026-12-22)", () => {
+  expect(directionOf("flow / though / go / know — كلهم «-أو»")).toBe("rtl");
+  expect(directionOf("I really want to go home today (البيت)")).toBe("ltr");
+  expect(isolate("اللي يفرق هو الـ profit margin: 60 ÷ 400 = 15%")).toBe("اللي يفرق هو الـ <bdi>profit margin</bdi>: <bdi>60 ÷ 400 = 15%</bdi>");
+  expect(cutsOf("كلمة Shh! معناها إن ده بيحصل دلوقتي.", false)).toHaveLength(0);
 });

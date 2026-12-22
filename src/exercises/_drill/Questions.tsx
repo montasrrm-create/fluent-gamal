@@ -71,15 +71,26 @@ function Spot({ q, answered, onAnswer }: Of<"spot">) {
 }
 
 function OrderQuestion({ p, answered, onAnswer }: Of<"order">) {
+  const [right, setRight] = useState(false);
   return (
     <div className={css.stack} inert={answered}>
-      <OrderView item={toItem({ en: p.full, ar: p.ar }, 0)} onResult={r => onAnswer(r.verdict === "right")} />
-      {!answered && <Button variant="ghost" icon="eye" onClick={() => onAnswer(false, true)}>وريني الإجابة</Button>}
+      <OrderView item={toItem({ en: p.full, ar: p.ar }, 0)} revealed={answered && !right}
+        onResult={r => { setRight(r.verdict === "right"); onAnswer(r.verdict === "right"); }} />
     </div>
   );
 }
 
-export function QuestionView({ q, ...rest }: QuestionProps) {
+/** every format has the same way out, in the same place */
+export function QuestionView(props: QuestionProps) {
+  return (
+    <>
+      <Format {...props} />
+      {!props.answered && <Button variant="ghost" icon="eye" onClick={() => props.onAnswer(false, true)}>وريني الإجابة</Button>}
+    </>
+  );
+}
+
+function Format({ q, ...rest }: QuestionProps) {
   if (q.format === "tf") return <TrueFalse q={q} {...rest} />;
   if (q.format === "spot") return <Spot q={q} {...rest} />;
   if (q.format === "type") return <TypeQuestion {...rest} />;

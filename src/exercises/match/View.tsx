@@ -17,7 +17,7 @@ const FLASH_MS = 450;
 type Side = "en" | "ar";
 type CellState = "idle" | "picked" | "right" | "wrong";
 
-export default function MatchView({ item, onResult }: ExerciseViewProps<MatchItem>) {
+export default function MatchView({ item, onResult, revealed = false }: ExerciseViewProps<MatchItem>) {
   const { speak } = useCapabilities();
   const [pick, setPick] = useState<{ en: number | null; ar: number | null }>({ en: null, ar: null });
   const [matched, setMatched] = useState<number[]>([]);
@@ -25,6 +25,7 @@ export default function MatchView({ item, onResult }: ExerciseViewProps<MatchIte
   const [missed, setMissed] = useState<string[]>([]);   // English words tapped with a wrong meaning, one per slip
   const wrong = missed.length;
   const done = matched.length === item.pairs.length;
+  const together = item.pairs.map((_p, k) => k);   // the answer: every word beside its own meaning
 
   useEffect(() => {
     if (!flash) return undefined;
@@ -49,14 +50,14 @@ export default function MatchView({ item, onResult }: ExerciseViewProps<MatchIte
   };
 
   const stateOf = (side: Side, k: number): CellState =>
-    matched.includes(k) ? "right" : flash?.[side] === k ? "wrong" : pick[side] === k ? "picked" : "idle";
+    revealed || matched.includes(k) ? "right" : flash?.[side] === k ? "wrong" : pick[side] === k ? "picked" : "idle";
 
   return (
     <Card tone={done ? "right" : "plain"}>
-      <p data-src={__FILE__} className={css.prompt}>دوس على كلمة، وبعدين على معناها</p>
+      <p data-src={__FILE__} className={css.prompt}>{revealed ? "كل كلمة ومعناها قصادها" : "دوس على كلمة، وبعدين على معناها"}</p>
       <div className={css.board}>
-        <Column item={item} side="en" order={item.left} label="الكلمات" stateOf={stateOf} onTap={tap} />
-        <Column item={item} side="ar" order={item.right} label="المعاني" stateOf={stateOf} onTap={tap} />
+        <Column item={item} side="en" order={revealed ? together : item.left} label="الكلمات" stateOf={stateOf} onTap={tap} />
+        <Column item={item} side="ar" order={revealed ? together : item.right} label="المعاني" stateOf={stateOf} onTap={tap} />
       </div>
       {done && (
         <p className={css.feedback} role="status">

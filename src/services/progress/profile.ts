@@ -19,13 +19,11 @@ export function profileOf(s: State): Profile {
 export const editProfile = (s: State, change: Record<string, unknown>, now: number): State =>
   ({ ...s, profile: { ...s.profile, ...change, at: now } });
 
-/** someone who practised before the welcome screen existed skips it: interests = tracks they played, level = what they
- *  did most */
-export function inferProfile(s: State, lessons: { id: string; track: string; lvl: Level }[], now: number): State {
-  if (profileOf(s).onboarded) return s;
-  const done = lessons.filter(l => s.done[l.id]);
-  if (!done.length && s.xp <= 0) return s;
-  const count = (lv: Level) => done.filter(l => l.lvl === lv).length;
-  const level = done.length ? [...LEVELS].reverse().reduce((a, b) => (count(b) > count(a) ? b : a)) : "A2";
-  return editProfile(s, { interests: [...new Set(done.map(l => l.track))], level, onb: 1, inferred: 1 }, now);
+/** an account with no interests saved (practised before the welcome screen existed): take the tracks of the lessons it
+ *  finished or is in the middle of. Nothing to go by = left empty, and the learner is asked to choose */
+export function inferProfile(s: State, lessons: { id: string; track: string }[], now: number): State {
+  if (profileOf(s).interests.length) return s;
+  const current = s.cur?.["k"] === "l" ? s.cur["id"] : null;
+  const tracks = [...new Set(lessons.filter(l => s.done[l.id] || l.id === current).map(l => l.track))];
+  return tracks.length ? editProfile(s, { interests: tracks, onb: 1, inferred: 1 }, now) : s;
 }

@@ -6,6 +6,7 @@ import { saveItem, soundOf, type ItemRecord } from "@exercises/_player/saved";
 import { AdultGate } from "@features/lesson/AdultGate";
 import { LessonRunner } from "@features/lesson/LessonRunner";
 import { HREF } from "@services/path/links";
+import { drillAllowed, openedBySelf } from "@services/path/scope";
 import { lessonPlace } from "@services/progress/place";
 import { editProfile, profileOf } from "@services/progress/profile";
 import { OpenProblem } from "@ui/Notice/OpenProblem";
@@ -13,7 +14,7 @@ import { Page } from "@ui/Page/Page";
 import { Skeleton } from "@ui/Skeleton/Skeleton";
 import { useLoaded, useStore } from "@ui/hooks/useStore";
 import { useApp } from "../_shared/app";
-import { deviceFrom } from "../_shared/device";
+import { deviceFrom, roundsIn } from "../_shared/device";
 import { param } from "../_shared/mount";
 import { Nudges } from "../_shared/Nudges";
 import { loadAll, spoken, type LessonReady } from "./loadAll";
@@ -23,14 +24,23 @@ const goHome = () => { location.href = HREF.home; };
 
 function Player({ ready }: { ready: Extract<LessonReady, { ok: true }> }) {
   const app = useApp();
-  const { lesson, track, unit, catalog } = ready;
-  const playing = useMemo<Playing>(() => ({ lesson, track, catalog, onPath: isOnPath(app, catalog, lesson.id, param("from") === "path") }), []);
+  const { lesson, track, catalog } = ready;
+  // the lesson's grammar step may belong to a topic they did not choose: then the lesson goes without it
+  const unit = useMemo(() => (ready.unit && drillAllowed(app.progress.get(), lesson.track, ready.unit.track) ? ready.unit : null), []);
+  const playing = useMemo<Playing>(() => ({ lesson, track, catalog, onPath: isOnPath(app, catalog, lesson.id, param("from") === "path"), openedAt: Date.now() }), []);
   const startAt = useMemo(() => lessonPlace(app.progress.get(), app.store, lesson.id), []);
   const device = useMemo(() => deviceFrom(app.audio, app.speech, {
-    read: () => app.progress.get().missions[lesson.id] ?? "",
-    save: text => app.progress.update(s => ({ ...s, missions: { ...s.missions, [lesson.id]: text } })),
+    rounds: roundsIn(app.store),
+    draft: {
+      read: () => app.progress.get().missions[lesson.id] ?? "",
+      save: text => app.progress.update(s => ({ ...s, missions: { ...s.missions, [lesson.id]: text } })),
+    },
   }), []);
-  useEffect(() => { document.title = `${lesson.title} — FluentVibes`; app.audio.warm(spoken(lesson)); }, []);
+  useEffect(() => {
+    document.title = `${lesson.title} — FluentVibes`;
+    app.audio.warm(spoken(lesson));
+    if (param("from") !== "path") app.progress.update(s => openedBySelf(s, lesson, Date.now()));
+  }, []);
   const onItem = (r: ItemRecord) => {
     saveItem(app.progress, { lesson: lesson.id, title: lesson.title }, r, Date.now());
     app.audio.sfx(soundOf(r));

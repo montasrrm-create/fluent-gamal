@@ -2,7 +2,6 @@
 // made by tools/convert-lessons.mjs); uploaded content comes from /api/content in the OLD format and is converted by
 // the caller (conversion belongs to exercises, a layer above services). Never throws: errors are codes the page shows.
 import { Catalog } from "@schema/catalog";
-import { PlacementBank, type PlacementItem } from "@schema/placement";
 import type { Api, ApiResult } from "../contracts";
 import { mergeCatalog, type UploadedCatalog } from "./cards";
 
@@ -16,8 +15,6 @@ export interface Content {
   catalog(): Promise<Catalog>;
   lesson(id: string): Promise<BodyResult>;
   grammar(id: string): Promise<BodyResult>;
-  /** the level test's questions; [] when they could not load */
-  placement(): Promise<PlacementItem[]>;
 }
 
 export interface ContentDeps {
@@ -72,9 +69,5 @@ export function createContent(d: ContentDeps): Content {
     })),
     lesson: id => body("lessons", id),
     grammar: id => body("grammar", id),
-    async placement() {
-      const r = await d.api.get<unknown>(`${BASE}/placement.json`), bank = r.ok ? PlacementBank.safeParse(r.data) : null;
-      return bank?.success ? bank.data : [];
-    },
   };
 }

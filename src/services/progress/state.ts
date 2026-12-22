@@ -31,6 +31,10 @@ const MistEntry = z.looseObject({ t: optStr, ok: optNum, at: optNum, gone: optNu
 /** S.profile / S.cur: last edit wins on merge (`at` in ms) */
 const Stamped = z.looseObject({ at: optNum });
 
+const optList = z.array(z.string()).optional().catch(undefined);
+/** S.prac[type], see practice.ts */
+const PracEntry = z.looseObject({ at: optNum, n: optNum, s: optList, q: optList, i: optNum, r: optNum, p: optNum, c: optStr, rd: optNum });
+
 const StateSchema = z.looseObject({
   xp: z.number().catch(0),
   done: tolerantRecord(DoneEntry),
@@ -47,6 +51,10 @@ const StateSchema = z.looseObject({
   sound: z.boolean().optional().catch(undefined),
   /** the voice speed chosen in the profile (services/audio/speed.ts) */
   speed: z.enum(["calm", "normal", "native"]).optional().catch(undefined),
+  /** lessons and units opened from outside the chosen tracks (services/path/scope.ts) */
+  own: tolerantRecord(z.number()).optional(),
+  /** «اتمرّن على نوع واحد», per type */
+  prac: tolerantRecord(PracEntry).optional(),
   lvlSeen: optNum,
   ptsSeen: optNum,
   goalHit: optStr,
@@ -55,6 +63,7 @@ const StateSchema = z.looseObject({
 export type State = z.output<typeof StateSchema>;
 export type DoneEntry = z.output<typeof DoneEntry>;
 export type MistEntry = z.output<typeof MistEntry>;
+export type PracEntry = z.output<typeof PracEntry>;
 
 /** a learner who never practised: the same defaults the old app starts from */
 export function emptyState(): State {

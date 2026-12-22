@@ -1,4 +1,5 @@
-// One round of one type: (a story first, when the type is one,) then its items, then the result.
+// One round of one type: (a story first, when the type is one,) then its items, then the result. It may start in the
+// middle: the plan says where and with what score.
 import { useState } from "react";
 import type { AnyKind } from "@exercises/_core/kind";
 import type { ItemRecord } from "@exercises/_player/saved";
@@ -11,7 +12,8 @@ import { LinkButton } from "@ui/Button/LinkButton";
 import { EndCard } from "@ui/EndCard/EndCard";
 import { FocusPage } from "@ui/FocusPage/FocusPage";
 import { ProgressBar } from "@ui/ProgressBar/ProgressBar";
-import type { RoundPlan } from "./round";
+import type { Dealt, RoundPlan } from "./round";
+import css from "./PracticeRound.module.css";
 
 const GREAT = 0.8, CONTENT_POINTS = 5;
 
@@ -39,29 +41,33 @@ function RoundEnd({ right, of, points, onAgain }: { right: number; of: number; p
 interface Props {
   kind: AnyKind;
   plan: RoundPlan;
-  onSave: (p: PracticePlay, r: ItemRecord) => void;
-  onPoints: (n: number) => void;
+  /** «خلّصت 24 من 96» */
+  status: string;
+  onSave: (p: Dealt, r: ItemRecord, right: number) => void;
+  onRead: (id: string, points: number) => void;
   onEnd: () => void;
   onAgain: () => void;
   onClose: () => void;
 }
 
-export function PracticeRound({ kind, plan, onSave, onPoints, onEnd, onAgain, onClose }: Props) {
-  const [reading, setReading] = useState(plan.content !== undefined), [at, setAt] = useState(0), [over, setOver] = useState(false);
-  const [score, setScore] = useState({ right: 0, points: 0 });
+export function PracticeRound({ kind, plan, status, onSave, onRead, onEnd, onAgain, onClose }: Props) {
+  const [reading, setReading] = useState(plan.content !== undefined && !plan.content.read);
+  const [at, setAt] = useState(plan.startAt), [over, setOver] = useState(false);
+  const [score, setScore] = useState({ right: plan.right, points: plan.points });
   const n = plan.plays.length;
   const finish = () => { setOver(true); onEnd(); };
   const earn = (points: number, right = 0) => setScore(s => ({ right: s.right + right, points: s.points + points }));
-  const onItem = (p: PracticePlay, r: ItemRecord) => {
-    const rec = practiceRecord(p, r);
-    earn(rec.outcome.points, r.outcome.kind === "solved" || r.outcome.kind === "done" ? 1 : 0);
-    onSave(p, rec);
+  const onItem = (p: Dealt, r: ItemRecord) => {
+    const rec = practiceRecord(p, r), right = r.outcome.kind === "solved" || r.outcome.kind === "done" ? 1 : 0;
+    earn(rec.outcome.points, right);
+    onSave(p, rec, right);
   };
-  const read = () => { onPoints(CONTENT_POINTS); earn(CONTENT_POINTS); setReading(false); if (!n) finish(); };
+  const read = () => { onRead(plan.content?.id ?? "", CONTENT_POINTS); earn(CONTENT_POINTS); setReading(false); if (!n) finish(); };
   return (
     <FocusPage closeLabel="اخرج من التمرين" onClose={onClose} top={<ProgressBar value={over ? 1 : at / Math.max(1, n)} label={`تقدّمك في «${kind.name}»`} />}>
+      {!over && <p data-src={__FILE__} className={css.status}>{plan.restarted ? "خلّصت كل تمارين النوع ده، بنبدأ من الأول" : status}</p>}
       {reading && plan.content && <StepPlayer type={plan.content.type} data={plan.content.data} onItem={() => undefined} onDone={read} />}
-      {!reading && !over && <SequencePlayer plays={plan.plays} onItem={onItem} onMove={setAt} onDone={finish} />}
+      {!reading && !over && <SequencePlayer plays={plan.plays} startAt={plan.startAt} onItem={onItem} onMove={setAt} onDone={finish} />}
       {over && <RoundEnd {...score} of={n} onAgain={onAgain} />}
     </FocusPage>
   );

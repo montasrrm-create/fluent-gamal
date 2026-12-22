@@ -1,4 +1,4 @@
-// The built-in lessons, grammar units, tracks and level test, read from content/ (the single source).
+// The built-in lessons, grammar units, and tracks, read from content/ (the single source).
 import { readFileSync } from "node:fs";
 
 const read = path => JSON.parse(readFileSync(new URL(`../../content/${path}`, import.meta.url), "utf8"));
@@ -10,6 +10,5 @@ export function loadBuiltins() {
     TRACKS: read("tracks.json"),
     LESSONS: order.lessons.map(id => read(`lessons/${id}.json`)),
     GRAMMAR: order.grammar.map(id => read(`grammar/${id}.json`)),
-    PLACEMENT: read("placement.json"),
   };
 }

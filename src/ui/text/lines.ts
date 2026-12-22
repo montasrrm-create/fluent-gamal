@@ -16,12 +16,20 @@ const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
 /** inside a quote or brackets a new sentence stays where it is */
 const isOpen = (said: string): boolean => PAIRS.some(([a, b]) => count(said, a) > count(said, b)) || count(said, /"/g) % 2 === 1;
 
+/** «كلمة Shh! معناها»: the mark is part of an English word the Arabic sentence is about, so the sentence goes on */
+const markOfWord = (said: string, rest: string): boolean => /[A-Za-z][?!]$/.test(said) && AR.test(said) && !startsExample(rest);
+
+/** "د. أحمد", "12. الخطوة": this full stop does not end a sentence */
+function isShortDot(said: string, bare: string): boolean {
+  const word = (bare.split(/\s+/).pop() ?? "").replace(/^[«("“]+/, "");
+  return /\.["»”)]?$/.test(said) && (word.length < 2 || /^\d+$/.test(word));
+}
+
 /** may a new line start after the sentence `said` (it includes its mark) and before `rest`? */
 function endsSentence(said: string, rest: string): boolean {
   const bare = said.replace(/[.؟?!]["»”)]?$/, "");
-  if (!rest || bare.endsWith(".") || isOpen(said)) return false;                       // "..." stays
-  const word = (bare.split(/\s+/).pop() ?? "").replace(/^[«("“]+/, "");
-  if (/\.["»”)]?$/.test(said) && (word.length < 2 || /^\d+$/.test(word))) return false; // "د. أحمد", "12. الخطوة"
+  if (!rest || bare.endsWith(".") || isOpen(said) || markOfWord(said, rest)) return false;                       // "..." stays
+  if (isShortDot(said, bare)) return false;
   if (isExample(said)) return AR.test(rest) || startsExample(rest);
   return AR.test(said) && (AR.test(rest) || startsExample(rest));
 }

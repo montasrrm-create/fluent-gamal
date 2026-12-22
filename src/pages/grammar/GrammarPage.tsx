@@ -4,9 +4,9 @@ import type { GrammarUnit } from "@schema/grammar";
 import { loadUnit } from "@exercises/_drill/loadUnit";
 import { GrammarHub } from "@features/grammar/GrammarHub";
 import { UnitIntro } from "@features/grammar/UnitIntro";
-import { Shell } from "@features/shell/Shell";
 import { HREF, stepHref } from "@services/path/links";
 import { pathNext, type PathInput } from "@services/path/path";
+import { openedBySelf, otherUnits, scopeUnits } from "@services/path/scope";
 import { enterUnit, leaveUnit } from "@services/progress/place";
 import { OpenProblem } from "@ui/Notice/OpenProblem";
 import { Page } from "@ui/Page/Page";
@@ -14,15 +14,16 @@ import { Skeleton } from "@ui/Skeleton/Skeleton";
 import { toast } from "@ui/Toast/toast";
 import { useLoaded, useStore } from "@ui/hooks/useStore";
 import { useApp } from "../_shared/app";
+import { AppShell } from "../_shared/AppShell";
 import { param } from "../_shared/mount";
-import { useCelebrateOnOpen, usePath } from "../_shared/usePath";
+import { useCelebrateOnOpen, useNeedsInterests, usePath } from "../_shared/usePath";
 import { DrillRound } from "./DrillRound";
 
 const UNIT_QUESTIONS = 12, MIX_QUESTIONS = 15;
 const fromPath = param("go") === "1";
 
 function Hub({ path }: { path: PathInput }) {
-  const app = useApp();
+  const app = useApp(), asking = useNeedsInterests(path);
   const [mix, setMix] = useState<GrammarUnit[] | null>(null);
   useCelebrateOnOpen(mix === null);
   const start = async (ids: string[]) => {
@@ -30,14 +31,15 @@ function Hub({ path }: { path: PathInput }) {
     const units = all.flatMap(u => (u.ok ? [u.unit] : []));
     if (units.length) setMix(units); else toast("اتأكد من النت وجرّب تاني", "bad");
   };
+  if (asking) return null;
   if (mix) return <DrillRound title="خلطة" units={mix} questions={MIX_QUESTIONS} onDone={() => setMix(null)} onClose={() => setMix(null)} />;
   return (
-    <Shell progress={app.progress} auth={app.auth} tab="profile">
+    <AppShell tab="profile">
       <Page wide title="مكتبة القواعد" back={{ href: HREF.topics, text: "كل المواضيع" }}
         intro="شرح كل قاعدة بالتفصيل، وبعدين أسئلة كتير، وبعد كل إجابة تعرف ليه. الغلط بيرجعلك لحد ما يثبت.">
-        <GrammarHub units={path.catalog.grammar} tracks={path.catalog.tracks} state={path.state} plan={path.plan} onMix={u => void start(u.map(x => x.id))} />
+        <GrammarHub units={scopeUnits(path)} rest={otherUnits(path)} tracks={path.catalog.tracks} state={path.state} plan={path.plan} onMix={u => void start(u.map(x => x.id))} />
       </Page>
-    </Shell>
+    </AppShell>
   );
 }
 
@@ -45,7 +47,8 @@ function Unit({ unit, path }: { unit: GrammarUnit; path: PathInput }) {
   const app = useApp(), [playing, setPlaying] = useState(false);
   useEffect(() => {
     document.title = `${unit.title} — FluentVibes`;
-    if (fromPath) app.progress.update(s => enterUnit(s, unit.id, Date.now()));
+    // from «كمّل» it is the current step; opened any other way it is the learner's own choice
+    app.progress.update(s => (fromPath ? enterUnit(s, unit.id, Date.now()) : openedBySelf(s, unit, Date.now())));
   }, []);
   const done = () => {
     if (!fromPath) { setPlaying(false); return; }
@@ -54,11 +57,11 @@ function Unit({ unit, path }: { unit: GrammarUnit; path: PathInput }) {
   };
   if (playing) return <DrillRound title={unit.title} units={[unit]} questions={UNIT_QUESTIONS} onDone={done} onClose={() => setPlaying(false)} />;
   return (
-    <Shell progress={app.progress} auth={app.auth} tab={fromPath ? "home" : "profile"}>
+    <AppShell tab={fromPath ? "home" : "profile"}>
       <Page back={fromPath ? { href: HREF.home, text: "الرئيسية" } : { href: HREF.grammar, text: "كل القواعد" }}>
         <UnitIntro unit={unit} track={path.catalog.tracks.find(t => t.id === unit.track)} state={path.state} questions={UNIT_QUESTIONS} onPlay={() => setPlaying(true)} />
       </Page>
-    </Shell>
+    </AppShell>
   );
 }
 
@@ -69,10 +72,10 @@ function OpenUnit({ id, path }: { id: string; path: PathInput }) {
   useEffect(() => { if (r?.ok) setOpened(r.unit); }, [r]);
   if (opened) return <Unit unit={opened} path={path} />;
   return (
-    <Shell progress={app.progress} auth={app.auth} tab="profile">
+    <AppShell tab="profile">
       <Page>{r && !r.ok ? <OpenProblem error={r.error} what="التمرين ده" proHref={HREF.pro} back={{ href: HREF.grammar, text: "كل القواعد" }}
         onRetry={() => setAttempt(attempt + 1)} onSignIn={app.signIn} /> : <Skeleton />}</Page>
-    </Shell>
+    </AppShell>
   );
 }
 

@@ -3,21 +3,20 @@ import { useState } from "react";
 import { MistakesRound } from "@features/review/MistakesRound";
 import { ReviewHub, type Session } from "@features/review/ReviewHub";
 import { WordsRound } from "@features/review/WordsRound";
-import { Shell } from "@features/shell/Shell";
-import { openMistakes } from "@services/progress/mistakes";
-import type { State } from "@services/progress/state";
+import type { PathInput } from "@services/path/path";
+import { reviewMistakes } from "@services/path/scope";
 import { dueWords, savedWords } from "@services/progress/srs";
 import { Page } from "@ui/Page/Page";
-import { useStore } from "@ui/hooks/useStore";
+import { Skeleton } from "@ui/Skeleton/Skeleton";
 import { useApp } from "../_shared/app";
-import { useCelebrateOnOpen } from "../_shared/usePath";
+import { AppShell } from "../_shared/AppShell";
+import { useCelebrateOnOpen, usePath } from "../_shared/usePath";
 
-const listOf = (s: State, later: boolean) => openMistakes(s).filter(m => m.skipped === later);
+const listOf = (x: PathInput, later: boolean) => reviewMistakes(x).filter(m => m.skipped === later);
 
-export function ReviewPage() {
-  const app = useApp(), { progress, content } = app;
+function Review({ path }: { path: PathInput }) {
+  const app = useApp(), { progress, content } = app, s = path.state;
   const [session, setSession] = useState<Session | null>(null);
-  const s = useStore(progress, p => p.get());
   useCelebrateOnOpen(session === null);
   const close = () => { app.audio.stop(); setSession(null); };
   if (session === "words" || session === "all-words") {
@@ -25,13 +24,18 @@ export function ReviewPage() {
   }
   if (session) {
     const later = session === "later";
-    return <MistakesRound items={listOf(s, later)} list={later ? "سبتها لبعدين" : "غلطاتك"} progress={progress} content={content}
-      left={() => listOf(progress.get(), later).length} onEnd={app.celebrate} onClose={close} />;
+    return <MistakesRound items={listOf(path, later)} list={later ? "سبتها لبعدين" : "غلطاتك"} progress={progress} content={content}
+      left={() => listOf({ ...path, state: progress.get() }, later).length} onEnd={app.celebrate} onClose={close} />;
   }
-  const waiting = { mistakes: listOf(s, false).length, later: listOf(s, true).length, due: dueWords(s, progress.today()).length, words: savedWords(s).length };
+  const waiting = { mistakes: listOf(path, false).length, later: listOf(path, true).length, due: dueWords(s, progress.today()).length, words: savedWords(s).length };
   return (
-    <Shell progress={progress} auth={app.auth} tab="review">
+    <AppShell tab="review">
       <Page wide title="المراجعة" intro="دقيقتين هنا كل يوم بيثبّتوا اللي اتعلمته."><ReviewHub waiting={waiting} onStart={setSession} /></Page>
-    </Shell>
+    </AppShell>
   );
+}
+
+export function ReviewPage() {
+  const path = usePath();
+  return path ? <Review path={path} /> : <AppShell tab="review"><Page wide title="المراجعة"><Skeleton /></Page></AppShell>;
 }

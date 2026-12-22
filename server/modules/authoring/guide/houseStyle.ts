@@ -33,7 +33,7 @@ Read the rules in resource fluentvibes://content-rules (or prompt content_manage
   parallel points as <ul><li>, formulas in <div class="formula"> with <br> between lines, a wrong/right pair as two <p> lines with ❌ and ✅. Copy the layout of "rule" in the real grammar example below.
 - Stories and example sentences: ORIGINAL text written by you. Never copy or closely paraphrase copyrighted text (books, scripts, lyrics).
   Fan themes (Hogwarts characters, Shark-Tank-style pitches) are allowed, but no real living people (no real investors/celebrities) — invent names.
-- Level: every item needs lvl = its CEFR level (${LEVELS.join(" / ")}); learners get content by level after a placement test, so set it honestly.
+- Level: every item needs lvl = its CEFR level (${LEVELS.join(" / ")}); learners get their topics from the easiest level up, so set it honestly.
   Default A2 → B1 (short sentences, common words); A1 or B2 only when asked.
 - NO emoji anywhere. The UI uses icons. In rich-HTML fields only the markers ❌ ✅ ⚠️ 💡 are allowed (they become icons).
 - Plain-text fields: no HTML. Rich-HTML fields (listed below): only <b> <i> <em> <strong> <br> <p> <span> <div> <ul> <ol> <li> <small> <code>,

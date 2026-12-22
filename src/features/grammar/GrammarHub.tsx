@@ -1,4 +1,5 @@
 // مكتبة القواعد: every unit by level with its stars, and one main action (a mix of what was played, or the next rule).
+import { useState } from "react";
 import type { GrammarCard, Track } from "@schema/catalog";
 import { LEVELS } from "@schema/level";
 import { isLocked, type Plan } from "@services/content/plan";
@@ -16,7 +17,8 @@ import { TrackIcon } from "@ui/TrackIcon/TrackIcon";
 import { countedNoun } from "@ui/text/count";
 import css from "./GrammarHub.module.css";
 
-interface Props { units: GrammarCard[]; tracks: Track[]; state: State; plan: Plan; onMix: (units: GrammarCard[]) => void }
+/** `units`: the chosen topics'; `rest`: the others, shown only when asked for */
+interface Props { units: GrammarCard[]; rest: GrammarCard[]; tracks: Track[]; state: State; plan: Plan; onMix: (units: GrammarCard[]) => void }
 
 const MIX_FROM = 2, MAX_STARS = 3;
 
@@ -27,26 +29,34 @@ function MainAction({ units, state, plan, onMix }: Props) {
   return next ? <LinkButton href={HREF.unit(next.id)} variant="primary" size="lg" block icon="chevron-left">{started.length ? "القاعدة الجاية" : "ابدأ بأول قاعدة"}: <Mixed text={next.title} /></LinkButton> : null;
 }
 
+function Units({ units, p }: { units: GrammarCard[]; p: Props }) {
+  return LEVELS.map(lv => {
+    const here = units.filter(u => u.lvl === lv);
+    return here.length > 0 && (
+      <Section key={lv} title={`مستوى ${lv}`}>
+        <div className={css.units}>
+          {here.map(u => (
+            <RowLink key={u.id} href={HREF.unit(u.id)} start={<TrackIcon track={p.tracks.find(t => t.id === u.track)} />}
+              title={<Mixed text={u.title} />} hint={u.titleEn ? <bdi lang="en">{u.titleEn}</bdi> : undefined}
+              end={u.tier === "pro" && isLocked(u, p.plan) ? <ProBadge locked /> : <Stars count={unitStars(p.state, u.id, u.items ?? 0)} />} />
+          ))}
+        </div>
+      </Section>
+    );
+  });
+}
+
 export function GrammarHub(p: Props) {
-  const stars = (u: GrammarCard) => unitStars(p.state, u.id, u.items ?? 0);
+  const [all, setAll] = useState(false);
+  const stars = p.units.reduce((n, u) => n + unitStars(p.state, u.id, u.items ?? 0), 0);
   return (
     <div data-src={__FILE__} className={css.hub}>
-      <p className={css.total}><Stars count={1} of={1} /> <bdi>{p.units.reduce((n, u) => n + stars(u), 0)}</bdi> نجمة من <bdi>{p.units.length * MAX_STARS}</bdi></p>
+      {p.units.length > 0 ? <p className={css.total}><Stars count={1} of={1} /> <bdi>{stars}</bdi> نجمة من <bdi>{p.units.length * MAX_STARS}</bdi></p>
+        : <p className={css.total}>مواضيعك لسه مفيهاش قواعد.</p>}
       <MainAction {...p} />
-      {LEVELS.map(lv => {
-        const units = p.units.filter(u => u.lvl === lv);
-        return units.length > 0 && (
-          <Section key={lv} title={`مستوى ${lv}`}>
-            <div className={css.units}>
-              {units.map(u => (
-                <RowLink key={u.id} href={HREF.unit(u.id)} start={<TrackIcon track={p.tracks.find(t => t.id === u.track)} />}
-                  title={<Mixed text={u.title} />} hint={u.titleEn ? <bdi lang="en">{u.titleEn}</bdi> : undefined}
-                  end={u.tier === "pro" && isLocked(u, p.plan) ? <ProBadge locked /> : <Stars count={stars(u)} />} />
-              ))}
-            </div>
-          </Section>
-        );
-      })}
+      <Units units={p.units} p={p} />
+      {p.rest.length > 0 && !all && <Button variant="ghost" block icon="chevron-down" onClick={() => setAll(true)}>باقي القواعد</Button>}
+      {all && <Units units={p.rest} p={p} />}
     </div>
   );
 }

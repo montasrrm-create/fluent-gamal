@@ -15,7 +15,13 @@ export const pageNames = (dir: string): string[] =>
 const meta = (name: string, content: string): HtmlTagDescriptor => ({ tag: "meta", attrs: { name, content } });
 const link = (attrs: Record<string, string | boolean>): HtmlTagDescriptor => ({ tag: "link", attrs });
 
+/** In the first seconds after a release a server may still miss a new file, and the page would stay without its look or
+ *  its code. One reload (at most once a minute, only online) gets it; it must run before any of those files is asked for. */
+const RETRY = `addEventListener("error",function(e){var t=e.target,u=t&&(t.href||t.src)||"";if(!/\\/assets\\//.test(u)||!navigator.onLine)return;
+try{if(Date.now()-(+sessionStorage.fv_retry||0)<6e4)return;sessionStorage.fv_retry=Date.now()}catch(x){return}setTimeout(function(){location.reload()},1500)},true)`;
+
 const HEAD: HtmlTagDescriptor[] = [
+  { tag: "script", children: RETRY, injectTo: "head-prepend" },
   meta("theme-color", "#12142A"),
   meta("apple-mobile-web-app-title", "FluentVibes"),
   meta("mobile-web-app-capable", "yes"),
