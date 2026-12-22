@@ -1,4 +1,4 @@
-// Warms the permanent TTS store (functions/_lib/tts.js + store.js) with every clip the built-in lessons and
+// Warms the permanent TTS store (server/modules/speech + generated) with every clip the built-in lessons and
 // grammar units can say, so the first learner to open a lesson never waits for the AI and the audio is fixed.
 // Runs daily from .github/workflows/warm-tts.yml shortly before the Workers AI free allocation resets (00:00 UTC),
 // so it only spends what learners left unused that day. It stops at the first sign the quota is gone

@@ -52,7 +52,7 @@ const api = (method, body, keepalive)=>fetch("/api/progress", {method, keepalive
 
 // Sign-in never wipes anything: the guest progress on this device is MERGED with the account copy
 // (union of lessons, max XP, best SRS box, mistakes, interests/level by last edit), then saved back.
-// The server merges again on every PUT (functions/_lib/merge.js), so two devices can't overwrite each other.
+// The server merges again on every PUT (server/modules/progress/merge.ts), so two devices can't overwrite each other.
 // Nothing is written to the account before the first successful pull (a failed GET must never lead to a blind PUT).
 async function pull(){
   const uid = CLOUD.user && CLOUD.user.uid; if (!uid) return;

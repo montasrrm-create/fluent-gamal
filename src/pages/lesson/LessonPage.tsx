@@ -28,7 +28,7 @@ function useLesson(s: Services, id: string, attempt: number): Loaded | null {
       setLoaded(r);
     });
     return () => { live = false; };
-  }, [id, attempt]);   // eslint-disable-line -- s is the app's one services object
+  }, [id, attempt]);   // s is left out: it is the app's one services object
   return loaded;
 }
 

@@ -1,0 +1,21 @@
+// {en, ar, why}: the learner sees the Arabic and rebuilds the English word by word
+import { example, listSchema, type LessonStep } from "../step.ts";
+
+const shape = [{ en: "I will never give up", ar: "عمري ما هستسلم", why: "كلمة never بتيجي بين will والفعل." }];
+
+export const order: LessonStep = {
+  key: "order", shape, schema: listSchema(`Optional, "why" required in each: ${example(shape)}`),
+  guide: `- order (optional, 1–6): [{"en": "English sentence, 3–14 words", "ar": "its Egyptian Arabic translation", "why": "why the words go in this order (REQUIRED)"}]. The learner sees the Arabic and rebuilds the English (split on spaces). A bare string is rejected.`,
+  check(value, report) {
+    if (report.list("order", value, { min: 1, max: 6, optional: true })) value.forEach((o, i) => {
+      const p = `order[${i}]`;
+      if (typeof o === "string") { report.add(`${p}: must be {"en": "English sentence", "ar": "its Arabic translation"} — a bare string has no Arabic`); return; }
+      if (!report.object(p, o, ["en", "ar", "why"])) return;
+      report.why(`${p}.why`, o.why);
+      report.sentence(`${p}.en`, o.en, 120);
+      const n = typeof o.en === "string" ? o.en.split(" ").length : 3;
+      if (n < 3 || n > 14) report.add(`${p}.en: needs 3 to 14 words (has ${n})`);
+      report.arabic(`${p}.ar`, o.ar, 200, "must be the Arabic (Egyptian) translation of en");
+    });
+  },
+};

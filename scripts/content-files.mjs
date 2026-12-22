@@ -5,7 +5,7 @@
 // The admin key is read from ../../.secrets/mcp-admin-key.txt (first long token in it) and never printed.
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { validateLesson, validateGrammar, sizeError } from "../functions/_lib/content.js";
+import { validateLesson, validateGrammar, sizeError } from "../server/modules/authoring/index.ts";
 
 const [cmd, dir, target] = process.argv.slice(2);
 if (!cmd || !dir) { console.log("usage: content-files.mjs check|upload <folder> [dev|prod]"); process.exit(2); }

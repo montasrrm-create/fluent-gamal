@@ -1,15 +1,9 @@
 import { mergeState, type Mergeable } from "./merge";
 import { parseState } from "./state";
+import { mergeState as serverMerge, type ProgressState } from "../../../server/modules/progress/merge";
 
-// The ORIGINAL server merge. It is plain JS outside tsconfig (no types), so it is loaded by a dynamic import
-// with a typed wrapper instead of a static import that tsc would refuse.
-type MergeFn = (a: unknown, b: unknown) => unknown;
-const ORIGINAL = "../../../functions/_lib/merge.js";
-let original: MergeFn;
-beforeAll(async () => {
-  const mod = (await import(/* @vite-ignore */ ORIGINAL)) as { mergeState: MergeFn };
-  original = mod.mergeState;
-});
+// The server's merge. It is only called with two saved copies, so a missing side here means "the other side as it is".
+const original = (a: unknown, b: unknown): unknown => a && b ? serverMerge(a as ProgressState, b as ProgressState) : a ?? b;
 
 const clone = <T>(x: T): T => structuredClone(x);
 
@@ -55,7 +49,7 @@ const fixtures: [string, Mergeable | null | undefined, Mergeable | null | undefi
   ["xp zero / goal zero", { xp: 0, goal: 0 }, { goal: 0 }],
 ];
 
-describe("mergeState matches functions/_lib/merge.js", () => {
+describe("mergeState matches server/modules/progress/merge.ts", () => {
   for (const [name, a, b] of fixtures) {
     test.each([["a,b", a, b], ["b,a", b, a]])(`${name} (%s)`, (_order, x, y) => {
       const want = original(clone(x), clone(y));

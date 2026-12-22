@@ -2,7 +2,7 @@
 // Usage: node scripts/check-lessons.mjs [track ...]   e.g. node scripts/check-lessons.mjs hp ps
 // Built-in quirks are mapped first: id gets "-p" form, lvl from `level`, string order items are skipped.
 import { loadBuiltins } from "./gen-builtin-ids.mjs";
-import { validateLesson } from "../functions/_lib/content.js";
+import { validateLesson } from "../server/modules/authoring/index.ts";
 
 const only = process.argv.slice(2);
 const { LESSONS } = loadBuiltins();

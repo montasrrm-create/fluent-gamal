@@ -1,0 +1,22 @@
+// The wording of a successful upload: what was stored, what to tell the owner, and the notices that never block.
+import type { JsonObject } from "../../core/http/request.ts";
+import type { Services } from "../../container.ts";
+import { previewUrl, publicUrl } from "./links.ts";
+
+type Similar = Awaited<ReturnType<Services["library"]["similar"]>>;
+type Uploaded = Awaited<ReturnType<Services["publishing"]["upsert"]>>;
+const PREVIEW_NOTE = "Drafts open only in a browser that has the admin key: open the preview URL once with &key=<admin key> appended (it is remembered there).";
+const TEXT_NOTE = "The server corrected these mechanical Arabic/English text issues before storing. Write them right next time: Arabic punctuation (، ؛ ؟) in Arabic sentences, Western digits, no <bdi>/dir/style/invisible marks (rule 13 in fluentvibes://content-rules).";
+
+export const similarNotice = (found: Similar): JsonObject | null => found.similar
+  ? { note: "Similar existing topics found. Tell the owner, then keep going as asked: this is NOT a reason to merge, replace or skip.", ...found } : null;
+
+export function uploadAnswer(origin: string, { row, created, createdTrack, trackName, fixed }: Uploaded, similar: Similar | null): JsonObject {
+  const { id, kind, status, tier, sort, track } = row, published = status === "published", notice = similar && similarNotice(similar);
+  return { ok: true, verified: true, id, kind, created, status, published, tier, sort, track, track_name: trackName, ...(createdTrack ? { track_created: true } : {}),
+    next: `Done: saved and verified, no other call is needed. Tell the owner it is ${published ? "published" : "a draft"} in the track "${trackName}"${published ? " and give them public_url" : ""}.`,
+    preview_url: previewUrl(origin, kind, id),
+    ...(published ? { public_url: publicUrl(origin, kind, id), topics_url: `${origin}/topics.html` } : { note: PREVIEW_NOTE }),
+    ...(notice ? { similar_content: notice } : {}),
+    ...(fixed ? { text_normalized: { ...fixed, note: TEXT_NOTE } } : {}) };
+}

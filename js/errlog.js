@@ -3,7 +3,7 @@
 // failure the code reports itself with logErr(code, msg) (mic, AI correction, voice, lessons, sign-in, sync…).
 // Events wait in localStorage (so offline errors are not lost) and go to POST /api/log in small batches, with the
 // sign-in token when there is one. Same problem on the same page view is folded into one event (n = repeats).
-// Never logs what the learner typed or said. Server side, storage and reading: functions/_lib/errlog.js.
+// Never logs what the learner typed or said. Server side, storage and reading: server/modules/errorlog.
 (function(){
   const Q_KEY = "fv-errq", DEV_KEY = "fv-dev", MAX_VIEW = 25, MAX_Q = 60;
   const VER = ((document.currentScript && document.currentScript.src.match(/[?&]v=([^&]+)/)) || [])[1] || "";

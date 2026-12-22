@@ -13,7 +13,7 @@ let S_DIRTY = false;   // js/cloud.js syncs to the account (batched) when the us
 // S.cel     = {milestoneKey: date} celebrations already earned (the not-yet-shown queue is device-local: fluent_celq)
 
 /** Merge two progress objects (local guest progress + account copy) without losing anything. Pure function.
- *  Keep in sync with functions/_lib/merge.js (the server applies the same merge on every save). */
+ *  Keep in sync with server/modules/progress/merge.ts (the server applies the same merge on every save). */
 function mergeState(a, b){
   if (!b) return a; if (!a) return b;
   const m = Object.assign({}, b, {goal: a.goal || b.goal, sound: a.sound !== undefined ? a.sound : b.sound, speed: a.speed || b.speed});
@@ -699,7 +699,7 @@ function ttsQuotaMark(){ const d = new Date(); d.setUTCHours(24, 0, 0, 0); try {
 let TTS_END = null;                     // onend of what is playing now: also called when it gets interrupted (like speechSynthesis did)
 const TTS_PRE = []; let TTS_PRE_N = 0;
 
-// same cleanup as functions/_lib/tts.js normalizeText, plus dropping anything the server would refuse (emoji, Arabic)
+// same cleanup as server/modules/speech normalizeText, plus dropping anything the server would refuse (emoji, Arabic)
 function ttsClean(t){
   return String(t ?? "").replace(/[\[\]]|\|[^\]]*/g,"").replace(/[‘’ʼ`´]/g,"'").replace(/[“”«»]/g,'"')
     .replace(/[–—]/g," - ").replace(/…/g,"...").replace(/[^A-Za-z0-9À-ÿ .,!?;:'"()&%$#+=\/\-]/g," ").replace(/\s+/g," ").trim();

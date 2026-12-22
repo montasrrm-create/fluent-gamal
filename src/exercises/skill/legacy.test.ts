@@ -24,13 +24,14 @@ test("every old lesson with a skill converts to valid data", () => {
   expect(bad).toEqual([]);
 });
 
-test("hp-03 converts to the fixture (ex becomes examples)", () => {
-  const hp03 = withSkill.find(l => l.id === "hp-03")!;
-  expect(fromLegacy(hp03)).toEqual(fixture);
+test("hp-01 converts to the fixture", () => {
+  const hp01 = withSkill.find(l => l.id === "hp-01")!;
+  expect(fromLegacy(hp01)).toEqual(fixture);
 });
 
-test("a lesson without a note gives undefined; empty examples are left out", () => {
+test("a lesson without a skill gives undefined; malformed terms are dropped", () => {
   expect(fromLegacy({ id: "x" })).toBeUndefined();
-  expect(fromLegacy({ note: { title: "T" } })).toBeUndefined();
-  expect(fromLegacy({ note: { title: " عنوان ", html: "<p>شرح</p>", ex: ["", 3] } })).toEqual({ title: "عنوان", html: "<p>شرح</p>" });
+  expect(fromLegacy({ skill: { title: "T" } })).toBeUndefined();
+  expect(fromLegacy({ skill: { name: " مهارة ", title: "عنوان", html: "<p>شرح</p>", terms: [["a"], 3, ["deal", " صفقة "]] } }))
+    .toEqual({ name: "مهارة", title: "عنوان", html: "<p>شرح</p>", terms: [["deal", "صفقة"]] });
 });

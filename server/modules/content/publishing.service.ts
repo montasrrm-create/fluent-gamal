@@ -1,0 +1,58 @@
+// Creating and replacing content. Everything is validated first; the answer is always read back from the database.
+import type { JsonObject } from "../../core/http/request.ts";
+import { refuseAll } from "../../core/refusal.ts";
+import { GRAMMAR_ID, metaOf, normalizeContent, sizeError, type FixSummary, type Kind } from "../authoring/index.ts";
+import type { Track, TrackInput, TracksService } from "../tracks/index.ts";
+import type { ContentRepository, ContentRow, NewContent, Tier } from "./content.repository.ts";
+import { optionErrors, takeNewTrack, validate, type UploadOptions } from "./upload.ts";
+
+export interface Uploaded { row: ContentRow; created: boolean; createdTrack: Track | null; trackName: string | null; fixed: FixSummary | null }
+const HINT = { hint: "Fix every error above and send the full object again. See get_authoring_guide." };
+
+/** new items: published, Pro, last in their track; existing items keep what they have */
+function toRow(kind: Kind, obj: JsonObject, existing: ContentRow | null, { publish, tier, sort }: UploadOptions): Omit<NewContent, "sort"> & { sort?: number } {
+  const status = publish === undefined ? existing?.status ?? "published" : publish ? "published" : "draft";
+  return { id: obj.id as string, ...metaOf(kind, obj), status, tier: tier as Tier | undefined ?? existing?.tier ?? "pro",
+    sort: sort as number | undefined ?? existing?.sort, data: JSON.stringify(obj) };
+}
+
+export const publishingService = (repo: ContentRepository, tracks: TracksService) => {
+  /** what the validator cannot know: is the linked drill there, is the id free, does the track stay the same */
+  async function storedProblems(kind: Kind, obj: JsonObject, existing: ContentRow | null): Promise<void> {
+    if (existing && existing.kind !== kind) throw refuseAll([`id: "${existing.id}" is already used by a ${existing.kind}`]);
+    const { track } = metaOf(kind, obj);
+    if (existing && existing.track !== track)
+      throw refuseAll([`track: "${existing.id}" is stored in track "${existing.track}"; an upload never changes the track of existing content. Use move_content if the owner asked for it.`]);
+  }
+  async function drillError(kind: Kind, obj: JsonObject): Promise<string | null> {
+    if (kind !== "lesson" || typeof obj.drill !== "string" || !GRAMMAR_ID.test(obj.drill)) return null;
+    return (await repo.get(obj.drill))?.kind === "grammar" ? null : `drill: no uploaded grammar unit "${obj.drill}" — upload it first or use a built-in id`;
+  }
+  async function check(kind: Kind, uploaded: unknown, options: UploadOptions): Promise<{ obj: JsonObject; newTrack: TrackInput | null; book: Awaited<ReturnType<TracksService["book"]>> }> {
+    const book = await tracks.book(), { obj, newTrack, errors: trackErrors } = takeNewTrack(kind, uploaded, book, tracks);
+    const checked = validate(kind, obj, newTrack && !trackErrors.length ? [...book.ids, newTrack.id] : book.ids);
+    const size = checked.ok ? sizeError(obj) : null;
+    const errors = [...checked.errors, ...trackErrors, ...(size ? [size] : []), ...optionErrors(options)];
+    const drill = errors.length ? null : await drillError(kind, obj as JsonObject);
+    if (drill) errors.push(drill);
+    if (errors.length) throw refuseAll(errors, HINT);
+    return { obj: obj as JsonObject, newTrack, book };
+  }
+  return {
+    /** new items are published unless publish:false; existing items keep their status, tier and order unless told otherwise */
+    async upsert(kind: Kind, input: unknown, options: UploadOptions): Promise<Uploaded> {
+      const clean = normalizeContent(input), { obj, newTrack, book } = await check(kind, clean.data, options);
+      const existing = await repo.get(obj.id as string);
+      await storedProblems(kind, obj, existing);
+      const createdTrack = newTrack ? await tracks.insert(newTrack, book) : null;      // everything else is valid: only now create the track
+      if (newTrack && !createdTrack) throw refuseAll(["verification failed: the new track was not stored; nothing was uploaded"], { verified: false });
+      const draft = toRow(kind, obj, existing, options), row = { ...draft, sort: draft.sort ?? await repo.nextSort(kind, draft.track) };
+      await repo.save(row);
+      const back = await repo.get(row.id);
+      if (back?.status !== row.status || back.track !== row.track || back.tier !== row.tier)
+        throw refuseAll([`verification failed: the stored item does not match (stored: ${back ? `${back.track}/${back.status}/${back.tier}` : "nothing"}). Do not tell the owner it was published.`], { verified: false });
+      return { row: back, created: !existing, createdTrack, trackName: createdTrack?.name ?? book.nameOf(back.track), fixed: clean.summary };
+    },
+  };
+};
+export type PublishingService = ReturnType<typeof publishingService>;

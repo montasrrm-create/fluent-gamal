@@ -1,4 +1,4 @@
--- 0005: error log (browser + server failures). See functions/_lib/errlog.js; the code creates this table by itself on first use.
+-- 0005: error log (browser + server failures). See server/modules/errorlog; the code creates this table by itself on first use.
 -- Read it over MCP: error_report (groups, most frequent first) and error_events (raw events).
 CREATE TABLE IF NOT EXISTS errors (
   id     INTEGER PRIMARY KEY AUTOINCREMENT,

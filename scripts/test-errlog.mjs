@@ -1,4 +1,4 @@
-// Tests for the error log: server storage + grouping (functions/_lib/errlog.js), the /api and /mcp middleware,
+// Tests for the error log: server storage + grouping (server/modules/errorlog), the /api and /mcp middleware,
 // POST /api/log, the MCP tools error_report / error_events, and the browser logger (js/errlog.js) in a fake page.
 // In-memory SQLite (node:sqlite) wrapped as D1; no network.   node scripts/test-errlog.mjs
 import { DatabaseSync } from "node:sqlite";
@@ -6,9 +6,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { logEvents, withErrorLog, errorReport, errorEvents, fingerprint, cleanPage } from "../functions/_lib/errlog.js";
-import { onRequestPost as logApi } from "../functions/api/log.js";
-import { onRequest as mcp } from "../functions/_lib/mcp.js";
+import { cleanPage, errorEvents, errorReport, fingerprint, logApi, logEvents, mcp, withErrorLog } from "./lib/server.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 let n = 0, failed = 0;

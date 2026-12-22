@@ -1,0 +1,32 @@
+import { normalizeContent } from "../../authoring/index.ts";
+import { authoringGuide } from "../../authoring/index.ts";
+import type { ContentFilter } from "../../content/index.ts";
+import { previewUrl } from "../links.ts";
+import { ID, READ_ONLY, STR, type Tool } from "../tool.ts";
+
+export const readingTools: Tool[] = [
+  { name: "get_authoring_guide", title: "Authoring guide (call first)",
+    description: "CALL THIS FIRST. Returns the full schema and rules for lessons and grammar units (tests/exams are grammar units with mixed items), the house style (Egyptian Arabic explanations, original stories, A2-B1, no emoji, allowed HTML) and one complete real example of each.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false }, annotations: READ_ONLY,
+    run: async ({ services, origin }) => authoringGuide(origin, (await services.tracks.book()).created.map(({ id, name, desc }) => ({ id, name, desc }))) },
+  { name: "list_tracks", title: "List tracks",
+    description: "All tracks (themes): the built-in ones and the ones created with create_track, each with its built-in lessons/grammar units and the uploaded ones (titles + status), so you do not repeat a topic. Call before creating anything.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false }, annotations: READ_ONLY,
+    run: ({ services }) => services.library.overview() },
+  { name: "list_content", title: "List uploaded content",
+    description: "Uploaded (AI-authored) lessons and grammar units with status (draft/published), tier (free/pro) and order. Filters are optional.",
+    inputSchema: { type: "object", additionalProperties: false, properties: {
+      kind: { type: "string", enum: ["lesson", "grammar"] }, track: STR("Track id, e.g. hp"), status: { type: "string", enum: ["draft", "published"] } } },
+    annotations: READ_ONLY,
+    run: async ({ services }, { kind, track, status }) => {
+      const items = await services.curation.list({ kind, track, status } as ContentFilter);
+      return { count: items.length, items };
+    } },
+  { name: "get_content", title: "Get one uploaded item",
+    description: "Full stored object of an uploaded lesson or grammar unit (drafts included), e.g. to edit it and upload again.",
+    inputSchema: { type: "object", properties: { id: ID }, required: ["id"], additionalProperties: false }, annotations: READ_ONLY,
+    run: async ({ services, origin }, a) => {
+      const row = await services.curation.get(String(a.id));
+      return { ...row, data: normalizeContent(JSON.parse(row.data) as unknown).data, preview_url: previewUrl(origin, row.kind, row.id) };
+    } },
+];

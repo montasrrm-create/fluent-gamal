@@ -4,11 +4,11 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "node_modules", "js", "css", "data", "functions", "scripts", "sw.js", "**/*.gen.ts", "tools/templates", "test-results", "playwright-report"] },
+  { ignores: ["dist", "node_modules", "js", "css", "data", "functions", "scripts", ".parity", "sw.js", "**/*.gen.ts", "tools/templates", "tools/bidi-kit", "test-results", "playwright-report"] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
-    files: ["src/**/*.{ts,tsx}", "tools/**/*.{ts,mjs}", "tests/**/*.ts"],
+    files: ["src/**/*.{ts,tsx}", "server/**/*.ts", "tools/**/*.{ts,mjs}", "tests/**/*.ts"],
     rules: {
       "max-lines": ["error", { max: 200, skipBlankLines: true, skipComments: true }],
       "max-lines-per-function": ["error", { max: 60, skipBlankLines: true, skipComments: true }],
@@ -22,6 +22,14 @@ export default tseslint.config(
       "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/consistent-type-imports": "error",
     },
+  },
+  {
+    // `run: _run` drops a field on purpose
+    rules: { "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }] },
+  },
+  {
+    files: ["server/**/*.ts"],
+    languageOptions: { globals: { Response: "readonly", Request: "readonly", URL: "readonly", console: "readonly", crypto: "readonly", fetch: "readonly", TextEncoder: "readonly", TextDecoder: "readonly" } },
   },
   {
     files: ["tools/**/*.mjs", "*.cjs", "*.config.{js,ts}"],

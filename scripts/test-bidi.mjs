@@ -4,9 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { bidiLint, bidiFix } from "../functions/_lib/bidi-lint.js";
-import { validateGrammar } from "../functions/_lib/content.js";
-import { EXAMPLE_GRAMMAR } from "../functions/_lib/builtin-ids.js";
+import { bidiFix, bidiLint, EXAMPLE_GRAMMAR, validateGrammar } from "./lib/server.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const src = fs.readFileSync(root + "js/common.js", "utf8").replace(/\r\n/g, "\n");

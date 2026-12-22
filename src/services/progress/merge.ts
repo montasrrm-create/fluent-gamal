@@ -1,4 +1,4 @@
-// TypeScript port of mergeState() from functions/_lib/merge.js (and js/common.js). It must stay IDENTICAL:
+// TypeScript port of mergeState() from server/modules/progress/merge.ts (and js/common.js). It must stay IDENTICAL:
 // the server runs the original on every save, and merge.test.ts compares both on many fixtures.
 // Guest progress merged into an account, or two devices saving the same account, never lose anything:
 // union of finished lessons, max XP, newest SRS answer, mistakes / profile / resume point by last edit.

@@ -1,10 +1,8 @@
-// Tests for the shared permanent store (functions/_lib/store.js) and how /api/tts and /api/check use it:
+// Tests for the shared permanent store (server/modules/generated) and how /api/tts and /api/check use it:
 // the first user's request pays the AI, every later user (any data center, empty edge cache) gets the saved copy.
 // Run: node scripts/test-store.mjs   (Node 20+, no deps)
 import assert from "node:assert/strict";
-import { storeGet, storePut, storeGetJson, storePutJson } from "../functions/_lib/store.js";
-import { handleTts } from "../functions/_lib/tts.js";
-import { handleCheck } from "../functions/_lib/check.js";
+import { handleCheck, handleTts, storeGet, storeGetJson, storePut, storePutJson } from "./lib/server.mjs";
 
 let passed = 0;
 const test = async (name, fn) => { try { await fn(); passed++; console.log("ok  ", name); } catch (e) { console.error("FAIL", name, "\n", e); process.exitCode = 1; } };
@@ -74,9 +72,9 @@ const T = { mode: "translate", ar: "أنا طالب خمسين ألف دولار
 await test("check: one AI call for everyone; same answer in other case/punctuation shares it", async () => {
   const DB = fakeD1(); const calls = [];
   const AI = { async run() { calls.push(1); return { response: '{"status":"close","fixed":"I want fifty thousand dollars.","note":"dollars جمع.","wrong":"dollar","right":"dollars"}' }; } };
-  const j1 = await (await go(handleCheck, chkReq(T), { AI, DB }, fakeCache())).json();
+  const j1 = await (await go(handleCheck, chkReq(T), { AI, DB, AI_FEATURES: "on" }, fakeCache())).json();
   assert.equal(j1.src, "ai"); assert.equal(DB.rows, 1);
-  const j2 = await (await go(handleCheck, chkReq({ ...T, answer: "i want 50 thousand dollar." }), { AI, DB }, fakeCache())).json();
+  const j2 = await (await go(handleCheck, chkReq({ ...T, answer: "i want 50 thousand dollar." }), { AI, DB, AI_FEATURES: "on" }, fakeCache())).json();
   assert.equal(j2.src, "db"); assert.equal(j2.status, "close"); assert.equal(j2.right, "dollars"); assert.equal(calls.length, 1);
 });
 

@@ -1,6 +1,6 @@
-// Tests for /api/check (functions/_lib/check.js) with a fake env.AI and cache. Run: node scripts/test-check.mjs
+// Tests for /api/check (server/modules/feedback) with a fake env.AI and cache. Run: node scripts/test-check.mjs
 import assert from "node:assert/strict";
-import { handleCheck, validate, parseReply, loose, messages, MODELS } from "../functions/_lib/check.js";
+import { handleCheck, loose, messages, MODELS, parseReply, validateAnswer as validate } from "./lib/server.mjs";
 
 let passed = 0;
 const test = async (name, fn) => { try { await fn(); passed++; console.log("ok  ", name); } catch (e) { console.error("FAIL", name, "\n", e); process.exitCode = 1; } };

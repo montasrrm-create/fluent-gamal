@@ -1,10 +1,10 @@
-// Tests for /api/tts (functions/_lib/tts.js) with a fake env.AI / cache / R2, plus the client text helpers in js/common.js.
+// Tests for /api/tts (server/modules/speech) with a fake env.AI / cache / R2, plus the client text helpers in js/common.js.
 // Run: node scripts/test-tts.mjs   (Node 20+, no deps, no Cloudflare account)
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { handleTts, validate, normalizeText, cacheKey, TTS_VERSION, TTS_VOICE, MAX_CHARS } from "../functions/_lib/tts.js";
+import { cacheKey, handleTts, MAX_CHARS, normalizeText, TTS_VERSION, TTS_VOICE, validateText as validate } from "./lib/server.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 let passed = 0;

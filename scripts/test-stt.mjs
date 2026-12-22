@@ -1,6 +1,6 @@
-// Tests for /api/stt (functions/_lib/stt.js) with a fake Workers AI binding. Run: node scripts/test-stt.mjs
+// Tests for /api/stt (server/modules/speech) with a fake Workers AI binding. Run: node scripts/test-stt.mjs
 import assert from "node:assert/strict";
-import { handleStt, cleanText, STT_MODELS, MAX_BYTES } from "../functions/_lib/stt.js";
+import { cleanText, handleStt, MAX_BYTES, STT_MODELS } from "./lib/server.mjs";
 let passed = 0;
 const test = async (name, fn) => { try { await fn(); passed++; console.log("ok  ", name); } catch (e) { console.error("FAIL", name, "\n", e.message); process.exitCode = 1; } };
 const req = (body, type = "audio/webm") => new Request("https://x/api/stt", { method: "POST", headers: { "content-type": type }, body });
@@ -45,7 +45,7 @@ console.log(`\n${passed} passed${process.exitCode ? ", SOME FAILED" : ""}`);
 
 // AI switched off (Gamal 2026-12-10): the server answers ai_off and never calls the model
 {
-  const { handleStt: h } = await import("../functions/_lib/stt.js");
+  const h = handleStt;
   let called = 0;
   const res = await h(new Request("https://x/api/stt", { method: "POST", headers: { "content-type": "audio/webm" }, body: new Uint8Array(2000) }), { AI: { run(){ called++; } } });
   if (res.status !== 503 || (await res.json()).error !== "ai_off" || called) { console.log("FAIL ai_off gate"); process.exitCode = 1; } else console.log("ok   AI off: /api/stt answers ai_off without calling the model");

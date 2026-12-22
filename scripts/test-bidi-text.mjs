@@ -1,5 +1,5 @@
-// Server-side text hygiene (functions/_lib/bidi-text.js): every rule, idempotence, and "never damages correct text".
-import { normalizeText, normalizeContent, BIDI_VER } from "../functions/_lib/bidi-text.js";
+// Server-side text hygiene (server/modules/authoring/text): every rule, idempotence, and "never damages correct text".
+import { BIDI_VER, normalizeBidi as normalizeText, normalizeContent } from "./lib/server.mjs";
 let pass = 0, fail = 0;
 const eq = (name, got, want) => { if (got === want) pass++; else { fail++; console.log(`FAIL ${name}\n  got:  ${JSON.stringify(got)}\n  want: ${JSON.stringify(want)}`); } };
 const n = s => normalizeText(s).text;

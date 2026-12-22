@@ -5,11 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { onRequest as mcp } from "../functions/_lib/mcp.js";
-import { contentRoute } from "../functions/_lib/content-api.js";
-import { contentRoute as _cr, subscriptionRoute } from "../functions/_lib/content-api.js";
-import { onRequest as api } from "../functions/api/[[path]].js";
-import { validateLesson, validateGrammar, exampleLesson, exampleGrammar } from "../functions/_lib/content.js";
+import { api, contentRoute, exampleGrammar, exampleLesson, ICON_NAMES, mcp, subscriptionRoute, TRACK_ICONS, validateGrammar, validateLesson } from "./lib/server.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -419,7 +415,6 @@ ok((await tool("get_authoring_guide", {})).text.includes("NO create_track in you
 
 console.log("friendly to weak models");
 {
-  const { ICON_NAMES, TRACK_ICONS } = await import("../functions/_lib/friendly.js");
   const real = new Function(readFileSync(root + "js/icons.js", "utf8") + ";return Object.keys(ICONS)")();
   ok(JSON.stringify([...real].sort()) === JSON.stringify([...ICON_NAMES].sort()) && TRACK_ICONS.every(i => real.includes(i)), "icon names offered to the AI exist in the app");
 }

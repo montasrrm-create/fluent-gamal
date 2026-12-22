@@ -1,0 +1,71 @@
+// Collects "path: problem" lines the uploading AI can fix from. Every step checks its data through these.
+import { isObject, type JsonObject } from "../../core/http/request.ts";
+import { ARABIC, EMOJI, plainProblems, richProblems, RICH_MARKERS, wallOfText } from "./textRules.ts";
+
+export { ARABIC } from "./textRules.ts";
+interface Size { min?: number; max?: number; optional?: boolean }
+
+export class Report {
+  readonly errors: string[] = [];
+  /** explanations and layout are required for new uploads; items stored before that rule may lack them */
+  readonly strict: boolean;
+  constructor(strict = true) { this.strict = strict; }
+  add(message: string): void { this.errors.push(message); }
+
+  /** plain text: shown as is, so HTML would show literally and emoji are stripped */
+  plain(path: string, v: unknown, { min = 1, max = 300, optional = false }: Size = {}): v is string {
+    if (v === undefined && optional) return false;
+    if (typeof v !== "string") { this.add(`${path}: must be a string`); return false; }
+    if (v.trim().length < min) { this.add(`${path}: must not be empty${min > 1 ? ` (at least ${min} characters)` : ""}`); return false; }
+    for (const problem of plainProblems(v, max)) this.add(`${path}: ${problem}`);
+    return true;
+  }
+  /** rich HTML: a small whitelist of tags, only class="en" / "formula" */
+  rich(path: string, v: unknown, { max = 1500, optional = false }: Size = {}): v is string {
+    if (v === undefined && optional) return false;
+    if (typeof v !== "string" || !v.trim()) { this.add(`${path}: must be a non-empty string`); return false; }
+    if (v.length > max) this.add(`${path}: too long (${v.length} > ${max} characters)`);
+    if (EMOJI.test(v.replace(RICH_MARKERS, ""))) this.add(`${path}: no emoji allowed (only the markers ❌ ✅ ⚠️ 💡, which become icons)`);
+    for (const problem of richProblems(v)) this.add(`${path}: ${problem}`);
+    return true;
+  }
+  /** rich HTML that explains something long: also laid out, never a wall of sentences */
+  explanation(path: string, v: unknown, max: number): void {
+    if (this.rich(path, v, { max })) this.layout(path, v);
+  }
+  private layout(path: string, v: string): void {
+    if (this.strict) for (const w of wallOfText(v)) this.add(`${path}: ${w.sentences} sentences run on in one paragraph (near "${w.near}…"). Lay it out: one idea per <p>, points as <ul><li>, the formula in <div class="formula">`);
+  }
+  /** the explanation shown after EVERY answer, right or wrong */
+  why(path: string, v: unknown): void {
+    if (v === undefined || v === null || v === "") {
+      if (this.strict) this.add(`${path}: missing explanation. Every question needs one: in Egyptian Arabic, why this answer is right (the rule or the clue in the sentence) and why the tempting wrong choice fails`);
+      return;
+    }
+    if (!this.rich(path, v, { max: 800 }) || !this.strict) return;
+    const text = v.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    if (text.length < 20 || !ARABIC.test(text)) this.add(`${path}: too thin to teach anything (${text.length} characters). Write the reason in Arabic: the rule or the clue in the sentence, not just "صح" or the translation`);
+    this.layout(path, v);
+  }
+  list(path: string, v: unknown, { min = 1, max = 50, optional = false }: Size = {}): v is unknown[] {
+    if (v === undefined && optional) return false;
+    if (!Array.isArray(v)) { this.add(`${path}: must be an array`); return false; }
+    if (v.length < min) this.add(`${path}: needs at least ${min} entries (has ${v.length})`);
+    if (v.length > max) this.add(`${path}: at most ${max} entries (has ${v.length})`);
+    return true;
+  }
+  object(path: string, v: unknown, allowed: string[]): v is JsonObject {
+    if (!isObject(v)) { this.add(`${path}: must be an object`); return false; }
+    for (const k of Object.keys(v)) if (!allowed.includes(k)) this.add(`${path}: unknown field "${k}" (allowed: ${allowed.join(", ")})`);
+    return true;
+  }
+  integer(path: string, v: unknown, low: number, high: number): void {
+    if (!Number.isInteger(v) || (v as number) < low || (v as number) > high) this.add(`${path}: must be an integer from ${low} to ${high}`);
+  }
+  sentence(path: string, v: unknown, max = 200): void {
+    if (this.plain(path, v, { max }) && /\s{2,}/.test(v)) this.add(`${path}: use single spaces between words`);
+  }
+  arabic(path: string, v: unknown, max: number, message: string): void {
+    if (this.plain(path, v, { min: 3, max }) && !ARABIC.test(v)) this.add(`${path}: ${message}`);
+  }
+}

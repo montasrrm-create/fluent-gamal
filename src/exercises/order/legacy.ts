@@ -1,4 +1,4 @@
-// Old lesson (data/*.js, functions/_lib/content.js) → this step's data. Pure.
+// Old lesson (data/*.js, server/modules/authoring) → this step's data. Pure.
 // Old `order` items were {en, ar}; older built-ins used ["en", "ar"] or a bare string (no Arabic: dropped).
 import type { OrderData } from "./kind";
 

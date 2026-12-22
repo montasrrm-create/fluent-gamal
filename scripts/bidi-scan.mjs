@@ -1,9 +1,9 @@
 // Scans every string of the built-in data (data/*.js) and of uploaded-content JSON folders for the
-// mixed Arabic/English writing rules in functions/_lib/bidi-lint.js.
+// mixed Arabic/English writing rules in server/modules/authoring/text/lint.ts.
 //   node scripts/bidi-scan.mjs [../content-sl ../content-st ../content-mk]
 import { readFileSync, readdirSync } from "node:fs";
 import { loadBuiltins } from "./gen-builtin-ids.mjs";
-import { bidiLint } from "../functions/_lib/bidi-lint.js";
+import { bidiLint } from "../server/modules/authoring/index.ts";
 
 const out = [];
 const walk = (v, path, id) => {
