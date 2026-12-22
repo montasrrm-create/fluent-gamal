@@ -353,6 +353,7 @@ Read the rules in resource fluentvibes://content-rules (or prompt content_manage
   it REJECTS English-word + الـ + English-word, which no machine can reorder; the app isolates English runs itself, so NEVER add <bdi>, dir= or
   invisible direction marks; stored content is normalized again whenever it is served): an Arabic sentence takes Arabic punctuation ، ؛ ؟ (an English sentence or quote keeps its own);
   keep a multi-word English term whole in English order ("عن الـSystem Architecture", never "عن Architecture الـSystem");
+  do not end an Arabic clause on an English word followed by . or : (reword so an Arabic word comes last: "الحرف up معناه لفوق.", not "up: لفوق");
   put an Arabic word between two separate English names; digits are 0-9 (no ٠-٩).
 
 ## Tracks (themes)
