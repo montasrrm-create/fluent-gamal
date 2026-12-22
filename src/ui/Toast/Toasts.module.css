@@ -1,0 +1,35 @@
+.host {
+  position: fixed;
+  z-index: 40;
+  inset-inline: 0;
+  inset-block-end: calc(var(--nav) + var(--space-4));
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r);
+  background: var(--surface-3);
+  box-shadow: var(--shadow);
+}
+
+.ok {
+  color: var(--success);
+}
+
+.bad {
+  color: var(--danger);
+}
+
+.points {
+  color: var(--reward);
+}

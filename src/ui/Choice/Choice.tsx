@@ -13,6 +13,7 @@ export function Choice({ state, onPick, children, lang = "en" }: Props) {
     <button
       data-src={__FILE__}
       type="button"
+      data-state={state}
       class={`${css.choice} ${css[state] ?? ""}`}
       lang={lang}
       dir={lang === "en" ? "ltr" : "rtl"}

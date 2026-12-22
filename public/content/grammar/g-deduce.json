@@ -1,0 +1,136 @@
+{
+ "id": "g-deduce",
+ "track": "ps",
+ "lvl": "B1",
+ "title": "المحقق: أكيد / يمكن / مستحيل",
+ "titleEn": "must / might / can't (right now)",
+ "hook": "إنت محقق. بتبص على شخص وتستنتج من غير ما يتكلم: «<b>أكيد تعبان</b>»، «<b>يمكن متضايق</b>»، «<b>مستحيل يكون جعان</b>».",
+ "rule": "<div class=\"formula\"><i>must be</i> = أكيد<br><i>might / may / could be</i> = يمكن<br><i>can't be</i> = مستحيل</div>\n<p>بنستخدمهم لما نستنتج حاجة عن <b>دلوقتي</b> من دليل قدامنا.</p>\n<p><b>اختار حسب قوة الدليل:</b></p>\n<ul><li>دليل قوي بيأكد: He's been yawning all day. He must be tired.</li><li>مش متأكد: She isn't replying. She might be busy.</li><li>دليل بينفي: He just ate. He can't be hungry.</li></ul>\n<p><b>بعدهم إيه؟</b></p>\n<ul><li>الكلمة + be على أصلها: must be، مش must is ولا must being.</li><li>لو فعل شغال دلوقتي: must be texting.</li><li>من غير to: might be، مش might to be.</li></ul>\n<p>⚠️ عكس must في الاستنتاج هو can't. كلمة mustn't معناها «ممنوع»، ودي حاجة تانية خالص.</p>",
+ "examples": [
+  "He's yawning. He must be tired.",
+  "She isn't answering. She might be busy.",
+  "He just ate. He can't be hungry."
+ ],
+ "items": [
+  {
+   "sentence": "He's been yawning all day. He {must be} tired.",
+   "wrong": [
+    "can't be",
+    "mustn't be",
+    "must being"
+   ],
+   "ar": "بيتاوب طول اليوم. أكيد تعبان.",
+   "why": "التاوب طول اليوم دليل قوي على التعب، فبنقول must be. كلمة mustn't be معناها ممنوع يبقى تعبان."
+  },
+  {
+   "sentence": "He just ate a huge meal. He {can't be} hungry.",
+   "wrong": [
+    "mustn't be",
+    "must be",
+    "can't being"
+   ],
+   "ar": "لسه واكل وجبة كبيرة. مستحيل يكون جعان.",
+   "why": "لسه واكل وجبة كبيرة، والدليل بينفي الجوع، فبنقول can't be. ومانقولش mustn't في الاستنتاج."
+  },
+  {
+   "sentence": "She isn't replying. She {might be} busy.",
+   "wrong": [
+    "must to be",
+    "can't be",
+    "might being"
+   ],
+   "ar": "مش بترد. يمكن مشغولة.",
+   "why": "عدم الرد ممكن يكون ليه أسباب كتير، يعني احتمال، فبنقول might be من غير to."
+  },
+  {
+   "sentence": "They drive a Ferrari. They {must be} rich.",
+   "wrong": [
+    "can't be",
+    "might to be",
+    "must are"
+   ],
+   "ar": "سايقين فيراري. أكيد أغنيا.",
+   "why": "الفيراري دليل قوي على الغنى، فبنقول must be. بعد must بتيجي be على أصلها، مش are."
+  },
+  {
+   "sentence": "That {can't be} Sara — she's in London this week.",
+   "wrong": [
+    "mustn't be",
+    "must be",
+    "isn't must"
+   ],
+   "ar": "دي مستحيل تكون سارة، هي في لندن الأسبوع ده.",
+   "why": "هي في لندن، فمستحيل تكون اللي قدامنا: can't be. كلمة must be كانت هتقول أكيد هي."
+  },
+  {
+   "sentence": "He keeps checking his phone. He {could be} waiting for a call.",
+   "wrong": [
+    "can't be",
+    "must waiting",
+    "could waiting"
+   ],
+   "ar": "عمّال يبص في تليفونه. يمكن مستني مكالمة.",
+   "why": "إحنا بنخمّن سبب من أسباب كتير، فبنقول could be waiting. وماينفعش نشيل be."
+  },
+  {
+   "sentence": "You've been working for 12 hours. You {must be} exhausted!",
+   "wrong": [
+    "can't be",
+    "might to be",
+    "must been"
+   ],
+   "ar": "بقالك 12 ساعة شغال. أكيد مهدود!",
+   "why": "12 ساعة شغل دليل قوي على التعب، فبنقول must be."
+  },
+  {
+   "sentence": "Someone's knocking. It {might be} the delivery guy.",
+   "wrong": [
+    "must to be",
+    "can't to be",
+    "might is"
+   ],
+   "ar": "حد بيخبط. يمكن الدليفري.",
+   "why": "مش عارفين مين اللي بيخبط، والدليفري احتمال، فبنقول might be."
+  },
+  {
+   "sentence": "She speaks five languages. She {must be} very smart.",
+   "wrong": [
+    "can't be",
+    "mustn't",
+    "might being"
+   ],
+   "ar": "بتتكلم 5 لغات. أكيد ذكية جدًا.",
+   "why": "خمس لغات دليل قوي، فبنستنتج بـ must be. كلمة mustn't هنا معناها ممنوع وناقصها be."
+  },
+  {
+   "sentence": "This video has 2 views. It {can't be} viral.",
+   "wrong": [
+    "mustn't be",
+    "must be",
+    "can't been"
+   ],
+   "ar": "الفيديو ده عليه مشاهدتين. مستحيل يكون viral.",
+   "why": "مشاهدتين بس دليل إنه مش منتشر، فبنقول can't be."
+  },
+  {
+   "sentence": "He's smiling at his phone. He {must be} texting someone special.",
+   "wrong": [
+    "can't be",
+    "must texting",
+    "might texting"
+   ],
+   "ar": "بيبتسم لتليفونه. أكيد بيكلم حد مميز.",
+   "why": "الابتسامة دليل، والفعل شغال دلوقتي، فبنقول must be + texting. من غير be التركيب ناقص."
+  },
+  {
+   "sentence": "I'm not sure where Omar is. He {may be} at the gym.",
+   "wrong": [
+    "must is",
+    "can't be at",
+    "may being"
+   ],
+   "ar": "مش متأكد عمر فين. يمكن في الجيم.",
+   "why": "جملة I'm not sure معناها إنه احتمال، فبنقول may be. وخد بالك إنها كلمتين، لأن maybe كلمة واحدة معناها «يمكن»."
+  }
+ ]
+}

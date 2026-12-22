@@ -88,3 +88,7 @@
     animation: none;
   }
 }
+
+.link {
+  text-decoration: none;
+}

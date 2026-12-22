@@ -7,31 +7,38 @@
  "words": [
   [
    "must be",
-   "أكيد هو / أكيد"
+   "أكيد هو / أكيد",
+   "You must be tired."
   ],
   [
    "might be",
-   "ممكن يكون"
+   "ممكن يكون",
+   "He might be at home."
   ],
   [
    "can't be",
-   "مستحيل يكون"
+   "مستحيل يكون",
+   "That can't be right."
   ],
   [
    "clue",
-   "دليل / خيط"
+   "دليل / خيط",
+   "The detective found a clue."
   ],
   [
    "body language",
-   "لغة الجسد"
+   "لغة الجسد",
+   "His body language says he's nervous."
   ],
   [
    "avoid eye contact",
-   "يتجنب يبص في العين"
+   "يتجنب يبص في العين",
+   "Liars often avoid eye contact."
   ],
   [
    "nervous",
-   "متوتر"
+   "متوتر",
+   "I'm nervous before exams."
   ]
  ],
  "steps": [
@@ -89,6 +96,32 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "قراءة الناس من غير ظلم",
+    "title": "لاحظ، خمّن، اتأكد: اقرا لغة الجسد من غير ما تتسرع",
+    "html": "<p>لغة الجسد (<span class=\"en\">body language</span>) مفيدة، بس خطيرة لو صدقتها على طول. المحلل الشاطر بيمشي 3 خطوات:</p>\n<ol><li><b>لاحظ</b> (<span class=\"en\">observe</span>): عرق، بيلمس وشه، مش بيبص في العين. دي ملاحظات، مش أحكام.</li>\n<li><b>خمّن كذا احتمال</b>: متوتر؟ مخبي حاجة؟ محتاج الشغل جدًا؟ هنا تقول <span class=\"en\">might be</span> مش <span class=\"en\">must be</span>.</li>\n<li><b>اتأكد</b>: اسأل سؤال كمان، ودوّر على أدلة أكتر قبل ما تقول <span class=\"en\">must</span> أو <span class=\"en\">can't</span>. ده بالظبط اللي Youssef عمله.</li></ol>\n<p>⚠️ مفيش حركة واحدة معناها «كذاب». ناس كتير بتتوتر وهي بتقول الحقيقة، خصوصًا الـ <span class=\"en\">introverts</span>.</p>\n<p>💡 القاعدة: ثقتك في حكمك لازم تساوي قوة أدلتك. دليل واحد = <span class=\"en\">might</span>. أدلة كتير متفقة = <span class=\"en\">must</span>.</p>\n<p>في حياتك: المرة الجاية اللي تحس فيها إن حد «أكيد زعلان منك»، قولها لنفسك بـ <span class=\"en\">might</span> واسأله.</p>",
+    "terms": [
+     [
+      "body language",
+      "لغة الجسد"
+     ],
+     [
+      "assumption",
+      "افتراض"
+     ],
+     [
+      "jump to conclusions",
+      "يحكم بسرعة من غير دليل"
+     ],
+     [
+      "give someone the benefit of the doubt",
+      "تفترض حسن النية لحد ما يبان العكس"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "قد إيه إنت متأكد؟",
@@ -107,31 +140,96 @@
     "items": [
      {
       "en": "must be",
-      "ar": "أكيد هو / أكيد"
+      "ar": "أكيد هو / أكيد",
+      "ex": "You must be tired."
      },
      {
       "en": "might be",
-      "ar": "ممكن يكون"
+      "ar": "ممكن يكون",
+      "ex": "He might be at home."
      },
      {
       "en": "can't be",
-      "ar": "مستحيل يكون"
+      "ar": "مستحيل يكون",
+      "ex": "That can't be right."
      },
      {
       "en": "clue",
-      "ar": "دليل / خيط"
+      "ar": "دليل / خيط",
+      "ex": "The detective found a clue."
      },
      {
       "en": "body language",
-      "ar": "لغة الجسد"
+      "ar": "لغة الجسد",
+      "ex": "His body language says he's nervous."
      },
      {
       "en": "avoid eye contact",
-      "ar": "يتجنب يبص في العين"
+      "ar": "يتجنب يبص في العين",
+      "ex": "Liars often avoid eye contact."
      },
      {
       "en": "nervous",
-      "ar": "متوتر"
+      "ar": "متوتر",
+      "ex": "I'm nervous before exams."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "must be",
+      "أكيد هو / أكيد"
+     ],
+     [
+      "might be",
+      "ممكن يكون"
+     ],
+     [
+      "can't be",
+      "مستحيل يكون"
+     ],
+     [
+      "clue",
+      "دليل / خيط"
+     ],
+     [
+      "body language",
+      "لغة الجسد"
+     ],
+     [
+      "avoid eye contact",
+      "يتجنب يبص في العين"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "You've been working for 12 hours. You ___ exhausted.",
+      "answer": "must be",
+      "why": "12 ساعة شغل دليل قوي، فبنستنتج بـ must be = أكيد."
+     },
+     {
+      "text": "I'm not sure where he is. He ___ at the gym.",
+      "answer": "might be",
+      "why": "جملة I'm not sure معناها احتمال، فبنقول might be = يمكن."
+     },
+     {
+      "text": "That ___ Ahmed! He's in London right now.",
+      "answer": "can't be",
+      "why": "هو في لندن، فمستحيل يكون هنا: can't be. ومانقولش mustn't في الاستنتاج."
+     },
+     {
+      "text": "She keeps looking at the floor. She's probably ___.",
+      "answer": "nervous",
+      "why": "كلمة nervous معناها متوتر، والبص للأرض علامة من علاماته."
      }
     ]
    }
@@ -149,7 +247,7 @@
        "isn't"
       ],
       "answer": 0,
-      "why": "كل الأدلة بتقول كده ← <b>must be</b>."
+      "why": "خمس عربيات وبيت كبير دليل قوي، فبنستنتج بـ must be = أكيد. أما can't be فمعناها مستحيل."
      },
      {
       "q": "She didn't study at all. She ___ the top student.",
@@ -160,7 +258,7 @@
        "might being"
       ],
       "answer": 1,
-      "why": "مستحيل ← <b>can't be</b>."
+      "why": "ماذاكرتش خالص، والدليل بينفي إنها الأولى، فبنقول can't be = مستحيل تكون. و is must تركيب غلط."
      },
      {
       "q": "\"He might be lying\" means…",
@@ -171,7 +269,7 @@
        "He must lie"
       ],
       "answer": 1,
-      "why": "<b>might</b> = احتمال."
+      "why": "كلمة might معناها ممكن، يعني احتمال من غير تأكيد. لو كنا متأكدين كنا هنقول must be lying."
      },
      {
       "q": "Which one means \"maybe\"?",
@@ -182,7 +280,7 @@
        "will"
       ],
       "answer": 2,
-      "why": "<b>could / might / may</b> = ممكن."
+      "why": "كلمة could معناها ممكن يكون، زي might و may. أما must فمعناها أكيد، و can't مستحيل."
      }
     ]
    }
@@ -193,15 +291,18 @@
     "items": [
      {
       "en": "He must be really tired",
-      "ar": "أكيد هو تعبان جدًا"
+      "ar": "أكيد هو تعبان جدًا",
+      "why": "كلمة must be وبعدها الصفة، و really قبل الصفة tired."
      },
      {
       "en": "That can't be true",
-      "ar": "مستحيل يكون ده صح"
+      "ar": "مستحيل يكون ده صح",
+      "why": "كلمة can't be وبعدها true، والمعنى مستحيل يكون ده صح."
      },
      {
       "en": "She might be at home",
-      "ar": "ممكن تكون في البيت"
+      "ar": "ممكن تكون في البيت",
+      "why": "كلمة might be من غير to، وبعدها at home."
      }
     ]
    }
@@ -212,15 +313,18 @@
     "items": [
      {
       "ar": "ممكن يكون متوتر بس، مش لازم يكون بيكدب.",
-      "en": "He might just be nervous; he isn't necessarily lying."
+      "en": "He might just be nervous; he isn't necessarily lying.",
+      "why": "كلمة might be = ممكن يكون. و isn't necessarily = مش لازم."
      },
      {
       "ar": "مستحيل يكون مدير بجد، ده بيتكلم زي واحد لسه مبتدئ.",
-      "en": "He can't be a real manager; he talks like a beginner."
+      "en": "He can't be a real manager; he talks like a beginner.",
+      "why": "كلمة can't be = مستحيل يكون. و like هنا معناها زي."
      },
      {
       "ar": "دليل واحد مش كفاية عشان تحكم على حد.",
-      "en": "One clue isn't enough to judge a person fairly."
+      "en": "One clue isn't enough to judge a person fairly.",
+      "why": "كلمة enough لوحدها بعد isn't، وبعدها to + فعل. و fairly بتوصف طريقة الحكم."
      }
     ]
    }
@@ -240,9 +344,26 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Describe a time you read someone's body language wrong (or someone read yours wrong). What did you notice? What did you think? What was the truth? Use must be, might be and can't be (4–6 sentences).",
+    "example": "مثال: My friend avoided eye contact, so I thought he must be angry. But he might just be shy…",
+    "words": [
+     "must be",
+     "might be",
+     "can't be",
+     "clue",
+     "body language",
+     "avoid eye contact",
+     "nervous"
+    ]
+   }
   }
  ],
  "intro": "حللنا الشخصيات والعلاقات؛ النهارده نقرا الناس من تصرفاتهم. <b>Youssef</b>، الشريك الهادي من أول درس، بيعمل إنترفيو لواحد: عرقان، وبيلمس وشه، ومش قادر يبص في عينه. تقول عنه إيه؟ لما بتحلّل حد إنت بتستنتج، والإنجليزي فيه كلمات بتقول قد إيه إنت متأكد: must و might و can't.",
+ "drill": "g-deduce",
  "gloss": [
   [
    "inexperienced",

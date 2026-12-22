@@ -1,0 +1,146 @@
+{
+ "id": "g-art",
+ "track": "ai",
+ "lvl": "A2",
+ "title": "a ولا the ولا ولا حاجة؟",
+ "titleEn": "Articles: a / an / the / —",
+ "hook": "أكتر حاجة بتفضح إن الكلام مترجم من العربي. القاعدة سهلة: <b>a</b> = واحد أي واحد، <b>the</b> = واحد معروف.",
+ "rule": "<div class=\"formula\">واحد أي واحد → <i>a / an</i><br>حاجة معروفة → <i>the</i><br>كلام عام → <i>—</i> (ولا حاجة)</div>\n<p><b>a أو an:</b></p>\n<ul><li>لحاجة مفردة تتعدّ، وأول مرة نذكرها: I found a bug.</li><li>للوظايف: She's a developer.</li><li>الاختيار بينهم حسب <b>النطق</b> مش الكتابة: an hour لأن الـ h ساكتة، و a useful tool لأنها بتبدأ بصوت «يو».</li></ul>\n<p><b>the:</b></p>\n<ul><li>حاجة اتكلمنا عنها قبل كده: The bug was in the login page.</li><li>حاجة السامع عارف أنهي واحدة: the window.</li><li>حاجة مفيش منها غير واحدة: the sun و the internet.</li><li>مع الأعلى: the best.</li></ul>\n<p><b>من غير أداة:</b></p>\n<ul><li>كلام عام بالجمع: Programmers love coffee.</li><li>حاجة ماتتعدّش وبنتكلم عنها بشكل عام: AI و information و music.</li></ul>\n<p>⚠️ العربي بيحط «الـ» في الكلام العام (المبرمجين بيحبوا القهوة)، والإنجليزي مابيحطش the هنا.</p>",
+ "examples": [
+  "I found a bug. The bug was in the login page.",
+  "AI is changing the world.",
+  "It takes an hour."
+ ],
+ "items": [
+  {
+   "sentence": "I found {a} bug in the code.",
+   "wrong": [
+    "an",
+    "the",
+    "—"
+   ],
+   "ar": "لقيت bug في الكود.",
+   "why": "أول مرة نذكر الـ bug، وهو واحد أي واحد، فبنقول a. كلمة bug بتبدأ بصوت ساكن فمابناخدش an."
+  },
+  {
+   "sentence": "I found a bug. {The} bug was in the login page.",
+   "wrong": [
+    "A",
+    "An",
+    "—"
+   ],
+   "ar": "لقيت bug. الـ bug كان في صفحة الدخول.",
+   "why": "اتكلمنا عنه في الجملة اللي قبلها، فبقى معروف: the bug."
+  },
+  {
+   "sentence": "She's building {an} app for students.",
+   "wrong": [
+    "a",
+    "the",
+    "—"
+   ],
+   "ar": "بتعمل أبلكيشن للطلبة.",
+   "why": "أبلكيشن واحد مش محدد، وكلمة app بتبدأ بصوت متحرك، فبنقول an."
+  },
+  {
+   "sentence": "{—} AI is changing every industry.",
+   "wrong": [
+    "The",
+    "An",
+    "A"
+   ],
+   "ar": "الـ AI بيغيّر كل صناعة.",
+   "why": "الكلام عن الـ AI بشكل عام، والعام اللي مابيتعدّش بييجي من غير أداة."
+  },
+  {
+   "sentence": "It took {an} hour to fix it.",
+   "wrong": [
+    "a",
+    "the",
+    "—"
+   ],
+   "ar": "أخد ساعة عشان يتصلّح.",
+   "why": "كلمة hour الـ h فيها ساكتة، فأول صوت متحرك، عشان كده بنقول an hour."
+  },
+  {
+   "sentence": "I spend too much time on {the} internet.",
+   "wrong": [
+    "an",
+    "a",
+    "—"
+   ],
+   "ar": "بقضي وقت كتير على الإنترنت.",
+   "why": "مفيش غير إنترنت واحد والكل عارفه، فبنقول the internet."
+  },
+  {
+   "sentence": "He wants to be {a} software engineer.",
+   "wrong": [
+    "an",
+    "the",
+    "—"
+   ],
+   "ar": "عايز يبقى مهندس برمجيات.",
+   "why": "الوظيفة المفردة بتاخد a أو an. كلمة software بتبدأ بصوت ساكن، فبنقول a."
+  },
+  {
+   "sentence": "{—} Programmers love coffee.",
+   "wrong": [
+    "The",
+    "A",
+    "An"
+   ],
+   "ar": "المبرمجين بيحبوا القهوة.",
+   "why": "بنتكلم عن المبرمجين كلهم بشكل عام وبالجمع، فمفيش أداة. The programmers معناها مبرمجين معيّنين."
+  },
+  {
+   "sentence": "Can you open {the} window, please?",
+   "wrong": [
+    "a",
+    "an",
+    "—"
+   ],
+   "ar": "ممكن تفتح الشباك؟",
+   "why": "السامع عارف أنهي شباك (اللي في الأوضة)، فبنقول the."
+  },
+  {
+   "sentence": "It's {a} useful tool.",
+   "wrong": [
+    "an",
+    "the",
+    "—"
+   ],
+   "ar": "دي أداة مفيدة.",
+   "why": "كلمة useful بتبدأ بحرف u بس نطقها «يو»، وده صوت ساكن، فبنقول a."
+  },
+  {
+   "sentence": "{The} sun is shining today.",
+   "wrong": [
+    "A",
+    "An",
+    "—"
+   ],
+   "ar": "الشمس طالعة النهارده.",
+   "why": "الشمس واحدة بس، والحاجة الوحيدة بتاخد the."
+  },
+  {
+   "sentence": "I need {—} information about the API.",
+   "wrong": [
+    "an",
+    "a",
+    "the some"
+   ],
+   "ar": "محتاج معلومات عن الـ API.",
+   "why": "كلمة information مابتتعدّش في الإنجليزي، فمابتاخدش an. والكلام عنها عام، فمفيش أداة."
+  },
+  {
+   "sentence": "She's {the} best developer on the team.",
+   "wrong": [
+    "a",
+    "an",
+    "—"
+   ],
+   "ar": "هي أحسن مبرمجة في الفريق.",
+   "why": "كلمة best معناها الأعلى على الكل، والأعلى دايمًا قبله the."
+  }
+ ]
+}

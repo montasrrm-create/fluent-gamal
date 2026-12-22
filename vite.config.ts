@@ -3,7 +3,8 @@ import { defineConfig } from "vitest/config";
 import type { Plugin } from "vite";
 import preact from "@preact/preset-vite";
 import { fileURLToPath } from "node:url";
-import { readdirSync, existsSync } from "node:fs";
+import pkg from "./package.json" with { type: "json" };
+import { pageNames, sitePages } from "./tools/pages-plugin";
 
 const at = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const SRC = at("./src/").replace(/\\/g, "/");
@@ -19,15 +20,11 @@ const sourcePath = (): Plugin => ({
   },
 });
 
-/** every page of the rebuild: src/pages/<name>/index.html (folders starting with _ are shared code, not pages) */
-const pages = Object.fromEntries(
-  readdirSync(at("./src/pages"), { withFileTypes: true })
-    .filter(d => d.isDirectory() && !d.name.startsWith("_") && existsSync(at(`./src/pages/${d.name}/index.html`)))
-    .map(d => [d.name, at(`./src/pages/${d.name}/index.html`)]),
-);
+const PAGES = at("./src/pages"), OUT = at("./dist");
+const pages = Object.fromEntries(pageNames(PAGES).map(n => [n, `${PAGES}/${n}/index.html`]));
 
 export default defineConfig({
-  plugins: [sourcePath(), preact()],
+  plugins: [sourcePath(), preact(), sitePages(PAGES, OUT)],
   resolve: {
     alias: {
       "@schema": at("./src/schema"),
@@ -37,6 +34,7 @@ export default defineConfig({
       "@features": at("./src/features"),
     },
   },
+  define: { __BUILD__: JSON.stringify(pkg.version) },
   css: { modules: { localsConvention: "camelCaseOnly" } },
   build: { outDir: "dist", sourcemap: true, rollupOptions: { input: pages } },          // source maps: an error in production points to the .ts/.tsx line
   test: {

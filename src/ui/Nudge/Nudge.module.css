@@ -1,0 +1,26 @@
+.nudge {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px dashed var(--border-2);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.nudge > svg {
+  flex: none;
+  margin-block-start: 6px;
+  color: var(--primary-text);
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.text {
+  margin: 0;
+}

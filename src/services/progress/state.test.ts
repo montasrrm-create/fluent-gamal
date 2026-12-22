@@ -10,7 +10,7 @@ test("a real old save survives a round trip, unknown fields included", () => {
     daily: { date: "2026-12-10", xp: 20 }, srs: { cat: { ar: "قطة", ex: "", box: 1, due: "2026-12-12" } },
     missions: { m: "ab" }, mist: { "L:a-1:q:0": { t: "mcq", q: "I ___ tea", opts: ["drink", "eat"], a: "drink", ok: 0, at: 5 } },
     cel: { first: "2026-12-01" }, profile: { interests: ["a"], level: "A2", onb: 1, at: 9 }, cur: { k: "l", id: "a-2", step: 2, at: 9 },
-    gram: { u1: { b: { "0": 3 }, rounds: 1, best: 3 } }, sound: false, speed: 0.9, lvlSeen: 2, ptsSeen: 1, goalHit: "2026-12-10",
+    gram: { u1: { b: { "0": 3 }, rounds: 1, best: 3 } }, sound: false, speed: "calm", lvlSeen: 2, ptsSeen: 1, goalHit: "2026-12-10",
     futureField: { x: [1, 2] },
   };
   const s = parseState(JSON.parse(JSON.stringify(saved)));

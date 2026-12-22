@@ -38,6 +38,7 @@ export default defineKind<OrderData, OrderItem>({
   blurb: "رتّب الكلمات عشان تكوّن الجملة",
   icon: "list-ordered",
   role: "exercise",
+  practice: { one: "جملة", many: "جمل" },
   schema: OrderData,
   items: data => data.items.map(toItem),
   itemKey: (_item, i) => String(i),

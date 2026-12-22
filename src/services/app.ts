@@ -13,9 +13,18 @@ import type { SpeechWin } from "./speech/win";
 import { createProgress, type Progress } from "./progress/progress";
 import { createAuth } from "./auth/auth";
 import { createSync } from "./sync/sync";
+import { accountReady } from "./auth/ready";
+import { rateFor } from "./audio/speed";
 import { createContent, type Content } from "./content/content";
+import { createPlan, type PlanService } from "./content/plan";
+import { previewHeaders } from "./content/preview";
+import { createBilling, type Billing } from "./billing/subscription";
+import { createCelebrations, type Celebrations } from "./progress/celebrations";
+import { createPush } from "./push/push";
+import type { Push } from "./push/types";
+import { browserPush } from "./push/win";
 
-export interface Services { store: Store; api: Api; log: ErrLog; audio: Audio; speech: Speech; progress: Progress; auth: Auth; sync: Sync; content: Content }
+export interface Services { store: Store; api: Api; log: ErrLog; audio: Audio; speech: Speech; progress: Progress; auth: Auth; sync: Sync; content: Content; plan: PlanService; billing: Billing; celebrations: Celebrations; push: Push }
 
 /** fn on pagehide and when the tab is hidden (a phone may kill a hidden tab without pagehide) → stop */
 function onPageHide(fn: () => void): () => void {
@@ -35,6 +44,7 @@ function audioWin(): AudioWin {
     Utterance: w.SpeechSynthesisUtterance,
     AudioContext: w.AudioContext ?? w.webkitAudioContext,
     urls: { create: b => URL.createObjectURL(b), revoke: u => URL.revokeObjectURL(u) },
+    saveData: (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true,
     onFirstTap: fn => addEventListener("pointerdown", fn, { once: true, capture: true }),
   };
 }
@@ -57,8 +67,17 @@ export function createServices(version: string): Services {
   auth = createAuth({ store, log, hostname: location.hostname });
   const progress = createProgress({ store, now: Date.now });
   const sync = createSync({ auth, api, progress, log, timers: { every }, onPageHide });
-  const audio = createAudio({ api, log, soundOn: () => progress.get().sound !== false, win: audioWin() });
+  const audio = createAudio({ api, log, soundOn: () => progress.get().sound !== false, rate: asked => rateFor(progress.get().speed, asked), win: audioWin() });
   const speech = createSpeech({ log, win: speechWin() });
-  const content = createContent({ api });
-  return { store, api, log, audio, speech, progress, auth, sync, content };
+  const account = auth;
+  const content = createContent({
+    api, accountReady: () => accountReady(account),
+    remembered: () => { const st = account.state(); return st.status === "loading" && st.remembered !== null; },
+    headers: previewHeaders(store, { href: () => location.href, replace: u => history.replaceState(null, "", u) }),
+  });
+  const plan = createPlan({ api, auth, store });
+  const billing = createBilling({ api, auth, store });
+  const celebrations = createCelebrations({ progress, store });
+  const push = createPush({ api, store, log, progress, win: browserPush(), now: Date.now });
+  return { store, api, log, audio, speech, progress, auth, sync, content, plan, billing, celebrations, push };
 }

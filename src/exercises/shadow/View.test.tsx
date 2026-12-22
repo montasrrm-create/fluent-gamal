@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
 import type { ItemResult } from "@schema/result";
-import { CapabilitiesProvider, type Capabilities, type Heard } from "../_core/capabilities";
+import { CapabilitiesProvider, NO_DEVICE, type Capabilities, type Heard } from "../_core/capabilities";
 import { SLOW_RATE } from "../_core/SpeakButton";
 import ShadowView from "./View";
 
@@ -9,7 +9,7 @@ const item = { en: "I want to go home" };
 function setup(caps: Partial<Capabilities>) {
   const results: ItemResult[] = [];
   const speak = vi.fn<Capabilities["speak"]>(() => Promise.resolve());
-  const value: Capabilities = { speak, listen: () => Promise.resolve(null), canListen: true, ...caps };
+  const value: Capabilities = { ...NO_DEVICE, speak, listen: () => Promise.resolve(null), canListen: true, ...caps };
   render(<CapabilitiesProvider value={value}><ShadowView item={item} onResult={r => results.push(r)} /></CapabilitiesProvider>);
   return { results, speak };
 }

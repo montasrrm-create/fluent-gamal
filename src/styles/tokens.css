@@ -41,6 +41,9 @@
   --space-5: 24px;
   --tap: 44px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --scrim: rgb(8 9 22 / 72%);
+  --nav: 72px;              /* height of the bottom tab bar */
+  --safe-b: env(safe-area-inset-bottom, 0px);
   --shadow: 0 10px 30px rgb(4 5 15 / 45%);
 
   /* type */

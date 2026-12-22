@@ -1,0 +1,136 @@
+{
+ "id": "g-quant",
+ "track": "st",
+ "lvl": "A2",
+ "title": "كتير وقليل: much ولا many؟",
+ "titleEn": "much / many / a few / a little",
+ "hook": "الفلوس والوقت مابيتعدّوش (<b>much</b>)، والعملا والدولارات بيتعدّوا (<b>many</b>). الفرق ده بيبان في أي كلام بيزنس.",
+ "rule": "<div class=\"formula\">يتعدّ → <i>many / a few</i><br>مايتعدّش → <i>much / a little</i><br>الاتنين → <i>a lot of / some</i></div>\n<p>اسأل: أقدر أقول واحد، اتنين، تلاتة من الحاجة دي؟</p>\n<p><b>يتعدّ (customers, orders, questions):</b></p>\n<ul><li>كتير: many customers.</li><li>كام واحد: a few orders.</li><li>السؤال: How many?</li></ul>\n<p><b>مايتعدّش (money, time, advice):</b></p>\n<ul><li>كتير: much money.</li><li>شوية: a little advice.</li><li>السؤال: How much؟ وده كمان سؤال السعر.</li></ul>\n<p><b>ينفع مع الاتنين:</b></p>\n<ul><li>a lot of و some.</li></ul>\n<p>⚠️ كلمات بتتعدّ في العربي ومابتتعدّش في الإنجليزي: information و advice و experience و feedback. مابتاخدش a ولا s في الآخر.</p>\n<p>⚠️ money نفسها مابتتعدّش، لكن dollars بتتعدّ: much money بس many dollars.</p>\n<p>💡 في الجمل المثبتة a lot of طبيعية أكتر من much: She has a lot of experience.</p>",
+ "examples": [
+  "How many customers do you have?",
+  "We don't have much money.",
+  "I need a little advice."
+ ],
+ "items": [
+  {
+   "sentence": "How {many} customers do you have?",
+   "wrong": [
+    "much",
+    "a little",
+    "lot"
+   ],
+   "ar": "عندك كام عميل؟",
+   "why": "كلمة customers بتتعدّ، فالسؤال بـ How many. كلمة much للي مابيتعدّش."
+  },
+  {
+   "sentence": "We don't have {much} money left.",
+   "wrong": [
+    "many",
+    "a few",
+    "few of"
+   ],
+   "ar": "مافاضلش معانا فلوس كتير.",
+   "why": "كلمة money مابتتعدّش في الإنجليزي، فبناخد much. كلمة many محتاجة جمع."
+  },
+  {
+   "sentence": "I need {a little} advice.",
+   "wrong": [
+    "a few",
+    "many",
+    "an"
+   ],
+   "ar": "محتاج شوية نصيحة.",
+   "why": "كلمة advice مابتتعدّش، فبنقول a little. مانقولش an advice ولا a few."
+  },
+  {
+   "sentence": "We got {a few} orders yesterday.",
+   "wrong": [
+    "a little",
+    "much",
+    "little of"
+   ],
+   "ar": "جالنا كام أوردر امبارح.",
+   "why": "كلمة orders جمع وبتتعدّ، فبنقول a few = كام واحد."
+  },
+  {
+   "sentence": "How {much} time do you need?",
+   "wrong": [
+    "many",
+    "few",
+    "lot"
+   ],
+   "ar": "محتاج وقت قد إيه؟",
+   "why": "كلمة time هنا معناها وقت، ومابتتعدّش، فالسؤال بـ How much."
+  },
+  {
+   "sentence": "There aren't {many} investors in this niche.",
+   "wrong": [
+    "much",
+    "a little",
+    "little"
+   ],
+   "ar": "مافيش مستثمرين كتير في المجال ده.",
+   "why": "كلمة investors بتتعدّ، والجملة منفية، فبنقول many."
+  },
+  {
+   "sentence": "She has {a lot of} experience in marketing.",
+   "wrong": [
+    "many",
+    "a few",
+    "much of"
+   ],
+   "ar": "عندها خبرة كبيرة في التسويق.",
+   "why": "كلمة experience بمعنى خبرة مابتتعدّش، والجملة مثبتة، فبنقول a lot of."
+  },
+  {
+   "sentence": "How {much} does it cost?",
+   "wrong": [
+    "many",
+    "lot",
+    "few"
+   ],
+   "ar": "بكام؟",
+   "why": "السؤال عن السعر دايمًا How much."
+  },
+  {
+   "sentence": "I have {a few} questions about the deal.",
+   "wrong": [
+    "a little",
+    "much",
+    "little"
+   ],
+   "ar": "عندي كام سؤال عن الصفقة.",
+   "why": "كلمة questions جمع وبتتعدّ، فبنقول a few. أما a little فللي مابيتعدّش."
+  },
+  {
+   "sentence": "Too {many} cooks spoil the broth.",
+   "wrong": [
+    "much",
+    "little",
+    "lot"
+   ],
+   "ar": "الطباخين الكتير بيبوّظوا الأكلة.",
+   "why": "كلمة cooks (طباخين) بتتعدّ، فبنقول too many. ده مثل معناه إن كترة الناس بتبوّظ الشغل."
+  },
+  {
+   "sentence": "We got {a lot of} feedback from users.",
+   "wrong": [
+    "many",
+    "a few",
+    "a feedbacks"
+   ],
+   "ar": "جالنا feedback كتير من المستخدمين.",
+   "why": "كلمة feedback مابتتعدّش، فمابتاخدش many ولا a few ولا s. كلمة a lot of تنفع معاها."
+  },
+  {
+   "sentence": "Can I have {some} information about the product?",
+   "wrong": [
+    "an",
+    "many",
+    "a few"
+   ],
+   "ar": "ممكن معلومات عن المنتج؟",
+   "why": "كلمة information مابتتعدّش، فمانقولش an ولا many. كلمة some تنفع مع اللي مايتعدّش."
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "id": "g-fut",
+ "track": "st",
+ "lvl": "B1",
+ "title": "المستقبل: will ولا going to؟",
+ "titleEn": "will / going to / present continuous",
+ "hook": "المستثمر عايز يعرف خطتك. <b>going to</b> = خطة متقررة، و<b>will</b> = قرار لحظي أو توقع أو وعد.",
+ "rule": "<div class=\"formula\">خطة متقررة → <i>going to</i><br>قرار دلوقتي أو وعد → <i>will</i><br>ميعاد متحدد → <i>I'm meeting</i></div>\n<p>التلاتة معناهم «هـ» بالعربي، والفرق في <b>إمتى قررت</b>.</p>\n<p><b>going to:</b></p>\n<ul><li>حاجة كنت مقررها قبل ما تتكلم: We're going to open a second store.</li><li>توقع عليه دليل قدامك: Look at those numbers! It's going to fail.</li></ul>\n<p><b>will:</b></p>\n<ul><li>قرار طلع في اللحظة: OK, I'll take it!</li><li>وعد: I promise I will pay you back.</li><li>رأي أو توقع عام، غالبًا مع I think: AI will change everything.</li></ul>\n<p><b>المضارع المستمر:</b></p>\n<ul><li>ميعاد متفق عليه، ليه يوم أو ساعة: I'm meeting them on Monday.</li></ul>\n<p>⚠️ بعد will الفعل بييجي على طول من غير to، والنفي منها won't. أما going to فلازم قبلها am / is / are.</p>",
+ "examples": [
+  "We're going to open a second factory next year.",
+  "OK, I'll give you 100k for 20%.",
+  "I'm meeting the bank on Monday."
+ ],
+ "items": [
+  {
+   "sentence": "Next year we're {going to} open a second store.",
+   "wrong": [
+    "will to",
+    "going",
+    "go to"
+   ],
+   "ar": "السنة الجاية هنفتح فرع تاني.",
+   "why": "فتح الفرع خطة متقررة للسنة الجاية، فبنستخدم are going to + فعل. كلمة going لوحدها ناقصها to."
+  },
+  {
+   "sentence": "\"That's a great offer.\" \"OK, I{'ll} take it!\"",
+   "wrong": [
+    "'m going to",
+    "will to",
+    "'d"
+   ],
+   "ar": "«عرض حلو» – «خلاص، موافق!»",
+   "why": "الموافقة قرار طلع في اللحظة بعد ما سمع العرض، وده دور will (اختصارها 'll). أما going to فللحاجة المتقررة من قبل."
+  },
+  {
+   "sentence": "I'm {meeting} the investors on Monday at 10.",
+   "wrong": [
+    "meet",
+    "going meet",
+    "will meeting"
+   ],
+   "ar": "عندي ميعاد مع المستثمرين الاتنين الساعة 10.",
+   "why": "ده ميعاد متحدد بيوم وساعة، فبنستخدم المضارع المستمر I'm meeting."
+  },
+  {
+   "sentence": "I promise I {will} pay you back.",
+   "wrong": [
+    "am going",
+    "am",
+    "going to"
+   ],
+   "ar": "أوعدك هرجّعلك الفلوس.",
+   "why": "كلمة I promise وعد، والوعود بتاخد will وبعدها الفعل على أصله."
+  },
+  {
+   "sentence": "Look at those numbers! This company {is going to} fail.",
+   "wrong": [
+    "fails",
+    "will to",
+    "going to"
+   ],
+   "ar": "بص على الأرقام دي! الشركة دي هتفشل.",
+   "why": "فيه دليل قدامك (الأرقام وحشة)، والتوقع المبني على دليل بياخد is going to."
+  },
+  {
+   "sentence": "I think AI {will} change every industry.",
+   "wrong": [
+    "is changing to",
+    "going to",
+    "shall to"
+   ],
+   "ar": "أعتقد إن الـ AI هيغيّر كل صناعة.",
+   "why": "كلمة I think معناها إن ده رأي وتوقع عام، فبنستخدم will. و going to هنا ناقصها is قبلها."
+  },
+  {
+   "sentence": "\"The phone is ringing.\" \"I{'ll} get it.\"",
+   "wrong": [
+    "'m going to",
+    "will to",
+    "'d"
+   ],
+   "ar": "«التليفون بيرن» – «هرد أنا».",
+   "why": "التليفون رن دلوقتي وهو قرر يرد في نفس اللحظة، يبقى will. لو كان مقرر من قبل كنا هنقول going to."
+  },
+  {
+   "sentence": "What {are you going to do} with the money?",
+   "wrong": [
+    "will you to do",
+    "are you go to do",
+    "you going to do"
+   ],
+   "ar": "هتعمل إيه بالفلوس؟",
+   "why": "السؤال عن خطته للفلوس، فبنستخدم are you going to + فعل. في السؤال are بتيجي قبل you."
+  },
+  {
+   "sentence": "We{'re launching} the new app tomorrow — everything's ready.",
+   "wrong": [
+    "launch",
+    "will launching",
+    "are launch"
+   ],
+   "ar": "هنطلق الأبلكيشن بكرة، كل حاجة جاهزة.",
+   "why": "الإطلاق بكرة وكل حاجة جاهزة، يعني ميعاد متحدد، فبنستخدم المضارع المستمر."
+  },
+  {
+   "sentence": "Don't worry, I {won't} tell anyone.",
+   "wrong": [
+    "don't",
+    "am not going",
+    "not will"
+   ],
+   "ar": "ماتقلقش، مش هقول لحد.",
+   "why": "كلمة won't هي نفي will، وهنا هو بيوعد إنه مش هيقول. don't معناها إنه مابيقولش كعادة."
+  },
+  {
+   "sentence": "She has decided. She{'s going to} quit her job.",
+   "wrong": [
+    "'ll to",
+    "goes to",
+    "will going to"
+   ],
+   "ar": "قررت خلاص. هتسيب شغلها.",
+   "why": "جملة She has decided معناها إن القرار اتاخد خلاص، والقرار المسبق بياخد is going to."
+  },
+  {
+   "sentence": "{Will} you invest if I lower the valuation?",
+   "wrong": [
+    "Are",
+    "Do",
+    "Going"
+   ],
+   "ar": "هتستثمر لو نزّلت التقييم؟",
+   "why": "بيسأله عن قراره دلوقتي لو السعر نزل، وده جزء من شرط بـ if، فبنستخدم Will."
+  }
+ ]
+}

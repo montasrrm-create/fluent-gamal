@@ -26,6 +26,7 @@ export default defineKind<GapsData, GapItem>({
   blurb: "اختار الكلمة اللي ناقصة من الجملة",
   icon: "pencil-line",
   role: "exercise",
+  practice: { one: "جملة", many: "جمل" },
   schema: GapsData,
   items: data => {
     const choices = [...new Set(data.items.map(g => g.answer))];

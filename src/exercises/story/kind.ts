@@ -39,5 +39,6 @@ export default defineKind<StoryData>({
   blurb: "اسمع حكاية قصيرة واقراها، ودوس على أي كلمة ملوّنة تعرف معناها",
   icon: "book-open",
   role: "content",
+  practice: { one: "قصة", many: "قصص", then: "quiz" },
   schema: StoryData,
 });

@@ -1,8 +1,8 @@
 // A lesson by id, ready to play: fetched (content service), converted when it is in the old format, validated.
 // An invalid lesson is never played half-broken: it becomes an error the screen explains (and the log records).
 import { Lesson } from "@schema/lesson";
-import { fromLegacyLesson } from "@exercises/legacyLesson";
-import { validateLesson } from "@exercises/validate";
+import { fromLegacyLesson } from "./legacyLesson";
+import { validateLesson } from "./validate";
 import type { Content, ContentError } from "@services/content/content";
 
 export type LoadError = ContentError | "invalid";

@@ -7,35 +7,43 @@
  "words": [
   [
    "punchline",
-   "الجملة اللي بتضرب في الآخر"
+   "الجملة اللي بتضرب في الآخر",
+   "The punchline made the crowd scream."
   ],
   [
    "wordplay",
-   "لعب بالكلمات"
+   "لعب بالكلمات",
+   "His wordplay is next level."
   ],
   [
    "double meaning",
-   "معنى مزدوج"
+   "معنى مزدوج",
+   "That line has a double meaning."
   ],
   [
    "homophone",
-   "كلمتين نفس النطق ومعنى مختلف"
+   "كلمتين نفس النطق ومعنى مختلف",
+   "'Right' and 'write' are homophones."
   ],
   [
    "simile",
-   "تشبيه بـ like / as"
+   "تشبيه بـ like / as",
+   "'Cold like ice' is a simile."
   ],
   [
    "metaphor",
-   "استعارة (من غير like)"
+   "استعارة (من غير like)",
+   "'I'm a lion' is a metaphor."
   ],
   [
    "flow",
-   "طريقة ركوب الكلام على البيت"
+   "طريقة ركوب الكلام على البيت",
+   "Her flow is so smooth."
   ],
   [
    "bars",
-   "سطور الراب / الأبيات"
+   "سطور الراب / الأبيات",
+   "He wrote new bars last night."
   ]
  ],
  "steps": [
@@ -105,6 +113,32 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "بناء الـ punchline",
+    "title": "التمهيد والمفاجأة: نفس سر النكتة والإعلان والخطبة",
+    "html": "<p>كل punchline ناجح (وكل نكتة) ماشي على <b>3 مراحل</b>:</p>\n<ol><li><b>التمهيد</b> (<span class=\"en\">setup</span>): بتخلي الجمهور يتوقع معنى معيّن. <span class=\"en\">You have the right to stay silent…</span></li>\n<li><b>التحويلة</b> (<span class=\"en\">misdirection</span>): كلمة ليها معنيين أو نطقها زي كلمة تانية، والجمهور لسه شايف المعنى الأول بس.</li>\n<li><b>الكشف</b> (<span class=\"en\">reveal</span>): المعنى التاني يظهر في <b>آخر كلمة</b>: <span class=\"en\">…so please, stop trying to write.</span> الدماغ يلقط الصورتين مع بعض، فيحصل الانفجار.</li></ol>\n<p>⚠️ أكبر غلطة إنك تكشف المفاجأة في نص السطر. أي كلام بعد الكشف بيموّت الضحكة. عشان كده: <b class=\"en\">Setup first. Surprise last.</b></p>\n<p>💡 الـ <span class=\"en\">callback</span>: ترجع لكلمة اتقالت قبل كده. المروحة (<span class=\"en\">fan</span>) اتقالت في سطر، ورجعت في السطر اللي بعده مع انقطاع الكهربا، فالجمهور يحس إنك مخطط لكل حاجة.</p>\n<p>⚠️ اللعب بالكلام لوحده مش كفاية: المعنى التاني لازم يقول حاجة حقيقية عن الخصم. <span class=\"en\">fan</span> هنا بتقول «إنت مش منافسي، إنت بتلف حواليّا».</p>\n<p><b>في حياتك</b>: نفس الهيكل بيعمل جملة ختام قوية في presentation أو بوست: مهّد للفكرة، وسيب الكلمة اللي بتفرق للآخر خالص.</p>",
+    "terms": [
+     [
+      "setup",
+      "التمهيد"
+     ],
+     [
+      "misdirection",
+      "تشتيت التوقع"
+     ],
+     [
+      "reveal",
+      "لحظة الكشف"
+     ],
+     [
+      "callback",
+      "ترجع لكلمة اتقالت قبل كده"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "اعمل punchline بالمقارنة",
@@ -122,35 +156,106 @@
     "items": [
      {
       "en": "punchline",
-      "ar": "الجملة اللي بتضرب في الآخر"
+      "ar": "الجملة اللي بتضرب في الآخر",
+      "ex": "The punchline made the crowd scream."
      },
      {
       "en": "wordplay",
-      "ar": "لعب بالكلمات"
+      "ar": "لعب بالكلمات",
+      "ex": "His wordplay is next level."
      },
      {
       "en": "double meaning",
-      "ar": "معنى مزدوج"
+      "ar": "معنى مزدوج",
+      "ex": "That line has a double meaning."
      },
      {
       "en": "homophone",
-      "ar": "كلمتين نفس النطق ومعنى مختلف"
+      "ar": "كلمتين نفس النطق ومعنى مختلف",
+      "ex": "'Right' and 'write' are homophones."
      },
      {
       "en": "simile",
-      "ar": "تشبيه بـ like / as"
+      "ar": "تشبيه بـ like / as",
+      "ex": "'Cold like ice' is a simile."
      },
      {
       "en": "metaphor",
-      "ar": "استعارة (من غير like)"
+      "ar": "استعارة (من غير like)",
+      "ex": "'I'm a lion' is a metaphor."
      },
      {
       "en": "flow",
-      "ar": "طريقة ركوب الكلام على البيت"
+      "ar": "طريقة ركوب الكلام على البيت",
+      "ex": "Her flow is so smooth."
      },
      {
       "en": "bars",
-      "ar": "سطور الراب / الأبيات"
+      "ar": "سطور الراب / الأبيات",
+      "ex": "He wrote new bars last night."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "punchline",
+      "الجملة اللي بتضرب في الآخر"
+     ],
+     [
+      "wordplay",
+      "لعب بالكلمات"
+     ],
+     [
+      "double meaning",
+      "معنى مزدوج"
+     ],
+     [
+      "homophone",
+      "كلمتين نفس النطق ومعنى مختلف"
+     ],
+     [
+      "simile",
+      "تشبيه بـ like / as"
+     ],
+     [
+      "metaphor",
+      "استعارة (من غير like)"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "'Right' and 'write' sound the same. They're a ___ pair.",
+      "answer": "homophone",
+      "why": "كلمة homophone معناها كلمتين نفس الصوت ومعنى مختلف، و sound the same بتشرحها."
+     },
+     {
+      "text": "'Cold as ice' uses 'as', so it's a ___.",
+      "answer": "simile",
+      "why": "كلمة simile معناها تشبيه بـ as أو like. لو من غيرهم تبقى metaphor."
+     },
+     {
+      "text": "The last line that makes everyone scream is the ___.",
+      "answer": "punchline",
+      "why": "كلمة punchline هي السطر الأخير اللي بيضرب، و last line بتشرحها."
+     },
+     {
+      "text": "Her rhythm is perfect. She has great ___.",
+      "answer": "flow",
+      "why": "كلمة flow معناها ركوب الكلام على الإيقاع، و rhythm بتوضح ده."
+     },
+     {
+      "text": "That line has a ___: it means two things at once.",
+      "answer": "double meaning",
+      "why": "كلمة double meaning معناها معنيين في نفس السطر، و two things at once بتشرحها."
      }
     ]
    }
@@ -168,7 +273,7 @@
        "question"
       ],
       "answer": 1,
-      "why": "مافيهاش like ولا as، يبقى <b class='en'>metaphor</b>."
+      "why": "قال I'm the power cut على طول من غير like أو as، يبقى metaphor. لو قال I'm like a power cut تبقى simile."
      },
      {
       "q": "Which pair are homophones?",
@@ -179,7 +284,7 @@
        "bar / beat"
       ],
       "answer": 1,
-      "why": "<b class='en'>right</b> و <b class='en'>write</b> نفس النطق."
+      "why": "كلمة right و write كتابتهم ومعناهم مختلفين، بس نطقهم واحد. أما fast و quick فنفس المعنى، ونطقهم مختلف."
      },
      {
       "q": "Why does a punchline usually come at the END of the line?",
@@ -190,7 +295,7 @@
        "Because of the beat only"
       ],
       "answer": 1,
-      "why": "الـ setup الأول وبعدين المفاجأة، زي النكتة بالظبط."
+      "why": "التمهيد بيخلي الجمهور يتوقع حاجة، والمفاجأة في آخر كلمة بتكسر التوقع. لو المفاجأة جت بدري، باقي السطر بيقع."
      },
      {
       "q": "Pick the line YOU like most:",
@@ -212,15 +317,18 @@
     "items": [
      {
       "en": "You're not my rival, you're my fan",
-      "ar": "إنت مش منافسي، إنت معجب بيّا"
+      "ar": "إنت مش منافسي، إنت معجب بيّا",
+      "why": "نفي الأول You're not my rival، وبعده التصحيح you're my fan."
      },
      {
       "en": "Your verse is longer than the line at the bank",
-      "ar": "الكوبليه بتاعك أطول من طابور البنك"
+      "ar": "الكوبليه بتاعك أطول من طابور البنك",
+      "why": "كلمة longer مقارنة، وبعدها than، وبعدها الحاجة اللي بتقارن بيها."
      },
      {
       "en": "I'm the power cut in your summer",
-      "ar": "أنا انقطاع الكهربا في صيفك"
+      "ar": "أنا انقطاع الكهربا في صيفك",
+      "why": "استعارة، فبنقول I'm + الحاجة على طول، من غير like أو as."
      }
     ]
    }
@@ -231,15 +339,18 @@
     "items": [
      {
       "ar": "التمهيد الأول، والمفاجأة في آخر كلمة.",
-      "en": "The setup comes first, and the surprise comes at the last word."
+      "en": "The setup comes first, and the surprise comes at the last word.",
+      "why": "حقيقة عامة، فالمضارع بسيط: comes. و at the last word نقطة محددة، فخدت at."
      },
      {
       "ar": "الـ punchline المتأخر زي النكتة المتأخرة: محدش بيضحك.",
-      "en": "A late punchline is like a late joke: nobody laughs."
+      "en": "A late punchline is like a late joke: nobody laughs.",
+      "why": "كلمة like للتشبيه باسم. و nobody فيها النفي جاهز، فالفعل مثبت laughs."
      },
      {
       "ar": "الاستعارة بتضرب أقوى من التشبيه عشان أقصر وأكتر مباشرة.",
-      "en": "A metaphor hits harder than a simile because it's shorter and more direct."
+      "en": "A metaphor hits harder than a simile because it's shorter and more direct.",
+      "why": "كلمة hit هنا فعل، فقلنا harder. و direct كلمة أطول، فخدت more."
      }
     ]
    }
@@ -259,9 +370,27 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Write 4 bars that end with a punchline. Lines 1 to 3 are the setup; line 4 reveals a double meaning or a homophone in its LAST word. The second meaning must say something true about your opponent. Use at least one -er than or the most.",
+    "example": "السطور من 1 لـ 3 تمهيد، والسطر الرابع فيه المفاجأة في آخر كلمة (كلمة بمعنيين زي bars، أو كلمتين نفس النطق زي right و write). من غير شتيمة: الذكاء هو اللي بيضحّك.",
+    "words": [
+     "punchline",
+     "wordplay",
+     "double meaning",
+     "homophone",
+     "simile",
+     "metaphor",
+     "flow",
+     "bars"
+    ]
+   }
   }
  ],
  "intro": "بعد أول open mic، <b>Nour</b> سألت <b>Ziko</b>: «ليه الجمهور صرخ على آخر سطر ليك ومش ليّا؟» الإجابة: الـ <b>punchline</b>، السطر اللي بيضرب في الآخر زي آخر جملة في النكتة. هتعرف إزاي الرابرز بيلعبوا بالكلام: كلمتين نطقهم واحد، وكلمة بمعنيين، واستعارة بتضرب.",
+ "drill": "g-comp",
  "gloss": [
   [
    "rival",

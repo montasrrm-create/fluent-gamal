@@ -7,31 +7,38 @@
  "words": [
   [
    "in my opinion",
-   "في رأيي"
+   "في رأيي",
+   "In my opinion, it's a good idea."
   ],
   [
    "I'm convinced (that)",
-   "أنا مقتنع إن"
+   "أنا مقتنع إن",
+   "I'm convinced it will work."
   ],
   [
    "it depends on",
-   "ده بيعتمد على"
+   "ده بيعتمد على",
+   "It depends on the price."
   ],
   [
    "likely / unlikely",
-   "غالبًا هيحصل / مستبعد"
+   "غالبًا هيحصل / مستبعد",
+   "It's unlikely to happen."
   ],
   [
    "predict",
-   "يتوقع"
+   "يتوقع",
+   "Nobody can predict the future."
   ],
   [
    "threat",
-   "تهديد / خطر"
+   "تهديد / خطر",
+   "Is AI a threat?"
   ],
   [
    "opportunity",
-   "فرصة"
+   "فرصة",
+   "This is a huge opportunity."
   ]
  ],
  "steps": [
@@ -73,6 +80,28 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "خطتك مع الـ AI",
+    "title": "ماتسألش «الـ AI هياخد شغلي؟» اسأل «أنهي جزء من شغلي؟»",
+    "html": "<p>الـ AI مابياخدش «وظايف» مرة واحدة، بياخد <b>مهام</b>. عشان كده أذكى طريقة إنك تقسّم شغلك لمهام، وتحط كل مهمة في خانة من تلاتة:</p>\n<ul><li><b>الـ AI يعملها</b> (<span class=\"en\">automate</span>): حاجات متكررة زي تلخيص اجتماع أو ترجمة أولية.</li><li><b>الـ AI يساعدك فيها</b> (<span class=\"en\">augment</span>): كود، تقارير، أفكار. إنت بتراجع وتقرر.</li><li><b>إنت بس:</b> تفهم العميل، تاخد قرار، تتحمّل المسؤولية، تتفاوض.</li></ul>\n<p><b>مثال:</b> سامي لقى إن أسبوعه فيه حوالي 10 ساعات كود متكرر (الـ AI يساعد)، و 5 ساعات اجتماعات وفهم طلبات العملا (هو بس). الخطة: يتعلم يستخدم الـ AI في الأولى عشان يوفّر وقت، ويقوّي نفسه في التانية.</p>\n<p>💡 ولما تسمع أي توقّع عن المستقبل، اسأل 3 أسئلة: مين اللي بيقول؟ عنده دليل؟ وبيقول <span class=\"en\">will</span> (متأكد) ولا <span class=\"en\">might</span> (احتمال)؟ الخبير الأمين غالبًا بيقول <span class=\"en\">It depends</span>.</p>",
+    "terms": [
+     [
+      "automate",
+      "تخلّي الآلة تعمل المهمة لوحدها"
+     ],
+     [
+      "augment",
+      "تقوّي شغل الإنسان وتساعده"
+     ],
+     [
+      "upskill",
+      "تتعلم مهارات جديدة"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "المستقبل بدرجات",
@@ -91,31 +120,101 @@
     "items": [
      {
       "en": "in my opinion",
-      "ar": "في رأيي"
+      "ar": "في رأيي",
+      "ex": "In my opinion, it's a good idea."
      },
      {
       "en": "I'm convinced (that)",
-      "ar": "أنا مقتنع إن"
+      "ar": "أنا مقتنع إن",
+      "ex": "I'm convinced it will work."
      },
      {
       "en": "it depends on",
-      "ar": "ده بيعتمد على"
+      "ar": "ده بيعتمد على",
+      "ex": "It depends on the price."
      },
      {
       "en": "likely / unlikely",
-      "ar": "غالبًا هيحصل / مستبعد"
+      "ar": "غالبًا هيحصل / مستبعد",
+      "ex": "It's unlikely to happen."
      },
      {
       "en": "predict",
-      "ar": "يتوقع"
+      "ar": "يتوقع",
+      "ex": "Nobody can predict the future."
      },
      {
       "en": "threat",
-      "ar": "تهديد / خطر"
+      "ar": "تهديد / خطر",
+      "ex": "Is AI a threat?"
      },
      {
       "en": "opportunity",
-      "ar": "فرصة"
+      "ar": "فرصة",
+      "ex": "This is a huge opportunity."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "in my opinion",
+      "في رأيي"
+     ],
+     [
+      "I'm convinced (that)",
+      "أنا مقتنع إن"
+     ],
+     [
+      "it depends on",
+      "ده بيعتمد على"
+     ],
+     [
+      "likely / unlikely",
+      "غالبًا هيحصل / مستبعد"
+     ],
+     [
+      "predict",
+      "يتوقع"
+     ],
+     [
+      "threat",
+      "تهديد / خطر"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "___, AI will change education completely.",
+      "answer": "In my opinion",
+      "why": "تعبير In my opinion معناه في رأيي، وبعده فاصلة وبعدين الرأي."
+     },
+     {
+      "text": "I'm not sure. It ___ the situation.",
+      "answer": "depends on",
+      "why": "كلمة depend دايمًا معاها on، والفاعل It خلّى الفعل ياخد s: depends on."
+     },
+     {
+      "text": "Nobody can ___ what will happen next year.",
+      "answer": "predict",
+      "why": "كلمة predict معناها يتوقع، و next year بتأكد إن الكلام عن المستقبل. بعد can الفعل على أصله."
+     },
+     {
+      "text": "Some people see AI as a ___, others see it as an opportunity.",
+      "answer": "threat",
+      "why": "كلمة threat معناها تهديد. الجملة بتقارنها بعكسها opportunity، يعني فرصة."
+     },
+     {
+      "text": "I've bought the tickets. I'm ___ travel next week.",
+      "answer": "going to",
+      "why": "هو اشترى التذاكر خلاص، يعني خطة متقررة، فبنستخدم I'm going to."
      }
     ]
    }
@@ -133,7 +232,7 @@
        "would"
       ],
       "answer": 1,
-      "why": "قرار وخطة جاهزة ← <b>going to</b>."
+      "why": "كلمة already decided معناها إن القرار اتاخد قبل الكلام، والخطة الجاهزة بتاخد going to. أما will فلقرار بييجي في اللحظة."
      },
      {
       "q": "I'm not sure, but it ___ rain later.",
@@ -144,7 +243,7 @@
        "must"
       ],
       "answer": 1,
-      "why": "مش متأكد ← <b>might</b>."
+      "why": "جملة I'm not sure معناها احتمال، فبنقول might. أما must فلحاجة أكيدة، و is going ناقصها to."
      },
      {
       "q": "Which is correct?",
@@ -155,7 +254,7 @@
        "It's depend on you."
       ],
       "answer": 2,
-      "why": "<b>depend on</b>، مش depend of. ومع it لازم s: <b>depends</b>."
+      "why": "كلمة depend دايمًا معاها on مش of. والفاعل It، فالفعل بياخد s: depends. ومن غير 's لأن depend هو الفعل نفسه."
      },
      {
       "q": "\"It's unlikely\" means…",
@@ -166,7 +265,7 @@
        "I don't like it"
       ],
       "answer": 1,
-      "why": "<b>unlikely</b> = غالبًا مش هيحصل."
+      "why": "كلمة likely معناها غالبًا هيحصل، و un بتعكسها: غالبًا مش هيحصل. ولسه فيه احتمال، فهي مش impossible."
      }
     ]
    }
@@ -177,11 +276,13 @@
     "items": [
      {
       "en": "In my opinion AI will create new jobs",
-      "ar": "في رأيي، الذكاء الاصطناعي هيعمل وظايف جديدة"
+      "ar": "في رأيي، الذكاء الاصطناعي هيعمل وظايف جديدة",
+      "why": "نبدأ بـ In my opinion، وبعدها الفاعل AI وبعده will + فعل. و new قبل jobs."
      },
      {
       "en": "It depends on how we use it",
-      "ar": "ده بيعتمد على إحنا هنستخدمه إزاي"
+      "ar": "ده بيعتمد على إحنا هنستخدمه إزاي",
+      "why": "كلمة It depends on وبعدها how. والترتيب بعد how عادي we use it لأنه مش سؤال."
      }
     ]
    }
@@ -192,15 +293,18 @@
     "items": [
      {
       "ar": "في رأيي، الـ AI هيعمل وظايف أكتر من اللي هياخدها.",
-      "en": "In my opinion, AI will create more jobs than it destroys."
+      "en": "In my opinion, AI will create more jobs than it destroys.",
+      "why": "كلمة will للتوقع العام. و more jobs than معناها وظايف أكتر من اللي."
      },
      {
       "ar": "أنا قررت خلاص، هتعلم أستخدم أدوات الـ AI السنة دي.",
-      "en": "I've already decided. I'm going to learn AI tools this year."
+      "en": "I've already decided. I'm going to learn AI tools this year.",
+      "why": "القرار اتاخد خلاص، فاستخدمنا I've decided وبعدها I'm going to للخطة."
      },
      {
       "ar": "مش متأكد، بس ممكن يغيّر شغلي. ده بيعتمد علينا.",
-      "en": "I'm not sure, but it might change my job. It depends on us."
+      "en": "I'm not sure, but it might change my job. It depends on us.",
+      "why": "كلمة might معناها ممكن، وبعدها الفعل على أصله. و depends معاها on، وبعدها us مش we."
      }
     ]
    }
@@ -220,7 +324,24 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Split your job (or the job you want) into three tasks: one AI will do, one AI might help with, and one only a human can do. Write 4–6 sentences with will, might and going to, and end with your plan: 'I'm going to…'.",
+    "example": "زي سامي: قسّم الشغل لمهام. will للتوقع، و might للاحتمال، و going to لخطتك. وابدأ بعبارة رأي زي In my opinion.",
+    "words": [
+     "in my opinion",
+     "I'm convinced (that)",
+     "it depends on",
+     "likely / unlikely",
+     "predict",
+     "threat",
+     "opportunity"
+    ]
+   }
   }
  ],
- "intro": "<b>سامي</b> خد الشغل! بس في أول أسبوع سمع زمايله بيتناقشوا: «الـ AI هياخد شغلنا؟». الشركة عزمت خبيرين يردّوا، وكل واحد شايفها بشكل مختلف. هتتعلم تتوقّع وتقول رأيك بثقة، والفرق بين will و going to و might، وإزاي تحوّل القلق من الـ AI لخطة."
+ "intro": "<b>سامي</b> خد الشغل! بس في أول أسبوع سمع زمايله بيتناقشوا: «الـ AI هياخد شغلنا؟». الشركة عزمت خبيرين يردّوا، وكل واحد شايفها بشكل مختلف. هتتعلم تتوقّع وتقول رأيك بثقة، والفرق بين will و going to و might، وإزاي تحوّل القلق من الـ AI لخطة.",
+ "drill": "g-fut"
 }

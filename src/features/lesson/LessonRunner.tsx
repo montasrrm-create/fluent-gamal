@@ -1,42 +1,65 @@
-// A whole lesson: top bar (close + progress), the current step through the shared StepPlayer, then the end screen.
-// Knows nothing about saving: it reports each item through onItem and the end through onFinish; the page decides.
-import { useEffect, useState } from "preact/hooks";
+// A whole lesson: top bar (close + a segment per screen), the current screen, then the end screen.
+// Knows nothing about saving lessons: it reports every item, every new screen and the end; the page decides.
+import type { ComponentChildren } from "preact";
+import { useEffect, useMemo, useState } from "preact/hooks";
+import type { Track } from "@schema/catalog";
+import type { GrammarUnit } from "@schema/grammar";
 import type { Lesson } from "@schema/lesson";
-import type { ItemResult } from "@schema/result";
+import type { ItemRecord } from "@exercises/_player/saved";
 import { StepPlayer } from "@exercises/_player/StepPlayer";
-import { Button } from "@ui/Button/Button";
-import { ProgressBar } from "@ui/ProgressBar/ProgressBar";
-import { itemId, nextStep, recordItem, startRun, summarize, fraction, type Summary } from "./run";
-import { LessonEnd } from "./LessonEnd";
-import css from "./LessonRunner.module.css";
+import type { Progress } from "@services/progress/progress";
+import { FocusPage } from "@ui/FocusPage/FocusPage";
+import { DrillStage } from "./DrillStage";
+import { LessonEnd, type EndInfo } from "./LessonEnd";
+import { LessonHead } from "./LessonHead";
+import { addPoints, goTo, isNew, nextStep, recordItem, startRun, summarize, type Summary } from "./run";
+import { Segments } from "./Segments";
+import { stagesOf, type Stage } from "./stages";
 
 export interface LessonRunnerProps {
   lesson: Lesson;
-  /** id like "hp-01:3:2" (lesson:step:item) and the item's answers, once it settles */
-  onItem: (id: string, results: ItemResult[]) => void;
-  onFinish: (summary: Summary) => void;
+  track?: Track | undefined;
+  /** the grammar unit practised in the middle, already loaded */
+  unit?: GrammarUnit | null | undefined;
+  progress: Progress;
+  /** the screen to open first (resume) */
+  startAt?: number;
+  /** an item answered for the first time in this run */
+  onItem: (record: ItemRecord) => void;
+  onStep: (step: number) => void;
+  /** the lesson is over: save it and say what comes next */
+  onFinish: (summary: Summary) => EndInfo;
   onClose: () => void;
+  /** extra content of the end screen (save your progress, a daily reminder) */
+  endExtra?: ComponentChildren;
 }
 
-export function LessonRunner({ lesson, onItem, onFinish, onClose }: LessonRunnerProps) {
-  const [run, setRun] = useState(() => startRun(lesson.steps.length));
-  const step = lesson.steps[run.step];
-  const item = (key: string, results: ItemResult[]) => {
-    setRun(s => recordItem(s, key, results));
-    onItem(itemId(lesson.id, run.step, key), results);
+function useRun(p: LessonRunnerProps, total: number) {
+  const [run, setRun] = useState(() => startRun(total, p.startAt));
+  const [end, setEnd] = useState<EndInfo | null>(null);
+  const item = (key: string, record: ItemRecord) => {
+    if (isNew(run, key)) p.onItem(record);
+    setRun(s => recordItem(s, key, record.outcome));
   };
-  // always from the latest state: the last item of a step is recorded in the same tick as the step ends
-  const done = () => setRun(nextStep);
-  useEffect(() => { if (run.finished) onFinish(summarize(run)); }, [run.finished]);   // once, when it finishes
+  useEffect(() => { if (run.finished) setEnd(p.onFinish(summarize(run))); else p.onStep(run.step); }, [run.finished, run.step]);
+  useEffect(() => { scrollTo({ top: 0 }); }, [run.step, run.finished]);
+  return { run, setRun, end, item };
+}
+
+export function LessonRunner(p: LessonRunnerProps) {
+  const stages = useMemo(() => stagesOf(p.lesson, p.unit ?? null), []);
+  const { run, setRun, end, item } = useRun(p, stages.length);
+  const done = () => setRun(nextStep);   // always from the latest state: the last item is recorded in the same tick
+  const screen = (stage: Stage) => (stage.kind === "drill"
+    ? <DrillStage key={run.step} unit={stage.unit} progress={p.progress} onPoints={n => setRun(s => addPoints(s, n))} onDone={done} />
+    : <StepPlayer key={run.step} type={stage.type} data={stage.data} onItem={item} onDone={done} />);
+  const stage = stages[run.step];
   return (
-    <main data-src={__FILE__} class={css.page}>
-      <header class={css.top}>
-        <Button variant="ghost" icon="x" label="اقفل الدرس" onClick={onClose} />
-        <ProgressBar value={fraction(run)} label="تقدّمك في الدرس" />
-      </header>
-      {run.finished || !step
-        ? <LessonEnd title={lesson.title} summary={summarize(run)} onClose={onClose} />
-        : <StepPlayer key={run.step} type={step.type} data={step.data} onItem={item} onDone={done} />}
-    </main>
+    <FocusPage closeLabel="اقفل الدرس" onClose={p.onClose}
+      top={<Segments names={stages.map(s => s.name)} step={run.step} reached={run.reached} finished={run.finished} onGo={i => setRun(s => goTo(s, i))} />}>
+      {run.step === 0 && !run.finished && <LessonHead lesson={p.lesson} track={p.track} />}
+      {!run.finished && stage && screen(stage)}
+      {end && <LessonEnd title={p.lesson.title} summary={summarize(run)} info={end} onClose={p.onClose}>{p.endExtra}</LessonEnd>}
+    </FocusPage>
   );
 }

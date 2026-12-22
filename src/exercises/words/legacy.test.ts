@@ -13,7 +13,7 @@ const oldLessons = (file: string): Record<string, unknown>[] => {
 test("hp-01: [english, arabic, example] pairs become valid {en, ar} items", () => {
   const L = oldLessons("hp.js").find(l => l.id === "hp-01")!;
   const data = fromLegacy(L)!;
-  expect(data.items[0]).toEqual({ en: "give up", ar: "يستسلم / يبطّل" });
+  expect(data.items[0]).toMatchObject({ en: "give up", ar: "يستسلم / يبطّل" });
   expect(data.items).toHaveLength((L.words as unknown[]).length);
   expect(kind.schema.safeParse(data).success).toBe(true);
 });

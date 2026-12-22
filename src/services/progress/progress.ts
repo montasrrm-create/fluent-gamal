@@ -2,14 +2,7 @@
 // saved on every change under the old app's key, so the old and new app share one copy.
 import type { Store } from "../contracts";
 import { parseState, STORAGE_KEY, type State } from "./state";
-import { addXP, localDate, pruneGone, recordMistake, saveForLater, type MistakePayload } from "./rules";
-
-/** the player's Outcome (src/exercises/_player/outcome.ts), described here so services never import exercises */
-export type OutcomeLike =
-  | { kind: "solved"; firstTry: boolean; points: number }
-  | { kind: "mistake"; points: number }
-  | { kind: "later"; points: number }
-  | { kind: "done"; points: number };
+import { localDate, pruneGone } from "./rules";
 
 export type Listener = (s: State) => void;
 
@@ -22,21 +15,11 @@ export interface Progress {
   /** changed since the last markSynced(): the cloud sync has something to send */
   readonly dirty: boolean;
   markSynced(): void;
-  /** one finished item: points, plus «غلطاتك» / «سبتها لبعدين» under key "L:<lessonId>:<itemKey>" (old key format) */
-  applyOutcome(lessonId: string, itemKey: string, outcome: OutcomeLike, payload?: MistakePayload): void;
   /** today's "YYYY-MM-DD" in the learner's local time */
   today(): string;
 }
 
 export interface ProgressDeps { store: Store; now: () => number }
-
-/** the rule an outcome means; null when it changes nothing */
-export function outcomeRule(key: string, o: OutcomeLike, payload: MistakePayload | undefined, at: { now: number; today: string }) {
-  const points = (s: State) => (o.points > 0 ? addXP(s, o.points, at.today) : s);
-  if (o.kind === "mistake") return (s: State) => points(recordMistake(s, key, payload, at.now));
-  if (o.kind === "later") return (s: State) => saveForLater(s, key, payload, at.now);
-  return o.points > 0 ? points : null;
-}
 
 export function createProgress({ store, now }: ProgressDeps): Progress {
   const loaded = parseState(store.read(STORAGE_KEY));
@@ -64,10 +47,6 @@ export function createProgress({ store, now }: ProgressDeps): Progress {
     },
     get dirty() { return dirty; },
     markSynced() { dirty = false; },
-    applyOutcome(lessonId, itemKey, outcome, payload) {
-      const rule = outcomeRule(`L:${lessonId}:${itemKey}`, outcome, payload, { now: now(), today: today() });
-      if (rule) update(rule);
-    },
     today,
   };
 }

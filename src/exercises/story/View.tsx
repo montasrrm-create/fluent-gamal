@@ -53,7 +53,8 @@ export default function StoryView({ data, onDone }: ContentViewProps<StoryData>)
   const paras = useMemo(() => parseStory(data.text), [data.text]);
   const meanings = useMemo(() => new Map(data.glossary.map(([en, ar]) => [termKey(en), ar])), [data.glossary]);
   const parts = useMemo(() => [data.title, ...paras.map(plainText)], [data.title, paras]);
-  const { playing, toggle } = useReadAloud(parts);
+  const [slow, setSlow] = useState(false);
+  const { playing, toggle } = useReadAloud(parts, slow);
 
   return (
     <div data-src={__FILE__} class={css.story}>
@@ -61,6 +62,7 @@ export default function StoryView({ data, onDone }: ContentViewProps<StoryData>)
         <Button icon={playing ? "pause" : "play"} pressed={playing} onClick={toggle}>
           {playing ? "وقّف" : "اسمع القصة"}
         </Button>
+        <Button variant="ghost" icon="snail" pressed={slow} onClick={() => setSlow(!slow)}>أبطأ</Button>
       </div>
       <p class={css.hint}>
         <Icon name="hand" />

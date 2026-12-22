@@ -13,17 +13,29 @@ export interface Heard {
 export interface Capabilities {
   /** say an English sentence; resolves when finished (or at once when sound is off) */
   speak(text: string, opts?: { rate?: number }): Promise<void>;
+  /** silence whatever is being said now */
+  stop(): void;
+  /** can this device say anything? (no voice → no listening questions) */
+  canSpeak: boolean;
+  /** a short feedback sound (silent when the learner turned sounds off) */
+  sfx(name: "right" | "wrong" | "done" | "combo"): void;
   /** listen to the learner once; resolves with the text, or null when nothing usable was heard (reason shown by the service) */
   listen(): Promise<Heard | null>;
   /** can this device listen at all? (no speech engine → the type offers typing instead) */
   canListen: boolean;
+  /** what the learner writes in an open task, kept until they come back (nothing is kept in tests) */
+  draft: { read(): string; save(text: string): void };
 }
 
 /** default: silent and deaf. Tests and the gallery use it; real pages provide the services. */
 export const NO_DEVICE: Capabilities = {
   speak: () => Promise.resolve(),
+  stop: () => undefined,
+  canSpeak: false,
+  sfx: () => undefined,
   listen: () => Promise.resolve(null),
   canListen: false,
+  draft: { read: () => "", save: () => undefined },
 };
 
 const Ctx = createContext<Capabilities>(NO_DEVICE);

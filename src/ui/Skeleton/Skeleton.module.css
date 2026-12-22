@@ -1,0 +1,24 @@
+.box {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.row {
+  block-size: 64px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  animation: glow 1.2s ease-in-out infinite alternate;
+}
+
+.row:first-child {
+  inline-size: 60%;
+  block-size: 30px;
+}
+
+@keyframes glow {
+  to { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row { animation: none; }
+}

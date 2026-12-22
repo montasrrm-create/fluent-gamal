@@ -1,0 +1,156 @@
+{
+ "id": "g-phr",
+ "track": "hp",
+ "lvl": "B1",
+ "title": "phrasal verbs من قصص هوجورتس",
+ "titleEn": "Phrasal verbs (Hogwarts edition)",
+ "hook": "فعل + حرف صغير = معنى جديد خالص. <b>give</b> = يدي، بس <b>give up</b> = يستسلم. هما سر إن كلامك يبقى natural.",
+ "rule": "<div class=\"formula\">فعل + حرف صغير = معنى جديد<br>give = يدي ← give <i>up</i> = يستسلم</div>\n<p>الـ phrasal verb معناه غالبًا مختلف عن معنى الفعل لوحده، عشان كده بنحفظه كوحدة واحدة.</p>\n<p><b>من قصص Hogwarts:</b></p>\n<ul><li>find out = يكتشف</li><li>turn out = يطلع في الآخر</li><li>give up = يستسلم</li><li>put off = يأجّل</li><li>get over = يتخطى</li><li>set off = ينطلق في رحلة</li><li>tell off = يزعق لحد</li><li>look after = ياخد باله من</li></ul>\n<p><b>أفعال من 3 كلمات، وماينفعش تنقّص منها كلمة:</b></p>\n<ul><li>come up with = يطلع بفكرة</li><li>run out of = الحاجة تخلص منه</li><li>look up to = يعتبره قدوة</li><li>look forward to = مستني بحماس</li><li>stand up for = يدافع عن</li><li>stand up to = يقف قصاد</li></ul>\n<p>⚠️ الزمن بيتغير في الفعل بس، والحرف ثابت: give up ← gave up، و find out ← found out.</p>\n<p>⚠️ بعد look forward to بييجي اسم أو ing: looking forward to seeing you.</p>",
+ "examples": [
+  "Neville never gave up.",
+  "It turned out that Snape was protecting Harry.",
+  "Fred and George came up with a crazy plan."
+ ],
+ "items": [
+  {
+   "sentence": "Neville never {gave up}.",
+   "wrong": [
+    "gave out",
+    "gave in to",
+    "gave off"
+   ],
+   "ar": "نيفيل عمره ما استسلم.",
+   "why": "كلمة give up معناها يستسلم، والماضي منها gave up. أما give out فمعناها يوزّع، و give in to يعني يرضخ لحاجة."
+  },
+  {
+   "sentence": "Harry {found out} the truth about Sirius.",
+   "wrong": [
+    "found up",
+    "found off",
+    "founded out"
+   ],
+   "ar": "هاري اكتشف الحقيقة عن سيريوس.",
+   "why": "كلمة find out معناها يكتشف معلومة، وماضي find هو found. كلمة founded معناها أسّس."
+  },
+  {
+   "sentence": "It {turned out} that Snape was protecting Harry.",
+   "wrong": [
+    "turned up",
+    "turned off",
+    "turned in"
+   ],
+   "ar": "طلع في الآخر إن سناب كان بيحمي هاري.",
+   "why": "كلمة turn out معناها «يطلع في الآخر إن». أما turn up فيظهر أو يعلّي الصوت، و turn off يطفي."
+  },
+  {
+   "sentence": "Fred and George {came up with} a crazy plan.",
+   "wrong": [
+    "came up to",
+    "came with up",
+    "came across with"
+   ],
+   "ar": "فريد وجورج طلعوا بخطة مجنونة.",
+   "why": "كلمة come up with معناها يطلع بفكرة، والتلات كلمات لازم ييجوا بنفس الترتيب."
+  },
+  {
+   "sentence": "Ron {ran out of} Bertie Bott's beans.",
+   "wrong": [
+    "ran away of",
+    "ran off of",
+    "ran out"
+   ],
+   "ar": "رون خلصت منه الحلويات.",
+   "why": "كلمة run out of معناها الحاجة تخلص من عندك. لو بعدها الحاجة نفسها، لازم of."
+  },
+  {
+   "sentence": "Harry {looks up to} Dumbledore.",
+   "wrong": [
+    "looks after",
+    "looks for",
+    "looks up"
+   ],
+   "ar": "هاري بيقتدي بدمبلدور.",
+   "why": "كلمة look up to معناها يعتبره قدوة. أما look after فياخد باله من، و look for يدوّر على."
+  },
+  {
+   "sentence": "Stop {putting off} your homework, Ron!",
+   "wrong": [
+    "putting on",
+    "putting out",
+    "putting up"
+   ],
+   "ar": "بطّل تأجيل الواجب يا رون!",
+   "why": "كلمة put off معناها يأجّل، وبعد Stop بنحط ing. أما putting on فمعناها بيلبس."
+  },
+  {
+   "sentence": "I'm really {looking forward to} the Yule Ball.",
+   "wrong": [
+    "looking after",
+    "looking out to",
+    "looking forward"
+   ],
+   "ar": "أنا مستني حفلة الكريسماس بحماس.",
+   "why": "كلمة look forward to معناها مستني بحماس، وماينفعش نشيل to."
+  },
+  {
+   "sentence": "Hermione {stood up for} Neville.",
+   "wrong": [
+    "stood up to",
+    "stood for up",
+    "stood out for"
+   ],
+   "ar": "هيرميون دافعت عن نيفيل.",
+   "why": "كلمة stand up for معناها يدافع عن حد. لو قلنا to هيبقى وقف قصاده."
+  },
+  {
+   "sentence": "Neville {stood up to} his friends.",
+   "wrong": [
+    "stood up for",
+    "stood to up",
+    "stood out"
+   ],
+   "ar": "نيفيل وقف قصاد صحابه.",
+   "why": "كلمة stand up to معناها يقف قصاد حد. الفرق كله في الحرف: to = قصاده، و for = في صفه."
+  },
+  {
+   "sentence": "It took Harry years to {get over} Sirius's death.",
+   "wrong": [
+    "get through over",
+    "get off",
+    "get on"
+   ],
+   "ar": "هاري أخد سنين عشان يتخطى موت سيريوس.",
+   "why": "كلمة get over معناها يتخطى حزن أو مرض. أما get on فيركب أو يتفاهم مع حد."
+  },
+  {
+   "sentence": "Can you {look after} my owl this weekend?",
+   "wrong": [
+    "look for",
+    "look up",
+    "look at after"
+   ],
+   "ar": "ممكن تاخد بالك من البومة بتاعتي الويك إند ده؟",
+   "why": "كلمة look after معناها ياخد باله من. أما look for فيدوّر على، و look up يدوّر على معلومة."
+  },
+  {
+   "sentence": "Harry {set off} for Hogwarts early in the morning.",
+   "wrong": [
+    "set up",
+    "set out of",
+    "set on"
+   ],
+   "ar": "هاري انطلق لهوجورتس بدري الصبح.",
+   "why": "كلمة set off معناها ينطلق في رحلة. أما set up فيأسّس أو يجهّز."
+  },
+  {
+   "sentence": "Professor McGonagall {told off} the twins.",
+   "wrong": [
+    "told up",
+    "told on",
+    "told over"
+   ],
+   "ar": "ماكجونجال زعقت للتوأم.",
+   "why": "كلمة tell off معناها يزعق لحد عشان غلط. أما tell on فمعناها يفتن عليه."
+  }
+ ]
+}

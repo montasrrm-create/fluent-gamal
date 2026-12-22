@@ -1,0 +1,20 @@
+.hub {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.total {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.units {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (width >= 768px) {
+  .units {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -7,35 +7,43 @@
  "words": [
   [
    "give up",
-   "يستسلم / يبطّل"
+   "يستسلم / يبطّل",
+   "Don't give up on your dreams."
   ],
   [
    "stand up for",
-   "يدافع عن (حد أو حاجة)"
+   "يدافع عن (حد أو حاجة)",
+   "Always stand up for your friends."
   ],
   [
    "stand up to",
-   "يقف قصاد حد ويواجهه"
+   "يقف قصاد حد ويواجهه",
+   "He stood up to the bigger boys."
   ],
   [
    "find out",
-   "يكتشف / يعرف معلومة جديدة"
+   "يكتشف / يعرف معلومة جديدة",
+   "I found out the truth last night."
   ],
   [
    "look up to",
-   "يعتبره قدوة"
+   "يعتبره قدوة",
+   "I look up to my father."
   ],
   [
    "turn out",
-   "يطلع في الآخر / يتضح إن"
+   "يطلع في الآخر / يتضح إن",
+   "The test turned out to be easy."
   ],
   [
    "clumsy",
-   "أخرق / إيده تقيلة"
+   "أخرق / إيده تقيلة",
+   "I'm so clumsy — I broke another glass."
   ],
   [
    "brave",
-   "شجاع"
+   "شجاع",
+   "You were really brave today."
   ]
  ],
  "steps": [
@@ -89,40 +97,142 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "قوس تطوّر الشخصية",
+    "title": "3 أسئلة تحلل بيها أي شخصية: Neville كمثال",
+    "html": "<p>أي شخصية حلوة في قصة (أو في الحياة) تقدر تفهمها بـ 3 أسئلة:</p>\n<ol><li><b>عايز إيه؟</b> (<span class=\"en\">motivation</span>): Neville كان عايز يخلّي أهله فخورين بيه.</li>\n<li><b>خايف من إيه؟</b> (<span class=\"en\">fear</span>): خايف يفشل، وخايف من Snape، وخايف يبان ضعيف قدام الناس.</li>\n<li><b>اتغيّر إزاي؟</b> (<span class=\"en\">character arc</span>): من ولد بيترعش لواحد بيقف قصاد الكل.</li></ol>\n<p>💡 سر قوس Neville: الشجاعة ماجتش مرة واحدة. اتبنت من مواقف صغيرة: مرة يقف قصاد صحابه، ومرة يدافع عن حد. يعني الـ <span class=\"en\">growth</span> بيحصل بخطوات صغيرة، مش بمعجزة.</p>\n<p>في حياتك: لو حاسس إنك «مش هيطلع منك حاجة»، اسأل نفسك الـ 3 أسئلة، واختار موقف صغير واحد الأسبوع ده تبقى فيه أشجع حبة صغيرين.</p>",
+    "terms": [
+     [
+      "motivation",
+      "الدافع: الشخص عايز إيه"
+     ],
+     [
+      "fear",
+      "الخوف اللي بيحرّك الشخصية"
+     ],
+     [
+      "character arc",
+      "قوس التطوّر: الشخصية اتغيرت إزاي من الأول للآخر"
+     ],
+     [
+      "growth",
+      "النمو / التطوّر"
+     ]
+    ]
+   }
+  },
+  {
    "type": "words",
    "data": {
     "items": [
      {
       "en": "give up",
-      "ar": "يستسلم / يبطّل"
+      "ar": "يستسلم / يبطّل",
+      "ex": "Don't give up on your dreams."
      },
      {
       "en": "stand up for",
-      "ar": "يدافع عن (حد أو حاجة)"
+      "ar": "يدافع عن (حد أو حاجة)",
+      "ex": "Always stand up for your friends."
      },
      {
       "en": "stand up to",
-      "ar": "يقف قصاد حد ويواجهه"
+      "ar": "يقف قصاد حد ويواجهه",
+      "ex": "He stood up to the bigger boys."
      },
      {
       "en": "find out",
-      "ar": "يكتشف / يعرف معلومة جديدة"
+      "ar": "يكتشف / يعرف معلومة جديدة",
+      "ex": "I found out the truth last night."
      },
      {
       "en": "look up to",
-      "ar": "يعتبره قدوة"
+      "ar": "يعتبره قدوة",
+      "ex": "I look up to my father."
      },
      {
       "en": "turn out",
-      "ar": "يطلع في الآخر / يتضح إن"
+      "ar": "يطلع في الآخر / يتضح إن",
+      "ex": "The test turned out to be easy."
      },
      {
       "en": "clumsy",
-      "ar": "أخرق / إيده تقيلة"
+      "ar": "أخرق / إيده تقيلة",
+      "ex": "I'm so clumsy — I broke another glass."
      },
      {
       "en": "brave",
-      "ar": "شجاع"
+      "ar": "شجاع",
+      "ex": "You were really brave today."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "give up",
+      "يستسلم / يبطّل"
+     ],
+     [
+      "stand up for",
+      "يدافع عن (حد أو حاجة)"
+     ],
+     [
+      "stand up to",
+      "يقف قصاد حد ويواجهه"
+     ],
+     [
+      "find out",
+      "يكتشف / يعرف معلومة جديدة"
+     ],
+     [
+      "look up to",
+      "يعتبره قدوة"
+     ],
+     [
+      "turn out",
+      "يطلع في الآخر / يتضح إن"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "Hermione never ___ when a spell was difficult. She tried again and again until she got it right.",
+      "answer": "gave up",
+      "why": "كلمة give up معناها يستسلم، و tried again and again عكسها، فمعنى never gave up إنها كمّلت."
+     },
+     {
+      "text": "In the end, Harry ___ that Snape had been protecting him all along.",
+      "answer": "found out",
+      "why": "كلمة find out معناها يكتشف معلومة، وماضيها found out."
+     },
+     {
+      "text": "Ron ___ his older brothers, especially Bill and Charlie.",
+      "answer": "looked up to",
+      "why": "كلمة look up to معناها يعتبره قدوة، وده بيبقى مع حد أكبر أو أنجح."
+     },
+     {
+      "text": "Harry ___ Draco when Draco was laughing at Neville.",
+      "answer": "stood up to",
+      "why": "كلمة stand up to معناها يقف قصاد حد، و Draco هو اللي كان بيضايق."
+     },
+     {
+      "text": "Hermione always ___ the younger students when people laughed at them.",
+      "answer": "stood up for",
+      "why": "كلمة stand up for معناها يدافع عن حد، والطلبة الصغيرين هم اللي محتاجين دفاع."
+     },
+     {
+      "text": "Their kind new teacher ___ to be a wolf at night!",
+      "answer": "turned out",
+      "why": "كلمة turn out معناها يطلع في الآخر عكس المتوقع: مدرس طيب طلع ديب."
      }
     ]
    }
@@ -173,7 +283,7 @@
        "look up"
       ],
       "answer": 0,
-      "why": "<b>find out about</b> = تعرف بخبر أو بحاجة كانت مستخبية."
+      "why": "كلمة find out about معناها تعرف بخبر كان مستخبي. أما turn out فمعناها يطلع في الآخر، و look up يدوّر على معلومة."
      }
     ]
    }
@@ -184,15 +294,18 @@
     "items": [
      {
       "en": "I will never give up",
-      "ar": "عمري ما هستسلم"
+      "ar": "عمري ما هستسلم",
+      "why": "كلمة never بتيجي بين will والفعل: will never give up."
      },
      {
       "en": "She found out the truth",
-      "ar": "هي عرفت الحقيقة"
+      "ar": "هي عرفت الحقيقة",
+      "why": "الفعل found out ماييجيش بينه وبين الحرف حاجة هنا، وبعده the truth."
      },
      {
       "en": "He turned out to be a hero",
-      "ar": "طلع في الآخر بطل"
+      "ar": "طلع في الآخر بطل",
+      "why": "كلمة turned out بعدها to be + الوصف: طلع بطل."
      }
     ]
    }
@@ -203,15 +316,18 @@
     "items": [
      {
       "ar": "نيفيل كان خايف، بس عمره ما استسلم.",
-      "en": "Neville was scared, but he never gave up."
+      "en": "Neville was scared, but he never gave up.",
+      "why": "كلمة never معاها الفعل مثبت gave up. مانقولش didn't never لأن النفي مرة واحدة."
      },
      {
       "ar": "طلع في الآخر من أشجع الأبطال في القصة.",
-      "en": "In the end, he turned out to be one of the bravest heroes."
+      "en": "In the end, he turned out to be one of the bravest heroes.",
+      "why": "تعبير one of the بعده صفة عليا واسم جمع: one of the bravest heroes."
      },
      {
       "ar": "أنا معتبر أهلي قدوة عشان عمرهم ما استسلموا.",
-      "en": "I look up to my parents because they never gave up."
+      "en": "I look up to my parents because they never gave up.",
+      "why": "كلمة look up to مضارع لأنها حقيقة مستمرة. و never gave up ماضي، ومثبت بعد never."
      }
     ]
    }
@@ -231,9 +347,27 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Pick a character you love (book, film, series or game). Answer the 3 questions: What do they want? What are they afraid of? How did they change? Write 4–6 sentences with 2 of the new words from this lesson (stand up to, find out…).",
+    "example": "اختار شخصية بتحبها وجاوب على الـ 3 أسئلة. مثلًا: At first, he was… but he turned out to be… He never gave up because…",
+    "words": [
+     "give up",
+     "stand up for",
+     "stand up to",
+     "find out",
+     "look up to",
+     "turn out",
+     "clumsy",
+     "brave"
+    ]
+   }
   }
  ],
  "intro": "<b>هاري بوتر</b> سلسلة روايات وأفلام عن ولد يتيم يكتشف إنه ساحر، ويروح يدرس في <b>Hogwarts</b>: مدرسة داخلية للسحرة جوه قلعة ضخمة. <b>Neville</b> واحد من زمايله: خجول، وإيده تقيلة، وبيترعب من مدرس قاسي اسمه <b>Snape</b>. كله كان بيقول عليه «مش هيطلع منه حاجة»… بس استنى تشوف آخرته. في حكايته 6 phrasal verbs (فعل + حرف صغير بيغيّر معناه). اسمعها الأول من غير ما تقرا.",
+ "drill": "g-phr",
  "gloss": [
   [
    "wizard",

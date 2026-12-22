@@ -8,7 +8,8 @@ import { RawStep } from "./step";
 
 export const LessonId = z.string().regex(/^[a-z]{2}-(?:p)?[a-z0-9]+(?:-[a-z0-9]+)*$/, 'like "hp-01" or "br-p03"');
 
-export const Word = pair(40, 80);
+/** [English, Arabic, example sentence?] */
+export const Word = z.tuple([english(40), arabic(80, 1), english(200).optional()]);
 export type Word = z.infer<typeof Word>;
 
 export const Lesson = z.object({
@@ -18,9 +19,11 @@ export const Lesson = z.object({
   title: arabic(120),
   titleEn: english(120).optional(),
   minutes: z.number().int().min(1).max(60),
-  intro: rich(400).optional(),
+  intro: rich(800).optional(),
   words: z.array(Word).min(4).max(14),
-  gloss: z.array(Word).max(40).optional(),
+  gloss: z.array(pair(60, 120)).max(40).optional(),
+  /** the grammar unit practised in the middle of the lesson (a short round after the quiz) */
+  drill: z.string().regex(/^g-[a-z0-9-]+$/).optional(),
   steps: z.array(RawStep).min(1).max(40),
 }).strict();
 export type Lesson = z.infer<typeof Lesson>;

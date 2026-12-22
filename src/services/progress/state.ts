@@ -45,7 +45,8 @@ const StateSchema = z.looseObject({
   profile: Stamped.nullable().optional().catch(undefined),
   cur: Stamped.nullable().optional().catch(undefined),
   sound: z.boolean().optional().catch(undefined),
-  speed: optNum,
+  /** the voice speed chosen in the profile (services/audio/speed.ts) */
+  speed: z.enum(["calm", "normal", "native"]).optional().catch(undefined),
   lvlSeen: optNum,
   ptsSeen: optNum,
   goalHit: optStr,

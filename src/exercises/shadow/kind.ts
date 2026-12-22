@@ -23,10 +23,10 @@ export default defineKind<ShadowData, ShadowItem>({
   blurb: "اسمع الجملة وقولها بصوتك",
   icon: "mic-vocal",
   role: "exercise",
+  practice: { one: "جملة", many: "جمل" },
   schema: ShadowData,
   items: data => data.items,
-  // the sentence itself: stays stable if the lesson's order changes (mistakes, saved-for-later)
-  itemKey: item => item.en.toLowerCase(),
+  itemKey: (_item, i) => String(i),
   points: { firstTry: 15, retry: 15 },
-  mistakes: item => [{ id: `s:${item.en.toLowerCase()}`, mistake: { t: "say", en: item.en } }],
+  mistakes: (item, key) => [{ id: `s:${key}`, mistake: { t: "say", en: item.en } }],
 });

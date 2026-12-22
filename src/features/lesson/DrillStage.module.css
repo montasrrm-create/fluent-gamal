@@ -1,0 +1,16 @@
+.stage {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.rule summary {
+  min-block-size: var(--tap);
+  color: var(--text-2);
+  line-height: var(--tap);
+  cursor: pointer;
+}

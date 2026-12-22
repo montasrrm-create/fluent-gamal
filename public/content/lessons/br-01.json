@@ -7,31 +7,38 @@
  "words": [
   [
    "flow",
-   "طريقة إلقاء الراب / التدفق"
+   "طريقة إلقاء الراب / التدفق",
+   "His flow is crazy."
   ],
   [
    "beat",
-   "البيت (الإيقاع)"
+   "البيت (الإيقاع)",
+   "This beat is fire."
   ],
   [
    "rhyme",
-   "قافية / يقفّي"
+   "قافية / يقفّي",
+   "Night rhymes with light."
   ],
   [
    "bars",
-   "سطور الراب"
+   "سطور الراب",
+   "He dropped some hard bars."
   ],
   [
    "crowd",
-   "الجمهور"
+   "الجمهور",
+   "The crowd went wild."
   ],
   [
    "opponent",
-   "الخصم / المنافس"
+   "الخصم / المنافس",
+   "He destroyed his opponent."
   ],
   [
    "punchline",
-   "السطر اللي فيه الضربة / الإفيه"
+   "السطر اللي فيه الضربة / الإفيه",
+   "That punchline was so smart."
   ]
  ],
  "steps": [
@@ -89,6 +96,28 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "صنعة القافية",
+    "title": "نظام القافية: إزاي تخلي سطورك ليها إيقاع يشدّ الودن",
+    "html": "<p>القافية في الإنجليزي <b>بالصوت مش بالحروف</b>: <span class=\"en\">knife</span> و <span class=\"en\">life</span> قافية، و <span class=\"en\">fight</span> و <span class=\"en\">night</span> قافية، حتى لو الكتابة مختلفة. اسمع الكلمة بودنك قبل ما تحكم.</p>\n<p><b>نظامين لازم تعرفهم</b> (<span class=\"en\">rhyme scheme</span>):</p>\n<ul><li><b>AABB</b>: كل سطرين ورا بعض قافية واحدة. ده اللي عمله Blaze: <span class=\"en\">word / heard</span> وبعدين <span class=\"en\">friend / end</span>. سهل وواضح، بس متوقع.</li>\n<li><b>ABAB</b>: السطر الأول مع التالت، والتاني مع الرابع. ده اللي عمله Ziko: <span class=\"en\">sound / true / found / do</span>. الودن بتستنى القافية، فلما تيجي بتفرح أكتر.</li></ul>\n<p>💡 <b>سر Ziko</b>: القافية بتخلّي الناس تسمع، بس <b>الفكرة</b> هي اللي بتفجّرهم. Blaze قال عليه «هادي»، فـ Ziko بقى الحرف الساكت في <span class=\"en\">know</span>: مش سامعينه، بس من غيره الكلمة تبقى <span class=\"en\">now</span>. وحط الضربة في <b>آخر السطر</b>.</p>\n<p><b>في حياتك</b>: نفس الفكرة بتنفع في كابشن أو شعار أو أي جملة عايز الناس تفتكرها: جملة قصيرة، قافية بالصوت، والكلمة المهمة في الآخر.</p>",
+    "terms": [
+     [
+      "rhyme scheme",
+      "نظام القافية"
+     ],
+     [
+      "couplet",
+      "سطرين ورا بعض بنفس القافية"
+     ],
+     [
+      "end rhyme",
+      "قافية في آخر السطر"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "الكتابة ≠ النطق",
@@ -106,31 +135,96 @@
     "items": [
      {
       "en": "flow",
-      "ar": "طريقة إلقاء الراب / التدفق"
+      "ar": "طريقة إلقاء الراب / التدفق",
+      "ex": "His flow is crazy."
      },
      {
       "en": "beat",
-      "ar": "البيت (الإيقاع)"
+      "ar": "البيت (الإيقاع)",
+      "ex": "This beat is fire."
      },
      {
       "en": "rhyme",
-      "ar": "قافية / يقفّي"
+      "ar": "قافية / يقفّي",
+      "ex": "Night rhymes with light."
      },
      {
       "en": "bars",
-      "ar": "سطور الراب"
+      "ar": "سطور الراب",
+      "ex": "He dropped some hard bars."
      },
      {
       "en": "crowd",
-      "ar": "الجمهور"
+      "ar": "الجمهور",
+      "ex": "The crowd went wild."
      },
      {
       "en": "opponent",
-      "ar": "الخصم / المنافس"
+      "ar": "الخصم / المنافس",
+      "ex": "He destroyed his opponent."
      },
      {
       "en": "punchline",
-      "ar": "السطر اللي فيه الضربة / الإفيه"
+      "ar": "السطر اللي فيه الضربة / الإفيه",
+      "ex": "That punchline was so smart."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "flow",
+      "طريقة إلقاء الراب / التدفق"
+     ],
+     [
+      "beat",
+      "البيت (الإيقاع)"
+     ],
+     [
+      "rhyme",
+      "قافية / يقفّي"
+     ],
+     [
+      "bars",
+      "سطور الراب"
+     ],
+     [
+      "crowd",
+      "الجمهور"
+     ],
+     [
+      "opponent",
+      "الخصم / المنافس"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "Night ___ with light.",
+      "answer": "rhymes",
+      "why": "كلمة rhyme معناها على نفس القافية: night و light. الفاعل مفرد فالفعل خد s، وبعدها with."
+     },
+     {
+      "text": "The ___ went crazy when he finished.",
+      "answer": "crowd",
+      "why": "كلمة crowd معناها الجمهور، وهو اللي went crazy، يعني اتجنن من الحماس."
+     },
+     {
+      "text": "His last ___ destroyed his opponent.",
+      "answer": "punchline",
+      "why": "كلمة punchline هي آخر سطر جامد بيضرب الخصم، وعشان كده دمّرته."
+     },
+     {
+      "text": "I love this ___. Turn the music up!",
+      "answer": "beat",
+      "why": "كلمة beat هي مزيكا الراب، و Turn the music up بتوضح إن الكلام عن المزيكا."
      }
     ]
    }
@@ -148,7 +242,7 @@
        "now"
       ],
       "answer": 3,
-      "why": "<b>now</b> بتتنطق «ناو»، مش «-أو» زي الباقي."
+      "why": "كلمة now آخرها بيتنطق «آو». الباقي آخرهم صوت «أو» زي go، حتى لو كتابتهم مختلفة. القافية بالصوت مش بالحروف."
      },
      {
       "q": "In \"know\", which letter is silent?",
@@ -159,7 +253,7 @@
        "w"
       ],
       "answer": 1,
-      "why": "الـ <b>k</b> قبل n في أول الكلمة مابتتنطقش: know، knife، knee."
+      "why": "حرف k قبل n في أول الكلمة مابيتنطقش: know و knife و knee. عشان كده know و no نفس النطق."
      },
      {
       "q": "In \"listen\", which letter is silent?",
@@ -170,7 +264,7 @@
        "n"
       ],
       "answer": 2,
-      "why": "<b>listen</b> = «ليسن». نفس الحكاية في often و castle."
+      "why": "كلمة listen بتتنطق «ليسن»، وحرف t ساكت. نفس الحكاية في often و castle."
      },
      {
       "q": "Which pair rhymes?",
@@ -203,11 +297,13 @@
     "items": [
      {
       "en": "I am the silent letter in know",
-      "ar": "أنا الحرف الساكت في know"
+      "ar": "أنا الحرف الساكت في know",
+      "why": "الترتيب: I am + الوصف. الصفة silent قبل letter، وبعدها in know، يعني الحرف الساكت في الكلمة دي."
      },
      {
       "en": "You can't hear me but I'm always around",
-      "ar": "مش سامعني، بس أنا موجود دايمًا"
+      "ar": "مش سامعني، بس أنا موجود دايمًا",
+      "why": "كلمة but بتربط جملتين عكس بعض. و always بتيجي بعد I'm وقبل around."
      }
     ]
    }
@@ -218,15 +314,18 @@
     "items": [
      {
       "ar": "القافية بالصوت مش بالكتابة، فاسمع الكلمة الأول.",
-      "en": "Rhyme is about sound, not spelling, so listen to the word first."
+      "en": "Rhyme is about sound, not spelling, so listen to the word first.",
+      "why": "بنقول about sound, not spelling عشان نوضح الفرق. و listen دايمًا معاها to."
      },
      {
       "ar": "الجمهور سكت ثانية، وبعدين انفجر بعد الـ punchline.",
-      "en": "The crowd went silent for a second, then exploded after the punchline."
+      "en": "The crowd went silent for a second, then exploded after the punchline.",
+      "why": "حدثين ورا بعض في الماضي: went و exploded. و go silent معناها يسكت."
      },
      {
       "ar": "خصمه ابتسم وقال سطور بسيطة بس فيها فكرة.",
-      "en": "His opponent smiled and said simple bars with a real idea."
+      "en": "His opponent smiled and said simple bars with a real idea.",
+      "why": "الأحداث المتتالية بتاخد ماضي بسيط: smiled و said. و with هنا معناها «فيها»."
      }
     ]
    }
@@ -246,9 +345,26 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Write 4 bars about your day (or about learning English) with an ABAB rhyme scheme: lines 1 and 3 rhyme, and lines 2 and 4 rhyme. Build it on one idea about yourself, and put your strongest word at the end of line 4.",
+    "example": "خد صفة فيك وخليها صورة، زي Ziko: هادي ← الحرف الساكت. كلمات بتقفّي بالصوت: day / way و night / light. وخلي آخر كلمة في السطر الرابع هي الأقوى.",
+    "words": [
+     "flow",
+     "beat",
+     "rhyme",
+     "bars",
+     "crowd",
+     "opponent",
+     "punchline"
+    ]
+   }
   }
  ],
  "intro": "الـ <b>battle rap</b> منافسة بين رابرين قصاد بعض قدام جمهور: كل واحد بيقول سطور مقفّاة (<b>bars</b>) يحفّل بيها على التاني، والجمهور بصريخه هو الحَكَم. في الـ track ده هتتابع <b>Nour</b>، بنت بتحضر أول باتل في حياتها، وبتتعلم الصنعة من <b>Ziko</b> خطوة بخطوة. أول سلاح: القافية والنطق.",
+ "drill": "g-should",
  "gloss": [
   [
    "take away",

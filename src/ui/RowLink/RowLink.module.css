@@ -1,0 +1,38 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 56px;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--focus);
+}
+
+.row > svg {
+  flex: none;
+  color: var(--text-3);
+}
+
+.grow {
+  display: grid;
+  flex: 1;
+}
+
+.hint {
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+@media (hover: hover) {
+  .row:hover {
+    border-color: var(--border-2);
+    background: var(--surface-2);
+  }
+}

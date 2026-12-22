@@ -7,35 +7,43 @@
  "words": [
   [
    "counteroffer",
-   "عرض مضاد"
+   "عرض مضاد",
+   "She made a counteroffer of 15%."
   ],
   [
    "royalty",
-   "نسبة على كل قطعة بتتباع"
+   "نسبة على كل قطعة بتتباع",
+   "I want a $2 royalty on every unit."
   ],
   [
    "leverage",
-   "ورقة ضغط / نقطة قوة في التفاوض"
+   "ورقة ضغط / نقطة قوة في التفاوض",
+   "Two offers give you leverage."
   ],
   [
    "deal-breaker",
-   "حاجة تبوّظ الصفقة"
+   "حاجة تبوّظ الصفقة",
+   "No patent? That's a deal-breaker."
   ],
   [
    "walk away",
-   "تقوم وتسيب الصفقة"
+   "تقوم وتسيب الصفقة",
+   "Be ready to walk away."
   ],
   [
    "margin",
-   "هامش الربح"
+   "هامش الربح",
+   "Our margin is 60%."
   ],
   [
    "scalable",
-   "ينفع يكبر بسرعة"
+   "ينفع يكبر بسرعة",
+   "Is this business scalable?"
   ],
   [
    "due diligence",
-   "مراجعة وفحص قبل الاستثمار"
+   "مراجعة وفحص قبل الاستثمار",
+   "The deal depends on due diligence."
   ]
  ],
  "steps": [
@@ -89,6 +97,32 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "حسبة الصفقة",
+    "title": "نسبة أكبر ولا royalty؟ حوّل كل عرض لأرقام قبل ما تختار",
+    "html": "<p>العرضين قدام ليلى بنفس الفلوس (150 ألف دولار)، بس التمن مختلف. عشان تختار، حوّل كل عرض لأرقام:</p>\n<p><b>عرض نادية:</b> 25%، يعني تقييم 150,000 ÷ 0.25 = <b>600 ألف</b> بس، وليلى شايفة شركتها بمليون ونص. وكمان ربع الشركة بيروح للأبد.</p>\n<p><b>عرض فيكتور:</b> 10% (التقييم اللي ليلى طلبته) + <span class=\"en\">$3 royalty</span>. عشان يرجّع الـ 150 ألف لازم تتباع 150,000 ÷ 3 = <b>50,000 زجاجة</b>. هي بتبيع 30,000 زجاجة في السنة (900 ألف ÷ 30)، يعني حوالي <b>20 شهر</b> الـ royalty بتاكل فيهم من الـ <span class=\"en\">cash flow</span>.</p>\n<p><b>قاعدة الـ leverage:</b> أقوى ورقة في أي تفاوض إن عندك بديل. عشان عندها عرضين، ليلى قدرت تقول <span class=\"en\">If you came down to 18%, I'd take it</span> من غير خوف.</p>\n<p>⚠️ الـ <span class=\"en\">due diligence</span> بييجي بعد الحلقة: المستثمر بيراجع أرقامك بجد. لو كنت مكبّر حاجة في الـ pitch، الصفقة بتقع.</p>\n<p>💡 في حياتك: قبل ما ترد على عرض شغل، دوّر على عرض تاني. ده الـ leverage بتاعك.</p>",
+    "terms": [
+     [
+      "royalty",
+      "مبلغ ثابت على كل قطعة بتتباع"
+     ],
+     [
+      "leverage",
+      "ورقة ضغط في التفاوض"
+     ],
+     [
+      "due diligence",
+      "فحص الأرقام قبل الدفع"
+     ],
+     [
+      "dilution",
+      "نسبتك في الشركة بتقل لما حد ياخد حصة"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "التفاوض بالشرط التاني (أشيك وأهدى)",
@@ -106,35 +140,106 @@
     "items": [
      {
       "en": "counteroffer",
-      "ar": "عرض مضاد"
+      "ar": "عرض مضاد",
+      "ex": "She made a counteroffer of 15%."
      },
      {
       "en": "royalty",
-      "ar": "نسبة على كل قطعة بتتباع"
+      "ar": "نسبة على كل قطعة بتتباع",
+      "ex": "I want a $2 royalty on every unit."
      },
      {
       "en": "leverage",
-      "ar": "ورقة ضغط / نقطة قوة في التفاوض"
+      "ar": "ورقة ضغط / نقطة قوة في التفاوض",
+      "ex": "Two offers give you leverage."
      },
      {
       "en": "deal-breaker",
-      "ar": "حاجة تبوّظ الصفقة"
+      "ar": "حاجة تبوّظ الصفقة",
+      "ex": "No patent? That's a deal-breaker."
      },
      {
       "en": "walk away",
-      "ar": "تقوم وتسيب الصفقة"
+      "ar": "تقوم وتسيب الصفقة",
+      "ex": "Be ready to walk away."
      },
      {
       "en": "margin",
-      "ar": "هامش الربح"
+      "ar": "هامش الربح",
+      "ex": "Our margin is 60%."
      },
      {
       "en": "scalable",
-      "ar": "ينفع يكبر بسرعة"
+      "ar": "ينفع يكبر بسرعة",
+      "ex": "Is this business scalable?"
      },
      {
       "en": "due diligence",
-      "ar": "مراجعة وفحص قبل الاستثمار"
+      "ar": "مراجعة وفحص قبل الاستثمار",
+      "ex": "The deal depends on due diligence."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "counteroffer",
+      "عرض مضاد"
+     ],
+     [
+      "royalty",
+      "نسبة على كل قطعة بتتباع"
+     ],
+     [
+      "leverage",
+      "ورقة ضغط / نقطة قوة في التفاوض"
+     ],
+     [
+      "deal-breaker",
+      "حاجة تبوّظ الصفقة"
+     ],
+     [
+      "walk away",
+      "تقوم وتسيب الصفقة"
+     ],
+     [
+      "margin",
+      "هامش الربح"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "She didn't accept. She made a ___ of 15%.",
+      "answer": "counteroffer",
+      "why": "كلمة counteroffer معناها عرض مضاد، والدليل إنها مارضيتش وقالت 15%."
+     },
+     {
+      "text": "I want a $2 ___ on every unit you sell.",
+      "answer": "royalty",
+      "why": "كلمة royalty معناها مبلغ على كل قطعة بتتباع، و on every unit بتشرحها."
+     },
+     {
+      "text": "No patent? Sorry, that's a ___.",
+      "answer": "deal-breaker",
+      "why": "كلمة deal-breaker معناها حاجة بتلغي الصفقة، وكلمة Sorry بتأكد الرفض."
+     },
+     {
+      "text": "Having two offers gave her ___.",
+      "answer": "leverage",
+      "why": "كلمة leverage معناها ورقة ضغط، وعرضين بيدّوك قوة في التفاوض."
+     },
+     {
+      "text": "If the price is too low, be ready to ___.",
+      "answer": "walk away",
+      "why": "كلمة walk away معناها تسيب الصفقة وتمشي، وده اللي بتعمله لو السعر قليل."
      }
     ]
    }
@@ -163,7 +268,7 @@
        "You must accept 15%."
       ],
       "answer": 1,
-      "why": "<b class='en'>Would you do it for…?</b> مؤدبة ومحترفة."
+      "why": "السؤال بـ Would you بيدّي الطرف التاني فرصة يوافق بكرامته. الأمر أو التهديد بيخليه يقفل التفاوض."
      },
      {
       "q": "\"If you came down to 18%, I'd take it.\" Is the founder sure the Shark will agree?",
@@ -174,7 +279,7 @@
        "It's an order"
       ],
       "answer": 1,
-      "why": "الشرط التاني بيخلي العرض «اقتراح» مش أمر."
+      "why": "كلمة If + ماضي بتخلي العرض اقتراح مؤدب: «لو نزلت، كنت هقبل». مش ضامن الموافقة، ومش بيتكلم عن الماضي."
      },
      {
       "q": "You're Laila. Which deal do you take?",
@@ -196,15 +301,18 @@
     "items": [
      {
       "en": "Would you do it for fifteen percent",
-      "ar": "توافق تعملها بخمستاشر في المية؟"
+      "ar": "توافق تعملها بخمستاشر في المية؟",
+      "why": "كلمة Would بتبدأ السؤال، وبعدها you والفعل على أصله do. و for قبل السعر."
      },
      {
       "en": "If you came down I'd take it",
-      "ar": "لو نزلت شوية، كنت هوافق"
+      "ar": "لو نزلت شوية، كنت هوافق",
+      "why": "شرط للتفاوض: بعد If ماضي came down، والنتيجة I'd take."
      },
      {
       "en": "That is a deal-breaker for me",
-      "ar": "دي حاجة تبوّظ الصفقة بالنسبة لي"
+      "ar": "دي حاجة تبوّظ الصفقة بالنسبة لي",
+      "why": "كلمة That is وبعدها a deal-breaker، و for me في الآخر بتقول رأي مين."
      }
     ]
    }
@@ -215,15 +323,18 @@
     "items": [
      {
       "ar": "لو نزلت لتمنتاشر في المية، كنت قبلت عرضك دلوقتي حالًا.",
-      "en": "If you came down to eighteen percent, I'd take your deal right now."
+      "en": "If you came down to eighteen percent, I'd take your deal right now.",
+      "why": "عرض خيالي مؤدب: بعد If ماضي came down، والنتيجة I'd take."
      },
      {
       "ar": "عندي عرضين، فعندي ورقة ضغط في التفاوض ده.",
-      "en": "I have two offers, so I have leverage in this negotiation."
+      "en": "I have two offers, so I have leverage in this negotiation.",
+      "why": "كلمة leverage مابتتعدّش، فمن غير a. و so بتقول النتيجة."
      },
      {
       "ar": "الـ royalty هتأثر على الكاش، بس هحافظ على نسبتي في الشركة.",
-      "en": "The royalty will hurt my cash flow, but I'll keep my equity."
+      "en": "The royalty will hurt my cash flow, but I'll keep my equity.",
+      "why": "كلمة will hurt توقع، و I'll keep قرار. و equity هي نسبتك في الشركة."
      }
     ]
    }
@@ -243,9 +354,27 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Two Sharks want you. Shark A offers $100k for 30%. Shark B offers $100k for 15% plus a $2 royalty. In 4–6 sentences, compare both deals with numbers, choose one, and make a polite counteroffer with 'Would you do it for…?' and 'If you…, I'd…'.",
+    "example": "احسب: 100 ألف ÷ 30% = تقييم حوالي 333 ألف، و 100 ألف ÷ 15% = حوالي 667 ألف. والـ royalty: كام قطعة لازم تتباع عشان يرجّع فلوسه؟",
+    "words": [
+     "counteroffer",
+     "royalty",
+     "leverage",
+     "deal-breaker",
+     "walk away",
+     "margin",
+     "scalable",
+     "due diligence"
+    ]
+   }
   }
  ],
  "intro": "<b>ليلى</b> جت Shark Tank بأرقام قوية، فنادية وفيكتور الاتنين عايزينها. ولما أكتر من Shark يعجبه المشروع، التفاوض بيسخن. ده المستوى المتقدم من التفاوض اللي بدأناه مع تامر: العرض المضاد (counteroffer)، والـ royalty (المستثمر ياخد مبلغ ثابت على كل قطعة بتتباع)، وإمتى تقوم وتمشي.",
+ "drill": "g-if2",
  "gloss": [
   [
    "skincare",

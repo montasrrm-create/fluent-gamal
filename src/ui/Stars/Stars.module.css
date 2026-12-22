@@ -1,0 +1,17 @@
+.stars {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+}
+
+.on {
+  color: var(--reward);
+}
+
+.on svg {
+  fill: currentcolor;
+}
+
+.off {
+  color: var(--border-2);
+}

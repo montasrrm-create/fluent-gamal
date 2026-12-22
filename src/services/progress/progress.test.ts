@@ -42,29 +42,3 @@ test("cleared mistakes older than 60 days are pruned on load", () => {
   expect(Object.keys((saved()?.["mist"] ?? {}) as object)).toEqual(["b"]);
   expect(p.dirty).toBe(false);
 });
-
-describe("applyOutcome", () => {
-  const payload = { t: "mcq", q: "I ___ tea", opts: ["drink", "eat"], a: "drink" };
-  test("solved / done: points only", () => {
-    const { p } = setup();
-    p.applyOutcome("a-1", "q:0", { kind: "solved", firstTry: true, points: 10 });
-    p.applyOutcome("a-1", "q:1", { kind: "done", points: 5 });
-    expect(p.get()).toMatchObject({ xp: 15, mist: {} });
-  });
-  test("mistake: into «غلطاتك» under the old key, plus retry points", () => {
-    const { p } = setup();
-    p.applyOutcome("a-1", "q:2", { kind: "mistake", points: 5 }, payload);
-    expect(p.get().mist["L:a-1:q:2"]).toEqual({ ...payload, ok: 0, at: NOW });
-    expect(p.get().xp).toBe(5);
-    p.applyOutcome("a-1", "q:3", { kind: "mistake", points: 0 }, payload);
-    expect(p.get().xp).toBe(5);
-  });
-  test("later: «سبتها لبعدين» (skip:1), no points; without a payload nothing is saved", () => {
-    const { p, saved } = setup();
-    p.applyOutcome("a-1", "s:0", { kind: "later", points: 0 });
-    expect(saved()).toBeNull();
-    p.applyOutcome("a-1", "s:0", { kind: "later", points: 0 }, payload);
-    expect(p.get().mist["L:a-1:s:0"]).toEqual({ ...payload, skip: 1, ok: 0, at: NOW });
-    expect(p.get().xp).toBe(0);
-  });
-});

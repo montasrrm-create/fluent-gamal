@@ -37,6 +37,17 @@ export interface StepKind<D = unknown, I = unknown> {
    *  Omit = the item never comes back (opinions, open tasks). */
   mistakes?(item: I, key: string, missed: readonly string[]): SavedMistake[];
   points?: Partial<Points>;
+  /** «اتمرّن على نوع واحد»: declaring it puts the type on the home page. `one`/`many` = the counted noun (جملة / جمل) */
+  practice?: Practice<D> | undefined;
+}
+
+export interface Practice<D = unknown> {
+  one: string;
+  many: string;
+  /** practised as another type (a word card → choose its meaning); `mistakes` = what review keeps for each item */
+  as?(data: D): { type: string; data: unknown; mistakes: SavedMistake[] };
+  /** a content type: the exercise type of the same lesson that follows it (a story → its questions) */
+  then?: string;
 }
 
 /** any registered kind (method syntax above keeps StepKind<X, Y> assignable to this) */

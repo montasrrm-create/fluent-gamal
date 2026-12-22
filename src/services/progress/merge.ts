@@ -13,7 +13,7 @@ export interface Mergeable {
   xp?: number; done?: Rec<unknown>; missions?: Rec<string>; srs?: Rec<SrsLike>; gram?: Rec<GramLike>;
   streak?: { last?: string | null; count?: number }; daily?: { date?: string | null; xp?: number };
   profile?: StampedLike | null; cur?: StampedLike | null; mist?: Rec<StampedLike>; cel?: Rec<unknown>;
-  goal?: number; sound?: unknown; speed?: number; lvlSeen?: number | null; ptsSeen?: number | null; goalHit?: string;
+  goal?: number; sound?: unknown; speed?: number | string | undefined; lvlSeen?: number | null; ptsSeen?: number | null; goalHit?: string;
   [k: string]: unknown;
 }
 

@@ -64,4 +64,6 @@ export interface AudioWin {
   urls: { create(b: Blob): string; revoke(url: string): void };
   /** run fn once on the first tap (iOS only lets audio play later if it started once inside a tap) */
   onFirstTap?: (fn: () => void) => void;
+  /** the learner asked the browser to use less data: nothing is downloaded ahead */
+  saveData?: boolean;
 }

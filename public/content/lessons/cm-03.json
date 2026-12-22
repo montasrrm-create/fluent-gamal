@@ -7,27 +7,33 @@
  "words": [
   [
    "suddenly",
-   "فجأة"
+   "فجأة",
+   "Suddenly, it started to rain."
   ],
   [
    "while",
-   "وإحنا / في الوقت اللي"
+   "وإحنا / في الوقت اللي",
+   "While I was driving, I saw him."
   ],
   [
    "eventually",
-   "في الآخر (بعد وقت)"
+   "في الآخر (بعد وقت)",
+   "Eventually, we found the hotel."
   ],
   [
    "after that",
-   "بعد كده"
+   "بعد كده",
+   "After that, we went home."
   ],
   [
    "realise",
-   "يكتشف / ياخد باله"
+   "يكتشف / ياخد باله",
+   "I realised I had lost my phone."
   ],
   [
    "embarrassing",
-   "محرج"
+   "محرج",
+   "It was so embarrassing!"
   ]
  ],
  "steps": [
@@ -77,6 +83,28 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "التصرف في المواقف المحرجة",
+    "title": "الموقف باظ قدام الناس؟ اعترف، اضحك، كمّل",
+    "html": "<p>Omar في الإنترفيو: قميص عليه ساندوتش، وموبايل بيرن بصوت عالي، والمتصل مامته. أي حد كان هيتلخبط. هو عمل <b>3 حاجات في 5 ثواني</b>:</p>\n<ol><li><b>اعترف</b>: ماعملش نفسه مش سامع. قال <span class=\"en\">Sorry</span> وقفل الموبايل.</li>\n<li><b>اضحك على نفسك</b>: <span class=\"en\">She's more nervous than me.</span> هزار خفيف على نفسك (مش على حد تاني) بيكسر التوتر، والناس بتضحك <b>معاك</b> مش <b>عليك</b>.</li>\n<li><b>كمّل</b>: رجع لكلامه عن مشاريعه كأن مافيش حاجة حصلت.</li></ol>\n<p>💡 الناس مابتفتكرش الغلطة نفسها، بتفتكر <b>إنت اتصرفت إزاي</b>. Mai اختارته عشان فضل هادي تحت الضغط.</p>\n<p><b>في حياتك</b>: نسيت كلمة في presentation، أو اتلخبطت في الإنجليزي قدام حد؟ <span class=\"en\">Sorry, let me try that again</span> + ابتسامة + كمّل. ولما تحكي الموقف بعدين، رتّبه: الخلفية بـ <span class=\"en\">was + ing</span>، والحدث المفاجئ بالماضي البسيط.</p>",
+    "terms": [
+     [
+      "self-deprecating humour",
+      "هزار خفيف على نفسك"
+     ],
+     [
+      "under pressure",
+      "تحت الضغط"
+     ],
+     [
+      "break the ice",
+      "تكسر الحرج أو التوتر"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "كنت بعمل… لما حصل…",
@@ -95,27 +123,96 @@
     "items": [
      {
       "en": "suddenly",
-      "ar": "فجأة"
+      "ar": "فجأة",
+      "ex": "Suddenly, it started to rain."
      },
      {
       "en": "while",
-      "ar": "وإحنا / في الوقت اللي"
+      "ar": "وإحنا / في الوقت اللي",
+      "ex": "While I was driving, I saw him."
      },
      {
       "en": "eventually",
-      "ar": "في الآخر (بعد وقت)"
+      "ar": "في الآخر (بعد وقت)",
+      "ex": "Eventually, we found the hotel."
      },
      {
       "en": "after that",
-      "ar": "بعد كده"
+      "ar": "بعد كده",
+      "ex": "After that, we went home."
      },
      {
       "en": "realise",
-      "ar": "يكتشف / ياخد باله"
+      "ar": "يكتشف / ياخد باله",
+      "ex": "I realised I had lost my phone."
      },
      {
       "en": "embarrassing",
-      "ar": "محرج"
+      "ar": "محرج",
+      "ex": "It was so embarrassing!"
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "suddenly",
+      "فجأة"
+     ],
+     [
+      "while",
+      "وإحنا / في الوقت اللي"
+     ],
+     [
+      "eventually",
+      "في الآخر (بعد وقت)"
+     ],
+     [
+      "after that",
+      "بعد كده"
+     ],
+     [
+      "realise",
+      "يكتشف / ياخد باله"
+     ],
+     [
+      "embarrassing",
+      "محرج"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "I was watching TV ___ my phone rang.",
+      "answer": "when",
+      "why": "التليفون رن، وده حدث قصير قطع الفرجة، وقبله بنستخدم when."
+     },
+     {
+      "text": "___ I was cooking, my friend called.",
+      "answer": "While",
+      "why": "الطبخ كان شغال مدة، والحاجة الطويلة بتبدأ بـ While."
+     },
+     {
+      "text": "We waited for hours. ___, the bus arrived.",
+      "answer": "Eventually",
+      "why": "كلمة Eventually معناها في الآخر بعد صبر، و waited for hours بتأكد ده."
+     },
+     {
+      "text": "I was walking home when it ___ to rain.",
+      "answer": "started",
+      "why": "المشي كان شغال والمطر بدأ فجأة. البداية حدث قصير، فبياخد ماضي بسيط started."
+     },
+     {
+      "text": "When I got to the station, I ___ I had lost my ticket.",
+      "answer": "realised",
+      "why": "كلمة realised معناها أدركت، وهي ماضي لأن got قبلها ماضي."
      }
     ]
    }
@@ -133,7 +230,7 @@
        "take"
       ],
       "answer": 1,
-      "why": "خلفية مستمرة ← <b>was taking</b>، والجرس حدث مفاجئ ← <b>rang</b>."
+      "why": "الدش كان شغال لما الموبايل رن، والخلفية الشغالة بتاخد was + ing. و rang ماضي، فماينفعش am taking."
      },
      {
       "q": "While they ___ football, it started to rain.",
@@ -144,7 +241,7 @@
        "are playing"
       ],
       "answer": 1,
-      "why": "they ← <b>were</b> + ing."
+      "why": "كلمة While معاها حاجة كانت شغالة، فبنقول were + ing. ومع they بنستخدم were مش was."
      },
      {
       "q": "Best word: \"We got lost three times. ___, we found the place.\"",
@@ -155,7 +252,7 @@
        "When"
       ],
       "answer": 1,
-      "why": "<b>eventually</b> = في الآخر بعد مجهود أو وقت."
+      "why": "كلمة Eventually معناها في الآخر بعد تعب، وهم تاهوا 3 مرات. أما Suddenly فمعناها فجأة."
      },
      {
       "q": "Omar's phone rang in the interview. What saved the moment?",
@@ -166,7 +263,7 @@
        "He blamed his mum"
       ],
       "answer": 1,
-      "why": "اعترف، اضحك على نفسك، كمّل. Mai افتكرت الهدوء، مش الغلطة."
+      "why": "اعترف بالغلطة، وهزر على نفسه، وكمّل. الناس بتفتكر هدوءك أكتر من الغلطة نفسها."
      }
     ]
    }
@@ -177,11 +274,13 @@
     "items": [
      {
       "en": "I was walking home when my phone rang",
-      "ar": "كنت ماشي مروّح لما موبايلي رن"
+      "ar": "كنت ماشي مروّح لما موبايلي رن",
+      "why": "الخلفية الأول I was walking home، وبعدها when + الحدث القصير my phone rang."
      },
      {
       "en": "Suddenly everything went dark",
-      "ar": "فجأة الدنيا ضلمت"
+      "ar": "فجأة الدنيا ضلمت",
+      "why": "كلمة Suddenly في الأول، وبعدها الفاعل everything. و go dark معناها يضلم، وماضيها went."
      }
     ]
    }
@@ -192,15 +291,18 @@
     "items": [
      {
       "ar": "كنت بشرح خبرتي لما موبايلي رن بصوت عالي.",
-      "en": "I was explaining my experience when my phone rang loudly."
+      "en": "I was explaining my experience when my phone rang loudly.",
+      "why": "الشرح كان شغال، يبقى was explaining. ورنة التليفون قطعته، يبقى rang."
      },
      {
       "ar": "كان محرج جدًا، بس ضحكت وكمّلت كلامي.",
-      "en": "It was so embarrassing, but I laughed and continued talking."
+      "en": "It was so embarrassing, but I laughed and continued talking.",
+      "why": "الموقف بيحرج، فبنقول embarrassing. وبعد continue استخدمنا talking بـ ing."
      },
      {
       "ar": "في الآخر خدت الشغلانة، عشان فضلت هادي تحت الضغط.",
-      "en": "Eventually, I got the job because I stayed calm under pressure."
+      "en": "Eventually, I got the job because I stayed calm under pressure.",
+      "why": "كلمة stayed calm معناها فضلت هادي. و because بعدها جملة كاملة فيها فاعل وفعل."
      }
     ]
    }
@@ -220,9 +322,25 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Tell a short story (5–6 sentences) about an embarrassing moment, real or not. Use was/were + walking, eating… for the background, when or suddenly for the surprise, and show how you saved the moment: admit it, laugh, continue.",
+    "example": "رتّب الحكاية: خلفية (I was walking…)، حدث مفاجئ (Suddenly…)، وإزاي اتصرفت (اعترفت، ضحكت، كمّلت)، ونهاية بـ Eventually.",
+    "words": [
+     "suddenly",
+     "while",
+     "eventually",
+     "after that",
+     "realise",
+     "embarrassing"
+    ]
+   }
   }
  ],
  "intro": "في الغدا، Hassan سأل <b>Omar</b>: «إنت اتعينت هنا إزاي أصلًا؟» فحكاله عن أسوأ إنترفيو في حياته، وكانت <b>Mai</b> هي اللي بتعمله. هتتعلم تحكي بترتيب بالماضي البسيط والماضي المستمر (<b>was + ing</b>)، وهتشوف إزاي موقف محرج ممكن يبقى نقطة قوة.",
+ "drill": "g-past",
  "gloss": [
   [
    "wake up",

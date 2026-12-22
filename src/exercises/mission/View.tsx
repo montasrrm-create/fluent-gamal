@@ -4,6 +4,7 @@ import { useState } from "preact/hooks";
 import { Button } from "@ui/Button/Button";
 import { Card } from "@ui/Card/Card";
 import { Icon } from "@ui/Icon/Icon";
+import { useCapabilities } from "../_core/capabilities";
 import { useListen } from "../_core/useListen";
 import type { ExerciseViewProps } from "../_core/view";
 import type { MissionItem } from "./kind";
@@ -12,12 +13,14 @@ import { Feedback } from "./Feedback";
 import css from "./View.module.css";
 
 export default function MissionView({ item, onResult }: ExerciseViewProps<MissionItem>) {
-  const [text, setText] = useState("");
+  const { draft } = useCapabilities();
+  const [text, setLocal] = useState(() => draft.read());
+  const setText = (next: string) => { setLocal(next); draft.save(next); };
   const [hint, setHint] = useState("");
   const [result, setResult] = useState<MissionCheck | null>(null);
   const [tries, setTries] = useState(0);
   const { canListen, listening, listen } = useListen(heard => {
-    if (heard) { setText(t => appendHeard(t, heard)); setHint(""); } else setHint("مسمعتش كويس، جرّب تاني");
+    if (heard) { setText(appendHeard(text, heard)); setHint(""); } else setHint("مسمعتش كويس، جرّب تاني");
   });
 
   const finish = () => {

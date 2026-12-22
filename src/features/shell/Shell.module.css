@@ -1,0 +1,15 @@
+.shell {
+  padding-block-end: calc(var(--nav) + var(--safe-b) + var(--space-4));
+}
+
+@media (width >= 1024px) {
+  .shell {
+    padding-block-end: var(--space-5);
+  }
+
+  .shell > main {
+    padding-inline: 116px;
+    box-sizing: content-box;
+    inline-size: auto;
+  }
+}

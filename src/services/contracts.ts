@@ -22,7 +22,7 @@ export type ApiResult<T> =
   | { ok: false; status: number; error: string };   // error: the server's {error} code, or "offline" / "timeout" / "network"
 
 export interface Api {
-  get<T = unknown>(path: string, opts?: { timeoutMs?: number }): Promise<ApiResult<T>>;
+  get<T = unknown>(path: string, opts?: { timeoutMs?: number; headers?: Record<string, string> }): Promise<ApiResult<T>>;
   send<T = unknown>(method: "POST" | "PUT" | "DELETE", path: string, body?: unknown, opts?: { timeoutMs?: number; keepalive?: boolean }): Promise<ApiResult<T>>;
   /** raw bytes (audio) */
   blob(path: string, opts?: { timeoutMs?: number }): Promise<ApiResult<Blob>>;
@@ -33,10 +33,14 @@ export interface SpeakOptions { rate?: number }
 export interface Audio {
   /** resolves when the speech ends, is stopped, or failed (failures are logged, not thrown) */
   speak(text: string, opts?: SpeakOptions): Promise<void>;
+  /** download the clips of texts that are about to be tapped */
+  warm(texts: string[]): void;
   /** stop anything speaking now */
   stop(): void;
   /** short feedback sound; silent when the learner turned sounds off */
-  sfx(name: "right" | "wrong" | "done"): void;
+  sfx(name: "right" | "wrong" | "done" | "combo"): void;
+  /** false when the device can neither play clips nor speak */
+  readonly canSpeak: boolean;
 }
 
 export type ListenError = "unsupported" | "denied" | "no-mic" | "network" | "no-speech" | "aborted";

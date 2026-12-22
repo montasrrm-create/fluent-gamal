@@ -7,27 +7,33 @@
  "words": [
   [
    "be treated",
-   "يتعامل (بطريقة معينة)"
+   "يتعامل (بطريقة معينة)",
+   "He was treated like a slave."
   ],
   [
    "be freed",
-   "يتحرر / يطلع حر"
+   "يتحرر / يطلع حر",
+   "The prisoners were freed."
   ],
   [
    "be punished",
-   "يتعاقب"
+   "يتعاقب",
+   "He was punished for lying."
   ],
   [
    "owner",
-   "صاحب الحاجة / المالك"
+   "صاحب الحاجة / المالك",
+   "The owner of the shop is nice."
   ],
   [
    "sock",
-   "شراب"
+   "شراب",
+   "He lost one sock."
   ],
   [
    "grateful",
-   "ممتن / شاكر"
+   "ممتن / شاكر",
+   "I'm really grateful for your help."
   ]
  ],
  "steps": [
@@ -73,6 +79,32 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "الظروف والاختيار",
+    "title": "اللي اتعمل فيك واللي إنت عملته: درس Dobby",
+    "html": "<p>أداة جديدة لتحليل أي شخصية: افصل بين <b>اللي اتعمل فيها</b> و<b>اللي هي اختارته</b>. والجميل إن الإنجليزي نفسه بيفرّق بينهم:</p>\n<ul><li><b>المبني للمجهول</b> = الظروف: <span class=\"en\">Dobby was treated badly. He was punished.</span> هنا Dobby مش في إيده حاجة.</li>\n<li><b>المبني للمعلوم</b> = الاختيار: <span class=\"en\">Dobby decided to help Harry. He saved them.</span> هنا هو صاحب القرار.</li></ul>\n<p>💡 قوس Dobby كله إنه اتنقل من جمل passive لجمل active. ده اسمه <span class=\"en\">agency</span>: إنك تبقى صاحب قرارك. ونقطة التحوّل كانت شراب واحد!</p>\n<p>وفيه درس تاني: Dobby حس بامتنان (<span class=\"en\">gratitude</span>) كبير لحد عامله باحترام، فرد الجميل بحياته. الاحترام البسيط بيفرق مع الناس أكتر ما تتخيل.</p>\n<p>في حياتك: احكي يومك بجملتين: واحدة عن حاجة «اتعملت فيك»، وواحدة عن حاجة «إنت اخترتها». ركّز على التانية.</p>",
+    "terms": [
+     [
+      "agency",
+      "إنك صاحب قرارك وبتأثر في حياتك"
+     ],
+     [
+      "circumstances",
+      "الظروف"
+     ],
+     [
+      "gratitude",
+      "الامتنان"
+     ],
+     [
+      "turning point",
+      "نقطة التحوّل"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "اتعمل / اتبنى / اتعامل",
@@ -91,27 +123,96 @@
     "items": [
      {
       "en": "be treated",
-      "ar": "يتعامل (بطريقة معينة)"
+      "ar": "يتعامل (بطريقة معينة)",
+      "ex": "He was treated like a slave."
      },
      {
       "en": "be freed",
-      "ar": "يتحرر / يطلع حر"
+      "ar": "يتحرر / يطلع حر",
+      "ex": "The prisoners were freed."
      },
      {
       "en": "be punished",
-      "ar": "يتعاقب"
+      "ar": "يتعاقب",
+      "ex": "He was punished for lying."
      },
      {
       "en": "owner",
-      "ar": "صاحب الحاجة / المالك"
+      "ar": "صاحب الحاجة / المالك",
+      "ex": "The owner of the shop is nice."
      },
      {
       "en": "sock",
-      "ar": "شراب"
+      "ar": "شراب",
+      "ex": "He lost one sock."
      },
      {
       "en": "grateful",
-      "ar": "ممتن / شاكر"
+      "ar": "ممتن / شاكر",
+      "ex": "I'm really grateful for your help."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "be treated",
+      "يتعامل (بطريقة معينة)"
+     ],
+     [
+      "be freed",
+      "يتحرر / يطلع حر"
+     ],
+     [
+      "be punished",
+      "يتعاقب"
+     ],
+     [
+      "owner",
+      "صاحب الحاجة / المالك"
+     ],
+     [
+      "sock",
+      "شراب"
+     ],
+     [
+      "grateful",
+      "ممتن / شاكر"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "The Harry Potter books ___ by J.K. Rowling.",
+      "answer": "were written",
+      "why": "الكتب اتكتبت، مش هي اللي كتبت. الكلمة جمع، فبنقول were + written."
+     },
+     {
+      "text": "Dobby ___ a sock by Lucius Malfoy.",
+      "answer": "was given",
+      "why": "كلمة Dobby هو اللي خد الشراب، يعني اتدّاله، فبنقول was + given."
+     },
+     {
+      "text": "The match ___ because of the snow.",
+      "answer": "was cancelled",
+      "why": "الماتش اتلغى بسبب التلج، والماتش مفرد، فبنقول was cancelled."
+     },
+     {
+      "text": "English ___ in more than 50 countries.",
+      "answer": "is spoken",
+      "why": "حقيقة عامة دلوقتي، والإنجليزي بيُتكلم، فبنقول is + التصريف التالت spoken."
+     },
+     {
+      "text": "My phone ___ last night. Someone took it from my car!",
+      "answer": "was stolen",
+      "why": "الموبايل اتسرق، و last night ماضي، فبنقول was + stolen."
      }
     ]
    }
@@ -129,7 +230,7 @@
        "This phone is make in China."
       ],
       "answer": 1,
-      "why": "لازم <b>was</b> + التصريف التالت <b>made</b>."
+      "why": "الموبايل اتعمل، فبنقول was + التصريف التالت made. من غير was الجملة ناقصة، و make مش تصريف تالت."
      },
      {
       "q": "Which is passive?",
@@ -140,7 +241,7 @@
        "Harry was saving Dobby."
       ],
       "answer": 2,
-      "why": "Dobby هو اللي اتعمل فيه الفعل ← <b>was saved by</b>."
+      "why": "دوبي هو اللي اتنقذ، و by Harry بتقول مين اللي أنقذه. في باقي الجمل الفاعل هو اللي بيعمل الفعل بنفسه."
      },
      {
       "q": "The new iPhone ___ next month.",
@@ -151,7 +252,7 @@
        "released"
       ],
       "answer": 1,
-      "why": "المستقبل في الـ passive: <b>will be + V3</b>."
+      "why": "الموبايل هيتنزّل، مش هو اللي هينزّل. والمستقبل في المجهول بيبقى will be + التصريف التالت released."
      },
      {
       "q": "Millions of videos ___ on YouTube every day.",
@@ -162,7 +263,7 @@
        "watched"
       ],
       "answer": 1,
-      "why": "videos جمع ← <b>are</b> + watched."
+      "why": "الفيديوهات بتتشاف، فبنستخدم المجهول. و videos جمع، فبنقول are مش is."
      }
     ]
    }
@@ -173,15 +274,18 @@
     "items": [
      {
       "en": "The book was written by Rowling",
-      "ar": "الكتاب اتكتب بإيد Rowling"
+      "ar": "الكتاب اتكتب بإيد Rowling",
+      "why": "الترتيب: الحاجة The book، وبعدها was written، وبعدها by + اللي عمل."
      },
      {
       "en": "He was given a sock",
-      "ar": "اتداله شراب"
+      "ar": "اتداله شراب",
+      "why": "الشخص اللي خد الحاجة بيبدأ الجملة: He was given، وبعده a sock."
      },
      {
       "en": "My bike was stolen yesterday",
-      "ar": "العجلة بتاعتي اتسرقت امبارح"
+      "ar": "العجلة بتاعتي اتسرقت امبارح",
+      "why": "الحاجة الأول My bike، وبعدها was stolen، والوقت yesterday في الآخر."
      }
     ]
    }
@@ -192,15 +296,18 @@
     "items": [
      {
       "ar": "دوبي اتعامل وحش سنين، بس في الآخر اتحرر.",
-      "en": "Dobby was treated badly for years, but in the end he was freed."
+      "en": "Dobby was treated badly for years, but in the end he was freed.",
+      "why": "دوبي هو اللي اتعامل واتحرر، فالاتنين مجهول: was treated و was freed."
      },
      {
       "ar": "كان ممتن جدًا لدرجة إنه قرر يساعد هاري.",
-      "en": "He was so grateful that he decided to help Harry."
+      "en": "He was so grateful that he decided to help Harry.",
+      "why": "تركيب so + صفة + that معناه «لدرجة إن». و decide بعدها to + فعل."
      },
      {
       "ar": "إحنا مش بنختار ظروفنا، بس بنختار هنعمل إيه بعدها.",
-      "en": "We don't choose our circumstances, but we choose what we do next."
+      "en": "We don't choose our circumstances, but we choose what we do next.",
+      "why": "حقيقة عامة، فالمضارع بسيط. وبعد what الترتيب عادي we do لأنه مش سؤال."
      }
     ]
    }
@@ -220,9 +327,25 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Tell a short story about a time something was done to you (you were helped, treated unfairly, given a chance…) and what YOU decided to do next. Use 2 passive and 2 active sentences (4–6 sentences).",
+    "example": "جملتين passive للي اتعمل فيك (I was given… / I was treated…) وجملتين active للي إنت اخترته (So I decided…).",
+    "words": [
+     "be treated",
+     "be freed",
+     "be punished",
+     "owner",
+     "sock",
+     "grateful"
+    ]
+   }
   }
  ],
  "intro": "شفنا الدافع الخفي عند Snape. النهارده شخصية صغيرة في الحجم وكبيرة في الشجاعة: <b>Dobby</b>، من الـ house-elves: مخلوقات سحرية بتخدم العيلات الغنية من غير أجر ولا حرية. عيلة <b>Malfoy</b> كانت بتعامله أوحش معاملة. حكايته مثالية للمبني للمجهول (passive): لما المهم هو اللي حصل للشخص، مش مين اللي عمله. «اتعامل، اتعاقب، اتحرر».",
+ "drill": "g-pass",
  "gloss": [
   [
    "house-elf",

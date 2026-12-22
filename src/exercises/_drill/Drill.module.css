@@ -1,0 +1,174 @@
+.drill,
+.stack,
+.feedback,
+.end {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.drill p,
+.end p {
+  margin: 0;
+}
+
+.head,
+.kind,
+.verdict,
+.combo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.kind {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.count {
+  margin-inline-start: auto;
+  color: var(--text-3);
+}
+
+.combo {
+  flex: none;
+  color: var(--text-2);
+  font-weight: 700;
+}
+
+.hot {
+  color: var(--reward);
+}
+
+.sentence {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.gap {
+  display: inline-block;
+  min-inline-size: 3.5em;
+  margin-inline: 0.25em;
+  border-block-end: 2px solid var(--primary);
+  color: var(--primary-text);
+  text-align: center;
+}
+
+.arabic {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.hint {
+  color: var(--text-2);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.row > * {
+  flex: 1 1 8rem;
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.input {
+  inline-size: 100%;
+  min-block-size: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--focus);
+}
+
+.good .verdict {
+  color: var(--success);
+}
+
+.bad .verdict {
+  color: var(--danger);
+}
+
+.say {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.answer {
+  color: var(--success);
+}
+
+.rule summary {
+  min-block-size: var(--tap);
+  color: var(--text-2);
+  line-height: var(--tap);
+  cursor: pointer;
+}
+
+.end {
+  justify-items: center;
+  text-align: center;
+}
+
+.end .row {
+  inline-size: 100%;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  inline-size: 72px;
+  block-size: 72px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 2rem;
+}
+
+.endTitle {
+  margin: 0;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+  margin: 0;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.stats dt {
+  color: var(--text-2);
+  font-size: 0.9rem;
+}

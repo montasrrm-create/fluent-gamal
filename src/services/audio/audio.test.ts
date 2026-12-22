@@ -9,7 +9,7 @@ const flush = () => new Promise(r => setTimeout(r, 0));
 function setup(over: Parameters<typeof fakeWin>[0] = {}) {
   const win = fakeWin(over), api = fakeApi(ok), log = fakeLog();
   let sound = true;
-  const audio = createAudio({ api, log, soundOn: () => sound, win });
+  const audio = createAudio({ api, log, soundOn: () => sound, rate: r => r ?? 0.8, win });
   return { audio, win, api, log, mute: () => { sound = false; } };
 }
 

@@ -1,0 +1,46 @@
+.clips {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.head,
+.title,
+.lead,
+.term {
+  margin: 0;
+}
+
+.head {
+  font-size: 1.2rem;
+}
+
+.title {
+  font-size: 1.05rem;
+}
+
+.lead {
+  color: var(--text-2);
+}
+
+.frame {
+  display: grid;
+  place-items: center;
+  margin-block: var(--space-3);
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--bg);
+  aspect-ratio: 16 / 9;
+}
+
+.video {
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.term {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}

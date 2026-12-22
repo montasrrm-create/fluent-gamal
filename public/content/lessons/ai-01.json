@@ -7,35 +7,43 @@
  "words": [
   [
    "prompt",
-   "الأمر / السؤال اللي بتكتبه للـ AI"
+   "الأمر / السؤال اللي بتكتبه للـ AI",
+   "Write a clear prompt."
   ],
   [
    "model",
-   "النموذج"
+   "النموذج",
+   "ChatGPT is a large language model."
   ],
   [
    "train",
-   "يدرّب"
+   "يدرّب",
+   "The model was trained on text."
   ],
   [
    "dataset",
-   "مجموعة البيانات"
+   "مجموعة البيانات",
+   "They used a huge dataset."
   ],
   [
    "accurate",
-   "دقيق"
+   "دقيق",
+   "The answer wasn't accurate."
   ],
   [
    "hallucinate",
-   "يألّف معلومة غلط (الـ AI)"
+   "يألّف معلومة غلط (الـ AI)",
+   "AI models sometimes hallucinate."
   ],
   [
    "replace",
-   "يحل محل / يستبدل"
+   "يحل محل / يستبدل",
+   "Will AI replace teachers?"
   ],
   [
    "tool",
-   "أداة"
+   "أداة",
+   "AI is a powerful tool."
   ]
  ],
  "steps": [
@@ -85,40 +93,137 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "فهم الـ AI من جوه",
+    "title": "الـ AI مش بيعرف، الـ AI بيتوقّع: إمتى تصدّقه وإمتى تراجعه",
+    "html": "<p>الـ <span class=\"en\">LLM</span> (زي ChatGPT و Claude) في الأساس بيعمل حاجة واحدة: يتوقّع الكلمة اللي جاية (بالظبط: الـ <span class=\"en\">token</span> اللي جاي، وده ممكن يبقى حتة من كلمة). اتدرّب على كمية نصوص ضخمة، فاتعلم إيه اللي غالبًا بييجي بعد إيه. هو مش بيدوّر في قاعدة بيانات فيها «الحقيقة».</p>\n<p>عشان كده بيكتب بنفس الثقة وهو صح وهو غلطان. ده الـ <span class=\"en\">hallucination</span>.</p>\n<p><b>قاعدة الإشارة:</b></p>\n<ul><li>✅ <b>أخضر، استخدمه براحتك:</b> صياغة إيميل، تلخيص نص إنت مدّيهوله، شرح فكرة، أفكار أولية، كود صغير تقدر تجرّبه بنفسك.</li><li>⚠️ <b>أصفر، راجع:</b> أرقام وتواريخ وأسماء ومراجع، وأي خبر حصل قريب.</li><li>❌ <b>أحمر، ماتعتمدش عليه لوحده:</b> قرار طبي أو قانوني أو فلوس كبيرة.</li></ul>\n<p>💡 جرّبها النهارده: اسأل أي AI عن حاجة إنت فاهمها كويس (مدينتك، شغلك، لعبة بتحبها)، وشوف هيغلط فين. كده هتعرف حدوده بنفسك.</p>",
+    "terms": [
+     [
+      "LLM (large language model)",
+      "موديل لغوي كبير"
+     ],
+     [
+      "next-word prediction",
+      "توقّع الكلمة اللي جاية"
+     ],
+     [
+      "hallucination",
+      "معلومة غلط بتتقال بثقة"
+     ],
+     [
+      "fact-check",
+      "يتأكد من المعلومة"
+     ]
+    ]
+   }
+  },
+  {
    "type": "words",
    "data": {
     "items": [
      {
       "en": "prompt",
-      "ar": "الأمر / السؤال اللي بتكتبه للـ AI"
+      "ar": "الأمر / السؤال اللي بتكتبه للـ AI",
+      "ex": "Write a clear prompt."
      },
      {
       "en": "model",
-      "ar": "النموذج"
+      "ar": "النموذج",
+      "ex": "ChatGPT is a large language model."
      },
      {
       "en": "train",
-      "ar": "يدرّب"
+      "ar": "يدرّب",
+      "ex": "The model was trained on text."
      },
      {
       "en": "dataset",
-      "ar": "مجموعة البيانات"
+      "ar": "مجموعة البيانات",
+      "ex": "They used a huge dataset."
      },
      {
       "en": "accurate",
-      "ar": "دقيق"
+      "ar": "دقيق",
+      "ex": "The answer wasn't accurate."
      },
      {
       "en": "hallucinate",
-      "ar": "يألّف معلومة غلط (الـ AI)"
+      "ar": "يألّف معلومة غلط (الـ AI)",
+      "ex": "AI models sometimes hallucinate."
      },
      {
       "en": "replace",
-      "ar": "يحل محل / يستبدل"
+      "ar": "يحل محل / يستبدل",
+      "ex": "Will AI replace teachers?"
      },
      {
       "en": "tool",
-      "ar": "أداة"
+      "ar": "أداة",
+      "ex": "AI is a powerful tool."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "prompt",
+      "الأمر / السؤال اللي بتكتبه للـ AI"
+     ],
+     [
+      "model",
+      "النموذج"
+     ],
+     [
+      "train",
+      "يدرّب"
+     ],
+     [
+      "dataset",
+      "مجموعة البيانات"
+     ],
+     [
+      "accurate",
+      "دقيق"
+     ],
+     [
+      "hallucinate",
+      "يألّف معلومة غلط (الـ AI)"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "If your ___ is clear, the AI gives better answers.",
+      "answer": "prompt",
+      "why": "كلمة prompt هي الطلب اللي بتكتبه للـ AI. الجملة بتقول «لو طلبك واضح، الإجابة أحسن»."
+     },
+     {
+      "text": "The model was ___ on millions of documents.",
+      "answer": "trained",
+      "why": "كلمة trained معناها اتدرّب. قبلها was لأن الموديل مادرّبش نفسه، الناس هي اللي درّبته."
+     },
+     {
+      "text": "Be careful — AI can ___ and invent fake facts.",
+      "answer": "hallucinate",
+      "why": "كلمة hallucinate معناها يألّف معلومات، و invent fake facts بتأكد المعنى. بعد can الفعل بييجي على أصله من غير s."
+     },
+     {
+      "text": "This information isn't ___. Check another source.",
+      "answer": "accurate",
+      "why": "كلمة accurate معناها دقيق. جملة Check another source بتقول إن المعلومة مش مضمونة."
+     },
+     {
+      "text": "Many people are afraid AI will ___ their jobs.",
+      "answer": "replace",
+      "why": "كلمة replace معناها ياخد مكان. بعد will الفعل بييجي على أصله."
      }
     ]
    }
@@ -136,7 +241,7 @@
        "It became smarter"
       ],
       "answer": 1,
-      "why": "<b>hallucinate</b> في الـ AI = يطلّع معلومة غلط وكأنها حقيقة."
+      "why": "كلمة hallucinate في الـ AI معناها يطلّع معلومة غلط وكأنها حقيقة. مش معناها إنه وقف أو اتعطل، هو بيجاوب عادي، بس الكلام متألّف."
      },
      {
       "q": "The model ___ on a huge dataset.",
@@ -158,7 +263,7 @@
        "a password"
       ],
       "answer": 1,
-      "why": "<b>dataset</b> = مجموعة بيانات."
+      "why": "كلمة dataset معناها مجموعة بيانات: data يعني بيانات، و set يعني مجموعة. أما date فمعناها تاريخ، وشكلها قريب بس."
      },
      {
       "q": "People who use AI well will ___ people who don't.",
@@ -169,7 +274,7 @@
        "return"
       ],
       "answer": 0,
-      "why": "<b>replace</b> = ياخد مكان."
+      "why": "كلمة replace معناها ياخد مكان حد. أما place فمعناها يحط أو مكان، و return معناها يرجع. وبعد will الفعل على أصله."
      }
     ]
    }
@@ -180,11 +285,13 @@
     "items": [
      {
       "en": "The model was trained on a huge dataset",
-      "ar": "الموديل اتدرّب على كمية بيانات ضخمة"
+      "ar": "الموديل اتدرّب على كمية بيانات ضخمة",
+      "why": "الترتيب: الفاعل The model، وبعده was trained (اتدرّب)، وبعدهم on + اللي اتدرّب عليه."
      },
      {
       "en": "AI is a powerful tool",
-      "ar": "الذكاء الاصطناعي أداة قوية"
+      "ar": "الذكاء الاصطناعي أداة قوية",
+      "why": "الترتيب: AI + is + الوصف. الصفة powerful بتيجي قبل الاسم tool، عكس العربي."
      }
     ]
    }
@@ -195,15 +302,18 @@
     "items": [
      {
       "ar": "الموديل اتدرّب على ملايين الكتب والمواقع.",
-      "en": "The model was trained on millions of books and websites."
+      "en": "The model was trained on millions of books and websites.",
+      "why": "الموديل «اتدرّب»، فاستخدمنا was trained. وبنقول trained on، يعني اتدرّب على."
      },
      {
       "ar": "ساعات الـ AI بيألّف معلومات مش حقيقية وبيقولها بثقة.",
-      "en": "Sometimes AI hallucinates and confidently invents facts that aren't true."
+      "en": "Sometimes AI hallucinates and confidently invents facts that aren't true.",
+      "why": "كلمة AI بتتعامل كمفرد، فالفعلين خدوا s: hallucinates و invents. وكلمة that ربطت facts بوصفها aren't true."
      },
      {
       "ar": "الناس اللي بتستخدم الـ AI كويس هتاخد مكان اللي مابيستخدموهوش.",
-      "en": "People who use AI well will replace people who don't."
+      "en": "People who use AI well will replace people who don't.",
+      "why": "كلمة who هنا معناها «اللي» للناس. و don't في الآخر اختصار لـ don't use it، عشان مانكررش الفعل."
      }
     ]
    }
@@ -223,9 +333,27 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Explain to a friend in 4–6 sentences how an AI chatbot works. Use 'was trained on', 'dataset' and 'hallucinate'. Then give one task where you trust AI and one where you always check its answer, and say why.",
+    "example": "اشرح زي ما نور شرحت لسامي: اتدرّب على إيه، وبيغلط ليه، وإمتى تصدّقه وإمتى تراجعه.",
+    "words": [
+     "prompt",
+     "model",
+     "train",
+     "dataset",
+     "accurate",
+     "hallucinate",
+     "replace",
+     "tool"
+    ]
+   }
   }
  ],
  "intro": "<b>سامي</b> لسه بيبدأ يتعلم برمجة، وسأل صاحبته <b>نور</b> المبرمجة: «ChatGPT ده بيعرف كل حاجة إزاي؟». ردها هو القصة دي. هتفهم الـ AI بيشتغل إزاي من جوه، وإمتى تصدّقه وإمتى تراجعه، والكلمات اللي بتقابلها في أي فيديو أو مقال عن الذكاء الاصطناعي. سامي ونور هيكملوا معاك في الدروس الجاية.",
+ "drill": "g-art",
  "gloss": [
   [
    "invent",

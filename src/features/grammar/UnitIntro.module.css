@@ -1,0 +1,46 @@
+.unit,
+.examples {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.examples {
+  margin-block-start: var(--space-3);
+}
+
+.title,
+.english,
+.line {
+  margin: 0;
+}
+
+.title {
+  font-size: 1.45rem;
+  line-height: 1.45;
+}
+
+.english {
+  color: var(--text-2);
+  text-align: end;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-2);
+}
+
+.cta {
+  position: sticky;
+  inset-block-end: calc(var(--nav) + var(--safe-b));
+  padding-block: var(--space-2);
+  background: var(--bg);
+}
+
+@media (width >= 1024px) {
+  .cta {
+    inset-block-end: 0;
+  }
+}

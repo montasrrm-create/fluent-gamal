@@ -7,31 +7,38 @@
  "words": [
   [
    "founder",
-   "مؤسس"
+   "مؤسس",
+   "He's the founder of a small company."
   ],
   [
    "launch",
-   "يطلق (منتج / خدمة)"
+   "يطلق (منتج / خدمة)",
+   "We launched the app in May."
   ],
   [
    "grow / growth",
-   "يكبر / نمو"
+   "يكبر / نمو",
+   "The company has grown fast."
   ],
   [
    "customer",
-   "عميل / زبون"
+   "عميل / زبون",
+   "We have 2,000 customers."
   ],
   [
    "achieve",
-   "يحقق"
+   "يحقق",
+   "She has achieved a lot."
   ],
   [
    "get promoted",
-   "ياخد ترقية"
+   "ياخد ترقية",
+   "I haven't been promoted yet."
   ],
   [
    "so far",
-   "لحد دلوقتي"
+   "لحد دلوقتي",
+   "So far, we've sold 500 units."
   ]
  ],
  "steps": [
@@ -77,6 +84,28 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "حسّ البيزنس: الـ traction",
+    "title": "الأرقام بتقنع أكتر من الكلام: احكي إنجازك زي منى",
+    "html": "<p>المستثمر مابيشتريش الحلم، بيشتري الدليل. الدليل ده اسمه <b class=\"en\">traction</b>: أرقام بتقول إن الناس فعلًا عايزة منتجك. وده اللي خلّى نادية تستثمر في منى.</p>\n<p><b>أهم 3 أرقام في أي قصة نجاح:</b></p>\n<ul><li><b>كام عميل؟</b> منى: أكتر من 2 مليون cupcake اتباعت.</li><li><b>بيرجعوا تاني؟</b> نص طلباتها من ناس اشتروا قبل كده. العميل اللي بيرجع (<span class=\"en\">repeat customer</span>) أرخص بكتير من إنك تجيب واحد جديد.</li><li><b>بتكبر بسرعة قد إيه؟</b> النمو بيتراكم: لو بتكبر <b>10% كل شهر</b>، بعد سنة هتبقى حوالي <b>3 أضعاف</b> (مش زيادة 120% بس)، لأن كل شهر بيكبر على اللي قبله.</li></ul>\n<p><b>معادلة الجملة:</b> رقم + <span class=\"en\">have/has + V3</span> + مدة. <span class=\"en\">We have sold 2 million cupcakes since 2019.</span> أقوى بكتير من <span class=\"en\">We are very successful.</span></p>\n<p>💡 ونصيحة منى الأخيرة هي أهم درس: اسمع عملاءك، هما اللي بيقولولك تكبر في أنهي اتجاه.</p>\n<p>جرّبها في الـ CV: بدل «بشتغل بجد» اكتب <span class=\"en\">I have trained 20 new employees since 2023.</span></p>",
+    "terms": [
+     [
+      "traction",
+      "دليل بالأرقام إن السوق عايز منتجك"
+     ],
+     [
+      "repeat customer",
+      "عميل بيرجع يشتري تاني"
+     ],
+     [
+      "month-over-month growth",
+      "النمو من شهر للشهر اللي بعده"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "عملت / بقالي (have + V3)",
@@ -95,31 +124,101 @@
     "items": [
      {
       "en": "founder",
-      "ar": "مؤسس"
+      "ar": "مؤسس",
+      "ex": "He's the founder of a small company."
      },
      {
       "en": "launch",
-      "ar": "يطلق (منتج / خدمة)"
+      "ar": "يطلق (منتج / خدمة)",
+      "ex": "We launched the app in May."
      },
      {
       "en": "grow / growth",
-      "ar": "يكبر / نمو"
+      "ar": "يكبر / نمو",
+      "ex": "The company has grown fast."
      },
      {
       "en": "customer",
-      "ar": "عميل / زبون"
+      "ar": "عميل / زبون",
+      "ex": "We have 2,000 customers."
      },
      {
       "en": "achieve",
-      "ar": "يحقق"
+      "ar": "يحقق",
+      "ex": "She has achieved a lot."
      },
      {
       "en": "get promoted",
-      "ar": "ياخد ترقية"
+      "ar": "ياخد ترقية",
+      "ex": "I haven't been promoted yet."
      },
      {
       "en": "so far",
-      "ar": "لحد دلوقتي"
+      "ar": "لحد دلوقتي",
+      "ex": "So far, we've sold 500 units."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "founder",
+      "مؤسس"
+     ],
+     [
+      "launch",
+      "يطلق (منتج / خدمة)"
+     ],
+     [
+      "grow / growth",
+      "يكبر / نمو"
+     ],
+     [
+      "customer",
+      "عميل / زبون"
+     ],
+     [
+      "achieve",
+      "يحقق"
+     ],
+     [
+      "get promoted",
+      "ياخد ترقية"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "I ___ in this company for three years, but I haven't been promoted.",
+      "answer": "have worked",
+      "why": "الشغل بدأ من 3 سنين ولسه، فبنقول have worked. الماضي البسيط معناه إنه ساب الشغل."
+     },
+     {
+      "text": "We have sold 5,000 units ___ we launched.",
+      "answer": "since",
+      "why": "جملة we launched هي نقطة البداية، فبنستخدم since."
+     },
+     {
+      "text": "She has lived in Cairo ___ ten years.",
+      "answer": "for",
+      "why": "كلمة ten years مدة، فبنستخدم for."
+     },
+     {
+      "text": "We ___ our app last May.",
+      "answer": "launched",
+      "why": "كلمة last May وقت محدد خلص، فبنستخدم ماضي بسيط launched."
+     },
+     {
+      "text": "___ you ever visited Alexandria?",
+      "answer": "Have",
+      "why": "كلمة ever بتسأل عن تجربة في حياتك، و visited تصريف تالت، فالمساعد Have."
      }
     ]
    }
@@ -148,7 +247,7 @@
        "I seen him yesterday."
       ],
       "answer": 1,
-      "why": "yesterday وقت محدد في الماضي ← past simple: <b>saw</b>."
+      "why": "كلمة yesterday وقت محدد خلص، فبنستخدم الماضي saw. و have seen ماتجيش معاها، و seen لوحدها ناقصها have."
      },
      {
       "q": "I've known her ___ 2015.",
@@ -159,7 +258,7 @@
        "ago"
       ],
       "answer": 1,
-      "why": "2015 نقطة في الزمن ← <b>since</b>."
+      "why": "سنة 2015 نقطة بداية، فبنستخدم since. لو كانت مدة زي ten years كنا هنقول for."
      },
      {
       "q": "So far, we ___ 300 customers.",
@@ -170,7 +269,7 @@
        "are getting"
       ],
       "answer": 1,
-      "why": "<b>so far</b> = لحد دلوقتي ← present perfect."
+      "why": "كلمة so far معناها لحد دلوقتي، والعدد لسه بيزيد، فبنستخدم have got. أما got لوحدها فلوقت خلص."
      }
     ]
    }
@@ -181,15 +280,18 @@
     "items": [
      {
       "en": "I have lived here since twenty twenty",
-      "ar": "أنا ساكن هنا من سنة 2020"
+      "ar": "أنا ساكن هنا من سنة 2020",
+      "why": "كلمة have lived لأنه لسه ساكن. و since قبل سنة البداية."
      },
      {
       "en": "We have sold five thousand units",
-      "ar": "بعنا خمس آلاف قطعة لحد دلوقتي"
+      "ar": "بعنا خمس آلاف قطعة لحد دلوقتي",
+      "why": "كلمة have sold = بعنا لحد دلوقتي. و thousand بعد رقم من غير s."
      },
      {
       "en": "I haven't been promoted yet",
-      "ar": "لسه ماخدتش ترقية"
+      "ar": "لسه ماخدتش ترقية",
+      "why": "كلمة haven't been promoted = ماترقّيتش، و yet في آخر النفي."
      }
     ]
    }
@@ -200,15 +302,18 @@
     "items": [
      {
       "ar": "إحنا بعنا أكتر من خمس آلاف قطعة من ساعة ما فتحنا.",
-      "en": "We have sold more than five thousand units since we launched."
+      "en": "We have sold more than five thousand units since we launched.",
+      "why": "كلمة have sold نتيجة لحد دلوقتي. وبعد since ماضي launched لأنه نقطة البداية."
      },
      {
       "ar": "أنا بقالي تلات سنين بشتغل هنا، ولسه ماخدتش ترقية.",
-      "en": "I have worked here for three years, but I haven't been promoted yet."
+      "en": "I have worked here for three years, but I haven't been promoted yet.",
+      "why": "كلمة for قبل المدة three years. و haven't been promoted مجهول لأن حد تاني هو اللي بيرقّي."
      },
      {
       "ar": "عملاءنا علّمونا أكتر من أي كتاب بيزنس.",
-      "en": "Our customers have taught us more than any business book."
+      "en": "Our customers have taught us more than any business book.",
+      "why": "كلمة have taught من teach. و more than مقارنة، وبعد any اسم مفرد."
      }
     ]
    }
@@ -228,9 +333,26 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Write a short success story about yourself or a project in 4–6 sentences, like Mona. Use at least three numbers as proof (customers, months, results), the present perfect with since or for, and one mistake you have learned from.",
+    "example": "بدل «أنا ناجح» قول أرقام: I have… since… / for…. وضيف غلطة اتعلمت منها: I have made mistakes, but…",
+    "words": [
+     "founder",
+     "launch",
+     "grow / growth",
+     "customer",
+     "achieve",
+     "get promoted",
+     "so far"
+    ]
+   }
   }
  ],
  "intro": "اتعلمنا الـ pitch والتفاوض. طب بعد الصفقة بيحصل إيه؟ دي حكاية <b>منى</b>: بدأت حلويات في مطبخ مامتها، ونادية استثمرت معاها، ودلوقتي عندها 50 فرع. عشان تحكي إنجازات من غير ما تحدد إمتى، أو حاجة بدأت ولسه مستمرة، بنستخدم الـ present perfect. ومن منى هتعرف إيه اللي بيخلي المستثمر يصدّقك: الأرقام.",
+ "drill": "g-pp",
  "gloss": [
   [
    "dessert",

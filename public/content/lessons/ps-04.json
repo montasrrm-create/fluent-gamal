@@ -7,35 +7,43 @@
  "words": [
   [
    "however",
-   "لكن / ومع ذلك (في أول الجملة)"
+   "لكن / ومع ذلك (في أول الجملة)",
+   "It's cheap. However, it's slow."
   ],
   [
    "although",
-   "بالرغم إن"
+   "بالرغم إن",
+   "Although it rained, we played football."
   ],
   [
    "whereas",
-   "في حين إن"
+   "في حين إن",
+   "I like tea, whereas she likes coffee."
   ],
   [
    "therefore",
-   "وعشان كده / بالتالي"
+   "وعشان كده / بالتالي",
+   "He was late. Therefore, he missed it."
   ],
   [
    "due to",
-   "بسبب"
+   "بسبب",
+   "The flight was delayed due to the weather."
   ],
   [
    "algorithm",
-   "الخوارزمية"
+   "الخوارزمية",
+   "The algorithm decides what you see."
   ],
   [
    "engagement",
-   "التفاعل"
+   "التفاعل",
+   "This post has high engagement."
   ],
   [
    "addictive",
-   "بيسبب إدمان"
+   "بيسبب إدمان",
+   "Social media is very addictive."
   ]
  ],
  "steps": [
@@ -85,6 +93,32 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "الوعي الإعلامي",
+    "title": "التطبيق بيصطادك إزاي؟ وإزاي تبقى إنت صاحب القرار",
+    "html": "<p>TikTok مش «ببلاش». إنت بتدفع حاجة أغلى من الفلوس: <b>وقتك وانتباهك</b>. ده اسمه <span class=\"en\">attention economy</span>. والتطبيق متصمم بـ 3 حيل:</p>\n<ol><li><b>المكافأة المفاجئة</b> (<span class=\"en\">variable reward</span>): مش عارف الفيديو الجاي هيبقى حلو ولا لأ، فتفضل تقلّب. نفس فكرة ماكينات القمار.</li>\n<li><b>مفيش نهاية</b> (<span class=\"en\">infinite scroll</span>): مفيش لحظة تقولك «خلصت»، فمش بتقف تفكر.</li>\n<li><b>الـ <span class=\"en\">algorithm</span> بيتعلّمك</b>: كل ثانية بتقف فيها على فيديو بتقوله إنت بتحب إيه.</li></ol>\n<p>💡 ده مش معناه إن التطبيق شر. معناه إنك لازم تبقى إنت اللي بتختار: حط وقت معين، أو اقفل الإشعارات. والتحليل الناضج بيشوف الوشين: <span class=\"en\">Although it's fun, it's addictive.</span></p>\n<p>في حياتك: افتح إعدادات الموبايل وشوف «وقت الشاشة» (<span class=\"en\">screen time</span>). لو الرقم فاجئك، إنت دلوقتي فهمت ليه.</p>",
+    "terms": [
+     [
+      "attention economy",
+      "اقتصاد الانتباه: الشركات بتكسب من وقتك"
+     ],
+     [
+      "variable reward",
+      "مكافأة مش متوقعة بتخليك تكمّل"
+     ],
+     [
+      "infinite scroll",
+      "تقليب من غير نهاية"
+     ],
+     [
+      "screen time",
+      "وقت الشاشة"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "اربط أفكارك زي المحترفين",
@@ -103,35 +137,106 @@
     "items": [
      {
       "en": "however",
-      "ar": "لكن / ومع ذلك (في أول الجملة)"
+      "ar": "لكن / ومع ذلك (في أول الجملة)",
+      "ex": "It's cheap. However, it's slow."
      },
      {
       "en": "although",
-      "ar": "بالرغم إن"
+      "ar": "بالرغم إن",
+      "ex": "Although it rained, we played football."
      },
      {
       "en": "whereas",
-      "ar": "في حين إن"
+      "ar": "في حين إن",
+      "ex": "I like tea, whereas she likes coffee."
      },
      {
       "en": "therefore",
-      "ar": "وعشان كده / بالتالي"
+      "ar": "وعشان كده / بالتالي",
+      "ex": "He was late. Therefore, he missed it."
      },
      {
       "en": "due to",
-      "ar": "بسبب"
+      "ar": "بسبب",
+      "ex": "The flight was delayed due to the weather."
      },
      {
       "en": "algorithm",
-      "ar": "الخوارزمية"
+      "ar": "الخوارزمية",
+      "ex": "The algorithm decides what you see."
      },
      {
       "en": "engagement",
-      "ar": "التفاعل"
+      "ar": "التفاعل",
+      "ex": "This post has high engagement."
      },
      {
       "en": "addictive",
-      "ar": "بيسبب إدمان"
+      "ar": "بيسبب إدمان",
+      "ex": "Social media is very addictive."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "however",
+      "لكن / ومع ذلك (في أول الجملة)"
+     ],
+     [
+      "although",
+      "بالرغم إن"
+     ],
+     [
+      "whereas",
+      "في حين إن"
+     ],
+     [
+      "therefore",
+      "وعشان كده / بالتالي"
+     ],
+     [
+      "due to",
+      "بسبب"
+     ],
+     [
+      "algorithm",
+      "الخوارزمية"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "___ the app is free, the company makes billions.",
+      "answer": "Although",
+      "why": "بعدها جملة كاملة the app is free، والمعنى رغم إن، فبنقول Although."
+     },
+     {
+      "text": "The match was cancelled ___ the bad weather.",
+      "answer": "due to",
+      "why": "كلمة due to معناها بسبب، وبعدها اسم the bad weather."
+     },
+     {
+      "text": "He studied hard. ___, he passed easily.",
+      "answer": "Therefore",
+      "why": "النجاح نتيجة المذاكرة، و Therefore معناها «عشان كده». أما However فللعكس."
+     },
+     {
+      "text": "I love YouTube, ___ my brother prefers TikTok.",
+      "answer": "whereas",
+      "why": "كلمة whereas بتقارن بين اتنين مختلفين: أنا كذا، في حين إن أخويا كذا."
+     },
+     {
+      "text": "The video was great. ___, nobody watched it.",
+      "answer": "However",
+      "why": "الفيديو حلو بس محدش شافه، وده تناقض. وفيه نقطة قبلها وفاصلة بعدها، فبنقول However."
      }
     ]
    }
@@ -171,7 +276,7 @@
        "although"
       ],
       "answer": 1,
-      "why": "بعدها اسم ← <b>due to</b> أو <b>because of</b>."
+      "why": "بعدها اسم (a technical problem) مش جملة، فبنقول due to. أما because فبعدها جملة، و therefore معناها عشان كده."
      },
      {
       "q": "High ___ means many likes, comments and shares.",
@@ -182,7 +287,7 @@
        "profit"
       ],
       "answer": 1,
-      "why": "<b>engagement</b> = التفاعل."
+      "why": "كلمة engagement معناها تفاعل الناس: لايكات وكومنتات ومشاركات. أما algorithm فهو النظام اللي بيختار يعرض إيه."
      }
     ]
    }
@@ -193,11 +298,13 @@
     "items": [
      {
       "en": "Although it's free it makes millions",
-      "ar": "رغم إنه ببلاش، بيكسب ملايين"
+      "ar": "رغم إنه ببلاش، بيكسب ملايين",
+      "why": "نبدأ بـ Although + جملة، وبعدها الجملة الأساسية من غير but."
      },
      {
       "en": "However the app is very addictive",
-      "ar": "ومع ذلك، التطبيق بيسبب إدمان جامد"
+      "ar": "ومع ذلك، التطبيق بيسبب إدمان جامد",
+      "why": "كلمة However في أول الجملة وبعدها فاصلة، وبعدها ترتيب عادي."
      }
     ]
    }
@@ -208,15 +315,18 @@
     "items": [
      {
       "ar": "رغم إن التطبيق ببلاش، بيكسب مليارات من وقتنا.",
-      "en": "Although the app is free, it makes billions from our time."
+      "en": "Although the app is free, it makes billions from our time.",
+      "why": "كلمة Although كفاية للتناقض، فمابنزوّدش but. و makes بالـ s لأن it مفرد."
      },
      {
       "ar": "التطبيق بيسبب إدمان، عشان كده لازم أحط حدود لنفسي.",
-      "en": "The app is addictive; therefore, I need to set limits for myself."
+      "en": "The app is addictive; therefore, I need to set limits for myself.",
+      "why": "كلمة therefore بتربط السبب بالنتيجة. و addictive معناها بيسبب إدمان، للحاجة مش للشخص."
      },
      {
       "ar": "إنستجرام بيوريك الناس اللي متابعهم، في حين إن تيك توك بيوريك ناس غريبة.",
-      "en": "Instagram shows you people you follow, whereas TikTok shows you strangers."
+      "en": "Instagram shows you people you follow, whereas TikTok shows you strangers.",
+      "why": "كلمة whereas بتقارن بين الاتنين. و people you follow فيها «اللي» محذوفة وده عادي."
      }
     ]
    }
@@ -236,9 +346,27 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Analyse your own phone habits. Which app takes most of your time, and why is it so addictive? What's good, what's bad, and what limit will you set? Use 4 linking words (although, however, therefore, whereas, due to).",
+    "example": "4–6 جمل. مثال: Although Instagram helps me…, it's very addictive due to… Therefore, I will…",
+    "words": [
+     "however",
+     "although",
+     "whereas",
+     "therefore",
+     "due to",
+     "algorithm",
+     "engagement",
+     "addictive"
+    ]
+   }
   }
  ],
  "intro": "قرينا الناس؛ النهارده نقرا التطبيقات اللي بتقرانا إحنا! ليه الناس بتقعد ساعات على TikTok مع إن كل فيديو ثواني؟ هنحلّل السؤال ده، وهتعرف التطبيق بيشدّك إزاي، وإنت بتتعلم أدوات الربط (although و however و therefore…) اللي بتخلي أي تحليل يبان احترافي.",
+ "drill": "g-link",
  "gloss": [
   [
    "swipe",

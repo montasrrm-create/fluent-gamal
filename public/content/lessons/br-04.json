@@ -7,27 +7,33 @@
  "words": [
   [
    "whatcha",
-   "إنت هت… إيه / إنت بت… إيه (اختصار what are you / what do you)"
+   "what are you: إنت بـ… إيه؟",
+   "Whatcha gonna do?"
   ],
   [
    "lemme",
-   "خليني (اختصار let me)"
+   "let me: سيبني، خلّيني",
+   "Lemme see that."
   ],
   [
    "gimme",
-   "إدّيني (اختصار give me)"
+   "give me: اديني",
+   "Gimme five!"
   ],
   [
    "dunno",
-   "مش عارف (اختصار don't know)"
+   "don't know: مش عارف",
+   "I dunno where he is."
   ],
   [
    "kinda",
-   "kind of = شوية / نوعًا ما"
+   "kind of = شوية / نوعًا ما",
+   "I'm kinda tired."
   ],
   [
    "y'know",
-   "you know = إنت عارف"
+   "you know = إنت عارف",
+   "It's, y'know, complicated."
   ]
  ],
  "steps": [
@@ -43,11 +49,11 @@
      ],
      [
       "whatcha",
-      "إنت هت… إيه / إنت بت… إيه (اختصار what are you / what do you)"
+      "what are you: إنت بـ… إيه؟"
      ],
      [
       "dunno",
-      "مش عارف (اختصار don't know)"
+      "don't know: مش عارف"
      ],
      [
       "kinda",
@@ -55,11 +61,11 @@
      ],
      [
       "lemme",
-      "خليني (اختصار let me)"
+      "let me: سيبني، خلّيني"
      ],
      [
       "gimme",
-      "إدّيني (اختصار give me)"
+      "give me: اديني"
      ],
      [
       "think about",
@@ -89,6 +95,28 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "الثقة على المسرح",
+    "title": "إيدك بتترعش قبل ما تتكلم؟ وصفة Ziko في 4 خطوات",
+    "html": "<p>Ziko قال سر مهم: <b>كله بيخاف</b>، حتى المحترفين. الفرق إن عندهم خطة، ودي خطته، وتنفع قبل أي مسرح أو presentation أو إنترفيو:</p>\n<ol><li><b>نفَس 4 × 4</b>: شهيق 4 ثواني وزفير 4. ده بيهدّي ضربات قلبك بجد.</li>\n<li><b>أول جملة أبطأ</b>: التوتر بيخليك تسرّع. لو بدأت بطيء، الباقي بيمشي لوحده.</li>\n<li><b>3 وشوش صديقة</b>: ماتبصش للقاعة كلها. دوّر على 3 ناس مبتسمين واتكلم معاهم.</li>\n<li><b>غيّر الاسم</b>: بدل <span class=\"en\">I'm nervous</span> قول <span class=\"en\">I'm excited</span>. نفس الإحساس في جسمك، بس عقلك بيقراه فرصة مش خطر.</li></ol>\n<p>💡 الخطوة الرابعة ليها اسم في علم النفس: <span class=\"en\">reframing</span>، يعني تشوف نفس الموقف من زاوية تانية.</p>\n<p><b>في حياتك</b>: المرة الجاية قبل ما تتكلم إنجليزي قدام حد، جرّب الأربع خطوات، وقول لنفسك <span class=\"en\">I'm excited</span>.</p>",
+    "terms": [
+     [
+      "stage fright",
+      "رهبة المسرح"
+     ],
+     [
+      "eye contact",
+      "إنك تبص في عين اللي قدامك"
+     ],
+     [
+      "reframe",
+      "تشوف الموقف من زاوية تانية"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "اللي بيتكتب vs اللي بيتقال",
@@ -107,27 +135,91 @@
     "items": [
      {
       "en": "whatcha",
-      "ar": "إنت هت… إيه / إنت بت… إيه (اختصار what are you / what do you)"
+      "ar": "what are you: إنت بـ… إيه؟",
+      "ex": "Whatcha gonna do?"
      },
      {
       "en": "lemme",
-      "ar": "خليني (اختصار let me)"
+      "ar": "let me: سيبني، خلّيني",
+      "ex": "Lemme see that."
      },
      {
       "en": "gimme",
-      "ar": "إدّيني (اختصار give me)"
+      "ar": "give me: اديني",
+      "ex": "Gimme five!"
      },
      {
       "en": "dunno",
-      "ar": "مش عارف (اختصار don't know)"
+      "ar": "don't know: مش عارف",
+      "ex": "I dunno where he is."
      },
      {
       "en": "kinda",
-      "ar": "kind of = شوية / نوعًا ما"
+      "ar": "kind of = شوية / نوعًا ما",
+      "ex": "I'm kinda tired."
      },
      {
       "en": "y'know",
-      "ar": "you know = إنت عارف"
+      "ar": "you know = إنت عارف",
+      "ex": "It's, y'know, complicated."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "whatcha",
+      "what are you: إنت بـ… إيه؟"
+     ],
+     [
+      "lemme",
+      "let me: سيبني، خلّيني"
+     ],
+     [
+      "gimme",
+      "give me: اديني"
+     ],
+     [
+      "dunno",
+      "don't know: مش عارف"
+     ],
+     [
+      "kinda",
+      "kind of = شوية / نوعًا ما"
+     ],
+     [
+      "y'know",
+      "you know = إنت عارف"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "___ doing tonight? Wanna hang out?",
+      "answer": "Whatcha",
+      "why": "كلمة Whatcha هي What are you بالنطق السريع، وبعدها doing."
+     },
+     {
+      "text": "I ___ — maybe he's at home.",
+      "answer": "dunno",
+      "why": "كلمة dunno هي don't know بالنطق السريع. و maybe بتأكد إنه مش عارف."
+     },
+     {
+      "text": "___ think about it and call you back.",
+      "answer": "Lemme",
+      "why": "كلمة Lemme هي Let me بالنطق السريع، وبعدها الفعل على أصله."
+     },
+     {
+      "text": "I'm ___ hungry. Let's eat.",
+      "answer": "kinda",
+      "why": "كلمة kinda هي kind of بالنطق السريع، ومعناها شوية، وبتيجي قبل الصفة."
      }
     ]
    }
@@ -145,7 +237,7 @@
        "Go in a second"
       ],
       "answer": 0,
-      "why": "<b>gimme</b> = give me، و <b>sec</b> = second."
+      "why": "كلمة gimme هي give me بالنطق السريع، و sec اختصار second. يعني استنى ثانية."
      },
      {
       "q": "\"Whatcha want?\" =",
@@ -156,7 +248,7 @@
        "What a want"
       ],
       "answer": 1,
-      "why": "<b>whatcha</b> = what do you / what are you حسب الجملة."
+      "why": "كلمة whatcha هنا هي what do you، وبعدها want. و What you want ناقصها المساعد do."
      },
      {
       "q": "\"I'm kinda busy\" means…",
@@ -167,7 +259,7 @@
        "I'm kind"
       ],
       "answer": 1,
-      "why": "<b>kinda</b> = شوية / نوعًا ما."
+      "why": "كلمة kinda هي kind of، ومعناها شوية أو نوعًا ما. مش زي very، ومالهاش علاقة بمعنى kind (طيب)."
      },
      {
       "q": "Which is fine in a job email?",
@@ -178,7 +270,7 @@
        "Gimme info"
       ],
       "answer": 2,
-      "why": "في الرسمي: <b>Please let me know</b>."
+      "why": "إيميل الشغل رسمي، فبنكتب الكلام كامل: Please let me know. أما dunno و lemme و gimme فللكلام مع الصحاب."
      },
      {
       "q": "Ziko says: \"Say 'I'm excited', not 'I'm nervous'.\" Why?",
@@ -189,7 +281,7 @@
        "To lie to the crowd"
       ],
       "answer": 1,
-      "why": "ده اسمه <b>reframing</b>: نفس الإحساس، بس بتديله اسم بيساعدك."
+      "why": "الإحساسين في الجسم واحد: قلبك بيدق بسرعة. لما تسمّيه حماس بدل توتر، دماغك بيشوفه فرصة مش خطر. ده اسمه reframing."
      }
     ]
    }
@@ -200,11 +292,13 @@
     "items": [
      {
       "en": "Let me think about it",
-      "ar": "سيبني أفكر فيها"
+      "ar": "سيبني أفكر فيها",
+      "why": "بعد Let me الفعل بييجي على أصله think من غير to، وبعده about it."
      },
      {
       "en": "I don't know where he is",
-      "ar": "معرفش هو فين"
+      "ar": "معرفش هو فين",
+      "why": "ده مش سؤال مباشر، فبعد where الترتيب عادي: he is، مش is he."
      }
     ]
    }
@@ -215,15 +309,18 @@
     "items": [
      {
       "ar": "معرفش، أنا خايفة شوية. افرض نسيت الكلام؟",
-      "en": "I don't know, I'm kind of scared. What if I forget my bars?"
+      "en": "I don't know, I'm kind of scared. What if I forget my bars?",
+      "why": "كلمة What if معناها «افرض إن»، وبعدها مضارع I forget رغم إن المعنى لسه جاي."
      },
      {
       "ar": "سيبني أقولك سر: كله بيخاف، حتى المحترفين.",
-      "en": "Let me tell you a secret: everybody's scared, even the pros."
+      "en": "Let me tell you a secret: everybody's scared, even the pros.",
+      "why": "بعد Let me الفعل على أصله، و tell بعدها شخص على طول: tell you. و everybody مفرد فخد 's."
      },
      {
       "ar": "قول أول سطر ببطء، وبص لتلات وشوش مبتسمة.",
-      "en": "Say your first line slowly and look at three smiling faces."
+      "en": "Say your first line slowly and look at three smiling faces.",
+      "why": "أمر، فبيبدأ بالفعل Say. والظرف slowly بيوصف الطريقة. و look معاها at."
      }
     ]
    }
@@ -243,9 +340,25 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Your friend is nervous before a presentation in English. Write a short chat (4–6 lines) where you calm them down with Ziko's tips. Use at least 3 short forms like whatcha, lemme, gimme, kinda or dunno.",
+    "example": "اكتب شات قصير بينك وبين صاحبك قبل presentation: هو متوتر، وإنت تديله نصايح Ziko (النفَس، أول جملة أبطأ، 3 وشوش، I'm excited). استخدم 3 short forms على الأقل.",
+    "words": [
+     "whatcha",
+     "lemme",
+     "gimme",
+     "dunno",
+     "kinda",
+     "y'know"
+    ]
+   }
   }
  ],
  "intro": "<b>Nour</b> كتبت bars ليها، والنهارده أول <b>open mic</b> (ليلة أي حد يطلع فيها يقول الراب بتاعه)، وإيديها بتترعش. ورا الكواليس <b>Ziko</b> بيكلمها بسرعة وبيوصّل الكلمات ببعض (<b>connected speech</b>). هتتعلم تفهم الكلام السريع ده، ووصفة Ziko ضد رهبة المسرح.",
+ "drill": "g-rep",
  "gloss": [
   [
    "think about",

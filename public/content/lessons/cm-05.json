@@ -7,35 +7,43 @@
  "words": [
   [
    "all of a sudden",
-   "فجأة"
+   "فجأة",
+   "All of a sudden, everything went dark."
   ],
   [
    "it turned out (that)",
-   "طلع في الآخر إن"
+   "طلع في الآخر إن",
+   "It turned out he was her brother."
   ],
   [
    "plot twist",
-   "مفاجأة بتقلب الحكاية"
+   "مفاجأة بتقلب الحكاية",
+   "What a plot twist!"
   ],
   [
    "to make a long story short",
-   "من الآخر / باختصار"
+   "من الآخر / باختصار",
+   "To make a long story short, we missed the flight."
   ],
   [
    "out of nowhere",
-   "من العدم / فجأة"
+   "من العدم / فجأة",
+   "A dog appeared out of nowhere."
   ],
   [
    "at first",
-   "في الأول"
+   "في الأول",
+   "At first, I didn't believe him."
   ],
   [
    "in the end",
-   "في الآخر"
+   "في الآخر",
+   "In the end, everything was fine."
   ],
   [
    "you won't believe",
-   "مش هتصدّق"
+   "مش هتصدّق",
+   "You won't believe what happened."
   ]
  ],
  "steps": [
@@ -93,6 +101,32 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "فن الحكي",
+    "title": "حكاية تشدّ في 5 خطوات: من الـ hook للـ twist",
+    "html": "<p>الحكاية المملة ماشية كده: «حصل كذا، وبعدين كذا، وبعدين كذا». حكاية Omar شدّت الكل لأنها ماشية على <b>هيكل</b> بيستخدمه كتّاب الأفلام:</p>\n<ol><li><b>الـ hook</b>: أول جملة تخلي السامع عايز يعرف. <span class=\"en\">You won't believe what happened…</span></li>\n<li><b>الخلفية</b> في جملتين بس: فين، وإمتى، والجو. <span class=\"en\">It was raining hard…</span></li>\n<li><b>المشكلة</b>: حاجة غريبة تبدأ. <span class=\"en\">We were driving in the opposite direction.</span></li>\n<li><b>الـ twist</b>: معلومة تقلب اللي السامع فاكره. <span class=\"en\">He got into YOUR Uber!</span></li>\n<li><b>النهاية</b>: جملة قصيرة فيها ابتسامة أو درس: بقوا صحاب.</li></ol>\n<p>💡 سر الـ twist إنك <b>تخبّي المعلومة</b>: Omar ماقالش من الأول إن فيه Mr. Hassan تاني. ولو حسيت إنك طوّلت في التفاصيل، قول <span class=\"en\">To make a long story short</span> واقفز.</p>\n<p><b>في حياتك</b>: أي موقف حصلك ممكن يبقى حكاية حلوة في قعدة أو إنترفيو أو بوست. قبل ما تحكي اسأل نفسك: الـ hook بتاعي إيه؟ والـ twist فين؟</p>",
+    "terms": [
+     [
+      "hook",
+      "جملة بداية بتشدّ"
+     ],
+     [
+      "build-up",
+      "تصاعد الأحداث"
+     ],
+     [
+      "plot twist",
+      "مفاجأة بتقلب الحكاية"
+     ],
+     [
+      "pacing",
+      "سرعة الحكي وإيقاعه"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "هيكل الحكاية اللي بتشدّ",
@@ -110,35 +144,106 @@
     "items": [
      {
       "en": "all of a sudden",
-      "ar": "فجأة"
+      "ar": "فجأة",
+      "ex": "All of a sudden, everything went dark."
      },
      {
       "en": "it turned out (that)",
-      "ar": "طلع في الآخر إن"
+      "ar": "طلع في الآخر إن",
+      "ex": "It turned out he was her brother."
      },
      {
       "en": "plot twist",
-      "ar": "مفاجأة بتقلب الحكاية"
+      "ar": "مفاجأة بتقلب الحكاية",
+      "ex": "What a plot twist!"
      },
      {
       "en": "to make a long story short",
-      "ar": "من الآخر / باختصار"
+      "ar": "من الآخر / باختصار",
+      "ex": "To make a long story short, we missed the flight."
      },
      {
       "en": "out of nowhere",
-      "ar": "من العدم / فجأة"
+      "ar": "من العدم / فجأة",
+      "ex": "A dog appeared out of nowhere."
      },
      {
       "en": "at first",
-      "ar": "في الأول"
+      "ar": "في الأول",
+      "ex": "At first, I didn't believe him."
      },
      {
       "en": "in the end",
-      "ar": "في الآخر"
+      "ar": "في الآخر",
+      "ex": "In the end, everything was fine."
      },
      {
       "en": "you won't believe",
-      "ar": "مش هتصدّق"
+      "ar": "مش هتصدّق",
+      "ex": "You won't believe what happened."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "all of a sudden",
+      "فجأة"
+     ],
+     [
+      "it turned out (that)",
+      "طلع في الآخر إن"
+     ],
+     [
+      "plot twist",
+      "مفاجأة بتقلب الحكاية"
+     ],
+     [
+      "to make a long story short",
+      "من الآخر / باختصار"
+     ],
+     [
+      "out of nowhere",
+      "من العدم / فجأة"
+     ],
+     [
+      "at first",
+      "في الأول"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "___ , everything went dark and everyone screamed.",
+      "answer": "All of a sudden",
+      "why": "تعبير All of a sudden معناه فجأة، والضلمة والصريخ بيأكدوا المفاجأة."
+     },
+     {
+      "text": "We thought he was a stranger, but it ___ he was her cousin.",
+      "answer": "turned out",
+      "why": "كلمة turned out معناها طلع في الآخر، عكس اللي كنا فاكرينه."
+     },
+     {
+      "text": "What a ___! I didn't see that coming.",
+      "answer": "plot twist",
+      "why": "كلمة plot twist معناها مفاجأة قلبت القصة، و didn't see that coming بتشرحها."
+     },
+     {
+      "text": "___ , I didn't like him, but now he's my best friend.",
+      "answer": "At first",
+      "why": "تعبير At first معناه في الأول، و but now بتوضح إن الوضع اتغيّر."
+     },
+     {
+      "text": "___ , everything was fine and we laughed about it.",
+      "answer": "In the end",
+      "why": "تعبير In the end معناه في الآخر، وهو نهاية الحكاية هنا."
      }
     ]
    }
@@ -156,7 +261,7 @@
        "At first,"
       ],
       "answer": 1,
-      "why": "الجملة دي بتخلي اللي قدامك عايز يسمع."
+      "why": "الجملة دي بتوعد بحاجة غريبة، فاللي قدامك بيعوز يعرف. أما In the end فبتيجي في النهاية، و At first بداية عادية."
      },
      {
       "q": "\"It turned out the real Mr. Hassan ___ the same car.\"",
@@ -167,7 +272,7 @@
        "was order"
       ],
       "answer": 1,
-      "why": "حاجة حصلت قبل اللحظة اللي بنحكي عنها = <b class='en'>had + V3</b>."
+      "why": "طلب العربية حصل قبل اللحظة اللي بنحكي عنها، والأقدم بياخد had + التصريف التالت ordered."
      },
      {
       "q": "'To make a long story short' is used to…",
@@ -178,7 +283,7 @@
        "say sorry"
       ],
       "answer": 1,
-      "why": "بتقفز للخلاصة."
+      "why": "التعبير معناه عشان أختصر، فبتعدّي التفاصيل وتقفز لآخر الحكاية. بداية الحكاية ليها عبارات تانية زي At first."
      },
      {
       "q": "Which ending would YOU choose for this story?",
@@ -189,7 +294,7 @@
        "It was all a joke for a TV show"
       ],
       "answer": null,
-      "why": "مافيش غلط! جرّب تحكي نهايتك بـ <span class='en'>In the end, …</span>"
+      "why": "مفيش غلط، كل نهاية بتعمل حكاية مختلفة. جرّب تحكي نهايتك وابدأها بـ <span class=\"en\">In the end, …</span>"
      }
     ]
    }
@@ -200,15 +305,18 @@
     "items": [
      {
       "en": "You won't believe what happened",
-      "ar": "مش هتصدّق اللي حصل"
+      "ar": "مش هتصدّق اللي حصل",
+      "why": "كلمة won't believe وبعدها what happened، والترتيب عادي لأنه مش سؤال."
      },
      {
       "en": "All of a sudden everything went dark",
-      "ar": "فجأة الدنيا ضلمت"
+      "ar": "فجأة الدنيا ضلمت",
+      "why": "تعبير All of a sudden في الأول، وبعده everything went dark."
      },
      {
       "en": "It turned out he was her brother",
-      "ar": "طلع في الآخر إنه أخوها"
+      "ar": "طلع في الآخر إنه أخوها",
+      "why": "كلمة It turned out وبعدها جملة كاملة: he was her brother."
      }
     ]
    }
@@ -219,15 +327,18 @@
     "items": [
      {
       "ar": "مش هتصدّق اللي حصلي في التاكسي امبارح.",
-      "en": "You won't believe what happened to me in the taxi yesterday."
+      "en": "You won't believe what happened to me in the taxi yesterday.",
+      "why": "كلمة what هي الفاعل، فقلنا what happened من غير did. و happen معاها to."
      },
      {
       "ar": "في الأول كل حاجة كانت عادية، وفجأة العربية وقفت.",
-      "en": "At first, everything was normal, but all of a sudden the car stopped."
+      "en": "At first, everything was normal, but all of a sudden the car stopped.",
+      "why": "تعبير At first للبداية، و all of a sudden للمفاجأة. و stopped حدث قصير ماضي."
      },
      {
       "ar": "طلع في الآخر إن السواق كان مستني راكب تاني.",
-      "en": "It turned out that the driver was waiting for another passenger."
+      "en": "It turned out that the driver was waiting for another passenger.",
+      "why": "كلمة wait معاها for. و was waiting لأن الانتظار كان شغال وقتها."
      }
     ]
    }
@@ -247,9 +358,27 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Tell a short story (5–6 sentences) with the 5-step structure: a hook, the background, a problem, a plot twist and an ending. Use at least 4 phrases from this lesson, like at first, all of a sudden and it turned out.",
+    "example": "ابدأ بـ hook (You won't believe…)، وخلفية بـ was + ing، ومشكلة، وtwist بـ It turned out…، ونهاية بـ In the end. خبّي المعلومة المهمة لحد الـ twist.",
+    "words": [
+     "all of a sudden",
+     "it turned out (that)",
+     "plot twist",
+     "to make a long story short",
+     "out of nowhere",
+     "at first",
+     "in the end",
+     "you won't believe"
+    ]
+   }
   }
  ],
  "intro": "كل خميس، فريق <b>Mai</b> عنده «ساعة حكايات»، والمرة دي دور <b>Omar</b>. في درس الإنترفيو اتعلمنا نرتّب الأحداث؛ النهارده هنزوّد المفاجأة اللي بتقلب الحكاية (<b>plot twist</b>): Omar ركب عربية Uber غلط، وهتاخد الكلمات اللي بتخلي الناس مستنية نهاية حكايتك.",
+ "drill": "g-past",
  "gloss": [
   [
    "startup",

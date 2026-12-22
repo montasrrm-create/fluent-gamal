@@ -7,27 +7,33 @@
  "words": [
   [
    "regret",
-   "يندم / ندم"
+   "يندم / ندم",
+   "I regret saying that."
   ],
   [
    "bully",
-   "يتنمّر / المتنمّر"
+   "يتنمّر / المتنمّر",
+   "He was bullied at school."
   ],
   [
    "loyal",
-   "مخلص / وفي"
+   "مخلص / وفي",
+   "Dogs are very loyal."
   ],
   [
    "secretly",
-   "في السر"
+   "في السر",
+   "She was secretly in love with him."
   ],
   [
    "forgive",
-   "يسامح"
+   "يسامح",
+   "Can you forgive me?"
   ],
   [
    "unfair",
-   "ظالم / مش عادل"
+   "ظالم / مش عادل",
+   "That's so unfair!"
   ]
  ],
  "steps": [
@@ -73,6 +79,32 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "تحليل الدافع الخفي",
+    "title": "التصرف حاجة والدافع حاجة: إزاي تقرا Snape صح",
+    "html": "<p>أصعب الشخصيات هي الـ <span class=\"en\">grey characters</span>: مش أبطال ومش أشرار. وعشان تفهمهم، افصل بين 3 حاجات:</p>\n<ul><li><b>التصرف</b> (<span class=\"en\">behaviour</span>): اللي الناس شايفاه. Snape قاسي وظالم مع الطلبة.</li>\n<li><b>الدافع</b> (<span class=\"en\">hidden motive</span>): اللي مستخبي. Snape كان بيحمي هاري في السر عشان حبه القديم لـ Lily، أم هاري.</li>\n<li><b>الجرح</b> (<span class=\"en\">wound</span>): حاجة وجعته زمان وفضلت تحركه. اتنمّر عليه وهو صغير، وخسر Lily، وعاش بالندم.</li></ul>\n<p>⚠️ فهم الدافع مش معناه إنك تبرر الغلط. Snape كان بيحمي هاري، بس برضه كان بيظلم طلبة مالهمش ذنب زي Neville. الاتنين صح في نفس الوقت.</p>\n<p>💡 في حياتك: لما حد يعاملك وحش، قبل ما تحكم اسأل: إيه الجرح اللي ممكن يكون ورا ده؟ ده مش هيخليك تسكت على الغلط، بس هيخليك ترد بعقل.</p>",
+    "terms": [
+     [
+      "hidden motive",
+      "دافع مستخبي"
+     ],
+     [
+      "grey character",
+      "شخصية رمادية: مش طيبة ومش شريرة"
+     ],
+     [
+      "wound",
+      "جرح قديم بيحرّك الشخصية"
+     ],
+     [
+      "redemption",
+      "إن الشخصية تصلّح غلطها القديم"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "الندم عن حاجة في الماضي",
@@ -91,27 +123,91 @@
     "items": [
      {
       "en": "regret",
-      "ar": "يندم / ندم"
+      "ar": "يندم / ندم",
+      "ex": "I regret saying that."
      },
      {
       "en": "bully",
-      "ar": "يتنمّر / المتنمّر"
+      "ar": "يتنمّر / المتنمّر",
+      "ex": "He was bullied at school."
      },
      {
       "en": "loyal",
-      "ar": "مخلص / وفي"
+      "ar": "مخلص / وفي",
+      "ex": "Dogs are very loyal."
      },
      {
       "en": "secretly",
-      "ar": "في السر"
+      "ar": "في السر",
+      "ex": "She was secretly in love with him."
      },
      {
       "en": "forgive",
-      "ar": "يسامح"
+      "ar": "يسامح",
+      "ex": "Can you forgive me?"
      },
      {
       "en": "unfair",
-      "ar": "ظالم / مش عادل"
+      "ar": "ظالم / مش عادل",
+      "ex": "That's so unfair!"
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "regret",
+      "يندم / ندم"
+     ],
+     [
+      "bully",
+      "يتنمّر / المتنمّر"
+     ],
+     [
+      "loyal",
+      "مخلص / وفي"
+     ],
+     [
+      "secretly",
+      "في السر"
+     ],
+     [
+      "forgive",
+      "يسامح"
+     ],
+     [
+      "unfair",
+      "ظالم / مش عادل"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "If I ___ harder, I would have passed the exam.",
+      "answer": "had studied",
+      "why": "الامتحان خلص وهو مانجحش، فنص الشرط بياخد had + التصريف التالت."
+     },
+     {
+      "text": "If you had told me, I ___ you.",
+      "answer": "would have helped",
+      "why": "المساعدة ماحصلتش، والنتيجة الخيالية في الماضي بتاخد would have + التصريف التالت."
+     },
+     {
+      "text": "You ___ me! I waited for two hours!",
+      "answer": "should have called",
+      "why": "ده عتاب على حاجة ماحصلتش، فبنقول should have + التصريف التالت called."
+     },
+     {
+      "text": "If I ___ my phone at home, I would have called you.",
+      "answer": "hadn't left",
+      "why": "هو نسي الموبايل فعلًا وبنتخيل العكس، فنص الشرط منفي: hadn't left."
      }
     ]
    }
@@ -129,7 +225,7 @@
        "If I have studied, I will pass."
       ],
       "answer": 1,
-      "why": "ماضي ماحصلش ← <b>If + had + V3</b>، والنتيجة <b>would have + V3</b>."
+      "why": "الامتحان خلص، فالكلام عن ماضي ماحصلش: If + had studied، والنتيجة would have passed. أول اختيار معناه عن دلوقتي."
      },
      {
       "q": "Which is correct?",
@@ -151,7 +247,7 @@
        "You will ask me"
       ],
       "answer": 1,
-      "why": "<b>should have + V3</b> = كان المفروض تعمل كده بس ماعملتش."
+      "why": "كلمة should have + التصريف التالت معناها كان المفروض تعمل كده، بس ماعملتش. يعني عتاب على الماضي، مش أمر دلوقتي."
      },
      {
       "q": "If Snape ___ kinder, Lily might have chosen him.",
@@ -162,7 +258,7 @@
        "has been"
       ],
       "answer": 1,
-      "why": "التصريف التالت من be هو <b>been</b> ← <b>had been</b>."
+      "why": "النتيجة might have chosen عن الماضي، فنص الشرط لازم had + التصريف التالت been. و would مابتجيش بعد If."
      }
     ]
    }
@@ -173,15 +269,18 @@
     "items": [
      {
       "en": "If I had known I would have come",
-      "ar": "لو كنت عرفت، كنت جيت"
+      "ar": "لو كنت عرفت، كنت جيت",
+      "why": "نص الشرط الأول If I had known، وبعده النتيجة I would have come."
      },
      {
       "en": "You should have told me",
-      "ar": "كان المفروض تقولّي"
+      "ar": "كان المفروض تقولّي",
+      "why": "كلمة should have وبعدها التصريف التالت told، وبعدها الشخص me."
      },
      {
       "en": "I should have listened to you",
-      "ar": "كان المفروض أسمع كلامك"
+      "ar": "كان المفروض أسمع كلامك",
+      "why": "نفس التركيب should have + listened، و listen دايمًا معاها to."
      }
     ]
    }
@@ -192,15 +291,18 @@
     "items": [
      {
       "ar": "لو سنيب كان ألطف، حياته كانت هتبقى مختلفة.",
-      "en": "If Snape had been kinder, his life would have been different."
+      "en": "If Snape had been kinder, his life would have been different.",
+      "why": "القصة خلصت، فنص الشرط had been، والنتيجة would have been."
      },
      {
       "ar": "كان المفروض أسأل عن السبب قبل ما أحكم عليه.",
-      "en": "I should have asked why before I judged him."
+      "en": "I should have asked why before I judged him.",
+      "why": "ندم على حاجة ماعملتهاش: should have asked. وبعد before ماضي عادي judged."
      },
      {
       "ar": "هاري سامحه لما عرف الحقيقة.",
-      "en": "Harry decided to forgive him when he found out the truth."
+      "en": "Harry decided to forgive him when he found out the truth.",
+      "why": "الفعل decide بعده to + فعل. و found out ماضي لأنه حدث حصل وخلص."
      }
     ]
    }
@@ -220,9 +322,25 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Think of a character, or someone you know, who seemed bad but had a hidden reason. What did they do? What was the real reason? Write 4–6 sentences with one 'If … had …, … would have …' sentence.",
+    "example": "مثال: At first, I thought he was unfair. Later I found out that… If I had known, I would have…",
+    "words": [
+     "regret",
+     "bully",
+     "loyal",
+     "secretly",
+     "forgive",
+     "unfair"
+    ]
+   }
   }
  ],
  "intro": "Neville وHermione شخصيات واضحة. النهارده أصعب شخصية في السلسلة: <b>Snape</b>، مدرس في Hogwarts بارد وظالم، والطلبة كلهم بيكرهوه، وخصوصًا هاري. بس آخر الحكاية كشفت إن حياته كلها كانت «يا ريت لو…». هنتعلم نقرا الدافع الخفي ورا التصرفات، ونتكلم عن الندم بـ «لو كان… كان…» (الـ third conditional)، ودي من أكتر القواعد اللي الناس بتغلط فيها.",
+ "drill": "g-if3",
  "gloss": [
   [
    "sadder",

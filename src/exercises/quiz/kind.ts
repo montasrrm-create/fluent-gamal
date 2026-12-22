@@ -28,6 +28,7 @@ export default defineKind<QuizData, QuizItem>({
   blurb: "سؤال وكام اختيار، اختار الإجابة الصح وشوف الشرح",
   icon: "circle-help",
   role: "exercise",
+  practice: { one: "سؤال", many: "أسئلة" },
   schema: QuizData,
   items: data => data.items,
   itemKey: (_item, i) => String(i),

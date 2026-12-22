@@ -1,0 +1,12 @@
+.icon {
+  --track: var(--primary);
+
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--track) 16%, transparent);
+  color: var(--track);
+}

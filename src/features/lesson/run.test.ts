@@ -1,24 +1,25 @@
-import { fraction, itemId, nextStep, recordItem, startRun, summarize } from "./run";
+import { addPoints, goTo, isNew, nextStep, recordItem, startRun, summarize } from "./run";
 
-test("moves through steps and finishes after the last", () => {
-  let s = startRun(2);
-  expect(fraction(s)).toBe(0);
-  s = nextStep(s);
-  expect(s.step).toBe(1);
-  expect(fraction(s)).toBe(0.5);
+test("moves through steps, finishes after the last, resumes where it stopped", () => {
+  let s = nextStep(startRun(2));
+  expect(s).toMatchObject({ step: 1, reached: 1, finished: false });
   s = nextStep(s);
   expect(s.finished).toBe(true);
-  expect(fraction(s)).toBe(1);
   expect(startRun(0).finished).toBe(true);
+  expect(startRun(3, 9).step).toBe(2);
 });
 
-test("summary counts each item once, by how it ended", () => {
-  let s = startRun(1);
-  s = recordItem(s, "0", [{ verdict: "right", tries: 1 }]);
-  s = recordItem(s, "1", [{ verdict: "wrong", tries: 1 }, { verdict: "right", tries: 2 }]);
-  s = recordItem(s, "2", [{ verdict: "skipped", tries: 1 }]);
-  s = recordItem(s, "2", [{ verdict: "skipped", tries: 1 }]);
-  expect(summarize(s)).toEqual({ firstTry: 1, mistakes: 1, later: 1, points: 15 });
-  expect(recordItem(s, "x", [])).toBe(s);
-  expect(itemId("hp-01", 3, "2")).toBe("hp-01:3:2");
+test("goes back to any opened step, never to one not opened yet", () => {
+  const s = nextStep(nextStep(startRun(5)));
+  expect(goTo(s, 0)).toMatchObject({ step: 0, reached: 2 });
+  expect(goTo(s, 3)).toBe(s);
+});
+
+test("summary counts each item once: doing a step again gives no new points", () => {
+  let s = recordItem(startRun(1), "0", { kind: "solved", firstTry: true, points: 10 });
+  s = recordItem(s, "1", { kind: "mistake", points: 5 });
+  s = recordItem(s, "2", { kind: "later", points: 0 });
+  expect(isNew(s, "0")).toBe(false);
+  expect(recordItem(s, "0", { kind: "solved", firstTry: true, points: 10 })).toBe(s);
+  expect(summarize(addPoints(s, 12))).toEqual({ firstTry: 1, mistakes: 1, later: 1, points: 27 });
 });

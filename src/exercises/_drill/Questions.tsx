@@ -1,0 +1,88 @@
+// The question part of each format. Every one answers exactly once: onAnswer(good, gaveUp?).
+import { useEffect, useState } from "preact/hooks";
+import { Button } from "@ui/Button/Button";
+import { Choice, type ChoiceState } from "@ui/Choice/Choice";
+import { Mixed } from "@ui/Mixed/Mixed";
+import { Tile } from "@ui/Tile/Tile";
+import { useCapabilities } from "../_core/capabilities";
+import { SpeakButton } from "../_core/SpeakButton";
+import OrderView from "../order/View";
+import { toItem } from "../order/kind";
+import type { Question } from "./formats";
+import { Gap } from "./Gap";
+import type { DrillSentence } from "./item";
+import { TypeQuestion } from "./TypeQuestion";
+import css from "./Drill.module.css";
+
+export interface QuestionProps { p: DrillSentence; q: Question; answered: boolean; onAnswer: (good: boolean, gaveUp?: boolean) => void }
+type Of<F> = Omit<QuestionProps, "q"> & { q: Extract<Question, { format: F }> };
+
+function Prompt({ p, format }: { p: DrillSentence; format: "mcq" | "listen" | "translate" }) {
+  if (format === "mcq") return <Gap p={p} />;
+  if (format === "translate") return <><p class={css.arabic}>«<Mixed text={p.ar} />»</p><p class={css.hint}>أنهي ترجمة صح؟</p></>;
+  return (
+    <>
+      <SpeakButton text={p.full} look="button" label="اسمع الجملة تاني" />
+      <p class={css.hint}>الاختيارات شبه بعض، ركّز في الحتة اللي بتفرق.</p>
+    </>
+  );
+}
+
+function ChoiceQuestion({ p, q, answered, onAnswer }: Of<"mcq" | "listen" | "translate">) {
+  const { speak } = useCapabilities();
+  const [picked, setPicked] = useState<number | null>(null);
+  useEffect(() => { if (q.format === "listen") void speak(p.full); }, []);   // the sentence IS the question
+  const state = (k: number, right: boolean): ChoiceState => (!answered ? "idle" : right ? "right" : k === picked ? "wrong" : "dim");
+  return (
+    <>
+      <Prompt p={p} format={q.format} />
+      <div class={css.stack}>
+        {q.options.map((o, k) => <Choice key={k} state={state(k, o.right)} onPick={() => { setPicked(k); onAnswer(o.right); }}><Mixed text={o.text} /></Choice>)}
+      </div>
+    </>
+  );
+}
+
+function TrueFalse({ q, answered, onAnswer }: Of<"tf">) {
+  return (
+    <>
+      <p class={css.sentence} lang="en" dir="ltr">{q.shown}</p>
+      <div class={css.row}>
+        <Button block icon="check" disabled={answered} onClick={() => onAnswer(q.isRight)}>صح</Button>
+        <Button block icon="x" disabled={answered} onClick={() => onAnswer(!q.isRight)}>غلط</Button>
+      </div>
+    </>
+  );
+}
+
+function Spot({ q, answered, onAnswer }: Of<"spot">) {
+  const [picked, setPicked] = useState<number | null>(null);
+  return (
+    <>
+      <p class={css.hint}>فيه حتة واحدة غلط في الجملة. دوس عليها.</p>
+      <div class={css.tiles} lang="en" dir="ltr">
+        {q.tokens.map((t, k) => (
+          <Tile key={k} disabled={answered} state={!answered ? "idle" : t.bad ? "right" : k === picked ? "wrong" : "idle"}
+            onTap={() => { setPicked(k); onAnswer(t.bad); }}>{t.text}</Tile>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function OrderQuestion({ p, answered, onAnswer }: Of<"order">) {
+  return (
+    <div class={css.stack} inert={answered}>
+      <OrderView item={toItem({ en: p.full, ar: p.ar }, 0)} onResult={r => onAnswer(r.verdict === "right")} />
+      {!answered && <Button variant="ghost" icon="eye" onClick={() => onAnswer(false, true)}>مش عارف، وريني الإجابة</Button>}
+    </div>
+  );
+}
+
+export function QuestionView({ q, ...rest }: QuestionProps) {
+  if (q.format === "tf") return <TrueFalse q={q} {...rest} />;
+  if (q.format === "spot") return <Spot q={q} {...rest} />;
+  if (q.format === "type") return <TypeQuestion {...rest} />;
+  if (q.format === "order") return <OrderQuestion q={{ format: "order" }} {...rest} />;
+  return <ChoiceQuestion q={q} {...rest} />;
+}

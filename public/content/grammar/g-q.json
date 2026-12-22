@@ -1,0 +1,136 @@
+{
+ "id": "g-q",
+ "track": "cm",
+ "lvl": "A2",
+ "title": "إزاي تسأل سؤال صح",
+ "titleEn": "Making questions",
+ "hook": "في العربي بنسأل بالنغمة بس: «إنت بتشتغل؟». في الإنجليزي لازم <b>مساعد</b> (do/does/did/are/have) يطلع قدام.",
+ "rule": "<div class=\"formula\">كلمة سؤال + <i>مساعد</i> + فاعل + فعل</div>\n<p>في العربي النغمة كفاية عشان نسأل. في الإنجليزي لازم <b>كلمة مساعدة تيجي قبل الفاعل</b>.</p>\n<p><b>لو الجملة فيها مساعد أصلًا، قدّمه:</b></p>\n<ul><li>You are tired ← Are you tired?</li><li>You can help ← Can you help?</li><li>You have finished ← Have you finished?</li></ul>\n<p><b>لو مفيش مساعد، هات واحد:</b></p>\n<ul><li>do مع I و you و we و they: Where do you work?</li><li>does مع he و she و it: How much does it cost?</li><li>did في الماضي مع الكل: What did she say?</li></ul>\n<p><b>الفعل بعدهم بيرجع لأصله:</b></p>\n<ul><li>does it cost، مش does it costs.</li><li>did she say، مش did she said.</li></ul>\n<p><b>استثناء مهم:</b> لو who أو what هي الفاعل نفسها، مانستخدمش do: Who wrote this song?</p>",
+ "examples": [
+  "Where do you work?",
+  "What did she say?",
+  "How long have you been learning English?"
+ ],
+ "items": [
+  {
+   "sentence": "Where {do you work}?",
+   "wrong": [
+    "you work",
+    "does you work",
+    "you do work"
+   ],
+   "ar": "بتشتغل فين؟",
+   "why": "مفيش مساعد في الجملة، فبنجيب do مع you، وبتيجي قبل الفاعل: do you work."
+  },
+  {
+   "sentence": "What {did she say}?",
+   "wrong": [
+    "she said",
+    "did she said",
+    "she did say"
+   ],
+   "ar": "قالت إيه؟",
+   "why": "السؤال عن الماضي، فالمساعد did، والفعل بعدها بيرجع لأصله say."
+  },
+  {
+   "sentence": "{Does he} like battle rap?",
+   "wrong": [
+    "Do he",
+    "He does",
+    "Is he"
+   ],
+   "ar": "هو بيحب الباتل راب؟",
+   "why": "الفعل like محتاج مساعد، ومع he بنستخدم Does. كلمة Is مابتجيش مع فعل على أصله."
+  },
+  {
+   "sentence": "How long {have you been} learning English?",
+   "wrong": [
+    "you have been",
+    "are you",
+    "do you"
+   ],
+   "ar": "بقالك قد إيه بتتعلم إنجليزي؟",
+   "why": "كلمة have المساعد موجودة في الجملة، فبنقدمها على you: have you been."
+  },
+  {
+   "sentence": "Why {are you} so tired?",
+   "wrong": [
+    "you are",
+    "do you",
+    "you"
+   ],
+   "ar": "إنت تعبان أوي كده ليه؟",
+   "why": "كلمة tired صفة، ومعاها بنستخدم are مش do. وفي السؤال are بتيجي قبل you."
+  },
+  {
+   "sentence": "{Did you watch} the new episode?",
+   "wrong": [
+    "Do you watched",
+    "Did you watched",
+    "You watched did"
+   ],
+   "ar": "شفت الحلقة الجديدة؟",
+   "why": "السؤال عن الماضي بـ Did، وبعدها watch على أصلها لأن did شالت الماضي."
+  },
+  {
+   "sentence": "What time {does the show start}?",
+   "wrong": [
+    "the show starts",
+    "does the show starts",
+    "do the show start"
+   ],
+   "ar": "البرنامج بيبدأ الساعة كام؟",
+   "why": "كلمة the show مفرد زي it، فالمساعد does، والفعل start من غير s."
+  },
+  {
+   "sentence": "Who {wrote} this song?",
+   "wrong": [
+    "did write",
+    "did wrote",
+    "written"
+   ],
+   "ar": "مين كتب الأغنية دي؟",
+   "why": "كلمة Who هي الفاعل (مين اللي كتب)، فمانحتاجش did، وبنستخدم الماضي wrote على طول."
+  },
+  {
+   "sentence": "How much {does it cost}?",
+   "wrong": [
+    "it costs",
+    "does it costs",
+    "is it cost"
+   ],
+   "ar": "بكام؟",
+   "why": "مع it بنستخدم does، والـ s راحت للمساعد، فالفعل cost من غير s."
+  },
+  {
+   "sentence": "{Can you} help me with this bug?",
+   "wrong": [
+    "You can",
+    "Do you can",
+    "Are you can"
+   ],
+   "ar": "ممكن تساعدني في الـ bug ده؟",
+   "why": "كلمة can مساعد أصلًا، فبنقدمها على you من غير ما نجيب do."
+  },
+  {
+   "sentence": "Where {were you} last night?",
+   "wrong": [
+    "you were",
+    "did you",
+    "was you"
+   ],
+   "ar": "كنت فين امبارح بالليل؟",
+   "why": "السؤال عن مكان في الماضي بفعل be، ومع you بنقول were. مفيش فعل تاني عشان نستخدم did."
+  },
+  {
+   "sentence": "What {do you think} about AI?",
+   "wrong": [
+    "you think",
+    "are you think",
+    "does you think"
+   ],
+   "ar": "رأيك إيه في الـ AI؟",
+   "why": "السؤال عن رأيك بالفعل think، ومع you المساعد do."
+  }
+ ]
+}

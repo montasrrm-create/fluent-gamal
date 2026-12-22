@@ -5,7 +5,7 @@ import { checkWords } from "./check";
 test("the fixture is valid and every word is one item", () => {
   const items = kind.items!(kind.schema.parse(fixture));
   expect(items).toHaveLength(fixture.items.length);
-  expect(items[0]).toEqual({ en: "give up", ar: "يستسلم / يبطّل" });
+  expect(items[0]).toMatchObject({ en: "give up", ar: "يستسلم / يبطّل" });
 });
 
 test("schema refuses Arabic in en, English in ar, repeats and too few words", () => {

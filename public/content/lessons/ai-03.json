@@ -7,35 +7,43 @@
  "words": [
   [
    "build",
-   "يبني"
+   "يبني",
+   "I built this app with React."
   ],
   [
    "feature",
-   "ميزة / خاصية"
+   "ميزة / خاصية",
+   "The app has a dark mode feature."
   ],
   [
    "bug",
-   "خطأ في الكود"
+   "خطأ في الكود",
+   "I fixed a bug."
   ],
   [
    "fix",
-   "يصلّح"
+   "يصلّح",
+   "Can you fix this?"
   ],
   [
    "user",
-   "المستخدم"
+   "المستخدم",
+   "Users love the new design."
   ],
   [
    "handle",
-   "يتعامل مع / يدير"
+   "يتعامل مع / يدير",
+   "The server handles 1,000 requests."
   ],
   [
    "improve",
-   "يحسّن"
+   "يحسّن",
+   "We improved the speed by 50%."
   ],
   [
    "challenge",
-   "تحدّي"
+   "تحدّي",
+   "The biggest challenge was speed."
   ]
  ],
  "steps": [
@@ -85,6 +93,28 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "تحكي عن شغلك",
+    "title": "طريقة STAR: إجابة الإنترفيو اللي بتفضل في دماغ اللي بيسمعك",
+    "html": "<p>أغلب الناس بتجاوب «احكيلي عن مشروعك» بقايمة تكنولوجيات: React و Firebase و… واللي بيسمع بينسى. الأحسن تحكيها قصة صغيرة بطريقة <b class=\"en\">STAR</b>، زي سامي بالظبط:</p>\n<ul><li><b class=\"en\">S — Situation:</b> الموقف. «تطبيق لمحلات صغيرة، وكان بطيء».</li><li><b class=\"en\">T — Task:</b> كان مطلوب منك إيه. «أخلّيه أسرع».</li><li><b class=\"en\">A — Action:</b> إنت عملت إيه بالظبط. «خليته يحمّل الداتا صفحة صفحة (<span class=\"en\">pagination</span>) بدل ما يحمّلها كلها مرة واحدة».</li><li><b class=\"en\">R — Result:</b> النتيجة <b>برقم</b>. «السرعة اتحسنت حوالي 60%، ودلوقتي بيستحمل 2000 طلب في اليوم».</li></ul>\n<p>💡 الـ Result أهم جزء، وهو اللي الناس بتنساه. رقم واحد بيقنع أكتر من عشر صفات حلوة.</p>\n<p>⚠️ في جزء الـ Action قول <span class=\"en\">I</span> مش <span class=\"en\">we</span>: اللي بيعمل الإنترفيو عايز يعرف إنت عملت إيه.</p>\n<p>الطريقة دي تنفع في أي إنترفيو حتى لو مش برمجة: مشكلة في الشغل، مشروع في الكلية، أو حتى عميل زعلان وراضيته.</p>",
+    "terms": [
+     [
+      "STAR method",
+      "موقف، مهمة، تصرف، نتيجة"
+     ],
+     [
+      "pagination",
+      "تقسيم الداتا لصفحات"
+     ],
+     [
+      "impact",
+      "الأثر / النتيجة الحقيقية"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "إزاي تشرح مشروع في إنترفيو",
@@ -103,35 +133,106 @@
     "items": [
      {
       "en": "build",
-      "ar": "يبني"
+      "ar": "يبني",
+      "ex": "I built this app with React."
      },
      {
       "en": "feature",
-      "ar": "ميزة / خاصية"
+      "ar": "ميزة / خاصية",
+      "ex": "The app has a dark mode feature."
      },
      {
       "en": "bug",
-      "ar": "خطأ في الكود"
+      "ar": "خطأ في الكود",
+      "ex": "I fixed a bug."
      },
      {
       "en": "fix",
-      "ar": "يصلّح"
+      "ar": "يصلّح",
+      "ex": "Can you fix this?"
      },
      {
       "en": "user",
-      "ar": "المستخدم"
+      "ar": "المستخدم",
+      "ex": "Users love the new design."
      },
      {
       "en": "handle",
-      "ar": "يتعامل مع / يدير"
+      "ar": "يتعامل مع / يدير",
+      "ex": "The server handles 1,000 requests."
      },
      {
       "en": "improve",
-      "ar": "يحسّن"
+      "ar": "يحسّن",
+      "ex": "We improved the speed by 50%."
      },
      {
       "en": "challenge",
-      "ar": "تحدّي"
+      "ar": "تحدّي",
+      "ex": "The biggest challenge was speed."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "build",
+      "يبني"
+     ],
+     [
+      "feature",
+      "ميزة / خاصية"
+     ],
+     [
+      "bug",
+      "خطأ في الكود"
+     ],
+     [
+      "fix",
+      "يصلّح"
+     ],
+     [
+      "user",
+      "المستخدم"
+     ],
+     [
+      "handle",
+      "يتعامل مع / يدير"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "I ___ this website with HTML and JavaScript.",
+      "answer": "built",
+      "why": "كلمة built هي ماضي build. الموقع اتعمل وخلص، فبنستخدم الماضي."
+     },
+     {
+      "text": "The new ___ lets users pay with their phones.",
+      "answer": "feature",
+      "why": "كلمة feature معناها خاصية في برنامج. الجملة بتوصف حاجة بتخلي الناس تدفع بالموبايل."
+     },
+     {
+      "text": "I spent all night trying to fix a ___.",
+      "answer": "bug",
+      "why": "كلمة bug معناها غلطة في الكود، و fix a bug هو التعبير المعتاد."
+     },
+     {
+      "text": "We ___ the speed of the app by 40%.",
+      "answer": "improved",
+      "why": "كلمة improved معناها حسّنّا. و by 40% بتقول التحسين كان قد إيه."
+     },
+     {
+      "text": "The biggest ___ was finding good data.",
+      "answer": "challenge",
+      "why": "كلمة challenge معناها تحدي. الجملة بتقول أصعب حاجة كانت إيه."
      }
     ]
    }
@@ -149,7 +250,7 @@
        "Project is app."
       ],
       "answer": 1,
-      "why": "ابدأ بـ <b>It's a … that helps …</b>"
+      "why": "الجملة فيها فعل is، وفيها أداة an، وبعدها that بتقول التطبيق بيعمل إيه. باقي الاختيارات ناقصها الفعل أو الأداة."
      },
      {
       "q": "The app ___ with Python.",
@@ -160,7 +261,7 @@
        "has built"
       ],
       "answer": 1,
-      "why": "passive ← <b>was built with</b>."
+      "why": "التطبيق اتبنى، مش هو اللي بنى، فبنقول was + التصريف التالت built. من غير was المعنى بيبقى إن التطبيق هو اللي بنى."
      },
      {
       "q": "\"The server handles 1,000 requests\" means…",
@@ -171,7 +272,7 @@
        "It holds them in hand"
       ],
       "answer": 1,
-      "why": "<b>handle</b> = يتعامل مع / يستحمل."
+      "why": "كلمة handle معناها يتعامل مع حاجة ويستحملها. جت من hand، بس مش معناها يمسك بإيده هنا."
      },
      {
       "q": "I ___ the bug yesterday.",
@@ -182,7 +283,7 @@
        "fixing"
       ],
       "answer": 1,
-      "why": "yesterday ← past simple: <b>fixed</b>."
+      "why": "كلمة yesterday وقت محدد خلص، فبنستخدم ماضي بسيط fixed. و have fixed ماتجيش مع yesterday."
      }
     ]
    }
@@ -193,11 +294,13 @@
     "items": [
      {
       "en": "It's an app that helps users learn",
-      "ar": "ده تطبيق بيساعد المستخدمين يتعلموا"
+      "ar": "ده تطبيق بيساعد المستخدمين يتعلموا",
+      "why": "كلمة that بتربط an app بوصفه. الفعل help بعده شخص، وبعده الفعل على أصله: helps users learn."
      },
      {
       "en": "It was built with JavaScript",
-      "ar": "اتعمل بـ JavaScript"
+      "ar": "اتعمل بـ JavaScript",
+      "why": "الموقع اتعمل، فبنقول was built. وبعدها with + الأداة المستخدمة."
      }
     ]
    }
@@ -208,15 +311,18 @@
     "items": [
      {
       "ar": "ده تطبيق ويب بيساعد المحلات الصغيرة تنظّم طلباتها.",
-      "en": "It's a web app that helps small shops manage their orders."
+      "en": "It's a web app that helps small shops manage their orders.",
+      "why": "كلمة that = اللي، وبعدها helps بالـ s لأن app مفرد. و help + حد + فعل من غير to."
      },
      {
       "ar": "أكبر تحدي كان السرعة، فغيّرت طريقة تحميل الداتا.",
-      "en": "The biggest challenge was speed, so I changed how the data loads."
+      "en": "The biggest challenge was speed, so I changed how the data loads.",
+      "why": "كلمة so معناها «فـ» وبتقول النتيجة. وفي how the data loads الترتيب عادي لأنه مش سؤال."
      },
      {
       "ar": "التطبيق اتعمل بـ JavaScript، وبيتعامل مع ألفين طلب في اليوم.",
-      "en": "The app was built with JavaScript, and it handles two thousand orders a day."
+      "en": "The app was built with JavaScript, and it handles two thousand orders a day.",
+      "why": "كلمة was built لأن التطبيق اتعمل في الماضي. و handles مضارع لأنه بيحصل كل يوم. و thousand بعد رقم من غير s."
      }
     ]
    }
@@ -236,9 +342,27 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Answer the interview question 'Tell me about a project you're proud of' in 4–6 sentences using STAR: the situation, your task, what YOU did, and the result with a number. Any project works: an app, a school project or an event you organised.",
+    "example": "الترتيب: Situation ثم Task ثم Action ثم Result. استخدم It's a… that helps…، و was built with، وخلّي النتيجة رقم (by 30%، 500 users).",
+    "words": [
+     "build",
+     "feature",
+     "bug",
+     "fix",
+     "user",
+     "handle",
+     "improve",
+     "challenge"
+    ]
+   }
   }
  ],
  "intro": "<b>سامي</b> اتعلم يقرا الـ docs وبنى أول مشروع حقيقي، ودلوقتي عنده إنترفيو في شركة بره. وأصعب سؤال: «احكيلي عن مشروع إنت فخور بيه». هتتعلم تشرح أي مشروع بالإنجليزي: بيعمل إيه، واتعمل بإيه، وإيه التحدي، والنتيجة بالأرقام. وده ينفع في الفريلانس والإنترفيو وأي شغل بره.",
+ "drill": "g-pass",
  "gloss": [
   [
    "dashboard",

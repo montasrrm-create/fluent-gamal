@@ -33,7 +33,12 @@ export default function WordsView({ item, onResult }: ExerciseViewProps<WordsIte
         <p class={css.word} lang="en" dir="ltr">{item.en}</p>
         <SpeakButton text={item.en} rate={0.85} label="اسمع الكلمة" />
       </div>
-      {shown ? <p class={css.meaning}>{item.ar}</p> : (
+      {shown ? (
+        <>
+          <p class={css.meaning}>{item.ar}</p>
+          {item.ex && <SpeakButton text={item.ex} look="line" label="اسمع المثال" />}
+        </>
+      ) : (
         <Button variant="ghost" block icon="eye" onClick={() => setShown(true)}>وريني المعنى</Button>
       )}
       {shown && (

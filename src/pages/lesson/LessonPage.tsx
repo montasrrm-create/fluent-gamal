@@ -1,58 +1,67 @@
-// Loads the lesson named in the address (?id=hp-01; ?id=demo = every type, for checks) and plays it.
-// Wiring only: loading rules are in features/lesson/load.ts, saving in the progress service.
-import { useEffect, useState } from "preact/hooks";
-import type { ItemResult } from "@schema/result";
-import type { Lesson } from "@schema/lesson";
+// The lesson named in the address (?id=hp-01; ?id=demo = every type, for checks). Wiring only: loading is loadAll.ts,
+// saving is save.ts, playing is features/lesson.
+import { useEffect, useMemo, useState } from "preact/hooks";
 import { CapabilitiesProvider } from "@exercises/_core/capabilities";
-import { outcome } from "@exercises/_player/outcome";
+import { saveItem, soundOf, type ItemRecord } from "@exercises/_player/saved";
+import { AdultGate } from "@features/lesson/AdultGate";
 import { LessonRunner } from "@features/lesson/LessonRunner";
-import { LessonError } from "@features/lesson/LessonError";
-import { loadLesson, type Loaded } from "@features/lesson/load";
-import type { Services } from "@services/app";
-import { addWords, markLessonDone } from "@services/progress/rules";
+import { HREF } from "@services/path/links";
+import { lessonPlace } from "@services/progress/place";
+import { editProfile, profileOf } from "@services/progress/profile";
+import { OpenProblem } from "@ui/Notice/OpenProblem";
+import { Page } from "@ui/Page/Page";
+import { Skeleton } from "@ui/Skeleton/Skeleton";
+import { useLoaded, useStore } from "@ui/hooks/useStore";
+import { useApp } from "../_shared/app";
 import { deviceFrom } from "../_shared/device";
-import { DEMO } from "./demo";
+import { param } from "../_shared/mount";
+import { Nudges } from "../_shared/Nudges";
+import { loadAll, spoken, type LessonReady } from "./loadAll";
+import { finish, isOnPath, saveStep, type Playing } from "./save";
 
-const home = () => { location.href = "/"; };
-const SFX = { solved: "right", mistake: "wrong", later: "done", done: "done" } as const;
+const goHome = () => { location.href = HREF.home; };
 
-function useLesson(s: Services, id: string, attempt: number): Loaded | null {
-  const [loaded, setLoaded] = useState<Loaded | null>(null);
-  useEffect(() => {
-    let live = true;
-    setLoaded(null);
-    const p = id === "demo" ? Promise.resolve<Loaded>({ ok: true, lesson: DEMO }) : loadLesson(s.content, id);
-    void p.then(r => {
-      if (!live) return;
-      if (!r.ok && r.error !== "sign_in" && r.error !== "pro_required") s.log.log(`lesson_${r.error}`, `${id} ${r.details?.[0] ?? ""}`.trim());
-      setLoaded(r);
-    });
-    return () => { live = false; };
-  }, [id, attempt]);   // s is left out: it is the app's one services object
-  return loaded;
+function Player({ ready }: { ready: Extract<LessonReady, { ok: true }> }) {
+  const app = useApp();
+  const { lesson, track, unit, catalog } = ready;
+  const playing = useMemo<Playing>(() => ({ lesson, track, catalog, onPath: isOnPath(app, catalog, lesson.id, param("from") === "path") }), []);
+  const startAt = useMemo(() => lessonPlace(app.progress.get(), app.store, lesson.id), []);
+  const device = useMemo(() => deviceFrom(app.audio, app.speech, {
+    read: () => app.progress.get().missions[lesson.id] ?? "",
+    save: text => app.progress.update(s => ({ ...s, missions: { ...s.missions, [lesson.id]: text } })),
+  }), []);
+  useEffect(() => { document.title = `${lesson.title} — FluentVibes`; app.audio.warm(spoken(lesson)); }, []);
+  const onItem = (r: ItemRecord) => {
+    saveItem(app.progress, { lesson: lesson.id, title: lesson.title }, r, Date.now());
+    app.audio.sfx(soundOf(r));
+  };
+  return (
+    <CapabilitiesProvider value={device}>
+      <LessonRunner lesson={lesson} track={track} unit={unit} progress={app.progress} startAt={startAt} onItem={onItem} onClose={goHome}
+        onStep={step => { device.stop(); saveStep(app, playing, step); }}
+        onFinish={summary => { device.stop(); const end = finish(app, playing, summary); setTimeout(app.celebrate, 900); return end; }}
+        endExtra={<Nudges first="signIn" />} />
+    </CapabilitiesProvider>
+  );
 }
 
-function play(s: Services, lesson: Lesson) {
-  const onItem = (itemId: string, results: ItemResult[]) => {
-    const o = outcome(results);
-    if (!o) return;
-    s.progress.applyOutcome(lesson.id, itemId.slice(lesson.id.length + 1), o);
-    s.audio.sfx(SFX[o.kind]);
-  };
-  const onFinish = ({ points }: { points: number }) => {
-    const today = s.progress.today();
-    s.progress.update(st => addWords(markLessonDone(st, lesson.id, points, today), lesson.words, today));
-  };
-  return <LessonRunner lesson={lesson} onItem={onItem} onFinish={onFinish} onClose={home} />;
-}
-
-export function LessonPage({ services, id }: { services: Services; id: string }) {
+export function LessonPage() {
+  const app = useApp(), id = param("id") ?? "";
   const [attempt, setAttempt] = useState(0);
-  const loaded = useLesson(services, id, attempt);
-  if (!loaded) return <main data-src={__FILE__} aria-busy="true" />;
-  if (!loaded.ok) {
-    return <LessonError error={loaded.error} onRetry={() => setAttempt(a => a + 1)} onHome={home}
-      onSignIn={() => void services.auth.signInWithGoogle().then(r => { if (r === "ok") setAttempt(a => a + 1); })} />;
+  const account = useStore(app.auth, a => a.state()).status, plan = useStore(app.plan, p => p.get());
+  const [opened, setOpened] = useState<LessonReady | null>(null);
+  // a locked lesson is asked for again after signing in or subscribing; an open one never reloads under the learner
+  const loaded = useLoaded(() => (opened ? Promise.resolve(opened) : loadAll(app, id)), opened ? "open" : `${attempt} ${account} ${plan}`);
+  useEffect(() => { if (loaded?.ok) setOpened(loaded); }, [loaded]);
+  const adult = useStore(app.progress, p => profileOf(p.get()).adult);
+  const ready = opened ?? loaded;
+  if (!ready) return <Page><Skeleton rows={4} /></Page>;
+  if (!ready.ok) {
+    return (
+      <Page><OpenProblem error={ready.error} what="الدرس ده" proHref={HREF.pro} back={{ href: HREF.home, text: "الرئيسية" }}
+        onRetry={() => setAttempt(attempt + 1)} onSignIn={app.signIn} /></Page>
+    );
   }
-  return <CapabilitiesProvider value={deviceFrom(services.audio, services.speech)}>{play(services, loaded.lesson)}</CapabilitiesProvider>;
+  if (ready.track?.explicit && !adult) return <AdultGate onConfirm={() => app.progress.update(s => editProfile(s, { adult: 1 }, Date.now()))} onBack={goHome} />;
+  return <Player ready={ready} />;
 }

@@ -7,31 +7,38 @@
  "words": [
   [
    "like a …",
-   "زي (تشبيه)"
+   "زي (تشبيه)",
+   "He eats like a student before a test."
   ],
   [
    "as … as",
-   "بنفس درجة"
+   "بنفس درجة",
+   "She's as smart as her mother."
   ],
   [
    "worse / the worst",
-   "أوحش / الأوحش"
+   "أوحش / الأوحش",
+   "This is the worst day ever."
   ],
   [
    "better / the best",
-   "أحسن / الأحسن"
+   "أحسن / الأحسن",
+   "I'm getting better every day."
   ],
   [
    "weak",
-   "ضعيف"
+   "ضعيف",
+   "My phone battery is weak today."
   ],
   [
    "sharp",
-   "حاد / ذكي"
+   "حاد / ذكي",
+   "His mind is sharp."
   ],
   [
    "fake",
-   "مزيف / فيك"
+   "مزيف / فيك",
+   "Stop being fake."
   ]
  ],
  "steps": [
@@ -85,6 +92,28 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "صنعة التشبيه",
+    "title": "التشبيه اللي بيضرب: خلّي الجمهور يشوف الصورة",
+    "html": "<p>«بطيء زي السلحفاة» و«بارد زي التلج» اتقالوا مليون مرة، فالودن بتعدّيهم. التشبيه الجامد بيعدّي <b>اختبار 3 أسئلة</b>:</p>\n<ol><li><b>أقدر أشوفه؟</b> صورة ملموسة من الحياة: <span class=\"en\">a filter</span>، <span class=\"en\">primary school</span>.</li>\n<li><b>جديد؟</b> لو سمعته قبل كده كتير، غيّره.</li>\n<li><b>فيه معنى مخفي؟</b> <span class=\"en\">as fake as a filter</span> مش بس «مزيف»: الفلتر بيخبّي الحقيقة، وده بالظبط اللي Nour عايزة تقوله عن خصمها. وفي الآخر قلبت <span class=\"en\">the best</span> نفسها: «الأحسن من ابتدائي… ولسه في ابتدائي».</li></ol>\n<p><b>الوصفة</b>: <span class=\"en\">You're as [صفة] as [حاجة من حياتنا اليومية]</span>. جرّب: <span class=\"en\">You're as slow as Cairo traffic.</span></p>\n<p>💡 الاستعارة (<span class=\"en\">metaphor</span>، من غير like) أقوى بشوية، وهنشوفها في درس الـ punchline.</p>\n<p><b>في حياتك</b>: لما تشرح فكرة صعبة في شغل أو مذاكرة، تشبيه واحد ملموس بيفهّم أسرع من فقرة كاملة. مثلًا: «الـ cache زي الدُرج اللي جنب سريرك: الحاجات اللي بتستخدمها كتير قريبة منك».</p>",
+    "terms": [
+     [
+      "simile",
+      "تشبيه بـ like أو as"
+     ],
+     [
+      "cliché",
+      "كلام مستهلك اتقال كتير"
+     ],
+     [
+      "imagery",
+      "صور في الكلام بتشوفها في دماغك"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "قارن واضرب",
@@ -103,31 +132,101 @@
     "items": [
      {
       "en": "like a …",
-      "ar": "زي (تشبيه)"
+      "ar": "زي (تشبيه)",
+      "ex": "He eats like a student before a test."
      },
      {
       "en": "as … as",
-      "ar": "بنفس درجة"
+      "ar": "بنفس درجة",
+      "ex": "She's as smart as her mother."
      },
      {
       "en": "worse / the worst",
-      "ar": "أوحش / الأوحش"
+      "ar": "أوحش / الأوحش",
+      "ex": "This is the worst day ever."
      },
      {
       "en": "better / the best",
-      "ar": "أحسن / الأحسن"
+      "ar": "أحسن / الأحسن",
+      "ex": "I'm getting better every day."
      },
      {
       "en": "weak",
-      "ar": "ضعيف"
+      "ar": "ضعيف",
+      "ex": "My phone battery is weak today."
      },
      {
       "en": "sharp",
-      "ar": "حاد / ذكي"
+      "ar": "حاد / ذكي",
+      "ex": "His mind is sharp."
      },
      {
       "en": "fake",
-      "ar": "مزيف / فيك"
+      "ar": "مزيف / فيك",
+      "ex": "Stop being fake."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "like a …",
+      "زي (تشبيه)"
+     ],
+     [
+      "as … as",
+      "بنفس درجة"
+     ],
+     [
+      "worse / the worst",
+      "أوحش / الأوحش"
+     ],
+     [
+      "better / the best",
+      "أحسن / الأحسن"
+     ],
+     [
+      "weak",
+      "ضعيف"
+     ],
+     [
+      "sharp",
+      "حاد / ذكي"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "I'm getting ___ at English every day.",
+      "answer": "better",
+      "why": "كلمة every day بتقول إن المستوى بيزيد، يعني مقارنة، والمقارنة من good هي better."
+     },
+     {
+      "text": "That was the ___ movie I've ever seen. Terrible!",
+      "answer": "worst",
+      "why": "كلمة the قبلها و I've ever seen بعدها معناهم الأوحش على الكل، وكلمة Terrible بتأكد: worst."
+     },
+     {
+      "text": "Her jokes are as fresh ___ morning bread.",
+      "answer": "as",
+      "why": "تركيب التشبيه as + صفة + as، يعني زي. فبعد fresh لازم as."
+     },
+     {
+      "text": "He drives ___ a crazy driver.",
+      "answer": "like",
+      "why": "بعد فعل، والتشبيه باسم، بنستخدم like: زي سواق مجنون. أما as فمحتاجة صفة بين اتنين."
+     },
+     {
+      "text": "This beat is ___ than the last one.",
+      "answer": "harder",
+      "why": "كلمة than معناها مقارنة، و hard قصيرة فبتاخد er."
      }
     ]
    }
@@ -145,7 +244,7 @@
        "most best"
       ],
       "answer": 1,
-      "why": "good → better → <b>the best</b>."
+      "why": "المعنى الأحسن على الكل، والأعلى من good شاذ: good ← better ← the best. مانقولش most good ولا most best."
      },
      {
       "q": "Which is correct?",
@@ -156,7 +255,7 @@
        "more faster"
       ],
       "answer": 2,
-      "why": "كلمة قصيرة: <b>faster than</b>. ❌ more faster غلط."
+      "why": "كلمة fast قصيرة، فبتاخد er وبعدها than. و more faster فيها علامتين مقارنة، و fastest مابتجيش مع than."
      },
      {
       "q": "This is ___ dangerous job in the world.",
@@ -167,7 +266,7 @@
        "most dangerous than"
       ],
       "answer": 1,
-      "why": "كلمة طويلة ← <b>the most</b> dangerous."
+      "why": "كلمة in the world معناها الأول على الكل. و dangerous طويلة، فبتاخد the most قبلها من غير est."
      },
      {
       "q": "My life is ___ a movie.",
@@ -178,7 +277,7 @@
        "same"
       ],
       "answer": 1,
-      "why": "تشبيه مباشر ← <b>like</b> a movie."
+      "why": "بنشبّه حاجة باسم (a movie)، فبنستخدم like. أما as فمحتاجة صفة بين اتنين: as good as."
      },
      {
       "q": "Which comparison is the freshest?",
@@ -200,15 +299,18 @@
     "items": [
      {
       "en": "I'm better than I was yesterday",
-      "ar": "أنا أحسن من امبارح"
+      "ar": "أنا أحسن من امبارح",
+      "why": "كلمة better than معناها أحسن من، وبعدها جملة I was. و yesterday في الآخر."
      },
      {
       "en": "I'm not the best yet but I'm better",
-      "ar": "أنا لسه مش الأحسن، بس بقيت أحسن"
+      "ar": "أنا لسه مش الأحسن، بس بقيت أحسن",
+      "why": "كلمة yet معناها «لسه»، وبتيجي في آخر جزء النفي، وبعدها but."
      },
      {
       "en": "You're as fake as a filter",
-      "ar": "إنت مزيف زي فلتر الصور"
+      "ar": "إنت مزيف زي فلتر الصور",
+      "why": "التشبيه as + صفة + as: as fake as، وبعدها اللي بتشبّه بيه."
      }
     ]
    }
@@ -219,15 +321,18 @@
     "items": [
      {
       "ar": "إنت أبطأ من زحمة القاهرة الساعة خمسة.",
-      "en": "You're slower than Cairo traffic at five o'clock."
+      "en": "You're slower than Cairo traffic at five o'clock.",
+      "why": "كلمة slow قصيرة، فالمقارنة slower than. والساعة قبلها at."
      },
      {
       "ar": "التشبيه الجامد قصير وواضح وفيه هزار خفيف.",
-      "en": "A great comparison is short, clear and a little bit funny."
+      "en": "A great comparison is short, clear and a little bit funny.",
+      "why": "ثلاث صفات بعد is، وبنحط and قبل آخر واحدة بس. و a little bit معناها شوية."
      },
      {
       "ar": "أنا أحسن من امبارح، وده سبب إني بطلع لفوق.",
-      "en": "I'm better than yesterday, and that's why I rise."
+      "en": "I'm better than yesterday, and that's why I rise.",
+      "why": "كلمة better من غير more لأنها مقارنة جاهزة. و that's why معناها «عشان كده»."
      }
     ]
    }
@@ -247,9 +352,26 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Write 4 clean battle bars against an opponent you create. Lines 1 and 2 end with the same sound, and lines 3 and 4 too. Use one -er than, one the best or the worst, and one fresh comparison from everyday Egyptian life that says something true about him.",
+    "example": "مثال: You're slower than traffic on a Thursday night… ابعد عن التشبيهات المستهلكة (lion, ice)، واختار صورة من حياتنا، وخلي القافية AABB زي درس القافية.",
+    "words": [
+     "like a …",
+     "as … as",
+     "worse / the worst",
+     "better / the best",
+     "weak",
+     "sharp",
+     "fake"
+    ]
+   }
   }
  ],
  "intro": "<b>Nour</b> قررت تكتب أول bars ليها، وفرّجتها لـ <b>Ziko</b>. قالها: «عشان تكسب لازم تخلي خصمك يبان صغير، وأقوى سلاح التشبيه والمقارنة». هتتعلم <b>like</b> و <b>as … as</b> و <b>-er than</b> و <b>the -est</b>، وإزاي تختار تشبيه جديد مش مستهلك.",
+ "drill": "g-comp",
  "gloss": [
   [
    "turtle",

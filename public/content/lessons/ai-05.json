@@ -7,35 +7,43 @@
  "words": [
   [
    "prompt",
-   "التعليمات اللي بتكتبها للـ AI"
+   "التعليمات اللي بتكتبها للـ AI",
+   "Write a clear prompt."
   ],
   [
    "context",
-   "الخلفية / المعلومات اللي حوالين الطلب"
+   "الخلفية / المعلومات اللي حوالين الطلب",
+   "Give the model more context."
   ],
   [
    "hallucinate",
-   "يخترع معلومة مش حقيقية بثقة"
+   "يخترع معلومة مش حقيقية بثقة",
+   "AI models can hallucinate facts."
   ],
   [
    "output",
-   "الناتج"
+   "الناتج",
+   "The output was too long."
   ],
   [
    "fine-tune",
-   "يدرّب موديل زيادة على داتا معينة"
+   "يدرّب موديل زيادة على داتا معينة",
+   "They fine-tuned the model on medical data."
   ],
   [
    "token",
-   "حتة صغيرة من الكلام الموديل بيقراها"
+   "حتة صغيرة من الكلام الموديل بيقراها",
+   "Long prompts use more tokens."
   ],
   [
    "edge case",
-   "حالة نادرة على الأطراف"
+   "حالة نادرة على الأطراف",
+   "Test the edge cases."
   ],
   [
    "iterate",
-   "تعدّل وتجرّب تاني وتالت"
+   "تعدّل وتجرّب تاني وتالت",
+   "Iterate on your prompt."
   ]
  ],
  "steps": [
@@ -101,6 +109,32 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "استخدام الـ AI صح",
+    "title": "معادلة الـ prompt الرباعية: دور، مهمة، جمهور، شكل",
+    "html": "<p>الـ AI زي موظف جديد شاطر جدًا، بس مايعرفش عنك أي حاجة. أي حاجة مش مكتوبة في الـ prompt، هو بيخمّنها. عشان كده اكتب الـ 4 حاجات دي:</p>\n<ol><li><b class=\"en\">Role</b> (الدور): <span class=\"en\">You're a marketing expert.</span></li><li><b class=\"en\">Task</b> (المهمة بالظبط): <span class=\"en\">Write 5 Instagram captions for a coffee shop.</span></li><li><b class=\"en\">Audience</b> (لمين): <span class=\"en\">University students in Cairo.</span></li><li><b class=\"en\">Format</b> (الشكل): <span class=\"en\">Under 20 words each, as a list.</span></li></ol>\n<p>وبعدها ضيف <b>قواعد</b>: <span class=\"en\">Avoid using jargon. If you're not sure, say \"I don't know\".</span> الجملة الأخيرة بتقلّل الـ hallucination اللي اتكلمنا عنه مع نور.</p>\n<p>💡 <b class=\"en\">Iterate:</b> أول رد مش النهائي. قوله بالظبط إيه اللي مش عاجبك: <span class=\"en\">Make it funnier. Make it shorter.</span></p>\n<p>⚠️ طويل مش معناه أحسن: الـ prompt الواضح أحسن من الطويل، والطويل بياكل <span class=\"en\">tokens</span> أكتر.</p>\n<p>جرّبها النهارده في حاجة حقيقية: إيميل لمديرك، أو خطة مذاكرة، أو شرح درس مش فاهمه.</p>",
+    "terms": [
+     [
+      "role",
+      "الدور اللي بتديه للـ AI"
+     ],
+     [
+      "constraint",
+      "شرط أو حد على الإجابة"
+     ],
+     [
+      "example",
+      "مثال بتدّيه للـ AI عشان يقلّده"
+     ],
+     [
+      "iterate",
+      "تعدّل وتجرّب تاني"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "لغة الـ prompts: أوامر + gerund/infinitive",
@@ -118,35 +152,106 @@
     "items": [
      {
       "en": "prompt",
-      "ar": "التعليمات اللي بتكتبها للـ AI"
+      "ar": "التعليمات اللي بتكتبها للـ AI",
+      "ex": "Write a clear prompt."
      },
      {
       "en": "context",
-      "ar": "الخلفية / المعلومات اللي حوالين الطلب"
+      "ar": "الخلفية / المعلومات اللي حوالين الطلب",
+      "ex": "Give the model more context."
      },
      {
       "en": "hallucinate",
-      "ar": "يخترع معلومة مش حقيقية بثقة"
+      "ar": "يخترع معلومة مش حقيقية بثقة",
+      "ex": "AI models can hallucinate facts."
      },
      {
       "en": "output",
-      "ar": "الناتج"
+      "ar": "الناتج",
+      "ex": "The output was too long."
      },
      {
       "en": "fine-tune",
-      "ar": "يدرّب موديل زيادة على داتا معينة"
+      "ar": "يدرّب موديل زيادة على داتا معينة",
+      "ex": "They fine-tuned the model on medical data."
      },
      {
       "en": "token",
-      "ar": "حتة صغيرة من الكلام الموديل بيقراها"
+      "ar": "حتة صغيرة من الكلام الموديل بيقراها",
+      "ex": "Long prompts use more tokens."
      },
      {
       "en": "edge case",
-      "ar": "حالة نادرة على الأطراف"
+      "ar": "حالة نادرة على الأطراف",
+      "ex": "Test the edge cases."
      },
      {
       "en": "iterate",
-      "ar": "تعدّل وتجرّب تاني وتالت"
+      "ar": "تعدّل وتجرّب تاني وتالت",
+      "ex": "Iterate on your prompt."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "prompt",
+      "التعليمات اللي بتكتبها للـ AI"
+     ],
+     [
+      "context",
+      "الخلفية / المعلومات اللي حوالين الطلب"
+     ],
+     [
+      "hallucinate",
+      "يخترع معلومة مش حقيقية بثقة"
+     ],
+     [
+      "output",
+      "الناتج"
+     ],
+     [
+      "fine-tune",
+      "يدرّب موديل زيادة على داتا معينة"
+     ],
+     [
+      "token",
+      "حتة صغيرة من الكلام الموديل بيقراها"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "The AI invented a fake study. It ___ .",
+      "answer": "hallucinated",
+      "why": "كلمة hallucinated معناها ألّف معلومة، و invented a fake study بتشرحها."
+     },
+     {
+      "text": "Give the model more ___: who, what, for whom.",
+      "answer": "context",
+      "why": "كلمة context معناها الخلفية والتفاصيل: مين، وإيه، ولمين."
+     },
+     {
+      "text": "Your first prompt isn't perfect. ___ on it.",
+      "answer": "Iterate",
+      "why": "كلمة Iterate معناها عدّل وجرّب تاني، وبعدها on. الجملة أمر، فبدأت بالفعل."
+     },
+     {
+      "text": "The ___ was too long, so I asked for a summary.",
+      "answer": "output",
+      "why": "كلمة output معناها اللي الموديل طلّعه. كان طويل، فطلب ملخص."
+     },
+     {
+      "text": "A rare, strange situation is called an ___.",
+      "answer": "edge case",
+      "why": "كلمة edge case معناها حالة نادرة، و rare بتشرحها. و an لأن أولها صوت متحرك."
      }
     ]
    }
@@ -164,7 +269,7 @@
        "Tell me everything."
       ],
       "answer": 1,
-      "why": "الدور + المهمة + الجمهور + الشكل = prompt قوي."
+      "why": "الطلب ده محدد: العدد 5، والشكل captions، والمكان، والجمهور طلبة. كل ما الطلب يوضح، الموديل يخمّن أقل."
      },
      {
       "q": "\"Avoid ___ difficult words.\"",
@@ -175,7 +280,7 @@
        "used"
       ],
       "answer": 1,
-      "why": "<b class='en'>avoid</b> + -ing."
+      "why": "كلمة avoid بعدها ing دايمًا: avoid using. أما to use فبتيجي بعد أفعال زي want و decide."
      },
      {
       "q": "'Hallucinate' in AI means…",
@@ -186,7 +291,7 @@
        "it repeats the prompt"
       ],
       "answer": 1,
-      "why": "بيألّف معلومة غلط وبثقة. عشان كده بنطلب منه يقول «مش عارف»."
+      "why": "الموديل بيألّف معلومة غلط وبيقولها بثقة. عشان كده بنطلب منه يقول إنه مش عارف لو مش متأكد."
      },
      {
       "q": "Which AI project would YOU build first?",
@@ -197,7 +302,7 @@
        "An app that reads chats and describes personalities"
       ],
       "answer": null,
-      "why": "كلهم ينفعوا مشاريع حقيقية. قول: <span class='en'>I'd build… because…</span>"
+      "why": "كلها مشاريع حقيقية، فمفيش غلط. اختار اللي هتستخدمه إنت بنفسك، لأنك هتعرف عيوبه: <span class=\"en\">I'd build… because…</span>"
      }
     ]
    }
@@ -208,15 +313,18 @@
     "items": [
      {
       "en": "Avoid using technical words",
-      "ar": "ابعد عن الكلمات التقنية"
+      "ar": "ابعد عن الكلمات التقنية",
+      "why": "كلمة Avoid بعدها ing: using. والصفة technical قبل words."
      },
      {
       "en": "Ask it to explain step by step",
-      "ar": "اطلب منه يشرح خطوة بخطوة"
+      "ar": "اطلب منه يشرح خطوة بخطوة",
+      "why": "كلمة ask + حد + to + فعل: Ask it to explain. و step by step في الآخر."
      },
      {
       "en": "Give the model more context",
-      "ar": "ادّي الموديل تفاصيل أكتر عن طلبك"
+      "ar": "ادّي الموديل تفاصيل أكتر عن طلبك",
+      "why": "كلمة Give بعدها الشخص أو الحاجة، وبعدها اللي هتدّيه: the model، وبعدها more context."
      }
     ]
    }
@@ -227,15 +335,18 @@
     "items": [
      {
       "ar": "ادّي الموديل تفاصيل أكتر: مين الجمهور، وعايز الشكل إزاي.",
-      "en": "Give the model more context: who the audience is and what format you want."
+      "en": "Give the model more context: who the audience is and what format you want.",
+      "why": "كلمة who the audience is ترتيبها عادي، is في الآخر، لأنه مش سؤال مباشر."
      },
      {
       "ar": "ابعد عن الكلام التقني، وخلّي كل إجابة أقل من عشرين كلمة.",
-      "en": "Avoid using technical words, and keep each answer under twenty words."
+      "en": "Avoid using technical words, and keep each answer under twenty words.",
+      "why": "كلمة Avoid بعدها ing. و keep + حاجة + وصف: خلّيها كده."
      },
      {
       "ar": "أول prompt نادرًا ما بيكون أحسن واحد، فعدّل وجرّب تاني.",
-      "en": "Your first prompt is rarely your best one, so iterate on it."
+      "en": "Your first prompt is rarely your best one, so iterate on it.",
+      "why": "كلمة rarely معناها نادرًا، وبتيجي بعد is. و best one اختصار لـ best prompt."
      }
     ]
    }
@@ -255,9 +366,27 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Write a real prompt you will use this week (for study, work or fun). Include the role, the task, the audience and the format, plus two rules with 'Avoid using…' and 'Keep …'. Then add one sentence saying how you'd iterate if the first answer is weak.",
+    "example": "المعادلة: Role + Task + Audience + Format. وقاعدتين: Avoid using… و Keep each… وجملة أخيرة: If the answer is too long, I'll ask it to…",
+    "words": [
+     "prompt",
+     "context",
+     "hallucinate",
+     "output",
+     "fine-tune",
+     "token",
+     "edge case",
+     "iterate"
+    ]
+   }
   }
  ],
  "intro": "فاكر لما <b>نور</b> قالت لسامي إن الـ AI بيتوقّع الكلمة اللي جاية؟ ده بالظبط ليه الطلب الكويس بيفرق. الـ prompt هو الطلب اللي بتكتبه لأي AI. <b>سامي</b> كتب prompt من كلمتين وجاله رد ملوش لازمة، ونور وريته الفرق. هتتعلم معادلة الـ prompt المحترم بالإنجليزي، والكلام اللي بتقراه في أي مقال عن الـ AI.",
+ "drill": "g-ger",
  "gloss": [
   [
    "annoyed",

@@ -41,7 +41,7 @@ export function createApi(deps: ApiDeps): Api {
   }
   const json = <T>() => async (r: Response): Promise<T> => (r.status === 204 ? (null as T) : ((await r.json()) as T));
   return {
-    get: <T>(path: string, o?: { timeoutMs?: number }) => call(path, { method: "GET" }, o?.timeoutMs ?? DEFAULT_TIMEOUT, json<T>()),
+    get: <T>(path: string, o?: { timeoutMs?: number; headers?: Record<string, string> }) => call(path, { method: "GET", ...(o?.headers ? { headers: o.headers } : {}) }, o?.timeoutMs ?? DEFAULT_TIMEOUT, json<T>()),
     send: <T>(method: "POST" | "PUT" | "DELETE", path: string, body?: unknown, o?: { timeoutMs?: number; keepalive?: boolean }) => call(path, {
       method, keepalive: o?.keepalive,
       headers: body === undefined ? undefined : { "content-type": "application/json" },

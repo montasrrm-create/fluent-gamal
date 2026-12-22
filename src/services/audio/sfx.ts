@@ -3,13 +3,14 @@
 import type { ErrLog } from "../contracts";
 import type { ToneCtx } from "./win";
 
-export type SfxName = "right" | "wrong" | "done";
+export type SfxName = "right" | "wrong" | "done" | "combo";
 
 interface Note { hz: number; at: number; dur: number; type: OscillatorType }
 
 export const SFX_NOTES: Record<SfxName, Note[]> = {
   right: [{ hz: 660, at: 0, dur: 0.09, type: "sine" }, { hz: 880, at: 0.08, dur: 0.12, type: "sine" }],
   wrong: [{ hz: 240, at: 0, dur: 0.12, type: "triangle" }, { hz: 180, at: 0.1, dur: 0.16, type: "triangle" }],
+  combo: [{ hz: 660, at: 0, dur: 0.07, type: "sine" }, { hz: 880, at: 0.06, dur: 0.07, type: "sine" }, { hz: 1175, at: 0.12, dur: 0.14, type: "sine" }],
   done: [{ hz: 523, at: 0, dur: 0.1, type: "sine" }, { hz: 659, at: 0.09, dur: 0.1, type: "sine" }, { hz: 784, at: 0.18, dur: 0.2, type: "sine" }],
 };
 const VOLUME = 0.12;

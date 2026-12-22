@@ -7,35 +7,43 @@
  "words": [
   [
    "set up",
-   "يجهّز / يظبط"
+   "يجهّز / يظبط",
+   "Set up your account first."
   ],
   [
    "sign up",
-   "يعمل حساب جديد"
+   "يعمل حساب جديد",
+   "Sign up for free."
   ],
   [
    "log in",
-   "يسجّل دخول"
+   "يسجّل دخول",
+   "Log in with Google."
   ],
   [
    "install",
-   "ينزّل / يثبّت"
+   "ينزّل / يثبّت",
+   "Install the app."
   ],
   [
    "run",
-   "يشغّل (أمر / برنامج)"
+   "يشغّل (أمر / برنامج)",
+   "Run the following command."
   ],
   [
    "make sure",
-   "اتأكد إن"
+   "اتأكد إن",
+   "Make sure it's saved."
   ],
   [
    "deploy",
-   "ينشر (الموقع / التطبيق)"
+   "ينشر (الموقع / التطبيق)",
+   "Deploy to production."
   ],
   [
    "requirement",
-   "متطلب"
+   "متطلب",
+   "Check the requirements first."
   ]
  ],
  "steps": [
@@ -105,6 +113,32 @@
    }
   },
   {
+   "type": "skill",
+   "data": {
+    "name": "قراية الـ docs",
+    "title": "الـ README مش رواية: اقراه بالترتيب ده وهتوفّر ساعات",
+    "html": "<p>أغلب المشاكل اللي المبتدئين بيقعوا فيها، حلّها مكتوب في الـ docs. بس محدش بيقراها بالترتيب. اقراها كده:</p>\n<ol><li><b>الـ <span class=\"en\">requirements</span> الأول:</b> لو المشروع عايز Node 18 وعندك 16، هتاخد errors غريبة. اكتب <code>node -v</code> واتأكد قبل أي حاجة.</li><li><b>نفّذ الخطوات بالترتيب:</b> ماتنطّش خطوة. <span class=\"en\">install</span> قبل <span class=\"en\">run</span>.</li><li><b>الإعدادات السرية:</b> الـ <span class=\"en\">API key</span> بيتحط في ملف <code>.env</code>. ⚠️ عمره ما يترفع على GitHub ولا يتبعت لحد، لأنه زي باسورد بيتحسب عليك فلوسه.</li><li><b>لو ظهر error:</b> اقرا الرسالة لآخرها، وانسخ أهم سطر فيها بالظبط في البحث أو في الـ <span class=\"en\">Issues</span> بتاعة المشروع. غالبًا حد قابله قبلك.</li></ol>\n<p>💡 الـ docs مكتوبة بالأوامر (<span class=\"en\">Install, Run, Make sure</span>)، فلو فهمت الأفعال دي هتفهم معظم أي دليل.</p>\n<p>نفس الترتيب ينفع في أي حاجة: جهاز جديد، أو ورق حكومي، أو امتحان. المتطلبات الأول، وبعدين الخطوات.</p>",
+    "terms": [
+     [
+      "README",
+      "ملف الشرح الأساسي للمشروع"
+     ],
+     [
+      "dependencies",
+      "المكتبات اللي المشروع محتاجها"
+     ],
+     [
+      "environment variable",
+      "إعداد سري بيتحط بره الكود"
+     ],
+     [
+      "changelog",
+      "سجل التغييرات في كل نسخة"
+     ]
+    ]
+   }
+  },
+  {
    "type": "note",
    "data": {
     "title": "لغة التعليمات",
@@ -122,35 +156,106 @@
     "items": [
      {
       "en": "set up",
-      "ar": "يجهّز / يظبط"
+      "ar": "يجهّز / يظبط",
+      "ex": "Set up your account first."
      },
      {
       "en": "sign up",
-      "ar": "يعمل حساب جديد"
+      "ar": "يعمل حساب جديد",
+      "ex": "Sign up for free."
      },
      {
       "en": "log in",
-      "ar": "يسجّل دخول"
+      "ar": "يسجّل دخول",
+      "ex": "Log in with Google."
      },
      {
       "en": "install",
-      "ar": "ينزّل / يثبّت"
+      "ar": "ينزّل / يثبّت",
+      "ex": "Install the app."
      },
      {
       "en": "run",
-      "ar": "يشغّل (أمر / برنامج)"
+      "ar": "يشغّل (أمر / برنامج)",
+      "ex": "Run the following command."
      },
      {
       "en": "make sure",
-      "ar": "اتأكد إن"
+      "ar": "اتأكد إن",
+      "ex": "Make sure it's saved."
      },
      {
       "en": "deploy",
-      "ar": "ينشر (الموقع / التطبيق)"
+      "ar": "ينشر (الموقع / التطبيق)",
+      "ex": "Deploy to production."
      },
      {
       "en": "requirement",
-      "ar": "متطلب"
+      "ar": "متطلب",
+      "ex": "Check the requirements first."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "set up",
+      "يجهّز / يظبط"
+     ],
+     [
+      "sign up",
+      "يعمل حساب جديد"
+     ],
+     [
+      "log in",
+      "يسجّل دخول"
+     ],
+     [
+      "install",
+      "ينزّل / يثبّت"
+     ],
+     [
+      "run",
+      "يشغّل (أمر / برنامج)"
+     ],
+     [
+      "make sure",
+      "اتأكد إن"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "___ for a free account to get started.",
+      "answer": "Sign up",
+      "why": "كلمة sign up معناها تعمل حساب جديد. أما log in فبتدخل بحساب موجود أصلًا."
+     },
+     {
+      "text": "___ you have the latest version before you continue.",
+      "answer": "Make sure",
+      "why": "كلمة make sure معناها اتأكد. الجملة أمر، فبدأت بالفعل على طول من غير فاعل."
+     },
+     {
+      "text": "___ the following command in your terminal.",
+      "answer": "Run",
+      "why": "الأوامر في الـ terminal بنقول معاها run a command، يعني شغّل الأمر."
+     },
+     {
+      "text": "We'll ___ the new version to production tonight.",
+      "answer": "deploy",
+      "why": "كلمة deploy معناها تنزّل النسخة للناس، وكلمة to production بتأكد ده."
+     },
+     {
+      "text": "It takes 5 minutes to ___ the project.",
+      "answer": "set up",
+      "why": "كلمة set up معناها تجهّز حاجة لأول مرة. وبعد It takes + وقت بييجي to + فعل."
      }
     ]
    }
@@ -168,7 +273,7 @@
        "Sign up = leave the app"
       ],
       "answer": 1,
-      "why": "<b>sign up</b> مرة واحدة أول مرة، وبعد كده <b>log in</b> كل مرة."
+      "why": "كلمة sign up بتعملها مرة واحدة عشان تفتح حساب جديد. وبعدها log in كل مرة عايز تدخل نفس الحساب."
      },
      {
       "q": "Before ___ the app, install the dependencies.",
@@ -179,7 +284,7 @@
        "ran"
       ],
       "answer": 2,
-      "why": "بعد <b>before / after</b> بنحط <b>-ing</b>."
+      "why": "كلمة before هنا حرف جر، وبعد حروف الجر الفعل بياخد ing. عشان كده running مش run ولا to run."
      },
      {
       "q": "\"Make sure you save your work\" means…",
@@ -190,7 +295,7 @@
        "Make your work"
       ],
       "answer": 1,
-      "why": "<b>make sure</b> = اتأكد."
+      "why": "كلمة make sure معناها اتأكد، و be certain نفس المعنى. مالهاش علاقة بمعنى make لوحدها (يعمل)."
      },
      {
       "q": "\"Deploy\" means…",
@@ -201,7 +306,7 @@
        "download the app"
       ],
       "answer": 1,
-      "why": "<b>deploy</b> = ترفع التطبيق على سيرفر والناس تقدر تستخدمه."
+      "why": "كلمة deploy معناها ترفع التطبيق على سيرفر والناس تستخدمه. أما download فالعكس: بتنزّل حاجة على جهازك."
      }
     ]
    }
@@ -212,11 +317,13 @@
     "items": [
      {
       "en": "Make sure you have the latest version",
-      "ar": "اتأكد إن عندك آخر نسخة"
+      "ar": "اتأكد إن عندك آخر نسخة",
+      "why": "جملة أمر، فبتبدأ بالفعل Make sure، وبعدها الجملة اللي بتتأكد منها. و latest بتيجي قبل version."
      },
      {
       "en": "Before running the app install the dependencies",
-      "ar": "قبل ما تشغّل التطبيق، نزّل الحاجات اللي محتاجها"
+      "ar": "قبل ما تشغّل التطبيق، نزّل الحاجات اللي محتاجها",
+      "why": "كلمة Before حرف جر هنا، فبعدها running بـ ing. وبعدها الأمر الأساسي install."
      }
     ]
    }
@@ -227,15 +334,18 @@
     "items": [
      {
       "ar": "اتأكد إن عندك آخر نسخة قبل ما تكمّل.",
-      "en": "Make sure you have the latest version before you continue."
+      "en": "Make sure you have the latest version before you continue.",
+      "why": "بعد كلمة before استخدمنا المضارع you continue رغم إن المعنى جاي قدام."
      },
      {
       "ar": "قبل ما تشغّل السيرفر، حط الـ API key بتاعك في الملف.",
-      "en": "Before running the server, add your API key to the file."
+      "en": "Before running the server, add your API key to the file.",
+      "why": "لما الفاعل واحد في الجزئين، بنقول Before + ing. وبنقول add something to، يعني ضيف حاجة لحاجة."
      },
      {
       "ar": "لو ظهرلك error، اقرا الرسالة كويس وبعدين دوّر عليها.",
-      "en": "If you get an error, read the message carefully and then search for it."
+      "en": "If you get an error, read the message carefully and then search for it.",
+      "why": "نص الشرط مضارع If you get، والنص التاني أمر على طول read. وبنقول search for، يعني دوّر على."
      }
     ]
    }
@@ -255,9 +365,27 @@
      }
     ]
    }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Write a short README with 4–6 steps for something you know well (an app, a meal, a game). Start each step with an action word (Install, Open, Add…), and include one requirement, one 'Make sure…', one 'Before running…' and one 'If you get an error…' tip.",
+    "example": "كل خطوة تبدأ بفعل: Install / Open / Add. واكتب متطلب واحد، و Make sure، و Before + ing، ونصيحة لو حصل error.",
+    "words": [
+     "set up",
+     "sign up",
+     "log in",
+     "install",
+     "run",
+     "make sure",
+     "deploy",
+     "requirement"
+    ]
+   }
   }
  ],
  "intro": "<b>سامي</b> عايز يجرّب أول مشروع حقيقي، فـ<b>نور</b> بعتتله مشروع على GitHub وقالتله: «اقرا الـ README الأول». أي برنامج بييجي معاه دليل استخدام (documentation)، مكتوب كله بأسلوب الأوامر: اعمل كذا، واتأكد من كذا. بعد الدرس ده هتقرا أي setup guide وإنت فاهم، وهتعرف ترتيب قرايته اللي بيوفّر ساعات.",
+ "drill": "g-ger",
  "gloss": [
   [
    "dashboard",

@@ -11,10 +11,10 @@ test("schema accepts the fixture and refuses Arabic in en, a repeated sentence a
   expect(kind.schema.safeParse({ items: [{ en: "a".repeat(161) }] }).success).toBe(false);
 });
 
-test("items are the sentences, keyed by the sentence", () => {
+test("items are the sentences, keyed by their place, like the old app", () => {
   const items = kind.items!(kind.schema.parse(fixture));
   expect(items).toHaveLength(fixture.items.length);
-  expect(kind.itemKey!(items[0]!, 0)).toBe(fixture.items[0]!.en.toLowerCase());
+  expect(kind.itemKey!(items[0]!, 0)).toBe("0");
 });
 
 test("70% or more is right, with score and tries", () => {

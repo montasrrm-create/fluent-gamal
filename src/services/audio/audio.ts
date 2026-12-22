@@ -7,16 +7,16 @@ import { ttsSplit } from "./text";
 import { detach, playOne, type Session } from "./tts";
 import { unlock } from "./unlock";
 import { createDeviceVoice } from "./voice";
+import { createWarmer } from "./warm";
 import type { AudioWin } from "./win";
-
-/** "normal" pace of the old profile setting (~150 words/min); callers pass the learner's own rate */
-export const DEFAULT_RATE = 0.8;
 
 export interface AudioDeps {
   api: Api;
   log: ErrLog;
   /** false = the learner turned feedback sounds off */
   soundOn: () => boolean;
+  /** the playback rate for what a screen asked (services/audio/speed.ts applies the learner's own speed) */
+  rate: (asked: number | undefined) => number;
   win: AudioWin;
   now?: () => number;
 }
@@ -30,6 +30,7 @@ export function createAudio(d: AudioDeps): Audio {
   const device = createDeviceVoice({ synth: win.synth, Utterance: win.Utterance, log });
   const sfx = createSfx({ AudioContext: win.AudioContext, soundOn: d.soundOn, log });
   let session: Session = { live: false, wake: null };
+  const warm = createWarmer(load, () => el !== null && !win.saveData);
   win.onFirstTap?.(() => unlock(el, win));
 
   function stop(): void {
@@ -45,7 +46,7 @@ export function createAudio(d: AudioDeps): Audio {
   async function speak(text: string, opts?: SpeakOptions): Promise<void> {
     stop();
     const s: Session = (session = { live: true, wake: null });
-    const rate = opts?.rate ?? DEFAULT_RATE, list = ttsSplit(text);
+    const rate = d.rate(opts?.rate), list = ttsSplit(text);
     for (let i = 0; i < list.length && s.live; i++) {
       const next = list[i + 1];
       if (next) void load(next);                           // the next sentence downloads while this one plays
@@ -54,5 +55,5 @@ export function createAudio(d: AudioDeps): Audio {
     s.live = false;
   }
 
-  return { speak, stop, sfx };
+  return { speak, stop, sfx, warm, canSpeak: el !== null || win.synth !== undefined };
 }

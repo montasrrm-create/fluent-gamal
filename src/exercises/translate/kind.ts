@@ -24,6 +24,7 @@ export default defineKind<TranslateData, TranslateItem>({
   blurb: "اكتب الجملة بالإنجليزي بطريقتك، وقارنها بالترجمة الأصلية",
   icon: "languages",
   role: "exercise",
+  practice: { one: "جملة", many: "جمل" },
   schema: TranslateData,
   items: data => data.items,
   itemKey: (_item, i) => String(i),
