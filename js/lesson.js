@@ -77,7 +77,7 @@
     const s = document.createElement("section");
     const paras = L.story.text.split(/\n\s*\n/).map(p=>"<p>"+esc(p).replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g,
       (m,disp,key)=>`<button class="w" data-k="${(key||disp).toLowerCase()}">${disp}</button>`)+"</p>").join("");
-    s.innerHTML = `${head}<p class="muted">${rich(L.intro||"اسمع القصة الأول من غير ما تقرا، وبعدين اقراها.")}</p>
+    s.innerHTML = `${head}<p class="muted">${prose(L.intro||"اسمع القصة الأول من غير ما تقرا، وبعدين اقراها.")}</p>
       <div class="audiobar"><button class="secondary play-btn" data-play>${ic("play","fill")}<span>اسمع القصة</span></button>
         <button class="speed" data-speed aria-pressed="false" title="قراءة أبطأ">${ic("snail")}<span>أبطأ</span></button></div>
       <p class="hint">${ic("hand")} دوس على أي كلمة <span class="w demo">ملوّنة</span> ومعناها هيطلع تحت.</p>
@@ -110,7 +110,7 @@
       <p class="muted">كل لقطة بتشتغل من الفيديو الرسمي عند الثانية المظبوطة. اسمعها مرة، اقرا الشرح، وبعدين اسمعها تاني وإنت فاهم.</p>
       ${L.clips.map((c,i)=>`<div class="card clip" data-i="${i}"><h3>${arT(c.title)}</h3>
         <div class="clip-frame"><button class="secondary clip-play" type="button">${ic("play","fill")}<span>شغّل اللقطة</span><span class="hint"><bdi>${Math.floor(c.start/60)}:${String(c.start%60).padStart(2,"0")}</bdi></span></button></div>
-        <div class="clip-text">${rich(c.html)}</div>
+        <div class="clip-text">${prose(c.html)}</div>
         ${(c.terms||[]).length ? `<div class="terms">${c.terms.map(t=>`<button class="term" data-say="${esc(t[0])}">${ic("volume-2")}<span class="en">${esc(t[0])}</span><span class="muted">${esc(t[1])}</span></button>`).join("")}</div>` : ""}</div>`).join("")}`;
     s.querySelectorAll(".clip").forEach(el=>{ const c = L.clips[+el.dataset.i];
       el.querySelector(".clip-play").onclick = ()=>{ stopSpeak();
@@ -123,7 +123,7 @@
   if (L.skill){
     const s = document.createElement("section"), K = L.skill;
     s.innerHTML = `${steps.length?"":head}<div class="eyebrow">${ic("sparkles")}<span>مهارة الدرس</span><span class="dot">·</span><span>${esc(K.name)}</span></div><h2>${arT(K.title)}</h2>
-      <div class="card skill">${rich(K.html)}</div>
+      <div class="card skill">${prose(K.html)}</div>
       ${(K.terms||[]).length ? `<div class="card terms"><div class="hint">مصطلحات المهارة بالإنجليزي</div>${K.terms.map(t=>`<button class="term" data-say="${esc(t[0])}">${ic("volume-2")}<span class="en">${esc(t[0])}</span><span class="muted">${esc(t[1])}</span></button>`).join("")}</div>` : ""}`;
     s.querySelectorAll("[data-say]").forEach(e=>e.onclick=()=>speak(e.dataset.say,.85));
     steps.push({el:s, name:"المهارة"});
@@ -132,7 +132,7 @@
   // --- grammar note ---
   if (L.note){
     const s = document.createElement("section");
-    s.innerHTML = `${steps.length?"":head}<div class="eyebrow">الفكرة</div><h2>${arT(L.note.title)}</h2><div class="card note">${rich(L.note.html)}
+    s.innerHTML = `${steps.length?"":head}<div class="eyebrow">الفكرة</div><h2>${arT(L.note.title)}</h2><div class="card note">${prose(L.note.html)}
       ${(L.note.ex||[]).map(e=>`<button class="ex say" data-say="${esc(e)}">${ic("volume-2")}<span class="en">${esc(e)}</span></button>`).join("")}</div>`;
     s.querySelectorAll("[data-say]").forEach(e=>e.onclick=()=>speak(e.dataset.say));
     steps.push({el:s, name:"الفكرة"});
@@ -165,7 +165,7 @@
       if (pe.dataset.k===pa.dataset.k){ [pe,pa].forEach(x=>{x.classList.remove("picked");x.classList.add("ok")}); done++;
         xp(5, done===ws.length ? "كلها صح" : ""); if (done===ws.length) pulseNext(); }
       else { const w = L.words.find(x=>x[0]===pe.dataset.k);
-        if (w) mistake(`L:${L.id}:w:${w[0]}`, {t:"mcq", ar:"معناها إيه؟", q:w[0], say:w[0], opts:shuffle([w[1], ...shuffle(L.words.filter(x=>x!==w)).slice(0,3).map(x=>x[1])]), a:w[1], src:L.ar});
+        if (w) mistake(`L:${L.id}:w:${w[0]}`, {t:"mcq", ar:"معناها إيه؟", q:w[0], say:w[0], opts:shuffle([w[1], ...shuffle(L.words.filter(x=>x!==w)).slice(0,3).map(x=>x[1])]), a:w[1], why:`<b>${esc(w[0])}</b> = ${esc(w[1])}`, src:L.ar});
         [pe,pa].forEach(x=>{x.classList.add("wrong"); setTimeout(()=>x.classList.remove("wrong","picked"),350)}); toast("جرّب تاني","bad"); }
       pe=pa=null;
     }
@@ -182,19 +182,19 @@
       c.innerHTML = `<div class="en q"><span class="qn">${i+1}</span>${esc(g[0]).replace("___",'<span class="gap">?</span>')}</div>
         <div class="bank">${shuffle(opts).map(o=>`<button class="chip">${esc(o)}</button>`).join("")}</div><div class="fb"></div>${helpRow(false)}`;
       let tries=0, solved=false;
-      const gapMistake = skip=>mistake(`L:${L.id}:g:${i}`, {t:"mcq", ar:"كمّل الجملة", q:g[0], opts:shuffle([g[1], ...shuffle(opts.filter(o=>o!==g[1])).slice(0,3)]), a:g[1], say:g[0].replace("___",g[1]), src:L.ar, ...(skip ? {skip:1} : {})});
+      const gapMistake = skip=>mistake(`L:${L.id}:g:${i}`, {t:"mcq", ar:"كمّل الجملة", q:g[0], opts:shuffle([g[1], ...shuffle(opts.filter(o=>o!==g[1])).slice(0,3)]), a:g[1], say:g[0].replace("___",g[1]), why:gapWhy(L,i), src:L.ar, ...(skip ? {skip:1} : {})});
       later(c, `L:${L.id}:g:${i}`, null, ()=>gapMistake(1));
       wireHelp(c, {reveal: ()=>{
         if (solved) return; solved=true; c._later = null; gapMistake(1);
         c.querySelector(".gap").textContent=g[1]; c.querySelector(".bank").style.display="none";
         const fb=c.querySelector(".fb"); fb.className="fb"; fb.innerHTML=`${ic("eye")}<span>الإجابة: <span class="en">${esc(g[1])}</span>. هترجعلك في المراجعة.</span>`;
-        c.classList.add("solved"); speak(g[0].replace("___",g[1])); goNext(c); checkAll(s, pulseNext);
+        c.classList.add("solved"); speak(g[0].replace("___",g[1])); addWhy(c, gapWhy(L,i)); goNext(c); checkAll(s, pulseNext);
       }});
       c.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{
         if (solved) return; tries++; const fb=c.querySelector(".fb");
         if (ch.textContent===g[1]){ solved=true; c.querySelector(".gap").textContent=g[1]; c.querySelector(".bank").style.display="none";
           fb.className="fb ok"; fb.innerHTML=fbOk("صح"); xp(tries===1?10:3, tries===1?"من أول مرة":"");
-          c.classList.add("solved"); c.querySelector(".help-row")?.remove(); speak(g[0].replace("___",g[1])); goNext(c); checkAll(s, pulseNext); }
+          c.classList.add("solved"); c.querySelector(".help-row")?.remove(); speak(g[0].replace("___",g[1])); addWhy(c, gapWhy(L,i)); goNext(c); checkAll(s, pulseNext); }
         else { if (tries===1) gapMistake();
           fb.className="fb bad"; fb.innerHTML=fbBad("مش دي، فكّر في المعنى والزمن"); ch.classList.add("used"); sfx("bad"); }
       });
@@ -222,8 +222,7 @@
             o.classList.add("wrongpick"); fb.className="fb bad"; fb.innerHTML=fbBad("الإجابة الصح متعلّم عليها بالأخضر"); sfx("bad"); }
         }
         c.classList.add("solved");
-        if (q[3]){ const w=document.createElement("div"); w.className="why"; w.innerHTML=ic("lightbulb")+`<div>${rich(q[3])}</div>`; c.append(w);
-          setTimeout(()=>w.scrollIntoView({behavior:"smooth", block:"nearest"}), 100); }
+        addWhy(c, q[3]);
         checkAll(s, pulseNext);
       });
       s.append(c);
@@ -235,7 +234,7 @@
   const GU = (typeof GRAMMAR !== "undefined") && GRAMMAR.find(u=>u.id === (L.drill || GRAM_FOR[L.id]));
   if (GU){
     const s = document.createElement("section");
-    s.innerHTML = `<div class="eyebrow">قاعدة الدرس</div><h2>${arT(GU.ar)}</h2><details class="rule"><summary>${ic("book-open")}<span>الشرح في دقيقة</span>${ic("chevron-down","chev")}</summary><div>${rich(GU.rule)}</div></details>
+    s.innerHTML = `<div class="eyebrow">قاعدة الدرس</div><h2>${arT(GU.ar)}</h2><details class="rule"><summary>${ic("book-open")}<span>شرح القاعدة</span>${ic("chevron-down","chev")}</summary><div>${prose(GU.rule)}</div></details>
       <p class="muted">8 أسئلة بأشكال مختلفة. الغلط بيرجعلك تاني لحد ما يثبت.</p><div data-host></div>`;
     const host = s.querySelector("[data-host]");
     const pool = GU.items.map((_,i)=>({u:GU, i}));
@@ -256,11 +255,11 @@
       c.innerHTML = `${ar ? `<div class="q ar-q" style="padding-inline-end:48px">${arT(ar)}</div>` : `<div class="hint">جملة ${i+1}</div>`}<button class="icon-btn sm reset-ic" data-a="reset" aria-label="من الأول" title="من الأول">${ic("rotate-ccw")}</button><div class="built"></div><div class="bank"></div><div class="fb"></div>${helpRow()}`;
       const built=c.querySelector(".built"), bank=c.querySelector(".bank"), fb=c.querySelector(".fb");
       let tries=0, solved=false;
-      later(c, `L:${L.id}:o:${i}`, {t:"order", en:sent, ar:ar||"", src:L.ar});
+      later(c, `L:${L.id}:o:${i}`, {t:"order", en:sent, ar:ar||"", why:item.why||"", src:L.ar});
       wireHelp(c, {hint: ()=>initials(sent), reveal: ()=>{
-        if (solved) return; solved=true; c._later = null; mistake(`L:${L.id}:o:${i}`, {t:"order", en:sent, ar:ar||"", src:L.ar, skip:1});
+        if (solved) return; solved=true; c._later = null; mistake(`L:${L.id}:o:${i}`, {t:"order", en:sent, ar:ar||"", why:item.why||"", src:L.ar, skip:1});
         built.innerHTML = words.map(w=>`<button class="chip">${esc(w)}</button>`).join(""); bank.style.display="none"; c.querySelector(".reset-ic").remove();
-        fb.className="fb"; fb.innerHTML=`${ic("eye")}<span>دي الإجابة. هترجعلك في المراجعة.</span>`; speak(sent);
+        fb.className="fb"; fb.innerHTML=`${ic("eye")}<span>دي الإجابة. هترجعلك في المراجعة.</span>`; speak(sent); addWhy(c, item.why);
         c.classList.add("solved"); goNext(c); checkAll(s, pulseNext);
       }});
       function fill(){ built.innerHTML=""; bank.innerHTML="";
@@ -273,10 +272,10 @@
       function check(){
         if (solved) return; tries++;
         const got=[...built.children].map(x=>x.textContent).join(" ");
-        if (got===sent){ solved=true; fb.className="fb ok"; fb.innerHTML=fbOk("ممتاز"); xp(tries===1?15:5); speak(sent);
+        if (got===sent){ solved=true; fb.className="fb ok"; fb.innerHTML=fbOk("ممتاز"); xp(tries===1?15:5); speak(sent); addWhy(c, item.why);
           c.classList.add("solved"); bank.style.display="none"; c.querySelector(".reset-ic").remove(); c.querySelector(".help-row")?.remove(); goNext(c); checkAll(s, pulseNext); }
-        else { if (tries===1) mistake(`L:${L.id}:o:${i}`, {t:"order", en:sent, ar:ar||"", src:L.ar});
-          fb.className="fb bad"; fb.innerHTML = fbBad(tries>=2 ? "الصح: <span class=\"en\">"+esc(sent)+"</span>" : "قريب. دوس على الكلمة اللي في غير مكانها تشيلها"); sfx("bad"); }
+        else { if (tries===1) mistake(`L:${L.id}:o:${i}`, {t:"order", en:sent, ar:ar||"", why:item.why||"", src:L.ar});
+          fb.className="fb bad"; fb.innerHTML = fbBad(tries>=2 ? "الصح: <span class=\"en\">"+esc(sent)+"</span>" : "قريب. دوس على الكلمة اللي في غير مكانها تشيلها"); if (tries>=2) addWhy(c, item.why); sfx("bad"); }
       }
       s.append(c);
     });
@@ -296,11 +295,11 @@
       const ta = c.querySelector("textarea"), btn = c.querySelector("[data-check]"), out = c.querySelector(".aifb");
       micButton({btn:c.querySelector(".mic"), note:c.querySelector("[data-n]"), target:ta});
       let tries = 0, scored = false;
-      later(c, `L:${L.id}:t:${i}`, {t:"order", en:t.en, ar:t.ar, src:L.ar});
+      later(c, `L:${L.id}:t:${i}`, {t:"order", en:t.en, ar:t.ar, why:t.why||"", src:L.ar});
       wireHelp(c, {hint: ()=>initials(t.en), reveal: ()=>{
         if (ACTIVE_MIC && ACTIVE_MIC.stop) ACTIVE_MIC.stop();
-        scored = true; c._later = null; mistake(`L:${L.id}:t:${i}`, {t:"order", en:t.en, ar:t.ar, src:L.ar, skip:1});
-        out.innerHTML = revealBox(t.en); wireSay(out); speak(t.en, .9);
+        scored = true; c._later = null; mistake(`L:${L.id}:t:${i}`, {t:"order", en:t.en, ar:t.ar, why:t.why||"", src:L.ar, skip:1});
+        out.innerHTML = revealBox(t.en); wireSay(out); speak(t.en, .9); addWhy(c, t.why);
         c.classList.add("solved"); btn.innerHTML = `${ic("wand-sparkles")}<span>صحّح إجابتي برضه</span>`;
         goNext(c); checkAll(s, pulseNext);
       }});
@@ -312,11 +311,11 @@
         if (!r.status && r.error !== "not_english"){ const lc = localCheck(answer, t.en); r = lc.status ? lc : {...r, ...lc}; }
         busy(btn, false);
         out.innerHTML = aiFeedback(r, {ref:t.en, answer});
-        wireSay(out);
+        wireSay(out); addWhy(c, t.why);
         const st = r && r.status;
         const near = r && r.local ? r.local.score : null;      // no AI: how close to the lesson's translation
         if (!scored){ scored = true; xp(st==="correct" ? (tries===1?15:8) : st==="close" ? 8 : near != null ? (near >= 85 ? 12 : 6) : 4, st==="correct" ? "ترجمة مظبوطة" : ""); }
-        if (((st && st!=="correct") || (near != null && near < 60)) && tries===1) mistake(`L:${L.id}:t:${i}`, {t:"order", en:t.en, ar:t.ar, src:L.ar});
+        if (((st && st!=="correct") || (near != null && near < 60)) && tries===1) mistake(`L:${L.id}:t:${i}`, {t:"order", en:t.en, ar:t.ar, why:t.why||"", src:L.ar});
         if (st==="correct") sfx("ok"); else if (st) sfx("bad");
         c.classList.add("solved"); btn.innerHTML = `${ic("rotate-ccw")}<span>${AI_ON ? "صحّح تاني" : "قارن تاني"}</span>`;
         checkAll(s, pulseNext);

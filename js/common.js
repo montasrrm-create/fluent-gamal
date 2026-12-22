@@ -60,6 +60,64 @@ function rich(html){
     .replace(/[٠-٩]/g, d=>String(d.charCodeAt(0) - 0x660)));   // one numeral system in the UI: Latin digits
 }
 
+/** Arabic explanations are read line by line: a sentence that ends inside a paragraph starts the next one on its own line, whatever
+ *  the author (or an AI) wrote. Only between sentences, never inside bold/English spans or a formula box. */
+function tidy(html){
+  const tk = String(html || "").match(/<[^>]*>|[^<]+/g) || [], INLINE = /^(b|strong|i|em|u|small|span|code|s|bdi)$/, AR = /[\u0600-\u06FF]/;
+  let depth = 0, box = 0, line = "", out = "";                 // line = the visible text of this line so far
+  tk.forEach((t, i)=>{
+    if (t[0] === "<"){
+      const m = /^<(\/?)([a-z0-9]+)/i.exec(t), tag = m ? m[2].toLowerCase() : "";
+      if (tag === "div") box = m[1] ? 0 : /class="formula"/.test(t) ? 1 : box;
+      if (tag === "span" && /class="ln"/.test(t)) line = "";
+      if (INLINE.test(tag)) depth = Math.max(0, depth + (m[1] ? -1 : 1)); else line = "";
+      out += t; return;
+    }
+    if (depth || box){ line += t; out += t; return; }
+    // what is left of this line: a block tag ends it, so nothing is added before </p>, <br>, <li>…
+    const tail = tk.slice(i + 1).join("").split(/<\/?(?:p|br|div|ul|ol|li)\b/i)[0].replace(/<[^>]*>/g, "");
+    let from = 0;
+    for (const m of t.matchAll(/([.؟!]["»”)]?)[ \n]+/g)){
+      const end = m.index + m[0].length, said = (line + t.slice(from, m.index)).trim(), rest = (t.slice(end) + tail).trim();
+      const word = said.split(/\s+/).pop().replace(/^[«("“]+/, "");
+      if (!rest || !AR.test(said) || !AR.test(rest) || /\.$/.test(said)) continue;          // English text and "..." stay as they are
+      if (m[1][0] === "." && word.length < 2) continue;                                     // "د. أحمد"
+      out += t.slice(from, m.index) + m[1] + '<span class="ln"></span>'; from = end; line = "";
+    }
+    // an English example that closes an Arabic line ("...خلصت: We sold 4,000 units.") starts on its own line
+    const ex = /^([^]*[\u0600-\u06FF][^]*?):[ \n]+([^\u0600-\u06FF]+)$/.exec(t.slice(from));
+    if (ex && !AR.test(tail) && (ex[2] + tail).trim().split(/\s+/).length >= 3 && /^[A-Z"“]/.test(ex[2] + tail)){ out += ex[1] + ':<span class="ln"></span>' + ex[2]; line = ex[2]; return; }
+    line += t.slice(from); out += t.slice(from);
+  });
+  return out;
+}
+const prose = html=>rich(tidy(html));
+
+// ===== "why is this the answer": shown after every question, right or wrong =====
+const whyHTML = html=>html ? `<div class="why">${ic("lightbulb")}<div><b class="why-h">ليه؟</b>${prose(html)}</div></div>` : "";
+/** put the explanation at the end of a question card (once) and bring it into view */
+function addWhy(card, html){
+  if (!html || card.querySelector(".why")) return;
+  card.insertAdjacentHTML("beforeend", whyHTML(html));
+  const w = card.querySelector(".why"); setTimeout(()=>w.scrollIntoView({behavior:"smooth", block:"nearest"}), 100);
+}
+/** gap: the author's explanation; older uploads without one get the meaning of the answer from the lesson's own words */
+function gapWhy(L, i){
+  const g = L.gaps[i]; if (g[2]) return g[2];
+  const a = g[1].toLowerCase(), form = [...String(L.story && L.story.text || "").matchAll(/\[([^\]|]+)\|([^\]]+)\]/g)].find(m=>m[1].toLowerCase() === a);
+  const k = form ? form[2].toLowerCase() : a, w = [...(L.words || []), ...(L.gloss || [])].find(x=>x[0].toLowerCase() === k);
+  return w ? `<b>${esc(g[1])}</b>${k !== a ? ` من <b>${esc(w[0])}</b>` : ""} = ${esc(w[1])}، وده المعنى اللي الجملة محتاجاه.` : "";
+}
+/** explanation of a saved mistake: stored with it, or (older mistakes) looked up in the built-in content by its key */
+function whyOf(key, m){
+  if (m.why) return m.why;
+  const [k, id, a, b] = key.split(":");
+  if (k === "G"){ const u = typeof GRAMMAR !== "undefined" && GRAMMAR.find(x=>x.id === id), it = u && u.items[+a]; return it && it[3] || ""; }
+  const L = k === "L" && typeof lessonById === "function" && lessonById(id); if (!L) return "";
+  const o = {o: L.order, t: L.translate}[a];
+  return a === "g" ? (L.gaps && L.gaps[+b] ? gapWhy(L, +b) : "") : a === "q" ? (L.quiz && L.quiz[+b] || [])[3] || "" : o && o[+b] && o[+b].why || "";
+}
+
 /** A formula box holds several lines ("should have + V3 = كان المفروض" / "ever / never → have + V3"). The direction of each line comes from
  *  what it says, never from the box: a line with Arabic reads right to left (an arrow → points the way the line reads, so it becomes ←),
  *  a purely English line reads left to right. Lines are separated by <br>; each becomes <span class="fl" dir=…>. */
@@ -208,11 +266,12 @@ function bdiRun(m, T){
 // reference held by other code can be lost.
 const BIDI_LEAF_TAGS = new Set(["B","STRONG","I","EM","U","SMALL","SPAN","MARK","SUP","SUB","BDI","BR","CODE","KBD","ABBR","Q","S"]);
 const BIDI_SKIP = "script,style,textarea,input,select,option,pre,svg,code,[contenteditable],[data-nobidi]";
+const PROSE = "p,li,dd,.hint,.muted,.ainote,.desc,.why div,.tip div,.note,.skill,.clip-text,.rule div";   // running text: one sentence per line (tidy)
 function bidiPlainKids(el){
   for (const c of el.children){
     if (!BIDI_LEAF_TAGS.has(c.tagName)) return false;
     if (c.tagName === "BDI") continue;
-    for (const a of c.attributes) if (!(a.name === "class" && a.value === "en" || a.name === "dir" || a.name === "lang")) return false;
+    for (const a of c.attributes) if (!(a.name === "class" && /^(en|ln)$/.test(a.value) || a.name === "dir" || a.name === "lang")) return false;
     if (c.children.length && !bidiPlainKids(c)) return false;
   }
   return true;
@@ -233,7 +292,7 @@ function bidiFixEl(el){
   if (!bidiPlainKids(el)) return;
   const dir = getComputedStyle(el).direction;
   if (dir !== "rtl" && dir !== "ltr") return;                  // detached / not rendered
-  const h = el.innerHTML, n = bidiHTML(h, dir);
+  const h = el.innerHTML, n = bidiHTML(dir === "rtl" && t.length > 60 && el.matches(PROSE) ? tidy(h) : h, dir);
   if (n !== h) el.innerHTML = n;
 }
 function bidiScan(root){

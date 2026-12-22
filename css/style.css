@@ -139,7 +139,7 @@ body.focus .topbar,body.focus .tabbar{display:none}
 main{max-width:860px;margin:0 auto;padding:16px 16px calc(var(--navh,var(--nav)) + 28px)}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin:12px 0}
 .card.solved{opacity:.7}
-.card.solved:has(.aifb:not(:empty)){opacity:1}
+.card.solved:has(.aifb:not(:empty)),.card.solved:has(.why){opacity:1}
 .eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:var(--text-3);font-size:.85rem;font-weight:500;margin-bottom:2px}
 .eyebrow .dot{opacity:.6}
 .lvbadge{display:inline-block;font-size:.72rem;font-weight:600;border:1px solid var(--border-2);border-radius:99px;padding:0 8px;color:var(--text-2);line-height:1.6;margin-inline-start:6px;vertical-align:middle}
@@ -317,6 +317,11 @@ body.typing .navbar,body.typing .review-btns,body.typing .tabbar{display:none}
 .fb:empty{display:none}
 .fb.ok{color:var(--success)} .fb.bad{color:var(--danger)}
 .why,.tip{display:flex;gap:10px;align-items:flex-start;margin-top:10px;background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:.93rem}
+.why>div{flex:1;min-width:0;line-height:1.85}.why-h{display:block;color:var(--reward)}
+/* explanations: one idea per line, clear space between paragraphs and list items */
+.ln{display:block;height:.45em}
+.rule p,.note p,.skill p,.why p,.clip-text p{margin:0 0 .8em}.rule p:last-child,.why p:last-child{margin-bottom:0}
+.rule ul,.rule ol,.note ul,.note ol,.skill ul,.skill ol,.why ul{margin:.3em 0 .9em;padding-inline-start:1.3em}.rule li,.note li,.skill li,.why li{margin:.45em 0}
 .why>.ic,.tip>.ic{color:var(--reward);margin-top:3px}
 .qtype{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--primary-text);margin-bottom:10px}
 .qtype .hint{margin-inline-start:auto}

@@ -345,7 +345,7 @@ async function runTool(env, origin, name, a) {
       const data = JSON.parse(r.data);
       const newId = r.kind === "lesson" ? a.to_track + r.id.slice(r.id.indexOf("-")) : r.id;
       const obj = r.kind === "lesson" ? { ...data, id: newId } : { ...data, t: a.to_track };
-      const v = r.kind === "lesson" ? validateLesson(obj, ids) : validateGrammar(obj, ids);
+      const v = r.kind === "lesson" ? validateLesson(obj, ids, { why: false }) : validateGrammar(obj, ids, { why: false });   // older items may have no explanations
       if (!v.ok) return text({ ok: false, errors: v.errors }, true);
       if (newId !== r.id && await C.get(newId)) return text({ ok: false, error: `cannot move: "${newId}" already exists` }, true);
       await C.move(r.id, { id: newId, ...metaOf(r.kind, obj), tier: r.tier, status: r.status, sort: r.sort, data: JSON.stringify(obj) });

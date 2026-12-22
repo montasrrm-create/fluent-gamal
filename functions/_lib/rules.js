@@ -16,6 +16,8 @@ export const RULES = [
   "Do not claim that a track or lesson was created or published until the server confirms success (ok:true).",
   "Avoid unnecessary confirmation questions. Follow the owner's established defaults and execute the requested work.",
   "Write Arabic + English text so it reads correctly (the server fixes the mechanical part, but word order is yours): Arabic sentences take Arabic punctuation (، ؛ ؟); keep a multi-word English term whole and in English word order (\"عن الـSystem Architecture\", never \"عن Architecture الـSystem\"); Western digits only; never add <bdi>, dir=, lang=, style= or invisible direction marks (the app isolates English runs by itself); keep an English example sentence in its own field or quotes instead of splicing it into the middle of an Arabic sentence.",
+  "Every question explains itself: gaps, quiz (opinion questions too), order, translate and grammar items all carry a \"why\" in Egyptian Arabic: the rule or the clue in the sentence that makes the answer right, and why the tempting wrong choice fails. The learner sees it after a right and after a wrong answer. Uploads without it are refused.",
+  "Explain rules and texts in full, with no filler, and lay them out: one idea per <p>, points in <ul><li>, formulas in <div class=\"formula\">. Never pile sentences one after another in one paragraph (refused).",
 ];
 
 export const RULES_TEXT = "FluentVibes Content Management Rules\n\n" + RULES.map((r, i) => `${i + 1}. ${r}`).join("\n") +
@@ -32,6 +34,7 @@ export const INSTRUCTIONS = "Write and manage English lessons and grammar units 
   "every new independent subject gets its OWN track via create_track, never merged into an existing track unless the owner says so; " +
   "warn the owner about similar existing topics but still do what was asked; never move or change existing content silently (move_content only on request); " +
   "after uploading report the status and track the server returned and never claim success before ok:true. Do not ask needless confirmation questions. " +
+  "EVERY question needs its \"why\" (Arabic reason the answer is right; shown after every answer; required). Explanations: full detail, no filler, laid out in <p>/<ul><li>, never a wall of sentences. " +
   "TEXT: in Arabic sentences use Arabic punctuation (، ؛ ؟), keep multi-word English terms whole and in English word order (\"عن الـSystem Architecture\"), Western digits only, never <bdi>/dir/style/invisible marks: the server normalizes text itself and reports text_normalized, but cannot fix word order. " +
   "The owner also manages Pro subscriptions here (grant_pro / revoke_pro / list_subscriptions) by the learner's Google email, " +
   "and watches what breaks for learners with error_report (problems grouped, most widespread first) and error_events (the raw events of one problem).";

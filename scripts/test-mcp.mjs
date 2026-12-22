@@ -430,7 +430,7 @@ ok(t.res.isError && t.data.errors[0].includes("not valid JSON"), "broken JSON is
 const W = L2("cm-p90", "درس الموديل الضعيف");
 const { lvl, min, ...rest90 } = W;
 const sloppy = { ...rest90, level: lvl.toLowerCase(), minutes: String(min), words: W.words.map(w => ({ en: w[0], ar: w[1], ...(w[2] ? { example: w[2] } : {}) })),
-  gaps: W.gaps.map(g => ({ sentence: g[0], answer: g[1] })), quiz: W.quiz.map(q => q[2] >= 0 ? { question: q[0], options: q[1], answer: q[1][q[2]], why: q[3] } : q), status: "draft" };
+  gaps: W.gaps.map(g => ({ sentence: g[0], answer: g[1], explanation: g[2] })), quiz: W.quiz.map(q => q[2] >= 0 ? { question: q[0], options: q[1], answer: q[1][q[2]], why: q[3] } : q), status: "draft" };
 t = await tool("upsert_lesson", sloppy);
 ok(t.data.ok && t.data.status === "draft" && t.data.auto_fixed.length >= 5 && t.data.next.startsWith("Done"), "flat, renamed, object-style lesson is accepted; status draft is respected", t.data);
 const st90 = (await tool("get_content", { id: "cm-p90" })).data.data;
@@ -439,6 +439,21 @@ t = await tool("upsert_lesson", { lesson: { ...W, quiz: W.quiz.map(q => ({ quest
 ok(t.res.isError && t.data.correct_shape.quiz, "an ambiguous answer number is never guessed", t.data);
 t = await tool("upsert_lesson", { lesson: { ...W, title: "English title" } });
 ok(t.res.isError && t.data.errors.some(e => e.includes("You probably mean: ar")), "unknown field: says the right one", t.data);
+// every question explains itself, and long text is laid out
+for (const [name, bad, path] of [["gaps", { gaps: W.gaps.map(g => g.slice(0, 2)) }, "gaps[0][2]"], ["quiz", { quiz: W.quiz.map(q => q.slice(0, 3)) }, "quiz[0][3]"],
+  ["order", { order: W.order.map(({ why, ...o }) => o) }, "order[0].why"], ["translate", { translate: W.translate.map(({ why, ...o }) => o) }, "translate[0].why"], ["thin", { gaps: W.gaps.map(g => [g[0], g[1], "صح"]) }, "gaps[0][2]"]]) {
+  t = await tool("upsert_lesson", { lesson: { ...W, ...bad } });
+  ok(t.res.isError && t.data.errors.some(e => e.startsWith(path + ":")) && t.data.correct_shape, `refused without a real explanation: ${name}`, t.data);
+}
+const wall = "القاعدة دي مهمة جدًا وبنستخدمها كل يوم في الكلام العادي مع الناس. بنحط الفاعل الأول وبعده الفعل المساعد وبعده الفعل الأساسي. لو الفاعل مفرد بنغيّر المساعد عشان يناسبه في الجملة. ولو الجملة سؤال بنقدّم المساعد على الفاعل ونسيب الباقي مكانه زي ما هو من غير تغيير.";
+t = await tool("upsert_grammar_unit", { unit: { ...gu, id: "g-p-wall", rule: wall } });
+ok(t.res.isError && t.data.errors.some(e => /^rule: .*run on/.test(e)), "a wall of sentences is refused with how to lay it out", t.data);
+t = await tool("upsert_grammar_unit", { unit: { ...gu, id: "g-p-laid", rule: wall.split(". ").map(x => `<p>${x}</p>`).join("") } });
+ok(t.data.ok, "the same text laid out is accepted", t.data);
+env.DB._db.prepare("UPDATE content SET data = ? WHERE id = 'cm-p90'").run(JSON.stringify({ ...W, gaps: W.gaps.map(g => g.slice(0, 2)) }));
+t = await tool("move_content", { id: "cm-p90", to_track: "st" });
+ok(t.data.ok && t.data.moved, "an older item without explanations can still be moved", t.data);
+await tool("move_content", { id: "st-p90", to_track: "cm" });
 t = await tool("create_track", { id: "phone-calls", name: "Phone Calls" });
 ok(t.res.isError && t.data.suggested_call.id === "pc", "bad track id: ready call suggested", t.data);
 t = await tool("create_track", { id: "pc", name: "Phone Calls", icon: "headset" });

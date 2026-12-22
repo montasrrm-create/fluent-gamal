@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 /** Run all data files in one shared scope (they declare top-level const) and return TRACKS/LESSONS/GRAMMAR. */
 export function loadBuiltins() {
   const ctx = vm.createContext({});
-  const files = ["tracks.js", ...readdirSync(root + "data").filter(f => f.endsWith(".js") && f !== "tracks.js").sort()];
+  const files = ["tracks.js", ...readdirSync(root + "data").filter(f => f.endsWith(".js") && f !== "tracks.js" && f !== "why.js").sort(), "why.js"];
   const src = files.map(f => readFileSync(root + "data/" + f, "utf8")).join("\n;\n")
     + "\n;globalThis.__out = {TRACKS, LESSONS, GRAMMAR};";
   vm.runInContext(src, ctx, { filename: "data-bundle.js" });

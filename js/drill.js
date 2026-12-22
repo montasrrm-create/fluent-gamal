@@ -161,7 +161,8 @@ function drillRound(host, pool, {n = 12, onEnd, again, head: headEl} = {}){
     const praise = ["صح","تمام كده","برافو","وحش"].concat(TRACK_PRAISE[q.u.t] ? [TRACK_PRAISE[q.u.t]] : []);
     fb.innerHTML = `<div class="dfb-h">${ic(good ? "circle-check" : "circle-x")}<b>${good ? arT(praise[Math.floor(Math.random()*praise.length)]) : "مش دي"}</b></div>
       <button class="en say-line">${ic("volume-2")}<span>${esc(p.pre)}<b class="ans">${esc(optLabel(p.ans))}</b>${esc(p.post)}</span></button>
-      ${p.ar ? `<div class="hint">${arT(p.ar)}</div>` : ""}${p.tip ? `<div class="tip">${ic("lightbulb")}<div>${rich(p.tip)}</div></div>` : ""}
+      ${p.ar ? `<div class="hint">${arT(p.ar)}</div>` : ""}${whyHTML(p.tip)}
+      ${good && p.tip ? "" : `<details class="rule"><summary>${ic("book-open")}<span>راجع القاعدة</span>${ic("chevron-down","chev")}</summary><div>${prose(q.u.rule)}</div></details>`}
       ${good ? "" : `<div class="hint">${ic("repeat-2")} السؤال ده هيرجعلك تاني بعد شوية.</div>`}
       <button class="primary wide" data-next><span>${queue.length ? "كمّل" : "النتيجة"}</span>${ic(queue.length ? "chevron-left" : "flag")}</button>`;
     box.append(fb);

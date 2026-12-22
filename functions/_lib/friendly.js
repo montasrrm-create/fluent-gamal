@@ -18,15 +18,15 @@ export const SHAPES = {
     words: [["give up", "يستسلم", "Don't give up."], ["turn on", "يشغّل"]],
     story: { title: "English title", text: "He wanted to [give up]. Then he [turned on|turn on] the light.\n\nSecond paragraph..." },
     gloss: [["interview", "مقابلة شغل"]], note: { title: "عنوان عربي", html: "<p>شرح بالعربي</p>", ex: ["English example."] },
-    gaps: [["She never ___.", "gives up"]], quiz: [["Question?", ["option 0", "option 1", "option 2"], 1, "ليه الاختيار ده صح"]],
-    order: [{ en: "I will never give up", ar: "عمري ما هستسلم" }], shadow: ["Don't give up."], mission: ["Open English task.", "تلميح بالعربي"],
+    gaps: [["She never ___.", "gives up", "كلمة She مفرد، فالفعل بياخد s: gives up. أما give up فمع I و they."]], quiz: [["Question?", ["option 0", "option 1", "option 2"], 1, "سبب إن الاختيار ده صح من القصة، وليه الاختيار اللي شبهه غلط."]],
+    order: [{ en: "I will never give up", ar: "عمري ما هستسلم", why: "كلمة never بتيجي بين will والفعل." }], shadow: ["Don't give up."], mission: ["Open English task.", "تلميح بالعربي"],
     skill: { name: "اسم المهارة", title: "عنوان عربي", html: "<p>شرح بالعربي</p>", terms: [["term", "معناه"], ["other term", "معناه"]] },
-    translate: [{ ar: "جملة بالعامية", en: "Its English translation." }], drill: "\"g-phr\" or an uploaded \"g-p-...\" unit", new_track: TRACK_SHAPE,
+    translate: [{ ar: "جملة بالعامية", en: "Its English translation.", why: "سبب اختيار الزمن أو ترتيب الكلمات هنا." }], drill: "\"g-phr\" or an uploaded \"g-p-...\" unit", new_track: TRACK_SHAPE,
   },
   grammar: {
     id: "\"g-p-<slug>\", e.g. \"g-p-mixed-cond\"", t: "\"<track id>\", an existing track, or the id in new_track", lvl: "\"A1\" | \"A2\" | \"B1\" | \"B2\"",
-    en: "\"English name of the rule\"", ar: "\"عنوان عربي\"", hook: "\"ليه القاعدة دي مهمة\"", rule: "\"<div class=\\\"formula\\\">have + pp</div><p>شرح بالعربي</p>\"",
-    ex: ["English example."], items: [["She {has lived} here since 2019.", ["lives", "is living", "have lived"], "هي عايشة هنا من 2019.", "since + نقطة بداية"]], new_track: TRACK_SHAPE,
+    en: "\"English name of the rule\"", ar: "\"عنوان عربي\"", hook: "\"ليه القاعدة دي مهمة\"", rule: "\"<div class=\\\"formula\\\">have + pp</div><p><b>إمتى نستخدمه:</b></p><ul><li>نقطة</li><li>نقطة</li></ul><p>⚠️ غلطة شائعة</p>\"",
+    ex: ["English example."], items: [["She {has lived} here since 2019.", ["lives", "is living", "have lived"], "هي عايشة هنا من 2019.", "كلمة since معناها إن الحاجة بدأت ولسه مستمرة، فبنقول has lived. أما lives فمابتجيش مع since."]], new_track: TRACK_SHAPE,
   },
 };
 const REQUIRED = { lesson: ["id", "ar", "lvl", "min", "words", "story", "gaps", "quiz"], grammar: ["id", "t", "lvl", "en", "ar", "hook", "rule", "items"] };
@@ -41,13 +41,13 @@ export const LESSON_SCHEMA = { type: "object", required: REQUIRED.lesson, proper
   intro: str("One Arabic line above the story (optional)."), words: list(`4-14 words: ["english", "arabic", "example (optional)"], ${shape(L.words)}`),
   story: { type: "object", description: `English story, 300-4000 characters, lesson words linked in [brackets]: ${shape(L.story)}` },
   gloss: list(`Other hard words of the story, optional: ${shape(L.gloss)}`), note: { type: "object", description: `Arabic grammar explanation, optional: ${shape(L.note)}` },
-  gaps: list(`3-10, ["sentence with ___", "answer"]: ${shape(L.gaps)}`), quiz: list(`2-8, ["question", [options], index of the right option counting from 0, "why in Arabic"]: ${shape(L.quiz)}`),
-  order: list(`Optional: ${shape(L.order)}`), translate: list(`Optional: ${shape(L.translate)}`), shadow: list(`Optional: ${shape(L.shadow)}`), mission: list(`Optional: ${shape(L.mission)}`),
+  gaps: list(`3-10, ["sentence with ___", "answer", "why it is right, in Arabic (required)"]: ${shape(L.gaps)}`), quiz: list(`2-8, ["question", [options], index of the right option counting from 0, "why it is right, in Arabic (required)"]: ${shape(L.quiz)}`),
+  order: list(`Optional, "why" required in each: ${shape(L.order)}`), translate: list(`Optional, "why" required in each: ${shape(L.translate)}`), shadow: list(`Optional: ${shape(L.shadow)}`), mission: list(`Optional: ${shape(L.mission)}`),
   skill: { type: "object", description: `Optional: ${shape(L.skill)}` }, clips: list("Optional YouTube moments, see get_authoring_guide."), drill: str("Optional grammar unit id: " + L.drill), new_track: newTrackSchema } };
 export const UNIT_SCHEMA = { type: "object", required: REQUIRED.grammar, properties: {
   id: str(G.id), t: str(G.t), lvl: { type: "string", enum: ["A1", "A2", "B1", "B2"] }, en: str("English name of the rule."), ar: str("Arabic title."),
-  hook: str("1-2 Arabic sentences: why it matters."), rule: str("The explanation (Arabic, simple HTML)."), ex: list(`Optional: ${shape(G.ex)}`),
-  items: list(`6-60, ["sentence with {answer}", [3-5 wrong options], "Arabic meaning", "tip (optional)"]: ${shape(G.items)}`), new_track: newTrackSchema } };
+  hook: str("1-2 Arabic sentences: why it matters."), rule: str("The full explanation in Arabic, simple HTML, laid out: one idea per <p>, points in <ul><li>, formula in <div class=\"formula\">. Detailed is fine, filler is not."), ex: list(`Optional: ${shape(G.ex)}`),
+  items: list(`6-60, ["sentence with {answer}", [3-5 wrong options], "Arabic meaning", "why it is right, in Arabic (required)"]: ${shape(G.items)}`), new_track: newTrackSchema } };
 
 // ---------- 1. obvious slips ----------
 const isObj = v => !!v && typeof v === "object" && !Array.isArray(v);
@@ -59,20 +59,20 @@ const RENAME = {
 };
 const pick = (o, keys) => { for (const k of keys) if (o[k] !== undefined) return o[k]; };
 const only = (o, keys) => Object.keys(o).every(k => keys.includes(k));      // never drop a field we do not understand
-const EN = ["en", "english", "word"], AR = ["ar", "arabic", "meaning"], EX = ["ex", "example", "sentence"];
+const EN = ["en", "english", "word"], AR = ["ar", "arabic", "meaning"], EX = ["ex", "example", "sentence"], WHY = ["why", "explanation", "reason", "tip"];
 const ROWS = {
   words: r => only(r, [...EN, ...AR, ...EX]) && [pick(r, EN), pick(r, AR), pick(r, EX)],
   gloss: r => only(r, [...EN, ...AR]) && [pick(r, EN), pick(r, AR)],
-  gaps: r => only(r, ["sentence", "text", "question", "answer"]) && [pick(r, ["sentence", "text", "question"]), r.answer],
+  gaps: r => only(r, ["sentence", "text", "question", "answer", ...WHY]) && [pick(r, ["sentence", "text", "question"]), r.answer, pick(r, WHY)],
   quiz: r => {
-    const idx = ["correctIndex", "correct_index", "answerIndex", "answer_index"], ans = ["answer", "correct"], why = ["why", "explanation"];
+    const idx = ["correctIndex", "correct_index", "answerIndex", "answer_index"], ans = ["answer", "correct"], why = WHY;
     if (!only(r, ["question", "q", "options", "choices", ...idx, ...ans, ...why])) return null;
     const opts = pick(r, ["options", "choices"]);
     let i = pick(r, idx);
     if (i === undefined) { const a = pick(r, ans); i = typeof a === "string" && Array.isArray(opts) ? opts.indexOf(a) : -1; if (i < 0) return null; }   // a bare number may count from 1: do not guess
     return [pick(r, ["question", "q"]), opts, i, pick(r, why)];
   },
-  items: r => only(r, ["sentence", "en", "wrong", "options", "ar", "arabic", "meaning", "tip"]) && [pick(r, ["sentence", "en"]), pick(r, ["wrong", "options"]), pick(r, AR), r.tip],
+  items: r => only(r, ["sentence", "en", "wrong", "options", "ar", "arabic", "meaning", ...WHY]) && [pick(r, ["sentence", "en"]), pick(r, ["wrong", "options"]), pick(r, AR), pick(r, WHY)],
 };
 function fixObject(kind, src, notes) {
   const o = { ...src };
@@ -215,6 +215,8 @@ export const QUICK_START = `## Quick start (the whole job in 4 calls)
 2. New subject only: create_track {"id":"pv","name":"Phrasal Verbs","desc":"...","icon":"puzzle"}. No such tool in your list? Put the same object as "new_track" inside the upload in step 3.
 3. upsert_lesson {"lesson": {...}} (a story lesson) or upsert_grammar_unit {"unit": {...}} (a rule, drill or test). Copy the shape of the real examples at the end of this guide.
 4. The answer has ok:true, status and public_url: tell the owner exactly that and stop.
+Every question (gaps, quiz, order, translate, grammar items) needs its "why": the reason the answer is right, in Arabic. Learners see it after every answer. Write it together with the question, not at the end.
+Long explanations: full detail, no filler, and laid out in <p> and <ul><li>. Never sentence after sentence in one block.
 Lesson with its own drill: upload the grammar unit first, then the lesson with "drill":"g-p-...".
 
 ## What is normal here, and what is not
