@@ -53,11 +53,83 @@ function ic(name, cls = ""){
 }
 /** content HTML from the data files: meaningful markers → icons, every other emoji removed, English runs isolated */
 function rich(html){
-  return bidiHTML(String(html || "")
+  return bidiHTML(bidiLines(String(html || ""))
     .replace(/❌️?/g, ic("circle-x","t-bad")).replace(/✅️?|✔️?/g, ic("circle-check","t-ok"))
     .replace(/⚠️?/g, ic("triangle-alert","t-warn")).replace(/💡/g, ic("lightbulb","t-warn"))
     .replace(EMOJI, "").replace(/ {2,}/g, " ")
     .replace(/[٠-٩]/g, d=>String(d.charCodeAt(0) - 0x660)));   // one numeral system in the UI: Latin digits
+}
+
+/** Arabic explanations are read line by line: a sentence that ends inside a paragraph starts the next one on its own line, whatever
+ *  the author (or an AI) wrote. Only between sentences, never inside bold/English spans or a formula box. */
+function tidy(html){
+  const tk = String(html || "").match(/<[^>]*>|[^<]+/g) || [], INLINE = /^(b|strong|i|em|u|small|span|code|s|bdi)$/, AR = /[\u0600-\u06FF]/;
+  let depth = 0, box = 0, line = "", out = "";                 // line = the visible text of this line so far
+  tk.forEach((t, i)=>{
+    if (t[0] === "<"){
+      const m = /^<(\/?)([a-z0-9]+)/i.exec(t), tag = m ? m[2].toLowerCase() : "";
+      if (tag === "div") box = m[1] ? 0 : /class="formula"/.test(t) ? 1 : box;
+      if (tag === "span" && /class="ln"/.test(t)) line = "";
+      if (INLINE.test(tag)) depth = Math.max(0, depth + (m[1] ? -1 : 1)); else line = "";
+      out += t; return;
+    }
+    if (depth || box){ line += t; out += t; return; }
+    // what is left of this line: a block tag ends it, so nothing is added before </p>, <br>, <li>…
+    const tail = tk.slice(i + 1).join("").split(/<\/?(?:p|br|div|ul|ol|li)\b/i)[0].replace(/<[^>]*>/g, "");
+    let from = 0;
+    for (const m of t.matchAll(/([.؟!]["»”)]?)[ \n]+/g)){
+      const end = m.index + m[0].length, said = (line + t.slice(from, m.index)).trim(), rest = (t.slice(end) + tail).trim();
+      const word = said.split(/\s+/).pop().replace(/^[«("“]+/, "");
+      if (!rest || !AR.test(said) || !AR.test(rest) || /\.$/.test(said)) continue;          // English text and "..." stay as they are
+      if (m[1][0] === "." && word.length < 2) continue;                                     // "د. أحمد"
+      out += t.slice(from, m.index) + m[1] + '<span class="ln"></span>'; from = end; line = "";
+    }
+    // an English example that closes an Arabic line ("...خلصت: We sold 4,000 units.") starts on its own line
+    const ex = /^([^]*[\u0600-\u06FF][^]*?):[ \n]+([^\u0600-\u06FF]+)$/.exec(t.slice(from));
+    if (ex && !AR.test(tail) && (ex[2] + tail).trim().split(/\s+/).length >= 3 && /^[A-Z"“]/.test(ex[2] + tail)){ out += ex[1] + ':<span class="ln"></span>' + ex[2]; line = ex[2]; return; }
+    line += t.slice(from); out += t.slice(from);
+  });
+  return out;
+}
+const prose = html=>rich(tidy(html));
+
+// ===== "why is this the answer": shown after every question, right or wrong =====
+const whyHTML = html=>html ? `<div class="why">${ic("lightbulb")}<div><b class="why-h">ليه؟</b>${prose(html)}</div></div>` : "";
+/** put the explanation at the end of a question card (once) and bring it into view */
+function addWhy(card, html){
+  if (!html || card.querySelector(".why")) return;
+  card.insertAdjacentHTML("beforeend", whyHTML(html));
+  const w = card.querySelector(".why"); setTimeout(()=>w.scrollIntoView({behavior:"smooth", block:"nearest"}), 100);
+}
+/** gap: the author's explanation; older uploads without one get the meaning of the answer from the lesson's own words */
+function gapWhy(L, i){
+  const g = L.gaps[i]; if (g[2]) return g[2];
+  const a = g[1].toLowerCase(), form = [...String(L.story && L.story.text || "").matchAll(/\[([^\]|]+)\|([^\]]+)\]/g)].find(m=>m[1].toLowerCase() === a);
+  const k = form ? form[2].toLowerCase() : a, w = [...(L.words || []), ...(L.gloss || [])].find(x=>x[0].toLowerCase() === k);
+  return w ? `<b>${esc(g[1])}</b>${k !== a ? ` من <b>${esc(w[0])}</b>` : ""} = ${esc(w[1])}، وده المعنى اللي الجملة محتاجاه.` : "";
+}
+/** explanation of a saved mistake: stored with it, or (older mistakes) looked up in the built-in content by its key */
+function whyOf(key, m){
+  if (m.why) return m.why;
+  const [k, id, a, b] = key.split(":");
+  if (k === "G"){ const u = typeof GRAMMAR !== "undefined" && GRAMMAR.find(x=>x.id === id), it = u && u.items[+a]; return it && it[3] || ""; }
+  const L = k === "L" && typeof lessonById === "function" && lessonById(id); if (!L) return "";
+  const o = {o: L.order, t: L.translate}[a];
+  return a === "g" ? (L.gaps && L.gaps[+b] ? gapWhy(L, +b) : "") : a === "q" ? (L.quiz && L.quiz[+b] || [])[3] || "" : o && o[+b] && o[+b].why || "";
+}
+
+/** A formula box holds several lines ("should have + V3 = كان المفروض" / "ever / never → have + V3"). The direction of each line comes from
+ *  what it says, never from the box: a line with Arabic reads right to left (an arrow → points the way the line reads, so it becomes ←),
+ *  a purely English line reads left to right. Lines are separated by <br>; each becomes <span class="fl" dir=…>. */
+function bidiLines(html){
+  return html.replace(/(<div class="formula">)([\s\S]*?)(<\/div>)/g, (all, open, body, close)=>{
+    if (/<div|class="fl"/.test(body)) return all;
+    return open + body.split(/<br\s*\/?>/i).map(line=>{
+      if (!line.replace(/<[^>]*>|&[a-z]+;|\s/g, "")) return line;
+      const rtl = /[\u0600-\u06FF]/.test(line.replace(/<[^>]*>/g, ""));
+      return `<span class="fl" dir="${rtl ? "rtl" : "ltr"}">${rtl ? line.replace(/→/g, "←") : line}</span>`;
+    }).join("") + close;
+  });
 }
 
 // ===== mixed Arabic + English: the "other" script is isolated, one <bdi> per RUN, so bidi never reorders it =====
@@ -77,21 +149,22 @@ const BIDI_ENT_BACK = Object.fromEntries(Object.entries(BIDI_ENT).map(([k, v])=>
 const BIDI_T = "\\uE100-\\uF8FF";                                            // tag markers
 const BIDI_W0 = "A-Za-z0-9$\\u00C0-\\u024F\\uE003";                         // an English word starts with these
 const BIDI_W = BIDI_W0 + "'’%#@_\\-\\uE010-\\uE012" + BIDI_T;                // …and continues with these
-const BIDI_SEP = " \\uE015,.\\/!?:;…()\\[\\]+=*|·•–—→\"“”‘\\-" + BIDI_T;    // between words of the same run
-const BIDI_RUN = new RegExp(`[${BIDI_T}]*["“]?-?[${BIDI_W0}][${BIDI_W}]*(?:[${BIDI_SEP}]+[${BIDI_W0}][${BIDI_W}]*)*((?: ?…|[.!?…]+)["”]?(?![A-Za-z0-9])|["”](?![A-Za-z0-9]))?`, "g");
+const BIDI_SEP = " \\uE015,.\\/!?:;…()\\[\\]+=*|·•–—→÷×−<>\"“”‘\\-" + BIDI_T;    // between words of the same run
 const BIDI_AR = "\\u0621-\\u064A\\u066E-\\u06D3\\u06FA-\\u06FF";             // Arabic letters
+const BIDI_RUN = new RegExp(`[${BIDI_T}]*["“]?-?[${BIDI_W0}][${BIDI_W}]*(?:[${BIDI_SEP}]+(?:[${BIDI_W0}][${BIDI_W}]*|\\[[${BIDI_AR} ]{1,40}\\]))*((?: ?…[.!?]*|[.!?…:;,]+)["”]?(?![A-Za-z0-9])|["”](?![A-Za-z0-9]))?`, "g");
 const BIDI_AW = BIDI_AR + "\\u0640\\u064B-\\u065F\\u0670\\u0660-\\u06690-9" + BIDI_T;
 const BIDI_ASEP = " \\uE015،؛؟«»,.:!()\\-–—/" + BIDI_T;
 const BIDI_ARUN = new RegExp(`[${BIDI_T}]*«?[${BIDI_AR}][${BIDI_AW}]*(?:[${BIDI_ASEP}0-9]*[${BIDI_ASEP}][${BIDI_ASEP}0-9]*[${BIDI_AR}][${BIDI_AW}]*)*([؟!.…»]+)?`, "g");
 const BIDI_HAS_AR = /[\u0600-\u06FF]/;
+const BIDI_NEEDS_RTL = /[A-Za-z]|\d[.!?:;,](?![\d.])|\d%?\s*[÷×=+<>*−–\/:-]\s*\d/;                  // text that needs isolating in an RTL box: English, or a number that ends a clause ("50.")
 const bidiIsTag = c=>c >= "\uE100" && c <= "\uF8FF";
 
 /** cut out <bdi>/<code>/<kbd>/<svg> elements (nesting-aware) so they are never wrapped twice */
 function bidiAtoms(html, atoms){
   let out = "", i = 0;
-  const open = /<(bdi|code|kbd|svg)\b[^>]*>/gi;
+  const open = /<(bdi|code|kbd|svg)\b[^>]*>|<(span) class="en" dir="ltr">/gi;
   for (let m; (m = open.exec(html)); ){
-    const name = m[1].toLowerCase(), re = new RegExp(`<(/?)${name}\\b[^>]*>`, "gi");
+    const name = (m[1] || m[2]).toLowerCase(), re = new RegExp(`<(/?)${name}\\b[^>]*>`, "gi");
     re.lastIndex = m.index; let depth = 0, end = -1;
     for (let t; (t = re.exec(html)); ){ depth += t[1] ? -1 : 1; if (!depth){ end = re.lastIndex; break; } }
     if (end < 0) break;                                    // unclosed: leave the rest as it is
@@ -103,8 +176,11 @@ function bidiAtoms(html, atoms){
 /** dir: the direction of the box the HTML is shown in ("rtl" default: isolate English; "ltr": isolate Arabic) */
 function bidiHTML(html, dir = "rtl"){
   html = String(html ?? "");
+  // an English box (<span class="en">) that holds Arabic is a left-to-right region of its own: its Arabic is isolated there, and the
+  // whole box is left alone by the surrounding right-to-left pass ("bars (سطور) / bars (سجن)" stays in order)
+  if (dir !== "ltr") html = html.replace(/<span class="en">((?:(?!<\/span>)[\s\S])*[\u0600-\u06FF](?:(?!<\/span>)[\s\S])*)<\/span>/g, (all, inner)=>`<span class="en" dir="ltr">${bidiHTML(inner, "ltr")}</span>`);
   const text = html.replace(/<[^>]*>/g, ""), ltr = dir === "ltr";
-  if (ltr ? !BIDI_HAS_AR.test(text) : !/[A-Za-z]/.test(text)) return html;
+  if (ltr ? !BIDI_HAS_AR.test(text) : !BIDI_NEEDS_RTL.test(text)) return html;
   const atoms = [], T = [], stack = [];
   let s = bidiAtoms(html, atoms).replace(/&quot;/g, '"').replace(/&#39;/g, "'")
     .replace(/&(?:amp|lt|gt|nbsp);/g, m=>BIDI_ENT[m])
@@ -118,8 +194,9 @@ function bidiHTML(html, dir = "rtl"){
       return String.fromCharCode(0xE100 + k);
     });
   // only the other script (an English-only text in an RTL box, or Arabic-only in an LTR box): one isolate per block
-  const mixed = ltr ? /[A-Za-z]/.test(s.replace(/\uE003/g, "")) : BIDI_HAS_AR.test(s);
-  const has = ltr ? x=>BIDI_HAS_AR.test(x) : x=>/[A-Za-z]/.test(x) || (x.match(/\uE003/g) || []).length > 1;
+  // (an English <bdi> already in the text counts as English: Arabic next to it is isolated on its own, never together with it)
+  const mixed = ltr ? /[A-Za-z]/.test(s.replace(/\uE003/g, "")) || (/\uE003/.test(s) && atoms.some(a=>/[A-Za-z]/.test(a.replace(/<[^>]*>/g, "")))) : BIDI_HAS_AR.test(s);
+  const has = ltr ? x=>BIDI_HAS_AR.test(x) : x=>BIDI_NEEDS_RTL.test(x) || (x.match(/\uE003/g) || []).length > 1;
   s = s.split(/(<[^>]*>)/).map(part=>part[0] === "<" || !has(part) ? part : !mixed ? bdiRun(part, T) : ltr ? bidiArRuns(part, T) : bidiRuns(part, T)).join("");
   let ai = 0;
   return s.replace(/[\uE003\uE010-\uE015\uE100-\uF8FF]/g, c=>c === "\uE003" ? atoms[ai++] : BIDI_ENT_BACK[c] || T[c.charCodeAt(0) - 0xE100].html);
@@ -137,7 +214,8 @@ function bidiBracketCut(m, again, startRe, endRe){
 function bidiRuns(text, T){
   return text.replace(BIDI_RUN, (m, tail)=>{
     const core = m.replace(/[\uE100-\uF8FF]/g, "");
-    if (!/[A-Za-z]/.test(core) && (core.match(/\uE003/g) || []).length < 2) return m;   // numbers only, or one atom (already isolated)
+    if (!/[A-Za-z]/.test(core) && (core.match(/\uE003/g) || []).length < 2)               // numbers only, or one atom (already isolated)
+      return /[÷×=+<>*−–\/:]|\d-\d/.test(core) || (tail && /\d/.test(core)) ? bdiRun(m, T) : m;  // …but "150 ÷ 3 = 50", "4–6", "2026-11-03", "50." are expressions: one isolate
     return bidiBracketCut(m, x=>bidiRuns(x, T), /[A-Za-z0-9$"\uE003]/, /[A-Za-z0-9$'’%\uE003\uE010-\uE012.!?…"]/) ?? enRun(m, tail, T);
   });
 }
@@ -147,8 +225,7 @@ function bidiArRuns(text, T){
     return bidiBracketCut(m, x=>bidiArRuns(x, T), new RegExp(`[${BIDI_AR}«]`), new RegExp(`[${BIDI_AR}\\u064B-\\u065F؟!.»]`)) ?? bdiRun(m, T);
   });
 }
-/** an English sentence (capital + 3 words, or a quotation) keeps its own full stop / "…" (otherwise RTL shows ".The new guy…");
- *  a single word or a short phrase leaves the punctuation to the Arabic sentence around it */
+/** an English run keeps the punctuation that ends it (. : ! ? …) inside its isolate */
 function enRun(m, tail, T){
   const cnt = re=>(m.match(re) || []).length;
   if (cnt(/"/g) % 2 || cnt(/“/g) !== cnt(/”/g)){               // a quote that opened/closes outside the run stays outside
@@ -156,10 +233,9 @@ function enRun(m, tail, T){
     if (/["”]$/.test(m)) return enRun(m.slice(0, -1), tail && tail.slice(0, -1), T) + m.slice(-1);
   }
   if (!tail) return bdiRun(m, T);
-  const core = m.slice(0, -tail.length);
-  const plain = core.replace(/[\uE100-\uF8FF]/g, "").trim();
-  const sentence = /^[A-Z]/.test(plain) && plain.split(/\s+/).filter(w=>/[A-Za-z]/.test(w)).length >= 3;
-  return (sentence || tail.trim() === "…" || /^["“]/.test(m)) ? bdiRun(m, T) : bdiRun(core, T) + tail;
+  // the punctuation that ends an English word stays WITH the word (inside its isolate): outside it, an RTL line would put the dot
+  // or colon on the left of the word (".punch", ":Pitch"). Arabic punctuation (، ؛ ؟) is never part of the run, it stays with the Arabic.
+  return bdiRun(m, T);
 }
 /** wrap one run in <bdi>, keeping the HTML well nested */
 function bdiRun(m, T){
@@ -190,11 +266,12 @@ function bdiRun(m, T){
 // reference held by other code can be lost.
 const BIDI_LEAF_TAGS = new Set(["B","STRONG","I","EM","U","SMALL","SPAN","MARK","SUP","SUB","BDI","BR","CODE","KBD","ABBR","Q","S"]);
 const BIDI_SKIP = "script,style,textarea,input,select,option,pre,svg,code,[contenteditable],[data-nobidi]";
+const PROSE = "p,li,dd,.hint,.muted,.ainote,.desc,.why div,.tip div,.note,.skill,.clip-text,.rule div";   // running text: one sentence per line (tidy)
 function bidiPlainKids(el){
   for (const c of el.children){
     if (!BIDI_LEAF_TAGS.has(c.tagName)) return false;
     if (c.tagName === "BDI") continue;
-    for (const a of c.attributes) if (!(a.name === "class" && a.value === "en" || a.name === "dir" || a.name === "lang")) return false;
+    for (const a of c.attributes) if (!(a.name === "class" && /^(en|ln)$/.test(a.value) || a.name === "dir" || a.name === "lang")) return false;
     if (c.children.length && !bidiPlainKids(c)) return false;
   }
   return true;
@@ -206,11 +283,16 @@ function bidiFixEl(el){
   if (el.closest(BIDI_SKIP)) return;
   // an "English" box whose text actually starts in Arabic (e.g. a quiz prompt «"جملة عربي" =») reads right-to-left:
   // left-aligned LTR scrambled its quotes and "=". Decided by the first strong letter, so it follows the content.
-  if (el.classList.contains("en")){ const m = t.match(/[A-Za-z\u0600-\u06FF]/); el.classList.toggle("ar-led", !!m && !/[A-Za-z]/.test(m[0])); }
+  // …or that is mostly Arabic ("night / light / bite — كلهم بيتنطقوا «-ايت»"): a block follows its dominant script, never a class name.
+  if (el.classList.contains("en")){
+    const m = t.match(/[A-Za-z\u0600-\u06FF]/), nAr = (t.match(/[\u0621-\u064A]/g) || []).length, nEn = (t.match(/[A-Za-z]/g) || []).length;
+    const block = getComputedStyle(el).display !== "inline";
+    el.classList.toggle("ar-led", !!m && (!/[A-Za-z]/.test(m[0]) || (block && nAr >= 4 && nAr / (nAr + nEn) >= 0.3)));
+  }
   if (!bidiPlainKids(el)) return;
   const dir = getComputedStyle(el).direction;
   if (dir !== "rtl" && dir !== "ltr") return;                  // detached / not rendered
-  const h = el.innerHTML, n = bidiHTML(h, dir);
+  const h = el.innerHTML, n = bidiHTML(dir === "rtl" && t.length > 60 && el.matches(PROSE) ? tidy(h) : h, dir);
   if (n !== h) el.innerHTML = n;
 }
 function bidiScan(root){
@@ -239,7 +321,7 @@ const TRACK_IC = {hp:"wand-sparkles", st:"briefcase-business", br:"mic-vocal", p
 // explicit tracks (+18 language): opt-in only, never part of the default interests
 const isExplicit = t=>!!(t && t.explicit);
 const adultBadge = t=>isExplicit(t) ? `<span class="lvbadge adult-badge">+18</span>` : "";
-const trackIcon = (t, big)=>`<span class="tile-ic${big?" lg":""}" style="--tc:${t.color}">${ic(TRACK_IC[t.id] || "book-open")}</span>`;
+const trackIcon = (t, big)=>`<span class="tile-ic${big?" lg":""}" style="--tc:${t.color}">${ic(TRACK_IC[t.id] || (typeof ICONS !== "undefined" && ICONS[t.icon] ? t.icon : "book-open"))}</span>`;
 const starsHTML = n=>`<span class="stars" aria-label="${n} من 3 نجوم">${[0,1,2].map(i=>ic("star", i<n ? "fill" : "")).join("")}</span>`;
 
 function localDate(d = new Date()){

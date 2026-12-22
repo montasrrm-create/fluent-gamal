@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261211c">
+<link rel="stylesheet" href="css/style.css?v=20261222a">
 </head>
 <body>
 <main id="main" class="home">
@@ -34,23 +34,24 @@
     <aside class="home-side" id="side" aria-label="يومك"></aside>
   </div>
 </main>
-<script src="data/tracks.js?v=20261211c"></script>
-<script src="data/hp.js?v=20261211c"></script>
-<script src="data/st.js?v=20261211c"></script>
-<script src="data/br.js?v=20261211c"></script>
-<script src="data/ps.js?v=20261211c"></script>
-<script src="data/ai.js?v=20261211c"></script>
-<script src="data/cm.js?v=20261211c"></script>
-<script src="data/s2.js?v=20261211c"></script>
-<script src="data/grammar.js?v=20261211c"></script>
-<script src="js/errlog.js?v=20261211c"></script>
-<script src="js/icons.js?v=20261211c"></script>
-<script src="js/common.js?v=20261211c"></script>
-<script src="js/content.js?v=20261211c"></script>
-<script src="js/path.js?v=20261211c"></script>
-<script type="module" src="js/cloud.js?v=20261211c"></script>
-<script src="js/drill.js?v=20261211c"></script>
-<script src="js/practice.js?v=20261211c"></script>
+<script src="data/tracks.js?v=20261222a"></script>
+<script src="data/hp.js?v=20261222a"></script>
+<script src="data/st.js?v=20261222a"></script>
+<script src="data/br.js?v=20261222a"></script>
+<script src="data/ps.js?v=20261222a"></script>
+<script src="data/ai.js?v=20261222a"></script>
+<script src="data/cm.js?v=20261222a"></script>
+<script src="data/s2.js?v=20261222a"></script>
+<script src="data/grammar.js?v=20261222a"></script>
+<script src="data/why.js?v=20261222a"></script>
+<script src="js/errlog.js?v=20261222a"></script>
+<script src="js/icons.js?v=20261222a"></script>
+<script src="js/common.js?v=20261222a"></script>
+<script src="js/content.js?v=20261222a"></script>
+<script src="js/path.js?v=20261222a"></script>
+<script type="module" src="js/cloud.js?v=20261222a"></script>
+<script src="js/drill.js?v=20261222a"></script>
+<script src="js/practice.js?v=20261222a"></script>
 <script>
 // first visit → onboarding (welcome, interests, placement). Returning learners skip it (js/path.js infers their profile).
 if (needsOnboarding()) location.replace("start.html");
@@ -85,7 +86,7 @@ function draw(){
     c.innerHTML = `<div class="eyebrow">${lesson ? trackIcon(t) : `<span class="tile-ic">${ic("dumbbell")}</span>`}<span>${lesson ? "درس" : "تمرين قواعد"}</span>
         <span class="dot">·</span><span>${lesson ? arT(t.name) : `${nx.min} دقايق`}</span><span class="lvbadge">${nx.level}</span></div>
       <h2>${arT(nx.title)}</h2>
-      <p class="hint" id="nextDesc">${nx.resume ? `${ic("rotate-ccw")} هتكمّل من نفس المكان اللي وقفت فيه` : lesson ? `${nx.min} دقايق: قصة، وكلمات، وتمارين` : "شرح في دقيقة، وبعدين أسئلة سريعة"}</p>
+      <p class="hint" id="nextDesc">${nx.resume ? `${ic("rotate-ccw")} هتكمّل من نفس المكان اللي وقفت فيه` : lesson ? `${nx.min} دقايق: قصة، وكلمات، وتمارين` : "شرح القاعدة، وبعدين أسئلة سريعة"}</p>
       <span class="primary fake-btn big"><span>${nx.resume || any ? "كمّل" : "ابدأ"}</span>${ic("chevron-left")}</span>
       <span class="nc-art" aria-hidden="true" style="--tc:${lesson ? t.color : "var(--primary)"}">${ic(lesson ? (TRACK_IC[t.id] || "book-open") : "dumbbell")}</span>
       ${lp.total ? `<div class="lv-prog"><span class="hint">مستوى <bdi>${lp.lv}</bdi>: <bdi>${lp.done}</bdi> من <bdi>${lp.total}</bdi></span><span class="bar"><span style="width:${lp.done/lp.total*100}%"></span></span></div>` : ""}`;

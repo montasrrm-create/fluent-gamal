@@ -41,9 +41,14 @@ const CONTENT = (()=>{
     return true;
   }
   const emit = ()=>document.dispatchEvent(new Event("content-change"));
+  /** tracks the owner created on the server (create_track) join the built-in TRACKS (data/tracks.js); built-in ids always win */
+  function addTracks(list){
+    list.forEach(t=>{ if (t && t.id && t.name && !TRACKS.some(x=>x.id === t.id))
+      TRACKS.push({id: t.id, name: t.name, desc: t.desc || "", color: t.color || "#9FA8FF", icon: t.icon || "", emoji: ""}); });
+  }
   /** catalog + plan; fires "content-change" when something to draw changed */
   async function load(){
-    try{ const r = await fetch("/api/content/catalog"); st.items = r.ok ? ((await r.json()).items || []) : []; }catch(e){ st.items = []; }
+    try{ const r = await fetch("/api/content/catalog"), j = r.ok ? await r.json() : {}; st.items = j.items || []; addTracks(j.tracks || []); }catch(e){ st.items = []; }
     st.loaded = true; emit();
     await cloudReady(); if (await refreshPlan()) emit();
   }

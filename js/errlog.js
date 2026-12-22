@@ -85,13 +85,16 @@
     const W = document.documentElement.clientWidth;
     for (const el of document.body.querySelectorAll("main *, .sheet *, .signin *")){
       const r = el.getBoundingClientRect();
-      if (!r.width || (r.right <= W + 2 && r.left >= -2)) continue;
+      if (!r.width) continue;
+      const pastEdge = r.right > W + 2 || r.left < -2;
+      const spills = el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2 && !/auto|scroll|hidden|clip/.test(getComputedStyle(el).overflowX);
+      if (!pastEdge && !spills) continue;                            // text can spill out of a box that itself stays on screen
       let p = el.parentElement, clipped = false;                  // inside a box that scrolls or clips on purpose: fine
       while (p && p !== document.body){ if (/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX)) { clipped = true; break; } p = p.parentElement; }
       if (clipped) continue;
       ovDone = true;
       const path = [desc(el), el.parentElement ? desc(el.parentElement) : ""].filter(Boolean).reverse().join(" > ");
-      logErr("layout_overflow", path + " [" + Math.round(r.left) + "," + Math.round(r.right) + " of " + W + "]", {stack: (el.textContent || "").trim().slice(0, 120)});
+      logErr("layout_overflow", path + (pastEdge ? " [" + Math.round(r.left) + "," + Math.round(r.right) + " of " + W + "]" : " [content " + el.scrollWidth + " in " + el.clientWidth + "]"), {stack: (el.textContent || "").trim().slice(0, 120)});
       return;
     }
   }

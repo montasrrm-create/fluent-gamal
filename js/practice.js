@@ -11,7 +11,7 @@ const PRAC_TYPES = [
   {k:"order", ic:"list-ordered", name:"رتّب الجملة", hint:"رتّب الكلمات عشان تكوّن الجملة", unit:["جملة","جمل"]},
   {k:"translate", ic:"languages", name:"ترجم", hint:"من العربي للإنجليزي، كتابة أو بالمايك", unit:["جملة","جمل"]},
   {k:"shadow", ic:"mic-vocal", name:"قول ورايا", hint:"اسمع الجملة وقولها بصوتك", unit:["جملة","جمل"]},
-  {k:"grammar", ic:"dumbbell", name:"القواعد", hint:"شرح في دقيقة، وبعدين أسئلة سريعة", unit:["قاعدة","قواعد"], href:"grammar.html"},
+  {k:"grammar", ic:"dumbbell", name:"القواعد", hint:"شرح القاعدة، وبعدين أسئلة سريعة", unit:["قاعدة","قواعد"], href:"grammar.html"},
 ];
 const PRAC_N = 8;                       // items in one round (a story round = 1 story + its questions)
 const PRAC_CACHE = "fv-prac-n";         // per uploaded lesson: how many items of each type (home counts, no body fetch)
@@ -194,6 +194,7 @@ function practiceHomeHTML(){
   function settle(good){
     if (!cur || cur.settled) return;
     cur.settled = true; if (good) right++;
+    const card = document.querySelector("#main .card.fade-in"); if (cur.why && card) addWhy(card, cur.why);   // every question ends with its explanation
     setBtn();
   }
   function leave(){
@@ -287,7 +288,7 @@ function practiceHomeHTML(){
     c.querySelector("[data-say]").onclick = ()=>speak(w[0], .85);
     const showRight = ()=>{ c.querySelectorAll(".opt").forEach(x=>{ if (opts[+x.dataset.k] === w[1]) x.classList.add("right"); x.disabled = true; });
       if (w[2]){ const fw = c.querySelector(".fbw"); fw.innerHTML = `<button class="say-line" data-say="${esc(w[2])}">${ic("volume-2")}<span class="en">${esc(w[2])}</span></button>`; wireSay(fw); } };
-    cur.skip = ()=>mistake(key, {...payload, skip:1});
+    cur.why = cur.why || payload.why; cur.skip = ()=>mistake(key, {...payload, skip:1});
     c.querySelectorAll(".opt").forEach(o=>o.onclick = ()=>{
       if (cur.settled) return;
       const good = opts[+o.dataset.k] === w[1];
@@ -305,11 +306,12 @@ function practiceHomeHTML(){
     const g = L.gaps[i], opts = [...new Set(L.gaps.map(x=>x[1]))];
     if (opts.length < 2) lessons().flatMap(x=>(x.gaps || []).map(y=>y[1])).forEach(o=>{ if (opts.length < 4 && !opts.includes(o)) opts.push(o); });
     const full = g[0].replace("___", g[1]), key = `L:${L.id}:g:${i}`;
-    const gapMistake = skip=>mistake(key, {t:"mcq", ar:"كمّل الجملة", q:g[0], opts:shuffle([g[1], ...shuffle(opts.filter(o=>o !== g[1])).slice(0,3)]), a:g[1], say:full, src:L.ar, ...(skip ? {skip:1} : {})});
+    const gapMistake = skip=>mistake(key, {t:"mcq", ar:"كمّل الجملة", q:g[0], opts:shuffle([g[1], ...shuffle(opts.filter(o=>o !== g[1])).slice(0,3)]), a:g[1], say:full, why:gapWhy(L, i), src:L.ar, ...(skip ? {skip:1} : {})});
     box.innerHTML = `<div class="card fade-in">${qhead(L)}<div class="en q strong">${esc(g[0]).replace("___", '<span class="gap">?</span>')}</div>
       <div class="bank">${shuffle(opts).map(o=>`<button class="chip">${esc(o)}</button>`).join("")}</div><div class="fb"></div>${helpRow(false)}</div>`;
     const c = box.firstElementChild, fb = c.querySelector(".fb");
     let tries = 0;
+    cur.why = gapWhy(L, i);
     cur.skip = ()=>gapMistake(1);
     const fill = ()=>{ c.querySelector(".gap").textContent = g[1]; c.querySelector(".bank").style.display = "none"; c.querySelector(".help-row")?.remove(); };
     wireHelp(c, {reveal: ()=>{ if (cur.settled) return; gapMistake(1); fill();
@@ -328,30 +330,29 @@ function practiceHomeHTML(){
       <div class="en q strong">${esc(q[0])}</div><div class="opts">${q[1].map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div>
       <div class="fb"></div>${helpRow(false)}</div>`;
     const c = box.firstElementChild, fb = c.querySelector(".fb");
-    const why = ()=>{ if (!q[3]) return; const w = document.createElement("div"); w.className = "why"; w.innerHTML = ic("lightbulb") + `<div>${rich(q[3])}</div>`; c.append(w);
-      setTimeout(()=>w.scrollIntoView({behavior:"smooth", block:"nearest"}), 100); };
+    cur.why = q[3];
     const lock = ()=>{ c.querySelectorAll(".opt").forEach(x=>x.disabled = true); c.querySelector(`.opt[data-k="${q[2]}"]`).classList.add("right"); c.querySelector(".help-row")?.remove(); };
-    cur.skip = ()=>mistake(key, {...payload, skip:1});
+    cur.why = cur.why || payload.why; cur.skip = ()=>mistake(key, {...payload, skip:1});
     c.querySelectorAll(".opt").forEach(o=>o.onclick = ()=>{
       if (cur.settled) return; const k = +o.dataset.k, good = k === q[2];
       lock();
       if (good){ fb.className = "fb ok"; fb.innerHTML = fbOk("صح"); xp(5); }
       else { mistake(key, payload); o.classList.add("wrongpick"); fb.className = "fb bad"; fb.innerHTML = fbBad("الإجابة الصح متعلّم عليها بالأخضر"); sfx("bad"); }
-      why(); settle(good);
+      settle(good);
     });
     wireHelp(c, {reveal: ()=>{ if (cur.settled) return; mistake(key, {...payload, skip:1}); lock();
-      fb.className = "fb"; fb.innerHTML = `${ic("eye")}<span>دي الإجابة. هترجعلك في المراجعة.</span>`; why(); settle(false); }});
+      fb.className = "fb"; fb.innerHTML = `${ic("eye")}<span>دي الإجابة. هترجعلك في المراجعة.</span>`; settle(false); }});
   }
 
   // ---- order: tap the English words in order (checks itself when the last word is placed) ----
   function orderCard(box, L, i){
-    const [sent, ar] = orderPair(L.order[i]), words = sent.split(" "), key = `L:${L.id}:o:${i}`, payload = {t:"order", en:sent, ar:ar||"", src:L.ar};
+    const [sent, ar] = orderPair(L.order[i]), words = sent.split(" "), key = `L:${L.id}:o:${i}`, payload = {t:"order", en:sent, ar:ar||"", why:L.order[i].why||"", src:L.ar};
     box.innerHTML = `<div class="card has-reset fade-in">${qhead(L)}${ar ? `<div class="q ar-q" style="padding-inline-end:48px">${arT(ar)}</div>` : `<div class="hint">رتّب الكلمات دي</div>`}
       <button class="icon-btn sm reset-ic" data-a="reset" aria-label="من الأول" title="من الأول">${ic("rotate-ccw")}</button>
       <div class="built"></div><div class="bank"></div><div class="fb"></div>${helpRow()}</div>`;
     const c = box.firstElementChild, built = c.querySelector(".built"), bank = c.querySelector(".bank"), fb = c.querySelector(".fb");
     let tries = 0;
-    cur.skip = ()=>mistake(key, {...payload, skip:1});
+    cur.why = cur.why || payload.why; cur.skip = ()=>mistake(key, {...payload, skip:1});
     const close = ()=>{ bank.style.display = "none"; c.querySelector(".reset-ic")?.remove(); c.querySelector(".help-row")?.remove(); };
     wireHelp(c, {hint: ()=>initials(sent), reveal: ()=>{ if (cur.settled) return; mistake(key, {...payload, skip:1});
       built.innerHTML = words.map(w=>`<button class="chip">${esc(w)}</button>`).join(""); close();
@@ -374,7 +375,7 @@ function practiceHomeHTML(){
 
   // ---- translate: Arabic → English, typed or said, checked by /api/check (any correct wording counts) ----
   function translateCard(box, L, i){
-    const t = L.translate[i], key = `L:${L.id}:t:${i}`, payload = {t:"order", en:t.en, ar:t.ar, src:L.ar};
+    const t = L.translate[i], key = `L:${L.id}:t:${i}`, payload = {t:"order", en:t.en, ar:t.ar, why:t.why||"", src:L.ar};
     box.innerHTML = `<div class="card fade-in">${qhead(L)}<div class="q ar-q">${arT(t.ar)}</div>
       <textarea class="en short" rows="2" dir="ltr" placeholder="اكتب الترجمة هنا…" aria-label="ترجمتك" autocapitalize="sentences" spellcheck="false"></textarea>
       <div class="act-row"><button class="secondary" data-check>${ic(AI_ON ? "wand-sparkles" : "languages")}<span>${AI_ON ? "صحّح" : "قارن بالأصلية"}</span></button><button class="mini-btn mic" aria-label="اتكلم">${ic("mic")}</button></div>
@@ -382,7 +383,7 @@ function practiceHomeHTML(){
     const c = box.firstElementChild, ta = c.querySelector("textarea"), btn = c.querySelector("[data-check]"), out = c.querySelector(".aifb");
     micButton({btn:c.querySelector(".mic"), note:c.querySelector("[data-n]"), target:ta});
     let tries = 0, scored = false;
-    cur.skip = ()=>mistake(key, {...payload, skip:1});
+    cur.why = cur.why || payload.why; cur.skip = ()=>mistake(key, {...payload, skip:1});
     wireHelp(c, {hint: ()=>initials(t.en), reveal: ()=>{
       stopMic(); if (scored) return; scored = true; mistake(key, {...payload, skip:1});
       out.innerHTML = revealBox(t.en); wireSay(out); speak(t.en, .9);

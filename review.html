@@ -15,15 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261211c">
+<link rel="stylesheet" href="css/style.css?v=20261222a">
 </head>
 <body>
 <main id="main"></main>
-<script src="data/tracks.js?v=20261211c"></script>
-<script src="js/errlog.js?v=20261211c"></script>
-<script src="js/icons.js?v=20261211c"></script>
-<script src="js/common.js?v=20261211c"></script>
-<script type="module" src="js/cloud.js?v=20261211c"></script>
+<script src="data/tracks.js?v=20261222a"></script>
+<script src="js/errlog.js?v=20261222a"></script>
+<script src="js/icons.js?v=20261222a"></script>
+<script src="js/common.js?v=20261222a"></script>
+<script type="module" src="js/cloud.js?v=20261222a"></script>
 <script>
 // Hub (browse mode, tab bar): words due (SRS) + "غلطاتك". A session switches to focus mode: ✕ + progress on top, the action at the bottom.
 const main = document.getElementById("main");
@@ -135,7 +135,7 @@ function mistakes(later){
       const fb = reveal(box.querySelector(".fbw"), `<div class="dfb ${good ? "ok" : "bad"}"><div class="dfb-h">${ic(good ? "circle-check" : "circle-x")}<b>${good ? (left ? "صح، مرة كمان وتتقفل" : "صح، كده اتقفلت") : idk ? "دي الإجابة الصح، متعلّم عليها" : "مش دي. الصح متعلّم عليه"}</b></div>
         ${good ? "" : `<div class="hint">مش هننساها: ${again.has(key) && queue.some(([k])=>k === key) ? "هتيجيلك تاني في آخر المراجعة دي، و" : ""}هتفضل في ${box0} لحد ما تجاوبها صح مرتين.</div>`}
         ${m.t === "order" || m.t === "say" || m.say ? `<button class="en say-line">${ic("volume-2")}<span>${esc(m.en || m.say)}</span></button>` : ""}
-        ${m.why ? `<div class="tip">${ic("lightbulb")}<div>${rich(m.why)}</div></div>` : ""}</div>`);
+        ${whyHTML(whyOf(key, m))}</div>`);
       const sl = fb.querySelector(".say-line"); if (sl) sl.onclick = ()=>speak(m.en || m.say);
       if (m.t === "order" || m.say) speak(m.en || m.say);
       const nx = document.getElementById("nx"); nx.disabled = false; nx.innerHTML = `<span>كمّل</span>${ic("chevron-left")}`; nx.onclick = next;

@@ -1,10 +1,11 @@
 // /api/content/* — AI-authored content for the client.
-//   GET /api/content/catalog   published items, metadata only (public, short cache)
+//   GET /api/content/catalog   published items (metadata only) + created tracks that have one (public, short cache)
 //   GET /api/content/me        {plan, ends_at} of the signed-in user (Bearer Firebase token)
 //   GET /api/me/subscription   {plan, ends_at, email, history[]} for the profile page (see subscriptionRoute)
 //   GET /api/content/item/:id  full data if published AND (tier free OR caller is Pro); admin key (x-admin-key) also sees drafts
 // Pro bodies never leave the server for free users or guests.
-import { contentDb, subsDb } from "./db.js";
+import { normalizeContent, normalizeText } from "./bidi-text.js";
+import { contentDb, subsDb, trackDb } from "./db.js";
 
 export const json = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra } });
@@ -61,8 +62,10 @@ export async function contentRoute(sub, request, env, verify) {
   const userOf = async () => { if (!bearer) return null; try { return await verify(bearer); } catch { return null; } };
 
   if (sub === "catalog") {
-    const items = await C.catalog();
-    return json({ items }, 200, { "cache-control": "public, max-age=60" });
+    const items = (await C.catalog()).map(i => ({ ...i, title: normalizeText(i.title).text }));
+    // tracks the owner created (create_track) that already have a published item; built-in tracks live in the client (data/tracks.js)
+    const tracks = (await trackDb(env).listPublic()).map(t => ({ id: t.id, name: t.name, desc: t.desc, icon: t.icon, color: t.color, sort: t.sort }));
+    return json({ items, tracks }, 200, { "cache-control": "public, max-age=60" });
   }
   if (sub === "me") {
     const u = await userOf();
@@ -75,7 +78,7 @@ export async function contentRoute(sub, request, env, verify) {
     const row = await C.get(m[1]);
     const admin = request.headers.get("x-admin-key") ? await checkAdminKey(env, request.headers.get("x-admin-key")) : false;
     if (!row || (row.status !== "published" && !admin)) return json({ error: "not_found", reason: "No published item with this id." }, 404);
-    const out = { id: row.id, kind: row.kind, tier: row.tier, status: row.status, data: JSON.parse(row.data) };
+    const out = { id: row.id, kind: row.kind, tier: row.tier, status: row.status, data: normalizeContent(JSON.parse(row.data)).data };
     if (admin) return json(out);
     if (row.tier === "free") return json(out, 200, { "cache-control": "public, max-age=60" });
     const u = await userOf();

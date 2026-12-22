@@ -15,26 +15,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261211c">
+<link rel="stylesheet" href="css/style.css?v=20261222a">
 </head>
 <body>
 <main id="main"></main>
-<script src="data/tracks.js?v=20261211c"></script>
-<script src="data/hp.js?v=20261211c"></script>
-<script src="data/st.js?v=20261211c"></script>
-<script src="data/br.js?v=20261211c"></script>
-<script src="data/ps.js?v=20261211c"></script>
-<script src="data/ai.js?v=20261211c"></script>
-<script src="data/cm.js?v=20261211c"></script>
-<script src="data/s2.js?v=20261211c"></script>
-<script src="data/grammar.js?v=20261211c"></script>
-<script src="js/errlog.js?v=20261211c"></script>
-<script src="js/icons.js?v=20261211c"></script>
-<script src="js/common.js?v=20261211c"></script>
-<script src="js/content.js?v=20261211c"></script>
-<script src="js/path.js?v=20261211c"></script>
-<script type="module" src="js/cloud.js?v=20261211c"></script>
-<script src="js/drill.js?v=20261211c"></script>
+<script src="data/tracks.js?v=20261222a"></script>
+<script src="data/hp.js?v=20261222a"></script>
+<script src="data/st.js?v=20261222a"></script>
+<script src="data/br.js?v=20261222a"></script>
+<script src="data/ps.js?v=20261222a"></script>
+<script src="data/ai.js?v=20261222a"></script>
+<script src="data/cm.js?v=20261222a"></script>
+<script src="data/s2.js?v=20261222a"></script>
+<script src="data/grammar.js?v=20261222a"></script>
+<script src="data/why.js?v=20261222a"></script>
+<script src="js/errlog.js?v=20261222a"></script>
+<script src="js/icons.js?v=20261222a"></script>
+<script src="js/common.js?v=20261222a"></script>
+<script src="js/content.js?v=20261222a"></script>
+<script src="js/path.js?v=20261222a"></script>
+<script type="module" src="js/cloud.js?v=20261222a"></script>
+<script src="js/drill.js?v=20261222a"></script>
 <script>
 const main = document.getElementById("main");
 const LV_ORDER = ["A1","A2","B1","B2"];
@@ -53,7 +54,7 @@ function hub(){
   const totalStars = GRAMMAR.reduce((s,u)=>s+unitStars(u),0);
   const firstNew = GRAMMAR.find(u=>!(S.gram[u.id] && S.gram[u.id].rounds));
   main.innerHTML = `<a class="txt back-link" href="topics.html">${ic("chevron-right")}<span>كل المواضيع</span></a><div class="page-head"><h1>مكتبة القواعد</h1><span class="stat">${ic("star","fill t-reward")}<b>${totalStars}</b><span class="hint">من ${GRAMMAR.length*3}</span></span></div>
-    <p class="muted">شرح في دقيقة، وبعدين أسئلة كتير. الغلط بيرجعلك لحد ما يثبت.</p>
+    <p class="muted">شرح كل قاعدة بالتفصيل، وبعدين أسئلة كتير، وبعد كل إجابة تعرف ليه. الغلط بيرجعلك لحد ما يثبت.</p>
     ${started.length >= 2
       ? `<button class="primary wide" id="mix">${ic("shuffle")}<span>خلطة من الـ ${started.length} قواعد اللي لعبتها</span></button>`
       : firstNew ? `<a class="primary wide" href="?u=${firstNew.id}" data-u="${firstNew.id}"><span>${started.length ? "القاعدة الجاية" : "ابدأ بأول قاعدة"}: ${arT(firstNew.ar)}</span>${ic("chevron-left")}</a>` : ""}
@@ -80,8 +81,8 @@ function unit(id){
   main.innerHTML = `<a class="txt back-link" href="${FROM_PATH ? "index.html" : "grammar.html"}" id="back">${ic("chevron-right")}<span>${FROM_PATH ? "الرئيسية" : "كل القواعد"}</span></a>
     <div class="eyebrow">${trackIcon(t)}<span>${t.name}</span><span class="lvbadge">${u.lvl}</span></div>
     <h1>${arT(u.ar)}</h1><div class="hint en-sub">${esc(u.en)}</div>
-    <p>${rich(u.hook)}</p>
-    <div class="rule">${rich(u.rule)}${(u.ex||[]).map(e=>`<button class="ex say" data-say="${esc(e)}">${ic("volume-2")}<span class="en">${esc(e)}</span></button>`).join("")}</div>
+    <p>${prose(u.hook)}</p>
+    <div class="rule">${prose(u.rule)}${(u.ex||[]).map(e=>`<button class="ex say" data-say="${esc(e)}">${ic("volume-2")}<span class="en">${esc(e)}</span></button>`).join("")}</div>
     <div class="unit-stat">${starsHTML(unitStars(u))}<span class="hint">${u.items.length} جملة · ${st ? `لعبت ${st.rounds} جولة، وأحسن نتيجة ${st.best}%` : "لسه مالعبتهاش"}</span></div>
     <div class="sticky-cta"><button class="primary wide" id="go"><span>${st && st.rounds ? "جولة كمان (12 سؤال)" : "يلا نلعب (12 سؤال)"}</span>${ic("chevron-left")}</button></div>`;
   main.querySelectorAll("[data-say]").forEach(e=>e.onclick=()=>speak(e.dataset.say));

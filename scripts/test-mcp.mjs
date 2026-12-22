@@ -16,6 +16,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 // ---------- fake D1 ----------
 function fakeD1() {
   const db = new DatabaseSync(":memory:");
+  // 0006_tracks.sql is NOT run on purpose: the tracks table is created on first use
   for (const m of ["0001_init.sql", "0003_content.sql"]) db.exec(readFileSync(root + "migrations/" + m, "utf8"));
   const stmt = (sql, args = []) => ({
     bind: (...a) => stmt(sql, a.map(v => (v === undefined ? null : v))),
@@ -132,7 +133,7 @@ ok(validateGrammar(unit).ok, "g-phr (as g-p-phrasal-2) is valid", validateGramma
 
 console.log("upsert_lesson");
 const bad = structuredClone(lesson);
-bad.id = "hp-01"; bad.min = "8"; bad.extra = 1; bad.words[0] = ["give up"]; bad.gaps[0][0] = "no gap here";
+bad.id = "hp-01"; bad.min = "eight"; bad.extra = 1; bad.words[0] = ["give up"]; bad.gaps[0][0] = "no gap here";
 bad.quiz[0][2] = 9; bad.story.text = bad.story.text.replace("[clumsy]", "[clumsyy]"); bad.ar += " 🎉"; bad.note = { title: "x", html: "<a href='x'>y</a>" };
 t = await tool("upsert_lesson", { lesson: bad });
 const errs = (t.data && t.data.errors) || [];
@@ -157,8 +158,8 @@ const uNoLvl = structuredClone(unit); delete uNoLvl.lvl;
 ok(!validateGrammar(uNoLvl).ok && validateGrammar({ ...unit, lvl: "A1" }).ok, "grammar unit: lvl required, A1 accepted");
 t = await tool("upsert_lesson", { lesson: { ...lesson, drill: "g-p-missing" } });
 ok(t.res.isError && t.data.errors.some(e => e.startsWith("drill:")), "drill to a non-existent uploaded unit is refused");
-t = await tool("upsert_lesson", { lesson });
-ok(!t.res.isError && t.data.ok && t.data.status === "draft" && t.data.tier === "pro" && t.data.created, "valid lesson saved as pro draft", t.data);
+t = await tool("upsert_lesson", { lesson, publish: false });
+ok(!t.res.isError && t.data.ok && t.data.status === "draft" && t.data.published === false && t.data.tier === "pro" && t.data.created, "publish:false (owner asked for a draft) -> pro draft", t.data);
 ok(t.data.preview_url === `${HOST}/lesson.html?id=hp-p01&preview=1`, "preview URL");
 t = await tool("upsert_lesson", { lesson: JSON.stringify(lesson) });
 ok(t.data.ok && !t.data.created && t.data.status === "draft", "lesson sent as JSON string also accepted (update)");
@@ -260,6 +261,215 @@ const ar = await api({ request: new Request(`${HOST}/api/content/catalog`), env,
 ok(ar.status === 200 && (await ar.json()).items.length === 2, "/api/content/catalog through the main router");
 const hr = await api({ request: new Request(`${HOST}/api/health`), env, params: { path: ["health"] } });
 ok(hr.status === 200, "/api/health still works");
+
+
+// ================= content-management rules (2026-12-19) =================
+console.log("rules: publish by default");
+const L2 = (id, ar) => { const L = structuredClone(lesson); L.id = id; L.ar = ar; return L; };
+t = await tool("upsert_lesson", { lesson: L2("st-pdefault1", "درس بدون publish") });
+ok(t.data.ok && t.data.status === "published" && t.data.published === true && t.data.verified === true && t.data.track === "st" && t.data.public_url.includes("id=st-pdefault1"),
+  "new lesson without publish -> published, verified, track + public_url returned", t.data);
+t = await tool("upsert_lesson", { lesson: L2("st-pdefault2", "درس مسودة"), publish: false });
+ok(t.data.ok && t.data.status === "draft" && t.data.published === false && t.data.note, "publish:false -> draft only when asked", t.data);
+t = await tool("upsert_lesson", { lesson: L2("st-pdefault2", "درس مسودة") });
+ok(t.data.ok && t.data.status === "draft" && !t.data.created, "re-upload without publish keeps an existing draft draft (no silent publish)", t.data);
+t = await tool("upsert_lesson", { lesson: L2("st-pdefault2", "درس مسودة"), publish: true });
+ok(t.data.status === "published", "publish:true publishes the draft");
+const dbRow = id => env.DB._db.prepare("SELECT track, status, tier FROM content WHERE id = ?").get(id);
+ok(dbRow("st-pdefault1").status === "published" && dbRow("st-pdefault1").track === "st", "database really holds published + track");
+
+console.log("rules: tracks");
+t = await tool("upsert_lesson", { lesson: L2("cc-p01", "افتح المكالمة وافهم المشكلة") });
+ok(t.res.isError && t.data.errors.some(e => e.includes("create_track")), "lesson of an unknown track is refused and points to create_track", t.data);
+t = await tool("check_content_similarity", { topic: "Call Center English B1" });
+ok(t.data.ok && t.data.heuristic, "check_content_similarity answers");
+t = await tool("create_track", { id: "cs", name: "Customer Service English", desc: "إنجليزي خدمة العملاء" });
+ok(t.data.ok && t.data.verified && t.data.track.id === "cs" && /^#[0-9a-f]{6}$/i.test(t.data.track.color), "create_track cs", t.data);
+t = await tool("create_track", { id: "cc", name: "Call Center English", desc: "إنجليزي الكول سنتر", icon: "headset", order: 50 });
+ok(t.data.ok && t.data.track.id === "cc" && t.data.track.icon === "headset" && t.data.track.sort === 50, "create_track cc", t.data);
+ok(t.data.similar_content && t.data.similar_content.similar_tracks.some(x => x.id === "cs"), "create_track warns about the similar Customer Service track, but still creates", t.data);
+t = await tool("create_track", { id: "cc", name: "Again" });
+ok(t.res.isError && t.data.errors[0].includes("already exists"), "create_track never overwrites");
+for (const bad of ["hp", "g", "c-c", "Cc", "1ab", "x"]) {
+  t = await tool("create_track", { id: bad, name: "Bad id" });
+  ok(t.res.isError, `create_track rejects id "${bad}"`);
+}
+t = await tool("create_track", { id: "zz", name: "x<b>", color: "red", icon: "Bad Icon" });
+ok(t.res.isError && t.data.errors.length >= 3, "create_track validates name/color/icon", t.data);
+t = await tool("list_tracks", {});
+ok(t.data.some(x => x.id === "cc" && x.builtin === false) && t.data.some(x => x.id === "hp" && x.builtin === true), "list_tracks shows built-in and created tracks");
+c = await content("catalog");
+ok(c.body.tracks.length === 0, "catalog hides a created track until it has a published item", c.body.tracks);
+
+console.log("rules: lessons in the new track + similarity warning + move_content");
+// the 'wrong place' scenario of the real platform: Call Center content landed in cm as drafts
+t = await tool("upsert_lesson", { lesson: L2("cm-p07", "افتح المكالمة وافهم المشكلة"), publish: false });
+ok(t.data.ok && t.data.status === "draft" && t.data.track === "cm", "setup: draft lesson in cm");
+t = await tool("upsert_grammar_unit", { unit: { ...structuredClone(unit), id: "g-p-call-center-b1", t: "cm" }, publish: false });
+ok(t.data.ok && t.data.status === "draft" && t.data.track === "cm", "setup: draft grammar unit in cm", t.data);
+t = await tool("upsert_grammar_unit", { unit: { ...structuredClone(unit), id: "g-p-call-center-b1", t: "cc" } });
+ok(t.res.isError && t.data.errors[0].includes("move_content"), "re-upload cannot silently change the track of existing content", t.data);
+t = await tool("move_content", { id: "cm-p07", to_track: "nope" });
+ok(t.res.isError, "move_content to an unknown track refused");
+t = await tool("move_content", { id: "cm-p07", to_track: "cc" });
+ok(t.data.ok && t.data.verified && t.data.old_id === "cm-p07" && t.data.id === "cc-p07" && t.data.from_track === "cm" && t.data.track === "cc" && t.data.status === "draft" && t.data.tier === "pro", "move_content: lesson cm-p07 -> cc-p07, status and tier kept", t.data);
+ok(!env.DB._db.prepare("SELECT 1 FROM content WHERE id = 'cm-p07'").get() && dbRow("cc-p07").track === "cc", "old id gone, new row in the new track");
+t = await tool("get_content", { id: "cc-p07" });
+ok(t.data.data.id === "cc-p07" && t.data.data.words.length === lesson.words.length && t.data.data.story.text === lesson.story.text, "moved lesson content untouched (only id changed)");
+t = await tool("move_content", { id: "g-p-call-center-b1", to_track: "cc" });
+ok(t.data.ok && t.data.id === "g-p-call-center-b1" && t.data.track === "cc" && t.data.status === "draft", "move_content: grammar unit keeps its id, t changes", t.data);
+t = await tool("get_content", { id: "g-p-call-center-b1" });
+ok(t.data.data.t === "cc" && t.data.track === "cc", "stored unit has t=cc");
+t = await tool("move_content", { id: "st-pdefault1", to_track: "cc" });
+ok(t.res.isError && t.data.error.includes("acknowledge_id_change"), "moving a PUBLISHED lesson needs acknowledge_id_change", t.data);
+t = await tool("move_content", { id: "st-pdefault1", to_track: "st" });
+ok(t.data.ok && t.data.moved === false, "move to the same track is a no-op");
+t = await tool("upsert_lesson", { lesson: L2("cc-p02", "الانتظار والحلول والمتابعة") });
+ok(t.data.ok && t.data.status === "published" && t.data.track === "cc" && t.data.track_name === "Call Center English", "lesson in the new track: published by default, track name returned", t.data);
+t = await tool("upsert_lesson", { lesson: L2("cc-p03", "افتح المكالمة وافهم المشكلة") });
+ok(t.data.ok && t.data.status === "published", "a lesson whose title repeats another one is still created (warning never blocks)", t.data);
+ok(t.data.similar_content && t.data.similar_content.similar_items.some(i => i.id === "cc-p07"), "...and the warning names the similar lesson", t.data.similar_content);
+c = await content("catalog");
+ok(c.body.tracks.length === 1 && c.body.tracks[0].id === "cc" && c.body.tracks[0].name === "Call Center English" && !c.body.tracks.some(x => x.id === "cs"), "catalog: created track with a published item appears, empty one does not", c.body.tracks);
+t = await tool("get_track", { id: "cc" });
+ok(t.data.ok && t.data.counts.uploaded === 4 && t.data.counts.published === 2 && t.data.counts.draft === 2 && t.data.track.builtin === false, "get_track: content with counts", t.data.counts);
+t = await tool("get_track", { id: "hp" });
+ok(t.data.ok && t.data.track.builtin === true && t.data.builtin_lessons.length > 0, "get_track on a built-in track");
+t = await tool("get_track", { id: "nope" });
+ok(t.res.isError, "get_track unknown -> error");
+t = await tool("update_track", { id: "cc", name: "Call Center English B1", color: "#112233" });
+ok(t.data.ok && t.data.track.name === "Call Center English B1" && t.data.track.color === "#112233" && t.data.track.desc === "إنجليزي الكول سنتر" && t.data.track.id === "cc", "update_track changes only the sent fields", t.data);
+t = await tool("update_track", { id: "hp", name: "x" });
+ok(t.res.isError && t.data.error.includes("built-in"), "update_track refuses built-in tracks");
+t = await tool("set_status", { id: "cc-p07", status: "published" });
+ok(t.data.ok && t.data.verified && t.data.track === "cc", "set_status reports the track");
+
+console.log("rules: shared by every model");
+r = await rpc("initialize", { protocolVersion: "2025-06-18" });
+const ins = r.body.result.instructions;
+ok(r.body.result.capabilities.resources && r.body.result.capabilities.prompts && /PUBLISHED by default/.test(ins) && /OWN track/.test(ins) && /create_track/.test(ins) && !/drafts unless publish:true/.test(ins), "server instructions carry the rules", ins);
+r = await rpc("resources/list");
+ok(r.body.result.resources.some(x => x.uri === "fluentvibes://content-rules"), "resource fluentvibes://content-rules listed");
+r = await rpc("resources/read", { uri: "fluentvibes://content-rules" });
+const rtxt = r.body.result.contents[0].text;
+ok(rtxt.includes("13. ") && rtxt.includes("Arabic punctuation") && rtxt.includes("Always publish newly created content by default.") && rtxt.includes("Never silently change the track"), "resource holds all 13 rules (13 = Arabic/English text)");
+r = await rpc("resources/read", { uri: "fluentvibes://nope" });
+ok(r.body.error && r.body.error.code === -32002, "unknown resource -> error");
+r = await rpc("prompts/list");
+ok(r.body.result.prompts.some(x => x.name === "content_management_rules"), "prompt content_management_rules listed");
+r = await rpc("prompts/get", { name: "content_management_rules" });
+ok(r.body.result.messages[0].content.text === rtxt, "prompt = same rules text");
+t = await tool("get_authoring_guide", {});
+ok(t.text.includes("PUBLISHED by default") && t.text.includes("create_track") && t.text.includes("cc: Call Center English"), "authoring guide: new workflow + created tracks listed");
+r = await rpc("tools/list");
+ok(["create_track", "get_track", "update_track", "move_content", "check_content_similarity"].every(x => r.body.result.tools.some(y => y.name === x)), "tools/list has the 5 new tools");
+ok(r.body.result.tools.find(x => x.name === "upsert_lesson").inputSchema.properties.publish.description.includes("PUBLISHED"), "publish parameter description says published by default");
+
+console.log("text hygiene: the server normalizes whatever the AI wrote");
+const dirty = L2("st-ptext1", "مقارنة ?");
+dirty.intro = "\u200Fاستخدم <bdi>Cache</bdi> هنا, وعندك ٣ حالات";
+t = await tool("upsert_lesson", { lesson: dirty });
+ok(t.data.ok && t.data.text_normalized && t.data.text_normalized.count >= 4 && t.data.text_normalized.note.includes("rule 13"), "dirty text is accepted, fixed, and the answer lists what changed", t.data);
+c = await content("item/st-ptext1", { adminKey: KEY });
+ok(c.body.data.ar === "مقارنة؟" && c.body.data.intro === "استخدم Cache هنا، وعندك 3 حالات", "stored and served text is clean (Arabic ؟ ، digits, no bdi, no invisible marks)", c.body.data);
+t = await tool("get_content", { id: "st-ptext1" });
+ok(t.data.data.intro === "استخدم Cache هنا، وعندك 3 حالات", "get_content returns clean text");
+const w1 = L2("st-ptext2", "عن Architecture الـSystem");
+t = await tool("upsert_lesson", { lesson: w1 });
+ok(t.res.isError && t.data.errors.some(e => e.includes("Architecture")), "word order (W1) cannot be fixed by machine: refused with the fix spelled out", t.data);
+t = await tool("upsert_lesson", { lesson: L2("st-ptext3", "درس نضيف تمامًا") });
+ok(t.data.ok && !t.data.text_normalized, "clean text: no text_normalized noise");
+// an old row written before the rules (raw SQL) is served clean and can be backfilled
+env.DB._db.prepare("UPDATE content SET data = ? WHERE id = 'st-ptext3'").run(JSON.stringify({ ...JSON.parse(env.DB._db.prepare("SELECT data FROM content WHERE id='st-ptext3'").get().data), intro: "قديم, وبه ٧ عناصر" }));
+c = await content("item/st-ptext3", { adminKey: KEY });
+ok(c.body.data.intro === "قديم، وبه 7 عناصر", "a row stored dirty is served clean");
+t = await tool("normalize_content", { id: "st-ptext3" });
+ok(t.data.ok && t.data.applied === false && t.data.changed === 1 && t.data.note.includes("Dry run"), "normalize_content is a dry run by default", t.data);
+ok(JSON.parse(env.DB._db.prepare("SELECT data FROM content WHERE id='st-ptext3'").get().data).intro === "قديم, وبه ٧ عناصر", "dry run stored nothing");
+t = await tool("normalize_content", { id: "st-ptext3", apply: true });
+ok(t.data.applied === true && t.data.items[0].applied === true, "apply:true stores the corrections and reads them back", t.data);
+ok(JSON.parse(env.DB._db.prepare("SELECT data FROM content WHERE id='st-ptext3'").get().data).intro === "قديم، وبه 7 عناصر", "database now holds the clean text");
+ok(dbRow("st-ptext3").status === "published" && dbRow("st-ptext3").track === "st", "backfill never touches status or track");
+c = await content("catalog", {});
+ok(c.body.items.every(i => !/[٠-٩]|[\u200E\u200F]/.test(i.title)), "catalog titles are clean");
+r = await rpc("tools/list");
+ok(r.body.result.tools.some(x => x.name === "normalize_content"), "tools/list has normalize_content");
+
+console.log("new_track inside an upload (apps with an old tool list)");
+const NT = { id: "pv", name: "Phrasal Verbs", desc: "أفعال مركبة" };
+t = await tool("upsert_lesson", { lesson: L2("pv-p01", "أول درس") });
+ok(t.res.isError && t.data.errors.some(e => e.includes("new_track")), "unknown track: the error explains new_track", t.data);
+t = await tool("upsert_lesson", { lesson: { ...L2("pv-p01", "أول درس"), new_track: NT, min: 999 } });
+ok(t.res.isError && !(await tool("get_track", { id: "pv" })).data.ok, "invalid lesson: no empty track is left behind", t.data);
+t = await tool("upsert_lesson", { lesson: { ...L2("pv-p01", "أول درس"), new_track: NT } });
+ok(t.data.ok && t.data.track_created && t.data.track === "pv" && t.data.track_name === NT.name && t.data.status === "published", "track + lesson created in one call, published", t.data);
+ok(!("new_track" in (await tool("get_content", { id: "pv-p01" })).data.data), "new_track is not stored in the lesson");
+c = await content("catalog", {});
+ok(c.body.tracks.some(x => x.id === "pv"), "learners see the new track");
+t = await tool("upsert_lesson", { lesson: { ...L2("pv-p02", "تاني درس"), new_track: NT } });
+ok(t.data.ok && !t.data.track_created, "same new_track sent again: just uploads", t.data);
+t = await tool("upsert_lesson", { lesson: { ...L2("pv-p03", "تالت درس"), new_track: { id: "pv", name: "حاجة تانية" } } });
+ok(t.res.isError, "never takes over an existing track with another name", t.data);
+t = await tool("upsert_lesson", { lesson: { ...L2("hp-p77", "درس غلط"), new_track: { id: "zz", name: "Other" } } });
+ok(t.res.isError && t.data.errors.some(e => e.includes("does not match")), "new_track must match the lesson id", t.data);
+const gu = structuredClone((await tool("get_content", { id: (await tool("list_content", { kind: "grammar" })).data.items[0].id })).data.data);
+t = await tool("upsert_grammar_unit", { unit: { ...gu, id: "g-p-newtrack1", t: "gq", new_track: { id: "gq", name: "Grammar Quest" } } });
+ok(t.data.ok && t.data.track_created && t.data.track === "gq", "works for grammar units too", t.data);
+ok((await tool("get_authoring_guide", {})).text.includes("NO create_track in your tool list"), "guide tells old clients what to do");
+
+console.log("friendly to weak models");
+{
+  const { ICON_NAMES, TRACK_ICONS } = await import("../functions/_lib/friendly.js");
+  const real = new Function(readFileSync(root + "js/icons.js", "utf8") + ";return Object.keys(ICONS)")();
+  ok(JSON.stringify([...real].sort()) === JSON.stringify([...ICON_NAMES].sort()) && TRACK_ICONS.every(i => real.includes(i)), "icon names offered to the AI exist in the app");
+}
+t = await tool("upsert_lesson", {});
+ok(t.res.isError && t.data.correct_call.lesson.words && t.data.next.includes("Nothing was saved"), "empty call: shows the right shape", t.data);
+t = await tool("upsert_lesson", { lesson: "{bad" });
+ok(t.res.isError && t.data.errors[0].includes("not valid JSON"), "broken JSON is explained", t.data);
+const W = L2("cm-p90", "درس الموديل الضعيف");
+const { lvl, min, ...rest90 } = W;
+const sloppy = { ...rest90, level: lvl.toLowerCase(), minutes: String(min), words: W.words.map(w => ({ en: w[0], ar: w[1], ...(w[2] ? { example: w[2] } : {}) })),
+  gaps: W.gaps.map(g => ({ sentence: g[0], answer: g[1], explanation: g[2] })), quiz: W.quiz.map(q => q[2] >= 0 ? { question: q[0], options: q[1], answer: q[1][q[2]], why: q[3] } : q), status: "draft" };
+t = await tool("upsert_lesson", sloppy);
+ok(t.data.ok && t.data.status === "draft" && t.data.auto_fixed.length >= 5 && t.data.next.startsWith("Done"), "flat, renamed, object-style lesson is accepted; status draft is respected", t.data);
+const st90 = (await tool("get_content", { id: "cm-p90" })).data.data;
+ok(JSON.stringify(st90.quiz) === JSON.stringify(W.quiz) && JSON.stringify(st90.words) === JSON.stringify(W.words) && st90.min === W.min && st90.lvl === W.lvl, "and stored exactly like the clean one");
+t = await tool("upsert_lesson", { lesson: { ...W, quiz: W.quiz.map(q => ({ question: q[0], options: q[1], answer: 1 })) } });
+ok(t.res.isError && t.data.correct_shape.quiz, "an ambiguous answer number is never guessed", t.data);
+t = await tool("upsert_lesson", { lesson: { ...W, title: "English title" } });
+ok(t.res.isError && t.data.errors.some(e => e.includes("You probably mean: ar")), "unknown field: says the right one", t.data);
+// every question explains itself, and long text is laid out
+for (const [name, bad, path] of [["gaps", { gaps: W.gaps.map(g => g.slice(0, 2)) }, "gaps[0][2]"], ["quiz", { quiz: W.quiz.map(q => q.slice(0, 3)) }, "quiz[0][3]"],
+  ["order", { order: W.order.map(({ why, ...o }) => o) }, "order[0].why"], ["translate", { translate: W.translate.map(({ why, ...o }) => o) }, "translate[0].why"], ["thin", { gaps: W.gaps.map(g => [g[0], g[1], "صح"]) }, "gaps[0][2]"]]) {
+  t = await tool("upsert_lesson", { lesson: { ...W, ...bad } });
+  ok(t.res.isError && t.data.errors.some(e => e.startsWith(path + ":")) && t.data.correct_shape, `refused without a real explanation: ${name}`, t.data);
+}
+const wall = "القاعدة دي مهمة جدًا وبنستخدمها كل يوم في الكلام العادي مع الناس. بنحط الفاعل الأول وبعده الفعل المساعد وبعده الفعل الأساسي. لو الفاعل مفرد بنغيّر المساعد عشان يناسبه في الجملة. ولو الجملة سؤال بنقدّم المساعد على الفاعل ونسيب الباقي مكانه زي ما هو من غير تغيير.";
+t = await tool("upsert_grammar_unit", { unit: { ...gu, id: "g-p-wall", rule: wall } });
+ok(t.res.isError && t.data.errors.some(e => /^rule: .*run on/.test(e)), "a wall of sentences is refused with how to lay it out", t.data);
+t = await tool("upsert_grammar_unit", { unit: { ...gu, id: "g-p-laid", rule: wall.split(". ").map(x => `<p>${x}</p>`).join("") } });
+ok(t.data.ok, "the same text laid out is accepted", t.data);
+env.DB._db.prepare("UPDATE content SET data = ? WHERE id = 'cm-p90'").run(JSON.stringify({ ...W, gaps: W.gaps.map(g => g.slice(0, 2)) }));
+t = await tool("move_content", { id: "cm-p90", to_track: "st" });
+ok(t.data.ok && t.data.moved, "an older item without explanations can still be moved", t.data);
+await tool("move_content", { id: "st-p90", to_track: "cm" });
+t = await tool("create_track", { id: "phone-calls", name: "Phone Calls" });
+ok(t.res.isError && t.data.suggested_call.id === "pc", "bad track id: ready call suggested", t.data);
+t = await tool("create_track", { id: "pc", name: "Phone Calls", icon: "headset" });
+ok(t.data.ok && t.data.auto_fixed.some(n => n.includes("headset")), "unknown icon is reported, not silent", t.data);
+t = await tool("get_content", {});
+ok(t.res.isError && t.data.errors[0].startsWith("id: required"), "missing argument is named", t.data);
+t = await tool("get_content", { id: "hp-01" });
+ok(t.res.isError && t.data.error.includes("built into the app"), "built-in item: explained", t.data);
+t = await tool("set_status", { id: "cm-p90", status: "publish" });
+ok(t.data.ok && t.data.status === "published", "publish = published", t.data);
+t = await tool("create_lesson", {});
+ok(t.res.isError && t.data.use_instead === "upsert_lesson", "wrong tool name: says the right one", t.data);
+t = await tool("list_content", { track: "nope" });
+ok(t.res.isError && t.data.tracks.includes("hp"), "list_content: unknown track is an error, not an empty list", t.data);
+ok((await tool("get_authoring_guide", {})).text.includes("What is normal here, and what is not"), "guide opens with quick start + normal/not normal");
+await tool("delete_content", { id: "cm-p90" });
 
 console.log("delete");
 t = await tool("delete_content", { id: "hp-p01" });

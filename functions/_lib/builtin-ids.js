@@ -27,7 +27,7 @@ export const EXAMPLE_LESSON = {
   [
    "stand up to",
    "يقف قصاد حد ويواجهه",
-   "He stood up to the bully."
+   "He stood up to the bigger boys."
   ],
   [
    "find out",
@@ -55,9 +55,19 @@ export const EXAMPLE_LESSON = {
    "You were really brave today."
   ]
  ],
+ "gloss": [
+  [
+   "wizard",
+   "ساحر"
+  ],
+  [
+   "forgetful",
+   "كتير النسيان"
+  ]
+ ],
  "story": {
   "title": "Neville Longbottom: The Boy Who Never Gave Up",
-  "text": "When Neville first arrived at Hogwarts, nobody expected much from him. He was [clumsy], he forgot everything, and he was scared of almost everyone — especially Professor Snape. Some days, he just wanted to [give up].\n\nBut Neville had something special. He always [stood up for|stand up for] what was right. In his first year, he even [stood up to|stand up to] his own friends when he thought they were breaking the rules.\n\nOver the years, Neville [found out|find out] that being [brave] doesn't mean you're never afraid. He [looked up to|look up to] his parents, who had fought against dark wizards, and he wanted to make them proud.\n\nIn the end, the shy, forgetful boy [turned out|turn out] to be one of the bravest heroes of the whole story."
+  "text": "When Neville first arrived at Hogwarts, nobody expected much from him. He was [clumsy], he forgot everything, and he was scared of almost everyone — especially Professor Snape. Some days, he just wanted to [give up].\n\nBut Neville had something special. He always [stood up for|stand up for] what was right. In his first year, he even [stood up to|stand up to] his own friends when he thought they were breaking the rules.\n\nAs the years passed, Neville [found out|find out] that being [brave] doesn't mean you're never afraid. He [looked up to|look up to] his parents, who had fought against dark [wizards|wizard], and he wanted to make them proud.\n\nIn the end, the shy, [forgetful] boy [turned out|turn out] to be one of the bravest heroes of the whole story."
  },
  "skill": {
   "name": "قوس تطوّر الشخصية",
@@ -84,28 +94,34 @@ export const EXAMPLE_LESSON = {
  },
  "gaps": [
   [
-   "Hermione never ___ when a spell was difficult. She practised until she got it right.",
-   "gave up"
+   "Hermione never ___ when a spell was difficult. She tried again and again until she got it right.",
+   "gave up",
+   "كلمة give up معناها يستسلم، و tried again and again عكسها، فمعنى never gave up إنها كمّلت."
   ],
   [
    "In the end, Harry ___ that Snape had been protecting him all along.",
-   "found out"
+   "found out",
+   "كلمة find out معناها يكتشف معلومة، وماضيها found out."
   ],
   [
    "Ron ___ his older brothers, especially Bill and Charlie.",
-   "looked up to"
+   "looked up to",
+   "كلمة look up to معناها يعتبره قدوة، وده بيبقى مع حد أكبر أو أنجح."
   ],
   [
-   "Harry ___ Draco, the school bully, when he was laughing at Neville.",
-   "stood up to"
+   "Harry ___ Draco when Draco was laughing at Neville.",
+   "stood up to",
+   "كلمة stand up to معناها يقف قصاد حد، و Draco هو اللي كان بيضايق."
   ],
   [
    "Hermione always ___ the younger students when people laughed at them.",
-   "stood up for"
+   "stood up for",
+   "كلمة stand up for معناها يدافع عن حد، والطلبة الصغيرين هم اللي محتاجين دفاع."
   ],
   [
-   "Their kind new teacher ___ to be a werewolf!",
-   "turned out"
+   "Their kind new teacher ___ to be a wolf at night!",
+   "turned out",
+   "كلمة turn out معناها يطلع في الآخر عكس المتوقع: مدرس طيب طلع ديب."
   ]
  ],
  "quiz": [
@@ -124,7 +140,7 @@ export const EXAMPLE_LESSON = {
    "\"I look up to my brother\" means…",
    [
     "I'm taller than my brother",
-    "I respect and admire my brother",
+    "I respect my brother and want to be like him",
     "I'm looking at my brother",
     "I help my brother"
    ],
@@ -151,35 +167,41 @@ export const EXAMPLE_LESSON = {
     "look up"
    ],
    0,
-   "<b>find out about</b> = تعرف بخبر أو بحاجة كانت مستخبية."
+   "كلمة find out about معناها تعرف بخبر كان مستخبي. أما turn out فمعناها يطلع في الآخر، و look up يدوّر على معلومة."
   ]
  ],
  "order": [
   {
    "en": "I will never give up",
-   "ar": "عمري ما هستسلم"
+   "ar": "عمري ما هستسلم",
+   "why": "كلمة never بتيجي بين will والفعل: will never give up."
   },
   {
    "en": "She found out the truth",
-   "ar": "هي عرفت الحقيقة"
+   "ar": "هي عرفت الحقيقة",
+   "why": "الفعل found out ماييجيش بينه وبين الحرف حاجة هنا، وبعده the truth."
   },
   {
    "en": "He turned out to be a hero",
-   "ar": "طلع في الآخر بطل"
+   "ar": "طلع في الآخر بطل",
+   "why": "كلمة turned out بعدها to be + الوصف: طلع بطل."
   }
  ],
  "translate": [
   {
    "ar": "نيفيل كان خايف، بس عمره ما استسلم.",
-   "en": "Neville was scared, but he never gave up."
+   "en": "Neville was scared, but he never gave up.",
+   "why": "كلمة never معاها الفعل مثبت gave up. مانقولش didn't never لأن النفي مرة واحدة."
   },
   {
    "ar": "طلع في الآخر من أشجع الأبطال في القصة.",
-   "en": "In the end, he turned out to be one of the bravest heroes."
+   "en": "In the end, he turned out to be one of the bravest heroes.",
+   "why": "تعبير one of the بعده صفة عليا واسم جمع: one of the bravest heroes."
   },
   {
    "ar": "أنا معتبر أهلي قدوة عشان عمرهم ما استسلموا.",
-   "en": "I look up to my parents because they never gave up."
+   "en": "I look up to my parents because they never gave up.",
+   "why": "كلمة look up to مضارع لأنها حقيقة مستمرة. و never gave up ماضي، ومثبت بعد never."
   }
  ],
  "shadow": [
@@ -188,7 +210,7 @@ export const EXAMPLE_LESSON = {
   "He turned out to be really brave."
  ],
  "mission": [
-  "Pick a character you love (book, film, series or game). Answer the 3 questions: What do they want? What are they afraid of? How did they change? Write 4–6 sentences with 2 phrasal verbs from this lesson.",
+  "Pick a character you love (book, film, series or game). Answer the 3 questions: What do they want? What are they afraid of? How did they change? Write 4–6 sentences with 2 of the new words from this lesson (stand up to, find out…).",
   "اختار شخصية بتحبها وجاوب على الـ 3 أسئلة. مثلًا: At first, he was… but he turned out to be… He never gave up because…"
  ]
 };
@@ -200,7 +222,7 @@ export const EXAMPLE_GRAMMAR = {
  "en": "Phrasal verbs (Hogwarts edition)",
  "ar": "phrasal verbs من قصص هوجورتس",
  "hook": "فعل + حرف صغير = معنى جديد خالص. <b>give</b> = يدي، بس <b>give up</b> = يستسلم. هما سر إن كلامك يبقى natural.",
- "rule": "<div class=\"formula\">find <i>out</i> = يكتشف · give <i>up</i> = يستسلم · stand up <i>for</i> = يدافع عن<br>look <i>forward to</i> = مستني بحماس · run <i>out of</i> = يخلص منه · turn <i>out</i> = يطلع في الآخر<br>look <i>up to</i> = يقتدي بـ · put <i>off</i> = يأجل · get <i>over</i> = يتخطى · come <i>up with</i> = يطلع بفكرة</div>",
+ "rule": "<div class=\"formula\">فعل + حرف صغير = معنى جديد<br>give = يدي ← give <i>up</i> = يستسلم</div>\n<p>الـ phrasal verb معناه غالبًا مختلف عن معنى الفعل لوحده، عشان كده بنحفظه كوحدة واحدة.</p>\n<p><b>من قصص Hogwarts:</b></p>\n<ul><li>find out = يكتشف</li><li>turn out = يطلع في الآخر</li><li>give up = يستسلم</li><li>put off = يأجّل</li><li>get over = يتخطى</li><li>set off = ينطلق في رحلة</li><li>tell off = يزعق لحد</li><li>look after = ياخد باله من</li></ul>\n<p><b>أفعال من 3 كلمات، وماينفعش تنقّص منها كلمة:</b></p>\n<ul><li>come up with = يطلع بفكرة</li><li>run out of = الحاجة تخلص منه</li><li>look up to = يعتبره قدوة</li><li>look forward to = مستني بحماس</li><li>stand up for = يدافع عن</li><li>stand up to = يقف قصاد</li></ul>\n<p>⚠️ الزمن بيتغير في الفعل بس، والحرف ثابت: give up ← gave up، و find out ← found out.</p>\n<p>⚠️ بعد look forward to بييجي اسم أو ing: looking forward to seeing you.</p>",
  "ex": [
   "Neville never gave up.",
   "It turned out that Snape was protecting Harry.",
@@ -214,7 +236,8 @@ export const EXAMPLE_GRAMMAR = {
     "gave in to",
     "gave off"
    ],
-   "نيفيل عمره ما استسلم."
+   "نيفيل عمره ما استسلم.",
+   "كلمة give up معناها يستسلم، والماضي منها gave up. أما give out فمعناها يوزّع، و give in to يعني يرضخ لحاجة."
   ],
   [
    "Harry {found out} the truth about Sirius.",
@@ -223,7 +246,8 @@ export const EXAMPLE_GRAMMAR = {
     "found off",
     "founded out"
    ],
-   "هاري اكتشف الحقيقة عن سيريوس."
+   "هاري اكتشف الحقيقة عن سيريوس.",
+   "كلمة find out معناها يكتشف معلومة، وماضي find هو found. كلمة founded معناها أسّس."
   ],
   [
    "It {turned out} that Snape was protecting Harry.",
@@ -232,7 +256,8 @@ export const EXAMPLE_GRAMMAR = {
     "turned off",
     "turned in"
    ],
-   "طلع في الآخر إن سناب كان بيحمي هاري."
+   "طلع في الآخر إن سناب كان بيحمي هاري.",
+   "كلمة turn out معناها «يطلع في الآخر إن». أما turn up فيظهر أو يعلّي الصوت، و turn off يطفي."
   ],
   [
    "Fred and George {came up with} a crazy plan.",
@@ -241,7 +266,8 @@ export const EXAMPLE_GRAMMAR = {
     "came with up",
     "came across with"
    ],
-   "فريد وجورج طلعوا بخطة مجنونة."
+   "فريد وجورج طلعوا بخطة مجنونة.",
+   "كلمة come up with معناها يطلع بفكرة، والتلات كلمات لازم ييجوا بنفس الترتيب."
   ],
   [
    "Ron {ran out of} Bertie Bott's beans.",
@@ -250,7 +276,8 @@ export const EXAMPLE_GRAMMAR = {
     "ran off of",
     "ran out"
    ],
-   "رون خلصت منه الحلويات."
+   "رون خلصت منه الحلويات.",
+   "كلمة run out of معناها الحاجة تخلص من عندك. لو بعدها الحاجة نفسها، لازم of."
   ],
   [
    "Harry {looks up to} Dumbledore.",
@@ -259,7 +286,8 @@ export const EXAMPLE_GRAMMAR = {
     "looks for",
     "looks up"
    ],
-   "هاري بيقتدي بدمبلدور."
+   "هاري بيقتدي بدمبلدور.",
+   "كلمة look up to معناها يعتبره قدوة. أما look after فياخد باله من، و look for يدوّر على."
   ],
   [
    "Stop {putting off} your homework, Ron!",
@@ -268,7 +296,8 @@ export const EXAMPLE_GRAMMAR = {
     "putting out",
     "putting up"
    ],
-   "بطّل تأجيل الواجب يا رون!"
+   "بطّل تأجيل الواجب يا رون!",
+   "كلمة put off معناها يأجّل، وبعد Stop بنحط ing. أما putting on فمعناها بيلبس."
   ],
   [
    "I'm really {looking forward to} the Yule Ball.",
@@ -277,7 +306,8 @@ export const EXAMPLE_GRAMMAR = {
     "looking out to",
     "looking forward"
    ],
-   "أنا مستني حفلة الكريسماس بحماس."
+   "أنا مستني حفلة الكريسماس بحماس.",
+   "كلمة look forward to معناها مستني بحماس، وماينفعش نشيل to."
   ],
   [
    "Hermione {stood up for} Neville.",
@@ -286,7 +316,8 @@ export const EXAMPLE_GRAMMAR = {
     "stood for up",
     "stood out for"
    ],
-   "هيرميون دافعت عن نيفيل."
+   "هيرميون دافعت عن نيفيل.",
+   "كلمة stand up for معناها يدافع عن حد. لو قلنا to هيبقى وقف قصاده."
   ],
   [
    "Neville {stood up to} his friends.",
@@ -296,7 +327,7 @@ export const EXAMPLE_GRAMMAR = {
     "stood out"
    ],
    "نيفيل وقف قصاد صحابه.",
-   "to = قصاد حد. for = في صف حد."
+   "كلمة stand up to معناها يقف قصاد حد. الفرق كله في الحرف: to = قصاده، و for = في صفه."
   ],
   [
    "It took Harry years to {get over} Sirius's death.",
@@ -305,7 +336,8 @@ export const EXAMPLE_GRAMMAR = {
     "get off",
     "get on"
    ],
-   "هاري أخد سنين عشان يتخطى موت سيريوس."
+   "هاري أخد سنين عشان يتخطى موت سيريوس.",
+   "كلمة get over معناها يتخطى حزن أو مرض. أما get on فيركب أو يتفاهم مع حد."
   ],
   [
    "Can you {look after} my owl this weekend?",
@@ -314,7 +346,8 @@ export const EXAMPLE_GRAMMAR = {
     "look up",
     "look at after"
    ],
-   "ممكن تاخد بالك من البومة بتاعتي الويك إند ده؟"
+   "ممكن تاخد بالك من البومة بتاعتي الويك إند ده؟",
+   "كلمة look after معناها ياخد باله من. أما look for فيدوّر على، و look up يدوّر على معلومة."
   ],
   [
    "Harry {set off} for Hogwarts early in the morning.",
@@ -323,7 +356,8 @@ export const EXAMPLE_GRAMMAR = {
     "set out of",
     "set on"
    ],
-   "هاري انطلق لهوجورتس بدري الصبح."
+   "هاري انطلق لهوجورتس بدري الصبح.",
+   "كلمة set off معناها ينطلق في رحلة. أما set up فيأسّس أو يجهّز."
   ],
   [
    "Professor McGonagall {told off} the twins.",
@@ -332,7 +366,8 @@ export const EXAMPLE_GRAMMAR = {
     "told on",
     "told over"
    ],
-   "ماكجونجال زعقت للتوأم."
+   "ماكجونجال زعقت للتوأم.",
+   "كلمة tell off معناها يزعق لحد عشان غلط. أما tell on فمعناها يفتن عليه."
   ]
  ]
 };

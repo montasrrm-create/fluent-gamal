@@ -98,9 +98,54 @@ export function contentDb(env) {
     remove(id) {
       return D.prepare(`DELETE FROM content WHERE id = ?1`).bind(id).run().then(r => (r.meta && r.meta.changes) || 0);
     },
+    /** change a lesson's id (and so its track) or a unit's track: write the new row first, then drop the old one (never lose content) */
+    async move(oldId, row) {
+      await this.upsert(row);
+      if (oldId !== row.id) await this.remove(oldId);
+    },
     /** admin key lookup by hex SHA-256 */
     keyByHash(hash) { return D.prepare(`SELECT key_hash, label FROM admin_keys WHERE key_hash = ?1`).bind(hash).first(); },
     touchKey(hash) { return D.prepare(`UPDATE admin_keys SET last_used_at = ?2 WHERE key_hash = ?1`).bind(hash, now()).run(); },
+  };
+}
+
+// ----- extra tracks created through the MCP server (migrations/0006); built-in tracks live in data/tracks.js -----
+const TRACK_COLS = `id, name, descr, icon, color, sort, metadata, created_at, updated_at`;
+// same as migrations/0006_tracks.sql; the table is also created on first use (like errors / store), so deploying never depends on running a migration first
+const TRACKS_CREATE = `CREATE TABLE IF NOT EXISTS tracks (id TEXT PRIMARY KEY, name TEXT NOT NULL, descr TEXT NOT NULL DEFAULT '', icon TEXT, color TEXT,
+  sort INTEGER NOT NULL DEFAULT 0, metadata TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`;
+export function trackDb(env) {
+  const D = env.DB;
+  const withTable = async fn => {
+    try { return await fn(); }
+    catch (e) {
+      if (!/no such table/i.test(String(e && e.message))) throw e;
+      await D.prepare(TRACKS_CREATE).run();
+      return fn();
+    }
+  };
+  const shape = r => r && { id: r.id, name: r.name, desc: r.descr, icon: r.icon, color: r.color, sort: r.sort,
+    metadata: r.metadata ? JSON.parse(r.metadata) : null, created_at: r.created_at, updated_at: r.updated_at };
+  return {
+    list() { return withTable(() => D.prepare(`SELECT ${TRACK_COLS} FROM tracks ORDER BY sort, id`).all().then(r => (r.results || []).map(shape))); },
+    get(id) { return withTable(async () => shape(await D.prepare(`SELECT ${TRACK_COLS} FROM tracks WHERE id = ?1`).bind(id).first())); },
+    /** tracks with at least one published item: what learners may see */
+    listPublic() {
+      return withTable(() => D.prepare(`SELECT ${TRACK_COLS} FROM tracks t WHERE EXISTS
+        (SELECT 1 FROM content c WHERE c.track = t.id AND c.status = 'published') ORDER BY sort, id`)
+        .all().then(r => (r.results || []).map(shape)));
+    },
+    nextSort() { return withTable(() => D.prepare(`SELECT COALESCE(MAX(sort), 0) + 10 AS s FROM tracks`).first().then(r => (r ? r.s : 10))); },
+    insert(t) {
+      const n = now();
+      return withTable(() => D.prepare(`INSERT INTO tracks (${TRACK_COLS}) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?8)`)
+        .bind(t.id, t.name, t.desc, t.icon ?? null, t.color ?? null, t.sort, t.metadata ? JSON.stringify(t.metadata) : null, n).run());
+    },
+    update(t) {
+      return withTable(() => D.prepare(`UPDATE tracks SET name = ?2, descr = ?3, icon = ?4, color = ?5, sort = ?6, metadata = ?7, updated_at = ?8 WHERE id = ?1`)
+        .bind(t.id, t.name, t.desc, t.icon ?? null, t.color ?? null, t.sort, t.metadata ? JSON.stringify(t.metadata) : null, now()).run()
+        .then(r => (r.meta && r.meta.changes) || 0));
+    },
   };
 }
 
