@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { createApp } from "../server/app.ts";
 import { d1Database } from "../server/core/db/d1.ts";
-import { githubJobVerifier } from "../server/modules/identity/index.ts";
+import { firebaseVerifier, githubJobVerifier } from "../server/modules/identity/index.ts";
 import { hideSecrets } from "../server/modules/errorlog/event.ts";
 import { ttsSplit } from "../src/services/audio/text.ts";
 import { loadBuiltins } from "./lib/builtins.mjs";
@@ -81,6 +81,15 @@ await test("only our workflow, repository and branch; never another, expired, al
     for (const bad of [{ repository: "evil/r" }, { ref: "refs/pull/3/merge" }, { workflow_ref: "o/r/.github/workflows/other.yml@refs/heads/main" }, { aud: "x" }, { iss: "https://evil" }, { exp: 1 }]) assert.equal(await verify(await sign({ ...good, ...bad })), false, JSON.stringify(bad));
     const [h, , s] = (await sign(good)).split("."); assert.equal(await verify(`${h}.${b64(JSON.stringify({ ...good, sub: "changed" }))}.${s}`), false);
     assert.equal(await verify(await sign(good, { alg: "none", kid: "k1" })), false); assert.equal(await verify("junk"), false);
+  } finally { globalThis.fetch = real; }
+});
+await test("a learner's sign-in: right project only, with the details Google confirmed", async () => {
+  const real = globalThis.fetch; globalThis.fetch = async () => Response.json({ keys: [jwk] });
+  try {
+    const verify = firebaseVerifier("proj"), claims = { ...good, iss: "https://securetoken.google.com/proj", aud: "proj", sub: "u1", email: "a@b.c", name: "N", email_verified: true };
+    assert.deepEqual(await verify(await sign(claims)), { uid: "u1", email: "a@b.c", name: "N", emailVerified: true });
+    assert.deepEqual(await verify(await sign({ ...claims, email: undefined, name: undefined, email_verified: undefined })), { uid: "u1", email: null, name: null, emailVerified: false });
+    await assert.rejects(verify(await sign({ ...claims, aud: "other" }))); await assert.rejects(verify(await sign({ ...claims, exp: 5 }))); await assert.rejects(verify(await sign(good)));
   } finally { globalThis.fetch = real; }
 });
 await test("a key never reaches the log, wherever it appears", () => {
