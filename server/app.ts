@@ -1,7 +1,7 @@
 // The whole HTTP server. Routes only: each module brings its own controller.
 //   /api/v1/*  the contract for every client (web, Android, Windows)     /api/*  the same routes, for pages already open in browsers
 //   /mcp       the content server for AI apps
-import { Hono } from "hono";
+import { Hono } from "#hono";
 import type { AppEnv } from "./core/http/context.ts";
 import { HttpError } from "./core/http/errors.ts";
 import { json } from "./core/http/respond.ts";

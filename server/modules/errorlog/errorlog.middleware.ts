@@ -1,6 +1,6 @@
 // Around every request: exceptions become 500 {error:"server_error"} and are logged; every 4xx/5xx answer is logged with its code,
 // except answers that are the product working as designed.
-import type { MiddlewareHandler } from "hono";
+import type { MiddlewareHandler } from "#hono";
 import { laterOf, type AppEnv } from "../../core/http/context.ts";
 import { HttpError } from "../../core/http/errors.ts";
 import { isObject } from "../../core/http/request.ts";

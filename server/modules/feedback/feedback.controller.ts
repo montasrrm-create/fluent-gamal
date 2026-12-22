@@ -1,6 +1,6 @@
 // POST /check {mode:"translate", ar, ref, answer, lvl} | {mode:"mission", q, hint, answer, lvl}
 // Any refusal tells the client to show its offline fallback (the reference answer / "try later").
-import { Hono } from "hono";
+import { Hono } from "#hono";
 import { laterOf, type AppEnv } from "../../core/http/context.ts";
 import { isDevHost, platformCache, skipsEdge } from "../../core/http/edgeCache.ts";
 import { isObject, readJson, refuseCrossSite } from "../../core/http/request.ts";

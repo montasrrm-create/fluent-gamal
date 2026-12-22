@@ -10,7 +10,7 @@ import { errorLogging, errorlogRepository, errorlogService } from "../../server/
 import { generatedRepository, generatedService } from "../../server/modules/generated/index.ts";
 import { d1Database } from "../../server/core/db/d1.ts";
 import { HttpError } from "../../server/core/http/errors.ts";
-import { Hono } from "hono";
+import { Hono } from "#hono";
 import * as speech from "../../server/modules/speech/tts.text.ts";
 import * as answer from "../../server/modules/feedback/answer.ts";
 import { parseVerdict } from "../../server/modules/feedback/verdict.ts";

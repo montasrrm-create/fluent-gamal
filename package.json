@@ -2,11 +2,14 @@
   "name": "fluentvibes",
   "private": true,
   "type": "module",
+  "imports": {
+    "#hono": "./server/vendor/hono.gen.js"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "build:site": "node tools/build-site.mjs",
-    "postinstall": "node tools/build-site.mjs --on-host",
+    "vendor": "node tools/vendor-hono.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && stylelint \"src/**/*.css\" && depcruise src server --config .dependency-cruiser.cjs",
     "test": "vitest run --maxWorkers=4",

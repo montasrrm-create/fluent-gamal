@@ -1,7 +1,7 @@
 // GET /content/catalog   published items (metadata) + created tracks (public, short cache)
 // GET /content/me        {plan, ends_at} of the signed-in user
 // GET /content/item/:id  full data if published AND (free OR the caller is Pro); an admin key (x-admin-key) also sees drafts
-import { Hono } from "hono";
+import { Hono } from "#hono";
 import type { AppEnv } from "../../core/http/context.ts";
 import { HttpError, notFound } from "../../core/http/errors.ts";
 import { bearerOf } from "../../core/http/request.ts";

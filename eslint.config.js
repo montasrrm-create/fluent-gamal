@@ -4,7 +4,7 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "node_modules", "js", "css", "data", "functions", "scripts", ".parity", "sw.js", "**/*.gen.ts", "tools/templates", "tools/bidi-kit", "test-results", "playwright-report"] },
+  { ignores: ["dist", "node_modules", "js", "css", "data", "functions", "scripts", ".parity", "sw.js", "**/*.gen.ts", "**/*.gen.js", "tools/templates", "tools/bidi-kit", "test-results", "playwright-report"] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {

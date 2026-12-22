@@ -1,5 +1,5 @@
 // GET /me/subscription — plan and history of the signed-in user
-import { Hono } from "hono";
+import { Hono } from "#hono";
 import type { AppEnv } from "../../core/http/context.ts";
 import { HttpError } from "../../core/http/errors.ts";
 import { bearerOf } from "../../core/http/request.ts";

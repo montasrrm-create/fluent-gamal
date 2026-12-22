@@ -1,6 +1,6 @@
 // MCP over Streamable HTTP, stateless: POST only, answers with application/json.
 // Auth = an admin key (only its SHA-256 is stored), given as Authorization: Bearer <key>, /mcp/<key> or /mcp?key=<key> (many chat apps accept only a URL)
-import { Hono } from "hono";
+import { Hono } from "#hono";
 import type { AppEnv, Ctx } from "../../core/http/context.ts";
 import { bearerOf } from "../../core/http/request.ts";
 import { handleMessage, rpcError } from "./protocol.ts";

@@ -1,5 +1,5 @@
 // POST /push/run|subscribe|activity|settings|test|unsubscribe — guests allowed: the FCM token is the device id
-import { Hono } from "hono";
+import { Hono } from "#hono";
 import type { AppEnv, Ctx } from "../../core/http/context.ts";
 import { badRequest } from "../../core/http/errors.ts";
 import { bearerOf, readObject, type JsonObject } from "../../core/http/request.ts";

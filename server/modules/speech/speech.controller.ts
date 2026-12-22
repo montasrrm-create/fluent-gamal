@@ -1,6 +1,6 @@
 // GET /tts?text=…  → audio/mpeg   ·   POST /stt (recorded audio) → {text}
 // Any refusal tells the client to fall back to the device's own voice or recogniser.
-import { Hono } from "hono";
+import { Hono } from "#hono";
 import { laterOf, type AppEnv } from "../../core/http/context.ts";
 import { platformCache, skipsEdge } from "../../core/http/edgeCache.ts";
 import { HttpError } from "../../core/http/errors.ts";

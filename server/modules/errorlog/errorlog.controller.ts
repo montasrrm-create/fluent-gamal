@@ -1,6 +1,6 @@
 // POST /log — the browser's error reports: {events:[{code, msg, stack, page, n, at, dev, ver}], token?}.
 // Anyone may report (guests too); a valid sign-in token adds the uid. Answers 204 either way.
-import { Hono } from "hono";
+import { Hono } from "#hono";
 import { laterOf, type AppEnv, type Ctx } from "../../core/http/context.ts";
 import { bearerOf, isObject } from "../../core/http/request.ts";
 

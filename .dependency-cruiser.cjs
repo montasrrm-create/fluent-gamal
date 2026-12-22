@@ -25,7 +25,7 @@ module.exports = {
     { name: "server-database-in-repositories", severity: "error", comment: "only repositories (and the container that builds them) touch the database",
       from: { path: "^server/", pathNot: "\\.repository\\.ts$|^server/core/db/|^server/container\\.ts$" }, to: { path: "^server/core/db/" } },
     { name: "server-services-know-no-http-framework", severity: "error", comment: "business logic runs under any client and any host",
-      from: { path: "^server/modules/.*(\\.service|\\.repository|\\.gateway)\\.ts$" }, to: { path: "hono|\\.controller\\.ts$|core/http/context" } },
+      from: { path: "^server/modules/.*(\\.service|\\.repository|\\.gateway)\\.ts$" }, to: { path: "hono\\.gen|\\.controller\\.ts$|core/http/context" } },
     { name: "server-controllers-use-services", severity: "error", comment: "a controller never reaches the database itself",
       from: { path: "\\.controller\\.ts$" }, to: { path: "\\.repository\\.ts$" } },
     { name: "clients-and-server-separate", severity: "error", comment: "the website is one client of the API: it never imports server code, nor the server its code",

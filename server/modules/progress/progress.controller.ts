@@ -1,5 +1,5 @@
 // GET /progress (once per session after sign-in) · PUT /progress (batched, every ~30s while something changed)
-import { Hono } from "hono";
+import { Hono } from "#hono";
 import type { AppEnv } from "../../core/http/context.ts";
 import { badRequest } from "../../core/http/errors.ts";
 import { bearerOf, isObject, readJson } from "../../core/http/request.ts";
