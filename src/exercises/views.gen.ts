@@ -9,6 +9,7 @@ export const VIEWS: Record<string, () => Promise<{ default: ComponentType<never>
   "mission": () => import("./mission/View"),
   "note": () => import("./note/View"),
   "order": () => import("./order/View"),
+  "passage": () => import("./passage/View"),
   "quiz": () => import("./quiz/View"),
   "shadow": () => import("./shadow/View"),
   "skill": () => import("./skill/View"),

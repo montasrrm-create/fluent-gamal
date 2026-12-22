@@ -9,6 +9,7 @@ import { Icon } from "@ui/Icon/Icon";
 import { Mixed } from "@ui/Mixed/Mixed";
 import { ProgressBar } from "@ui/ProgressBar/ProgressBar";
 import { TrackIcon } from "@ui/TrackIcon/TrackIcon";
+import { countedNoun } from "@ui/text/count";
 import css from "./NextCard.module.css";
 
 interface Props {
@@ -20,7 +21,7 @@ interface Props {
 }
 
 const hintOf = (s: PathStep): string =>
-  s.resume ? "هتكمّل من نفس المكان اللي وقفت فيه" : s.kind === "lesson" ? `${s.minutes} دقايق: قصة، وكلمات، وتمارين` : "شرح القاعدة، وبعدين أسئلة سريعة";
+  s.resume ? "هتكمّل من نفس المكان اللي وقفت فيه" : s.kind === "lesson" ? `${countedNoun(s.minutes, "دقيقة", "دقايق")}: قصة، وكلمات، وتمارين` : "شرح القاعدة، وبعدين أسئلة سريعة";
 
 function AllDone() {
   return (
@@ -43,7 +44,7 @@ export function NextCard({ step, track, level, started }: Props) {
       <div data-src={__FILE__} className={css.box}>
         <p className={css.line}>
           {lesson ? <TrackIcon track={track} /> : <Icon name="dumbbell" />}
-          <span>{lesson ? "درس" : "تمرين قواعد"} · {lesson && track ? <Mixed text={track.name} /> : `${step.minutes} دقايق`}</span>
+          <span>{lesson ? "درس" : "تمرين قواعد"} · {lesson && track ? <Mixed text={track.name} /> : countedNoun(step.minutes, "دقيقة", "دقايق")}</span>
           <Badge>{step.level}</Badge>
         </p>
         <h2 className={css.title}><Mixed text={step.title} /></h2>

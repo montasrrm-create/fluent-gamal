@@ -10,7 +10,7 @@ import type { ContentViewProps } from "../_core/view";
 import type { StoryData } from "./kind";
 import { parseStory, plainText, termKey, type Paragraph } from "./parse";
 import { Term } from "./Term";
-import { useReadAloud } from "./useReadAloud";
+import { useReadAloud } from "../_core/useReadAloud";
 import css from "./View.module.css";
 
 interface TextProps {

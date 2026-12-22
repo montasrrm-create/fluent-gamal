@@ -1,0 +1,266 @@
+{
+ "id": "ai-ptricky",
+ "ar": "فخاخ النص: اقرا الـ docs, وافهم الـ API",
+ "lvl": "B1",
+ "min": 11,
+ "intro": "كل نص هنا مكتوب زي ما أي موديل ممكن يكتبه. مثال: I ran out of time. Did you see it? وبعدين كلام عربي. الـ README مش رواية, والـ setup guide كمان.",
+ "words": [
+  [
+   "run out of",
+   "يخلص منه (وقت, فلوس)",
+   "We ran out of coffee."
+  ],
+  [
+   "set up",
+   "يجهّز الـ server",
+   "Set up the project first."
+  ],
+  [
+   "log in",
+   "يسجّل دخول",
+   "Log in to the dashboard."
+  ],
+  [
+   "look after",
+   "ياخد باله من",
+   "She looks after the servers."
+  ]
+ ],
+ "gloss": [
+  [
+   "deploy",
+   "ينشر الـ app"
+  ],
+  [
+   "dashboard",
+   "لوحة التحكم"
+  ]
+ ],
+ "story": {
+  "title": "Getting Started",
+  "text": "Welcome! This guide helps you [set up|set up] the project in five minutes, even when you are tired. 1. [Log in|log in] to the [dashboard|dashboard]. 2. Make sure you did not [run out of|run out of] disk space. 3. When you are ready, [deploy|deploy] the app.\n\n\"Who will [look after|look after] the server?\" Sami asked. \"You will,\" Nour said, and she laughed. They worked until 10:30, then went home."
+ },
+ "skill": {
+  "name": "قراية الـ docs",
+  "title": "الـ README مش رواية: اقراه بالترتيب ده وهتوفّر ساعات",
+  "html": "<p>أغلب المشاكل حلّها مكتوب في الـ <span class=\"en\">docs</span>. بس محدش بيقراها بالترتيب. اقراها كده:</p><ul><li><b>الـ requirements الأول.</b> لو المشروع عايز Node 18 وعندك 16, هتاخد errors غريبة. اكتب <code>node -v</code> واتأكد.</li><li><b>نفّذ الخطوات بالترتيب:</b> install قبل run. ماتنطّش خطوة!</li></ul><p>التاريخ 2026-11-03, والنسخة 2.1, والنسبة 45%. كل ده لازم يفضل زي ما هو (من غير لخبطة).</p>",
+  "terms": [
+   [
+    "README",
+    "ملف الشرح الأساسي للـ project"
+   ],
+   [
+    "environment variable",
+    "إعداد سري بيتحط بره الـ code"
+   ]
+  ]
+ },
+ "note": {
+  "title": "Have done ولا did؟",
+  "html": "<b>run out of</b> = يخلص منه. Before running the app, install the dependencies. لو قلت run out لوحدها يبقى المعنى ناقص. 1. افتح الـ terminal. 2. اكتب الأمر. 3. استنى النتيجة.<div class=\"formula\">have + V3 = الأثر لسه موجود<br>did → خلص</div>",
+  "ex": [
+   "We have run out of time.",
+   "Did you log in?"
+  ]
+ },
+ "gaps": [
+  [
+   "We ___ milk, so I went to the shop.",
+   "ran out of",
+   "الجملة محتاجة ran out of. يعني اللبن خلص. مش ran out لوحدها."
+  ],
+  [
+   "Please ___ to see your messages.",
+   "log in",
+   "log in = يسجّل دخول. login كلمة واحدة تبقى اسم, مش فعل."
+  ],
+  [
+   "Who will ___ the baby?",
+   "look after",
+   "look after = ياخد باله من. She looks after her brother."
+  ]
+ ],
+ "quiz": [
+  [
+   "\"We ran out of time.\" What does it mean?",
+   [
+    "No time is left",
+    "We ran fast",
+    "We have time"
+   ],
+   0,
+   "معناها الوقت خلص. ran out of = خلص من عندنا. ran fast حاجة تانية: دي الجري."
+  ],
+  [
+   "إيه الفرق بين set up والـ setup؟",
+   [
+    "set up فعل, والـ setup اسم",
+    "مفيش فرق"
+   ],
+   0,
+   "الفعل كلمتين: set up. الاسم كلمة واحدة: setup. Set up the server. The setup was easy."
+  ]
+ ],
+ "order": [
+  {
+   "en": "We ran out of coffee",
+   "ar": "القهوة خلصت (الـ coffee)",
+   "why": "run out of فعلها الماضي ran out of. We ran out of coffee."
+  },
+  {
+   "en": "Please set up the server",
+   "ar": "جهّز الـ server, لو سمحت",
+   "why": "please في الأول, وبعدها الفعل set up كلمتين."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "الوقت خلص, ومفيش deploy النهارده.",
+   "en": "We ran out of time, so there is no deploy today.",
+   "why": "الوقت خلص = We ran out of time. so بتربط السبب بالنتيجة."
+  }
+ ],
+ "shadow": [
+  "We ran out of time."
+ ],
+ "mission": [
+  "Write three sentences about a problem at work. Use two phrases from the lesson.",
+  "We ran out of time, so I set up the server at night."
+ ],
+ "passage": {
+  "title": "One Night, One Server",
+  "text": "The server was running out of memory at 2:30 a.m., and nobody knew why. Sami woke up, turned the laptop on, and read the error message twice. \"Don't panic,\" he said. \"We've seen this before.\"\n\nHe called Nour. She didn't pick up. He called again, and this time she picked it up at once. \"Look the error up,\" she told him, \"and write it down.\" They figured the problem out together: a well-known bug in a pull request from Friday.",
+  "glossary": [
+   {
+    "en": "server",
+    "ar": "الـ server, الجهاز اللي شايل الموقع"
+   },
+   {
+    "en": "run out of",
+    "ar": "يخلص منه (memory, وقت)"
+   },
+   {
+    "en": "memory",
+    "ar": "ذاكرة الـ server"
+   },
+   {
+    "en": "a.m.",
+    "ar": "الصبح (قبل الضهر)"
+   },
+   {
+    "en": "know",
+    "ar": "يعرف"
+   },
+   {
+    "en": "Sami",
+    "ar": "سامي"
+   },
+   {
+    "en": "wake up",
+    "ar": "يصحى"
+   },
+   {
+    "en": "turn on",
+    "ar": "يشغّل",
+    "split": true
+   },
+   {
+    "en": "laptop",
+    "ar": "لابتوب"
+   },
+   {
+    "en": "read",
+    "ar": "يقرا"
+   },
+   {
+    "en": "error message",
+    "ar": "رسالة الـ error"
+   },
+   {
+    "en": "twice",
+    "ar": "مرتين"
+   },
+   {
+    "en": "panic",
+    "ar": "يتوتر ويخاف"
+   },
+   {
+    "en": "say",
+    "ar": "يقول"
+   },
+   {
+    "en": "see",
+    "ar": "يشوف"
+   },
+   {
+    "en": "call",
+    "ar": "يتصل بـ"
+   },
+   {
+    "en": "Nour",
+    "ar": "نور"
+   },
+   {
+    "en": "pick up",
+    "ar": "يرد على التليفون",
+    "split": true,
+    "note": "pick up ليها معاني تانية: يشيل, أو يوصّل حد. هنا معناها يرد. مثال: She didn't pick up the phone."
+   },
+   {
+    "en": "time",
+    "ar": "مرة / وقت"
+   },
+   {
+    "en": "at once",
+    "ar": "فورًا"
+   },
+   {
+    "en": "look up",
+    "ar": "يدوّر على معلومة (في Google مثلًا)",
+    "split": true
+   },
+   {
+    "en": "error",
+    "ar": "غلطة"
+   },
+   {
+    "en": "tell",
+    "ar": "يقول لـ"
+   },
+   {
+    "en": "write down",
+    "ar": "يكتب عشان ماينساش",
+    "split": true
+   },
+   {
+    "en": "figure out",
+    "ar": "يفهم أو يلاقي الحل",
+    "split": true
+   },
+   {
+    "en": "problem",
+    "ar": "مشكلة"
+   },
+   {
+    "en": "together",
+    "ar": "مع بعض"
+   },
+   {
+    "en": "well-known",
+    "ar": "معروف"
+   },
+   {
+    "en": "bug",
+    "ar": "غلطة في الـ code"
+   },
+   {
+    "en": "pull request",
+    "ar": "طلب دمج الـ code"
+   },
+   {
+    "en": "Friday",
+    "ar": "الجمعة"
+   }
+  ]
+ }
+}

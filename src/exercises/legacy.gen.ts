@@ -5,6 +5,7 @@ import { fromLegacy as match } from "./match/legacy";
 import { fromLegacy as mission } from "./mission/legacy";
 import { fromLegacy as note } from "./note/legacy";
 import { fromLegacy as order } from "./order/legacy";
+import { fromLegacy as passage } from "./passage/legacy";
 import { fromLegacy as quiz } from "./quiz/legacy";
 import { fromLegacy as shadow } from "./shadow/legacy";
 import { fromLegacy as skill } from "./skill/legacy";
@@ -20,6 +21,7 @@ export const FROM_LEGACY: Record<string, (L: Record<string, unknown>) => unknown
   "mission": mission,
   "note": note,
   "order": order,
+  "passage": passage,
   "quiz": quiz,
   "shadow": shadow,
   "skill": skill,

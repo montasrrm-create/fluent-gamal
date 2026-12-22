@@ -1,0 +1,1 @@
+var e=(e,t,n)=>`${e} ${e>=2&&e<=10?n:t}`;export{e as t};

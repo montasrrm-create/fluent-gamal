@@ -53,8 +53,9 @@ export function createAudio(d: AudioDeps): Audio {
       if (next) void load(next);                           // the next sentence downloads while this one plays
       heard = await playOne({ el, load, device, log }, s, list[i] ?? "", rate) || heard;
     }
+    const stopped = !s.live;                               // the learner moved on: not a silent phone
     s.live = false;
-    return heard || list.length === 0;
+    return heard || stopped || list.length === 0;
   }
 
   return { speak, stop, sfx, warm, canSpeak: el !== null || win.synth !== undefined };

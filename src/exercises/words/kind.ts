@@ -41,6 +41,8 @@ export default defineKind<WordsData, WordsItem>({
   practice: { one: "كلمة", many: "كلمات", as: chooseMeaning },
   schema: WordsData,
   items: data => data.items,
+  giveUp: "مش عارف",
+  reveal: item => `${item.en} = ${item.ar}`,
   // the word itself: stays stable if the lesson's word order changes (mistakes, saved-for-later)
   itemKey: item => item.en.toLowerCase(),
   // no mistakes(): the lesson's words all join word review when it ends (services/progress addWords)

@@ -1,7 +1,6 @@
 // What the AI teacher is told. Changing any text here changes verdicts: bump CHECK_VERSION (answer.ts) with it.
+import type { ChatMessage } from "../../core/ai/ports.ts";
 import type { Answer } from "./answer.ts";
-
-export interface ChatMessage { role: "system" | "user"; content: string }
 
 const SYS = `You are a warm, sharp English teacher for Egyptian learners. Reply with ONLY one JSON object, nothing else:
 {"status":"correct|close|wrong","fixed":"...","note":"...","wrong":"...","right":"..."}

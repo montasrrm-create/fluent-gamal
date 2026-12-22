@@ -1,5 +1,6 @@
 .tile {
   min-block-size: var(--tap);
+  min-inline-size: var(--tap);
   padding-block: var(--space-1);
   padding-inline: var(--space-3);
   border: 1.5px solid var(--border-2);

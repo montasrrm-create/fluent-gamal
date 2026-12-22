@@ -25,14 +25,14 @@ export const subscriptionsRepository = (db: Database) => ({
   /** revoke every active and future period of this email */
   async revoke(email: string, note: string | null): Promise<number> {
     const n = await db.run(`UPDATE subscriptions SET revoked_at = ?1,
-        note = CASE WHEN ?3 IS NULL THEN note ELSE COALESCE(note || ' | ', '') || ?3 END
+        note = CASE WHEN CAST(?3 AS TEXT) IS NULL THEN note ELSE COALESCE(note || ' | ', '') || ?3 END
       WHERE ${ACTIVE} AND email = ?2`, nowIso(), email, note);
     await db.run(`UPDATE users SET plan = 'free' WHERE LOWER(email) = ?1`, email);
     return n;
   },
   list: (email: string | null, active: boolean | null) => db.all<Period>(
-    `SELECT * FROM subscriptions WHERE (?2 IS NULL OR email = ?2)
-       AND (?3 IS NULL OR (?3 = 1 AND ${RUNNING}) OR (?3 = 0 AND NOT (${RUNNING})))
+    `SELECT * FROM subscriptions WHERE (CAST(?2 AS TEXT) IS NULL OR email = ?2)
+       AND (CAST(?3 AS INTEGER) IS NULL OR (?3 = 1 AND ${RUNNING}) OR (?3 = 0 AND NOT (${RUNNING})))
      ORDER BY email, starts_at`, nowIso(), email, active === null ? null : active ? 1 : 0),
 });
 export type SubscriptionsRepository = ReturnType<typeof subscriptionsRepository>;

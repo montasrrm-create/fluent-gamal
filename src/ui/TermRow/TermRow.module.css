@@ -1,0 +1,22 @@
+.term {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.words {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.en {
+  justify-self: start;
+  font-weight: 600;
+}
+
+.ar {
+  color: var(--text-2);
+}

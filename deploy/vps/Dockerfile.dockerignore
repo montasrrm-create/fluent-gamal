@@ -1,0 +1,8 @@
+# everything except what the Dockerfile copies
+*
+!deploy/vps/package.json
+!server
+!migrations
+!dist
+!scripts/move-database.mjs
+!scripts/new-admin-key.mjs

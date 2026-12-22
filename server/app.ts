@@ -23,7 +23,7 @@ function api(): Hono<AppEnv> {
     .route("/content", contentRoutes())
     .route("/push", notificationRoutes());
   return new Hono<AppEnv>()
-    .get("/health", c => json({ ok: true, db: c.var.services.hasDatabase, auth: true, tts: !!c.env.AI }))
+    .get("/health", c => json({ ok: true, db: c.var.services.hasDatabase, auth: true, tts: c.var.services.tts.available() }))
     .route("/tts", ttsRoutes())
     .route("/stt", sttRoutes())
     .route("/check", feedbackRoutes())

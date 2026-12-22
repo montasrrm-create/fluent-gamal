@@ -8,6 +8,9 @@ const TONE = { "circle-x": css.bad, "circle-check": css.ok, "triangle-alert": cs
 
 const textOf = (nodes: RichNode[]): string => nodes.map(n => (n.kind === "text" ? n.text : n.kind === "el" ? textOf(n.children) : "")).join("");
 
+/** a short English phrase stays on one line: cut in two, its halves would sit at opposite ends of an Arabic line */
+const WHOLE_MAX = 22;
+
 /** an isolated run in English says so, for screen readers and fonts */
 const isEnglishRun = (n: Extract<RichNode, { kind: "el" }>) => {
   if (n.tag !== "bdi") return false;
@@ -15,17 +18,22 @@ const isEnglishRun = (n: Extract<RichNode, { kind: "el" }>) => {
   return /[A-Za-z]/.test(text) && !/[\u0600-\u06FF]/.test(text);
 };
 
+/** class, language and direction of one element */
+function attributes(n: Extract<RichNode, { kind: "el" }>) {
+  const english = n.classes.includes("en") || n.classes.includes("ex"), run = isEnglishRun(n);
+  const whole = run && textOf(n.children).length <= WHOLE_MAX ? css.whole : "";
+  return {
+    className: [...n.classes.map(c => css[c]), whole].filter(Boolean).join(" ") || undefined,
+    lang: english || run ? "en" : undefined,
+    dir: n.dir ?? (english ? "ltr" : undefined),
+  };
+}
+
 export function renderNodes(nodes: RichNode[]): ReactNode[] {
   return nodes.map((n, k) => {
     if (n.kind === "text") return n.text;
     if (n.kind === "icon") return <span key={k} className={`${css.icon} ${TONE[n.name] ?? ""}`}><Icon name={n.name} /></span>;
     if (n.tag === "br") return createElement("br", { key: k });
-    const english = (n.classes.includes("en") || n.classes.includes("ex"));
-    return createElement(n.tag, {
-      key: k,
-      className: n.classes.map(c => css[c] ?? "").join(" ") || undefined,
-      lang: english || isEnglishRun(n) ? "en" : undefined,
-      dir: n.dir ?? (english ? "ltr" : undefined),
-    }, ...renderNodes(n.children));
+    return createElement(n.tag, { key: k, ...attributes(n) }, ...renderNodes(n.children));
   });
 }

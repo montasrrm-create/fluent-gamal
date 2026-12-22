@@ -1,4 +1,6 @@
+/* the line is English: its speaker sits where the sentence starts */
 .line {
+  direction: ltr;
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);

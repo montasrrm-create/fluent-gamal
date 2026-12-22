@@ -2,10 +2,23 @@
 // exercises use. Lives in pages because only pages may see both layers.
 import { NO_DEVICE, type Capabilities } from "@exercises/_core/capabilities";
 import type { Audio, Speech } from "@services/contracts";
+import { toast } from "@ui/Toast/toast";
+
+const TELL_AGAIN_MS = 60_000;
+
+/** says so when nothing could be heard, at most once a minute: a silent button looks broken */
+function tellIfSilent(now: () => number = Date.now): (heard: boolean) => boolean {
+  let last = -TELL_AGAIN_MS;
+  return heard => {
+    if (!heard && now() - last >= TELL_AGAIN_MS) { last = now(); toast("الصوت مش شغال دلوقتي. اتأكد من النت وجرّب تاني بعد شوية", "bad"); }
+    return heard;
+  };
+}
 
 export function deviceFrom(audio: Audio, speech: Speech, draft: Capabilities["draft"] = NO_DEVICE.draft): Capabilities {
+  const told = tellIfSilent();
   return {
-    speak: (text, opts) => audio.speak(text, opts),
+    speak: async (text, opts) => told(await audio.speak(text, opts)),
     stop: () => { audio.stop(); speech.stop(); },
     canSpeak: audio.canSpeak,
     draft,

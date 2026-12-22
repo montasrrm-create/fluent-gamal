@@ -37,6 +37,10 @@
   text-align: center;
 }
 
+.whole {
+  white-space: nowrap;
+}
+
 .fl {
   display: block;
 }

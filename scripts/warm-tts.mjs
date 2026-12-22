@@ -2,13 +2,15 @@
 // grammar units can say, so the first learner to open a lesson never waits for the AI and the audio is fixed.
 // Runs daily from .github/workflows/warm-tts.yml shortly before the Workers AI free allocation resets (00:00 UTC),
 // so it only spends what learners left unused that day. It stops at the first sign the quota is gone
-// (3 failures in a row), and clips that already exist cost nothing (x-tts: hit / db).
-//   node scripts/warm-tts.mjs [https://fluent-gamal.pages.dev] [--dry]
+// (3 failures in a row) or after --max-chars new characters (GitHub often starts it hours late, on the next day's
+// allowance, which belongs to the learners), and clips that already exist cost nothing (x-tts: hit / db).
+//   node scripts/warm-tts.mjs [https://fluent-gamal.pages.dev] [--max-chars 1200] [--dry]
 // The app's own splitter, so every request hits the same cache key the app uses (Node 24: runs TypeScript as it is).
 import { ttsSplit } from "../src/services/audio/text.ts";
 import { loadBuiltins } from "./lib/builtins.mjs";
 
 const host = (process.argv.find(a => a.startsWith("http")) || "https://fluent-gamal.pages.dev").replace(/\/$/, "");
+const limit = Number(process.argv[process.argv.indexOf("--max-chars") + 1]) || Infinity;
 const dry = process.argv.includes("--dry");
 const { LESSONS: lessons, GRAMMAR } = loadBuiltins();
 
@@ -36,6 +38,7 @@ for (const c of clips) {
   } catch { src = "fail"; }
   tally[src] = (tally[src] || 0) + 1;
   if (src === "ai") aiChars += c.length;
+  if (aiChars >= limit) { console.log(`${limit} new characters today: the rest of the allowance is for the learners.`); break; }
   failRow = src === "fail" ? failRow + 1 : 0;
   if (failRow >= 3) { console.log("3 failures in a row: today's AI quota is used up, stopping."); break; }
 }

@@ -1,0 +1,33 @@
+.para {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 2;
+  overflow-wrap: break-word;
+}
+
+.word {
+  cursor: pointer;
+  user-select: text;
+}
+
+.joint {
+  white-space: pre-wrap;
+}
+
+/* a faint line so learners notice that these words are one unit */
+.multi {
+  text-decoration: underline dotted var(--text-3);
+  text-underline-offset: 0.35em;
+}
+
+.word:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.on {
+  background: var(--primary);
+  color: var(--on-primary);
+  text-decoration-color: var(--on-primary);
+  box-decoration-break: clone;
+}

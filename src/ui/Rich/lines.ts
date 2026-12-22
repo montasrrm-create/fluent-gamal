@@ -10,7 +10,8 @@ const MIN_WORDS = 3;
 
 const isExample = (line: RichNode[]): boolean => {
   const text = line.map(textOf).join("").trim();
-  return /^["“]?[A-Z]/.test(text) && !AR.test(text) && text.split(/\s+/).length >= MIN_WORDS && line.every(n => n.kind !== "el" || !BLOCK.has(n.tag));
+  const words = text.split(/\s+/).length;
+  return (/^["“]?[A-Z]/.test(text) ? words >= MIN_WORDS : /^["“]?[a-z]/.test(text) && words >= 5 && !/[=+→]/.test(text)) && !AR.test(text) && line.every(n => n.kind !== "el" || !BLOCK.has(n.tag));
 };
 const BLOCK = new Set(["p", "div", "ul", "ol", "li"]);
 const example = (children: RichNode[]): El => ({ kind: "el", tag: "span", classes: ["ex"], dir: "ltr", children });

@@ -62,10 +62,15 @@ const AR_END = new RegExp(`[${AR_LETTERS}\\u064B-\\u065F؟!.»]`);
 /** numbers only: "150 ÷ 3 = 50", "4–6", "2026-11-03" are expressions (one isolate); a plain number is not */
 const isExpression = (core: string) => /[÷×=+<>*−–/]|\d[-:]\d/.test(core);
 
+/** "مستوى B1: 0 من 13": the number after the mark belongs to the Arabic that follows, not to the English word */
+const WORD_THEN_NUMBER = /^(.*[A-Za-z][^\s]*[:;,])([\uE100-\uF8FF]*\s+[\uE100-\uF8FF]*\d[\d.,%]*[\uE100-\uF8FF]*)$/;
+
 export function englishRuns(text: string, tags: TagTable): string {
   return text.replace(EN_RUN, (m: string) => {
     const core = m.replace(/[\uE100-\uF8FF]/g, "");
     if (!/[A-Za-z]/.test(core) && countAtoms(core) < 2) return isExpression(core) ? englishRun(m, tags) : m;
+    const cut = WORD_THEN_NUMBER.exec(m);
+    if (cut) return englishRun(cut[1] ?? "", tags) + (cut[2] ?? "");
     return splitAtBracket(m, x => englishRuns(x, tags), EN_START, EN_END) ?? englishRun(m, tags);
   });
 }

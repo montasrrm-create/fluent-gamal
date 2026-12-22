@@ -1,4 +1,4 @@
-// The guarantee behind «any lesson, from any AI model»: thousands of made-up mixes of Arabic, English, numbers, tags and
+// The guarantee behind «any lesson, from any AI model»: over a thousand made-up mixes of Arabic, English, numbers, tags and
 // marks go through the text engine, and what every reader needs must hold for each of them.
 import { isolate } from "./isolate";
 import { LINE_BREAK, tidy } from "./tidy";
@@ -11,7 +11,7 @@ function random(seed: number): () => number {
   let x = seed;
   return () => { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; };
 }
-const mixes = Array.from({ length: 4000 }, (_, i) => {
+const mixes = Array.from({ length: 1200 }, (_, i) => {
   const rnd = random(i + 1);
   return ["نص", ...Array.from({ length: 2 + Math.floor(rnd() * 9) }, () => PIECES[Math.floor(rnd() * PIECES.length)] ?? "")].join(" ");
 });

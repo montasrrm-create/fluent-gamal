@@ -1,0 +1,68 @@
+# FluentVibes on one VPS: PostgreSQL, the app (as many copies as you like), the reminder clock, and Caddy for HTTPS.
+name: fluentvibes
+
+x-app: &app
+  build:
+    context: ../..
+    dockerfile: deploy/vps/Dockerfile
+  image: fluentvibes:local
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fluentvibes
+      POSTGRES_USER: fluentvibes
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fluentvibes -d fluentvibes"]
+      interval: 5s
+      retries: 20
+
+  app:
+    <<: *app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://fluentvibes:${POSTGRES_PASSWORD}@postgres:5432/fluentvibes
+      PUBLIC_URL: https://${DOMAIN:?set it in .env}
+    deploy:
+      replicas: ${APP_REPLICAS:-2}
+
+  # exactly one, however many app copies run: two clocks could send the same reminder twice
+  reminders:
+    <<: *app
+    command: ["node", "server/platform/cron.ts"]
+    environment:
+      APP_URL: http://app:8080
+    healthcheck:
+      disable: true
+    depends_on:
+      - app
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

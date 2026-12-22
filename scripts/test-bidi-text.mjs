@@ -25,9 +25,14 @@ eq("pure English untouched", n("You're too slow, aren't you? Yes; I am."), "You'
 eq("English-only digits", n("Room 12, floor 3."), "Room 12, floor 3.");
 eq("correct text is not changed", n("الفرق بين such و so في الجملة، وبعدين too + صفة."), "الفرق بين such و so في الجملة، وبعدين too + صفة.");
 eq("english dash and Arabic kept", n("good enough = كفاية (good enough)"), "good enough = كفاية (good enough)");
-eq("a comma after a number is left alone (not after an Arabic word)", n("الساعة 10:30, وبعدين"), "الساعة 10:30, وبعدين");
+eq("a comma after a number or an English word, before Arabic", n("الساعة 10:30, وبعدين الـ docs, وبعدها run, build"), "الساعة 10:30، وبعدين الـ docs، وبعدها run, build");
 
-for (const s of ["هل نحتاج Cache?", "ده ٣, ٤ ; x", "\u200F<bdi>x</bdi> نص ,"]) eq("idempotent: " + s, n(n(s)), n(s));
+eq("Markdown bold and code marks", n("ده **مهم** جدا. `npm run` كده"), "ده مهم جدا. npm run كده");
+eq("Markdown list", n("النقط:\n- افتح الـ app\n* اقفله"), "النقط:\n• افتح الـ app\n• اقفله");
+eq("a line end written as two characters", n("سطر.\\nسطر تاني"), "سطر.\nسطر تاني");
+eq("power sign and English code are kept", n("النتيجة 2 ** 3") + n("use `x` and **y**"), "النتيجة 2 ** 3use `x` and **y**");
+
+for (const s of ["## عنوان **مهم**", "هل نحتاج Cache?", "ده ٣, ٤ ; x", "\u200F<bdi>x</bdi> نص ,"]) eq("idempotent: " + s, n(n(s)), n(s));
 
 const c = normalizeContent({ id: "x-p01", ar: "درس ?", words: [{ en: "slow", ar: "بطيء,", ex: "It's slow." }], list: ["رقم ٥", 7, null], note: { t: "هل ده Cache?" } });
 eq("object: strings fixed at any depth", JSON.stringify(c.data), JSON.stringify({ id: "x-p01", ar: "درس؟", words: [{ en: "slow", ar: "بطيء،", ex: "It's slow." }], list: ["رقم 5", 7, null], note: { t: "هل ده Cache؟" } }));

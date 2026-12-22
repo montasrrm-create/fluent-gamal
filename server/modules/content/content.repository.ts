@@ -24,11 +24,11 @@ export const contentRepository = (db: Database) => {
   return {
     save, remove,
     get: (id: string) => db.first<ContentRow>(`SELECT * FROM content WHERE id = ?1`, id),
-    /** published items, metadata only */
+    /** published items, metadata only (the CASTs below: PostgreSQL must be told the type of a value that may be null) */
     catalog: () => db.all<ContentCard>(`SELECT ${CARD} FROM content WHERE status = 'published' ORDER BY kind, track, sort, id`),
     list: ({ kind = null, track = null, status = null }: ContentFilter = {}) => db.all<ContentInfo>(
       `SELECT ${CARD}, status, created_at, updated_at FROM content
-       WHERE (?1 IS NULL OR kind = ?1) AND (?2 IS NULL OR track = ?2) AND (?3 IS NULL OR status = ?3)
+       WHERE (CAST(?1 AS TEXT) IS NULL OR kind = ?1) AND (CAST(?2 AS TEXT) IS NULL OR track = ?2) AND (CAST(?3 AS TEXT) IS NULL OR status = ?3)
        ORDER BY kind, track, sort, id`, kind, track, status),
     nextSort: async (kind: Kind, track: string) =>
       (await db.first<{ s: number }>(`SELECT COALESCE(MAX(sort), 0) + 10 AS s FROM content WHERE kind = ?1 AND track = ?2`, kind, track))?.s ?? 10,

@@ -5,7 +5,8 @@ import { HREF } from "@services/path/links";
 import type { PathInput } from "@services/path/path";
 import { unitStars } from "@services/progress/gram";
 import { Icon } from "@ui/Icon/Icon";
-import { Page, Section } from "@ui/Page/Page";
+import { Page } from "@ui/Page/Page";
+import { countedNoun } from "@ui/text/count";
 import { RowLink } from "@ui/RowLink/RowLink";
 import { Skeleton } from "@ui/Skeleton/Skeleton";
 import { useApp } from "../_shared/app";
@@ -15,7 +16,7 @@ function GrammarRow({ path }: { path: PathInput }) {
   const units = path.catalog.grammar, stars = units.reduce((n, u) => n + unitStars(path.state, u.id, u.items ?? 0), 0);
   return (
     <RowLink href={HREF.grammar} start={<Icon name="dumbbell" />} title="مكتبة القواعد"
-      hint={<><bdi>{units.length}</bdi> قاعدة · <bdi>{stars}</bdi> نجمة من <bdi>{units.length * 3}</bdi></>} />
+      hint={<>{countedNoun(units.length, "قاعدة", "قواعد")} · {countedNoun(stars, "نجمة", "نجوم")} من <bdi>{units.length * 3}</bdi></>} />
   );
 }
 

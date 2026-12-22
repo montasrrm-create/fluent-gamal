@@ -5,6 +5,7 @@ import { fixture as match } from "./match/fixture";
 import { fixture as mission } from "./mission/fixture";
 import { fixture as note } from "./note/fixture";
 import { fixture as order } from "./order/fixture";
+import { fixture as passage } from "./passage/fixture";
 import { fixture as quiz } from "./quiz/fixture";
 import { fixture as shadow } from "./shadow/fixture";
 import { fixture as skill } from "./skill/fixture";
@@ -19,6 +20,7 @@ export const FIXTURES: Record<string, unknown> = {
   "mission": mission,
   "note": note,
   "order": order,
+  "passage": passage,
   "quiz": quiz,
   "shadow": shadow,
   "skill": skill,

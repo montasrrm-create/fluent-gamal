@@ -31,6 +31,7 @@ export default defineKind<QuizData, QuizItem>({
   practice: { one: "سؤال", many: "أسئلة" },
   schema: QuizData,
   items: data => data.items,
+  reveal: item => (item.answer === null ? null : item.options[item.answer] ?? null),
   itemKey: (_item, i) => String(i),
   why: item => item.why,
   mistakes: (item, key) => (item.answer === null ? [] : [{

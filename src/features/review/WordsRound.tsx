@@ -1,5 +1,6 @@
 // الكلمات: flashcards. See (and hear) one side, remember the other, flip, say if you knew it. A forgotten word comes
 // back at the end of the round.
+import { countedNoun } from "@ui/text/count";
 import { useEffect, useState } from "react";
 import { useCapabilities } from "@exercises/_core/capabilities";
 import { shuffle } from "@exercises/_core/random";
@@ -53,7 +54,7 @@ export function WordsRound({ words, progress, onEnd, onClose }: Props) {
     <FocusPage closeLabel="اخرج من المراجعة" onClose={onClose}
       top={<><ProgressBar value={known / words.length} label="تقدّمك في الكلمات" />{w && <Counter now={known + 1} total={words.length} />}</>}>
       {!w ? (
-        <EndCard icon="circle-check" title="خلّصت الكلمات" points={known * POINTS} lines={[`راجعت ${known} كلمة. هتظهر لك تاني في الوقت المناسب.`]}>
+        <EndCard icon="circle-check" title="خلّصت الكلمات" points={known * POINTS} lines={[`راجعت ${countedNoun(known, "كلمة", "كلمات")}. هتظهر لك تاني في الوقت المناسب.`]}>
           <Button variant="primary" block icon="chevron-right" onClick={onClose}>رجوع للمراجعة</Button>
         </EndCard>
       ) : (

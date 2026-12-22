@@ -1,15 +1,18 @@
+import type { Audio, Speech } from "@services/contracts";
+import { toasts } from "@ui/Toast/toast";
 import { deviceFrom } from "./device";
 
-test("speak passes through; listen silences the sound first and keeps the reason of a failure", async () => {
-  const audio = { speak: vi.fn(() => Promise.resolve(true)), stop: vi.fn(), warm: vi.fn(), sfx: vi.fn(), canSpeak: true };
-  const results = [{ ok: true as const, text: " hi " }, { ok: true as const, text: "  " }, { ok: false as const, error: "denied" as const }];
-  const speech = { supported: true, stop: vi.fn(), listen: vi.fn(() => Promise.resolve(results.shift() ?? { ok: false as const, error: "aborted" as const })) };
-  const d = deviceFrom(audio, speech);
-  await d.speak("go", { rate: 0.7 });
-  expect(audio.speak).toHaveBeenCalledWith("go", { rate: 0.7 });
-  expect(await d.listen()).toEqual({ text: "hi" });
-  expect(audio.stop).toHaveBeenCalledTimes(1);
-  expect(await d.listen()).toEqual({ problem: "no-speech" });
-  expect(await d.listen()).toEqual({ problem: "denied" });
-  expect(d.canListen).toBe(true);
+const speech = { supported: false } as Speech;
+const audioThat = (heard: boolean) => ({ canSpeak: true, speak: () => Promise.resolve(heard) }) as unknown as Audio;
+
+test("no sound at all: the learner is told, once for many taps", async () => {
+  const device = deviceFrom(audioThat(false), speech);
+  await device.speak("Hi."); await device.speak("Hi.");
+  expect(toasts.get().filter(t => t.text.includes("الصوت مش شغال"))).toHaveLength(1);
+});
+
+test("sound that played says nothing", async () => {
+  const before = toasts.get().length;
+  await deviceFrom(audioThat(true), speech).speak("Hi.");
+  expect(toasts.get()).toHaveLength(before);
 });

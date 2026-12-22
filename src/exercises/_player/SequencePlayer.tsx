@@ -49,7 +49,7 @@ export function SequencePlayer<P extends Play>({ plays, onItem, onMove, onDone }
   };
   return (
     <div data-src={__FILE__} className={css.step}>
-      <p className={css.count}><bdi>{index + 1}</bdi> من <bdi>{plays.length}</bdi></p>
+      {plays.length > 1 && <p className={css.count}><bdi>{index + 1}</bdi> من <bdi>{plays.length}</bdi></p>}
       <OnePlay key={index} play={play} onSettled={report} onNext={next} />
     </div>
   );

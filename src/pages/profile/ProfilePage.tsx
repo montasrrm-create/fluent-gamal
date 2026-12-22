@@ -15,6 +15,7 @@ import { Nudge } from "@ui/Nudge/Nudge";
 import { Page, Section } from "@ui/Page/Page";
 import { RowLink } from "@ui/RowLink/RowLink";
 import { toast } from "@ui/Toast/toast";
+import { countedNoun } from "@ui/text/count";
 import { useBusy } from "@ui/hooks/useBusy";
 import { useLoaded, useStore } from "@ui/hooks/useStore";
 import { useApp } from "../_shared/app";
@@ -23,7 +24,7 @@ import { useCelebrateOnOpen } from "../_shared/usePath";
 import css from "./ProfilePage.module.css";
 
 const SAMPLE = "Hi! Is this speed comfortable for you? Great, let's keep going.";
-const topics = (n: number) => (n === 1 ? "موضوع واحد" : n === 2 ? "موضوعين" : `${n} مواضيع`);
+const topics = (n: number) => (n === 0 ? "لسه ماخترتش" : n === 1 ? "موضوع واحد" : n === 2 ? "موضوعين" : countedNoun(n, "موضوع", "مواضيع"));
 
 /** the account shown: the confirmed one, or the remembered one while Firebase answers */
 function useAccount() {

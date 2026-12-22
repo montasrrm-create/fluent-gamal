@@ -3,6 +3,7 @@ import type { Catalog, Track } from "@schema/catalog";
 import type { GrammarUnit } from "@schema/grammar";
 import type { Lesson } from "@schema/lesson";
 import { loadUnit } from "@exercises/_drill/loadUnit";
+import { kindOf } from "@exercises/_player/StepPlayer";
 import { loadLesson, type LoadError } from "@exercises/loadLesson";
 import type { Services } from "@services/app";
 import { DEMO } from "./demo";
@@ -23,12 +24,6 @@ export async function loadAll({ content, log }: Services, id: string): Promise<L
   return { ok: true, lesson, unit: unit?.ok ? unit.unit : null, track: catalog.tracks.find(t => t.id === lesson.track), catalog };
 }
 
-/** everything the lesson says, in the order it is met (warmed up so taps play at once) */
-export function spoken({ words, steps }: Lesson): string[] {
-  const texts = steps.flatMap(s => {
-    const d = s.data as { title?: unknown; text?: unknown; items?: unknown };
-    if (s.type === "story") return [d.title, String(d.text ?? "").replace(/\[([^\]|]+)(?:\|[^\]]+)?\]/g, "$1")];
-    return s.type === "shadow" && Array.isArray(d.items) ? d.items.map(x => (x as { en?: unknown }).en) : [];
-  });
-  return [...texts, ...words.map(w => w[0])].filter((t): t is string => typeof t === "string" && t !== "");
-}
+/** everything the lesson says, in the order it is met (warmed up so taps play at once); each type knows its own */
+export const spoken = ({ words, steps }: Lesson): string[] =>
+  [...steps.flatMap(s => kindOf(s.type)?.says?.(s.data) ?? []), ...words.map(w => w[0])].filter(t => t !== "");

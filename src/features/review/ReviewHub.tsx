@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Button } from "@ui/Button/Button";
 import { Card } from "@ui/Card/Card";
 import { Icon, type IconName } from "@ui/Icon/Icon";
+import { countedNoun } from "@ui/text/count";
 import css from "./ReviewHub.module.css";
 
 export type Session = "mistakes" | "later" | "words" | "all-words";
@@ -27,11 +28,11 @@ function mostUseful(w: Waiting): Session | null {
   return w.due ? "words" : w.later ? "later" : null;
 }
 function wordsText(w: Waiting): ReactNode {
-  if (w.due) return <><bdi>{w.due}</bdi> كلمة ميعاد مراجعتها النهارده.</>;
+  if (w.due) return <>{countedNoun(w.due, "كلمة", "كلمات")} ميعاد مراجعتها النهارده.</>;
   return w.words ? "مفيش كلمات ميعادها النهارده. ارجع بكرة." : "خلّص أول درس والكلمات هتظهر هنا.";
 }
 const laterText = (n: number): ReactNode =>
-  (n ? <><bdi>{n}</bdi> {n >= 2 && n <= 10 ? "تمارين" : "تمرين"} عدّيته أو دوست فيه «مش عارف». مستنيينك هنا وقت ما تحب.</>
+  (n ? <>{countedNoun(n, "تمرين", "تمارين")} عدّيته أو دوست فيه «مش عارف». مستنيينك هنا وقت ما تحب.</>
     : "أي تمرين تتخطّاه أو تدوس فيه «مش عارف» هيستناك هنا، فاتخطّى وإنت مرتاح.");
 
 export function ReviewHub({ waiting: w, onStart }: { waiting: Waiting; onStart: (s: Session) => void }) {
@@ -41,7 +42,7 @@ export function ReviewHub({ waiting: w, onStart }: { waiting: Waiting; onStart: 
   return (
     <div data-src={__FILE__} className={css.hub}>
       <Part icon="repeat-2" title="غلطاتك" action={w.mistakes ? go("mistakes", "راجع غلطاتك") : undefined}>
-        {w.mistakes ? <><bdi>{w.mistakes}</bdi> سؤال غلطت فيه. هنسألهولك لحد ما تجاوبه صح مرتين.</> : "مفيش غلطات مستنياك. أي سؤال تغلط فيه هييجي هنا."}
+        {w.mistakes ? <>{countedNoun(w.mistakes, "سؤال", "أسئلة")} غلطت فيه. هنسألهولك لحد ما تجاوبه صح مرتين.</> : "مفيش غلطات مستنياك. أي سؤال تغلط فيه هييجي هنا."}
       </Part>
       <Part icon="bookmark" title="سبتها لبعدين" action={w.later ? go("later", "اتمرّن عليهم") : undefined}>
         {laterText(w.later)}

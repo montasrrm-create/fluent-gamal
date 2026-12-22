@@ -10,7 +10,7 @@
 | `parse.ts` | تحويل النص لفقرات وكلمات (pure، من غير HTML خالص)، والاختبار في `parse.test.ts` |
 | `View.tsx` + `View.module.css` | شكل الخطوة كلها: زرار السماع («اسمع القصة»/«وقّف» بـ `Button` و`pressed`)، والنص، وزرار «خلصت القصة» (`Button` primary block) |
 | `Term.tsx` + `Term.module.css` | الكلمة الملوّنة وفقاعة المعنى (`aria-expanded`) |
-| `useReadAloud.ts` | قراية القصة جزء جزء عن طريق `useCapabilities()`. «وقّف» بيوقف بعد الجزء اللي بيتقري |
+| `_core/useReadAloud.ts` | قراية القصة جزء جزء عن طريق `useCapabilities()`، مشتركة مع «القطعة». «وقّف» بيوقف بعد الجزء اللي بيتقري |
 | `legacy.ts` | `fromLegacy()`: بيحوّل درس قديم (`story` + `words` + `gloss`) للشكل الجديد، والاختبار على دروس `content/lessons/` الحقيقية |
 | `fixture.ts` | مثال طويل (المعرض، والـ tests، وPlaywright) |
 

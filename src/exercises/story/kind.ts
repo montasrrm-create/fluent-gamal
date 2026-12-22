@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { english, pair } from "@schema/text";
 import { defineKind } from "../_core/kind";
-import { linkedKeys, markupProblems, termKey } from "./parse";
+import { linkedKeys, markupProblems, parseStory, plainText, termKey } from "./parse";
 
 export const TEXT_MIN = 300;
 export const TEXT_MAX = 4000;
@@ -41,4 +41,5 @@ export default defineKind<StoryData>({
   role: "content",
   practice: { one: "قصة", many: "قصص", then: "quiz" },
   schema: StoryData,
+  says: d => [d.title, ...parseStory(d.text).map(plainText)],
 });

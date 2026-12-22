@@ -21,6 +21,12 @@
   font-size: 1.3rem;
 }
 
+.name {
+  margin: 0;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
 .points {
   margin: 0;
   color: var(--primary);

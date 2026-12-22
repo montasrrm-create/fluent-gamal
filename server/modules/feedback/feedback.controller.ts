@@ -8,13 +8,14 @@ import { json } from "../../core/http/respond.ts";
 import { readAnswer } from "./answer.ts";
 
 const MAX_BODY = 4000;
-const trialModel = (body: unknown, url: string): string | null =>
-  isDevHost(url) && isObject(body) && typeof body.model === "string" && /^@cf\/[\w./-]+$/.test(body.model) ? body.model : null;
+/** dev hosts may name a model; the service checks that the provider knows such a name */
+const wantedModel = (body: unknown, url: string): string | null =>
+  isDevHost(url) && isObject(body) && typeof body.model === "string" ? body.model : null;
 
 export const feedbackRoutes = () => new Hono<AppEnv>().post("/", async c => {
   const request = c.req.raw;
   refuseCrossSite(request);
   const body = await readJson(request, MAX_BODY, "too_long");
   return json(await c.var.services.feedback.check(readAnswer(body), { origin: new URL(request.url).origin, cache: platformCache(),
-    readCache: !skipsEdge(request), later: laterOf(c), trial: trialModel(body, request.url) }));
+    readCache: !skipsEdge(request), later: laterOf(c), wanted: wantedModel(body, request.url) }));
 });

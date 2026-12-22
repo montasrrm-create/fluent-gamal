@@ -19,10 +19,11 @@ export { validateLesson, validateGrammar, exampleLesson, exampleGrammar, sizeErr
 export { BIDI_VER } from "../../server/modules/authoring/text/normalize.ts";
 export { EXAMPLE_GRAMMAR } from "../../server/modules/authoring/builtin.gen.ts";
 export { ICON_NAMES, TRACK_ICONS } from "../../server/modules/tracks/index.ts";
-export { cleanText, STT_MODELS, MAX_BYTES } from "../../server/modules/speech/stt.service.ts";
-export { MODELS } from "../../server/modules/feedback/feedback.service.ts";
+import { TTS_MODEL } from "../../server/core/ai/cloudflare.ts";
+export { STT_MODELS, TEXT_MODELS as MODELS, TTS_VOICE } from "../../server/core/ai/cloudflare.ts";
+export { cleanText, MAX_BYTES } from "../../server/modules/speech/stt.service.ts";
 export { messages } from "../../server/modules/feedback/prompt.ts";
-export const { TTS_VERSION, TTS_VOICE, MAX_CHARS, normalizeText } = speech, { loose } = answer;
+export const { TTS_VERSION, MAX_CHARS, normalizeText } = speech, { loose } = answer;
 export const parseReply = parseVerdict, fingerprint = fp, cleanPage = cp;
 
 const context = waitUntil => ({ waitUntil: waitUntil ?? (p => { Promise.resolve(p).catch(() => {}); }), passThroughOnException() {} });
@@ -108,7 +109,7 @@ export const handleTts = withCache, handleCheck = withCache, handleStt = withCac
 const outcome = (work, key) => { try { return { [key]: work() }; } catch (e) { if (e instanceof HttpError) return { error: e.code, status: e.status }; throw e; } };
 export const validateText = raw => outcome(() => speech.speakable(raw), "text");
 export const validateAnswer = body => outcome(() => answer.readAnswer(body), "input");
-export async function cacheKey(origin, { voice, text: t }) { const k = await speech.clipKeys(origin, voice, t); return { url: k.edge, r2: k.bucket, db: k.store }; }
+export async function cacheKey(origin, { voice, text: t }) { const k = await speech.clipKeys(origin, TTS_MODEL, voice, t); return { url: k.edge, r2: k.bucket, db: k.store }; }
 
 const logOf = env => errorlogService(env.DB ? errorlogRepository(d1Database(env.DB)) : null);
 export const logEvents = (env, events, { source = "client", uid = null } = {}) => logOf(env).log(events, source, uid);

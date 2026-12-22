@@ -8,6 +8,7 @@ import { Rich } from "@ui/Rich/Rich";
 import { SpeakButton } from "../_core/SpeakButton";
 import type { ContentViewProps } from "../_core/view";
 import { embedUrl, timeLabel, type Clip, type ClipsData } from "./kind";
+import { TermRow } from "@ui/TermRow/TermRow";
 import css from "./View.module.css";
 
 function ClipCard({ clip }: { clip: Clip }) {
@@ -22,10 +23,7 @@ function ClipCard({ clip }: { clip: Clip }) {
       </div>
       <Rich html={clip.html} />
       {(clip.terms ?? []).map(([en, ar]) => (
-        <p key={en} className={css.term}>
-          <SpeakButton text={en} rate={0.85} label={`اسمع ${en}`} />
-          <b lang="en" dir="ltr">{en}</b><span>{ar}</span>
-        </p>
+        <TermRow key={en} en={en} ar={ar} action={<SpeakButton text={en} rate={0.85} label={`اسمع ${en}`} />} />
       ))}
     </Card>
   );

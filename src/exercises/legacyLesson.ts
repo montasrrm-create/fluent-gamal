@@ -5,7 +5,7 @@ import type { Lesson } from "@schema/lesson";
 import { FROM_LEGACY } from "./legacy.gen";
 
 /** old lesson.js order; "match" is built from the words, right after them */
-export const LEGACY_ORDER = ["story", "clips", "skill", "note", "words", "match", "gaps", "quiz", "order", "translate", "shadow", "mission"] as const;
+export const LEGACY_ORDER = ["story", "passage", "clips", "skill", "note", "words", "match", "gaps", "quiz", "order", "translate", "shadow", "mission"] as const;
 
 /** old fields that are steps, by the type that converts them (match has no field of its own) */
 const FIELD: Record<string, string> = { match: "words" };

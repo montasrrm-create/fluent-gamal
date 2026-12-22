@@ -12,7 +12,7 @@ Fields (unknown fields are rejected):
 - intro (rich, optional, ≤800): what the learner will get, shown above the story. Two or three short sentences; the app puts each on its own line.
 ${LESSON_STEPS.map(s => s.guide).join("\n")}
 - drill (optional): id of a grammar unit to practise inside the lesson (built-in: ${BUILTIN_GRAMMAR_IDS.join(", ")}; or an uploaded "g-p-..." unit that exists).
-Lesson steps shown to the learner: story → skill → note → words → matching → gaps → quiz → grammar drill → order → translate → shadow → mission (AI feedback) → done.
+Lesson steps shown to the learner: story → passage (if given) → skill → note → words → matching → gaps → quiz → grammar drill → order → translate → shadow → mission (AI feedback) → done.
 
 ## B) Grammar unit  (tool: upsert_grammar_unit) — also used for TESTS / EXAMS
 id: "g-p-<slug>" e.g. "g-p-mixed-cond". Fields:

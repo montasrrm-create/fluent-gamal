@@ -8,6 +8,7 @@ import { SpeakButton } from "../_core/SpeakButton";
 import type { ContentViewProps } from "../_core/view";
 import type { SkillData } from "./kind";
 import { Mixed } from "@ui/Mixed/Mixed";
+import { TermRow } from "@ui/TermRow/TermRow";
 import css from "./View.module.css";
 
 const TERM_RATE = 0.85;
@@ -29,13 +30,7 @@ export default function SkillView({ data, onDone }: ContentViewProps<SkillData>)
           <h3 className={css.termsHead}>مصطلحات المهارة بالإنجليزي</h3>
           <ul className={css.terms}>
             {terms.map(([en, ar]) => (
-              <li key={en} className={css.term}>
-                <SpeakButton text={en} rate={TERM_RATE} label={`اسمع ${en}`} />
-                <span className={css.words}>
-                  <span className={css.en} lang="en" dir="ltr">{en}</span>
-                  <span className={css.ar}><Mixed text={ar} /></span>
-                </span>
-              </li>
+              <li key={en}><TermRow en={en} ar={ar} action={<SpeakButton text={en} rate={TERM_RATE} label={`اسمع ${en}`} />} /></li>
             ))}
           </ul>
         </Card>

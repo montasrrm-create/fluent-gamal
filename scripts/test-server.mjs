@@ -1,11 +1,16 @@
-// Runs every server test script; fails if one of them fails.   npm run test:server
-import { spawnSync } from "node:child_process";
-const SCRIPTS = ["api", "mcp", "errlog", "check", "stt", "tts", "store", "bidi-text", "bidi", "why"];
-const failed = SCRIPTS.filter(name => {
-  const { status, stdout, stderr } = spawnSync(process.execPath, [`scripts/test-${name}.mjs`], { encoding: "utf8" });
-  const summary = stdout.trim().split("\n").filter(l => /passed|failed/i.test(l)).at(-1) ?? "";
-  console.log(`${status === 0 ? "ok  " : "FAIL"} ${name}: ${summary.trim()}`);
-  if (status !== 0) console.log(stdout.split("\n").filter(l => l.includes("FAIL")).join("\n") + stderr);
-  return status !== 0;
+// Runs every server test script, four at a time (each has its own database); fails if one of them fails.   npm run test:server
+import { spawn } from "node:child_process";
+const SCRIPTS = ["api", "mcp", "errlog", "check", "stt", "tts", "store", "bidi-text", "bidi", "why", "databases", "passage", "ai-providers", "node-host", "move-database"];
+const run = name => new Promise(done => {
+  let out = "", err = "";
+  const p = spawn(process.execPath, [`scripts/test-${name}.mjs`]);
+  p.stdout.on("data", d => { out += d; }); p.stderr.on("data", d => { err += d; });
+  p.on("close", code => {
+    const summary = out.trim().split("\n").filter(l => /passed|failed/i.test(l)).at(-1) ?? "";
+    console.log(`${code === 0 ? "ok  " : "FAIL"} ${name}: ${summary.trim()}`);
+    if (code !== 0) { console.log(out.split("\n").filter(l => l.includes("FAIL")).join("\n") + err); process.exitCode = 1; }
+    done();
+  });
 });
-process.exitCode = failed.length ? 1 : 0;
+const queue = [...SCRIPTS];
+await Promise.all(Array.from({ length: 4 }, async () => { for (let n = queue.shift(); n; n = queue.shift()) await run(n); }));

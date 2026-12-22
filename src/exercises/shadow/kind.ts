@@ -28,5 +28,6 @@ export default defineKind<ShadowData, ShadowItem>({
   items: data => data.items,
   itemKey: (_item, i) => String(i),
   points: { firstTry: 15, retry: 15 },
+  says: data => data.items.map(i => i.en),
   mistakes: (item, key) => [{ id: `s:${key}`, mistake: { t: "say", en: item.en } }],
 });

@@ -2,22 +2,32 @@
 // of every lesson with its explanation opened,
 // at phone and desktop widths. It measures where each Arabic/English character lands on screen (tools/bidi-kit) and fails on
 // reversed English, detached punctuation, wrong alignment, Arabic inside a left-to-right box.
-//   node scripts/audit-bidi.mjs [--url https://deployed-site/] [--widths 390,1280] [--only lessons|grammar|pages] [--shots dir] [--fail-on error|warn]
+//   node scripts/audit-bidi.mjs [--url https://deployed-site/] [--widths 390,1280] [--only lessons|uploads|grammar|pages] [--uploads folder] [--match regexp] [--jobs 4] [--shots dir] [--fail-on error|warn]
 // Needs Chrome installed (no download). Serves dist/ itself (run `npm run build` first); no network.
+import { readdirSync, readFileSync } from "node:fs";
+import { normalizeContent } from "./lib/server.mjs";
 import { launch, auditPage } from "../tools/bidi-kit/bin/bidi-audit.mjs";
 import { serveDist } from "./lib/dist-server.mjs";
 import { loadBuiltins } from "./lib/builtins.mjs";
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => x.startsWith("--") ? [...a, [x.slice(2), all[i + 1]]] : a, []));
 const widths = (args.widths || "390,1280").split(",").map(Number), only = args.only || "all";
-const site = args.url ? null : await serveDist();
+// uploaded lessons: one full of text traps (scripts/fixtures), as the server stores and serves it, and any others in --uploads <folder>
+const uploads = [JSON.parse(readFileSync(new URL("fixtures/tricky-lesson.json", import.meta.url), "utf8")),
+  ...(args.uploads ? readdirSync(args.uploads).filter(f => /^[a-z]+-p.*\.json$/.test(f)).map(f => JSON.parse(readFileSync(`${args.uploads}/${f}`, "utf8"))).filter(x => x.kind === "lesson").map(x => x.data) : [])]
+  .map(l => normalizeContent(l).data);
+const api = Object.fromEntries(uploads.map(l => [`/api/content/item/${l.id}`, { id: l.id, kind: "lesson", tier: "free", status: "published", data: l }]));
+api["/api/content/catalog"] = { items: uploads.map(l => ({ id: l.id, kind: "lesson", track: l.id.split("-")[0], title: l.ar, level: l.lvl, minutes: l.min, tier: "free", sort: 1 })), tracks: [] };
+const site = args.url ? null : await serveDist({ api });
 const base = args.url ? args.url.replace(/\/?$/, "/") : site.base;
 
 const { GRAMMAR, LESSONS } = loadBuiltins();
-const GIVE_UP = /مش عارف|^وريني الإجابة$/, NEXT = /^(كمّل|التالي|تخطّى، سيبه لبعدين|خلصت القصة|فهمت|تخطّى القاعدة دلوقتي)$|عرفتها|خلصت|^تمام|^يلا/;
+const GIVE_UP = /مش عارف|^وريني الإجابة$/, NEXT = /^(كمّل|التالي|تخطّى، سيبه لبعدين|خلصت القصة|خلصت القطعة|فهمت|تخطّى القاعدة دلوقتي)$|عرفتها|خلصت|^تمام|^يلا/;
 const button = (page, name) => page.getByRole("button", { name }).filter({ visible: true }).and(page.locator(":enabled")).first();
 /** every screen of the lesson: as it opens, and again with the answer and its «ليه؟» shown */
 const lessonSteps = async (page, audit) => {
+  const adult = button(page, /فوق 18/);                          // the +18 question of explicit tracks
+  if (await adult.count()) { await audit("adult question"); await adult.click(); }
   await page.locator("[data-src='features/lesson/Segments.tsx']").waitFor();
   for (let i = 1; i <= 120; i++) {
     await audit(`screen${i}`);
@@ -31,23 +41,30 @@ const lessonSteps = async (page, audit) => {
 const jobs = [];
 if (only === "all" || only === "pages") for (const p of ["index.html", "topics.html", "grammar.html", "practice.html", "review.html", "profile.html", "start.html", "404.html"]) jobs.push({ t: p, expand: true });
 if (only === "all" || only === "grammar") for (const g of GRAMMAR) jobs.push({ t: `grammar.html?u=${g.id}` });
+if (only !== "grammar" && only !== "pages") for (const l of site ? uploads : []) jobs.push({ t: `lesson.html?id=${l.id}`, steps: lessonSteps });
 if (only === "all" || only === "lessons") for (const l of LESSONS) jobs.push({ t: `lesson.html?id=${l.id}`, steps: lessonSteps });
 
 const browser = await launch(args.browser || "chrome");
 let errors = 0, warns = 0, checks = 0;
 const bad = [];
 try {
-  for (const j of jobs) for (const w of widths) {
-    let res;
-    try { res = await auditPage(browser, base + j.t, { width: w, steps: j.steps, expand: !!j.expand, shots: args.shots || null }); }
-    catch (e) { res = [{ target: base + j.t, label: "crash", width: w, issues: [{ type: "audit-crash", severity: "error", text: String(e.message).split("\n")[0], where: "page", dir: "" }] }]; }
-    for (const r of res) {
-      checks++;
-      const e = r.issues.filter(i => i.severity === "error"), wr = r.issues.length - e.length;
-      errors += e.length; warns += wr;
-      if (r.issues.length) bad.push(r);
+  // several pages at the same time (--jobs), each in a browser context of its own
+  const queue = jobs.filter(j => !args.match || new RegExp(args.match).test(j.t)).flatMap(j => widths.map(w => ({ j, w })));
+  const worker = async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) {
+      const { j, w } = next;
+      let res;
+      try { res = await auditPage(browser, base + j.t, { width: w, steps: j.steps, expand: !!j.expand, shots: args.shots || null }); }
+      catch (e) { res = [{ target: base + j.t, label: "crash", width: w, issues: [{ type: "audit-crash", severity: "error", text: String(e.message).split("\n")[0], where: "page", dir: "" }] }]; }
+      for (const r of res) {
+        checks++;
+        const e = r.issues.filter(i => i.severity === "error"), wr = r.issues.length - e.length;
+        errors += e.length; warns += wr;
+        if (r.issues.length) bad.push(r);
+      }
     }
-  }
+  };
+  await Promise.all(Array.from({ length: Number(args.jobs || 4) }, worker));
 } finally { await browser.close(); site?.close(); }
 for (const r of bad) {
   console.log(`✗ ${r.target.replace(base, "")} [${r.label}] @${r.width}px${r.shot ? "  → " + r.shot : ""}`);

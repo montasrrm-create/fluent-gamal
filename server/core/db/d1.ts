@@ -9,5 +9,6 @@ export function d1Database(d1: D1Like): Database {
     all: async <T>(sql: string, ...args: SqlValue[]) => ((await prepare(sql, args).all()).results ?? []) as T[],
     run: async (sql, ...args) => (await prepare(sql, args).run()).meta?.changes ?? 0,
     batch: async (list: SqlStatement[]) => { await d1.batch(list.map(s => prepare(s.sql, s.args))); },
+    isMissingTable: error => /no such table/i.test(String((error as Error | null)?.message)),
   };
 }

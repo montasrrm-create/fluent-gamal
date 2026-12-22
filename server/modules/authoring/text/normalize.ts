@@ -1,6 +1,6 @@
 // Text hygiene done by the SERVER, whatever wrote the text: invisible direction marks, <bdi>/dir/style, Arabic-Indic digits,
-// Latin ? , ; after Arabic words and spacing. Applied before storing and again when serving. Idempotent.
-export const BIDI_VER = 1;
+// Latin ? , ; after Arabic words, Markdown marks and spacing. Applied before storing and again when serving. Idempotent.
+export const BIDI_VER = 2;
 export interface Fix { rule: string; before: string; after: string }
 export interface Normalized<T> { data: T; fixes: (Fix & { path: string })[]; summary: FixSummary | null }
 export interface FixSummary { count: number; by_rule: Record<string, number>; examples: (Fix & { path: string })[] }
@@ -20,9 +20,19 @@ const ALWAYS_FIRST: [string, RegExp, (...m: string[]) => string][] = [
   ["C1", INVISIBLE, () => ""], ["C2", /\u00A0/g, () => " "], ["W8", /[\u0660-\u0669\u06F0-\u06F9]/g, digit]];
 const IN_ARABIC: typeof ALWAYS_FIRST = [
   ["W2", new RegExp(`([${AR}]${MARKS})[ \\t]*([?;,])`, "g"), (_m, a, p) => (a ?? "") + (ARABIC_MARK[p ?? ""] ?? "")],
+  ["W2c", new RegExp(`([A-Za-z0-9%)»"'])[ \\t]*([;,])(?=\\s+(?:و|ف|ب|ل|ك)?[${AR}])`, "g"), (_m, a, p) => (a ?? "") + (ARABIC_MARK[p ?? ""] ?? "")],
   ["W2b", new RegExp(`([${AR}]${MARKS} [A-Za-z][\\w'’-]*)\\?(?=\\s|$|[${AR}])`, "g"), (_m, a) => `${a}؟`]];
 const ALWAYS_LAST: typeof ALWAYS_FIRST = [
   ["S1", /[ \t]+([،؛؟])/g, (_m, p) => p ?? ""], ["S1", /([،؛؟])(?=[A-Za-z0-9\u0621-\u064A])/g, (_m, p) => `${p} `], ["S2", /[ \t]{2,}/g, () => " "]];
+
+/** Markdown that a model wrote out of habit: the app shows HTML or plain text, so the marks would appear as they are.
+ *  Only in Arabic text (an English code example may need them); "2 ** 3" has spaces inside and stays. */
+const MARKDOWN: typeof ALWAYS_FIRST = [
+  ["M1", /([.؟!:،])\s*(?:\\n)+\s*/g, (_m, p) => `${p}\n`],
+  ["M1", /\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*/g, (_m, x) => x ?? ""],
+  ["M1", /`([^`\n]+)`/g, (_m, x) => x ?? ""],
+  ["M1", /(^|\n)[ \t]*#{1,4} +/g, (_m, start) => start ?? ""],
+  ["M1", /(^|\n)[ \t]*[-*] +(?=\S)/g, (_m, start) => `${start}• `]];
 
 const short = (s: string) => s.length > 40 ? "…" + s.slice(-40) : s;
 
@@ -40,6 +50,10 @@ class Fixer {
     const s = run(text, ALWAYS_FIRST);
     return run(HAS_ARABIC.test(s) ? run(s, IN_ARABIC) : s, ALWAYS_LAST);
   }
+  markdown(text: string): string {
+    if (!HAS_ARABIC.test(text)) return text;
+    return MARKDOWN.reduce((x, [rule, re, to]) => this.replace(x, rule, re, to), text);
+  }
   html(text: string): string {
     let s = this.replace(text, "C1", ENTITY_MARKS, () => "");
     s = this.replace(s, "C3", SKIP_TAGS, () => "");
@@ -48,7 +62,7 @@ class Fixer {
   }
 }
 export function normalizeText(input: string): { text: string; fixes: Fix[] } {
-  const fixer = new Fixer(), nfc = input.normalize("NFC");
+  const fixer = new Fixer(), nfc = fixer.markdown(input.normalize("NFC"));
   const s = /[<&]/.test(nfc) ? fixer.html(nfc) : fixer.segment(nfc), text = s.trim();
   if (text !== s) fixer.fixes.push({ rule: "S2", before: "(edge space)", after: "" });
   return { text, fixes: fixer.fixes };

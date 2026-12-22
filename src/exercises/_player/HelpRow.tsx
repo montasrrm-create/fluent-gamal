@@ -17,15 +17,21 @@ function Answer({ text }: { text: string }) {
   return <div className={css.answer}>{text.split("\n").map(line => <p key={line}><Mixed text={line} /></p>)}</div>;
 }
 
+function GiveUpButton({ kind, hasAnswer, onClick }: { kind: AnyKind; hasAnswer: boolean; onClick: () => void }) {
+  const shows = hasAnswer && !kind.giveUp;
+  return <Button variant="ghost" icon={shows ? "eye" : "circle-help"} onClick={onClick}>{kind.giveUp ?? (shows ? "وريني الإجابة" : "مش عارف")}</Button>;
+}
+
 export function HelpRow({ kind, item, settled, onGiveUp, onSkip }: Props) {
   const [hint, setHint] = useState<string | null>(null);
   const [answer, setAnswer] = useState<string | null>(null);
-  const giveUp = () => { if (kind.reveal) setAnswer(kind.reveal(item)); onGiveUp(); };
+  const solution = kind.reveal?.(item) ?? null;
+  const giveUp = () => { setAnswer(solution); onGiveUp(); };
   return (
     <div data-src={__FILE__} className={css.row}>
       {!settled && <div className={css.buttons}>
         {kind.hint && !hint && <Button variant="ghost" icon="lightbulb" onClick={() => setHint(kind.hint?.(item) ?? null)}>لمحة</Button>}
-        <Button variant="ghost" icon={kind.reveal ? "eye" : "circle-help"} onClick={giveUp}>{kind.reveal ? "وريني الإجابة" : "مش عارف"}</Button>
+        <GiveUpButton kind={kind} hasAnswer={solution !== null} onClick={giveUp} />
         {onSkip && <Button variant="ghost" icon="chevron-left" onClick={onSkip}>تخطّى، سيبه لبعدين</Button>}
       </div>}
       {hint && !answer && <p className={css.hint} lang="en" dir="ltr">{hint}</p>}

@@ -25,13 +25,15 @@ function checkLinks(text: string, words: Set<string>, gloss: Set<string>, report
 }
 
 export const story: LessonStep = {
-  key: "story", required: true, shape,
+  key: "story", shape,
   schema: objectSchema(`English story, 300-4000 characters, lesson words linked in [brackets]: ${example(shape)}`),
-  guide: `- story (required): {title: English title, text: 300–4000 chars English story}. Paragraphs separated by a blank line.
+  guide: `- story (required, unless the lesson has a passage): {title: English title, text: 300–4000 chars English story}. Paragraphs separated by a blank line.
   Tappable lesson words: [word] when the shown text equals words[i][0], or [shown form|word] when it differs
   (e.g. [gave up|give up], [clues|clue]). The part after | must equal a words[i][0] exactly (case-insensitive).
   No other [ ] | characters in the text. Link at least 3 and most of the lesson words.`,
   check(value, report, lesson) {
+    if (value === undefined && lesson.passage !== undefined) return;          // the passage is the reading of this lesson
+    if (value === undefined) { report.add('story: missing. A lesson needs a reading: a story, or a "passage" (long tap-any-word text)'); return; }
     if (!report.object("story", value, ["title", "text"])) return;
     report.plain("story.title", value.title, { max: 100 });
     if (report.plain("story.text", value.text, { min: 300, max: 4000 })) checkLinks(value.text, englishKeys(lesson.words), englishKeys(lesson.gloss), report);

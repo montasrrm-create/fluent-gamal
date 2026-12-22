@@ -12,6 +12,12 @@
   border-block-start: 1px solid var(--border);
 }
 
+/* small and tight so three actions share one line on a phone */
+.buttons > button {
+  padding-inline: var(--space-2);
+  font-size: 0.9rem;
+}
+
 .hint,
 .answer {
   margin: 0;

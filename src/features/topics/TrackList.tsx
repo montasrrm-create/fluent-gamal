@@ -3,7 +3,8 @@ import { useState } from "react";
 import type { LessonCard, Track } from "@schema/catalog";
 import { isLocked } from "@services/content/plan";
 import { HREF } from "@services/path/links";
-import { interestsOf, type PathInput } from "@services/path/path";
+import type { PathInput } from "@services/path/path";
+import { profileOf } from "@services/progress/profile";
 import { AdultBadge, Badge, ProBadge } from "@ui/Badge/Badge";
 import { Icon } from "@ui/Icon/Icon";
 import { Mixed } from "@ui/Mixed/Mixed";
@@ -17,8 +18,11 @@ function LessonRow({ l, path }: { l: LessonCard; path: PathInput }) {
   return (
     <li>
       <a className={css.lesson} href={HREF.lesson(l.id)}>
-        <span className={css.name}><Mixed text={l.title} /><Badge>{l.lvl}</Badge>{l.tier === "pro" && <ProBadge locked={isLocked(l, path.plan)} />}</span>
-        {path.state.done[l.id] ? <span className={css.done}><Icon name="circle-check" label="خلّصته" /></span> : <span className={css.hint}><bdi>{l.minutes}</bdi> د</span>}
+        <span className={css.row}>
+          <span><Mixed text={l.title} /></span>
+          <span className={css.name}><Badge>{l.lvl}</Badge><span className={css.hint}>{countedNoun(l.minutes, "دقيقة", "دقايق")}</span>{l.tier === "pro" && <ProBadge locked={isLocked(l, path.plan)} />}</span>
+        </span>
+        {path.state.done[l.id] && <span className={css.done}><Icon name="circle-check" label="خلّصته" /></span>}
       </a>
     </li>
   );
@@ -50,7 +54,8 @@ function TrackRow({ track: t, path, open, onToggle }: { track: Track; path: Path
 
 /** «من اهتماماتك» is a heading, not a badge on every row; with no interests (or all of them) there is one list */
 function groupsOf(path: PathInput): { title: string; tracks: Track[] }[] {
-  const all = path.catalog.tracks, liked = interestsOf(path), mine = all.filter(t => liked.includes(t.id));
+  // only what the learner picked: interestsOf() falls back to every track, which would make the heading meaningless
+  const all = path.catalog.tracks, liked = profileOf(path.state).interests, mine = all.filter(t => liked.includes(t.id));
   if (!mine.length || mine.length === all.length) return [{ title: "المسارات", tracks: all }];
   return [{ title: "من اهتماماتك", tracks: mine }, { title: "مسارات تانية", tracks: all.filter(t => !liked.includes(t.id)) }];
 }

@@ -8,6 +8,8 @@ export interface BucketBinding {
 export interface Env {
   DB?: D1Like;
   AI?: AiBinding;
+  /** which AI company (core/ai/providers.ts); "cloudflare" when not set */
+  AI_PROVIDER?: string;
   TTS_BUCKET?: BucketBinding;
   TTS_VOICE?: string;
   CHECK_MODEL?: string;

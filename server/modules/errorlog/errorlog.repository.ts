@@ -45,7 +45,8 @@ export const errorlogRepository = (db: Database) => ({
     const w = where(f);
     const totals = await db.first(`SELECT COALESCE(SUM(n),0) AS events, COUNT(DISTINCT fp) AS groups,
       COUNT(DISTINCT uid) AS users, COUNT(DISTINCT dev) AS devices FROM errors WHERE ${w.sql}`, ...w.args);
-    const groups = await db.all(`SELECT fp, source, code, MAX(msg) AS msg, MAX(page) AS page,
+    // source and code are part of the fingerprint: MAX() only satisfies databases that refuse a bare column here
+    const groups = await db.all(`SELECT fp, MAX(source) AS source, MAX(code) AS code, MAX(msg) AS msg, MAX(page) AS page,
       SUM(n) AS events, COUNT(DISTINCT uid) AS users, COUNT(DISTINCT COALESCE(dev, uid)) AS devices,
       MIN(at) AS first_seen, MAX(at) AS last_seen, MAX(ver) AS last_version
       FROM errors WHERE ${w.sql} GROUP BY fp ORDER BY devices DESC, events DESC LIMIT ${limit}`, ...w.args);

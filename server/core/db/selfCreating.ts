@@ -5,8 +5,9 @@ import type { Database } from "./database.ts";
 export async function withTable<T>(db: Database, create: string[], work: () => Promise<T>): Promise<T> {
   try { return await work(); }
   catch (e) {
-    if (!/no such table/i.test(String((e as Error | null)?.message))) throw e;
-    for (const sql of create) await db.run(sql);
+    if (!db.isMissingTable(e)) throw e;
+    // another process may be creating it at this moment; if it really failed, `work` says so again
+    for (const sql of create) await db.run(sql).catch(() => undefined);
     return work();
   }
 }

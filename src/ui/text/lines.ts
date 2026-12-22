@@ -7,6 +7,8 @@ const words = (s: string) => (s.match(/[A-Za-z0-9][^\s]*/g) ?? []).length;
 /** a complete English sentence at the start of `s`: a capital, 3 words or more, and no Arabic before it ends */
 const EXAMPLE = /^["“]?[A-Z][^\u0600-\u06FF]*?(?:[.?!]["”]?(?=\s|$)|$)/;
 const startsExample = (rest: string): boolean => words(EXAMPLE.exec(rest)?.[0] ?? "") >= 3;
+/** after ":" a longer piece of English that fills the rest of the line is an example too, whatever letter it starts with */
+const fillsLine = (rest: string): boolean => /^["“]?[a-z]/.test(rest) && !AR.test(rest) && words(rest) >= 5 && !/[=+→]/.test(rest);
 const isExample = (line: string): boolean => !AR.test(line) && words(line) >= 3;
 
 const PAIRS: [RegExp, RegExp][] = [[/«/g, /»/g], [/\(/g, /\)/g], [/“/g, /”/g]];
@@ -43,11 +45,14 @@ function listCuts(text: string): Cut[] {
   return cuts;
 }
 
+/** does ": " or " — " introduce an English example here? */
+const opensExample = (said: string, rest: string): boolean => AR.test(said) && !isOpen(said) && (startsExample(rest) || fillsLine(rest));
+
 /** the cut at one place of PLACES, or null when the line goes on there */
 function cutAt(m: RegExpExecArray, said: string, rest: string, enter: boolean): Cut | null {
   const mark = m[1] ?? "", cut: Cut = { from: m.index + mark.length, to: m.index + m[0].length };
   if (!rest || !said) return null;
-  if (m[3]) return AR.test(said) && !isOpen(said) && startsExample(rest) ? { ...cut, colon: true } : null;
+  if (m[3]) return opensExample(said, rest) ? { ...cut, colon: true } : null;
   if (enter && m[0].includes("\n")) return cut;
   return mark && endsSentence(said, rest) ? cut : null;
 }

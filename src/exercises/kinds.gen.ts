@@ -5,6 +5,7 @@ import match from "./match/kind";
 import mission from "./mission/kind";
 import note from "./note/kind";
 import order from "./order/kind";
+import passage from "./passage/kind";
 import quiz from "./quiz/kind";
 import shadow from "./shadow/kind";
 import skill from "./skill/kind";
@@ -19,6 +20,7 @@ export const KINDS = {
   "mission": mission,
   "note": note,
   "order": order,
+  "passage": passage,
   "quiz": quiz,
   "shadow": shadow,
   "skill": skill,

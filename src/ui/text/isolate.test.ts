@@ -99,3 +99,7 @@ test("an English template with Arabic placeholders in [ ] is ONE isolate", () =>
 test("an ellipsis followed by a full stop stays together, and two English sentences in a row merge into one isolate", () => {
   eq(B("قول: I have… since… / for…. I have made mistakes, but…"), "قول: <bdi>I have… since… / for…. I have made mistakes, but…</bdi>");
 });
+test("a number after \"word:\" goes with the Arabic after it", () => {
+  eq(B("مستوى B1: 0 من 13"), "مستوى <bdi>B1</bdi>: 0 من 13");
+  eq(B("نسخة Node 18 أو أحدث"), "نسخة <bdi>Node 18</bdi> أو أحدث");
+});

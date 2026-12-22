@@ -29,14 +29,18 @@ export interface StepKind<D = unknown, I = unknown> {
   itemKey?(item: I, index: number): string;
   /** «لمحة»: a nudge that does not give the answer away (e.g. first letters). Omit = no hint button. */
   hint?(item: I): string;
-  /** «وريني الإجابة»: the full answer, shown when the learner gives up (one line per "\n"). Omit = no reveal button. */
-  reveal?(item: I): string;
+  /** «وريني الإجابة»: the full answer, shown when the learner gives up (one line per "\n"). Omit or null = «مش عارف» instead. */
+  reveal?(item: I): string | null;
+  /** the words on that button when «وريني الإجابة» does not fit the type */
+  giveUp?: string;
   /** «ليه؟»: why this is the answer (rich Arabic). Shown by the player after EVERY answer, right or wrong. */
   why?(item: I): string | undefined;
   /** what review needs to ask this item again; `missed` = the parts reported wrong (ItemResult.missed).
    *  Omit = the item never comes back (opinions, open tasks). */
   mistakes?(item: I, key: string, missed: readonly string[]): SavedMistake[];
   points?: Partial<Points>;
+  /** the English this step will say aloud, so its sound is ready before the tap */
+  says?(data: D): string[];
   /** «اتمرّن على نوع واحد»: declaring it puts the type on the home page. `one`/`many` = the counted noun (جملة / جمل) */
   practice?: Practice<D> | undefined;
 }

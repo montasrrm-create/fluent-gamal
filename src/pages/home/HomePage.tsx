@@ -6,6 +6,7 @@ import { NextCard } from "@features/home/NextCard";
 import { Shell } from "@features/shell/Shell";
 import { readCounts } from "@services/content/counts";
 import { HREF } from "@services/path/links";
+import { countedNoun } from "@ui/text/count";
 import { levelProgress, lockedCount, pathNext, type PathInput } from "@services/path/path";
 import { rankOf } from "@services/progress/levels";
 import { profileOf } from "@services/progress/profile";
@@ -27,7 +28,7 @@ function useFirstName(): string {
 
 function ProTeaser({ count }: { count: number }) {
   return (
-    <RowLink href={HREF.pro} start={<Icon name="sparkles" />} title={<>فيه <bdi>{count}</bdi> درس وتمرين جديد في <bdi>Pro</bdi></>}
+    <RowLink href={HREF.pro} start={<Icon name="sparkles" />} title={<>فيه {countedNoun(count, "درس وتمرين", "دروس وتمارين")} جديد في <bdi>Pro</bdi></>}
       hint="محتوى زيادة بيتضاف كل شوية. الخطة المجانية كفاية تكمّل بيها عادي." />
   );
 }
