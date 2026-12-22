@@ -33,14 +33,25 @@ function splitAtBracket(m: string, again: (s: string) => string, start: RegExp, 
 
 const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
 
-/** an English run keeps the punctuation that ends it (. : ! ? …) inside its isolate; a quote whose partner is
- *  outside the run stays outside */
+/** . : , ; after an English word belong to the ARABIC sentence around it, so they stay outside the isolate and show on
+ *  the word's left, where the reader goes next («اقرا الـ docs: أوامر»). "etc.", "U.S." and "..." keep their dots; a
+ *  complete English sentence keeps its full stop by getting a line of its own (tidy.ts + Rich/lines.ts). */
+function sentenceEnd(m: string): number {
+  const tail = /([.:,;]+)[\uE100-\uF8FF]*$/.exec(m);
+  if (!tail) return -1;
+  const said = m.slice(0, tail.index).replace(/[\uE100-\uF8FF]/g, "");
+  if (tail[1]?.startsWith(".") && ((tail[1].length > 1) || /(?:^|[ .(])[A-Za-z]$|\betc$|…$/.test(said))) return -1;
+  return tail.index;
+}
+
+/** ! ? … stay inside the isolate; a quote whose partner is outside the run stays outside */
 function englishRun(m: string, tags: TagTable): string {
   if (count(m, /"/g) % 2 || count(m, /“/g) !== count(m, /”/g)) {
     if (/^["“]/.test(m)) return m.charAt(0) + englishRun(m.slice(1), tags);
     if (/["”]$/.test(m)) return englishRun(m.slice(0, -1), tags) + m.slice(-1);
   }
-  return wrapRun(m, tags);
+  const end = sentenceEnd(m);
+  return end < 0 ? wrapRun(m, tags) : wrapRun(m.slice(0, end), tags) + m.slice(end);
 }
 
 const EN_START = new RegExp(`[A-Za-z0-9$"${ATOM}]`);
@@ -48,13 +59,13 @@ const EN_END = new RegExp(`[A-Za-z0-9$'’%${ATOM}\uE010-\uE012.!?…"]`);
 const AR_START = new RegExp(`[${AR_LETTERS}«]`);
 const AR_END = new RegExp(`[${AR_LETTERS}\\u064B-\\u065F؟!.»]`);
 
-/** numbers only: "150 ÷ 3 = 50", "4–6", "2026-11-03", "50." are expressions (one isolate); a plain number is not */
-const isExpression = (core: string, tail: string | undefined) => /[÷×=+<>*−–/:]|\d-\d/.test(core) || (!!tail && /\d/.test(core));
+/** numbers only: "150 ÷ 3 = 50", "4–6", "2026-11-03" are expressions (one isolate); a plain number is not */
+const isExpression = (core: string) => /[÷×=+<>*−–/]|\d[-:]\d/.test(core);
 
 export function englishRuns(text: string, tags: TagTable): string {
-  return text.replace(EN_RUN, (m: string, tail: string | undefined) => {
+  return text.replace(EN_RUN, (m: string) => {
     const core = m.replace(/[\uE100-\uF8FF]/g, "");
-    if (!/[A-Za-z]/.test(core) && countAtoms(core) < 2) return isExpression(core, tail) ? wrapRun(m, tags) : m;
+    if (!/[A-Za-z]/.test(core) && countAtoms(core) < 2) return isExpression(core) ? englishRun(m, tags) : m;
     return splitAtBracket(m, x => englishRuns(x, tags), EN_START, EN_END) ?? englishRun(m, tags);
   });
 }

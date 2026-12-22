@@ -1,5 +1,5 @@
 // Shows queued celebrations one after another. show() is called at calm moments (page opened, lesson or round over).
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useState } from "react";
 import type { Celebrations } from "@services/progress/celebrations";
 import type { Celebration as Item } from "@services/progress/milestones";
 import { Celebration } from "@ui/Celebration/Celebration";

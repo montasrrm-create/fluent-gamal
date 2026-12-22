@@ -1,6 +1,6 @@
 // Reads a list of texts aloud one after another through the injected capabilities (never the browser API).
 // `slow` applies from the next part on.
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "react";
 import { useCapabilities } from "../_core/capabilities";
 
 const SLOW_RATE = 0.7;

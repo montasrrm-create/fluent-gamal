@@ -1,5 +1,5 @@
-import { render } from "preact";
-import { act } from "preact/test-utils";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
 import type { ItemResult } from "@schema/result";
 import kind from "./kind";
 import { fixture } from "./fixture";
@@ -10,7 +10,7 @@ const items = kind.items!(kind.schema.parse(fixture));
 function mount(i: number) {
   const host = document.createElement("div");
   const results: ItemResult[] = [];
-  act(() => render(<QuizView item={items[i]!} onResult={r => results.push(r)} />, host));
+  act(() => createRoot(host).render(<QuizView item={items[i]!} onResult={r => results.push(r)} />));
   const click = (k: number) => act(() => host.querySelectorAll<HTMLButtonElement>("button[lang]")[k]!.click());
   return { host, results, click };
 }

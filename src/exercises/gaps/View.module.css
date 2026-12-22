@@ -11,9 +11,3 @@
   font-weight: 700;
   text-align: center;
 }
-
-.choices {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: var(--space-2);
-}

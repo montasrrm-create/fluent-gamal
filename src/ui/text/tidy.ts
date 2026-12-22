@@ -1,63 +1,61 @@
-// Pure: Arabic explanations are read line by line. A sentence that ends inside a paragraph starts the next one on its
-// own line, whatever the author (or an AI) wrote. Only between sentences, never inside bold/English pieces or a formula.
+// Pure: Arabic explanations are read line by line. Every sentence, list item and English example starts on its own line,
+// whatever the author (or an AI) wrote and wherever the tags are. lines.ts decides WHERE; this file cuts the HTML there,
+// closing the open inline tags before the cut and opening them again after it.
 // The break is written as <span class="ln"></span> (Rich draws it as a line with a little space).
-const INLINE = /^(b|strong|i|em|u|small|span|code|s|bdi)$/;
-const AR = /[\u0600-\u06FF]/;
+import { AR, cutsOf, type Cut } from "./lines";
+
+const INLINE = /^<\/?(?:b|strong|i|em|u|small|span|code|s|bdi)\b/i;
 export const LINE_BREAK = '<span class="ln"></span>';
+const TOKEN = /<span class="ln"><\/span>|<div class="formula">[\s\S]*?<\/div>|<[^>]*>|&[a-z0-9#]+;|[^<]/gi;
+const ENTITY: Record<string, string> = { "&quot;": '"', "&amp;": "&", "&#39;": "'", "&laquo;": "«", "&raquo;": "»" };
 
-interface Walk { depth: number; box: boolean; line: string; out: string }
+/** one line of the source: inline tags and characters only. `plain` has exactly one character per character token */
+interface Line { tokens: string[]; plain: string }
+const isTag = (t: string) => t.length > 1 && t.startsWith("<");
 
-/** a tag: track nesting; a block tag starts a new line */
-function onTag(w: Walk, t: string): void {
-  const m = /^<(\/?)([a-z0-9]+)/i.exec(t), tag = (m?.[2] ?? "").toLowerCase(), closing = m?.[1] === "/";
-  if (tag === "div") w.box = closing ? false : /class="formula"/.test(t) || w.box;
-  if (tag === "span" && /class="ln"/.test(t)) w.line = "";
-  if (INLINE.test(tag)) w.depth = Math.max(0, w.depth + (closing ? -1 : 1)); else w.line = "";
-  w.out += t;
-}
-
-/** may a new line start after `said` and before `rest`? */
-function breaksHere(said: string, rest: string, mark: string): boolean {
-  if (!rest || !AR.test(said) || !AR.test(rest) || said.endsWith(".")) return false;   // English text and "..." stay
-  const word = (said.split(/\s+/).pop() ?? "").replace(/^[«("“]+/, "");
-  return !(mark.startsWith(".") && word.length < 2);                                   // "د. أحمد"
-}
-
-/** an English example that closes an Arabic line ("...خلصت: We sold 4,000 units.") starts on its own line */
-function exampleSplit(text: string, tail: string): [string, string] | null {
-  const ex = /^([^]*[\u0600-\u06FF][^]*?):[ \n]+([^\u0600-\u06FF]+)$/.exec(text);
-  const example = (ex?.[2] ?? "") + tail;
-  if (!ex || AR.test(tail) || example.trim().split(/\s+/).length < 3 || !/^[A-Z"“]/.test(example)) return null;
-  return [ex[1] ?? "", ex[2] ?? ""];
-}
-
-/** text outside every inline tag; `tail` = what is left of this visible line after it */
-function onText(w: Walk, t: string, tail: string): void {
-  let from = 0;
-  for (const m of t.matchAll(/([.؟!]["»”)]?)[ \n]+/g)) {
-    const end = m.index + m[0].length, mark = m[1] ?? "";
-    if (!breaksHere((w.line + t.slice(from, m.index)).trim(), (t.slice(end) + tail).trim(), mark)) continue;
-    w.out += t.slice(from, m.index) + mark + LINE_BREAK;
-    from = end;
-    w.line = "";
+function plainOf(tokens: string[]): string {
+  let code = 0, out = "";
+  for (const t of tokens) {
+    if (isTag(t)) { if (/^<code/i.test(t)) code++; else if (/^<\/code/i.test(t)) code--; continue; }
+    const c = t.length > 1 ? ENTITY[t] ?? "\u00A0" : t;
+    out += code && /[.:?!\s—–-]/.test(c) ? "x" : c;                                      // code is never cut
   }
-  const last = t.slice(from), ex = exampleSplit(last, tail);
-  if (ex) { w.out += `${ex[0]}:${LINE_BREAK}${ex[1]}`; w.line = ex[1]; return; }
-  w.line += last;
-  w.out += last;
+  return out;
 }
 
+const nameOf = (tag: string) => /^<\/?([a-z0-9]+)/i.exec(tag)?.[1] ?? "";
+
+function write({ tokens }: Line, cuts: Cut[]): string {
+  const open: string[] = [];
+  let out = "", at = 0, k = 0;
+  for (const t of tokens) {
+    if (isTag(t)) { if (t.startsWith("</")) open.pop(); else open.push(t); out += t; continue; }
+    const cut = cuts[k];
+    if (cut && at === cut.from) out += (cut.colon ? ":" : "") + [...open].reverse().map(o => `</${nameOf(o)}>`).join("") + LINE_BREAK + open.join("");
+    if (!cut || at < cut.from) out += t;
+    at++;
+    if (cut && at >= cut.to) k++;
+  }
+  return out.replace(/<(b|strong|i|em|u|small|code|s|bdi|span)(?: class="en")?><\/\1>/g, "");  // a tag closed right at the cut
+}
+
+function once(html: string): string {
+  const enter = !/<(?:p|br|li|div)\b/i.test(html);
+  let out = "", line: string[] = [];
+  const end = () => { const plain = plainOf(line); out += write({ tokens: line, plain }, cutsOf(plain, enter)); line = []; };
+  for (const t of html.match(TOKEN) ?? []) {
+    if (isTag(t) && (t === LINE_BREAK || !INLINE.test(t))) { end(); out += t; } else line.push(t);
+  }
+  end();
+  return out;
+}
+
+/** a new line can show another one (a list after a heading), so it goes on until nothing changes */
 export function tidy(html: string): string {
-  const tokens = html.match(/<[^>]*>|[^<]+/g) ?? [];
-  const w: Walk = { depth: 0, box: false, line: "", out: "" };
-  tokens.forEach((t, i) => {
-    if (t.startsWith("<")) { onTag(w, t); return; }
-    if (w.depth || w.box) { w.line += t; w.out += t; return; }
-    // a block tag ends the line, so nothing is added before </p>, <br>, <li>…
-    const tail = (tokens.slice(i + 1).join("").split(/<\/?(?:p|br|div|ul|ol|li)\b/i)[0] ?? "").replace(/<[^>]*>/g, "");
-    onText(w, t, tail);
-  });
-  return w.out;
+  if (!AR.test(html)) return html;                                                       // an English text is not an explanation
+  let now = html;
+  for (let i = 0; i < 5; i++) { const next = once(now); if (next === now) break; now = next; }
+  return now;
 }
 
 /** a formula box holds several lines; each line's direction comes from what it says, never from the box: with Arabic

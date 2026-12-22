@@ -4,9 +4,9 @@ import css from "./RankBar.module.css";
 
 export function RankBar({ xp, from, next }: { xp: number; from: number; next: number | null }) {
   return (
-    <span data-src={__FILE__} class={css.rank}>
+    <span data-src={__FILE__} className={css.rank}>
       <ProgressBar value={next ? (xp - from) / (next - from) : 1} label="تقدّمك للرتبة الجاية" />
-      <span class={css.hint}>{next ? <>فاضل <bdi>{next - xp}</bdi> نقطة للرتبة الجاية</> : "أعلى رتبة"}</span>
+      <span className={css.hint}>{next ? <>فاضل <bdi>{next - xp}</bdi> نقطة للرتبة الجاية</> : "أعلى رتبة"}</span>
     </span>
   );
 }

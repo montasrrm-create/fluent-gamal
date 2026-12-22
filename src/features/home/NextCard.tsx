@@ -25,10 +25,10 @@ const hintOf = (s: PathStep): string =>
 function AllDone() {
   return (
     <Card>
-      <div data-src={__FILE__} class={css.box}>
-        <span class={css.badge}><Icon name="trophy" /></span>
-        <h2 class={css.title}>خلّصت كل اللي عندنا</h2>
-        <p class={css.hint}>دروس جديدة جاية قريب. لحد ما تنزل، المراجعة مستنياك.</p>
+      <div data-src={__FILE__} className={css.box}>
+        <span className={css.badge}><Icon name="trophy" /></span>
+        <h2 className={css.title}>خلّصت كل اللي عندنا</h2>
+        <p className={css.hint}>دروس جديدة جاية قريب. لحد ما تنزل، المراجعة مستنياك.</p>
         <LinkButton href={HREF.review} variant="primary" size="lg" block icon="layers">روح للمراجعة</LinkButton>
       </div>
     </Card>
@@ -40,18 +40,18 @@ export function NextCard({ step, track, level, started }: Props) {
   const lesson = step.kind === "lesson";
   return (
     <Card>
-      <div data-src={__FILE__} class={css.box}>
-        <p class={css.line}>
+      <div data-src={__FILE__} className={css.box}>
+        <p className={css.line}>
           {lesson ? <TrackIcon track={track} /> : <Icon name="dumbbell" />}
           <span>{lesson ? "درس" : "تمرين قواعد"} · {lesson && track ? <Mixed text={track.name} /> : `${step.minutes} دقايق`}</span>
           <Badge>{step.level}</Badge>
         </p>
-        <h2 class={css.title}><Mixed text={step.title} /></h2>
-        <p class={css.hint}>{hintOf(step)}</p>
+        <h2 className={css.title}><Mixed text={step.title} /></h2>
+        <p className={css.hint}>{hintOf(step)}</p>
         <LinkButton href={stepHref(step)} variant="primary" size="lg" block icon="chevron-left">{step.resume || started ? "كمّل" : "ابدأ"}</LinkButton>
         {level.total > 0 && (
-          <div class={css.level}>
-            <span class={css.hint}>مستوى <bdi>{level.level}</bdi>: <bdi>{level.done}</bdi> من <bdi>{level.total}</bdi></span>
+          <div className={css.level}>
+            <span className={css.hint}>مستوى <bdi>{level.level}</bdi>: <bdi>{level.done}</bdi> من <bdi>{level.total}</bdi></span>
             <ProgressBar value={level.done / level.total} label={`تقدّمك في مستوى ${level.level}`} />
           </div>
         )}

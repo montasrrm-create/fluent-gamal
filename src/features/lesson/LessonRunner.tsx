@@ -1,7 +1,7 @@
 // A whole lesson: top bar (close + a segment per screen), the current screen, then the end screen.
 // Knows nothing about saving lessons: it reports every item, every new screen and the end; the page decides.
-import type { ComponentChildren } from "preact";
-import { useEffect, useMemo, useState } from "preact/hooks";
+import type { ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Track } from "@schema/catalog";
 import type { GrammarUnit } from "@schema/grammar";
 import type { Lesson } from "@schema/lesson";
@@ -31,7 +31,7 @@ export interface LessonRunnerProps {
   onFinish: (summary: Summary) => EndInfo;
   onClose: () => void;
   /** extra content of the end screen (save your progress, a daily reminder) */
-  endExtra?: ComponentChildren;
+  endExtra?: ReactNode;
 }
 
 function useRun(p: LessonRunnerProps, total: number) {

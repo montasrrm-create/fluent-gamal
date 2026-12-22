@@ -1,7 +1,7 @@
 // Load a step type's View on demand (each View is its own chunk, see views.gen.ts). A loaded one is drawn at once,
 // so moving to the next item of the same type never flashes.
-import { useEffect, useState } from "preact/hooks";
-import type { ComponentType } from "preact";
+import { useEffect, useState } from "react";
+import type { ComponentType } from "react";
 import { VIEWS } from "../views.gen";
 
 export type AnyView = ComponentType<Record<string, unknown>>;

@@ -1,5 +1,5 @@
 // What a type's View.tsx receives. Exercises render ONE item and report the answer; content renders the whole step.
-import type { ComponentType } from "preact";
+import type { ComponentType } from "react";
 import type { ItemResult } from "@schema/result";
 
 export interface ExerciseViewProps<I> {

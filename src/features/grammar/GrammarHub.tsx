@@ -29,14 +29,14 @@ function MainAction({ units, state, plan, onMix }: Props) {
 export function GrammarHub(p: Props) {
   const stars = (u: GrammarCard) => unitStars(p.state, u.id, u.items ?? 0);
   return (
-    <div data-src={__FILE__} class={css.hub}>
-      <p class={css.total}><Stars count={1} of={1} /> <bdi>{p.units.reduce((n, u) => n + stars(u), 0)}</bdi> نجمة من <bdi>{p.units.length * MAX_STARS}</bdi></p>
+    <div data-src={__FILE__} className={css.hub}>
+      <p className={css.total}><Stars count={1} of={1} /> <bdi>{p.units.reduce((n, u) => n + stars(u), 0)}</bdi> نجمة من <bdi>{p.units.length * MAX_STARS}</bdi></p>
       <MainAction {...p} />
       {LEVELS.map(lv => {
         const units = p.units.filter(u => u.lvl === lv);
         return units.length > 0 && (
           <Section key={lv} title={`مستوى ${lv}`}>
-            <div class={css.units}>
+            <div className={css.units}>
               {units.map(u => (
                 <RowLink key={u.id} href={HREF.unit(u.id)} start={<TrackIcon track={p.tracks.find(t => t.id === u.track)} />}
                   title={<Mixed text={u.title} />} hint={u.titleEn ? <bdi lang="en">{u.titleEn}</bdi> : undefined}

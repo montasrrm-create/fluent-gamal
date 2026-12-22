@@ -1,3 +1,8 @@
+.groups {
+  display: grid;
+  gap: var(--space-5);
+}
+
 .list {
   display: grid;
   align-items: start;
@@ -28,6 +33,7 @@
 .grow {
   display: grid;
   flex: 1;
+  min-inline-size: 0;
   gap: var(--space-1);
 }
 
@@ -39,6 +45,9 @@
 }
 
 .hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0;
   color: var(--text-2);
   font-size: 0.9rem;

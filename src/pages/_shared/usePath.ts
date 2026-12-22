@@ -1,5 +1,5 @@
 // The catalog and the learner's place in it. `null` until the catalog arrives; redrawn when progress or plan changes.
-import { useEffect } from "preact/hooks";
+import { useEffect } from "react";
 import { inferProfile } from "@services/progress/profile";
 import type { PathInput } from "@services/path/path";
 import { useLoaded, useStore } from "@ui/hooks/useStore";

@@ -1,5 +1,5 @@
 // Asks a saved mistake again, whatever its form: choose, rebuild the sentence, or say it. Reports once.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import type { Mistake } from "@schema/mistake";
 import { Button } from "@ui/Button/Button";
 import { Card } from "@ui/Card/Card";
@@ -31,11 +31,11 @@ export function AskMistake({ mistake: m, onReply }: Props) {
     setAnswered(true);
     onReply(r);
   };
-  const head = <p class={css.head}><b><Mixed text={m.t === "mcq" ? m.ar || "اختار الصح" : INSTRUCTION[m.t]} /></b>{m.src && <span>من: <Mixed text={m.src} /></span>}</p>;
+  const head = <p className={css.head}><b><Mixed text={m.t === "mcq" ? m.ar || "اختار الصح" : INSTRUCTION[m.t]} /></b>{m.src && <span>من: <Mixed text={m.src} /></span>}</p>;
   const body = <Body m={m} answered={answered} reply={reply} />;
   return (
-    <div data-src={__FILE__} class={css.stack}>
-      {m.t === "mcq" ? <Card><div class={css.stack}>{head}{body}</div></Card> : <>{head}{body}</>}
+    <div data-src={__FILE__} className={css.stack}>
+      {m.t === "mcq" ? <Card><div className={css.stack}>{head}{body}</div></Card> : <>{head}{body}</>}
       {!answered && (m.t === "say"
         ? <Button variant="ghost" icon="chevrons-left" onClick={() => reply("later")}>مش دلوقتي، سيبها لبعدين</Button>
         : <Button variant="ghost" icon="eye" onClick={() => reply("unknown")}>مش عارف، وريني الإجابة</Button>)}

@@ -1,6 +1,6 @@
 // One grammar round: a question, its feedback, the next… then the result. Used by the grammar page (one unit or a mix),
 // the lesson's grammar step and practice. Rules are in round.ts / formats.ts, saving in record.ts.
-import { useMemo, useState } from "preact/hooks";
+import { useMemo, useState } from "react";
 import type { Progress } from "@services/progress/progress";
 import { itemStrength, unitStars } from "@services/progress/gram";
 import { Card } from "@ui/Card/Card";
@@ -70,7 +70,7 @@ function useDrill({ pool, questions, progress, onFinish }: Props) {
 function Combo({ combo }: { combo: number }) {
   if (!combo) return null;
   const times = comboTimes(combo);
-  return <span class={`${css.combo} ${times > 1 ? css.hot : ""}`} aria-live="polite"><Icon name={times > 1 ? "zap" : "check"} /><bdi>{times > 1 ? `×${times}` : combo}</bdi></span>;
+  return <span className={`${css.combo} ${times > 1 ? css.hot : ""}`} aria-live="polite"><Icon name={times > 1 ? "zap" : "check"} /><bdi>{times > 1 ? `×${times}` : combo}</bdi></span>;
 }
 
 export function Drill(props: Props) {
@@ -79,11 +79,11 @@ export function Drill(props: Props) {
   if (!asked) return null;
   const f = FORMATS[asked.q.format];
   return (
-    <div data-src={__FILE__} class={css.drill}>
-      <div class={css.head}><ProgressBar value={round.done / Math.max(1, round.total)} label="تقدّمك في الجولة" /><Combo combo={round.combo} /></div>
+    <div data-src={__FILE__} className={css.drill}>
+      <div className={css.head}><ProgressBar value={round.done / Math.max(1, round.total)} label="تقدّمك في الجولة" /><Combo combo={round.combo} /></div>
       <Card tone={good === null ? "plain" : good ? "right" : "wrong"}>
-        <div class={css.stack}>
-          <p class={css.kind}><Icon name={f.icon} /><span>{f.name}</span><bdi class={css.count}>{asked.n + 1}/{round.total}</bdi></p>
+        <div className={css.stack}>
+          <p className={css.kind}><Icon name={f.icon} /><span>{f.name}</span><bdi className={css.count}>{asked.n + 1}/{round.total}</bdi></p>
           <QuestionView key={asked.n} p={asked.p} q={asked.q} answered={good !== null} onAnswer={onAnswer} />
         </div>
       </Card>

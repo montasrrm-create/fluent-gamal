@@ -1,23 +1,23 @@
 // The column a page's content sits in, with its title, a back link and an intro line.
-import type { ComponentChildren } from "preact";
+import type { ReactNode } from "react";
 import { Icon } from "../Icon/Icon";
 import { Mixed } from "../Mixed/Mixed";
 import css from "./Page.module.css";
 
-interface Props { title?: string; intro?: string; back?: { href: string; text: string } | undefined; wide?: boolean; children: ComponentChildren }
+interface Props { title?: string; intro?: string; back?: { href: string; text: string } | undefined; wide?: boolean; children: ReactNode }
 
 export function Page({ title, intro, back, wide = false, children }: Props) {
   return (
-    <main data-src={__FILE__} class={`${css.page} ${wide ? css.wide : ""}`}>
-      {back && <a class={css.back} href={back.href}><Icon name="chevron-right" /><span>{back.text}</span></a>}
-      {title && <h1 class={css.title}><Mixed text={title} /></h1>}
-      {intro && <p class={css.intro}><Mixed text={intro} /></p>}
+    <main data-src={__FILE__} className={`${css.page} ${wide ? css.wide : ""}`}>
+      {back && <a className={css.back} href={back.href}><Icon name="chevron-right" /><span>{back.text}</span></a>}
+      {title && <h1 className={css.title}><Mixed text={title} /></h1>}
+      {intro && <p className={css.intro}><Mixed text={intro} /></p>}
       {children}
     </main>
   );
 }
 
 /** a titled part of a page */
-export function Section({ title, id, children }: { title: string; id?: string; children: ComponentChildren }) {
-  return <section data-src={__FILE__} class={css.section} id={id}><h2 class={css.heading}><Mixed text={title} /></h2>{children}</section>;
+export function Section({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
+  return <section data-src={__FILE__} className={css.section} id={id}><h2 className={css.heading}><Mixed text={title} /></h2>{children}</section>;
 }

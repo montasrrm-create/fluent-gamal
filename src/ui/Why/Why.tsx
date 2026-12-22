@@ -6,9 +6,9 @@ import css from "./Why.module.css";
 export function Why({ html }: { html: string | undefined }) {
   if (!html) return null;
   return (
-    <div data-src={__FILE__} class={css.why} role="status" data-why="">
-      <span class={css.icon}><Icon name="lightbulb" /></span>
-      <div class={css.body}><b class={css.head}>ليه؟</b><Rich html={html} /></div>
+    <div data-src={__FILE__} className={css.why} role="status" data-why="">
+      <span className={css.icon}><Icon name="lightbulb" /></span>
+      <div className={css.body}><b className={css.head}>ليه؟</b><Rich html={html} /></div>
     </div>
   );
 }

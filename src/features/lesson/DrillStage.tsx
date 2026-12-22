@@ -1,5 +1,5 @@
 // The grammar round inside a lesson: the rule (closed) and 8 questions about it.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import type { GrammarUnit } from "@schema/grammar";
 import { Drill } from "@exercises/_drill/Drill";
 import { poolOf } from "@exercises/_drill/round";
@@ -18,9 +18,9 @@ export function DrillStage({ unit, progress, onPoints, onDone }: Props) {
   const [round, setRound] = useState(0), [over, setOver] = useState(false);
   const again = () => { setRound(round + 1); setOver(false); };
   return (
-    <section data-src={__FILE__} class={css.stage}>
-      <h2 class={css.title}><Mixed text={unit.title} /></h2>
-      <details class={css.rule}>
+    <section data-src={__FILE__} className={css.stage}>
+      <h2 className={css.title}><Mixed text={unit.title} /></h2>
+      <details className={css.rule}>
         <summary><Icon name="book-open" /> شرح القاعدة</summary>
         <Rich html={unit.rule} />
       </details>

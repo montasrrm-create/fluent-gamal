@@ -1,5 +1,5 @@
 // البروفايل: who you are, your plan, learning choices and settings: everything used rarely.
-import { useEffect } from "preact/hooks";
+import { useEffect } from "react";
 import { IdentityCard } from "@features/profile/IdentityCard";
 import { PlanCard } from "@features/profile/PlanCard";
 import { savedLine } from "@features/profile/saved";
@@ -75,14 +75,14 @@ export function ProfilePage() {
   return (
     <Shell progress={app.progress} auth={app.auth} tab="profile">
       <Page wide title="البروفايل">
-        <div data-src={__FILE__} class={css.grid}>
-          <div class={css.column}>
+        <div data-src={__FILE__} className={css.grid}>
+          <div className={css.column}>
             <IdentityCard user={user} state={state} today={app.progress.today()} sync={saved} />
             {!user && <Nudge icon="cloud" action={{ text: "الدخول بحساب Google", run: app.signIn }}>سجّل عشان تقدّمك يتحفظ على أي جهاز. نقطك وكلماتك وغلطاتك هتتنقل لحسابك زي ما هي، ومفيش حاجة هتتمسح.</Nudge>}
             <Plan />
             <Learning state={state} />
           </div>
-          <div class={css.column}><Choices state={state} />{user && <SignOut />}</div>
+          <div className={css.column}><Choices state={state} />{user && <SignOut />}</div>
         </div>
       </Page>
     </Shell>

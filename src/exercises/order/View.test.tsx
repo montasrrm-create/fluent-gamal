@@ -1,4 +1,4 @@
-import { render, fireEvent, screen } from "@testing-library/preact";
+import { render, fireEvent, screen } from "@testing-library/react";
 import { CapabilitiesProvider, NO_DEVICE } from "../_core/capabilities";
 import type { ItemResult } from "@schema/result";
 import { toItem } from "./kind";
@@ -12,7 +12,7 @@ const tap = (box: HTMLElement, word: string) =>
 
 function setup() {
   const results: ItemResult[] = [], spoken: string[] = [];
-  const caps = { ...NO_DEVICE, speak: (t: string) => { spoken.push(t); return Promise.resolve(); } };
+  const caps = { ...NO_DEVICE, speak: (t: string) => { spoken.push(t); return Promise.resolve(true); } };
   render(<CapabilitiesProvider value={caps}><OrderView item={item} onResult={r => results.push(r)} /></CapabilitiesProvider>);
   return { results, spoken };
 }

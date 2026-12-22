@@ -1,5 +1,5 @@
 // The learner's level, and the first thing to do.
-import type { ComponentChildren } from "preact";
+import type { ReactNode } from "react";
 import type { Level } from "@schema/level";
 import { LinkButton } from "@ui/Button/LinkButton";
 import { EndCard } from "@ui/EndCard/EndCard";
@@ -11,7 +11,7 @@ const LINES: Record<Level, string> = {
   B2: "مستواك عالي. هندخل في التفاصيل اللي بتفرّق المتكلم الشاطر عن الممتاز.",
 };
 
-interface Props { level: Level; startAt: Level; score: { right: number; of: number } | null; next: { href: string; text: string }; children: ComponentChildren }
+interface Props { level: Level; startAt: Level; score: { right: number; of: number } | null; next: { href: string; text: string }; children: ReactNode }
 
 export function Result({ level, startAt, score, next, children }: Props) {
   const lines = [LINES[level]];

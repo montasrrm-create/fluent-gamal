@@ -17,6 +17,7 @@ const inputFor = (model: string, audio: Uint8Array): Record<string, unknown> => 
   ? { audio: base64(audio), language: "en", task: "transcribe", vad_filter: true } : { audio: [...audio] };
 
 export const sttService = (ai: Ai) => ({
+  available: (): boolean => ai.enabled && !!ai.run,
   assertAvailable(): void {
     if (!ai.enabled) throw new HttpError(503, "ai_off");
     if (!ai.run) throw new HttpError(503, "no_ai");

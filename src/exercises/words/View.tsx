@@ -1,8 +1,9 @@
 // الكلمات, one word card: the English word + a speak button. «وريني المعنى» reveals the Arabic, then the learner
 // reports «كنت عارفها» (right) or «مكنتش عارفها» (wrong). One answer per card, no retry.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import { Card } from "@ui/Card/Card";
 import { Choice, type ChoiceState } from "@ui/Choice/Choice";
+import { ChoiceGroup } from "@ui/Choice/ChoiceGroup";
 import { Button } from "@ui/Button/Button";
 import { SpeakButton } from "../_core/SpeakButton";
 import type { ExerciseViewProps } from "../_core/view";
@@ -30,24 +31,24 @@ export default function WordsView({ item, onResult }: ExerciseViewProps<WordsIte
 
   return (
     <Card tone={tone}>
-      <div data-src={__FILE__} class={css.head}>
-        <p class={css.word} lang="en" dir="ltr">{item.en}</p>
+      <div data-src={__FILE__} className={css.head}>
+        <p className={css.word} lang="en" dir="ltr">{item.en}</p>
         <SpeakButton text={item.en} rate={0.85} label="اسمع الكلمة" />
       </div>
       {shown ? (
-        <>
-          <p class={css.meaning}><Mixed text={item.ar} /></p>
+        <div className={css.back}>
+          <p className={css.meaning}><Mixed text={item.ar} /></p>
           {item.ex && <SpeakButton text={item.ex} look="line" label="اسمع المثال" />}
-        </>
+        </div>
       ) : (
         <Button variant="ghost" block icon="eye" onClick={() => setShown(true)}>وريني المعنى</Button>
       )}
       {shown && (
-        <div class={css.reports}>
+        <ChoiceGroup>
           {REPORTS.map(({ report: r, label }) => (
             <Choice key={r} text={label} state={stateOf(r)} onPick={() => answer(r)} />
           ))}
-        </div>
+        </ChoiceGroup>
       )}
     </Card>
   );

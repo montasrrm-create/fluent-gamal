@@ -43,6 +43,7 @@
 }
 
 .iconOnly {
+  flex: none;
   inline-size: var(--tap);
   padding-inline: 0;
 }

@@ -32,7 +32,7 @@ write("kinds.gen.ts", head +
   types.map(t => `import ${id(t)} from "./${t}/kind";`).join("\n") +
   `\n\nexport const KINDS = {\n${types.map(t => `  ${JSON.stringify(t)}: ${id(t)},`).join("\n")}\n} as const;\nexport type StepTypeName = keyof typeof KINDS;\n`);
 
-write("views.gen.ts", head + `import type { ComponentType } from "preact";\n\n` +
+write("views.gen.ts", head + `import type { ComponentType } from "react";\n\n` +
   `// each View is its own chunk: a page downloads only the types it shows\n` +
   `export const VIEWS: Record<string, () => Promise<{ default: ComponentType<never> }>> = {\n` +
   types.map(t => `  ${JSON.stringify(t)}: () => import("./${t}/View"),`).join("\n") + `\n};\n`);

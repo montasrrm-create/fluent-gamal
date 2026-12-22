@@ -10,8 +10,8 @@ const ICON = { ok: "circle-check", bad: "circle-x", info: "info", points: "star"
 export function Toasts() {
   const list = useStore(toasts, t => t.get());
   return (
-    <div data-src={__FILE__} class={css.host} role="status" aria-live="polite">
-      {list.map(t => <p key={t.id} class={`${css.toast} ${css[t.tone] ?? ""}`}><Icon name={ICON[t.tone]} /><span><Mixed text={t.text} /></span></p>)}
+    <div data-src={__FILE__} className={css.host} role="status" aria-live="polite">
+      {list.map(t => <p key={t.id} className={`${css.toast} ${css[t.tone] ?? ""}`}><Icon name={ICON[t.tone]} /><span><Mixed text={t.text} /></span></p>)}
     </div>
   );
 }

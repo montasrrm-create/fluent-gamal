@@ -1,5 +1,5 @@
 // Plays one lesson step, whatever its type: content → the whole step; exercise → its items (SequencePlayer).
-import { useMemo } from "preact/hooks";
+import { useMemo } from "react";
 import { KINDS } from "../kinds.gen";
 import type { AnyKind } from "../_core/kind";
 import type { ItemRecord } from "./saved";

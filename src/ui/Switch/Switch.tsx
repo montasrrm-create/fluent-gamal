@@ -6,10 +6,10 @@ interface Props { icon: IconName; title: string; hint?: string | undefined; on: 
 
 export function Switch({ icon, title, hint, on, disabled = false, onChange }: Props) {
   return (
-    <label data-src={__FILE__} class={css.row}>
+    <label data-src={__FILE__} className={css.row}>
       <Icon name={icon} />
-      <span class={css.text}><span>{title}</span>{hint && <span class={css.hint}>{hint}</span>}</span>
-      <input class={css.input} type="checkbox" role="switch" aria-label={title} checked={on} disabled={disabled} onChange={e => onChange(e.currentTarget.checked)} />
+      <span className={css.text}><span>{title}</span>{hint && <span className={css.hint}>{hint}</span>}</span>
+      <input className={css.input} type="checkbox" role="switch" aria-label={title} checked={on} disabled={disabled} onChange={e => onChange(e.currentTarget.checked)} />
     </label>
   );
 }

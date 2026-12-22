@@ -23,9 +23,9 @@ test("numbers + English unit, lists with slashes", () => {
 test("numbers alone and Arabic alone are untouched", () => {
   for (const s of ["سنة 1997 كانت صعبة", "45% من العملاء", "مفيش إنجليزي هنا", "من <bdi>6</bdi> دروس"]) eq(B(s), s);
 });
-test("sentence punctuation: English sentence keeps its own, a word leaves it to Arabic", () => {
+test("sentence punctuation: ? stays in the English, a full stop belongs to the Arabic line", () => {
   eq(B("قال: So what?"), "قال: <bdi>So what?</bdi>");
-  eq(B("ابدأ بـ Neville never gave up. وبعدين"), "ابدأ بـ <bdi>Neville never gave up.</bdi> وبعدين");
+  eq(B("ابدأ بـ Neville never gave up. وبعدين"), "ابدأ بـ <bdi>Neville never gave up</bdi>. وبعدين");
   eq(B("هل نحتاج Cache؟"), "هل نحتاج <bdi>Cache</bdi>؟");
 });
 test("idempotent: a second pass changes nothing", () => {
@@ -38,9 +38,9 @@ test("block tags split runs; bold around Arabic is kept", () => {
   eq(B("<b>give up = يستسلم</b>"), "<b><bdi>give up</bdi> = يستسلم</b>");
 });
 test("runs that cross tags stay ONE isolate and the HTML stays well nested", () => {
-  eq(B(`مثال: <span class="en"><b>Before running</b> the app, <b>install</b> it.</span>`), `مثال: <span class="en"><bdi><b>Before running</b> the app, <b>install</b> it.</bdi></span>`);
-  eq(B("Hello world."), "<bdi>Hello world.</bdi>");   // English only, in an RTL box
-  eq(B("المستقبل في الـ passive: <b>will be</b> + V3."), "المستقبل في الـ <bdi>passive: <b>will be</b> + V3.</bdi>");
+  eq(B(`مثال: <span class="en"><b>Before running</b> the app, <b>install</b> it.</span>`), `مثال: <span class="en"><bdi><b>Before running</b> the app, <b>install</b> it</bdi>.</span>`);
+  eq(B("Hello world."), "<bdi>Hello world.</bdi>");   // a line of its own is turned to ltr by Rich/lines.ts
+  eq(B("المستقبل في الـ passive: <b>will be</b> + V3."), "المستقبل في الـ <bdi>passive: <b>will be</b> + V3</bdi>.");
   const h = B(`كلمة قصيرة ← <span class="en">-er than / the -est</span>: <span class="en">fast</span> → <span class="en">faster</span>`);
   eq(bdis(h), 1);
   eq(h, `كلمة قصيرة ← <bdi><span class="en">-er than / the -est</span>: <span class="en">fast</span> → <span class="en">faster</span></bdi>`);
@@ -67,11 +67,12 @@ test("escaped user text (arT): quotes and ampersands", () => {
 test("two touching isolates are merged into one", () => {
   eq(bdis(B("<code>a</code> <code>b</code> هنا").replace(/<code>.*?<\/code>/g, "")), 1);
 });
-test("trailing . : , ; ! ? stay WITH the English word (no \".punch\" / \":Pitch\" in an RTL line)", () => {
-  eq(B("بتدي punch."), "بتدي <bdi>punch.</bdi>");
-  eq(B("Pitch: كلام"), "<bdi>Pitch:</bdi> كلام");
-  eq(B("However, ده مهم"), "<bdi>However,</bdi> ده مهم");
-  eq(B("الحد الأقصى 50."), "الحد الأقصى <bdi>50.</bdi>");
+test("trailing . : , ; belong to the Arabic sentence and stay outside; ! ? stay inside", () => {
+  eq(B("بتدي punch."), "بتدي <bdi>punch</bdi>.");
+  eq(B("Pitch: كلام"), "<bdi>Pitch</bdi>: كلام");
+  eq(B("However, ده مهم"), "<bdi>However</bdi>, ده مهم");
+  eq(B("الحد الأقصى 50."), "الحد الأقصى 50.");
+  eq(B("كتب وأفلام etc. وغيره"), "كتب وأفلام <bdi>etc.</bdi> وغيره");
   eq(B("أول should've، تاني must've"), "أول <bdi>should\u2019ve</bdi>، تاني <bdi>must\u2019ve</bdi>".replace(/\u2019/g, "'"));
 });
 test("a formula box: every line takes the direction of what it says", () => {

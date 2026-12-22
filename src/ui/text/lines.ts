@@ -1,0 +1,67 @@
+// Pure: where one line of a mixed explanation may be cut. Works on the plain text of a line (no tags), so an author, or
+// any AI, may put bold, code or English pieces anywhere and the rules still see whole sentences.
+export const AR = /[\u0600-\u06FF]/;
+export interface Cut { from: number; to: number; colon?: boolean }
+
+const words = (s: string) => (s.match(/[A-Za-z0-9][^\s]*/g) ?? []).length;
+/** a complete English sentence at the start of `s`: a capital, 3 words or more, and no Arabic before it ends */
+const EXAMPLE = /^["“]?[A-Z][^\u0600-\u06FF]*?(?:[.?!]["”]?(?=\s|$)|$)/;
+const startsExample = (rest: string): boolean => words(EXAMPLE.exec(rest)?.[0] ?? "") >= 3;
+const isExample = (line: string): boolean => !AR.test(line) && words(line) >= 3;
+
+const PAIRS: [RegExp, RegExp][] = [[/«/g, /»/g], [/\(/g, /\)/g], [/“/g, /”/g]];
+const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
+/** inside a quote or brackets a new sentence stays where it is */
+const isOpen = (said: string): boolean => PAIRS.some(([a, b]) => count(said, a) > count(said, b)) || count(said, /"/g) % 2 === 1;
+
+/** may a new line start after the sentence `said` (it includes its mark) and before `rest`? */
+function endsSentence(said: string, rest: string): boolean {
+  const bare = said.replace(/[.؟?!]["»”)]?$/, "");
+  if (!rest || bare.endsWith(".") || isOpen(said)) return false;                       // "..." stays
+  const word = (bare.split(/\s+/).pop() ?? "").replace(/^[«("“]+/, "");
+  if (/\.["»”)]?$/.test(said) && (word.length < 2 || /^\d+$/.test(word))) return false; // "د. أحمد", "12. الخطوة"
+  if (isExample(said)) return AR.test(rest) || startsExample(rest);
+  return AR.test(said) && (AR.test(rest) || startsExample(rest));
+}
+
+/** 1) after a sentence  2) after ": " or " — " that introduces an English example  3) where the author pressed Enter */
+const PLACES = /([.؟?!]["»”)]?)(\s+)|(:|\s[—–-])(\s+)|(\s*\n\s*)/g;
+
+/** "1. … 2. … 3. …" and "• … • …" written in one paragraph: one line each */
+function listCuts(text: string): Cut[] {
+  const cuts: Cut[] = [];
+  if (/(?:^|[:.؟?!]\s+)\s*1[.)] /.test(text)) {
+    let next = 1;
+    for (const m of text.matchAll(/(^|\s+)(\d{1,2})[.)] (?=\S)/g)) {
+      if (Number(m[2]) !== next) continue;
+      next++;
+      if (m.index > 0) cuts.push({ from: m.index, to: m.index + (m[1] ?? "").length });
+    }
+    if (next < 3) return [];                                                            // a lone "1." is not a list
+  }
+  for (const m of text.matchAll(/(\s+)(?=[•▪●] )/g)) if (m.index > 0) cuts.push({ from: m.index, to: m.index + m[0].length });
+  return cuts;
+}
+
+/** the cut at one place of PLACES, or null when the line goes on there */
+function cutAt(m: RegExpExecArray, said: string, rest: string, enter: boolean): Cut | null {
+  const mark = m[1] ?? "", cut: Cut = { from: m.index + mark.length, to: m.index + m[0].length };
+  if (!rest || !said) return null;
+  if (m[3]) return AR.test(said) && !isOpen(said) && startsExample(rest) ? { ...cut, colon: true } : null;
+  if (enter && m[0].includes("\n")) return cut;
+  return mark && endsSentence(said, rest) ? cut : null;
+}
+
+/** the pieces of white space that become line ends, in order. `enter`: a typed line end counts (no tags make the lines) */
+export function cutsOf(text: string, enter: boolean): Cut[] {
+  const items = listCuts(text), cuts = [...items];
+  let from = 0;
+  for (const m of text.matchAll(PLACES)) {
+    from = Math.max(from, ...items.filter(c => c.to <= m.index).map(c => c.to));
+    const said = text.slice(from, m.index + (m[1]?.length ?? 0)).trim();
+    const cut = cutAt(m, said, text.slice(m.index + m[0].length).trim(), enter);
+    if (cut) { cuts.push(cut); from = cut.to; }
+  }
+  cuts.sort((a, b) => a.from - b.from);
+  return cuts.filter((c, i) => i === 0 || c.from >= (cuts[i - 1]?.to ?? 0));
+}

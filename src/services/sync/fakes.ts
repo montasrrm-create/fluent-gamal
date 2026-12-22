@@ -41,7 +41,7 @@ export function fakeApi() {
       calls.push({ method, body, keepalive: o?.keepalive });
       return answer(method) as Promise<ApiResult<T>>;
     },
-    blob: () => Promise.resolve({ ok: false, status: 0, error: "network" }),
+    upload: async () => ({ ok: false, status: 0, error: "unused" }), blob: () => Promise.resolve({ ok: false, status: 0, error: "network" }),
   };
   return {
     api, calls, answers,

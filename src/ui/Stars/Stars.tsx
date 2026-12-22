@@ -4,8 +4,8 @@ import css from "./Stars.module.css";
 
 export function Stars({ count, of = 3 }: { count: number; of?: number }) {
   return (
-    <span data-src={__FILE__} class={css.stars} role="img" aria-label={`${count} من ${of} نجوم`}>
-      {Array.from({ length: of }, (_, i) => <span key={i} class={i < count ? css.on : css.off}><Icon name="star" /></span>)}
+    <span data-src={__FILE__} className={css.stars} role="img" aria-label={`${count} من ${of} نجوم`}>
+      {Array.from({ length: of }, (_, i) => <span key={i} className={i < count ? css.on : css.off}><Icon name="star" /></span>)}
     </span>
   );
 }

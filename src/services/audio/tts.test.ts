@@ -2,7 +2,7 @@ import { playOne, TTS_WAIT, type Session, type TtsDeps } from "./tts";
 import { FakeEl, fakeLog } from "./fakes";
 
 function setup(url: Promise<string | null>) {
-  const el = new FakeEl(), log = fakeLog(), device = vi.fn(async () => undefined);
+  const el = new FakeEl(), log = fakeLog(), device = vi.fn(async () => true);
   const d: TtsDeps = { el, log, device, load: () => url };
   const s: Session = { live: true, wake: null };
   return { el, log, device, d, s };

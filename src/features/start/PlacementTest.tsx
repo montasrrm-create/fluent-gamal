@@ -1,5 +1,5 @@
 // The level test on screen: one question, then right or wrong and why, then the next. Wrong ones go to review.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import type { McqMistake } from "@schema/mistake";
 import type { PlacementItem } from "@schema/placement";
 import { Mcq } from "@exercises/_ask/Mcq";
@@ -42,8 +42,8 @@ export function PlacementTest({ bank, onWrong, onDone, onClose }: Props) {
   return (
     <FocusPage closeLabel="اخرج من الاختبار" onClose={onClose} top={<ProgressBar value={Math.min(ALMOST, test.log.length / MIN)} label="تقدّمك في الاختبار" />}>
       <Card>
-        <div data-src={__FILE__} class={css.question}>
-          <p class={css.head}><b><Mixed text={item.prompt.ar} /></b><span>سؤال <bdi>{test.log.length + 1}</bdi></span></p>
+        <div data-src={__FILE__} className={css.question}>
+          <p className={css.head}><b><Mixed text={item.prompt.ar} /></b><span>سؤال <bdi>{test.log.length + 1}</bdi></span></p>
           <Mcq key={item.id} q={q} answered={right !== null} onAnswer={answer} />
         </div>
       </Card>

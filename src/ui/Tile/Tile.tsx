@@ -1,18 +1,18 @@
 // One English word tile (a button). In the bank it can be "used" (an empty slot that keeps the layout still);
 // on the answer line it can be marked wrong after a check.
-import type { ComponentChildren } from "preact";
+import type { ReactNode } from "react";
 import css from "./Tile.module.css";
 
 export type TileState = "idle" | "used" | "wrong" | "right";
 
-interface Props { state: TileState; onTap: () => void; disabled?: boolean; label?: string; children: ComponentChildren }
+interface Props { state: TileState; onTap: () => void; disabled?: boolean; label?: string; children: ReactNode }
 
 export function Tile({ state, onTap, disabled = false, label, children }: Props) {
   return (
     <button
       data-src={__FILE__}
       type="button"
-      class={`${css.tile} ${css[state] ?? ""}`}
+      className={`${css.tile} ${css[state] ?? ""}`}
       lang="en"
       dir="ltr"
       disabled={disabled || state === "used"}

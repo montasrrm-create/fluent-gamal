@@ -27,9 +27,11 @@ test("never stuck: a voice that never starts ends after the guard", async () => 
   vi.useFakeTimers();
   const synth = new FakeSynth(), log = fakeLog();
   const p = createDeviceVoice({ synth, Utterance: FakeUtterance, log })("Hi.", 0.8);
-  vi.advanceTimersByTime(DEVICE_GUARD_MS);
-  await p;
-  expect(log.codes).toEqual(["tts_device_silent"]);
+  await vi.advanceTimersByTimeAsync(DEVICE_GUARD_MS);
+  expect(synth.spoken[1]!.voice).toBeNull();                       // tried again with the phone's own default voice
+  await vi.advanceTimersByTimeAsync(DEVICE_GUARD_MS);
+  expect(await p).toBe(false);
+  expect(log.codes).toEqual(["tts_device_silent", "tts_device_silent"]);
   vi.useRealTimers();
 });
 
@@ -37,7 +39,12 @@ test("an interruption is not logged, a real error is; no device voice at all is 
   const synth = new FakeSynth(), log = fakeLog();
   const say = createDeviceVoice({ synth, Utterance: FakeUtterance, log });
   const a = say("a", 1); synth.error("interrupted"); await a;
-  const b = say("b", 1); synth.error("synthesis-failed"); await b;
-  await createDeviceVoice({ log })("c", 1);
+  const b = say("b", 1); synth.error("synthesis-failed");
+  await Promise.resolve(); await Promise.resolve();
+  synth.finish();
+  expect(await b).toBe(true);                                       // the default voice spoke
+  void say("c", 1);
+  expect(synth.spoken[3]!.voice).toBeNull();                       // and it is used from now on
+  expect(await createDeviceVoice({ log })("c", 1)).toBe(false);
   expect(log.codes).toEqual(["tts_device_synthesis-failed", "tts_no_device_voice"]);
 });

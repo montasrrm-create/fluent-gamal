@@ -1,6 +1,6 @@
 // الكلمات: flashcards. See (and hear) one side, remember the other, flip, say if you knew it. A forgotten word comes
 // back at the end of the round.
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useState } from "react";
 import { useCapabilities } from "@exercises/_core/capabilities";
 import { shuffle } from "@exercises/_core/random";
 import { SpeakButton } from "@exercises/_core/SpeakButton";
@@ -19,14 +19,14 @@ const POINTS = 2;
 type Side = "en" | "ar";
 
 function Flash({ w, side, flipped }: { w: SrsWord; side: Side; flipped: boolean }) {
-  const english = <div class={css.english}><b lang="en" dir="ltr">{w.word}</b><SpeakButton text={w.word} rate={0.85} label="اسمع الكلمة" /></div>;
+  const english = <div className={css.english}><b lang="en" dir="ltr">{w.word}</b><SpeakButton text={w.word} rate={0.85} label="اسمع الكلمة" /></div>;
   return (
     <Card>
-      <div data-src={__FILE__} class={css.card}>
-        {side === "en" ? english : <p class={css.arabic}><Mixed text={w.ar} /></p>}
-        {!flipped && side === "ar" && <p class={css.hint}>قولها بالإنجليزي في دماغك أو بصوت عالي</p>}
-        {flipped && <hr class={css.line} />}
-        {flipped && (side === "en" ? <p class={css.arabic}><Mixed text={w.ar} /></p> : english)}
+      <div data-src={__FILE__} className={css.card}>
+        {side === "en" ? english : <p className={css.arabic}><Mixed text={w.ar} /></p>}
+        {!flipped && side === "ar" && <p className={css.hint}>قولها بالإنجليزي في دماغك أو بصوت عالي</p>}
+        {flipped && <hr className={css.line} />}
+        {flipped && (side === "en" ? <p className={css.arabic}><Mixed text={w.ar} /></p> : english)}
         {flipped && w.ex && <SpeakButton text={w.ex} look="line" label="اسمع المثال" />}
       </div>
     </Card>
@@ -60,7 +60,7 @@ export function WordsRound({ words, progress, onEnd, onClose }: Props) {
         <>
           <Flash w={w} side={side} flipped={flipped} />
           {flipped ? (
-            <div class={css.row}>
+            <div className={css.row}>
               <Button block icon="rotate-ccw" onClick={() => answer(false)}>نسيتها</Button>
               <Button block variant="primary" icon="check" onClick={() => answer(true)}>عرفتها</Button>
             </div>

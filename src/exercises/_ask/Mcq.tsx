@@ -1,6 +1,6 @@
 // One multiple-choice question outside a lesson (review, the level test): instruction, passage, listening, the
 // options in random order. Answers once; the right option is always shown afterwards.
-import { useEffect, useMemo, useState } from "preact/hooks";
+import { useEffect, useMemo, useState } from "react";
 import type { McqMistake } from "@schema/mistake";
 import { Choice, type ChoiceState } from "@ui/Choice/Choice";
 import { Mixed } from "@ui/Mixed/Mixed";
@@ -16,8 +16,8 @@ interface Props { q: McqMistake; answered: boolean; onAnswer: (right: boolean) =
 function Question({ q }: { q: string }) {
   const [before = "", after] = q.split(/_{2,}/), dir = directionOf(q);
   return (
-    <p class={css.question} lang={dir === "rtl" ? "ar" : "en"} dir={dir}>
-      <Mixed text={before} dir={dir} />{after !== undefined && <><span class={css.gap}>?</span><Mixed text={after} dir={dir} /></>}
+    <p className={css.question} lang={dir === "rtl" ? "ar" : "en"} dir={dir}>
+      <Mixed text={before} dir={dir} />{after !== undefined && <><span className={css.gap}>?</span><Mixed text={after} dir={dir} /></>}
     </p>
   );
 }
@@ -30,9 +30,9 @@ export function Mcq({ q, answered, onAnswer }: Props) {
   useEffect(() => { if (listen) void speak(listen); }, []);   // hearing it is the question
   const state = (o: string): ChoiceState => (!answered ? "idle" : o === q.a ? "right" : o === picked ? "wrong" : "dim");
   return (
-    <div data-src={__FILE__} class={css.stack}>
-      {q.text && <p class={css.passage} lang="en" dir="ltr">{q.text}</p>}
-      {listen && <div class={css.row}><SpeakButton text={listen} look="button" /><SpeakButton text={listen} look="button" slow /></div>}
+    <div data-src={__FILE__} className={css.stack}>
+      {q.text && <p className={css.passage} lang="en" dir="ltr">{q.text}</p>}
+      {listen && <div className={css.row}><SpeakButton text={listen} look="button" /><SpeakButton text={listen} look="button" slow /></div>}
       <Question q={q.q} />
       {options.map(o => (
         <Choice key={o} state={state(o)} text={o} onPick={() => { setPicked(o); onAnswer(o === q.a); }} />

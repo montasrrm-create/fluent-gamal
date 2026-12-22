@@ -15,25 +15,25 @@ const TERM_RATE = 0.85;
 export default function SkillView({ data, onDone }: ContentViewProps<SkillData>) {
   const terms = data.terms ?? [];
   return (
-    <div data-src={__FILE__} class={css.skill} lang="ar" dir="rtl">
-      <p class={css.eyebrow}>
+    <div data-src={__FILE__} className={css.skill} lang="ar" dir="rtl">
+      <p className={css.eyebrow}>
         <Icon name="sparkles" />
         <span>مهارة الدرس</span>
         <span aria-hidden="true">·</span>
         <span><Mixed text={data.name} /></span>
       </p>
-      <h2 class={css.title}><Mixed text={data.title} /></h2>
+      <h2 className={css.title}><Mixed text={data.title} /></h2>
       <Card><Rich html={data.html} /></Card>
       {terms.length > 0 && (
         <Card>
-          <h3 class={css.termsHead}>مصطلحات المهارة بالإنجليزي</h3>
-          <ul class={css.terms}>
+          <h3 className={css.termsHead}>مصطلحات المهارة بالإنجليزي</h3>
+          <ul className={css.terms}>
             {terms.map(([en, ar]) => (
-              <li key={en} class={css.term}>
+              <li key={en} className={css.term}>
                 <SpeakButton text={en} rate={TERM_RATE} label={`اسمع ${en}`} />
-                <span class={css.words}>
-                  <span class={css.en} lang="en" dir="ltr">{en}</span>
-                  <span class={css.ar}>{ar}</span>
+                <span className={css.words}>
+                  <span className={css.en} lang="en" dir="ltr">{en}</span>
+                  <span className={css.ar}><Mixed text={ar} /></span>
                 </span>
               </li>
             ))}

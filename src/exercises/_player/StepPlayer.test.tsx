@@ -1,6 +1,6 @@
 // The step player with a real type (gaps): items in order, «تخطّى» reports skipped, the last item ends the step,
 // a wrong pick keeps the item open, «وريني الإجابة» settles it as given up.
-import { render, screen, fireEvent, waitFor } from "@testing-library/preact";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { StepPlayer } from "./StepPlayer";
 import { fixture } from "../gaps/fixture";
 

@@ -1,4 +1,4 @@
-import { render, fireEvent, screen } from "@testing-library/preact";
+import { render, fireEvent, screen } from "@testing-library/react";
 import { CapabilitiesProvider, NO_DEVICE } from "../_core/capabilities";
 import NoteView from "./View";
 import { fixture } from "./fixture";
@@ -6,7 +6,7 @@ import type { NoteData } from "./kind";
 
 function setup(data: NoteData = fixture) {
   const said: string[] = [];
-  const speak = (t: string) => { said.push(t); return Promise.resolve(); };
+  const speak = (t: string) => { said.push(t); return Promise.resolve(true); };
   const onDone = vi.fn();
   const r = render(
     <CapabilitiesProvider value={{ ...NO_DEVICE, speak }}>

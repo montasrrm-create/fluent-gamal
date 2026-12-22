@@ -1,5 +1,5 @@
 // الإعدادات: the daily goal, the voice speed, the reminder, sounds, installing the app.
-import type { ComponentChildren } from "preact";
+import type { ReactNode } from "react";
 import { VOICE_SPEED, type VoiceSpeed } from "@services/audio/speed";
 import type { Push } from "@services/push/types";
 import { Button } from "@ui/Button/Button";
@@ -16,10 +16,10 @@ const GOALS: Segment<number>[] = [{ value: 30, label: "30", hint: "خفيف" }, 
 const SPEED_NAME: Record<VoiceSpeed, [string, string]> = { calm: ["هادي", "130 كلمة/د"], normal: ["عادي", "150 كلمة/د"], native: ["سريع", "سرعة الصوت الأصلية"] };
 const SPEEDS = (Object.keys(VOICE_SPEED) as VoiceSpeed[]).map((v): Segment<VoiceSpeed> => ({ value: v, label: SPEED_NAME[v][0], hint: SPEED_NAME[v][1] }));
 
-function Setting({ icon, title, hint, children }: { icon: IconName; title: string; hint: string; children: ComponentChildren }) {
+function Setting({ icon, title, hint, children }: { icon: IconName; title: string; hint: string; children: ReactNode }) {
   return (
     <Card>
-      <div class={css.setting}><h3 class={css.title}><Icon name={icon} /> {title}</h3>{children}<p class={css.hint}><Mixed text={hint} /></p></div>
+      <div className={css.setting}><h3 className={css.title}><Icon name={icon} /> {title}</h3>{children}<p className={css.hint}><Mixed text={hint} /></p></div>
     </Card>
   );
 }
@@ -38,7 +38,7 @@ interface Props {
 export function Settings(p: Props) {
   return (
     <Section title="الإعدادات" id="goal">
-      <div data-src={__FILE__} class={css.list}>
+      <div data-src={__FILE__} className={css.list}>
         <Setting icon="target" title="هدف كل يوم" hint="عدد النقط اللي عايز تجمعها كل يوم. التمرين الواحد بيجيب حوالي 50.">
           <Segmented name="هدف كل يوم" options={GOALS} value={p.goal} onPick={p.onGoal} />
         </Setting>

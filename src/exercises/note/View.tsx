@@ -13,14 +13,14 @@ import css from "./View.module.css";
 export default function NoteView({ data, onDone }: ContentViewProps<NoteData>) {
   const examples = data.examples ?? [];
   return (
-    <div data-src={__FILE__} class={css.note} lang="ar" dir="rtl">
-      <p class={css.eyebrow}><Icon name="lightbulb" /><span>الفكرة</span></p>
-      <h2 class={css.title}><Mixed text={data.title} /></h2>
+    <div data-src={__FILE__} className={css.note} lang="ar" dir="rtl">
+      <p className={css.eyebrow}><Icon name="lightbulb" /><span>الفكرة</span></p>
+      <h2 className={css.title}><Mixed text={data.title} /></h2>
       <Card>
-        <div class={css.body}>
+        <div className={css.body}>
           <Rich html={data.html} />
           {examples.length > 0 && (
-            <ul class={css.examples} aria-label="أمثلة">
+            <ul className={css.examples} aria-label="أمثلة">
               {examples.map(e => <li key={e}><SpeakButton look="line" text={e} /></li>)}
             </ul>
           )}

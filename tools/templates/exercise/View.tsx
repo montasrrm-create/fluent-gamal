@@ -7,7 +7,7 @@ import css from "./View.module.css";
 export default function __Pascal__View({ item }: ExerciseViewProps<__Pascal__Item>) {
   return (
     <Card>
-      <p data-src={__FILE__} class={css.prompt} lang="en" dir="ltr">{item.prompt}</p>
+      <p data-src={__FILE__} className={css.prompt} lang="en" dir="ltr">{item.prompt}</p>
     </Card>
   );
 }

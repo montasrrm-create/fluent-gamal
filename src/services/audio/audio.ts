@@ -43,16 +43,18 @@ export function createAudio(d: AudioDeps): Audio {
     try { win.synth?.cancel(); } catch { /* no device voice */ }
   }
 
-  async function speak(text: string, opts?: SpeakOptions): Promise<void> {
+  async function speak(text: string, opts?: SpeakOptions): Promise<boolean> {
     stop();
+    let heard = false;
     const s: Session = (session = { live: true, wake: null });
     const rate = d.rate(opts?.rate), list = ttsSplit(text);
     for (let i = 0; i < list.length && s.live; i++) {
       const next = list[i + 1];
       if (next) void load(next);                           // the next sentence downloads while this one plays
-      await playOne({ el, load, device, log }, s, list[i] ?? "", rate);
+      heard = await playOne({ el, load, device, log }, s, list[i] ?? "", rate) || heard;
     }
     s.live = false;
+    return heard || list.length === 0;
   }
 
   return { speak, stop, sfx, warm, canSpeak: el !== null || win.synth !== undefined };

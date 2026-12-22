@@ -16,13 +16,13 @@ export function Choice({ state, onPick, text }: Props) {
       data-src={__FILE__}
       type="button"
       data-state={state}
-      class={`${css.choice} ${css[state] ?? ""}`}
+      className={`${css.choice} ${css[state] ?? ""}`}
       lang={dir === "rtl" ? "ar" : "en"}
       dir={dir}
       disabled={state !== "idle"}
       onClick={onPick}
     >
-      <span class={css.text}><Mixed text={text} dir={dir} /></span>
+      <span className={css.text}><Mixed text={text} dir={dir} /></span>
       {mark && <Icon name={mark} />}
     </button>
   );

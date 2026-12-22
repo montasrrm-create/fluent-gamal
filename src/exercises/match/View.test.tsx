@@ -1,4 +1,4 @@
-import { render, fireEvent, screen, act } from "@testing-library/preact";
+import { render, fireEvent, screen, act } from "@testing-library/react";
 import { CapabilitiesProvider, NO_DEVICE } from "../_core/capabilities";
 import type { ItemResult } from "@schema/result";
 import { toItem } from "./kind";
@@ -13,7 +13,7 @@ const ar = (t: string) => fireEvent.click(cell("المعاني", t));
 
 function setup() {
   const results: ItemResult[] = [], spoken: string[] = [];
-  const caps = { ...NO_DEVICE, speak: (t: string) => { spoken.push(t); return Promise.resolve(); } };
+  const caps = { ...NO_DEVICE, speak: (t: string) => { spoken.push(t); return Promise.resolve(true); } };
   render(<CapabilitiesProvider value={caps}><MatchView item={item} onResult={r => results.push(r)} /></CapabilitiesProvider>);
   return { results, spoken };
 }

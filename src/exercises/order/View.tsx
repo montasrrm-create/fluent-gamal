@@ -2,7 +2,7 @@
 // Tap a bank tile → it goes to the first free slot of the answer line; tap an answer tile → it goes back (its slot
 // stays free, so the other words keep their places). When every tile is placed the answer is checked:
 // right → speak the sentence; wrong → mark the misplaced tiles, the learner moves them and it is checked again.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import { Card } from "@ui/Card/Card";
 import { Icon } from "@ui/Icon/Icon";
 import { useCapabilities } from "../_core/capabilities";
@@ -43,21 +43,21 @@ export default function OrderView({ item, onResult }: ExerciseViewProps<OrderIte
 
   return (
     <Card tone={solved ? "right" : "plain"}>
-      <div data-src={__FILE__} class={css.head}>
-        <p class={css.meaning}><Mixed text={item.ar} /></p>
+      <div data-src={__FILE__} className={css.head}>
+        <p className={css.meaning}><Mixed text={item.ar} /></p>
         {!solved && (
-          <button type="button" class={css.reset} onClick={reset} disabled={!placed.length} aria-label="من الأول" title="من الأول">
+          <button type="button" className={css.reset} onClick={reset} disabled={!placed.length} aria-label="من الأول" title="من الأول">
             <Icon name="rotate-ccw" />
           </button>
         )}
       </div>
-      <div class={css.line} lang="en" dir="ltr" aria-label="الإجابة">
+      <div className={css.line} lang="en" dir="ltr" aria-label="الإجابة">
         {placed.map((t, k) => (t === null
-          ? <span key={`hole-${k}`} class={css.hole} aria-hidden="true" />
+          ? <span key={`hole-${k}`} className={css.hole} aria-hidden="true" />
           : <Tile key={t} state={lineState(t)} disabled={solved} onTap={() => unplace(t)}>{item.tiles[t]}</Tile>))}
       </div>
       {!solved && (
-        <div class={css.bank} lang="en" dir="ltr" aria-label="الكلمات">
+        <div className={css.bank} lang="en" dir="ltr" aria-label="الكلمات">
           {item.tiles.map((w, t) => <Tile key={t} state={placed.includes(t) ? "used" : "idle"} onTap={() => place(t)}>{w}</Tile>)}
         </div>
       )}
@@ -69,7 +69,7 @@ export default function OrderView({ item, onResult }: ExerciseViewProps<OrderIte
 function Feedback({ solved, wrong }: { solved: boolean; wrong: boolean }) {
   if (!solved && !wrong) return null;
   return (
-    <p data-src={__FILE__} class={`${css.feedback} ${solved ? css.ok : css.bad}`} role="status">
+    <p data-src={__FILE__} className={`${css.feedback} ${solved ? css.ok : css.bad}`} role="status">
       <Icon name={solved ? "circle-check" : "circle-x"} />
       <span>{solved ? "ممتاز" : "قريب. دوس على الكلمات الحمرا ترجّعها، وحطها في مكانها الصح"}</span>
     </p>

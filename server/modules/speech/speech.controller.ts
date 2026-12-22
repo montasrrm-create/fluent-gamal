@@ -18,7 +18,8 @@ export const ttsRoutes = () => new Hono<AppEnv>().get("/", c => {
     cache: platformCache(), readCache: !skipsEdge(request), later: laterOf(c) });
 });
 
-export const sttRoutes = () => new Hono<AppEnv>().post("/", async c => {
+/** GET: may a recording be sent now? (asked before the learner speaks, so nobody talks for nothing) */
+export const sttRoutes = () => new Hono<AppEnv>().get("/", c => json({ available: c.var.services.stt.available() })).post("/", async c => {
   const { stt } = c.var.services;
   stt.assertAvailable();
   if (!AUDIO.test((c.req.header("content-type") ?? "").toLowerCase())) throw new HttpError(415, "bad_type");

@@ -1,5 +1,5 @@
 // Who is learning: picture, name, whether progress is saved, level, points, days in a row, rank.
-import type { ComponentChildren } from "preact";
+import type { ReactNode } from "react";
 import type { AuthUser } from "@services/contracts";
 import { rankOf, streakNow } from "@services/progress/levels";
 import { profileOf } from "@services/progress/profile";
@@ -14,17 +14,17 @@ import css from "./IdentityCard.module.css";
 
 export interface SavedLine { failed: boolean; text: string }
 
-const Stat = ({ value, children }: { value: ComponentChildren; children: string }) => <div><dd><bdi>{value}</bdi></dd><dt>{children}</dt></div>;
+const Stat = ({ value, children }: { value: ReactNode; children: string }) => <div><dd><bdi>{value}</bdi></dd><dt>{children}</dt></div>;
 
 function Who({ user, sync }: { user: AuthUser | null; sync: SavedLine }) {
   const name = user ? user.name || user.email : undefined;
   return (
-    <div class={css.who}>
+    <div className={css.who}>
       <Avatar big photo={user?.photo} name={name} />
-      <div class={css.names}>
+      <div className={css.names}>
         <b>{user ? <bdi>{name}</bdi> : "ضيف"}</b>
-        <span class={css.hint}>{user ? <bdi>{user.email}</bdi> : "تقدّمك على الجهاز ده بس"}</span>
-        {user && <span class={sync.failed ? css.bad : css.hint}><Icon name={sync.failed ? "triangle-alert" : "cloud"} /> {sync.text}</span>}
+        <span className={css.hint}>{user ? <bdi>{user.email}</bdi> : "تقدّمك على الجهاز ده بس"}</span>
+        {user && <span className={sync.failed ? css.bad : css.hint}><Icon name={sync.failed ? "triangle-alert" : "cloud"} /> {sync.text}</span>}
       </div>
     </div>
   );
@@ -34,14 +34,14 @@ export function IdentityCard({ user, state: s, today, sync }: { user: AuthUser |
   const rank = rankOf(s.xp), days = streakNow(s, today);
   return (
     <Card>
-      <div data-src={__FILE__} class={css.box}>
+      <div data-src={__FILE__} className={css.box}>
         <Who user={user} sync={sync} />
-        <dl class={css.stats}>
+        <dl className={css.stats}>
           <Stat value={profileOf(s).level ?? "—"}>مستواك</Stat>
           <Stat value={s.xp}>نقطة</Stat>
           <Stat value={days}>{`${daysWord(days)} ورا بعض`}</Stat>
         </dl>
-        <div><p class={css.rank}>رتبتك: <b><Mixed text={rank.name} /></b></p><RankBar xp={s.xp} from={rank.from} next={rank.next?.at ?? null} /></div>
+        <div><p className={css.rank}>رتبتك: <b><Mixed text={rank.name} /></b></p><RankBar xp={s.xp} from={rank.from} next={rank.next?.at ?? null} /></div>
       </div>
     </Card>
   );

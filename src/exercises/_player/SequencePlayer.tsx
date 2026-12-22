@@ -1,6 +1,6 @@
 // Plays exercise items one after another, from one step or many: «كمّل» once the current one is settled, «تخطّى»
 // before that (it goes to «سبتها لبعدين»). A lesson step and a practice round are both a sequence.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import type { ItemResult } from "@schema/result";
 import { Button } from "@ui/Button/Button";
 import type { AnyKind } from "../_core/kind";
@@ -27,10 +27,8 @@ function OnePlay({ play, onSettled, onNext }: { play: Play; onSettled: (r: ItemR
   return (
     <>
       <ItemPlayer kind={play.kind} View={View} item={play.item} itemKey={play.key}
-        onResults={(_key, r, s) => { if (s) { onSettled(r); setSettled(true); } }} />
-      <Button variant={settled ? "primary" : "ghost"} block icon="chevron-left" onClick={() => onNext(!settled)}>
-        {settled ? "كمّل" : "تخطّى، سيبه لبعدين"}
-      </Button>
+        onResults={(_key, r, s) => { if (s) { onSettled(r); setSettled(true); } }} onSkip={() => onNext(true)} />
+      {settled && <Button variant="primary" block icon="chevron-left" onClick={() => onNext(false)}>كمّل</Button>}
     </>
   );
 }
@@ -50,8 +48,8 @@ export function SequencePlayer<P extends Play>({ plays, onItem, onMove, onDone }
     onMove?.(index + 1);
   };
   return (
-    <div data-src={__FILE__} class={css.step}>
-      <p class={css.count}><bdi>{index + 1}</bdi> من <bdi>{plays.length}</bdi></p>
+    <div data-src={__FILE__} className={css.step}>
+      <p className={css.count}><bdi>{index + 1}</bdi> من <bdi>{plays.length}</bdi></p>
       <OnePlay key={index} play={play} onSettled={report} onNext={next} />
     </div>
   );

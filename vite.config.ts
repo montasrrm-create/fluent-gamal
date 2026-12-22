@@ -1,7 +1,7 @@
 // Build + dev server + unit tests (Vitest) in one config. See docs/ARCHITECTURE.md for the folder map.
 import { defineConfig } from "vitest/config";
 import type { Plugin } from "vite";
-import preact from "@preact/preset-vite";
+import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 import pkg from "./package.json" with { type: "json" };
 import { DEV_ONLY, pageNames, sitePages } from "./tools/pages-plugin.ts";
@@ -25,7 +25,7 @@ const PAGES = at("./src/pages"), OUT = at("./dist");
 const pages = Object.fromEntries(pageNames(PAGES).filter(n => !DEV_ONLY.includes(n)).map(n => [n, `${PAGES}/${n}/index.html`]));
 
 export default defineConfig({
-  plugins: [sourcePath(), preact(), sitePages(PAGES, OUT), stampRelease(OUT)],
+  plugins: [sourcePath(), react(), sitePages(PAGES, OUT), stampRelease(OUT)],
   resolve: {
     alias: {
       "@schema": at("./src/schema"),

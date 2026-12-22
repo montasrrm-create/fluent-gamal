@@ -1,5 +1,5 @@
 // غلطاتك / سبتها لبعدين: every saved question again, until each one is right twice.
-import { useMemo, useState } from "preact/hooks";
+import { useMemo, useState } from "react";
 import { AskMistake, type Reply } from "@exercises/_ask/AskMistake";
 import { Verdict } from "@exercises/_ask/Verdict";
 import { whyOf } from "@exercises/_ask/whyOf";

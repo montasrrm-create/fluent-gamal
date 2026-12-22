@@ -5,6 +5,7 @@
 import { ATOM, countAtoms, HAS_ARABIC, NEEDS_RTL } from "./chars";
 import { arabicRuns, englishRuns } from "./runs";
 import { cutAtoms, markEntities, restore, TagTable } from "./tags";
+import { LINE_BREAK } from "./tidy";
 import { wrapRun } from "./wrap";
 
 export type Dir = "rtl" | "ltr";
@@ -18,8 +19,10 @@ function isMixed(s: string, atoms: string[], dir: Dir): boolean {
   return /[A-Za-z]/.test(s.replaceAll(ATOM, "")) || (s.includes(ATOM) && atoms.some(a => /[A-Za-z]/.test(stripTags(a))));
 }
 
-/** dir: the direction of the box the HTML is shown in */
-export function isolate(source: string, dir: Dir = "rtl"): string {
+/** dir: the direction of the box the HTML is shown in. Every line is its own world: no run crosses a line mark */
+export const isolate = (html: string, dir: Dir = "rtl"): string => html.split(LINE_BREAK).map(line => isolateLine(line, dir)).join(LINE_BREAK);
+
+function isolateLine(source: string, dir: Dir): string {
   // an English box that holds Arabic is a left-to-right region of its own: "bars (سطور) / bars (سجن)" stays in order
   const html = dir === "ltr" ? source
     : source.replace(EN_BOX_WITH_ARABIC, (_all, inner: string) => `<span class="en" dir="ltr">${isolate(inner, "ltr")}</span>`);

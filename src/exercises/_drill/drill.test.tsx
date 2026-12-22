@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/preact";
+import { render, screen, fireEvent } from "@testing-library/react";
 import type { GrammarUnit } from "@schema/grammar";
 import { createStore, memoryBackend } from "@services/storage/store";
 import { createProgress } from "@services/progress/progress";

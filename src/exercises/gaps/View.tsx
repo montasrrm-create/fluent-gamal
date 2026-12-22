@@ -1,7 +1,8 @@
 // كمّل الجملة, one item: the sentence with a blank and the answer chips. Wrong pick → mark it, learner tries again.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import { Card } from "@ui/Card/Card";
 import { Choice, type ChoiceState } from "@ui/Choice/Choice";
+import { ChoiceGroup } from "@ui/Choice/ChoiceGroup";
 import type { ExerciseViewProps } from "../_core/view";
 import type { GapItem } from "./kind";
 import { checkGap } from "./check";
@@ -22,12 +23,12 @@ export default function GapsView({ item, onResult }: ExerciseViewProps<GapItem>)
 
   return (
     <Card tone={solved ? "right" : "plain"}>
-      <p data-src={__FILE__} class={css.sentence} lang="en" dir="ltr">
-        {item.before}<span class={css.gap}>{solved ? item.answer : " "}</span>{item.after}
+      <p data-src={__FILE__} className={css.sentence} lang="en" dir="ltr">
+        {item.before}<span className={css.gap}>{solved ? item.answer : " "}</span>{item.after}
       </p>
-      <div class={css.choices}>
+      <ChoiceGroup>
         {item.choices.map(c => <Choice key={c} state={stateOf(c)} text={c} onPick={() => pick(c)} />)}
-      </div>
+      </ChoiceGroup>
     </Card>
   );
 }

@@ -1,6 +1,6 @@
 // Around every page: the services, the device (sound, microphone), messages, celebrations and the sign-in sheet.
-import type { ComponentChildren } from "preact";
-import { useEffect, useMemo, useState } from "preact/hooks";
+import type { ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CapabilitiesProvider } from "@exercises/_core/capabilities";
 import { CelebrationHost } from "@features/shell/CelebrationHost";
 import { SignInSheet } from "@features/shell/SignInSheet";
@@ -25,7 +25,7 @@ function usePointToasts(progress: Progress): void {
   }, []);
 }
 
-export function Frame({ services, children }: { services: Services; children: ComponentChildren }) {
+export function Frame({ services, children }: { services: Services; children: ReactNode }) {
   const [signIn, setSignIn] = useState(false), [moment, setMoment] = useState(0);
   const app = useMemo<App>(() => ({
     ...services,

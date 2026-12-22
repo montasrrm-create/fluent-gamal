@@ -24,7 +24,7 @@ export function TopicsPage() {
   return (
     <Shell progress={app.progress} auth={app.auth} tab="profile">
       <Page wide title="كل المواضيع" back={{ href: HREF.profile, text: "البروفايل" }} intro="مسارك في الرئيسية بيختار لك لوحده. هنا تقدر تختار أي درس بنفسك.">
-        {path ? <><GrammarRow path={path} /><Section title="المسارات"><TrackList path={path} /></Section></> : <Skeleton />}
+        {path ? <><GrammarRow path={path} /><TrackList path={path} /></> : <Skeleton />}
       </Page>
     </Shell>
   );

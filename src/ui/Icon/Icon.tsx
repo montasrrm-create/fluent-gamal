@@ -8,13 +8,13 @@ export function Icon({ name, label }: { name: IconName; label?: string }) {
   return (
     <svg
       data-src={__FILE__}
-      class={css.icon}
+      className={css.icon}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : "true"}

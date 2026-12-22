@@ -4,7 +4,7 @@
 // <bdi> and dir="rtl|ltr" are what the text engine (../text) writes; authors never write them.
 
 export type RichTag = "b" | "i" | "em" | "strong" | "br" | "span" | "div" | "p" | "ul" | "ol" | "li" | "small" | "code" | "s" | "bdi";
-export type RichClass = "en" | "formula" | "fl" | "ln";
+export type RichClass = "en" | "formula" | "fl" | "ln" | "ex";
 export type RichIcon = "circle-x" | "circle-check" | "triangle-alert" | "lightbulb";
 
 export type RichNode =

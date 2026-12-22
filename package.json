@@ -29,12 +29,19 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261217.1",
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.4",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
-    "@preact/preset-vite": "^2.10.6",
-    "@testing-library/preact": "^3.2.6",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "dependency-cruiser": "^18.9.1",
     "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "happy-dom": "^21.0.4",
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
@@ -46,7 +53,9 @@
   "dependencies": {
     "firebase": "^12.19.0",
     "hono": "^5.0.4",
-    "preact": "^11.3.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   }
 }

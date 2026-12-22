@@ -6,11 +6,11 @@ export interface Segment<T> { value: T; label: string; hint: string }
 
 export function Segmented<T extends string | number>({ name, options, value, onPick }: { name: string; options: readonly Segment<T>[]; value: T; onPick: (v: T) => void }) {
   return (
-    <fieldset data-src={__FILE__} class={css.bar} aria-label={name}>
+    <fieldset data-src={__FILE__} className={css.bar} aria-label={name}>
       {options.map(o => (
-        <label key={o.value} class={css.option}>
-          <input class={css.input} type="radio" name={name} checked={o.value === value} onChange={() => onPick(o.value)} />
-          <span class={css.face}><b>{o.label}</b>{o.hint && <small><Mixed text={o.hint} /></small>}</span>
+        <label key={o.value} className={css.option}>
+          <input className={css.input} type="radio" name={name} checked={o.value === value} onChange={() => onPick(o.value)} />
+          <span className={css.face}><b>{o.label}</b>{o.hint && <small><Mixed text={o.hint} /></small>}</span>
         </label>
       ))}
     </fieldset>

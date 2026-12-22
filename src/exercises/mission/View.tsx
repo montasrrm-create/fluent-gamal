@@ -1,10 +1,11 @@
 // المهمة, the whole step as one item: the task in English, a box to write (the mic adds what it heard to the text),
 // then «خلّصت المهمة» shows encouraging feedback without AI. Retry after editing = feedback again.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import { Button } from "@ui/Button/Button";
 import { Card } from "@ui/Card/Card";
 import { Icon } from "@ui/Icon/Icon";
 import { useCapabilities } from "../_core/capabilities";
+import { MicNote } from "../_core/MicNote";
 import { useListen } from "../_core/useListen";
 import type { ExerciseViewProps } from "../_core/view";
 import type { MissionItem } from "./kind";
@@ -19,9 +20,7 @@ export default function MissionView({ item, onResult }: ExerciseViewProps<Missio
   const [hint, setHint] = useState("");
   const [result, setResult] = useState<MissionCheck | null>(null);
   const [tries, setTries] = useState(0);
-  const { canListen, listening, listen } = useListen(heard => {
-    if (heard) { setText(appendHeard(text, heard)); setHint(""); } else setHint("مسمعتش كويس، جرّب تاني");
-  });
+  const { canListen, listening, listen, problem } = useListen(heard => { setText(appendHeard(text, heard)); setHint(""); });
 
   const finish = () => {
     const r = checkMission(item, text);
@@ -34,24 +33,25 @@ export default function MissionView({ item, onResult }: ExerciseViewProps<Missio
 
   return (
     <Card>
-      <p data-src={__FILE__} class={css.eyebrow}><Icon name="target" /><span>المهمة</span></p>
-      <p class={css.task} lang="en" dir="ltr">{item.task}</p>
-      <div class={css.inputRow}>
+      <p data-src={__FILE__} className={css.eyebrow}><Icon name="target" /><span>المهمة</span></p>
+      <p className={css.task} lang="en" dir="ltr">{item.task}</p>
+      <div className={css.inputRow}>
         <textarea
-          class={css.answer}
+          className={css.answer}
           rows={4}
           lang="en"
           dir={text ? "ltr" : "rtl"}  /* empty: the Arabic placeholder reads right to left; typing: English LTR */
           value={text}
           placeholder={canListen ? "اكتب أو اتكلم بالإنجليزي…" : "اكتب بالإنجليزي…"}
           aria-label="إجابتك"
-          autocapitalize="sentences"
-          spellcheck={false}
-          onInput={e => setText(e.currentTarget.value)}
+          autoCapitalize="sentences"
+          spellCheck={false}
+          onChange={e => setText(e.currentTarget.value)}
         />
-        {canListen && <Button icon="mic" label="اتكلم" busy={listening} onClick={() => void listen()} />}
+        {canListen && <Button icon={listening ? "square" : "mic"} label={listening ? "وقّف" : "اتكلم"} pressed={listening} onClick={() => void listen()} />}
       </div>
-      {hint && <p class={css.hint} role="status">{hint}</p>}
+      <MicNote problem={problem} />
+      {hint && <p className={css.hint} role="status">{hint}</p>}
       <Button block icon={result ? "rotate-ccw" : "check"} onClick={finish}>
         {result ? "عدّلت؟ شوف تاني" : "خلّصت المهمة"}
       </Button>

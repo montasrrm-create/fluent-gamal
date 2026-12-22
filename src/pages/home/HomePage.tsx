@@ -39,14 +39,14 @@ function Home({ path }: { path: PathInput }) {
   useCelebrateOnOpen(true);
   return (
     <Page wide title={name ? `أهلًا يا ${name}` : "أهلًا بيك"} intro={`مستواك ${level.level} · رتبة ${rankOf(state.xp).name}`}>
-      <div data-src={__FILE__} class={css.grid}>
-        <div class={css.main}>
+      <div data-src={__FILE__} className={css.grid}>
+        <div className={css.main}>
           <NextCard step={step} track={catalog.tracks.find(t => t.id === step?.track)} level={level} started={started} />
           <Nudges first="reminder" />
           {locked > 0 && <ProTeaser count={locked} />}
           <Section title="اتمرّن على نوع واحد"><PracticeTiles counts={countItems(path, readCounts(app.store))} units={catalog.grammar.length} /></Section>
         </div>
-        <aside class={css.side} aria-label="يومك"><DayCard state={state} today={app.progress.today()} goalHref={`${HREF.profile}#goal`} /></aside>
+        <aside className={css.side} aria-label="يومك"><DayCard state={state} today={app.progress.today()} goalHref={`${HREF.profile}#goal`} /></aside>
       </div>
     </Page>
   );

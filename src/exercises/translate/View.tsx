@@ -1,8 +1,9 @@
 // ترجم, one item: the Arabic sentence, a box to type the English (or the mic when the device can listen), then
 // «قارن بالأصلية» shows the lesson's translation and which of its words are missing. Retry = compare again.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import { Button } from "@ui/Button/Button";
 import { Card } from "@ui/Card/Card";
+import { MicNote } from "../_core/MicNote";
 import { useListen } from "../_core/useListen";
 import type { ExerciseViewProps } from "../_core/view";
 import type { TranslateItem } from "./kind";
@@ -16,9 +17,7 @@ export default function TranslateView({ item, onResult }: ExerciseViewProps<Tran
   const [hint, setHint] = useState("");
   const [result, setResult] = useState<TranslateCheck | null>(null);
   const [tries, setTries] = useState(0);
-  const { canListen, listening, listen } = useListen(heard => {
-    if (heard) { setText(heard); setHint(""); }
-  });
+  const { canListen, listening, listen, problem } = useListen(heard => { setText(heard); setHint(""); });
 
   const compare = () => {
     if (!enoughWords(text)) { setHint("اكتب الجملة كلها الأول"); return; }
@@ -31,23 +30,24 @@ export default function TranslateView({ item, onResult }: ExerciseViewProps<Tran
 
   return (
     <Card>
-      <p data-src={__FILE__} class={css.arabic}><Mixed text={item.ar} /></p>
-      <div class={css.inputRow}>
+      <p data-src={__FILE__} className={css.arabic}><Mixed text={item.ar} /></p>
+      <div className={css.inputRow}>
         <textarea
-          class={css.answer}
+          className={css.answer}
           rows={2}
           lang="en"
           dir={text ? "ltr" : "rtl"}  /* empty: the Arabic placeholder reads right to left; typing: English LTR */
           value={text}
           placeholder="اكتب الترجمة هنا…"
           aria-label="ترجمتك"
-          autocapitalize="sentences"
-          spellcheck={false}
-          onInput={e => setText(e.currentTarget.value)}
+          autoCapitalize="sentences"
+          spellCheck={false}
+          onChange={e => setText(e.currentTarget.value)}
         />
-        {canListen && <Button icon="mic" label="اتكلم" busy={listening} onClick={() => void listen()} />}
+        {canListen && <Button icon={listening ? "square" : "mic"} label={listening ? "وقّف" : "اتكلم"} pressed={listening} onClick={() => void listen()} />}
       </div>
-      {hint && <p class={css.hint} role="status">{hint}</p>}
+      <MicNote problem={problem} />
+      {hint && <p className={css.hint} role="status">{hint}</p>}
       <Button block icon={result ? "rotate-ccw" : "languages"} onClick={compare}>
         {result ? "قارن تاني" : "قارن بالأصلية"}
       </Button>

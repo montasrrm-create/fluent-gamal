@@ -11,8 +11,10 @@ export function deviceFrom(audio: Audio, speech: Speech, draft: Capabilities["dr
     draft,
     sfx: name => audio.sfx(name),
     listen: async () => {
+      audio.stop();                                    // the phone gives the sound to one of them at a time
       const r = await speech.listen();
-      return r.ok && r.text.trim() ? { text: r.text.trim() } : null;
+      if (!r.ok) return { problem: r.error === "aborted" ? "no-speech" : r.error };
+      return r.text.trim() ? { text: r.text.trim() } : { problem: "no-speech" };
     },
     canListen: speech.supported,
   };

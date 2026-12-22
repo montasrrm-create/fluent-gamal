@@ -8,7 +8,7 @@ const catalog = { tracks: [{ id: "hp", name: "هاري" }], lessons: [{ id: "hp-
 
 function fakeApi(routes: Record<string, ApiResult<unknown>>): Api {
   const get = (p: string) => Promise.resolve(routes[p] ?? { ok: false as const, status: 404, error: "not_found" });
-  return { get: get as Api["get"], send: () => Promise.reject(new Error("no")), blob: () => Promise.reject(new Error("no")) };
+  return { get: get as Api["get"], send: () => Promise.reject(new Error("no")), upload: () => Promise.resolve({ ok: false, status: 0, error: "unused" }), blob: () => Promise.reject(new Error("no")) };
 }
 const ok = (data: unknown) => ({ ok: true as const, status: 200, data });
 

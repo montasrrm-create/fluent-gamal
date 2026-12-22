@@ -1,5 +1,5 @@
 // المراجعة: the hub, or the session the learner started.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import { MistakesRound } from "@features/review/MistakesRound";
 import { ReviewHub, type Session } from "@features/review/ReviewHub";
 import { WordsRound } from "@features/review/WordsRound";

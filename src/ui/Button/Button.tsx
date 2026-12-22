@@ -3,7 +3,7 @@
 //   secondary → other actions (outlined): «اسمع», «قارن بالأصلية»
 //   ghost     → quiet actions without a box: «لمحة», «مش عارف»
 // Icon-only buttons need `label` (read by screen readers).
-import type { ComponentChildren } from "preact";
+import type { ReactNode } from "react";
 import { Icon, type IconName } from "../Icon/Icon";
 import css from "./Button.module.css";
 
@@ -21,7 +21,7 @@ export interface ButtonProps {
   pressed?: boolean;
   disabled?: boolean;
   onClick: () => void;
-  children?: ComponentChildren;
+  children?: ReactNode;
 }
 
 /** the class list for a button's look */
@@ -36,15 +36,15 @@ export function Button(p: ButtonProps) {
     <button
       data-src={__FILE__}
       type="button"
-      class={classes(p)}
+      className={classes(p)}
       aria-label={p.label}
       aria-busy={busy || undefined}
       aria-pressed={p.pressed}
       disabled={(p.disabled ?? false) || busy}
       onClick={p.onClick}
     >
-      {busy ? <span class={css.spin} aria-hidden="true" /> : p.icon && <Icon name={p.icon} />}
-      {p.children && <span class={css.text}>{p.children}</span>}
+      {busy ? <span className={css.spin} aria-hidden="true" /> : p.icon && <Icon name={p.icon} />}
+      {p.children && <span className={css.text}>{p.children}</span>}
     </button>
   );
 }

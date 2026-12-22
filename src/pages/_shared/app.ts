@@ -1,6 +1,6 @@
 // What every page component can reach: the services, and the few page-wide actions.
-import { createContext } from "preact";
-import { useContext } from "preact/hooks";
+import { createContext } from "react";
+import { useContext } from "react";
 import type { Services } from "@services/app";
 
 export interface App extends Services {

@@ -1,6 +1,6 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ItemResult } from "@schema/result";
-import { CapabilitiesProvider, NO_DEVICE, type Capabilities, type Heard } from "../_core/capabilities";
+import { CapabilitiesProvider, NO_DEVICE, type Capabilities, type Heard, type MicProblem } from "../_core/capabilities";
 import { SLOW_RATE } from "../_core/SpeakButton";
 import ShadowView from "./View";
 
@@ -8,15 +8,16 @@ const item = { en: "I want to go home" };
 
 function setup(caps: Partial<Capabilities>) {
   const results: ItemResult[] = [];
-  const speak = vi.fn<Capabilities["speak"]>(() => Promise.resolve());
-  const value: Capabilities = { ...NO_DEVICE, speak, listen: () => Promise.resolve(null), canListen: true, ...caps };
+  const speak = vi.fn<Capabilities["speak"]>(() => Promise.resolve(true));
+  const value: Capabilities = { ...NO_DEVICE, speak, listen: () => Promise.resolve({ problem: "no-speech" }), canListen: true, ...caps };
   render(<CapabilitiesProvider value={value}><ShadowView item={item} onResult={r => results.push(r)} /></CapabilitiesProvider>);
   return { results, speak };
 }
 
-const hearing = (...texts: (string | null)[]) => {
+type Listened = Heard | { problem: MicProblem };
+const hearing = (...texts: string[]) => {
   let i = 0;
-  return () => { const t = texts[i++] ?? null; return Promise.resolve<Heard | null>(t === null ? null : { text: t }); };
+  return () => { const t = texts[i++]; return Promise.resolve<Listened>(t === undefined ? { problem: "no-speech" } : { text: t }); };
 };
 
 test("listen buttons speak at normal and slow rate", () => {
@@ -47,11 +48,20 @@ test("after right, more tries are practice only (no new result)", async () => {
   expect(results).toEqual([{ verdict: "right", tries: 1, score: 80 }]);
 });
 
-test("nothing heard → ask again, no verdict", async () => {
-  const { results } = setup({ listen: hearing(null) });
+test.each<[MicProblem, RegExp]>([["no-speech", /مسمعتش كلام/], ["denied", /المايك مقفول/], ["no-mic", /برنامج تاني/], ["network", /الاتصال وقف/],
+  ["server", /واقفة مؤقتًا/], ["unsupported", /Google Chrome/]])("%s → says why, no verdict", async (problem, words) => {
+  const { results } = setup({ listen: () => Promise.resolve({ problem }) });
   fireEvent.click(screen.getByText("قول الجملة"));
-  await screen.findByText("مسمعتش حاجة، دوس على المايك تاني");
+  await screen.findByText(words);
   expect(results).toEqual([]);
+});
+
+test("a second tap while listening ends it", () => {
+  const stop = vi.fn();
+  setup({ stop, listen: () => new Promise(() => undefined) });
+  fireEvent.click(screen.getByText("قول الجملة"));
+  fireEvent.click(screen.getByText(/^بسمعك/));
+  expect(stop).toHaveBeenCalledTimes(1);
 });
 
 test("no mic → note and «قلتها» gives done", async () => {

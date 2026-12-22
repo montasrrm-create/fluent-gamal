@@ -20,8 +20,8 @@ function Time({ push, minute }: { push: Push; minute: number | null }) {
   };
   const test = async () => { const [text, tone] = TESTED[await push.test()]; toast(text, tone); };
   return (
-    <div class={css.row}>
-      <select class={css.select} aria-label="وقت التذكير" value={minute === null ? "auto" : String(minute)} onChange={e => void pick(e.currentTarget.value)}>
+    <div className={css.row}>
+      <select className={css.select} aria-label="وقت التذكير" value={minute === null ? "auto" : String(minute)} onChange={e => void pick(e.currentTarget.value)}>
         <option value="auto">تلقائي: في وقت مذاكرتك</option>
         {REMINDER_HOURS.map(h => <option key={h} value={String(h * 60)}>{hourText(h)}</option>)}
       </select>
@@ -34,8 +34,8 @@ export function Reminder({ push, onTurnOn }: { push: Push; onTurnOn: () => Promi
   const p = useStore(push, x => x.state()), [busy, run] = useBusy();
   if (p.needsInstall) {
     return (
-      <Card><div data-src={__FILE__} class={css.setting}><h3 class={css.title}><Icon name="bell" /> تذكير يومي</h3>
-        <p class={css.hint}>على الآيفون: دوس <b>مشاركة</b> وبعدين <b>إضافة إلى الشاشة الرئيسية</b>، وافتح التطبيق من هناك عشان التذكير يشتغل.</p></div></Card>
+      <Card><div data-src={__FILE__} className={css.setting}><h3 className={css.title}><Icon name="bell" /> تذكير يومي</h3>
+        <p className={css.hint}>على الآيفون: دوس <b>مشاركة</b> وبعدين <b>إضافة إلى الشاشة الرئيسية</b>، وافتح التطبيق من هناك عشان التذكير يشتغل.</p></div></Card>
     );
   }
   if (!p.supported) return null;
@@ -46,10 +46,10 @@ export function Reminder({ push, onTurnOn }: { push: Push; onTurnOn: () => Promi
   });
   return (
     <Card>
-      <div data-src={__FILE__} class={css.setting}>
+      <div data-src={__FILE__} className={css.setting}>
         <Switch icon="bell" title="تذكير يومي" on={p.on} disabled={p.denied || busy} onChange={change} />
-        {p.denied ? <p class={css.hint}>الإشعارات مقفولة للموقع ده. افتحها من إعدادات المتصفح (علامة القفل جنب اللينك).</p>
-          : p.on ? <Time push={push} minute={p.minute} /> : <p class={css.hint}>مرة واحدة في اليوم، ومش هنبعت لو ذاكرت خلاص.</p>}
+        {p.denied ? <p className={css.hint}>الإشعارات مقفولة للموقع ده. افتحها من إعدادات المتصفح (علامة القفل جنب اللينك).</p>
+          : p.on ? <Time push={push} minute={p.minute} /> : <p className={css.hint}>مرة واحدة في اليوم، ومش هنبعت لو ذاكرت خلاص.</p>}
       </div>
     </Card>
   );

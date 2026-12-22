@@ -9,6 +9,8 @@ import { listen, PAGES } from "./errlog/listen";
 import { createAudio } from "./audio/audio";
 import type { AudioWin } from "./audio/win";
 import { createSpeech } from "./speech/speech";
+import { browserMic, micAllowed } from "./speech/browserMic";
+import { serverTranscriber } from "./speech/server";
 import type { SpeechWin } from "./speech/win";
 import { createProgress, type Progress } from "./progress/progress";
 import { createAuth } from "./auth/auth";
@@ -68,7 +70,7 @@ export function createServices(version: string): Services {
   const progress = createProgress({ store, now: Date.now });
   const sync = createSync({ auth, api, progress, log, timers: { every }, onPageHide });
   const audio = createAudio({ api, log, soundOn: () => progress.get().sound !== false, rate: asked => rateFor(progress.get().speed, asked), win: audioWin() });
-  const speech = createSpeech({ log, win: speechWin() });
+  const speech = createSpeech({ log, win: speechWin(), mic: browserMic(), server: serverTranscriber(api), micAllowed });
   const account = auth;
   const content = createContent({
     api, accountReady: () => accountReady(account),

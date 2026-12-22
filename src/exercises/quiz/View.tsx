@@ -1,7 +1,7 @@
 // اختار الصح, one item: the question and its options. One answer: the right option is always shown, a wrong pick is
 // marked, and the player shows «ليه؟» under it.
 // Opinion question (answer null) → any pick is fine.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import { Card } from "@ui/Card/Card";
 import { Choice, type ChoiceState } from "@ui/Choice/Choice";
 import { Icon } from "@ui/Icon/Icon";
@@ -15,8 +15,8 @@ import css from "./View.module.css";
 
 function Question({ q }: { q: string }) {
   return (
-    <div data-src={__FILE__} class={css.question}>
-      <TextBlock class={css.prompt} text={q} />
+    <div data-src={__FILE__} className={css.question}>
+      <TextBlock className={css.prompt} text={q} />
       {directionOf(q) === "ltr" && <SpeakButton text={q} label="اسمع السؤال" />}
     </div>
   );
@@ -38,12 +38,12 @@ export default function QuizView({ item, onResult }: ExerciseViewProps<QuizItem>
 
   return (
     <Card tone={tone}>
-      <div data-src={__FILE__} class={css.body}>
+      <div data-src={__FILE__} className={css.body}>
         {opinion && (
-          <p class={css.opinion}><Icon name="circle-help" /><span>إنت تختار إيه؟</span><small>مافيش إجابة غلط</small></p>
+          <p className={css.opinion}><Icon name="circle-help" /><span>إنت تختار إيه؟</span><small>مافيش إجابة غلط</small></p>
         )}
         <Question q={item.q} />
-        <div class={css.choices}>
+        <div className={css.choices}>
           {item.options.map((o, k) => (
             <Choice key={o} state={stateOf(k)} text={o} onPick={() => pick(k)} />
           ))}

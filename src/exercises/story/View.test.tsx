@@ -1,11 +1,11 @@
-import { render, fireEvent, screen, waitFor } from "@testing-library/preact";
+import { render, fireEvent, screen, waitFor } from "@testing-library/react";
 import { CapabilitiesProvider, NO_DEVICE } from "../_core/capabilities";
 import StoryView from "./View";
 import { fixture } from "./fixture";
 
 function setup() {
   const said: string[] = [];
-  const speak = (t: string) => { said.push(t); return Promise.resolve(); };
+  const speak = (t: string) => { said.push(t); return Promise.resolve(true); };
   const onDone = vi.fn();
   const r = render(
     <CapabilitiesProvider value={{ ...NO_DEVICE, speak }}>

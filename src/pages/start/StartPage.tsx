@@ -1,5 +1,5 @@
 // The first visit: welcome → interests → level test → result. From the profile: ?step=interests or ?step=test only.
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useState } from "react";
 import type { Level } from "@schema/level";
 import { Interests } from "@features/start/Interests";
 import { testResult, type Test } from "@features/start/placement";

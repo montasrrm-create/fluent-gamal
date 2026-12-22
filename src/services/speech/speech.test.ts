@@ -1,4 +1,5 @@
-import { createSpeech } from "./speech";
+import type { MediaRecorderLike, MicWin } from "./recorder";
+import { createSpeech, type Transcriber } from "./speech";
 import { FakeRec, fakeLog } from "./fakes";
 
 beforeEach(() => FakeRec.reset());
@@ -30,31 +31,48 @@ test("a new listen() aborts the running one", async () => {
   expect(await second).toEqual({ ok: true, text: "two" });
 });
 
-test("the pluggable server path: used only when the engine is missing or unavailable", async () => {
-  const record = vi.fn(async () => new Blob(["x"])), fallback = vi.fn(async () => " hello ");
-  const noEngine = createSpeech({ log: fakeLog(), win: {}, record, fallback });
-  expect(noEngine.supported).toBe(true);
-  expect(await noEngine.listen({ maxMs: 9000 })).toEqual({ ok: true, text: "hello" });
-  expect(record).toHaveBeenCalledWith(9000);
+const track = { stop: () => undefined };
+/** a microphone whose recording ends at once; `fail` = getUserMedia's error name */
+const mic = (fail?: string): MicWin => ({
+  open: () => (fail ? Promise.reject(Object.assign(new Error("x"), { name: fail })) : Promise.resolve({ getTracks: () => [track] })),
+  recorder: () => {
+    const r: MediaRecorderLike = { mimeType: "audio/webm", ondataavailable: null, onstop: null, start: () => setTimeout(() => { r.ondataavailable?.({ data: new Blob(["x"]) }); r.onstop?.(); }), stop: () => undefined };
+    return r;
+  },
+  meter: () => null,
+});
+const server = (answer: Awaited<ReturnType<Transcriber["transcribe"]>>, on = true): Transcriber => ({ ready: () => Promise.resolve(on), transcribe: vi.fn(() => Promise.resolve(answer)) });
 
-  const sp = createSpeech({ log: fakeLog(), win: { SpeechRecognition: FakeRec }, record, fallback });
-  const p = sp.listen();
-  FakeRec.last.fail("service-not-allowed");
+test("no engine, or an engine that does not work here → a recording goes to the server", async () => {
+  const s = server({ text: " hello " });
+  const none = createSpeech({ log: fakeLog(), win: {}, mic: mic(), server: s });
+  expect(none.supported).toBe(true);
+  expect(await none.listen()).toEqual({ ok: true, text: "hello" });
+  const sp = createSpeech({ log: fakeLog(), win: { SpeechRecognition: FakeRec }, mic: mic(), server: s });
+  const p = sp.listen(); FakeRec.last.fail("service-not-allowed");
   expect(await p).toEqual({ ok: true, text: "hello" });
-  const q = sp.listen();
-  FakeRec.last.fail("not-allowed");
+  const q = sp.listen(); FakeRec.last.fail("not-allowed");
   expect(await q).toEqual({ ok: false, error: "denied" });
-  expect(fallback).toHaveBeenCalledTimes(2);
+  expect(s.transcribe).toHaveBeenCalledTimes(2);
 });
 
-test("server path failures never throw", async () => {
+test("refused although the microphone is allowed = the engine is missing, not the learner's choice", async () => {
+  const sp = createSpeech({ log: fakeLog(), win: { SpeechRecognition: FakeRec }, micAllowed: () => Promise.resolve(true) });
+  const p = sp.listen(); FakeRec.last.fail("not-allowed");
+  expect(await p).toEqual({ ok: false, error: "unsupported" });
+});
+
+test("the server does not offer it now → nobody is asked to speak for nothing", async () => {
+  const s = server({ text: "x" }, false);
+  expect(await createSpeech({ log: fakeLog(), win: {}, mic: mic(), server: s }).listen()).toEqual({ ok: false, error: "unsupported" });
+  expect(s.transcribe).not.toHaveBeenCalled();
+});
+
+test("every failure of the recording keeps its reason and is logged", async () => {
   const log = fakeLog();
-  const none = createSpeech({ log, win: {}, record: async () => null, fallback: async () => "x" });
-  expect(await none.listen()).toEqual({ ok: false, error: "no-mic" });
-  const down = createSpeech({ log, win: {}, record: async () => new Blob(["x"]), fallback: async () => null });
-  expect(await down.listen()).toEqual({ ok: false, error: "network" });
-  const boom = createSpeech({ log, win: {}, record: async () => { throw new Error("x"); }, fallback: async () => "x" });
-  expect(await boom.listen()).toEqual({ ok: false, error: "network" });
+  expect(await createSpeech({ log, win: {}, mic: mic("NotAllowedError"), server: server({ text: "x" }) }).listen()).toEqual({ ok: false, error: "denied" });
+  expect(await createSpeech({ log, win: {}, mic: mic(), server: server({ error: "server" }) }).listen()).toEqual({ ok: false, error: "server" });
+  expect(await createSpeech({ log, win: {}, mic: mic(), server: server({ text: " " }) }).listen()).toEqual({ ok: false, error: "no-speech" });
   await flush();
-  expect(log.codes).toEqual(["mic_rec_failed"]);
+  expect(log.codes).toEqual(["mic_rec_denied", "mic_stt_server"]);
 });

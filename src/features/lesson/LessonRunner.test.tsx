@@ -1,5 +1,5 @@
 // A lesson (story + gaps, with a grammar round) played end to end: progress, records, going back, the end screen.
-import { render, screen, fireEvent, waitFor } from "@testing-library/preact";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import type { GrammarUnit } from "@schema/grammar";
 import type { Lesson } from "@schema/lesson";
 import { fixture as story } from "@exercises/story/fixture";

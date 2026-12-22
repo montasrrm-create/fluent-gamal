@@ -26,7 +26,7 @@ export function SpeakButton({ text, look = "icon", slow = false, rate, label }: 
   const name = label ?? (slow ? "اسمع ببطء" : "اسمع");
   if (look === "line") {
     return (
-      <button data-src={__FILE__} type="button" class={css.line} onClick={say} aria-label={`${name}: ${text}`}>
+      <button data-src={__FILE__} type="button" className={css.line} onClick={say} aria-label={`${name}: ${text}`}>
         <Icon name="volume-2" />
         <span lang="en" dir="ltr">{text}</span>
       </button>

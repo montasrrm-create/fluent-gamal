@@ -1,6 +1,6 @@
 // One type in the gallery: its name, then every fixture item (exercise) or the whole step (content).
-import { useEffect, useState } from "preact/hooks";
-import type { ComponentType } from "preact";
+import { useEffect, useState } from "react";
+import type { ComponentType } from "react";
 import type { AnyKind } from "@exercises/_core/kind";
 import { VIEWS } from "@exercises/views.gen";
 import { ItemPlayer } from "@exercises/_player/ItemPlayer";
@@ -15,7 +15,7 @@ export function TypeSample({ kind, data }: { kind: AnyKind; data: unknown }) {
   const parsed = kind.schema.parse(data);
   const items = kind.role === "exercise" ? kind.items?.(parsed) ?? [] : [];
   return (
-    <section data-src={__FILE__} data-type={kind.type} class={css.type}>
+    <section data-src={__FILE__} data-type={kind.type} className={css.type}>
       <h2>{kind.name} <code>{kind.type}</code></h2>
       {View && kind.role === "exercise" && items.map((item, i) => (
         <ItemPlayer key={i} kind={kind} View={View} item={item} itemKey={String(i)} onResults={() => undefined} />

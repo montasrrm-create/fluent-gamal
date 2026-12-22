@@ -6,7 +6,7 @@ import css from "./Gallery.module.css";
 
 export function Gallery() {
   return (
-    <main data-src={__FILE__} class={css.page}>
+    <main data-src={__FILE__} className={css.page}>
       <h1>المعرض: كل أنواع الأسئلة</h1>
       {Object.values(KINDS).map(kind => (
         <TypeSample key={kind.type} kind={kind} data={FIXTURES[kind.type]} />

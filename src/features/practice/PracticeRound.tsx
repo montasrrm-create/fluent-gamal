@@ -1,5 +1,5 @@
 // One round of one type: (a story first, when the type is one,) then its items, then the result.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import type { AnyKind } from "@exercises/_core/kind";
 import type { ItemRecord } from "@exercises/_player/saved";
 import type { PracticePlay } from "@exercises/_player/practice";

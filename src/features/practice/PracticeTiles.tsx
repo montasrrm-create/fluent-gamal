@@ -14,13 +14,13 @@ export function PracticeTiles({ counts, units }: { counts: Record<string, number
   }));
   const grammar: Tile = { href: HREF.grammar, icon: "dumbbell", name: "القواعد", blurb: "شرح القاعدة، وبعدين أسئلة سريعة", count: countedNoun(units, "قاعدة", "قواعد") };
   return (
-    <div data-src={__FILE__} class={css.grid}>
+    <div data-src={__FILE__} className={css.grid}>
       {[...types, grammar].map(t => (
-        <a key={t.href} class={css.tile} href={t.href}>
-          <span class={css.icon}><Icon name={t.icon} /></span>
+        <a key={t.href} className={css.tile} href={t.href}>
+          <span className={css.icon}><Icon name={t.icon} /></span>
           <b>{t.name}</b>
-          <span class={css.blurb}>{t.blurb}</span>
-          <span class={css.count}>{t.count}</span>
+          <span className={css.blurb}>{t.blurb}</span>
+          <span className={css.count}>{t.count}</span>
         </a>
       ))}
     </div>

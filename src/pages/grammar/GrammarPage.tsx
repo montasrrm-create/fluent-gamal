@@ -1,5 +1,5 @@
 // grammar.html: the library; ?u=<unit>: one unit; ?go=1: a step of the personal path (afterwards → the next step).
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useState } from "react";
 import type { GrammarUnit } from "@schema/grammar";
 import { loadUnit } from "@exercises/_drill/loadUnit";
 import { GrammarHub } from "@features/grammar/GrammarHub";

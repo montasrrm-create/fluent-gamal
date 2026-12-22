@@ -30,11 +30,18 @@ export function parseParagraph(p: string): Paragraph {
   return pieces;
 }
 
+/** steps written in one paragraph ("1. Sign up… 2. Make sure…") → one line each */
+function steps(p: string): string[] {
+  if (!/(?:^|\s)1\. .*\s2\. /.test(p)) return [p];
+  return p.split(/\s+(?=\d{1,2}\. ["“[]?[A-Z])/);
+}
+
 /** the whole story → paragraphs (blank lines between paragraphs; single line breaks become spaces) */
 export const parseStory = (text: string): Paragraph[] =>
   text.split(PARAGRAPH_BREAK)
     .map(p => p.trim().replace(/\s*\n\s*/g, " "))
     .filter(p => p.length > 0)
+    .flatMap(steps)
     .map(parseParagraph);
 
 /** what is read aloud / shown without markup */

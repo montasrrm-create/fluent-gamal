@@ -48,6 +48,9 @@ export function createApi(deps: ApiDeps): Api {
       headers: body === undefined ? undefined : { "content-type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
     }, o?.timeoutMs ?? DEFAULT_TIMEOUT, json<T>()),
+    upload: <T>(path: string, file: Blob, o?: { timeoutMs?: number }) => call(path, {
+      method: "POST", headers: { "content-type": (file.type || "audio/webm").split(";")[0] ?? "" }, body: file,
+    }, o?.timeoutMs ?? DEFAULT_TIMEOUT, json<T>()),
     blob: (path, o) => call(path, { method: "GET" }, o?.timeoutMs ?? DEFAULT_TIMEOUT, r => r.blob()),
   };
 }

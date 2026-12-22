@@ -38,18 +38,19 @@ export function playClip(el: AudioEl, url: string, rate: number, log: ErrLog): P
   });
 }
 
-export function playOne(d: TtsDeps, s: Session, text: string, rate: number): Promise<void> {
-  return new Promise<void>(resolve => {
+export function playOne(d: TtsDeps, s: Session, text: string, rate: number): Promise<boolean> {
+  return new Promise<boolean>(resolve => {
     let settled = false, late = false;
-    const finish = () => { if (settled) return; settled = true; clearTimeout(timer); if (s.wake === finish) s.wake = null; resolve(); };
-    s.wake = finish;
+    const finish = (ok: boolean) => { if (settled) return; settled = true; clearTimeout(timer); if (s.wake === stopped) s.wake = null; resolve(ok); };
+    const stopped = () => finish(true);
+    s.wake = stopped;
     const toDevice = () => { if (!s.live || settled) return; detach(d.el); void d.device(text, rate).then(finish); };
     const timer = setTimeout(() => { late = true; toDevice(); }, TTS_WAIT);
     void d.load(text).then(url => {
       clearTimeout(timer);
       if (late || !s.live) return;
       if (!url || !d.el) { toDevice(); return; }
-      void playClip(d.el, url, rate, d.log).then(r => (r === "ended" ? finish() : toDevice()));
+      void playClip(d.el, url, rate, d.log).then(r => (r === "ended" ? finish(true) : toDevice()));
     });
   });
 }

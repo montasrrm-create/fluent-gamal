@@ -1,6 +1,6 @@
 // The lesson named in the address (?id=hp-01; ?id=demo = every type, for checks). Wiring only: loading is loadAll.ts,
 // saving is save.ts, playing is features/lesson.
-import { useEffect, useMemo, useState } from "preact/hooks";
+import { useEffect, useMemo, useState } from "react";
 import { CapabilitiesProvider } from "@exercises/_core/capabilities";
 import { saveItem, soundOf, type ItemRecord } from "@exercises/_player/saved";
 import { AdultGate } from "@features/lesson/AdultGate";

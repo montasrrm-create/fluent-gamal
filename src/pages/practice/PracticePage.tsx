@@ -1,5 +1,5 @@
 // practice.html?type=gaps: rounds of one exercise type, from the lessons this learner may open.
-import { useMemo, useState } from "preact/hooks";
+import { useMemo, useState } from "react";
 import type { AnyKind } from "@exercises/_core/kind";
 import { practiceCounts, practiceKind } from "@exercises/_player/practice";
 import { saveItem, soundOf } from "@exercises/_player/saved";

@@ -17,10 +17,10 @@ const TABS: { id: Tab; text: string; icon: IconName; href: string }[] = [
 export function TabBar({ progress, tab }: { progress: Progress; tab: Tab }) {
   const waiting = useStore(progress, p => dueWords(p.get(), p.today()).length + openMistakes(p.get()).length);
   return (
-    <nav data-src={__FILE__} class={css.bar} aria-label="الصفحات">
+    <nav data-src={__FILE__} className={css.bar} aria-label="الصفحات">
       {TABS.map(t => (
-        <a key={t.id} class={`${css.tab} ${t.id === tab ? css.on : ""}`} href={t.href} aria-current={t.id === tab ? "page" : undefined}>
-          <span class={css.icon}><Icon name={t.icon} />{t.id === "review" && waiting > 0 && <bdi class={css.count}>{waiting > 99 ? "99+" : waiting}</bdi>}</span>
+        <a key={t.id} className={`${css.tab} ${t.id === tab ? css.on : ""}`} href={t.href} aria-current={t.id === tab ? "page" : undefined}>
+          <span className={css.icon}><Icon name={t.icon} />{t.id === "review" && waiting > 0 && <bdi className={css.count}>{waiting > 99 ? "99+" : waiting}</bdi>}</span>
           <span>{t.text}</span>
         </a>
       ))}

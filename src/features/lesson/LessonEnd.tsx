@@ -1,5 +1,5 @@
 // The end of a lesson: what went well, what comes back later, the points, and the next step of the path.
-import type { ComponentChildren } from "preact";
+import type { ReactNode } from "react";
 import { Button } from "@ui/Button/Button";
 import { LinkButton } from "@ui/Button/LinkButton";
 import { Card } from "@ui/Card/Card";
@@ -14,7 +14,7 @@ export interface EndInfo {
   words: number;
   next: { title: string; href: string } | null;
 }
-interface Props { title: string; summary: Summary; info: EndInfo; onClose: () => void; children?: ComponentChildren }
+interface Props { title: string; summary: Summary; info: EndInfo; onClose: () => void; children?: ReactNode }
 
 export function LessonEnd({ title, summary, info, onClose, children }: Props) {
   const rows = [
@@ -24,11 +24,11 @@ export function LessonEnd({ title, summary, info, onClose, children }: Props) {
     { n: info.words, text: "كلمة هتراجعها في وقتها عشان ماتنساهاش", icon: "layers" as const },
   ].filter(r => r.n > 0);
   return (
-    <section data-src={__FILE__} class={css.end} aria-live="polite">
-      <span class={css.badge}><Icon name="trophy" /></span>
-      <h1 class={css.title}>خلّصت «<Mixed text={title} />»</h1>
-      <p class={css.points}><bdi>+{summary.points + info.bonus}</bdi> نقطة</p>
-      {rows.length > 0 && <Card><ul class={css.rows}>{rows.map(r => <li key={r.text}><Icon name={r.icon} /><bdi>{r.n}</bdi> {r.text}</li>)}</ul></Card>}
+    <section data-src={__FILE__} className={css.end} aria-live="polite">
+      <span className={css.badge}><Icon name="trophy" /></span>
+      <h1 className={css.title}>خلّصت «<Mixed text={title} />»</h1>
+      <p className={css.points}><bdi>+{summary.points + info.bonus}</bdi> نقطة</p>
+      {rows.length > 0 && <Card><ul className={css.rows}>{rows.map(r => <li key={r.text}><Icon name={r.icon} /><bdi>{r.n}</bdi> {r.text}</li>)}</ul></Card>}
       {children}
       {info.next && <LinkButton href={info.next.href} variant="primary" size="lg" block icon="chevron-left">كمّل: <Mixed text={info.next.title} /></LinkButton>}
       <Button variant={info.next ? "ghost" : "primary"} block icon="house" onClick={onClose}>ارجع للرئيسية</Button>

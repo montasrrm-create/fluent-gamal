@@ -1,5 +1,5 @@
 // اكتبها إنت: type the missing words. Contractions count as the same answer (won't = will not).
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import { Button } from "@ui/Button/Button";
 import { Mixed } from "@ui/Mixed/Mixed";
 import { normalizeTyped, type DrillSentence } from "./item";
@@ -14,16 +14,16 @@ export function TypeQuestion({ p, answered, onAnswer }: Props) {
   const [text, setText] = useState(""), [hint, setHint] = useState(false);
   const check = () => { if (text.trim() && !answered) onAnswer(normalizeTyped(text) === normalizeTyped(p.answer)); };
   return (
-    <form data-src={__FILE__} class={css.stack} onSubmit={e => { e.preventDefault(); check(); }}>
+    <form data-src={__FILE__} className={css.stack} onSubmit={e => { e.preventDefault(); check(); }}>
       <Gap p={p} />
-      {p.ar && <p class={css.hint}>المعنى: <Mixed text={p.ar} /></p>}
-      <input class={css.input} lang="en" dir="ltr" value={text} readOnly={answered} aria-label="الكلمة الناقصة"
-        placeholder="اكتب الكلمة الناقصة" autocomplete="off" autocapitalize="off" spellcheck={false} onInput={e => setText(e.currentTarget.value)} />
+      {p.ar && <p className={css.hint}>المعنى: <Mixed text={p.ar} /></p>}
+      <input className={css.input} lang="en" dir="ltr" value={text} readOnly={answered} aria-label="الكلمة الناقصة"
+        placeholder="اكتب الكلمة الناقصة" autoComplete="off" autoCapitalize="off" spellCheck={false} onChange={e => setText(e.currentTarget.value)} />
       {!answered && (
         <>
           <Button variant="primary" block onClick={check}>تأكد</Button>
-          <div class={css.row}>
-            {hint ? <p class={css.hint}>بتبدأ بـ: <b lang="en" dir="ltr">{firstLetters(p.answer)}</b></p>
+          <div className={css.row}>
+            {hint ? <p className={css.hint}>بتبدأ بـ: <b lang="en" dir="ltr">{firstLetters(p.answer)}</b></p>
               : <Button variant="ghost" icon="lightbulb" onClick={() => setHint(true)}>لمحة</Button>}
             <Button variant="ghost" icon="eye" onClick={() => onAnswer(false, true)}>مش عارف، وريني الإجابة</Button>
           </div>

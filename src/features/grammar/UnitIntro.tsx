@@ -16,20 +16,20 @@ import css from "./UnitIntro.module.css";
 export function UnitIntro({ unit: u, track, state, questions, onPlay }: { unit: GrammarUnit; track: Track | undefined; state: State; questions: number; onPlay: () => void }) {
   const g = state.gram?.[u.id], rounds = g?.rounds ?? 0;
   return (
-    <div data-src={__FILE__} class={css.unit}>
-      <p class={css.line}><TrackIcon track={track} />{track && <Mixed text={track.name} />}<Badge>{u.lvl}</Badge></p>
-      <h1 class={css.title}><Mixed text={u.title} /></h1>
-      {u.titleEn && <p class={css.english} lang="en" dir="ltr">{u.titleEn}</p>}
+    <div data-src={__FILE__} className={css.unit}>
+      <p className={css.line}><TrackIcon track={track} />{track && <Mixed text={track.name} />}<Badge>{u.lvl}</Badge></p>
+      <h1 className={css.title}><Mixed text={u.title} /></h1>
+      {u.titleEn && <p className={css.english} lang="en" dir="ltr">{u.titleEn}</p>}
       {u.hook && <Rich html={u.hook} />}
       <Card>
         <Rich html={u.rule} />
-        <div class={css.examples}>{u.examples.map(e => <SpeakButton key={e} text={e} look="line" label="اسمع المثال" />)}</div>
+        <div className={css.examples}>{u.examples.map(e => <SpeakButton key={e} text={e} look="line" label="اسمع المثال" />)}</div>
       </Card>
-      <p class={css.line}>
+      <p className={css.line}>
         <Stars count={unitStars(state, u.id, u.items.length)} />
         <span><bdi>{u.items.length}</bdi> جملة · {rounds ? <>لعبت <bdi>{rounds}</bdi> جولة، وأحسن نتيجة <bdi>{g?.best ?? 0}%</bdi></> : "لسه مالعبتهاش"}</span>
       </p>
-      <div class={css.cta}><Button variant="primary" size="lg" block icon="chevron-left" onClick={onPlay}>{rounds ? "جولة كمان" : "يلا نلعب"} ({questions} سؤال)</Button></div>
+      <div className={css.cta}><Button variant="primary" size="lg" block icon="chevron-left" onClick={onPlay}>{rounds ? "جولة كمان" : "يلا نلعب"} ({questions} سؤال)</Button></div>
     </div>
   );
 }

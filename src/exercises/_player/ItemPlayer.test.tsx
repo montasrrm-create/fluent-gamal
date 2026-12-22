@@ -1,5 +1,5 @@
 // «ليه؟» after EVERY answer: right, wrong with no second try, and revealed.
-import { render, screen, fireEvent } from "@testing-library/preact";
+import { render, screen, fireEvent } from "@testing-library/react";
 import type { AnyKind } from "../_core/kind";
 import gaps from "../gaps/kind";
 import GapsView from "../gaps/View";

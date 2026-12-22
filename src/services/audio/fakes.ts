@@ -78,5 +78,5 @@ export const mp3 = () => new Blob([new Uint8Array([0xff, 0xfb, 0x90, 0x00, 1, 2,
 export function fakeApi(answer: (path: string) => ApiResult<Blob> | Promise<ApiResult<Blob>>): Api & { paths: string[] } {
   const paths: string[] = [];
   const no = async () => ({ ok: false as const, status: 0, error: "unused" });
-  return { paths, get: no, send: no, blob: async p => { paths.push(p); return answer(p); } };
+  return { paths, get: no, send: no, upload: no, blob: async p => { paths.push(p); return answer(p); } };
 }

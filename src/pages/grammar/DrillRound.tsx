@@ -1,5 +1,5 @@
 // A grammar round on its own page: one unit, or a mix of several.
-import { useState } from "preact/hooks";
+import { useState } from "react";
 import type { GrammarUnit } from "@schema/grammar";
 import { Drill } from "@exercises/_drill/Drill";
 import { poolOf } from "@exercises/_drill/round";

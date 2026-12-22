@@ -13,10 +13,10 @@ interface Props {
 
 export function Term({ shown, meaning, open, id, onToggle }: Props) {
   return (
-    <span data-src={__FILE__} class={css.term}>
+    <span data-src={__FILE__} className={css.term}>
       <button
         type="button"
-        class={`${css.word} ${open ? css.on : ""}`}
+        className={`${css.word} ${open ? css.on : ""}`}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         onClick={onToggle}
@@ -24,7 +24,7 @@ export function Term({ shown, meaning, open, id, onToggle }: Props) {
         {shown}
       </button>
       {open && (
-        <span id={id} role="note" class={css.meaning} lang="ar" dir="rtl">{meaning}</span>
+        <span id={id} role="note" className={css.meaning} lang="ar" dir="rtl">{meaning}</span>
       )}
     </span>
   );

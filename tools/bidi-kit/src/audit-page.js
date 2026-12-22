@@ -13,7 +13,6 @@
   const SKIP = "script,style,noscript,textarea,input,select,option,pre,code,kbd,svg,canvas,[data-bidi-skip]";
   const RE_AR = /\p{Script=Arabic}/u, RE_L = /\p{L}/u, RE_EN = /[A-Za-z\u00C0-\u024F0-9]/, RE_SP = /\s/;
   const cls = ch => RE_EN.test(ch) ? "E" : (RE_AR.test(ch) && RE_L.test(ch)) || /[\u0660-\u0669]/.test(ch) ? "A" : RE_SP.test(ch) ? "S" : "N";
-  const LATIN_PUNCT = /[.,;:!?]/;
   // an Arabic comma / question mark / guillemet, an ellipsis or an arrow separates two units: "«good enough»، «so weak»" is TWO runs
   const BREAKERS = /[«»،؛؟…·•|—()\[\]\u2190-\u2194\u21D0-\u21D4]/;
 
@@ -140,8 +139,12 @@
         const d = Math.min(dist(prev && unitBox(prev, c.line)), dist(next && unitBox(next, c.line)));
         if (d !== Infinity && d > Math.max(c.fs * 1.6, 12)) add("punctuation-detached", "error", idx - 3, idx + 3, { detail: `"${c.ch}" is ${Math.round(d)}px away from the words it belongs to` });
         const p = chars[idx - 1], q = chars[idx + 1];
-        if (LATIN_PUNCT.test(c.ch) && p && p.k === "E" && p.r && p.line === c.line && (!q || q.k === "S" || q.k === "A" || q.k === "N") && c.r.cx < p.r.cx - 1)
-          add("punctuation-flipped", "error", idx - 6, idx + 1, { detail: `"${c.ch}" after an English word shows on its left` });
+        // . : , ; belong to the sentence: in a right-to-left line they show on the left of the English word they follow
+        const nextLetter = chars.slice(idx + 1).find(x => x.k === "A" || x.k === "E");
+        if (/[.,;:]/.test(c.ch) && p && p.k === "E" && p.r && p.line === c.line && (!q || q.k === "S") && (!nextLetter || nextLetter.k === "A")
+          && getComputedStyle(c.el.closest("bdi") ? c.el.closest("bdi").parentElement : c.el).direction === "rtl" && c.r.cx > p.r.cx + 1
+          && !/(?:\betc|\b[A-Za-z]|[.…])$/.test(chars.slice(Math.max(0, idx - 4), idx).map(x => x.ch).join("")))
+          add("punctuation-flipped", "error", idx - 6, idx + 1, { detail: `"${c.ch}" shows on the right of the English word it follows, inside an Arabic line` });
       });
       // 4) runs of one line follow the box direction (right to left in rtl, left to right in ltr)
       const lines = [...new Set(chars.filter(c => c.r).map(c => c.line))];

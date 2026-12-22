@@ -2,7 +2,7 @@
 // Tap an English word (it is spoken) and a meaning, in either order. Same pair → both lock green. Different pair →
 // both flash red, the picks clear and the wrong count goes up. When the last pair locks, onResult is called once
 // (check.ts: right / close / done, never wrong).
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useState } from "react";
 import { Card } from "@ui/Card/Card";
 import { Icon } from "@ui/Icon/Icon";
 import { useCapabilities } from "../_core/capabilities";
@@ -53,13 +53,13 @@ export default function MatchView({ item, onResult }: ExerciseViewProps<MatchIte
 
   return (
     <Card tone={done ? "right" : "plain"}>
-      <p data-src={__FILE__} class={css.prompt}>دوس على كلمة، وبعدين على معناها</p>
-      <div class={css.board}>
+      <p data-src={__FILE__} className={css.prompt}>دوس على كلمة، وبعدين على معناها</p>
+      <div className={css.board}>
         <Column item={item} side="en" order={item.left} label="الكلمات" stateOf={stateOf} onTap={tap} />
         <Column item={item} side="ar" order={item.right} label="المعاني" stateOf={stateOf} onTap={tap} />
       </div>
       {done && (
-        <p class={css.feedback} role="status">
+        <p className={css.feedback} role="status">
           <Icon name="circle-check" />
           <span>{wrong === 0 ? "ممتاز، كلها صح من أول مرة" : "خلصت التوصيل"}</span>
         </p>
@@ -80,14 +80,14 @@ interface ColumnProps {
 /** one column of the board; the English side is LTR, a meaning follows the script it is mostly written in */
 function Column({ item, side, order, label, stateOf, onTap }: ColumnProps) {
   return (
-    <div data-src={__FILE__} class={css.col} role="group" aria-label={label}>
+    <div data-src={__FILE__} className={css.col} role="group" aria-label={label}>
       {order.map(k => {
         const state = stateOf(side, k), text = item.pairs[k]?.[side === "en" ? 0 : 1] ?? "";
         return (
           <button
             key={k}
             type="button"
-            class={`${css.cell} ${css[state] ?? ""}`}
+            className={`${css.cell} ${css[state] ?? ""}`}
             lang={side === "en" ? "en" : undefined}
             dir={side === "en" ? "ltr" : directionOf(text)}
             data-state={state}

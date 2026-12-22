@@ -11,15 +11,15 @@ const CLOSE_AT = 85;
 
 export function Compare({ reference, result }: { reference: string; result: TranslateCheck }) {
   return (
-    <div data-src={__FILE__} class={css.compare} aria-live="polite">
-      <p class={css.head}>
+    <div data-src={__FILE__} className={css.compare} aria-live="polite">
+      <p className={css.head}>
         <Icon name="languages" />
         <span>{result.score >= CLOSE_AT ? "قريبة جدًا من الترجمة الأصلية" : "دي الترجمة الأصلية، قارن بيها إجابتك"}</span>
       </p>
       <SpeakButton text={reference} look="line" rate={0.9} label="اسمع الترجمة" />
-      <p class={css.hint}>الكلمات اللي متعلّم عليها مختلفة أو ناقصة في إجابتك:</p>
+      <p className={css.hint}>الكلمات اللي متعلّم عليها مختلفة أو ناقصة في إجابتك:</p>
       <WordDiff words={result.reference} />
-      <p class={css.note}>لو قلتها بطريقة تانية بنفس المعنى تبقى صح برضه</p>
+      <p className={css.note}>لو قلتها بطريقة تانية بنفس المعنى تبقى صح برضه</p>
     </div>
   );
 }

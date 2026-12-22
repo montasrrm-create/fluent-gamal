@@ -1,7 +1,7 @@
 // القصة, the whole step: title, «اسمع القصة» (title then paragraph by paragraph), the English text with linked
 // terms (tap → Arabic meaning in a bubble + the term is spoken), and «خلصت القصة». The text is parsed into
 // elements by parse.ts, never injected as HTML.
-import { useMemo, useState, useId } from "preact/hooks";
+import { useMemo, useState, useId } from "react";
 import { Button } from "@ui/Button/Button";
 import { Card } from "@ui/Card/Card";
 import { Icon } from "@ui/Icon/Icon";
@@ -30,9 +30,9 @@ function StoryText({ paras, meanings, idBase, onOpen }: TextProps) {
     onOpen(shown);
   };
   return (
-    <div data-src={__FILE__} class={css.text} onKeyDown={e => { if (e.key === "Escape") setOpen(null); }}>
+    <div data-src={__FILE__} className={css.text} onKeyDown={e => { if (e.key === "Escape") setOpen(null); }}>
       {paras.map((p, i) => (
-        <p key={i} class={css.para}>
+        <p key={i} className={css.para}>
           {p.map((x, j) => {
             if (x.kind === "text") return x.text;
             const id = `${idBase}-${i}-${j}`;
@@ -57,20 +57,20 @@ export default function StoryView({ data, onDone }: ContentViewProps<StoryData>)
   const { playing, toggle } = useReadAloud(parts, slow);
 
   return (
-    <div data-src={__FILE__} class={css.story}>
-      <div class={css.listen}>
+    <div data-src={__FILE__} className={css.story}>
+      <div className={css.listen}>
         <Button icon={playing ? "pause" : "play"} pressed={playing} onClick={toggle}>
           {playing ? "وقّف" : "اسمع القصة"}
         </Button>
         <Button variant="ghost" icon="snail" pressed={slow} onClick={() => setSlow(!slow)}>أبطأ</Button>
       </div>
-      <p class={css.hint}>
+      <p className={css.hint}>
         <Icon name="hand" />
         <span>دوس على أي كلمة ملوّنة، هتسمعها وتشوف معناها جنبها.</span>
       </p>
       <Card>
-        <article class={css.article} lang="en" dir="ltr">
-          <h2 class={css.title}>{data.title}</h2>
+        <article className={css.article} lang="en" dir="ltr">
+          <h2 className={css.title}>{data.title}</h2>
           <StoryText paras={paras} meanings={meanings} idBase={idBase} onOpen={shown => void speak(shown)} />
         </article>
       </Card>

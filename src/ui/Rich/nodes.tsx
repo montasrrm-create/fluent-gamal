@@ -1,5 +1,5 @@
 // The parsed node tree → real elements (no dangerouslySetInnerHTML). Shared by Rich (HTML) and Mixed (plain text).
-import { h, type ComponentChildren } from "preact";
+import { createElement, type ReactNode } from "react";
 import { Icon } from "@ui/Icon/Icon";
 import type { RichNode } from "./richParse";
 import css from "./Rich.module.css";
@@ -15,15 +15,15 @@ const isEnglishRun = (n: Extract<RichNode, { kind: "el" }>) => {
   return /[A-Za-z]/.test(text) && !/[\u0600-\u06FF]/.test(text);
 };
 
-export function renderNodes(nodes: RichNode[]): ComponentChildren[] {
+export function renderNodes(nodes: RichNode[]): ReactNode[] {
   return nodes.map((n, k) => {
     if (n.kind === "text") return n.text;
-    if (n.kind === "icon") return <span key={k} class={`${css.icon} ${TONE[n.name] ?? ""}`}><Icon name={n.name} /></span>;
-    if (n.tag === "br") return h("br", { key: k });
-    const english = n.classes.includes("en");
-    return h(n.tag, {
+    if (n.kind === "icon") return <span key={k} className={`${css.icon} ${TONE[n.name] ?? ""}`}><Icon name={n.name} /></span>;
+    if (n.tag === "br") return createElement("br", { key: k });
+    const english = (n.classes.includes("en") || n.classes.includes("ex"));
+    return createElement(n.tag, {
       key: k,
-      class: n.classes.map(c => css[c] ?? "").join(" ") || undefined,
+      className: n.classes.map(c => css[c] ?? "").join(" ") || undefined,
       lang: english || isEnglishRun(n) ? "en" : undefined,
       dir: n.dir ?? (english ? "ltr" : undefined),
     }, ...renderNodes(n.children));
