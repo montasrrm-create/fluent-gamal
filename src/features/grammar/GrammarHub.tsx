@@ -23,7 +23,7 @@ interface Props { units: GrammarCard[]; rest: GrammarCard[]; tracks: Track[]; st
 const MIX_FROM = 2, MAX_STARS = 3;
 
 function MainAction({ units, state, plan, onMix }: Props) {
-  const open = units.filter(u => !isLocked(u, plan)), started = open.filter(u => unitStarted(state, u.id));
+  const open = LEVELS.flatMap(lv => units.filter(u => u.lvl === lv && !isLocked(u, plan))), started = open.filter(u => unitStarted(state, u.id));
   if (started.length >= MIX_FROM) return <Button variant="primary" size="lg" block icon="shuffle" onClick={() => onMix(started)}>خلطة من الـ {countedNoun(started.length, "قاعدة", "قواعد")} اللي لعبتها</Button>;
   const next = open.find(u => !unitStarted(state, u.id));
   return next ? <LinkButton href={HREF.unit(next.id)} variant="primary" size="lg" block icon="chevron-left">{started.length ? "القاعدة الجاية" : "ابدأ بأول قاعدة"}: <Mixed text={next.title} /></LinkButton> : null;

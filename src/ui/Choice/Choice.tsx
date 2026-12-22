@@ -9,7 +9,7 @@ export type ChoiceState = "idle" | "right" | "wrong" | "dim";
 interface Props { state: ChoiceState; onPick: () => void; text: string }
 
 export function Choice({ state, onPick, text }: Props) {
-  const dir = directionOf(text);
+  const dir = /[\u0600-\u06FF]/.test(text) ? directionOf(text) : "ltr";   // a price or a number lines up with the English answers around it
   const mark = state === "right" ? "circle-check" : state === "wrong" ? "circle-x" : null;
   return (
     <button

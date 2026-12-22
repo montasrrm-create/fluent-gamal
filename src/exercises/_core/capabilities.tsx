@@ -28,7 +28,7 @@ export interface Capabilities {
   canListen: boolean;
   /** what the learner writes in an open task, kept until they come back (nothing is kept in tests) */
   draft: { read(): string; save(text: string): void };
-  /** a round left in the middle, by name; null = nothing to continue (nothing is kept in tests) */
+  /** a round or a lesson step left in the middle, by name; null = nothing to continue (nothing is kept in tests) */
   rounds: { read(name: string): unknown; save(name: string, round: unknown): void };
 }
 

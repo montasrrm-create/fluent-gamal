@@ -39,7 +39,7 @@ export function Settings(p: Props) {
   return (
     <Section title="الإعدادات" id="goal">
       <div data-src={__FILE__} className={css.list}>
-        <Setting icon="target" title="هدف كل يوم" hint="عدد النقط اللي عايز تجمعها كل يوم. التمرين الواحد بيجيب حوالي 50.">
+        <Setting icon="target" title="هدف كل يوم" hint="عدد النقط اللي عايز تجمعها كل يوم. كل إجابة صح بتجيب حوالي 10.">
           <Segmented name="هدف كل يوم" options={GOALS} value={p.goal} onPick={p.onGoal} />
         </Setting>
         <Setting icon="gauge" title="سرعة النطق" hint="كل الأصوات في التطبيق بتمشي على السرعة دي، وزرار «أبطأ» بيبطّأها أكتر. دوس على أي سرعة وهتسمع مثال.">

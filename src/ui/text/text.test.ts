@@ -39,5 +39,7 @@ test("three sentences that came out wrong on a phone (2026-12-22)", () => {
   expect(directionOf("flow / though / go / know — كلهم «-أو»")).toBe("rtl");
   expect(directionOf("I really want to go home today (البيت)")).toBe("ltr");
   expect(isolate("اللي يفرق هو الـ profit margin: 60 ÷ 400 = 15%")).toBe("اللي يفرق هو الـ <bdi>profit margin</bdi>: <bdi>60 ÷ 400 = 15%</bdi>");
+  expect(isolate("مليون ÷ 400 ألف = 2.5 مرة")).toBe("مليون ÷ 400 ألف = 2.5 مرة");     // ÷ and × are not letters
+  expect(isolate("المبلغ ÷ النسبة × 100")).toBe("المبلغ ÷ النسبة × 100");
   expect(cutsOf("كلمة Shh! معناها إن ده بيحصل دلوقتي.", false)).toHaveLength(0);
 });

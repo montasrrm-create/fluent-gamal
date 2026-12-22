@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Track } from "@schema/catalog";
 import type { GrammarUnit } from "@schema/grammar";
 import type { Lesson } from "@schema/lesson";
+import { useCapabilities } from "@exercises/_core/capabilities";
 import type { ItemRecord } from "@exercises/_player/saved";
 import { StepPlayer } from "@exercises/_player/StepPlayer";
 import type { Progress } from "@services/progress/progress";
@@ -34,14 +35,19 @@ export interface LessonRunnerProps {
   endExtra?: ReactNode;
 }
 
+/** the name a step keeps its place under */
+const placeOf = (lesson: Lesson, step: number): string => `${lesson.id}_${step}`;
+
 function useRun(p: LessonRunnerProps, total: number) {
   const [run, setRun] = useState(() => startRun(total, p.startAt));
-  const [end, setEnd] = useState<EndInfo | null>(null);
+  const [end, setEnd] = useState<EndInfo | null>(null), { rounds } = useCapabilities();
+  // finished: a replay starts every step from its first question, also the steps that were jumped over
+  const forget = () => { for (let i = 0; i < total; i++) rounds.save(placeOf(p.lesson, i), null); };
   const item = (key: string, record: ItemRecord) => {
     if (isNew(run, key)) p.onItem(record);
     setRun(s => recordItem(s, key, record.outcome));
   };
-  useEffect(() => { if (run.finished) setEnd(p.onFinish(summarize(run))); else p.onStep(run.step); }, [run.finished, run.step]);
+  useEffect(() => { if (run.finished) { forget(); setEnd(p.onFinish(summarize(run))); } else p.onStep(run.step); }, [run.finished, run.step]);
   useEffect(() => { scrollTo({ top: 0 }); }, [run.step, run.finished]);
   return { run, setRun, end, item };
 }
@@ -52,7 +58,7 @@ export function LessonRunner(p: LessonRunnerProps) {
   const done = () => setRun(nextStep);   // always from the latest state: the last item is recorded in the same tick
   const screen = (stage: Stage) => (stage.kind === "drill"
     ? <DrillStage key={run.step} unit={stage.unit} progress={p.progress} onPoints={n => setRun(s => addPoints(s, n))} onDone={done} />
-    : <StepPlayer key={run.step} type={stage.type} data={stage.data} onItem={item} onDone={done} />);
+    : <StepPlayer key={run.step} type={stage.type} data={stage.data} place={placeOf(p.lesson, run.step)} onItem={item} onDone={done} />);
   const stage = stages[run.step];
   return (
     <FocusPage closeLabel="اقفل الدرس" onClose={p.onClose}

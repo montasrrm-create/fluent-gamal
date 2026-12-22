@@ -7,8 +7,11 @@ import { Icon, type IconName } from "@ui/Icon/Icon";
 import { Mixed } from "@ui/Mixed/Mixed";
 import { RankBar } from "@ui/RankBar/RankBar";
 import { Ring } from "@ui/Ring/Ring";
-import { daysWord } from "@ui/text/days";
+import { countedNoun } from "@ui/text/count";
 import css from "./DayCard.module.css";
+
+const streakTitle = (days: number): string =>
+  (days === 0 ? "ابدأ الـ streak النهارده" : days === 1 ? "أول يوم في الـ streak" : `${countedNoun(days, "يوم", "أيام")} ورا بعض`);
 
 function Row({ icon, title, children }: { icon: IconName; title: string; children: ReactNode }) {
   return (
@@ -32,7 +35,7 @@ export function DayCard({ state: s, today, goalHref }: { state: State; today: st
           </div>
           <a className={css.change} href={goalHref} aria-label="غيّر هدف النهارده">غيّر</a>
         </div>
-        <Row icon="flame" title={days ? `${days} ${daysWord(days)} ورا بعض` : "ابدأ الـ streak النهارده"}>
+        <Row icon="flame" title={streakTitle(days)}>
           <span className={css.hint}>{!days ? "تمرين واحد كل يوم يكفي" : points > 0 ? "النهارده اتحسب" : "ذاكر النهارده عشان ماتقطعهاش"}</span>
         </Row>
         <Row icon="star" title={`رتبتك: ${rank.name}`}><RankBar xp={s.xp} from={rank.from} next={rank.next?.at ?? null} /></Row>

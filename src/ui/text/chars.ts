@@ -6,7 +6,8 @@ export const ENTITY: Record<string, string> = { "&amp;": "\uE010", "&lt;": "\uE0
 export const ENTITY_BACK: Record<string, string> = Object.fromEntries(Object.entries(ENTITY).map(([k, v]) => [v, k]));
 
 const T = "\\uE100-\\uF8FF";
-const EN0 = "A-Za-z0-9$\\u00C0-\\u024F\\uE003";                                  // an English word starts with these
+const EN0 = "A-Za-z0-9$\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u024F\\uE003";   // (× and ÷ sit among the accented letters: not letters)
+                                 // an English word starts with these
 const EN = `${EN0}'’%#@_\\-\\uE010-\\uE012${T}`;                                 // …and continues with these
 const EN_SEP = ` \\uE015,.\\/!?:;…()\\[\\]+=*|·•–—→÷×−<>"“”‘\\-${T}`;            // between words of the same run
 export const AR_LETTERS = "\\u0621-\\u064A\\u066E-\\u06D3\\u06FA-\\u06FF";

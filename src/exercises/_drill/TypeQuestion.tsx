@@ -15,7 +15,7 @@ export function TypeQuestion({ p, answered, onAnswer }: Props) {
   const check = () => { if (text.trim() && !answered) onAnswer(normalizeTyped(text) === normalizeTyped(p.answer)); };
   return (
     <form data-src={__FILE__} className={css.stack} onSubmit={e => { e.preventDefault(); check(); }}>
-      <Gap p={p} />
+      <Gap p={p} answered={answered} />
       {p.ar && <p className={css.hint}>المعنى: <Mixed text={p.ar} /></p>}
       <input className={css.input} lang="en" dir="ltr" value={text} readOnly={answered} aria-label="الكلمة الناقصة"
         placeholder="اكتب الكلمة الناقصة" autoComplete="off" autoCapitalize="off" spellCheck={false} onChange={e => setText(e.currentTarget.value)} />

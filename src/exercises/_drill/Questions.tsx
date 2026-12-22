@@ -17,8 +17,8 @@ import css from "./Drill.module.css";
 export interface QuestionProps { p: DrillSentence; q: Question; answered: boolean; onAnswer: (good: boolean, gaveUp?: boolean) => void }
 type Of<F> = Omit<QuestionProps, "q"> & { q: Extract<Question, { format: F }> };
 
-function Prompt({ p, format }: { p: DrillSentence; format: "mcq" | "listen" | "translate" }) {
-  if (format === "mcq") return <Gap p={p} />;
+function Prompt({ p, format, answered }: { p: DrillSentence; format: "mcq" | "listen" | "translate"; answered: boolean }) {
+  if (format === "mcq") return <Gap p={p} answered={answered} />;
   if (format === "translate") return <><p className={css.arabic}>«<Mixed text={p.ar} />»</p><p className={css.hint}>أنهي ترجمة صح؟</p></>;
   return (
     <>
@@ -35,7 +35,7 @@ function ChoiceQuestion({ p, q, answered, onAnswer }: Of<"mcq" | "listen" | "tra
   const state = (k: number, right: boolean): ChoiceState => (!answered ? "idle" : right ? "right" : k === picked ? "wrong" : "dim");
   return (
     <>
-      <Prompt p={p} format={q.format} />
+      <Prompt p={p} format={q.format} answered={answered} />
       <div className={css.stack}>
         {q.options.map((o, k) => <Choice key={k} state={state(k, o.right)} onPick={() => { setPicked(k); onAnswer(o.right); }} text={o.text} />)}
       </div>

@@ -9,7 +9,7 @@ import { ProgressBar } from "@ui/ProgressBar/ProgressBar";
 import { useCapabilities, type Capabilities } from "../_core/capabilities";
 import { DrillEnd, type DrillResult } from "./DrillEnd";
 import { Feedback } from "./Feedback";
-import { buildQuestion, FORMATS, pickFormat, type Format, type Question } from "./formats";
+import { buildQuestion, eligible, FORMATS, pickFormat, type Format, type Question } from "./formats";
 import { parseItem, type DrillSentence } from "./item";
 import { QuestionView } from "./Questions";
 import { packRound, roundName, unpackRound } from "./place";
@@ -28,18 +28,19 @@ interface Props {
 }
 interface Asked { item: PoolItem; p: DrillSentence; q: Question; n: number }
 
-function ask(r: Round, last: Format | null, caps: Capabilities): Asked | null {
+function ask(r: Round, last: Format | null, caps: Capabilities, same: Format | null = null): Asked | null {
   const item = r.queue[0], raw = item?.unit.items[item.index];
   if (!item || !raw) return null;
   const p = parseItem(raw);
-  return { item, p, q: buildQuestion(p, pickFormat(p, last, caps.canSpeak)), n: r.done };
+  return { item, p, q: buildQuestion(p, same && eligible(p, caps.canSpeak).includes(same) ? same : pickFormat(p, last, caps.canSpeak)), n: r.done };
 }
 
 function useDrill({ pool, questions, progress, onFinish }: Props) {
   const caps = useCapabilities();
   const name = useMemo(() => roundName(pool, questions), []);
-  const [round, setRound] = useState(() => unpackRound(caps.rounds.read(name), pool) ?? startRound(pool, questions, q => itemStrength(progress.get(), q.unit.id, q.index)));
-  const [asked, setAsked] = useState(() => ask(round, null, caps));
+  const left = useMemo(() => unpackRound(caps.rounds.read(name), pool), []);
+  const [round, setRound] = useState(() => left?.round ?? startRound(pool, questions, q => itemStrength(progress.get(), q.unit.id, q.index)));
+  const [asked, setAsked] = useState(() => ask(round, null, caps, left?.format));
   const [good, setGood] = useState<boolean | null>(null), [shown, setShown] = useState(false);
   const [result, setResult] = useState<DrillResult | null>(null);
   const units = useMemo(() => [...new Map(pool.map(x => [x.unit.id, x.unit])).values()], []);
@@ -65,6 +66,7 @@ function useDrill({ pool, questions, progress, onFinish }: Props) {
   const onNext = () => {
     const next = ask(round, asked?.q.format ?? null, caps);
     if (!next) { end(); return; }
+    caps.rounds.save(name, packRound(round, next.q.format));
     setAsked(next);
     setGood(null);
   };

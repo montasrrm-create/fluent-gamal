@@ -14,7 +14,7 @@ import { TrackIcon } from "@ui/TrackIcon/TrackIcon";
 import { countedNoun } from "@ui/text/count";
 import css from "./UnitIntro.module.css";
 
-export function UnitIntro({ unit: u, track, state, questions, onPlay }: { unit: GrammarUnit; track: Track | undefined; state: State; questions: number; onPlay: () => void }) {
+export function UnitIntro({ unit: u, track, state, questions, left, onPlay }: { unit: GrammarUnit; track: Track | undefined; state: State; questions: number; left: boolean; onPlay: () => void }) {
   const g = state.gram?.[u.id], rounds = g?.rounds ?? 0;
   return (
     <div data-src={__FILE__} className={css.unit}>
@@ -30,7 +30,7 @@ export function UnitIntro({ unit: u, track, state, questions, onPlay }: { unit: 
         <Stars count={unitStars(state, u.id, u.items.length)} />
         <span>{countedNoun(u.items.length, "جملة", "جمل")} · {rounds ? <>لعبت <bdi>{rounds}</bdi> جولة، وأحسن نتيجة <bdi>{g?.best ?? 0}%</bdi></> : "لسه مالعبتهاش"}</span>
       </p>
-      <div className={css.cta}><Button variant="primary" size="lg" block icon="chevron-left" onClick={onPlay}>{rounds ? "جولة كمان" : "يلا نلعب"} ({countedNoun(questions, "سؤال", "أسئلة")})</Button></div>
+      <div className={css.cta}><Button variant="primary" size="lg" block icon="chevron-left" onClick={onPlay}>{left ? "كمّل الجولة من مكانك" : <>{rounds ? "جولة كمان" : "يلا نلعب"} ({countedNoun(questions, "سؤال", "أسئلة")})</>}</Button></div>
     </div>
   );
 }

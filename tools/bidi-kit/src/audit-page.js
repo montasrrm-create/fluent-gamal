@@ -11,7 +11,7 @@
 // and "good enough" are one run each). The author's intent is: a run reads as one unit in its own direction.
 (() => {
   const SKIP = "script,style,noscript,textarea,input,select,option,pre,code,kbd,svg,canvas,[data-bidi-skip]";
-  const RE_AR = /\p{Script=Arabic}/u, RE_L = /\p{L}/u, RE_EN = /[A-Za-z\u00C0-\u024F0-9]/, RE_SP = /\s/;
+  const RE_AR = /\p{Script=Arabic}/u, RE_L = /\p{L}/u, RE_EN = /[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F0-9]/, RE_SP = /\s/;
   const cls = ch => RE_EN.test(ch) ? "E" : (RE_AR.test(ch) && RE_L.test(ch)) || /[\u0660-\u0669]/.test(ch) ? "A" : RE_SP.test(ch) ? "S" : "N";
   // an Arabic comma / question mark / guillemet, an ellipsis or an arrow separates two units: "«good enough»، «so weak»" is TWO runs
   const BREAKERS = /[«»،؛؟…·•|—()\[\]\u2190-\u2194\u21D0-\u21D4]/;
