@@ -7,7 +7,7 @@ import { Rich } from "@ui/Rich/Rich";
 import { SpeakButton } from "../_core/SpeakButton";
 import type { ContentViewProps } from "../_core/view";
 import type { NoteData } from "./kind";
-import { Mixed } from "./Mixed";
+import { Mixed } from "@ui/Mixed/Mixed";
 import css from "./View.module.css";
 
 export default function NoteView({ data, onDone }: ContentViewProps<NoteData>) {

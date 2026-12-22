@@ -8,7 +8,6 @@
 |---|---|
 | `kind.ts` | الاسم والأيقونة، والـ schema: `title` عربي (ممكن فيه كلام إنجليزي) لحد 60 حرف، و`html` منسّق (`rich()`) لحد 1000، و`examples` اختياري من 1 لـ 6 جمل إنجليزي (لحد 140 حرف) |
 | `View.tsx` + `View.module.css` | شكل الخطوة كلها: العنوان، والشرح بـ `Rich` (من غير innerHTML)، والأمثلة بـ `SpeakButton look="line"`، و«فهمت» (`Button` primary block) |
-| `Mixed.tsx` + `runs.ts` | العنوان: كل حتة إنجليزي فيه بتاخد `lang="en" dir="ltr"` عشان الاتجاه مايتلخبطش. الاختبار في `runs.test.ts` |
 | `legacy.ts` | `fromLegacy()`: بيحوّل `note` من درس قديم (`ex` بقت `examples`)، والاختبار على كل دروس `data/*.js` الحقيقية |
 | `fixture.ts` | الفكرة بتاعة الدرس القديم `hp-03` (الندم عن حاجة في الماضي) |
 

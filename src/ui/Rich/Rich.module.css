@@ -1,5 +1,5 @@
 .rich {
-  line-height: 1.7;
+  line-height: 1.85;
 }
 
 .rich p,
@@ -17,10 +17,34 @@
   font-weight: inherit;
 }
 
+.rich b,
+.rich strong {
+  color: var(--focus);
+}
+
+.rich li {
+  margin-block: var(--space-2);
+}
+
 .formula {
-  padding-inline: var(--space-1);
+  margin-block: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
   border-radius: var(--r-sm);
-  background: var(--surface-3);
+  background: var(--bg);
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.fl {
+  display: block;
+}
+
+/* the gap between two sentences of the same paragraph */
+.ln {
+  display: block;
+  block-size: 0.45em;
 }
 
 .icon {

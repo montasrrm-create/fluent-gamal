@@ -1,20 +1,20 @@
 // Pure: whitelisted rich HTML (see @schema/text rich()) → a small node tree, so it renders WITHOUT innerHTML.
 // A regex tokenizer, no DOMParser: allowed tags become elements, unknown tags are dropped (their text stays, as text),
 // attributes other than class="en"/"formula" are ignored, the markers ❌ ✅ ✔ ⚠ 💡 become icons, entities are decoded.
-// Candidate for src/ui (every type with an explanation needs it).
+// <bdi> and dir="rtl|ltr" are what the text engine (../text) writes; authors never write them.
 
-export type RichTag = "b" | "i" | "em" | "strong" | "br" | "span" | "div" | "p" | "ul" | "ol" | "li" | "small" | "code" | "s";
-export type RichClass = "en" | "formula";
+export type RichTag = "b" | "i" | "em" | "strong" | "br" | "span" | "div" | "p" | "ul" | "ol" | "li" | "small" | "code" | "s" | "bdi";
+export type RichClass = "en" | "formula" | "fl" | "ln";
 export type RichIcon = "circle-x" | "circle-check" | "triangle-alert" | "lightbulb";
 
 export type RichNode =
   | { kind: "text"; text: string }
   | { kind: "icon"; name: RichIcon }
-  | { kind: "el"; tag: RichTag; classes: RichClass[]; children: RichNode[] };
+  | { kind: "el"; tag: RichTag; classes: RichClass[]; dir?: "rtl" | "ltr"; children: RichNode[] };
 
 type El = Extract<RichNode, { kind: "el" }>;
 
-const TAGS = new Set<string>(["b", "i", "em", "strong", "br", "span", "div", "p", "ul", "ol", "li", "small", "code", "s"]);
+const TAGS = new Set<string>(["b", "i", "em", "strong", "br", "span", "div", "p", "ul", "ol", "li", "small", "code", "s", "bdi"]);
 const isTag = (t: string): t is RichTag => TAGS.has(t);
 
 const MARKERS = /(❌️?|✅️?|✔️?|⚠️?|💡)/u;
@@ -31,11 +31,16 @@ export function decodeEntities(s: string): string {
   });
 }
 
+const CLASSES = new Set<string>(["en", "formula", "fl", "ln"]);
+
+/** dir="ltr" / dir="rtl" */
+const dirOf = (attrs: string) => (/dir="(rtl|ltr)"/.exec(attrs)?.[1] as "rtl" | "ltr" | undefined);
+
 /** class="en formula" → ["en", "formula"]; anything else is ignored */
 function classesOf(attrs: string): RichClass[] {
   const m = /class\s*=\s*(["'])([^"']*)\1/i.exec(attrs);
   if (!m) return [];
-  return (m[2] ?? "").split(/\s+/).filter((c): c is RichClass => c === "en" || c === "formula");
+  return (m[2] ?? "").split(/\s+/).filter((c): c is RichClass => CLASSES.has(c));
 }
 
 /** text (already outside tags) → text and icon nodes; Arabic-Indic digits become Latin (one numeral system) */
@@ -71,7 +76,8 @@ export function parseRich(html: string): RichNode[] {
     const closing = m[1] === "/", tag = (m[2] ?? "").toLowerCase(), attrs = m[3] ?? "";
     if (!isTag(tag)) continue;
     if (closing) { closeTag(stack, tag); continue; }
-    const el: El = { kind: "el", tag, classes: classesOf(attrs), children: [] };
+    const dir = dirOf(attrs);
+    const el: El = { kind: "el", tag, classes: classesOf(attrs), children: [], ...(dir ? { dir } : {}) };
     top().children.push(el);
     if (tag !== "br" && !/\/\s*$/.test(attrs)) stack.push(el);
   }

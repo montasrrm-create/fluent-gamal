@@ -3,9 +3,13 @@
 //   View.tsx  → how ONE item (exercise) or the whole step (content) looks
 //   check.ts  → pure answer checking (exercises only), unit-tested in check.test.ts
 // tools/gen-registry.mjs collects every folder into schemas.gen.ts (server + client) and views.gen.ts (client).
+import type { SavedMistake } from "@schema/mistake";
 import type { z } from "zod";
 
 export type Role = "content" | "exercise";
+
+/** points per ending; a type overrides only what differs from POINTS in _player/outcome.ts */
+export interface Points { firstTry: number; retry: number; done: number; close: number; wrong: number }
 
 export interface StepKind<D = unknown, I = unknown> {
   /** folder name and the "type" written in lesson JSON */
@@ -27,6 +31,12 @@ export interface StepKind<D = unknown, I = unknown> {
   hint?(item: I): string;
   /** «وريني الإجابة»: the full answer, shown when the learner gives up. Omit = no reveal button. */
   reveal?(item: I): string;
+  /** «ليه؟»: why this is the answer (rich Arabic). Shown by the player after EVERY answer, right or wrong. */
+  why?(item: I): string | undefined;
+  /** what review needs to ask this item again; `missed` = the parts reported wrong (ItemResult.missed).
+   *  Omit = the item never comes back (opinions, open tasks). */
+  mistakes?(item: I, key: string, missed: readonly string[]): SavedMistake[];
+  points?: Partial<Points>;
 }
 
 /** any registered kind (method syntax above keeps StepKind<X, Y> assignable to this) */

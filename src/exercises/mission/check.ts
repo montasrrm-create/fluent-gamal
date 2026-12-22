@@ -104,7 +104,7 @@ export function checkMission(item: MissionItem, answer: string): MissionCheck | 
   const lesson = item.words ?? [];
   const used = lesson.filter(w => usesWord(answer, w));
   return {
-    verdict: "done",
+    verdict: used.length >= 2 ? "right" : "done",
     words,
     sentences: countSentences(answer),
     used,

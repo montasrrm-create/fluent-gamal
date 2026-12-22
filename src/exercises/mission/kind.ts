@@ -26,4 +26,5 @@ export default defineKind<MissionData, MissionItem>({
   schema: MissionData,
   items: data => [data],
   itemKey: () => "0",
+  points: { firstTry: 20, done: 15 },   // firstTry = used two lesson words or more (check.ts)
 });

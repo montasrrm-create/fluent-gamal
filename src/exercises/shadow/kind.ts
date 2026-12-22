@@ -27,4 +27,6 @@ export default defineKind<ShadowData, ShadowItem>({
   items: data => data.items,
   // the sentence itself: stays stable if the lesson's order changes (mistakes, saved-for-later)
   itemKey: item => item.en.toLowerCase(),
+  points: { firstTry: 15, retry: 15 },
+  mistakes: item => [{ id: `s:${item.en.toLowerCase()}`, mistake: { t: "say", en: item.en } }],
 });

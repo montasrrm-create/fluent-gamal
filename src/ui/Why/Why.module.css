@@ -1,0 +1,21 @@
+.why {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--r);
+  background: var(--surface-2);
+}
+
+.icon,
+.head {
+  color: var(--reward);
+}
+
+.body {
+  flex: 1;
+}
+
+.head {
+  display: block;
+}

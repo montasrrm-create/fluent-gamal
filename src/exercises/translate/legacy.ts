@@ -1,5 +1,6 @@
 // Old lesson (data/*.js) → this step's data. Old field: `translate: {ar, en}[]`.
 // Pure; undefined when there is nothing to convert.
+import { whyIn } from "../_core/legacyWhy";
 import type { TranslateData } from "./kind";
 
 type Item = TranslateData["items"][number];
@@ -9,7 +10,7 @@ function toItem(t: unknown): Item | undefined {
   const { ar, en } = t as Record<string, unknown>;
   if (typeof ar !== "string" || typeof en !== "string") return undefined;
   const a = ar.trim(), e = en.trim();
-  return a && e ? { ar: a, en: e } : undefined;
+  return a && e ? { ar: a, en: e, ...whyIn(t) } : undefined;
 }
 
 export function fromLegacy(L: Record<string, unknown>): TranslateData | undefined {

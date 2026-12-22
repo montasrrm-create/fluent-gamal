@@ -1,5 +1,6 @@
-// اختار الصح, one item: the question and its options. Wrong pick → marked, the learner tries again.
-// Right pick → the others are dimmed and the explanation shows. Opinion question (answer null) → any pick is fine.
+// اختار الصح, one item: the question and its options. One answer: the right option is always shown, a wrong pick is
+// marked, and the player shows «ليه؟» under it.
+// Opinion question (answer null) → any pick is fine.
 import { useState } from "preact/hooks";
 import { ARABIC } from "@schema/text";
 import { Card } from "@ui/Card/Card";
@@ -9,7 +10,6 @@ import type { ExerciseViewProps } from "../_core/view";
 import { SpeakButton } from "../_core/SpeakButton";
 import type { QuizItem } from "./kind";
 import { checkQuiz } from "./check";
-import { Rich } from "@ui/Rich/Rich";
 import css from "./View.module.css";
 
 const langOf = (s: string): "ar" | "en" => (ARABIC.test(s) ? "ar" : "en");
@@ -26,20 +26,21 @@ function Question({ q }: { q: string }) {
 }
 
 export default function QuizView({ item, onResult }: ExerciseViewProps<QuizItem>) {
-  const [wrong, setWrong] = useState<number[]>([]);
   const [picked, setPicked] = useState<number | null>(null);
   const opinion = item.answer === null;
 
   const pick = (k: number) => {
     const verdict = checkQuiz(item, k);
-    if (verdict === "wrong") setWrong([...wrong, k]); else setPicked(k);
-    onResult({ verdict, tries: wrong.length + 1 });
+    setPicked(k);
+    onResult({ verdict, tries: 1, ...(verdict === "wrong" ? { final: true } : {}) });
   };
+  const right = opinion ? picked : item.answer;
   const stateOf = (k: number): ChoiceState =>
-    picked !== null ? (k === picked ? "right" : "dim") : wrong.includes(k) ? "wrong" : "idle";
+    picked === null ? "idle" : k === right ? "right" : k === picked ? "wrong" : "dim";
+  const tone = picked === null || opinion ? "plain" : picked === item.answer ? "right" : "wrong";
 
   return (
-    <Card tone={picked !== null && !opinion ? "right" : "plain"}>
+    <Card tone={tone}>
       <div data-src={__FILE__} class={css.body}>
         {opinion && (
           <p class={css.opinion}><Icon name="circle-help" /><span>إنت تختار إيه؟</span><small>مافيش إجابة غلط</small></p>
@@ -50,10 +51,6 @@ export default function QuizView({ item, onResult }: ExerciseViewProps<QuizItem>
             <Choice key={o} state={stateOf(k)} lang={langOf(o)} onPick={() => pick(k)}>{o}</Choice>
           ))}
         </div>
-        {wrong.length > 0 && picked === null && <p class={css.retry} role="status">مش دي، جرّب تاني</p>}
-        {picked !== null && item.why && (
-          <div class={css.why} role="status"><Icon name="lightbulb" /><Rich html={item.why} /></div>
-        )}
       </div>
     </Card>
   );

@@ -14,7 +14,6 @@
 | `check.ts` | التصحيح (pure): عدّ الكلمات والجمل، ومين من كلمات الدرس اتستخدم، والاختبار في `check.test.ts` |
 | `View.tsx` + `View.module.css` | شكل المهمة: زراير `@ui/Button`، والمايك من `_core/useListen` |
 | `Feedback.tsx` | صندوق الرد بعد «خلّصت المهمة» |
-| `mixed.ts` + `Mixed.tsx` | تقسيم النص المخلوط عربي وإنجليزي، وكل حتة إنجليزي بتتعزل بـ `lang="en" dir="ltr"` (اختبار في `mixed.test.ts`) |
 | `legacy.ts` | تحويل `mission` و`words` من الدروس القديمة (`data/*.js`)، والاختبار في `legacy.test.ts` على كل الدروس القديمة |
 | `fixture.ts` | مثال للبيانات (مهمة طويلة ومثال مخلوط)، للـ tests وصفحة المعرض وفحص Playwright |
 

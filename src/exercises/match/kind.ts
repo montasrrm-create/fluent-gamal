@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { english, plain } from "@schema/text";
 import { defineKind } from "../_core/kind";
+import { fourOptions } from "../_core/options";
 import { columnOrders, seedOf } from "./shuffle";
 
 /** [English word, meaning]. The meaning is usually Arabic; a few old lessons explain slang in plain English
@@ -43,5 +44,11 @@ export default defineKind<MatchData, MatchItem>({
   schema: MatchData,
   items: data => [toItem(data)],
   itemKey: () => "board",
+  points: { firstTry: 30, close: 30, done: 30 },   // 5 for each of the 6 pairs, however it went
+  // every word tapped with the wrong meaning comes back as "what does it mean?"
+  mistakes: (item, _key, missed) => item.pairs.filter(([en]) => missed.includes(en)).map(([en, ar]) => ({
+    id: `w:${en}`,
+    mistake: { t: "mcq", ar: "معناها إيه؟", q: en, say: en, a: ar, opts: fourOptions(ar, item.pairs.map(p => p[1])), why: `<b>${en}</b> = ${ar}` },
+  })),
   reveal: item => item.pairs.map(([en, ar]) => `${en} = ${ar}`).join("  ·  "),
 });

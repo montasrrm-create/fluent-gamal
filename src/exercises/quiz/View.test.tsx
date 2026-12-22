@@ -15,16 +15,19 @@ function mount(i: number) {
   return { host, results, click };
 }
 
-test("wrong pick → wrong, try again; right pick → right with tries + 1, explanation rendered without raw HTML", () => {
+test("right pick → right", () => {
+  const { results, click } = mount(0);
+  click(1);
+  expect(results).toEqual([{ verdict: "right", tries: 1 }]);
+});
+
+test("wrong pick → wrong and final: the right option is shown, a second pick does nothing", () => {
   const { host, results, click } = mount(0);
   click(0);
-  expect(results).toEqual([{ verdict: "wrong", tries: 1 }]);
-  expect(host.textContent).not.toContain("know, knife");
   click(1);
-  expect(results[1]).toEqual({ verdict: "right", tries: 2 });
-  const en = host.querySelector("b[lang=en]");
-  expect(en?.textContent).toBe("k");
-  expect(host.innerHTML).not.toContain("class='en'");
+  expect(results).toEqual([{ verdict: "wrong", tries: 1, final: true }]);
+  const states = [...host.querySelectorAll<HTMLElement>("button[lang]")].map(b => b.dataset["state"]);
+  expect(states.slice(0, 2)).toEqual(["wrong", "right"]);
 });
 
 test("opinion question: any pick is done; Arabic question is rtl", () => {
@@ -32,5 +35,4 @@ test("opinion question: any pick is done; Arabic question is rtl", () => {
   expect(host.querySelector("p[lang=ar]")?.getAttribute("dir")).toBe("rtl");
   click(2);
   expect(results).toEqual([{ verdict: "done", tries: 1 }]);
-  expect(host.textContent).toContain("I would say");
 });

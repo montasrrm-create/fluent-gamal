@@ -39,7 +39,7 @@ test("a wrong pair flashes red and clears; one or two wrong → close, more → 
   act(() => { vi.advanceTimersByTime(1000); });
   expect(cell("الكلمات", "brave").dataset.state).toBe("idle");
   for (const [e, a] of pairs) { en(e); ar(a); }
-  expect(results).toEqual([{ verdict: "close", tries: 2 }]);
+  expect(results).toEqual([{ verdict: "close", tries: 2, missed: ["brave"] }]);
   vi.useRealTimers();
 });
 
@@ -47,5 +47,5 @@ test("three wrong pairs: the board still settles, as done", () => {
   const { results } = setup();
   for (let k = 0; k < 3; k++) { en("brave"); ar("يكتشف"); }
   for (const [e, a] of pairs) { en(e); ar(a); }
-  expect(results).toEqual([{ verdict: "done", tries: 4 }]);
+  expect(results).toEqual([{ verdict: "done", tries: 4, missed: ["brave"] }]);
 });

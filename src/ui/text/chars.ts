@@ -1,0 +1,26 @@
+// The character classes of the isolation engine (isolate.ts). While runs are found, private-use characters stand for
+// markup: U+E003 = an atom (a piece already isolated), U+E010-E015 = entities, U+E100+ = one per inline tag.
+export const ATOM = "\uE003";
+export const TAG_BASE = 0xE100;
+export const ENTITY: Record<string, string> = { "&amp;": "\uE010", "&lt;": "\uE011", "&gt;": "\uE012", "&nbsp;": "\uE015" };
+export const ENTITY_BACK: Record<string, string> = Object.fromEntries(Object.entries(ENTITY).map(([k, v]) => [v, k]));
+
+const T = "\\uE100-\\uF8FF";
+const EN0 = "A-Za-z0-9$\\u00C0-\\u024F\\uE003";                                  // an English word starts with these
+const EN = `${EN0}'’%#@_\\-\\uE010-\\uE012${T}`;                                 // …and continues with these
+const EN_SEP = ` \\uE015,.\\/!?:;…()\\[\\]+=*|·•–—→÷×−<>"“”‘\\-${T}`;            // between words of the same run
+export const AR_LETTERS = "\\u0621-\\u064A\\u066E-\\u06D3\\u06FA-\\u06FF";
+const AR = `${AR_LETTERS}\\u0640\\u064B-\\u065F\\u0670\\u0660-\\u06690-9${T}`;
+const AR_SEP = ` \\uE015،؛؟«»,.:!()\\-–—/${T}`;
+
+/** English words with the neutral characters between them, across tags; group 1 = the punctuation that ends the run */
+export const EN_RUN = new RegExp(`[${T}]*["“]?-?[${EN0}][${EN}]*(?:[${EN_SEP}]+(?:[${EN0}][${EN}]*|\\[[${AR_LETTERS} ]{1,40}\\]))*((?: ?…[.!?]*|[.!?…:;,]+)["”]?(?![A-Za-z0-9])|["”](?![A-Za-z0-9]))?`, "g");
+// eslint-disable-next-line no-misleading-character-class -- the class lists Arabic vowel marks on purpose
+export const AR_RUN = new RegExp(`[${T}]*«?[${AR_LETTERS}][${AR}]*(?:[${AR_SEP}0-9]*[${AR_SEP}][${AR_SEP}0-9]*[${AR_LETTERS}][${AR}]*)*([؟!.…»]+)?`, "g");
+
+export const HAS_ARABIC = /[\u0600-\u06FF]/;
+/** text that needs isolating in a right-to-left box: English, a number that ends a clause ("50."), or an expression */
+export const NEEDS_RTL = /[A-Za-z]|\d[.!?:;,](?![\d.])|\d%?\s*[÷×=+<>*−–/:-]\s*\d/;
+
+export const isTagMark = (c: string | undefined): boolean => c !== undefined && c >= "\uE100" && c <= "\uF8FF";
+export const countAtoms = (s: string): number => s.split(ATOM).length - 1;

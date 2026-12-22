@@ -27,4 +27,6 @@ export default defineKind<WordsData, WordsItem>({
   items: data => data.items,
   // the word itself: stays stable if the lesson's word order changes (mistakes, saved-for-later)
   itemKey: item => item.en.toLowerCase(),
+  // no mistakes(): the lesson's words all join word review when it ends (services/progress addWords)
+  points: { firstTry: 2, wrong: 1 },
 });

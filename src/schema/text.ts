@@ -41,5 +41,9 @@ export const rich = (max: number) =>
     if (p) ctx.addIssue({ code: "custom", message: p });
   });
 
+/** "why is this the answer": shown after every question, right or wrong. Required for uploads (server/modules/authoring);
+ *  optional here because lessons uploaded before that rule have none */
+export const why = () => rich(2500).optional();
+
 /** [English, Arabic] pair: a word or a term with its meaning */
 export const pair = (enMax = 40, arMax = 80) => z.tuple([english(enMax), arabic(arMax, 1)]);

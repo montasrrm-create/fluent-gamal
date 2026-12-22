@@ -1,11 +1,13 @@
 // كمّل الجملة: a sentence with one gap; the learner picks the missing word from the answers of the whole step.
 import { z } from "zod";
-import { english } from "@schema/text";
+import { english, why } from "@schema/text";
 import { defineKind } from "../_core/kind";
+import { fourOptions } from "../_core/options";
 
 const Gap = z.object({
   text: english(220).refine(t => t.split("___").length === 2, 'must contain exactly one "___" (three underscores)'),
   answer: english(40).refine(a => !a.includes("_"), 'the answer must not contain "_"'),
+  why: why(),
 }).strict();
 
 export const GapsData = z.object({
@@ -14,7 +16,9 @@ export const GapsData = z.object({
 }).strict();
 export type GapsData = z.infer<typeof GapsData>;
 
-export interface GapItem { before: string; after: string; answer: string; choices: string[] }
+export interface GapItem { before: string; after: string; answer: string; choices: string[]; why?: string | undefined }
+
+const sentence = (item: GapItem) => item.before + item.answer + item.after;
 
 export default defineKind<GapsData, GapItem>({
   type: "gaps",
@@ -27,9 +31,15 @@ export default defineKind<GapsData, GapItem>({
     const choices = [...new Set(data.items.map(g => g.answer))];
     return data.items.map(g => {
       const [before = "", after = ""] = g.text.split("___");
-      return { before, after, answer: g.answer, choices };
+      return { before, after, answer: g.answer, choices, why: g.why };
     });
   },
   itemKey: (_item, i) => String(i),
-  reveal: item => item.before + item.answer + item.after,
+  reveal: sentence,
+  why: item => item.why,
+  points: { retry: 3 },
+  mistakes: (item, key) => [{
+    id: `g:${key}`,
+    mistake: { t: "mcq", ar: "كمّل الجملة", q: `${item.before}___${item.after}`, opts: fourOptions(item.answer, item.choices), a: item.answer, say: sentence(item), why: item.why },
+  }],
 });

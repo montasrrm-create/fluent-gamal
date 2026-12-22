@@ -21,7 +21,7 @@ export default function WordsView({ item, onResult }: ExerciseViewProps<WordsIte
 
   const answer = (r: SelfReport) => {
     setReport(r);
-    onResult({ verdict: checkWords(r), tries: 1 });
+    onResult({ verdict: checkWords(r), tries: 1, final: true });
   };
   const stateOf = (r: SelfReport): ChoiceState =>
     report === null ? "idle" : report !== r ? "dim" : r === "knew" ? "right" : "wrong";

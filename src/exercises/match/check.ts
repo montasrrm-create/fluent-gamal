@@ -13,4 +13,5 @@ export const boardVerdict = (wrong: number): Verdict =>
   (wrong === 0 ? "right" : wrong <= CLOSE_MAX_WRONG ? "close" : "done");
 
 /** the one result of a finished board: tries = 1 + the wrong pairs tapped on the way */
-export const boardResult = (wrong: number): ItemResult => ({ verdict: boardVerdict(wrong), tries: wrong + 1 });
+export const boardResult = (wrong: number, missed: string[] = []): ItemResult =>
+  ({ verdict: boardVerdict(wrong), tries: wrong + 1, ...(missed.length ? { missed: [...new Set(missed)] } : {}) });

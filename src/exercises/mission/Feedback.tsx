@@ -2,7 +2,7 @@
 // used, one or two to try adding, the lesson's example, and a tip to read it aloud.
 import { Icon } from "@ui/Icon/Icon";
 import { sentencesAr, wordsAr, type MissionCheck } from "./check";
-import { Mixed } from "./Mixed";
+import { TextBlock } from "@ui/Mixed/Mixed";
 import css from "./View.module.css";
 
 const EnList = ({ words }: { words: string[] }) => <span class={css.words} lang="en" dir="ltr">{words.join(", ")}</span>;
@@ -20,7 +20,7 @@ export function Feedback({ result, example }: { result: MissionCheck; example?: 
       {result.suggest.length > 0 && <p class={css.line}>جرّب تدخّل كمان: <EnList words={result.suggest} /></p>}
       {example && <div class={css.example}>
         <p class={css.label}>مثال يساعدك:</p>
-        <Mixed text={example} class={css.exampleText} />
+        <TextBlock text={example} class={css.exampleText} />
       </div>}
       <p class={css.note}>اقرا اللي كتبته بصوت عالي مرتين، ده بيثبّت الكلام أكتر من أي تصحيح.</p>
     </div>

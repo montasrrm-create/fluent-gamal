@@ -20,7 +20,8 @@ export default function MatchView({ item, onResult }: ExerciseViewProps<MatchIte
   const [pick, setPick] = useState<{ en: number | null; ar: number | null }>({ en: null, ar: null });
   const [matched, setMatched] = useState<number[]>([]);
   const [flash, setFlash] = useState<{ en: number; ar: number } | null>(null);
-  const [wrong, setWrong] = useState(0);
+  const [missed, setMissed] = useState<string[]>([]);   // English words tapped with a wrong meaning, one per slip
+  const wrong = missed.length;
   const done = matched.length === item.pairs.length;
 
   useEffect(() => {
@@ -38,9 +39,9 @@ export default function MatchView({ item, onResult }: ExerciseViewProps<MatchIte
     if (isPair(next.en, next.ar)) {
       const m = [...matched, next.en];
       setMatched(m);
-      if (m.length === item.pairs.length) onResult(boardResult(wrong));
+      if (m.length === item.pairs.length) onResult(boardResult(wrong, missed));
     } else {
-      setWrong(wrong + 1);
+      setMissed([...missed, item.pairs[next.en]?.[0] ?? ""]);
       setFlash({ en: next.en, ar: next.ar });
     }
   };

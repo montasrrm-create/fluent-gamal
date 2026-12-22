@@ -25,7 +25,7 @@ export default function TranslateView({ item, onResult }: ExerciseViewProps<Tran
     setHint("");
     setResult(r);
     setTries(tries + 1);
-    onResult({ verdict: r.verdict, tries: tries + 1, score: r.score });
+    onResult({ verdict: r.verdict, tries: tries + 1, score: r.score, final: true });
   };
 
   return (

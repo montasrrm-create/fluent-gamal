@@ -1,6 +1,6 @@
 // اختار الصح: a question with 2–5 options; one is right, or (answer null) it is an opinion question with no wrong pick.
 import { z } from "zod";
-import { plain, rich } from "@schema/text";
+import { plain, why } from "@schema/text";
 import { defineKind } from "../_core/kind";
 
 const Item = z.object({
@@ -11,7 +11,7 @@ const Item = z.object({
   /** 0-based index of the right option, or null for an opinion question (every option is fine) */
   answer: z.number().int().min(0).nullable(),
   /** explanation shown after answering (rich Arabic HTML) */
-  why: rich(600).optional(),
+  why: why(),
 }).strict().refine(i => i.answer === null || i.answer < i.options.length,
   { message: "must be the index of one of the options (0-based), or null for an opinion question", path: ["answer"] });
 
@@ -31,4 +31,9 @@ export default defineKind<QuizData, QuizItem>({
   schema: QuizData,
   items: data => data.items,
   itemKey: (_item, i) => String(i),
+  why: item => item.why,
+  mistakes: (item, key) => (item.answer === null ? [] : [{
+    id: `q:${key}`,
+    mistake: { t: "mcq", ar: "اختار الصح", q: item.q, opts: [...item.options], a: item.options[item.answer] ?? "", why: item.why },
+  }]),
 });

@@ -10,3 +10,6 @@ export function normalizeAnswer(s: string): string {
 }
 
 export const sameAnswer = (a: string, b: string): boolean => normalizeAnswer(a) === normalizeAnswer(b);
+
+/** plain text → safe inside rich HTML */
+export const escapeText = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
