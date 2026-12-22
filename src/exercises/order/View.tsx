@@ -62,17 +62,17 @@ export default function OrderView({ item, onResult, revealed = false }: Exercise
           {item.tiles.map((w, t) => <Tile key={t} state={placed.includes(t) ? "used" : "idle"} onTap={() => place(t)}>{w}</Tile>)}
         </div>
       )}
-      <Feedback solved={solved} wrong={marked.length > 0 && !open} />
+      <Feedback solved={solved} wrong={marked.length > 0 && !open} near={marked.length <= Math.max(2, item.tiles.length / 2)} />
     </Card>
   );
 }
 
-function Feedback({ solved, wrong }: { solved: boolean; wrong: boolean }) {
+function Feedback({ solved, wrong, near }: { solved: boolean; wrong: boolean; near: boolean }) {
   if (!solved && !wrong) return null;
   return (
     <p data-src={__FILE__} className={`${css.feedback} ${solved ? css.ok : css.bad}`} role="status">
       <Icon name={solved ? "circle-check" : "circle-x"} />
-      <span>{solved ? "ممتاز" : "قريب. دوس على الكلمات الحمرا ترجّعها، وحطها في مكانها الصح"}</span>
+      <span>{solved ? "ممتاز" : `${near ? "قريب" : "لسه مش مترتبة"}. دوس على الكلمات الحمرا ترجّعها، وحطها في مكانها الصح`}</span>
     </p>
   );
 }

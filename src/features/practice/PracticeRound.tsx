@@ -41,7 +41,7 @@ function RoundEnd({ right, of, points, onAgain }: { right: number; of: number; p
 interface Props {
   kind: AnyKind;
   plan: RoundPlan;
-  /** «خلّصت 24 من 96» */
+  /** «شفت 24 من 96»: skipped ones count too, they wait in review */
   status: string;
   onSave: (p: Dealt, r: ItemRecord, right: number) => void;
   onRead: (id: string, points: number) => void;

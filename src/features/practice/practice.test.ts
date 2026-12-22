@@ -100,3 +100,9 @@ test("a word is practised by choosing its meaning, and saved as a word", async (
   expect(r.plan.plays[0]?.kind.type).toBe("quiz");
   expect(r.plan.plays[0]?.mistakes?.[0]?.id).toMatch(/^w:/);
 });
+
+test("left at a story's second question, it opens at that question", async () => {
+  const one = await open(chose(["st"]), story), id = one.plan.content?.id ?? "";
+  const s = practised(readThrough(one.state, "story", { id, points: 5 }, 10), "story", { id: one.plan.plays[0]?.id ?? "", right: 1, points: 5 }, 11);
+  expect((await open(s, story)).plan).toMatchObject({ startAt: 1, right: 1, content: { id, read: true } });
+});

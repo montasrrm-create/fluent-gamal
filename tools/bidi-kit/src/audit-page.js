@@ -132,6 +132,8 @@
       const lineSpan = run => new Set(chars.slice(run.start, run.end + 1).filter(c => c.r).map(c => c.line)).size;
       const unitBox = (run, line) => { const ls = chars.slice(run.start, run.end + 1).filter(c => c.r && c.line === line); return ls.length ? { l: Math.min(...ls.map(c => c.r.l)), r: Math.max(...ls.map(c => c.r.r)) } : null; };
       chars.forEach((c, idx) => {
+        const digit = chars[idx - 1];
+        if (c.ch === "%" && c.r && digit && /\d/.test(digit.ch) && digit.r && digit.line === c.line && c.r.cx < digit.r.cx) add("percent-flipped", "error", idx - 6, idx + 1, { detail: '"%" shows on the left of its number' });
         if (c.k !== "N" || !c.r || !/[.,;:!?\u061F\u060C\u061B]/.test(c.ch)) return;
         if (/[()\[\]«»"'“”]/.test((chars[idx - 1] || {}).ch || "") || /[()\[\]«»"'“”]/.test((chars[idx + 1] || {}).ch || "")) return;   // clustered with a bracket / quote: mirroring decides, checked elsewhere   // only marks that belong to a word (brackets mirror, arrows float)
         if (runs.some(r => idx > r.start && idx < r.end)) return;   // a neutral INSIDE a run (the dashes of a date) travels with the run
@@ -147,7 +149,7 @@
         const nextLetter = chars.slice(idx + 1).find(x => x.k === "A" || x.k === "E");
         if (/[.,;:]/.test(c.ch) && p && p.k === "E" && p.r && p.line === c.line && (!q || q.k === "S") && (!nextLetter || nextLetter.k === "A")
           && getComputedStyle(c.el.closest("bdi") ? c.el.closest("bdi").parentElement : c.el).direction === "rtl" && c.r.cx > p.r.cx + 1
-          && !/(?:\betc|\b[A-Za-z]|[.…])$/.test(chars.slice(Math.max(0, idx - 4), idx).map(x => x.ch).join("")))
+          && !/(?:\betc|[A-Za-z]\.[A-Za-z]|[.…])$/.test(chars.slice(Math.max(0, idx - 4), idx).map(x => x.ch).join("")))
           add("punctuation-flipped", "error", idx - 6, idx + 1, { detail: `"${c.ch}" shows on the right of the English word it follows, inside an Arabic line` });
       });
       // 4) runs of one line follow the box direction (right to left in rtl, left to right in ltr)

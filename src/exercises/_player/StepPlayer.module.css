@@ -1,6 +1,18 @@
 .step {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-3);
+}
+
+.step > * {
+  min-inline-size: 0;
+}
+
+/* always in reach, also under a long explanation */
+.next {
+  position: sticky;
+  z-index: 2;
+  inset-block-end: calc(var(--space-2) + var(--safe-b));
 }
 
 .count {

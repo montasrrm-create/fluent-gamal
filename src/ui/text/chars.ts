@@ -20,8 +20,8 @@ export const EN_RUN = new RegExp(`[${T}]*["“]?-?[${EN0}][${EN}]*(?:[${EN_SEP}]
 export const AR_RUN = new RegExp(`[${T}]*«?[${AR_LETTERS}][${AR}]*(?:[${AR_SEP}0-9]*[${AR_SEP}][${AR_SEP}0-9]*[${AR_LETTERS}][${AR}]*)*([؟!.…»]+)?`, "g");
 
 export const HAS_ARABIC = /[\u0600-\u06FF]/;
-/** text that needs isolating in a right-to-left box: English, a number that ends a clause ("50."), or an expression */
-export const NEEDS_RTL = /[A-Za-z]|\d[.!?:;,](?![\d.])|\d%?\s*[÷×=+<>*−–/:-]\s*\d/;
+/** text that needs isolating in a right-to-left box: English, a percentage ("%" jumps to the other side of its number), a number that ends a clause ("50."), or an expression */
+export const NEEDS_RTL = /[A-Za-z]|\d%|\d[.!?:;,](?![\d.])|\d%?\s*[÷×=+<>*−–/:-]\s*\d/;
 
 export const isTagMark = (c: string | undefined): boolean => c !== undefined && c >= "\uE100" && c <= "\uF8FF";
 export const countAtoms = (s: string): number => s.split(ATOM).length - 1;

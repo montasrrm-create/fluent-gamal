@@ -2,6 +2,6 @@
 import type { ReactNode } from "react";
 import css from "./ChoiceGroup.module.css";
 
-export function ChoiceGroup({ children }: { children: ReactNode }) {
-  return <div data-src={__FILE__} className={css.group}>{children}</div>;
+export function ChoiceGroup({ children, center = false }: { children: ReactNode; center?: boolean }) {
+  return <div data-src={__FILE__} className={center ? `${css.group} ${css.center}` : css.group}>{children}</div>;
 }

@@ -34,13 +34,13 @@ function splitAtBracket(m: string, again: (s: string) => string, start: RegExp, 
 const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
 
 /** . : , ; after an English word belong to the ARABIC sentence around it, so they stay outside the isolate and show on
- *  the word's left, where the reader goes next («اقرا الـ docs: أوامر»). "etc.", "U.S." and "..." keep their dots; a
+ *  the word's left, where the reader goes next («اقرا الـ docs: أوامر»). "etc.", "U.S.", "a.m." and "..." keep their dots; a
  *  complete English sentence keeps its full stop by getting a line of its own (tidy.ts + Rich/lines.ts). */
 function sentenceEnd(m: string): number {
   const tail = /([.:,;]+)[\uE100-\uF8FF]*$/.exec(m);
   if (!tail) return -1;
   const said = m.slice(0, tail.index).replace(/[\uE100-\uF8FF]/g, "");
-  if (tail[1]?.startsWith(".") && ((tail[1].length > 1) || /(?:^|[ .(])[A-Za-z]$|\betc$|…$/.test(said))) return -1;
+  if (tail[1]?.startsWith(".") && ((tail[1].length > 1) || /[A-Za-z]\.[A-Za-z]$|\betc$|…$/.test(said))) return -1;
   return tail.index;
 }
 
@@ -62,6 +62,10 @@ const AR_END = new RegExp(`[${AR_LETTERS}\\u064B-\\u065F؟!.»]`);
 /** numbers only: "150 ÷ 3 = 50", "4–6", "2026-11-03" are expressions (one isolate); a plain number is not */
 const isExpression = (core: string) => /[÷×=+<>*−–/]|\d[-:]\d/.test(core);
 
+/** "مقابل 10% = 500 ألف": here "=" is read as a word of the Arabic sentence, so it goes on from right to left */
+const saysEquals = (core: string, before: string, after: string): boolean =>
+  /^\d[\d.,]*%?\s*=\s*\d[\d.,]*%?$/.test(core) && new RegExp(`[${AR_LETTERS}]\\s+$`).test(before) && new RegExp(`^\\s+[${AR_LETTERS}]`).test(after);
+
 /** "مستوى B1: 0 من 13": the number after the mark belongs to the Arabic that follows, not to the English word.
  *  "الـ profit margin: 60 ÷ 400 = 15%": a sum after the mark is a piece of its own, or it breaks in two lines at "=" */
 const WORD_THEN_NUMBER = /^(.*[A-Za-z][^\s]*[:;,])([\uE100-\uF8FF]*\s+[\uE100-\uF8FF]*\d[\d.,%]*[\uE100-\uF8FF]*)$/;
@@ -70,10 +74,15 @@ const WORD_THEN_SUM = /^(.*[A-Za-z][^\s]*:)([\uE100-\uF8FF]*\s+[\uE100-\uF8FF]*[
 /** the same place on a second pass, when both sides are isolated already: they stay two pieces */
 const DONE_THEN_SUM = new RegExp(`^(.*${ATOM}[\uE100-\uF8FF]*:)(\\s+[\uE100-\uF8FF]*${ATOM}.*)$`);
 
+/** numbers that are no expression stay as they are, but "%" must not jump to the other side of its number */
+const percentages = (m: string, tags: TagTable): string => m.replace(/\d[\d.,]*%/g, n => wrapRun(n, tags));
+
 export function englishRuns(text: string, tags: TagTable): string {
-  return text.replace(EN_RUN, (m: string) => {
+  return text.replace(EN_RUN, (m: string, _end: string | undefined, at: number) => {
     const core = m.replace(/[\uE100-\uF8FF]/g, "");
-    if (!/[A-Za-z]/.test(core) && countAtoms(core) < 2) return isExpression(core) ? englishRun(m, tags) : m;
+    if (!/[A-Za-z]/.test(core) && countAtoms(core) < 2) {
+      return isExpression(core) && !saysEquals(core, text.slice(0, at), text.slice(at + m.length)) ? englishRun(m, tags) : percentages(m, tags);
+    }
     const cut = WORD_THEN_NUMBER.exec(m) ?? WORD_THEN_SUM.exec(m) ?? DONE_THEN_SUM.exec(m);
     if (cut) return englishRun(cut[1] ?? "", tags) + englishRuns(cut[2] ?? "", tags);
     return splitAtBracket(m, x => englishRuns(x, tags), EN_START, EN_END) ?? englishRun(m, tags);

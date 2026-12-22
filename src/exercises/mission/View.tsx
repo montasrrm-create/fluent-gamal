@@ -12,6 +12,7 @@ import type { ExerciseViewProps } from "../_core/view";
 import type { MissionItem } from "./kind";
 import { appendHeard, checkMission, nudge, type MissionCheck } from "./check";
 import { Feedback } from "./Feedback";
+import { TextBlock } from "@ui/Mixed/Mixed";
 import css from "./View.module.css";
 
 export default function MissionView({ item, onResult }: ExerciseViewProps<MissionItem>) {
@@ -36,6 +37,7 @@ export default function MissionView({ item, onResult }: ExerciseViewProps<Missio
     <Card>
       <p data-src={__FILE__} className={css.eyebrow}><Icon name="target" /><span>المهمة</span></p>
       <p className={css.task} lang="en" dir="ltr">{item.task}</p>
+      {item.example && <div className={css.example}><TextBlock text={item.example} className={css.exampleText} /></div>}
       <div className={css.inputRow}>
         <textarea
           className={css.answer}
@@ -56,7 +58,7 @@ export default function MissionView({ item, onResult }: ExerciseViewProps<Missio
       <Button block icon={result ? "rotate-ccw" : "check"} onClick={finish}>
         {result ? "عدّلت؟ شوف تاني" : "خلّصت المهمة"}
       </Button>
-      {result && <Feedback result={result} example={item.example} />}
+      {result && <Feedback result={result} />}
     </Card>
   );
 }

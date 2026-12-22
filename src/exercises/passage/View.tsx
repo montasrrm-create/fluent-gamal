@@ -20,7 +20,7 @@ function Listen({ parts }: { parts: string[] }) {
   return (
     <div data-src={__FILE__} className={css.listen}>
       <Button icon={playing ? "pause" : "play"} pressed={playing} onClick={toggle}>
-        {playing ? "وقّف" : "اسمع القطعة"}
+        {playing ? "وقّف القطعة" : "اسمع القطعة"}
       </Button>
       <Button variant="ghost" icon="snail" pressed={slow} onClick={() => setSlow(!slow)}>أبطأ</Button>
     </div>

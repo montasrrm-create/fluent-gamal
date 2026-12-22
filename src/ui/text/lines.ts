@@ -19,10 +19,10 @@ const isOpen = (said: string): boolean => PAIRS.some(([a, b]) => count(said, a) 
 /** «كلمة Shh! معناها»: the mark is part of an English word the Arabic sentence is about, so the sentence goes on */
 const markOfWord = (said: string, rest: string): boolean => /[A-Za-z][?!]$/.test(said) && AR.test(said) && !startsExample(rest);
 
-/** "د. أحمد", "12. الخطوة": this full stop does not end a sentence */
+/** "د. أحمد", "12. الخطوة": this full stop does not end a sentence; «من غير s.» does */
 function isShortDot(said: string, bare: string): boolean {
   const word = (bare.split(/\s+/).pop() ?? "").replace(/^[«("“]+/, "");
-  return /\.["»”)]?$/.test(said) && (word.length < 2 || /^\d+$/.test(word));
+  return /\.["»”)]?$/.test(said) && ((word.length < 2 && !/[a-z]/.test(word)) || /^\d+$/.test(word));
 }
 
 /** may a new line start after the sentence `said` (it includes its mark) and before `rest`? */

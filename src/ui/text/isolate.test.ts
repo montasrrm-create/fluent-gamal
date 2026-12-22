@@ -21,7 +21,7 @@ test("numbers + English unit, lists with slashes", () => {
   eq(bdis(B("القيم: Fresh / Honest / Slow")), 1);
 });
 test("numbers alone and Arabic alone are untouched", () => {
-  for (const s of ["سنة 1997 كانت صعبة", "45% من العملاء", "مفيش إنجليزي هنا", "من <bdi>6</bdi> دروس"]) eq(B(s), s);
+  for (const s of ["سنة 1997 كانت صعبة", "مفيش إنجليزي هنا", "من <bdi>6</bdi> دروس"]) eq(B(s), s);
 });
 test("sentence punctuation: ? stays in the English, a full stop belongs to the Arabic line", () => {
   eq(B("قال: So what?"), "قال: <bdi>So what?</bdi>");
@@ -69,6 +69,9 @@ test("two touching isolates are merged into one", () => {
 });
 test("trailing . : , ; belong to the Arabic sentence and stay outside; ! ? stay inside", () => {
   eq(B("بتدي punch."), "بتدي <bdi>punch</bdi>.");
+  eq(B("بعد رقم من غير s."), "بعد رقم من غير <bdi>s</bdi>.");
+  eq(B("فبنقول a. مش an."), "فبنقول <bdi>a</bdi>. مش <bdi>an</bdi>.");
+  eq(B("في الـ U.S. وكمان 9 a.m. الصبح"), "في الـ <bdi>U.S.</bdi> وكمان <bdi>9 a.m.</bdi> الصبح");
   eq(B("Pitch: كلام"), "<bdi>Pitch</bdi>: كلام");
   eq(B("However, ده مهم"), "<bdi>However</bdi>, ده مهم");
   eq(B("الحد الأقصى 50."), "الحد الأقصى 50.");
@@ -90,8 +93,15 @@ test("numeric expressions are one isolate: 150,000 ÷ 0.25 = 600, 4–6, 2026-11
   eq(B("الناتج 150,000 ÷ 0.25 = 600 كويس"), "الناتج <bdi>150,000 ÷ 0.25 = 600</bdi> كويس");
   eq(B("المدى 4–6 دقايق"), "المدى <bdi>4–6</bdi> دقايق");
   eq(B("التاريخ 2026-11-03 مهم"), "التاريخ <bdi>2026-11-03</bdi> مهم");
-  eq(B("مقابل 10% = 500 ألف"), "مقابل <bdi>10% = 500</bdi> ألف");
+  eq(B("مقابل 10% = 500 ألف"), "مقابل <bdi>10%</bdi> = 500 ألف");        // "=" said in an Arabic sentence reads from right to left
+  eq(B("يعني 60 ÷ 400 = 15 تقريبًا"), "يعني <bdi>60 ÷ 400 = 15</bdi> تقريبًا");
   eq(B("عندي 3 كتب و5 أقلام"), "عندي 3 كتب و5 أقلام");   // plain numbers are left alone
+});
+test("a percentage keeps its sign on the right of the number, whatever the words around it", () => {
+  eq(B("خد 20% من الشركة"), "خد <bdi>20%</bdi> من الشركة");
+  eq(B("النسبة 12.5%."), "النسبة <bdi>12.5%</bdi>.");
+  eq(B(B("خد 20% من الشركة")), "خد <bdi>20%</bdi> من الشركة");
+  eq(B(B("مقابل 10% = 500 ألف")), B("مقابل 10% = 500 ألف"));
 });
 test("an English template with Arabic placeholders in [ ] is ONE isolate", () => {
   eq(B("الوصفة: You're as [صفة] as [حاجة] ده"), "الوصفة: <bdi>You're as [صفة] as [حاجة]</bdi> ده");

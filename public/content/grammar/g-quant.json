@@ -20,7 +20,7 @@
     "lot"
    ],
    "ar": "عندك كام عميل؟",
-   "why": "كلمة customers بتتعدّ، فالسؤال بـ How many. كلمة much للي مابيتعدّش."
+   "why": "كلمة customers بتتعدّ، فالسؤال بـ How many. أما much و a little فللي مابيتعدّش."
   },
   {
    "sentence": "We don't have {much} money left.",

@@ -10,6 +10,10 @@
   pointer-events: none;
 }
 
+.top {
+  inset-block: calc(var(--space-2) + env(safe-area-inset-top, 0px)) auto;
+}
+
 .toast {
   display: flex;
   align-items: center;

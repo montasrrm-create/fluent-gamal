@@ -17,7 +17,7 @@ export interface WordMatch { word: string; hit: boolean }
 export interface Comparison {
   /** 0..100: share of the reference that was matched, penalising extra words */
   score: number;
-  /** every reference word, marked hit (said/written) or missed */
+  /** every reference word as the sentence writes it, marked hit (said/written) or missed */
   reference: WordMatch[];
 }
 
@@ -34,9 +34,22 @@ function lcsHits(T: string[], A: string[]): Set<number> {
   return hit;
 }
 
+/** the sentence as written, word by word, each with how many compared words it stands for ("I'm" = i am) */
+function shownWords(reference: string, compared: string[]): { word: string; of: number }[] {
+  const shown = reference.split(/\s+/).map(w => ({ word: w.replace(/^[^\w$]+|[^\w%]+$/g, ""), of: words(w).length })).filter(w => w.of > 0);
+  // numbers written over several words are compared as one piece: then show the compared words themselves
+  return shown.reduce((n, w) => n + w.of, 0) === compared.length ? shown : compared.map(word => ({ word, of: 1 }));
+}
+
 export function compareSentences(reference: string, answer: string): Comparison {
   const T = words(reference), A = words(answer);
   const hit = lcsHits(T, A);
   const score = T.length ? Math.min(100, Math.round((hit.size / Math.max(T.length, A.length * 0.9)) * 100)) : 0;
-  return { score, reference: T.map((word, k) => ({ word, hit: hit.has(k) })) };
+  let from = 0;
+  const shown = shownWords(reference, T).map(({ word, of }) => {
+    const mine = Array.from({ length: of }, (_x, k) => hit.has(from + k));
+    from += of;
+    return { word, hit: mine.every(Boolean) };
+  });
+  return { score, reference: shown };
 }

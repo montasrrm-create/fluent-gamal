@@ -44,7 +44,7 @@ export default function WordsView({ item, onResult }: ExerciseViewProps<WordsIte
         <Button variant="ghost" block icon="eye" onClick={() => setShown(true)}>وريني المعنى</Button>
       )}
       {shown && (
-        <ChoiceGroup>
+        <ChoiceGroup center>
           {REPORTS.map(({ report: r, label }) => (
             <Choice key={r} text={label} state={stateOf(r)} onPick={() => answer(r)} />
           ))}

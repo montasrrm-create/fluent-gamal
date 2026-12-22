@@ -35,7 +35,7 @@ function chooseMeaning({ items }: WordsData) {
 export default defineKind<WordsData, WordsItem>({
   type: "words",
   name: "الكلمات",
-  blurb: "اسمع الكلمة، وشوف معناها، وقول لنفسك كنت عارفها ولا لأ",
+  blurb: "اسمع الكلمة، واختار معناها الصح",
   icon: "layers",
   role: "exercise",
   practice: { one: "كلمة", many: "كلمات", as: chooseMeaning },

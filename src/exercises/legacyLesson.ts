@@ -55,7 +55,7 @@ export function fromLegacyLesson(L: Record<string, unknown>): Converted {
   const lesson: Lesson = {
     id,
     track: id.slice(0, 2),
-    lvl: (str(L["lvl"]) || str(L["level"])) as Lesson["lvl"],
+    lvl: (str(L["lvl"]) || str(L["level"])).replace(/\+$/, "") as Lesson["lvl"],
     title: str(L["ar"]),
     minutes: typeof L["min"] === "number" ? L["min"] : 8,
     words: wordsOf(L["words"]),

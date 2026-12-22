@@ -22,3 +22,8 @@ test("check is case-insensitive", () => {
   expect(checkGap(item, "Drink")).toBe("right");
   expect(checkGap(item, "walks")).toBe("wrong");
 });
+
+test("a capital letter never gives the answer away", () => {
+  const items = kind.items?.({ items: [{ text: "___ for a free account.", answer: "Sign up", why: "س" }, { text: "Can you ___ this?", answer: "make sure of", why: "س" }, { text: "Hi! ___ is here.", answer: "Hermione", why: "س" }] }) ?? [];
+  expect(items.map(i => i.choices)).toEqual([["Sign up", "Make sure of", "Hermione"], ["sign up", "make sure of", "Hermione"], ["Sign up", "Make sure of", "Hermione"]]);
+});

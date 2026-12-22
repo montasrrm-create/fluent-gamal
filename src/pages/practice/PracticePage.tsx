@@ -59,7 +59,7 @@ function Rounds({ kind, path }: { kind: AnyKind; path: PathInput }) {
   const now = { ...path, state: app.progress.get() }, known = readCounts(app.store);
   const total = countItems(now, known)[kind.type] ?? 0, done = Math.min(total, seenCounts(now, known)[kind.type] ?? 0);
   return (
-    <PracticeRound key={round} kind={kind} plan={plan} status={`${kind.name}: خلّصت ${done} من ${total}`} {...saversOf(app, kind.type)}
+    <PracticeRound key={round} kind={kind} plan={plan} status={`${kind.name}: شفت ${done} من ${total}`} {...saversOf(app, kind.type)}
       onAgain={() => setRound(round + 1)} onClose={() => { location.href = HREF.home; }} />
   );
 }

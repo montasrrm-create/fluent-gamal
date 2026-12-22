@@ -8,9 +8,9 @@ export const putPractice = (s: State, type: string, entry: PracEntry): State => 
 
 const seen = (e: PracEntry, id: string): string[] => (e.s?.includes(id) ? e.s : [...(e.s ?? []), id]);
 
-/** one item of the round is finished */
+/** one item of the round is finished; the questions of a story are the ones of its lesson, in order */
 export function practised(s: State, type: string, got: { id: string; right: number; points: number }, at: number): State {
-  const { id } = got, e = practiceOf(s, type), i = (e.q?.indexOf(id) ?? -1) + 1;
+  const { id } = got, e = practiceOf(s, type), i = (e.c ? Number(id.slice(id.lastIndexOf(":") + 1)) : e.q?.indexOf(id) ?? -1) + 1;
   return putPractice(s, type, { ...e, s: e.c ? e.s ?? [] : seen(e, id), i: i || (e.i ?? 0), r: (e.r ?? 0) + got.right, p: (e.p ?? 0) + got.points, at });
 }
 
