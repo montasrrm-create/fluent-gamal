@@ -11,7 +11,7 @@ import { RULES_TEXT, INSTRUCTIONS, similarity } from "./rules.js";
 import { errorReport, errorEvents, KEEP_DAYS } from "./errlog.js";
 
 export const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
-const SERVER_INFO = { name: "fluentvibes-content", title: "FluentVibes content", version: "1.0.0" };
+const SERVER_INFO = { name: "fluentvibes-content", title: "FluentVibes content", version: "1.1.0" };
 const RULES_RESOURCE = { uri: "fluentvibes://content-rules", name: "FluentVibes content management rules", mimeType: "text/plain",
   description: "The content rules every AI must follow here: publish by default, one track per subject, warn about overlap, never move content silently, verify before claiming success." };
 const RULES_PROMPT = { name: "content_management_rules", title: "FluentVibes content management rules",
@@ -59,13 +59,13 @@ export const TOOLS = [
   { name: "upsert_lesson", title: "Create or replace a lesson",
     description: "Validate and save a lesson object (shape in get_authoring_guide; id like hp-p01). Invalid objects are rejected with a list of exact problems — fix them all and call again with the full object. Returns a preview URL.",
     inputSchema: { type: "object", additionalProperties: false, required: ["lesson"], properties: {
-      lesson: { type: "object", description: "The lesson: {id, ar, min, lvl?, intro?, drill?, words, story:{title,text}, note?, gaps, quiz, order?, shadow?, mission?}. See get_authoring_guide." },
+      lesson: { type: "object", description: "The lesson: {id, ar, min, lvl?, intro?, drill?, words, story:{title,text}, note?, gaps, quiz, order?, shadow?, mission?, new_track?: {id, name, desc?, icon?} to create its track in the same call}. See get_authoring_guide." },
       ...UPSERT_OPTS } },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: "upsert_grammar_unit", title: "Create or replace a grammar unit / test",
     description: "Validate and save a grammar unit (also used for tests/exams: mix items from several rules). Shape in get_authoring_guide; id like g-p-mixed-cond. Invalid objects are rejected with exact problems. Returns a preview URL.",
     inputSchema: { type: "object", additionalProperties: false, required: ["unit"], properties: {
-      unit: { type: "object", description: "The unit: {id, t, lvl, en, ar, hook, rule, ex?, items:[[\"sentence with {answer}\", [wrong options], \"Arabic meaning\", \"tip?\"], ...]}. See get_authoring_guide." },
+      unit: { type: "object", description: "The unit: {id, t, lvl, en, ar, hook, rule, ex?, items:[[\"sentence with {answer}\", [wrong options], \"Arabic meaning\", \"tip?\"], ...], new_track?: {id, name, desc?, icon?} to create its track in the same call}. See get_authoring_guide." },
       ...UPSERT_OPTS } },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: "create_track", title: "Create a new track (section)",
@@ -173,6 +173,26 @@ async function similarityData(env, extra, excludeTrack, excludeId, keepOwnItems 
 }
 const simWarning = r => r.similar ? { note: "Similar existing topics found. Tell the owner, then keep going as asked: this is NOT a reason to merge, replace or skip.", ...r } : null;
 
+/** problems with the definition of a new track (create_track, or new_track inside an upload) */
+function newTrackErrors(a, extra, ids) {
+  const E = [];
+  if (typeof a.id !== "string" || !trackIdRe.test(a.id) || a.id === "g") E.push("id: lowercase letters/digits only, 2-12 chars, starting with a letter, no dash (e.g. cc); 'g' is reserved");
+  else if (ids.includes(a.id)) E.push(`id: track "${a.id}" already exists (${trackName(extra, a.id)}). Pick another id: this tool never overwrites a track.`);
+  if (typeof a.name !== "string" || a.name.trim().length < 2 || a.name.length > 80 || /[<>]/.test(a.name)) E.push("name: 2-80 characters, plain text");
+  if (a.desc !== undefined && (typeof a.desc !== "string" || a.desc.length > 300 || /[<>]/.test(a.desc))) E.push("desc: plain text up to 300 characters");
+  if (a.icon !== undefined && !(typeof a.icon === "string" && ICON_RE.test(a.icon))) E.push("icon: an icon name like headset (lowercase letters, digits, dashes)");
+  if (a.color !== undefined && !(typeof a.color === "string" && HEX.test(a.color))) E.push("color: #RRGGBB");
+  if (a.order !== undefined && !(Number.isInteger(a.order) && Math.abs(a.order) < 1e6)) E.push("order: an integer");
+  if (a.metadata !== undefined && (!a.metadata || typeof a.metadata !== "object" || Array.isArray(a.metadata) || JSON.stringify(a.metadata).length > 2000)) E.push("metadata: a JSON object up to 2000 characters");
+  return E;
+}
+async function insertTrack(env, a, extra) {
+  const T = trackDb(env);
+  await T.insert({ id: a.id, name: a.name.trim(), desc: (a.desc || "").trim(), icon: a.icon, color: a.color || COLORS[extra.length % COLORS.length],
+    sort: a.order ?? await T.nextSort(), metadata: a.metadata });
+  return T.get(a.id);
+}
+
 async function upsert(env, origin, kind, obj, args) {
   const C = contentDb(env);
   if (typeof obj === "string") { try { obj = JSON.parse(obj); } catch { return text({ ok: false, errors: [`${kind}: must be a JSON object, not a string`] }, true); } }
@@ -181,7 +201,23 @@ async function upsert(env, origin, kind, obj, args) {
   const nz = obj && typeof obj === "object" ? normalizeContent(obj) : { data: obj, fixes: [], summary: null };
   obj = nz.data;
   const { extra, ids } = await trackList(env);
+  // new_track inside the lesson/unit creates its track in the same call. Why: AI apps (ChatGPT, claude.ai) keep the tool list they saw when the
+  // connector was added, so they may not have create_track at all; the lesson object is free-form, so this works with any old tool list.
+  let nt = null; const ntErr = [];
+  if (obj && typeof obj === "object" && !Array.isArray(obj) && obj.new_track !== undefined) {
+    const { new_track, ...rest } = obj; obj = rest;
+    if (!new_track || typeof new_track !== "object" || Array.isArray(new_track)) ntErr.push('must be an object {id, name, desc?, icon?, color?}');
+    else {
+      const old = extra.find(t => t.id === new_track.id);
+      const used = kind === "lesson" ? String(obj.id || "").split("-")[0] : obj.t;
+      if (used !== new_track.id) ntErr.push(`id: "${new_track.id}" does not match this ${kind} (${kind === "lesson" ? `its id must start with "${new_track.id}-p"` : `its t must be "${new_track.id}"`})`);
+      // the same definition sent again (next lesson of the track, or a retry) is fine
+      if (!(old && typeof new_track.name === "string" && old.name === new_track.name.trim())) { ntErr.push(...newTrackErrors(new_track, extra, ids)); nt = new_track; }
+    }
+    if (!ntErr.length && nt) ids.push(nt.id);
+  }
   const v = kind === "lesson" ? validateLesson(obj, ids) : validateGrammar(obj, ids);
+  v.errors.push(...ntErr.map(e => `new_track.${e}`));
   const big = v.ok && sizeError(obj);
   if (big) v.errors.push(big);
   if (args.tier !== undefined && !["free", "pro"].includes(args.tier)) v.errors.push(`tier: must be "free" or "pro"`);
@@ -198,6 +234,11 @@ async function upsert(env, origin, kind, obj, args) {
   const meta = metaOf(kind, obj);
   if (existing && existing.track !== meta.track)
     return text({ ok: false, errors: [`track: "${obj.id}" is stored in track "${existing.track}"; an upload never changes the track of existing content. Use move_content if the owner asked for it.`] }, true);
+  if (nt) {                                                      // everything else is valid: only now create the track
+    const made = await insertTrack(env, nt, extra);
+    if (!made) return text({ ok: false, verified: false, errors: ["verification failed: the new track was not stored; nothing was uploaded"] }, true);
+    extra.push(made);
+  }
   const row = {
     id: obj.id, ...meta,
     tier: args.tier ?? existing?.tier ?? "pro",
@@ -215,7 +256,7 @@ async function upsert(env, origin, kind, obj, args) {
   if (!existing) warnings = simWarning(similarity({ topic: meta.title, ...await similarityData(env, extra, meta.track, row.id, true) }));
   const published = back.status === "published";
   return text({ ok: true, verified: true, id: back.id, kind, created: !existing, status: back.status, published, tier: back.tier, sort: back.sort,
-    track: back.track, track_name: trackName(extra, back.track),
+    track: back.track, track_name: trackName(extra, back.track), ...(nt ? { track_created: true } : {}),
     preview_url: previewUrl(origin, kind, back.id),
     ...(published ? { public_url: kind === "lesson" ? `${origin}/lesson.html?id=${back.id}` : `${origin}/grammar.html?u=${back.id}`, topics_url: `${origin}/topics.html` } : { note: PREVIEW_NOTE }),
     ...(warnings ? { similar_content: warnings } : {}),
@@ -236,21 +277,10 @@ async function callTool(env, origin, name, a) {
         ...extra.map(t => ({ id: t.id, name: t.name, desc: t.desc, icon: t.icon, color: t.color, sort: t.sort, builtin: false, uploaded: mine(t.id) }))]);
     }
     case "create_track": {
-      const { extra, ids } = await trackList(env), E = [];
-      if (typeof a.id !== "string" || !trackIdRe.test(a.id) || a.id === "g") E.push("id: lowercase letters/digits only, 2-12 chars, starting with a letter, no dash (e.g. cc); 'g' is reserved");
-      else if (ids.includes(a.id)) E.push(`id: track "${a.id}" already exists (${trackName(extra, a.id)}). Pick another id: this tool never overwrites a track.`);
-      if (typeof a.name !== "string" || a.name.trim().length < 2 || a.name.length > 80 || /[<>]/.test(a.name)) E.push("name: 2-80 characters, plain text");
-      if (a.desc !== undefined && (typeof a.desc !== "string" || a.desc.length > 300 || /[<>]/.test(a.desc))) E.push("desc: plain text up to 300 characters");
-      if (a.icon !== undefined && !(typeof a.icon === "string" && ICON_RE.test(a.icon))) E.push("icon: an icon name like headset (lowercase letters, digits, dashes)");
-      if (a.color !== undefined && !(typeof a.color === "string" && HEX.test(a.color))) E.push("color: #RRGGBB");
-      if (a.order !== undefined && !(Number.isInteger(a.order) && Math.abs(a.order) < 1e6)) E.push("order: an integer");
-      if (a.metadata !== undefined && (!a.metadata || typeof a.metadata !== "object" || Array.isArray(a.metadata) || JSON.stringify(a.metadata).length > 2000)) E.push("metadata: a JSON object up to 2000 characters");
+      const { extra, ids } = await trackList(env), E = newTrackErrors(a, extra, ids);
       if (E.length) return text({ ok: false, errors: E }, true);
-      const T = trackDb(env);
       const sim = simWarning(similarity({ topic: `${a.name} ${a.desc || ""}`, ...await similarityData(env, extra, null, null) }));
-      await T.insert({ id: a.id, name: a.name.trim(), desc: (a.desc || "").trim(), icon: a.icon, color: a.color || COLORS[extra.length % COLORS.length],
-        sort: a.order ?? await T.nextSort(), metadata: a.metadata });
-      const back = await T.get(a.id);
+      const back = await insertTrack(env, a, extra);
       if (!back) return text({ ok: false, verified: false, errors: ["verification failed: the track was not stored"] }, true);
       return text({ ok: true, verified: true, created: true, track: back,
         next: `Upload its lessons with ids "${back.id}-p01", "${back.id}-p02"... (grammar units with t:"${back.id}"). Learners see the track once it has a published item.`,

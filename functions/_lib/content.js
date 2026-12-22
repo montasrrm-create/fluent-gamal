@@ -19,7 +19,7 @@ export const lessonIdRegex = (ids = TRACK_IDS) => new RegExp(`^(${ids.join("|")}
 export const lessonIdRe = lessonIdRegex();
 /** id of a track created with create_track: lowercase letters/digits, no dash (lesson ids start with "<track>-p"); "g" is the grammar prefix */
 export const trackIdRe = /^[a-z][a-z0-9]{1,11}$/;
-const NEW_TRACK_HINT = "a lesson needs an existing track: if this is a NEW subject, call create_track first (never reuse a track of a different subject)";
+const NEW_TRACK_HINT = "a lesson needs an existing track: if this is a NEW subject, call create_track first (never reuse a track of a different subject). No create_track tool in your list? Create the track inside this same upload: add new_track:{\"id\":\"xx\",\"name\":\"...\",\"desc\":\"...\"} to the object and use that id";
 export const grammarIdRe = /^g-p-[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // ---------- small checkers (each pushes "path: problem" into errs) ----------
@@ -327,6 +327,9 @@ publishes them right away (a draft only when the owner asks for one), and tells 
 Read the rules in resource fluentvibes://content-rules (or prompt content_management_rules) too: they are the same for every AI.
 1. Call list_tracks (themes) and list_content (what already exists). For a NEW subject also call check_content_similarity and tell the owner about any overlap (a warning, never a reason to merge or skip).
 2. A new independent subject gets its OWN track: call create_track first. Never put a new subject into an existing track unless the owner explicitly asks.
+   NO create_track in your tool list? Your app is showing an old copy of the tools. New tracks still work: put new_track inside the lesson/unit you upload, e.g.
+   {"new_track": {"id": "pv", "name": "Phrasal Verbs", "desc": "وصف قصير بالعامية"}, "id": "pv-p01", ...} (grammar unit: "t": "pv"). The server creates the track and uploads into it
+   in one call. So never tell the owner that a new track is impossible or that they must pick an existing one. (id: 2-12 lowercase letters/digits, no dash.)
 3. Write the object exactly as specified below. Prefer one upsert per lesson/unit.
 4. Call upsert_lesson / upsert_grammar_unit. If it returns errors, fix every listed path and call again with the full object.
 5. New items are PUBLISHED by default. Pass publish:false only when the owner explicitly asked for a draft. The answer says the real status and track (read back from the database): report exactly that, and do not say it is live before ok:true.

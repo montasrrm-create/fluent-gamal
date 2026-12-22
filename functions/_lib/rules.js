@@ -6,7 +6,7 @@ export const RULES = [
   "Always publish newly created content by default.",
   "Only create drafts when the platform owner explicitly requests draft status (publish:false).",
   "Never place new subject matter inside an existing track unless the owner explicitly requests it.",
-  "Every new independent learning subject gets its own dedicated track (create_track first, then the content).",
+  "Every new independent learning subject gets its own dedicated track (create_track first, then the content; if your app does not show create_track, put new_track:{id,name,desc} inside the uploaded lesson/unit). Never tell the owner that only existing tracks can be used.",
   "Always inspect existing tracks and content (list_tracks, list_content, check_content_similarity) before creating new material.",
   "Warn the owner about similar or overlapping topics before proceeding.",
   "Similarity is not permission to merge, replace, or skip the new content.",

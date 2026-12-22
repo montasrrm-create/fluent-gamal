@@ -395,6 +395,28 @@ ok(c.body.items.every(i => !/[٠-٩]|[\u200E\u200F]/.test(i.title)), "catalog ti
 r = await rpc("tools/list");
 ok(r.body.result.tools.some(x => x.name === "normalize_content"), "tools/list has normalize_content");
 
+console.log("new_track inside an upload (apps with an old tool list)");
+const NT = { id: "pv", name: "Phrasal Verbs", desc: "أفعال مركبة" };
+t = await tool("upsert_lesson", { lesson: L2("pv-p01", "أول درس") });
+ok(t.res.isError && t.data.errors.some(e => e.includes("new_track")), "unknown track: the error explains new_track", t.data);
+t = await tool("upsert_lesson", { lesson: { ...L2("pv-p01", "أول درس"), new_track: NT, min: 999 } });
+ok(t.res.isError && !(await tool("get_track", { id: "pv" })).data.ok, "invalid lesson: no empty track is left behind", t.data);
+t = await tool("upsert_lesson", { lesson: { ...L2("pv-p01", "أول درس"), new_track: NT } });
+ok(t.data.ok && t.data.track_created && t.data.track === "pv" && t.data.track_name === NT.name && t.data.status === "published", "track + lesson created in one call, published", t.data);
+ok(!("new_track" in (await tool("get_content", { id: "pv-p01" })).data.data), "new_track is not stored in the lesson");
+c = await content("catalog", {});
+ok(c.body.tracks.some(x => x.id === "pv"), "learners see the new track");
+t = await tool("upsert_lesson", { lesson: { ...L2("pv-p02", "تاني درس"), new_track: NT } });
+ok(t.data.ok && !t.data.track_created, "same new_track sent again: just uploads", t.data);
+t = await tool("upsert_lesson", { lesson: { ...L2("pv-p03", "تالت درس"), new_track: { id: "pv", name: "حاجة تانية" } } });
+ok(t.res.isError, "never takes over an existing track with another name", t.data);
+t = await tool("upsert_lesson", { lesson: { ...L2("hp-p77", "درس غلط"), new_track: { id: "zz", name: "Other" } } });
+ok(t.res.isError && t.data.errors.some(e => e.includes("does not match")), "new_track must match the lesson id", t.data);
+const gu = structuredClone((await tool("get_content", { id: (await tool("list_content", { kind: "grammar" })).data.items[0].id })).data.data);
+t = await tool("upsert_grammar_unit", { unit: { ...gu, id: "g-p-newtrack1", t: "gq", new_track: { id: "gq", name: "Grammar Quest" } } });
+ok(t.data.ok && t.data.track_created && t.data.track === "gq", "works for grammar units too", t.data);
+ok((await tool("get_authoring_guide", {})).text.includes("NO create_track in your tool list"), "guide tells old clients what to do");
+
 console.log("delete");
 t = await tool("delete_content", { id: "hp-p01" });
 ok(t.data.ok, "delete_content");
