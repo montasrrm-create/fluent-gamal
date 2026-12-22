@@ -13,8 +13,9 @@ import type { SpeechWin } from "./speech/win";
 import { createProgress, type Progress } from "./progress/progress";
 import { createAuth } from "./auth/auth";
 import { createSync } from "./sync/sync";
+import { createContent, type Content } from "./content/content";
 
-export interface Services { store: Store; api: Api; log: ErrLog; audio: Audio; speech: Speech; progress: Progress; auth: Auth; sync: Sync }
+export interface Services { store: Store; api: Api; log: ErrLog; audio: Audio; speech: Speech; progress: Progress; auth: Auth; sync: Sync; content: Content }
 
 /** fn on pagehide and when the tab is hidden (a phone may kill a hidden tab without pagehide) → stop */
 function onPageHide(fn: () => void): () => void {
@@ -58,5 +59,6 @@ export function createServices(version: string): Services {
   const sync = createSync({ auth, api, progress, log, timers: { every }, onPageHide });
   const audio = createAudio({ api, log, soundOn: () => progress.get().sound !== false, win: audioWin() });
   const speech = createSpeech({ log, win: speechWin() });
-  return { store, api, log, audio, speech, progress, auth, sync };
+  const content = createContent({ api });
+  return { store, api, log, audio, speech, progress, auth, sync, content };
 }

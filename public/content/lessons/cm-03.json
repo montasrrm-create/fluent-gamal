@@ -1,0 +1,240 @@
+{
+ "id": "cm-03",
+ "track": "cm",
+ "lvl": "A2",
+ "title": "احكي حكاية: كان بيحصل… وفجأة",
+ "minutes": 8,
+ "words": [
+  [
+   "suddenly",
+   "فجأة"
+  ],
+  [
+   "while",
+   "وإحنا / في الوقت اللي"
+  ],
+  [
+   "eventually",
+   "في الآخر (بعد وقت)"
+  ],
+  [
+   "after that",
+   "بعد كده"
+  ],
+  [
+   "realise",
+   "يكتشف / ياخد باله"
+  ],
+  [
+   "embarrassing",
+   "محرج"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "The Worst Interview Ever",
+    "text": "At lunch, Hassan asked Omar, \"How did you get this job, anyway?\" Omar laughed and told him the story.\n\n\"Two months ago, I had my interview here, with Mai. I was really nervous, and I couldn't sleep. [After that|after that], of course, I [woke up|wake up] late.\n\nI was running to the [metro] [while|while] I was eating a sandwich. [Suddenly], I dropped it on my white shirt. There was no time to change.\n\nWhen I arrived, Mai was waiting. While I was explaining my experience, I [realised|realise] that my phone was ringing loudly. It was my mum. It was so [embarrassing]!\n\nBut I said sorry, [turned it off|turn off], smiled and said, 'She's more nervous than me.' Mai laughed too, and I continued talking about my projects. [Eventually], I got the job. Later, Mai told me that moment was the reason she chose me: 'You stayed calm under pressure.'\"\n\nHassan smiled. \"So your mum got you the job.\"",
+    "glossary": [
+     [
+      "after that",
+      "بعد كده"
+     ],
+     [
+      "wake up",
+      "يصحى من النوم"
+     ],
+     [
+      "metro",
+      "المترو"
+     ],
+     [
+      "while",
+      "وإحنا / في الوقت اللي"
+     ],
+     [
+      "suddenly",
+      "فجأة"
+     ],
+     [
+      "realise",
+      "يكتشف / ياخد باله"
+     ],
+     [
+      "embarrassing",
+      "محرج"
+     ],
+     [
+      "turn off",
+      "يقفل (جهاز)"
+     ],
+     [
+      "eventually",
+      "في الآخر (بعد وقت)"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "كنت بعمل… لما حصل…",
+    "html": "<p><b>الخلفية (كان بيحصل)</b> ← <span class=\"en\">was / were + ing</span><br>\n<b>الحدث المفاجئ</b> ← past simple</p>\n<p class=\"en\">I <b>was walking</b> home <b>when</b> my phone <b>rang</b>.</p>\n<p class=\"en\"><b>While</b> I <b>was cooking</b>, the lights <b>went</b> out.</p>\n<p><b>رتّب الأحداث</b>: <span class=\"en\">First… / Then… / After that… / Suddenly… / In the end… / Eventually…</span></p>",
+    "examples": [
+     "I was sleeping when someone knocked on the door.",
+     "While we were talking, the boss walked in.",
+     "Suddenly, everything went dark.",
+     "In the end, everything was fine."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "suddenly",
+      "ar": "فجأة"
+     },
+     {
+      "en": "while",
+      "ar": "وإحنا / في الوقت اللي"
+     },
+     {
+      "en": "eventually",
+      "ar": "في الآخر (بعد وقت)"
+     },
+     {
+      "en": "after that",
+      "ar": "بعد كده"
+     },
+     {
+      "en": "realise",
+      "ar": "يكتشف / ياخد باله"
+     },
+     {
+      "en": "embarrassing",
+      "ar": "محرج"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "I ___ a shower when my phone rang.",
+      "options": [
+       "took",
+       "was taking",
+       "am taking",
+       "take"
+      ],
+      "answer": 1,
+      "why": "خلفية مستمرة ← <b>was taking</b>، والجرس حدث مفاجئ ← <b>rang</b>."
+     },
+     {
+      "q": "While they ___ football, it started to rain.",
+      "options": [
+       "played",
+       "were playing",
+       "was playing",
+       "are playing"
+      ],
+      "answer": 1,
+      "why": "they ← <b>were</b> + ing."
+     },
+     {
+      "q": "Best word: \"We got lost three times. ___, we found the place.\"",
+      "options": [
+       "Suddenly",
+       "Eventually",
+       "While",
+       "When"
+      ],
+      "answer": 1,
+      "why": "<b>eventually</b> = في الآخر بعد مجهود أو وقت."
+     },
+     {
+      "q": "Omar's phone rang in the interview. What saved the moment?",
+      "options": [
+       "He pretended it wasn't his phone",
+       "He said sorry, made a small joke about himself and continued",
+       "He left the room",
+       "He blamed his mum"
+      ],
+      "answer": 1,
+      "why": "اعترف، اضحك على نفسك، كمّل. Mai افتكرت الهدوء، مش الغلطة."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "I was walking home when my phone rang",
+      "ar": "كنت ماشي مروّح لما موبايلي رن"
+     },
+     {
+      "en": "Suddenly everything went dark",
+      "ar": "فجأة الدنيا ضلمت"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "كنت بشرح خبرتي لما موبايلي رن بصوت عالي.",
+      "en": "I was explaining my experience when my phone rang loudly."
+     },
+     {
+      "ar": "كان محرج جدًا، بس ضحكت وكمّلت كلامي.",
+      "en": "It was so embarrassing, but I laughed and continued talking."
+     },
+     {
+      "ar": "في الآخر خدت الشغلانة، عشان فضلت هادي تحت الضغط.",
+      "en": "Eventually, I got the job because I stayed calm under pressure."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "I was walking home when my phone rang."
+     },
+     {
+      "en": "Suddenly, everything went dark."
+     },
+     {
+      "en": "Eventually, everything was fine."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "في الغدا، Hassan سأل <b>Omar</b>: «إنت اتعينت هنا إزاي أصلًا؟» فحكاله عن أسوأ إنترفيو في حياته، وكانت <b>Mai</b> هي اللي بتعمله. هتتعلم تحكي بترتيب بالماضي البسيط والماضي المستمر (<b>was + ing</b>)، وهتشوف إزاي موقف محرج ممكن يبقى نقطة قوة.",
+ "gloss": [
+  [
+   "wake up",
+   "يصحى من النوم"
+  ],
+  [
+   "metro",
+   "المترو"
+  ],
+  [
+   "turn off",
+   "يقفل (جهاز)"
+  ]
+ ]
+}

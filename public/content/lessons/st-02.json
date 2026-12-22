@@ -1,0 +1,239 @@
+{
+ "id": "st-02",
+ "track": "st",
+ "lvl": "B1",
+ "title": "التفاوض: «I'm out» ولا «Deal»؟",
+ "minutes": 8,
+ "words": [
+  [
+   "offer",
+   "عرض / يعرض"
+  ],
+  [
+   "counter-offer",
+   "عرض مضاد"
+  ],
+  [
+   "I'm out",
+   "أنا مش داخل / انسحبت"
+  ],
+  [
+   "risky",
+   "فيه مخاطرة"
+  ],
+  [
+   "accept",
+   "يقبل"
+  ],
+  [
+   "reject / turn down",
+   "يرفض"
+  ],
+  [
+   "take a risk",
+   "يخاطر"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "The Negotiation",
+    "text": "Tamer, the founder of a fitness app, was asking for $300,000 for 5%. The Sharks looked at each other.\n\n\"Your numbers are good, but it's too [risky]. For that reason, [I'm out],\" said the first Shark.\n\nThen Victor, the Shark who gave Omar his deal, said, \"I'll make you an [offer]. $300,000 for 20%.\"\n\nThe founder took a deep breath. \"That's too much. Would you consider 12%?\" This was a [counter-offer|counter-offer].\n\n\"If you give me 15%, I'll do it right now,\" the Shark replied.\n\nThe founder's partner [whispered|whisper], \"If I were you, I'd [accept] it. He has the experience we need.\" But the founder [turned down|reject / turn down] the offer. Six months later, the app was sold for ten million dollars. Sometimes you have to [take a risk].",
+    "glossary": [
+     [
+      "risky",
+      "فيه مخاطرة"
+     ],
+     [
+      "I'm out",
+      "أنا مش داخل / انسحبت"
+     ],
+     [
+      "offer",
+      "عرض / يعرض"
+     ],
+     [
+      "counter-offer",
+      "عرض مضاد"
+     ],
+     [
+      "whisper",
+      "يوشوش / يتكلم بصوت واطي"
+     ],
+     [
+      "accept",
+      "يقبل"
+     ],
+     [
+      "reject / turn down",
+      "يرفض"
+     ],
+     [
+      "take a risk",
+      "يخاطر"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "لو… هـ… (الأول والتاني)",
+    "html": "<p><b>حاجة ممكن تحصل فعلًا</b> ← <span class=\"en\"><b>If + present, will</b></span><br>\n<span class=\"en\">If you give me 20%, I <b>will</b> invest.</span></p>\n<p><b>حاجة خيالية أو بعيدة</b> ← <span class=\"en\"><b>If + past, would</b></span><br>\n<span class=\"en\">If I <b>were</b> you, I <b>would</b> take the deal.</span> = لو أنا مكانك كنت خدت الصفقة.</p>\n<p>النوع الأول (<b>will</b>) غالبًا إنت عارفه. دلوقتي ضيف عليه النوع التاني (<b>would</b>).</p>",
+    "examples": [
+     "If you lower the price, I'll buy ten.",
+     "If I were you, I'd accept the offer.",
+     "If I had a million dollars, I'd start a company."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "offer",
+      "ar": "عرض / يعرض"
+     },
+     {
+      "en": "counter-offer",
+      "ar": "عرض مضاد"
+     },
+     {
+      "en": "I'm out",
+      "ar": "أنا مش داخل / انسحبت"
+     },
+     {
+      "en": "risky",
+      "ar": "فيه مخاطرة"
+     },
+     {
+      "en": "accept",
+      "ar": "يقبل"
+     },
+     {
+      "en": "reject / turn down",
+      "ar": "يرفض"
+     },
+     {
+      "en": "take a risk",
+      "ar": "يخاطر"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "\"لو أنا مكانك، كنت رفضت\" =",
+      "options": [
+       "If I am you, I will refuse.",
+       "If I were you, I would refuse.",
+       "If I was you, I will refuse.",
+       "If I would be you, I refuse."
+      ],
+      "answer": 1,
+      "why": "العبارة الثابتة: <b>If I were you, I would…</b> (بنستخدم were حتى مع I)."
+     },
+     {
+      "q": "Best way to ask for a better deal:",
+      "options": [
+       "Give me 10%. Now!",
+       "Would you consider 10%?",
+       "You must take 10%.",
+       "10% or nothing, stupid."
+      ],
+      "answer": 1,
+      "why": "<b>Would you consider…?</b> طريقة مؤدبة إنك تقترح رقم تاني."
+     },
+     {
+      "q": "If it rains tomorrow, we ___ the meeting online.",
+      "options": [
+       "would have",
+       "will have",
+       "had",
+       "have had"
+      ],
+      "answer": 1,
+      "why": "حاجة ممكن تحصل فعلًا بكرة ← <b>will</b>."
+     },
+     {
+      "q": "\"He made a counter-offer\" means…",
+      "options": [
+       "He accepted the first offer",
+       "He suggested a different deal",
+       "He left the room",
+       "He counted the money"
+      ],
+      "answer": 1,
+      "why": "<b>counter-offer</b> = عرض تاني بترد بيه على العرض الأولاني."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "If I were you I would accept",
+      "ar": "لو أنا مكانك، كنت وافقت"
+     },
+     {
+      "en": "Would you consider ten percent",
+      "ar": "ممكن توافق على عشرة في المية؟"
+     },
+     {
+      "en": "I'm sorry but I'm out",
+      "ar": "آسف، بس أنا مش داخل"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "لو إديتني خمستاشر في المية، هعمل الصفقة دلوقتي.",
+      "en": "If you give me fifteen percent, I'll do the deal right now."
+     },
+     {
+      "ar": "لو أنا مكانك، كنت قبلت العرض ده.",
+      "en": "If I were you, I would accept this offer."
+     },
+     {
+      "ar": "ده فيه مخاطرة كبيرة بالنسبة لي، فأنا مش داخل.",
+      "en": "It's too risky for me, so I'm out."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "Would you consider fifteen percent?"
+     },
+     {
+      "en": "If I were you, I'd take the deal."
+     },
+     {
+      "en": "It's too risky for me. I'm out."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "الدرس اللي فات عمر قال «Deal» على طول. المرة دي <b>تامر</b> مش هيوافق بسهولة. بعد الـ pitch بييجي أحلى جزء: التفاوض. الـ Shark يقول «هديك الفلوس، بس عايز نسبة أكبر»، وصاحب المشروع يرد بعرض تاني، أو الـ Shark يقول <b>I'm out</b> (أنا مش داخل). هتتعلم عبارات التفاوض المؤدبة، وجمل «لو… هـ…» (conditionals).",
+ "gloss": [
+  [
+   "whisper",
+   "يوشوش / يتكلم بصوت واطي"
+  ]
+ ]
+}

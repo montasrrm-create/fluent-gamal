@@ -1,0 +1,236 @@
+{
+ "id": "hp-03",
+ "track": "hp",
+ "lvl": "B1",
+ "title": "سنيب: لو كان… كان (الـ third conditional)",
+ "minutes": 9,
+ "words": [
+  [
+   "regret",
+   "يندم / ندم"
+  ],
+  [
+   "bully",
+   "يتنمّر / المتنمّر"
+  ],
+  [
+   "loyal",
+   "مخلص / وفي"
+  ],
+  [
+   "secretly",
+   "في السر"
+  ],
+  [
+   "forgive",
+   "يسامح"
+  ],
+  [
+   "unfair",
+   "ظالم / مش عادل"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Severus Snape: A Life of 'What If'",
+    "text": "Snape was one of the most hated teachers at Hogwarts. He was cold, [unfair], and he seemed to enjoy making students feel stupid. But his story was much [sadder] than anyone knew.\n\nWhen he was young, Snape was [bullied|bully] by Harry's father. He was also [secretly] in love with Lily, Harry's mother. If he had been kinder, maybe Lily would have chosen him. If he hadn't joined the dark side, maybe she wouldn't have died.\n\nSnape spent the rest of his life full of [regret]. He should have protected Lily, but he couldn't. So he decided to protect her son instead — even though he hated Harry's father.\n\nIn the end, Harry [found out|find out] that Snape had been [loyal] all along. Could Harry [forgive] him? He named his own son after him. That says everything.",
+    "glossary": [
+     [
+      "unfair",
+      "ظالم / مش عادل"
+     ],
+     [
+      "sadder",
+      "أحزن (حزين أكتر)"
+     ],
+     [
+      "bully",
+      "يتنمّر / المتنمّر"
+     ],
+     [
+      "secretly",
+      "في السر"
+     ],
+     [
+      "regret",
+      "يندم / ندم"
+     ],
+     [
+      "find out",
+      "يكتشف / يعرف الحقيقة"
+     ],
+     [
+      "loyal",
+      "مخلص / وفي"
+     ],
+     [
+      "forgive",
+      "يسامح"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "الندم عن حاجة في الماضي",
+    "html": "<p>لما تتكلم عن حاجة <b>ماحصلتش في الماضي</b> وتتخيل لو كانت حصلت:</p>\n<p class=\"en\"><b>If + had + V3, … would have + V3</b></p>\n<p>«لو كنت عرفت إنك جاي، كنت جهزت الغدا» =</p>\n<p class=\"en\"><b>If I had known you were coming, I would have made lunch.</b></p>\n<p>❌ أشهر غلطة: <span class=\"en\">if I would know… I would make</span>. الـ <b>would</b> مابتدخلش جنب <b>if</b> أبدًا.</p>\n<p>وعشان تلوم حد (أو نفسك): <b class=\"en\">should have + V3</b> = «كان المفروض…»<br>\n<span class=\"en\">You should have told me!</span> = كان المفروض تقولّي!</p>",
+    "examples": [
+     "If I had studied, I would have passed.",
+     "If Harry had listened to Hermione, he wouldn't have got into trouble.",
+     "I should have called you.",
+     "You shouldn't have said that."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "regret",
+      "ar": "يندم / ندم"
+     },
+     {
+      "en": "bully",
+      "ar": "يتنمّر / المتنمّر"
+     },
+     {
+      "en": "loyal",
+      "ar": "مخلص / وفي"
+     },
+     {
+      "en": "secretly",
+      "ar": "في السر"
+     },
+     {
+      "en": "forgive",
+      "ar": "يسامح"
+     },
+     {
+      "en": "unfair",
+      "ar": "ظالم / مش عادل"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "\"لو كنت ذاكرت، كنت نجحت\" =",
+      "options": [
+       "If I studied, I would pass.",
+       "If I had studied, I would have passed.",
+       "If I would study, I would passed.",
+       "If I have studied, I will pass."
+      ],
+      "answer": 1,
+      "why": "ماضي ماحصلش ← <b>If + had + V3</b>، والنتيجة <b>would have + V3</b>."
+     },
+     {
+      "q": "Which is correct?",
+      "options": [
+       "If I would know, I would tell you.",
+       "If I had known, I would have told you.",
+       "If I knew, I would have tell you.",
+       "If I had know, I would told you."
+      ],
+      "answer": 1,
+      "why": "ممنوع <b>would</b> بعد <b>if</b>. والتصريف التالت: know → <b>known</b>، tell → <b>told</b>."
+     },
+     {
+      "q": "\"You should have asked me\" means…",
+      "options": [
+       "You must ask me now",
+       "It was a good idea to ask me, but you didn't",
+       "You asked me",
+       "You will ask me"
+      ],
+      "answer": 1,
+      "why": "<b>should have + V3</b> = كان المفروض تعمل كده بس ماعملتش."
+     },
+     {
+      "q": "If Snape ___ kinder, Lily might have chosen him.",
+      "options": [
+       "was",
+       "had been",
+       "would be",
+       "has been"
+      ],
+      "answer": 1,
+      "why": "التصريف التالت من be هو <b>been</b> ← <b>had been</b>."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "If I had known I would have come",
+      "ar": "لو كنت عرفت، كنت جيت"
+     },
+     {
+      "en": "You should have told me",
+      "ar": "كان المفروض تقولّي"
+     },
+     {
+      "en": "I should have listened to you",
+      "ar": "كان المفروض أسمع كلامك"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "لو سنيب كان ألطف، حياته كانت هتبقى مختلفة.",
+      "en": "If Snape had been kinder, his life would have been different."
+     },
+     {
+      "ar": "كان المفروض أسأل عن السبب قبل ما أحكم عليه.",
+      "en": "I should have asked why before I judged him."
+     },
+     {
+      "ar": "هاري سامحه لما عرف الحقيقة.",
+      "en": "Harry decided to forgive him when he found out the truth."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "If I had known, I would have helped you."
+     },
+     {
+      "en": "You should have told me."
+     },
+     {
+      "en": "I shouldn't have said that."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "Neville وHermione شخصيات واضحة. النهارده أصعب شخصية في السلسلة: <b>Snape</b>، مدرس في Hogwarts بارد وظالم، والطلبة كلهم بيكرهوه، وخصوصًا هاري. بس آخر الحكاية كشفت إن حياته كلها كانت «يا ريت لو…». هنتعلم نقرا الدافع الخفي ورا التصرفات، ونتكلم عن الندم بـ «لو كان… كان…» (الـ third conditional)، ودي من أكتر القواعد اللي الناس بتغلط فيها.",
+ "gloss": [
+  [
+   "sadder",
+   "أحزن (حزين أكتر)"
+  ],
+  [
+   "find out",
+   "يكتشف / يعرف الحقيقة"
+  ]
+ ]
+}

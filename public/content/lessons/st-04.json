@@ -1,0 +1,242 @@
+{
+ "id": "st-04",
+ "track": "st",
+ "lvl": "B1",
+ "title": "كلام البيزنس اللي بييجي مع بعض (collocations)",
+ "minutes": 8,
+ "words": [
+  [
+   "make a decision",
+   "ياخد قرار"
+  ],
+  [
+   "make progress",
+   "يتقدّم / يحقق تقدم"
+  ],
+  [
+   "do business",
+   "يتعامل تجاريًا"
+  ],
+  [
+   "take responsibility",
+   "يتحمل المسؤولية"
+  ],
+  [
+   "run a business",
+   "يدير بيزنس"
+  ],
+  [
+   "raise money",
+   "يجمع فلوس / تمويل"
+  ],
+  [
+   "take a break",
+   "ياخد بريك / راحة"
+  ],
+  [
+   "make a mistake",
+   "يغلط"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Lessons From a Failed Startup",
+    "text": "Karim [raised|raise money] two million dollars for his food delivery app. Everyone believed in him. But one year later, the company was closed. The app was spending about $170,000 a month, and it lost money on almost every order.\n\n\"I [made|make a mistake] a lot of mistakes,\" he says. \"I [made|make a decision] decisions too quickly, and I didn't listen to my team. When things went wrong, I didn't [take responsibility] — I blamed the market.\"\n\nAfter that, Karim [took|take a break] a long break. He read, travelled, and talked to other founders. \"I realised you can't [run|run a business] a business alone.\"\n\nToday, he's working on a new idea: phone cases. \"We're [making progress|make progress] slowly, but this time we'll [do business] the right way,\" he says. Is he ready for the Sharks? We'll see.",
+    "glossary": [
+     [
+      "raise money",
+      "يجمع فلوس / تمويل"
+     ],
+     [
+      "make a mistake",
+      "يغلط"
+     ],
+     [
+      "make a decision",
+      "ياخد قرار"
+     ],
+     [
+      "take responsibility",
+      "يتحمل المسؤولية"
+     ],
+     [
+      "take a break",
+      "ياخد بريك / راحة"
+     ],
+     [
+      "run a business",
+      "يدير بيزنس"
+     ],
+     [
+      "make progress",
+      "يتقدّم / يحقق تقدم"
+     ],
+     [
+      "do business",
+      "يتعامل تجاريًا"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "make ولا do ولا take؟",
+    "html": "<p>في الإنجليزي فيه أفعال بتلزق في أسماء معينة، ومافيش قاعدة تحكمها. لازم تحفظهم كقطعة واحدة:</p>\n<p><b class=\"en\">make</b>: a profit, money, a decision, a mistake, progress, a deal, an offer</p>\n<p><b class=\"en\">do</b>: business, research, your best, a job</p>\n<p><b class=\"en\">take</b>: a risk, a break, responsibility, action, advice</p>\n<p><b class=\"en\">raise</b>: money / funds — <b class=\"en\">run</b>: a business / a company</p>",
+    "examples": [
+     "We need to make a decision today.",
+     "They do business with China.",
+     "You have to take risks.",
+     "She runs her own company."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "make a decision",
+      "ar": "ياخد قرار"
+     },
+     {
+      "en": "make progress",
+      "ar": "يتقدّم / يحقق تقدم"
+     },
+     {
+      "en": "do business",
+      "ar": "يتعامل تجاريًا"
+     },
+     {
+      "en": "take responsibility",
+      "ar": "يتحمل المسؤولية"
+     },
+     {
+      "en": "run a business",
+      "ar": "يدير بيزنس"
+     },
+     {
+      "en": "raise money",
+      "ar": "يجمع فلوس / تمويل"
+     },
+     {
+      "en": "take a break",
+      "ar": "ياخد بريك / راحة"
+     },
+     {
+      "en": "make a mistake",
+      "ar": "يغلط"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "She has ___ a lot of progress this year.",
+      "options": [
+       "did",
+       "made",
+       "taken",
+       "got"
+      ],
+      "answer": 1,
+      "why": "بنقول <b>make progress</b>، مش do progress."
+     },
+     {
+      "q": "I'm tired. Let's ___ a break.",
+      "options": [
+       "make",
+       "do",
+       "take",
+       "have done"
+      ],
+      "answer": 2,
+      "why": "<b>take a break</b>."
+     },
+     {
+      "q": "Which is correct?",
+      "options": [
+       "do a mistake",
+       "make a mistake",
+       "take a mistake",
+       "have a mistake"
+      ],
+      "answer": 1,
+      "why": "<b>make a mistake</b>. الخطأ الشائع بين العرب: ❌ do a mistake."
+     },
+     {
+      "q": "A good leader ___ responsibility for the team's failure.",
+      "options": [
+       "makes",
+       "does",
+       "takes",
+       "gives"
+      ],
+      "answer": 2,
+      "why": "<b>take responsibility</b>."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "We need to make a decision",
+      "ar": "محتاجين ناخد قرار"
+     },
+     {
+      "en": "You have to take risks",
+      "ar": "لازم تخاطر"
+     },
+     {
+      "en": "She runs her own business",
+      "ar": "هي بتدير البيزنس بتاعها"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "لازم ناخد قرار النهارده، ماينفعش نستنى أكتر من كده.",
+      "en": "We need to make a decision today. We can't wait any longer."
+     },
+     {
+      "ar": "هو ماتحمّلش المسؤولية، ولام السوق.",
+      "en": "He didn't take responsibility, and he blamed the market."
+     },
+     {
+      "ar": "الشركة كانت بتصرف كل شهر أكتر من اللي بتكسبه.",
+      "en": "The company was spending more than it was making every month."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "We need to make a decision today."
+     },
+     {
+      "en": "Everyone makes mistakes."
+     },
+     {
+      "en": "I'm making progress every day."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "شفنا منى نجحت، بس مش كل الحكايات كده. <b>كريم</b> جمع 2 مليون دولار لتطبيق توصيل أكل، وبعد سنة واحدة الشركة قفلت. هتعرف ليه الفلوس بتخلص بالسرعة دي، وهتتعلم الـ collocations: كلمات بتيجي مع بعض دايمًا، زي make a decision و take a risk. ودي من أكتر الحاجات اللي بتفرّق بين كلام مترجم وكلام طبيعي."
+}

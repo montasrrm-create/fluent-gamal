@@ -1,0 +1,247 @@
+{
+ "id": "hp-01",
+ "track": "hp",
+ "lvl": "B1",
+ "title": "نيفيل: الولد اللي عمره ما استسلم",
+ "minutes": 8,
+ "words": [
+  [
+   "give up",
+   "يستسلم / يبطّل"
+  ],
+  [
+   "stand up for",
+   "يدافع عن (حد أو حاجة)"
+  ],
+  [
+   "stand up to",
+   "يقف قصاد حد ويواجهه"
+  ],
+  [
+   "find out",
+   "يكتشف / يعرف معلومة جديدة"
+  ],
+  [
+   "look up to",
+   "يعتبره قدوة"
+  ],
+  [
+   "turn out",
+   "يطلع في الآخر / يتضح إن"
+  ],
+  [
+   "clumsy",
+   "أخرق / إيده تقيلة"
+  ],
+  [
+   "brave",
+   "شجاع"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Neville Longbottom: The Boy Who Never Gave Up",
+    "text": "When Neville first arrived at Hogwarts, nobody expected much from him. He was [clumsy], he forgot everything, and he was scared of almost everyone — especially Professor Snape. Some days, he just wanted to [give up].\n\nBut Neville had something special. He always [stood up for|stand up for] what was right. In his first year, he even [stood up to|stand up to] his own friends when he thought they were breaking the rules.\n\nAs the years passed, Neville [found out|find out] that being [brave] doesn't mean you're never afraid. He [looked up to|look up to] his parents, who had fought against dark [wizards|wizard], and he wanted to make them proud.\n\nIn the end, the shy, [forgetful] boy [turned out|turn out] to be one of the bravest heroes of the whole story.",
+    "glossary": [
+     [
+      "clumsy",
+      "أخرق / إيده تقيلة"
+     ],
+     [
+      "give up",
+      "يستسلم / يبطّل"
+     ],
+     [
+      "stand up for",
+      "يدافع عن (حد أو حاجة)"
+     ],
+     [
+      "stand up to",
+      "يقف قصاد حد ويواجهه"
+     ],
+     [
+      "find out",
+      "يكتشف / يعرف معلومة جديدة"
+     ],
+     [
+      "brave",
+      "شجاع"
+     ],
+     [
+      "look up to",
+      "يعتبره قدوة"
+     ],
+     [
+      "wizard",
+      "ساحر"
+     ],
+     [
+      "forgetful",
+      "كتير النسيان"
+     ],
+     [
+      "turn out",
+      "يطلع في الآخر / يتضح إن"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "give up",
+      "ar": "يستسلم / يبطّل"
+     },
+     {
+      "en": "stand up for",
+      "ar": "يدافع عن (حد أو حاجة)"
+     },
+     {
+      "en": "stand up to",
+      "ar": "يقف قصاد حد ويواجهه"
+     },
+     {
+      "en": "find out",
+      "ar": "يكتشف / يعرف معلومة جديدة"
+     },
+     {
+      "en": "look up to",
+      "ar": "يعتبره قدوة"
+     },
+     {
+      "en": "turn out",
+      "ar": "يطلع في الآخر / يتضح إن"
+     },
+     {
+      "en": "clumsy",
+      "ar": "أخرق / إيده تقيلة"
+     },
+     {
+      "en": "brave",
+      "ar": "شجاع"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "My boss shouted at everyone, but Sara ___ him. She told him he was wrong.",
+      "options": [
+       "stood up for",
+       "stood up to",
+       "looked up to",
+       "gave up"
+      ],
+      "answer": 1,
+      "why": "<b>stand up to</b> = تواجه حد أقوى منك. أما <b>stand up for</b> فمعناها تدافع عن حد تاني أو عن فكرة."
+     },
+     {
+      "q": "\"I look up to my brother\" means…",
+      "options": [
+       "I'm taller than my brother",
+       "I respect my brother and want to be like him",
+       "I'm looking at my brother",
+       "I help my brother"
+      ],
+      "answer": 1,
+      "why": "<b>look up to</b> = تعتبره قدوة. عكسها <b>look down on</b> = تبص له من فوق وتحتقره."
+     },
+     {
+      "q": "The party ___ to be really boring.",
+      "options": [
+       "found out",
+       "gave up",
+       "turned out",
+       "stood up"
+      ],
+      "answer": 2,
+      "why": "<b>turn out to be</b> = يطلع في الآخر. مثال: The new guy turned out to be funny."
+     },
+     {
+      "q": "How did you ___ about the surprise party?",
+      "options": [
+       "find out",
+       "turn out",
+       "give up",
+       "look up"
+      ],
+      "answer": 0,
+      "why": "<b>find out about</b> = تعرف بخبر أو بحاجة كانت مستخبية."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "I will never give up",
+      "ar": "عمري ما هستسلم"
+     },
+     {
+      "en": "She found out the truth",
+      "ar": "هي عرفت الحقيقة"
+     },
+     {
+      "en": "He turned out to be a hero",
+      "ar": "طلع في الآخر بطل"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "نيفيل كان خايف، بس عمره ما استسلم.",
+      "en": "Neville was scared, but he never gave up."
+     },
+     {
+      "ar": "طلع في الآخر من أشجع الأبطال في القصة.",
+      "en": "In the end, he turned out to be one of the bravest heroes."
+     },
+     {
+      "ar": "أنا معتبر أهلي قدوة عشان عمرهم ما استسلموا.",
+      "en": "I look up to my parents because they never gave up."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "Don't give up."
+     },
+     {
+      "en": "I look up to my parents."
+     },
+     {
+      "en": "He turned out to be really brave."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "<b>هاري بوتر</b> سلسلة روايات وأفلام عن ولد يتيم يكتشف إنه ساحر، ويروح يدرس في <b>Hogwarts</b>: مدرسة داخلية للسحرة جوه قلعة ضخمة. <b>Neville</b> واحد من زمايله: خجول، وإيده تقيلة، وبيترعب من مدرس قاسي اسمه <b>Snape</b>. كله كان بيقول عليه «مش هيطلع منه حاجة»… بس استنى تشوف آخرته. في حكايته 6 phrasal verbs (فعل + حرف صغير بيغيّر معناه). اسمعها الأول من غير ما تقرا.",
+ "gloss": [
+  [
+   "wizard",
+   "ساحر"
+  ],
+  [
+   "forgetful",
+   "كتير النسيان"
+  ]
+ ]
+}

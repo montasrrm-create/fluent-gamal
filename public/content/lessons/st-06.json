@@ -1,0 +1,259 @@
+{
+ "id": "st-06",
+ "track": "st",
+ "lvl": "B2",
+ "title": "ليه قالوا «I'm out»؟ الـ red flags",
+ "minutes": 10,
+ "words": [
+  [
+   "overvalued",
+   "متقيّم بأكتر من حقه"
+  ],
+  [
+   "saturated market",
+   "سوق مليان منافسين"
+  ],
+  [
+   "customer acquisition cost",
+   "تكلفة جذب العميل الواحد"
+  ],
+  [
+   "patent",
+   "براءة اختراع"
+  ],
+  [
+   "competitive advantage",
+   "ميزة تنافسية"
+  ],
+  [
+   "red flag",
+   "علامة خطر"
+  ],
+  [
+   "cash flow",
+   "حركة الفلوس الداخلة والخارجة"
+  ],
+  [
+   "break even",
+   "توصل لنقطة لا مكسب ولا خسارة"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Five Sharks, Five 'I'm Out's",
+    "text": "Karim was back — this time with a phone-case company. He asked for $200,000 for 5%. That meant a $4 million valuation.\n\nNadia said the company was [overvalued]. \"You sold only $150,000 last year,\" she said. \"I can't value you at four million.\"\n\nVictor asked if Karim had a [patent]. He didn't. \"Then anyone can copy you tomorrow,\" he said. \"I'm out.\"\n\nThe third Shark told him that phone cases were a [saturated market]. \"There are a million brands. What's your [competitive advantage]?\" Karim said his cases were \"really nice\". That was a [red flag|red flag].\n\nThe fourth Shark asked how much it cost to get one customer. Karim said it was $40 — but each case sold for $25. \"Your [customer acquisition cost] is higher than your price!\" she said. \"You'll never [break even].\"\n\nThe last Shark was kind. He said Karim was a great [salesman] but had a [cash flow] problem. \"[Come back|come back] when you know your numbers,\" he said. \"I'm out — for now.\"",
+    "glossary": [
+     [
+      "overvalued",
+      "متقيّم بأكتر من حقه"
+     ],
+     [
+      "patent",
+      "براءة اختراع"
+     ],
+     [
+      "saturated market",
+      "سوق مليان منافسين"
+     ],
+     [
+      "competitive advantage",
+      "ميزة تنافسية"
+     ],
+     [
+      "red flag",
+      "علامة خطر"
+     ],
+     [
+      "customer acquisition cost",
+      "تكلفة جذب العميل الواحد"
+     ],
+     [
+      "break even",
+      "توصل لنقطة لا مكسب ولا خسارة"
+     ],
+     [
+      "salesman",
+      "بيّاع شاطر"
+     ],
+     [
+      "cash flow",
+      "حركة الفلوس الداخلة والخارجة"
+     ],
+     [
+      "come back",
+      "يرجع تاني"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "احكي اللي اتقال (reported speech)",
+    "html": "<p>\"The company <b>is</b> overvalued.\" ← She said the company <b>was</b> overvalued.</p>\n<p>\"Do you <b>have</b> a patent?\" ← He asked <b>if</b> Karim <b>had</b> a patent.</p>\n<p>\"You<b>'ll</b> never break even.\" ← She said he <b>would</b> never break even.</p>\n<p><b class=\"en\">told</b> + شخص: He <b>told him</b> that… · <b class=\"en\">said</b> من غير شخص.</p>",
+    "examples": [
+     "She said the company was overvalued.",
+     "He asked if Karim had a patent.",
+     "She told him he would never break even."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "overvalued",
+      "ar": "متقيّم بأكتر من حقه"
+     },
+     {
+      "en": "saturated market",
+      "ar": "سوق مليان منافسين"
+     },
+     {
+      "en": "customer acquisition cost",
+      "ar": "تكلفة جذب العميل الواحد"
+     },
+     {
+      "en": "patent",
+      "ar": "براءة اختراع"
+     },
+     {
+      "en": "competitive advantage",
+      "ar": "ميزة تنافسية"
+     },
+     {
+      "en": "red flag",
+      "ar": "علامة خطر"
+     },
+     {
+      "en": "cash flow",
+      "ar": "حركة الفلوس الداخلة والخارجة"
+     },
+     {
+      "en": "break even",
+      "ar": "توصل لنقطة لا مكسب ولا خسارة"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "$200,000 for 5% means the valuation is…",
+      "options": [
+       "$1 million",
+       "$2 million",
+       "$4 million",
+       "$10 million"
+      ],
+      "answer": 2,
+      "why": "200,000 ÷ 5% = <b>4,000,000</b>. القسمة دي هي سر الـ valuation."
+     },
+     {
+      "q": "\"Do you have a patent?\" → He asked…",
+      "options": [
+       "if Karim has a patent",
+       "if Karim had a patent",
+       "does Karim have a patent",
+       "that Karim had a patent?"
+      ],
+      "answer": 1,
+      "why": "السؤال المنقول: <b class='en'>asked if</b> + الزمن يرجع خطوة."
+     },
+     {
+      "q": "Why was the customer acquisition cost a disaster?",
+      "options": [
+       "It was $0",
+       "It was higher than the price",
+       "It was a patent",
+       "The market was empty"
+      ],
+      "answer": 1,
+      "why": "بيصرف 40 عشان يبيع حاجة بـ 25. كل بيعة = خسارة."
+     },
+     {
+      "q": "You're a Shark. Would you invest in Karim if he fixed ONE thing first?",
+      "options": [
+       "Lower the valuation",
+       "Get a patent",
+       "Lower the acquisition cost",
+       "No — I'd never invest"
+      ],
+      "answer": null,
+      "why": "معظم الـ Sharks كانوا شايفين إن تكلفة جذب العميل هي المشكلة الأكبر. قول رأيك: <span class='en'>I'd invest if he…</span>"
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "She said the company was overvalued",
+      "ar": "قالت إن الشركة متقيّمة بأكتر من حقها"
+     },
+     {
+      "en": "He asked if he had a patent",
+      "ar": "سأله إذا كان عنده براءة اختراع"
+     },
+     {
+      "en": "Come back when you know your numbers",
+      "ar": "ارجع لما تكون فاهم أرقامك كويس"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "قالت إن الشركة متقيّمة بأكتر من حقها.",
+      "en": "She said that the company was overvalued."
+     },
+     {
+      "ar": "سأله إذا كان عنده براءة اختراع، وهو ماكانش عنده.",
+      "en": "He asked if he had a patent, and he didn't."
+     },
+     {
+      "ar": "قالتله إنه عمره ما هيوصل لنقطة التعادل بالأسعار دي.",
+      "en": "She told him that he would never break even at these prices."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "She said the company was overvalued."
+     },
+     {
+      "en": "He asked if Karim had a patent."
+     },
+     {
+      "en": "Your customer acquisition cost is higher than your price."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "فاكر <b>كريم</b> من درس الـ collocations؟ بعد ما شركة التوصيل قفلت، رجع بفكرة جرابات موبايل ووقف قدام 5 Sharks. وكل واحد قال «I'm out» لسبب مختلف. يا ترى اتعلم من غلطته الأولانية؟ هتعرف الـ red flags اللي بتخلي المستثمر يرفض، وتحكي اللي اتقال بالـ reported speech.",
+ "gloss": [
+  [
+   "salesman",
+   "بيّاع شاطر"
+  ],
+  [
+   "come back",
+   "يرجع تاني"
+  ]
+ ]
+}

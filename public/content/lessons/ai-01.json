@@ -1,0 +1,235 @@
+{
+ "id": "ai-01",
+ "track": "ai",
+ "lvl": "B1",
+ "title": "كلام الـ AI اللي بتسمعه كل يوم",
+ "minutes": 8,
+ "words": [
+  [
+   "prompt",
+   "الأمر / السؤال اللي بتكتبه للـ AI"
+  ],
+  [
+   "model",
+   "النموذج"
+  ],
+  [
+   "train",
+   "يدرّب"
+  ],
+  [
+   "dataset",
+   "مجموعة البيانات"
+  ],
+  [
+   "accurate",
+   "دقيق"
+  ],
+  [
+   "hallucinate",
+   "يألّف معلومة غلط (الـ AI)"
+  ],
+  [
+   "replace",
+   "يحل محل / يستبدل"
+  ],
+  [
+   "tool",
+   "أداة"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "How Does an AI Chatbot Work?",
+    "text": "\"How does it know everything?\" Sami asked. Nour, a software developer, smiled. \"It doesn't know everything. Let me explain.\"\n\nWhen you type a [prompt] into an AI chatbot, it feels like magic. But what's really happening?\n\nAn AI [model] is a huge program that has been [trained|train] on a massive [dataset] — billions of pages of text from books and websites. During training, it learns patterns: which words usually come after other words, and how ideas connect.\n\nThat's why AI can write emails, code, and even poems. But it isn't perfect. Sometimes the answer isn't [accurate], and sometimes the model [hallucinates|hallucinate] — it confidently [invents|invent] facts that aren't true.\n\nSo, will AI [replace] humans? Most experts think AI is a [tool]: people who learn to use it well will replace people who don't.\n\n\"So use it,\" Nour said, \"but always check it.\"",
+    "glossary": [
+     [
+      "prompt",
+      "الأمر / السؤال اللي بتكتبه للـ AI"
+     ],
+     [
+      "model",
+      "النموذج"
+     ],
+     [
+      "train",
+      "يدرّب"
+     ],
+     [
+      "dataset",
+      "مجموعة البيانات"
+     ],
+     [
+      "accurate",
+      "دقيق"
+     ],
+     [
+      "hallucinate",
+      "يألّف معلومة غلط (الـ AI)"
+     ],
+     [
+      "invent",
+      "يألّف / يخترع"
+     ],
+     [
+      "replace",
+      "يحل محل / يستبدل"
+     ],
+     [
+      "tool",
+      "أداة"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "prompt",
+      "ar": "الأمر / السؤال اللي بتكتبه للـ AI"
+     },
+     {
+      "en": "model",
+      "ar": "النموذج"
+     },
+     {
+      "en": "train",
+      "ar": "يدرّب"
+     },
+     {
+      "en": "dataset",
+      "ar": "مجموعة البيانات"
+     },
+     {
+      "en": "accurate",
+      "ar": "دقيق"
+     },
+     {
+      "en": "hallucinate",
+      "ar": "يألّف معلومة غلط (الـ AI)"
+     },
+     {
+      "en": "replace",
+      "ar": "يحل محل / يستبدل"
+     },
+     {
+      "en": "tool",
+      "ar": "أداة"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "\"The AI hallucinated\" means…",
+      "options": [
+       "It saw a ghost",
+       "It gave false information confidently",
+       "It stopped working",
+       "It became smarter"
+      ],
+      "answer": 1,
+      "why": "<b>hallucinate</b> في الـ AI = يطلّع معلومة غلط وكأنها حقيقة."
+     },
+     {
+      "q": "The model ___ on a huge dataset.",
+      "options": [
+       "trained",
+       "was trained",
+       "has train",
+       "is train"
+      ],
+      "answer": 1,
+      "why": "passive ← <b>was trained</b>، لأن الموديل هو اللي اتدرّب، مش هو اللي درّب."
+     },
+     {
+      "q": "A \"dataset\" is…",
+      "options": [
+       "a date",
+       "a collection of data",
+       "a type of computer",
+       "a password"
+      ],
+      "answer": 1,
+      "why": "<b>dataset</b> = مجموعة بيانات."
+     },
+     {
+      "q": "People who use AI well will ___ people who don't.",
+      "options": [
+       "replace",
+       "place",
+       "repeat",
+       "return"
+      ],
+      "answer": 0,
+      "why": "<b>replace</b> = ياخد مكان."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "The model was trained on a huge dataset",
+      "ar": "الموديل اتدرّب على كمية بيانات ضخمة"
+     },
+     {
+      "en": "AI is a powerful tool",
+      "ar": "الذكاء الاصطناعي أداة قوية"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "الموديل اتدرّب على ملايين الكتب والمواقع.",
+      "en": "The model was trained on millions of books and websites."
+     },
+     {
+      "ar": "ساعات الـ AI بيألّف معلومات مش حقيقية وبيقولها بثقة.",
+      "en": "Sometimes AI hallucinates and confidently invents facts that aren't true."
+     },
+     {
+      "ar": "الناس اللي بتستخدم الـ AI كويس هتاخد مكان اللي مابيستخدموهوش.",
+      "en": "People who use AI well will replace people who don't."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "Write a clear and specific prompt."
+     },
+     {
+      "en": "The model was trained on a huge dataset."
+     },
+     {
+      "en": "Sometimes AI models hallucinate."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "<b>سامي</b> لسه بيبدأ يتعلم برمجة، وسأل صاحبته <b>نور</b> المبرمجة: «ChatGPT ده بيعرف كل حاجة إزاي؟». ردها هو القصة دي. هتفهم الـ AI بيشتغل إزاي من جوه، وإمتى تصدّقه وإمتى تراجعه، والكلمات اللي بتقابلها في أي فيديو أو مقال عن الذكاء الاصطناعي. سامي ونور هيكملوا معاك في الدروس الجاية.",
+ "gloss": [
+  [
+   "invent",
+   "يألّف / يخترع"
+  ]
+ ]
+}

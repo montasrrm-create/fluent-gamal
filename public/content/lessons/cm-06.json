@@ -1,0 +1,252 @@
+{
+ "id": "cm-06",
+ "track": "cm",
+ "lvl": "B2",
+ "title": "اختلف بأدب: نقاش بمستوى عالي",
+ "minutes": 9,
+ "words": [
+  [
+   "I see your point, but…",
+   "فاهم وجهة نظرك، بس…"
+  ],
+  [
+   "with all due respect",
+   "مع كامل احترامي"
+  ],
+  [
+   "that's a fair point",
+   "دي نقطة منطقية"
+  ],
+  [
+   "I'd argue that…",
+   "أنا شايف إن… (رأي قوي بأدب)"
+  ],
+  [
+   "play devil's advocate",
+   "تدافع عن الرأي التاني عشان النقاش"
+  ],
+  [
+   "agree to disagree",
+   "نتفق إننا مختلفين"
+  ],
+  [
+   "it depends on",
+   "يعتمد على"
+  ],
+  [
+   "to be fair",
+   "للأمانة / عشان نكون منصفين"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "The Podcast Debate",
+    "text": "On Mai's new company podcast, two guests were discussing a hot question: \"Will AI take our jobs?\"\n\nRana, an AI researcher, said, \"Absolutely. In ten years, half of today's jobs will be gone.\"\n\nOmar smiled. \"[I see your point, but…|I see your point, but…] history doesn't agree. [I'd argue that|I'd argue that…] new technology always creates new kinds of work.\"\n\n\"[With all due respect], this time is different,\" Rana replied. \"AI doesn't just do physical work. It writes, it designs, it codes.\"\n\n\"[That's a fair point],\" Omar admitted. \"[To be fair], some jobs will disappear. But [it depends on] how fast people learn new skills.\"\n\nMai, the host, jumped in. \"Let me [play devil's advocate]. What if people can't learn fast enough?\"\n\nOmar thought for a moment. \"Then governments and companies must help. That's the real challenge.\"\n\nAt the end, Mai asked what they had learned. Rana said she still believed many jobs were in danger. Omar said he was more optimistic. \"So we [agree to disagree]?\" Mai asked. They both laughed. \"Yes — but respectfully.\"",
+    "glossary": [
+     [
+      "I see your point, but…",
+      "فاهم وجهة نظرك، بس…"
+     ],
+     [
+      "I'd argue that…",
+      "أنا شايف إن… (رأي قوي بأدب)"
+     ],
+     [
+      "with all due respect",
+      "مع كامل احترامي"
+     ],
+     [
+      "that's a fair point",
+      "دي نقطة منطقية"
+     ],
+     [
+      "to be fair",
+      "للأمانة / عشان نكون منصفين"
+     ],
+     [
+      "it depends on",
+      "يعتمد على"
+     ],
+     [
+      "play devil's advocate",
+      "تدافع عن الرأي التاني عشان النقاش"
+     ],
+     [
+      "agree to disagree",
+      "نتفق إننا مختلفين"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "احكي النقاش بالـ reported speech",
+    "html": "<p>\"AI <b>will</b> take our jobs.\" ← Rana said AI <b>would</b> take our jobs.</p>\n<p>\"I <b>see</b> your point.\" ← He said he <b>saw</b> her point.</p>\n<p>\"What <b>have</b> you learned?\" ← The host asked what they <b>had</b> learned.</p>\n<p><b class=\"en\">admitted</b> (اعترف) · <b class=\"en\">replied</b> (رد) · <b class=\"en\">argued</b> (جادل)، بدايل لـ said.</p>",
+    "examples": [
+     "She said half of today's jobs would be gone.",
+     "He admitted that some jobs would disappear.",
+     "The host asked what they had learned."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "I see your point, but…",
+      "ar": "فاهم وجهة نظرك، بس…"
+     },
+     {
+      "en": "with all due respect",
+      "ar": "مع كامل احترامي"
+     },
+     {
+      "en": "that's a fair point",
+      "ar": "دي نقطة منطقية"
+     },
+     {
+      "en": "I'd argue that…",
+      "ar": "أنا شايف إن… (رأي قوي بأدب)"
+     },
+     {
+      "en": "play devil's advocate",
+      "ar": "تدافع عن الرأي التاني عشان النقاش"
+     },
+     {
+      "en": "agree to disagree",
+      "ar": "نتفق إننا مختلفين"
+     },
+     {
+      "en": "it depends on",
+      "ar": "يعتمد على"
+     },
+     {
+      "en": "to be fair",
+      "ar": "للأمانة / عشان نكون منصفين"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "Which is the most polite way to disagree?",
+      "options": [
+       "You're wrong.",
+       "No!",
+       "I see your point, but I don't agree.",
+       "That's stupid."
+      ],
+      "answer": 2,
+      "why": "ابدأ بإنك فاهم، وبعدين قول رأيك."
+     },
+     {
+      "q": "\"AI will take our jobs.\" → She said AI ___ take our jobs.",
+      "options": [
+       "will",
+       "would",
+       "is",
+       "had"
+      ],
+      "answer": 1,
+      "why": "will ← <b class='en'>would</b> في الكلام المنقول."
+     },
+     {
+      "q": "'To play devil's advocate' means…",
+      "options": [
+       "to be evil",
+       "to argue the other side for discussion",
+       "to agree completely",
+       "to stop talking"
+      ],
+      "answer": 1,
+      "why": "بتدافع عن رأي حتى لو مش مقتنع بيه عشان النقاش يتعمّق."
+     },
+     {
+      "q": "Before giving his opinion, what did Omar do with Rana's argument?",
+      "options": [
+       "He ignored it",
+       "He said it was stupid",
+       "He admitted it was a fair point",
+       "He changed the topic"
+      ],
+      "answer": 2,
+      "why": "اعترف بالجزء الصح الأول (<span class='en'>That's a fair point</span>)، فكلامه بعدها بقى مصدّق أكتر."
+     },
+     {
+      "q": "Will AI take most jobs? YOUR opinion:",
+      "options": [
+       "Yes, most jobs",
+       "Some jobs, but new ones will appear",
+       "No, it's just hype",
+       "It depends on how fast people learn"
+      ],
+      "answer": null,
+      "why": "قول رأيك بأدب: <span class='en'>I'd argue that… / To be fair, …</span>"
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "I see your point but I don't agree",
+      "ar": "فاهم وجهة نظرك، بس مش موافق"
+     },
+     {
+      "en": "With all due respect that's not true",
+      "ar": "مع كامل احترامي، ده مش صح"
+     },
+     {
+      "en": "Let's agree to disagree",
+      "ar": "خلّينا نتفق إننا مختلفين"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "للأمانة، بعض الشغلانات هتختفي، بس هيظهر شغل جديد.",
+      "en": "To be fair, some jobs will disappear, but new ones will appear."
+     },
+     {
+      "ar": "مع كامل احترامي، أنا شايف إن المرة دي مختلفة.",
+      "en": "With all due respect, I'd argue that this time is different."
+     },
+     {
+      "ar": "هي قالت إنها لسه مقتنعة إن شغلانات كتير في خطر.",
+      "en": "She said she still believed many jobs were in danger."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "I see your point, but I'd argue that new technology creates new jobs."
+     },
+     {
+      "en": "With all due respect, this time is different."
+     },
+     {
+      "en": "To be fair, it depends on how fast people learn."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "آخر فصل: <b>Mai</b> عملت بودكاست للشركة، وضيوف الحلقة <b>Omar</b> و<b>Rana</b>، باحثة في الـ AI. السؤال: هل الـ AI هياخد شغلنا؟ في درس الاجتماع اتعلمنا «فاهمك، بس…»؛ هنا هنطلع مستوى: تعبيرات نقاش B2، وإزاي تسمع الرأي التاني بجد قبل ما ترد، وتحكي النقاش بعدين بالـ reported speech."
+}

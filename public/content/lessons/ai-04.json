@@ -1,0 +1,226 @@
+{
+ "id": "ai-04",
+ "track": "ai",
+ "lvl": "B1",
+ "title": "مستقبل الـ AI: إديني رأيك وتوقّعك",
+ "minutes": 8,
+ "words": [
+  [
+   "in my opinion",
+   "في رأيي"
+  ],
+  [
+   "I'm convinced (that)",
+   "أنا مقتنع إن"
+  ],
+  [
+   "it depends on",
+   "ده بيعتمد على"
+  ],
+  [
+   "likely / unlikely",
+   "غالبًا هيحصل / مستبعد"
+  ],
+  [
+   "predict",
+   "يتوقع"
+  ],
+  [
+   "threat",
+   "تهديد / خطر"
+  ],
+  [
+   "opportunity",
+   "فرصة"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Two Views on the Future",
+    "text": "At a talk at Sami's new company, two experts were asked the same question: \"What will AI look like in ten years?\"\n\nThe first one said: \"[In my opinion|in my opinion], AI will be everywhere — in our phones, cars and homes. I'm [convinced|I'm convinced (that)] that it will create more jobs than it destroys. For young people, it's a huge [opportunity].\"\n\nThe second expert was more careful. \"Nobody can [predict] the future. AI might make life easier, but it could also be a serious [threat] — to privacy, to jobs, even to democracy. It's [likely|likely / unlikely] that many simple jobs will disappear.\"\n\nBoth agreed on one thing: \"[It depends on|it depends on] us. AI is going to be as good or as bad as the people who use it.\"\n\nAfter the talk, Sami opened a notebook and started a list: \"Things AI can do for me. Things only I can do.\"",
+    "glossary": [
+     [
+      "in my opinion",
+      "في رأيي"
+     ],
+     [
+      "I'm convinced (that)",
+      "أنا مقتنع إن"
+     ],
+     [
+      "opportunity",
+      "فرصة"
+     ],
+     [
+      "predict",
+      "يتوقع"
+     ],
+     [
+      "threat",
+      "تهديد / خطر"
+     ],
+     [
+      "likely / unlikely",
+      "غالبًا هيحصل / مستبعد"
+     ],
+     [
+      "it depends on",
+      "ده بيعتمد على"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "المستقبل بدرجات",
+    "html": "<p><b class=\"en\">will</b> = توقّع أو رأي — <span class=\"en\">AI <b>will</b> change everything.</span></p>\n<p><b class=\"en\">going to</b> = خطة أو دليل قدامك — <span class=\"en\">I'm <b>going to</b> learn Python. / Look at the clouds — it's <b>going to</b> rain.</span></p>\n<p><b class=\"en\">might</b> = احتمال — <span class=\"en\">AI <b>might</b> replace some jobs.</span></p>\n<p><b>تقول رأيك</b>: <span class=\"en\">In my opinion… / I'm convinced that… / It depends on… / I'm not sure, but…</span></p>",
+    "examples": [
+     "In my opinion, AI will create more jobs than it destroys.",
+     "I'm going to start a YouTube channel.",
+     "It might take ten years.",
+     "It depends on how we use it."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "in my opinion",
+      "ar": "في رأيي"
+     },
+     {
+      "en": "I'm convinced (that)",
+      "ar": "أنا مقتنع إن"
+     },
+     {
+      "en": "it depends on",
+      "ar": "ده بيعتمد على"
+     },
+     {
+      "en": "likely / unlikely",
+      "ar": "غالبًا هيحصل / مستبعد"
+     },
+     {
+      "en": "predict",
+      "ar": "يتوقع"
+     },
+     {
+      "en": "threat",
+      "ar": "تهديد / خطر"
+     },
+     {
+      "en": "opportunity",
+      "ar": "فرصة"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "I've already decided. I ___ study computer science.",
+      "options": [
+       "will",
+       "am going to",
+       "might",
+       "would"
+      ],
+      "answer": 1,
+      "why": "قرار وخطة جاهزة ← <b>going to</b>."
+     },
+     {
+      "q": "I'm not sure, but it ___ rain later.",
+      "options": [
+       "will definitely",
+       "might",
+       "is going",
+       "must"
+      ],
+      "answer": 1,
+      "why": "مش متأكد ← <b>might</b>."
+     },
+     {
+      "q": "Which is correct?",
+      "options": [
+       "It depends of you.",
+       "It depend on you.",
+       "It depends on you.",
+       "It's depend on you."
+      ],
+      "answer": 2,
+      "why": "<b>depend on</b>، مش depend of. ومع it لازم s: <b>depends</b>."
+     },
+     {
+      "q": "\"It's unlikely\" means…",
+      "options": [
+       "It will probably happen",
+       "It probably won't happen",
+       "It's impossible",
+       "I don't like it"
+      ],
+      "answer": 1,
+      "why": "<b>unlikely</b> = غالبًا مش هيحصل."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "In my opinion AI will create new jobs",
+      "ar": "في رأيي، الذكاء الاصطناعي هيعمل وظايف جديدة"
+     },
+     {
+      "en": "It depends on how we use it",
+      "ar": "ده بيعتمد على إحنا هنستخدمه إزاي"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "في رأيي، الـ AI هيعمل وظايف أكتر من اللي هياخدها.",
+      "en": "In my opinion, AI will create more jobs than it destroys."
+     },
+     {
+      "ar": "أنا قررت خلاص، هتعلم أستخدم أدوات الـ AI السنة دي.",
+      "en": "I've already decided. I'm going to learn AI tools this year."
+     },
+     {
+      "ar": "مش متأكد، بس ممكن يغيّر شغلي. ده بيعتمد علينا.",
+      "en": "I'm not sure, but it might change my job. It depends on us."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "In my opinion, AI will create more jobs."
+     },
+     {
+      "en": "It depends on how we use it."
+     },
+     {
+      "en": "I'm going to learn how to use AI tools."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "<b>سامي</b> خد الشغل! بس في أول أسبوع سمع زمايله بيتناقشوا: «الـ AI هياخد شغلنا؟». الشركة عزمت خبيرين يردّوا، وكل واحد شايفها بشكل مختلف. هتتعلم تتوقّع وتقول رأيك بثقة، والفرق بين will و going to و might، وإزاي تحوّل القلق من الـ AI لخطة."
+}

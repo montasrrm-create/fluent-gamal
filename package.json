@@ -15,7 +15,8 @@
     "predev": "node tools/gen-registry.mjs",
     "prebuild": "node tools/gen-registry.mjs",
     "pretest": "node tools/gen-registry.mjs",
-    "precheck": "node tools/gen-registry.mjs"
+    "precheck": "node tools/gen-registry.mjs",
+    "content:convert": "node tools/gen-registry.mjs && node tools/convert-lessons.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

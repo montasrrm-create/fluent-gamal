@@ -1,0 +1,239 @@
+{
+ "id": "cm-02",
+ "track": "cm",
+ "lvl": "B1",
+ "title": "قول رأيك، واتفق واختلف بأدب",
+ "minutes": 8,
+ "words": [
+  [
+   "I agree (with you)",
+   "أنا متفق معاك"
+  ],
+  [
+   "I see your point, but…",
+   "فاهم قصدك، بس…"
+  ],
+  [
+   "I'm not so sure about that",
+   "مش متأكد من ده (= مش موافق بأدب)"
+  ],
+  [
+   "exactly",
+   "بالظبط"
+  ],
+  [
+   "on the other hand",
+   "من ناحية تانية"
+  ],
+  [
+   "fair enough",
+   "ماشي / عندك حق"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "The Team Meeting",
+    "text": "It was Omar's first team meeting at Mai's [startup].\n\n\"I think we should launch the app next week,\" said Mai.\n\n\"[Exactly|exactly]! We're ready,\" said Hassan. \"[I agree|I agree (with you)] with Mai.\"\n\nOmar wasn't convinced, but he was new. He took a breath. \"[I see your point, but|I see your point, but…] there are still some bugs. If users see them on day one, they won't [come back].\"\n\n\"That's true,\" Mai replied. \"[On the other hand|on the other hand], if we wait too long, our [competitor] might launch first.\"\n\n\"[I'm not so sure about that|I'm not so sure about that],\" said Omar. \"Their app still looks far from ready.\"\n\nAfter a long discussion, Mai said, \"OK, how about two weeks? We fix the bugs, and we launch before them.\" Omar smiled. \"[Fair enough].\"",
+    "glossary": [
+     [
+      "startup",
+      "شركة ناشئة"
+     ],
+     [
+      "exactly",
+      "بالظبط"
+     ],
+     [
+      "I agree (with you)",
+      "أنا متفق معاك"
+     ],
+     [
+      "I see your point, but…",
+      "فاهم قصدك، بس…"
+     ],
+     [
+      "come back",
+      "يرجع تاني"
+     ],
+     [
+      "on the other hand",
+      "من ناحية تانية"
+     ],
+     [
+      "competitor",
+      "المنافس"
+     ],
+     [
+      "I'm not so sure about that",
+      "مش متأكد من ده (= مش موافق بأدب)"
+     ],
+     [
+      "fair enough",
+      "ماشي / عندك حق"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "ماتقولش: I am agree",
+    "html": "<p>agree فعل مش صفة:</p>\n<p class=\"en\">✅ I agree. ❌ I am agree.</p>\n<p class=\"en\">✅ I don't agree / I disagree. ❌ I am not agree.</p>\n<p><b>اختلف بأدب</b> (أصحاب اللغة نادرًا مايقولوا «You're wrong» في وش حد):</p>\n<p class=\"en\">I see your point, but… / I'm not so sure about that. / That's true, but on the other hand…</p>",
+    "examples": [
+     "I totally agree with you.",
+     "I see your point, but I think it's too early.",
+     "Fair enough. Let's try it your way."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "I agree (with you)",
+      "ar": "أنا متفق معاك"
+     },
+     {
+      "en": "I see your point, but…",
+      "ar": "فاهم قصدك، بس…"
+     },
+     {
+      "en": "I'm not so sure about that",
+      "ar": "مش متأكد من ده (= مش موافق بأدب)"
+     },
+     {
+      "en": "exactly",
+      "ar": "بالظبط"
+     },
+     {
+      "en": "on the other hand",
+      "ar": "من ناحية تانية"
+     },
+     {
+      "en": "fair enough",
+      "ar": "ماشي / عندك حق"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "Which is correct?",
+      "options": [
+       "I am agree with you.",
+       "I agree with you.",
+       "I agreeing with you.",
+       "I am agreed you."
+      ],
+      "answer": 1,
+      "why": "<b>I agree</b> من غير am."
+     },
+     {
+      "q": "Best way to disagree with your manager:",
+      "options": [
+       "You're wrong.",
+       "No way!",
+       "I see your point, but I have a different idea.",
+       "That's stupid."
+      ],
+      "answer": 2,
+      "why": "<b>I see your point, but…</b>"
+     },
+     {
+      "q": "\"Fair enough\" means…",
+      "options": [
+       "That's not fair",
+       "OK, that's reasonable",
+       "Enough talking",
+       "I'm angry"
+      ],
+      "answer": 1,
+      "why": "<b>fair enough</b> = ماشي، كلامك معقول."
+     },
+     {
+      "q": "Why did the meeting end well?",
+      "options": [
+       "Omar stayed silent",
+       "Mai gave an order",
+       "Both listened and found a compromise",
+       "Hassan agreed with everyone"
+      ],
+      "answer": 2,
+      "why": "كل واحد اعترف بنقطة التاني، ووصلوا لحل وسط: أسبوعين."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "I see your point but I disagree",
+      "ar": "فاهم قصدك، بس أنا مش موافق"
+     },
+     {
+      "en": "I totally agree with you",
+      "ar": "أنا موافقك تمامًا"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "فاهم قصدك، بس لسه فيه bugs في الـ app.",
+      "en": "I see your point, but there are still some bugs in the app."
+     },
+     {
+      "ar": "ماشي، عندك حق. إيه رأيك نستنى أسبوعين كمان؟",
+      "en": "Fair enough. How about waiting two more weeks?"
+     },
+     {
+      "ar": "من ناحية تانية، لو استنينا كتير، المنافس ممكن ينزل قبلنا.",
+      "en": "On the other hand, if we wait too long, our competitor might launch first."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "I totally agree with you."
+     },
+     {
+      "en": "I see your point, but I'm not so sure."
+     },
+     {
+      "en": "On the other hand, it's a big risk."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "فاكر الكارت اللي <b>Mai</b> إدّته لـ <b>Omar</b>؟ هو دلوقتي بيشتغل في الـ startup بتاعتها. في أول اجتماع، Mai عايزة تنزّل الـ app الأسبوع الجاي، وOmar شايف إن ده بدري. هتتعلم تقول رأيك وتتفق وتختلف بأدب، وإزاي النقاش يوصل لحل وسط بدل خناقة.",
+ "gloss": [
+  [
+   "startup",
+   "شركة ناشئة"
+  ],
+  [
+   "come back",
+   "يرجع تاني"
+  ],
+  [
+   "competitor",
+   "المنافس"
+  ]
+ ]
+}

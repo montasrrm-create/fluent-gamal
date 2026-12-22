@@ -47,7 +47,7 @@ test("lesson: every step and the end screen fit the screen", async ({ page }) =>
   await page.addInitScript(NO_AUDIO);
   const errors: string[] = [];
   page.on("pageerror", e => errors.push(e.message));
-  await page.goto("/src/pages/lesson/index.html");
+  await page.goto("/src/pages/lesson/index.html?id=demo");
   await page.waitForSelector("[data-src='features/lesson/LessonRunner.tsx'] [data-src]");
   for (let i = 0; i < 60; i++) {
     await page.waitForTimeout(150);

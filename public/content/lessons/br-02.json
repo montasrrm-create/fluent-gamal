@@ -1,0 +1,295 @@
+{
+ "id": "br-02",
+ "track": "br",
+ "lvl": "A2",
+ "title": "كلام الشارع (slang) اللي هتسمعه في كل حتة",
+ "minutes": 8,
+ "words": [
+  [
+   "lit",
+   "جامد / نار (حلو جدًا)"
+  ],
+  [
+   "flex",
+   "يتباهى / يستعرض"
+  ],
+  [
+   "beef",
+   "خناقة / مشكلة بين اتنين"
+  ],
+  [
+   "diss",
+   "يهين / تراك هجوم"
+  ],
+  [
+   "low-key",
+   "بشكل خفي / بصراحة شوية"
+  ],
+  [
+   "no cap",
+   "من غير كدب / بجد"
+  ],
+  [
+   "vibe",
+   "الجو / الإحساس"
+  ],
+  [
+   "salty",
+   "زعلان / متضايق (من غيرة)"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "The Diss Track",
+    "text": "Everyone online was talking about it. After losing to Ziko at the Basement, Blaze had [beef] with him, and last night he finally dropped a [diss] track.\n\n\"[No cap], it's the hardest track of the year,\" one fan commented. \"The beat is [lit], and every line is a [punchline].\"\n\nIn the music video, Blaze was standing next to a new car, wearing three gold watches — just [flexing|flex]. \"Ziko's like a [password] from the year before,\" he rapped. \"You used to know it, but you don't anymore.\"\n\nOne fan wrote under the video: \"Three gold watches, and he still can't [keep time|keep time] on the beat.\"\n\nNour sent Ziko a message: \"Are you gonna reply? Everyone's waiting!\"\n\nZiko didn't reply for two days. Then he posted a ten-second video: him at a small table, writing in his notebook. Only one sentence: \"Passwords change. See you on stage.\" No [insults|insult]. No car.\n\nFans said Blaze was [salty]. \"He [low-key] knows he lost,\" one person wrote. Others loved Ziko's calm [vibe]. \"He doesn't need to [shout]. He's gonna answer with his bars.\"\n\nLater, Ziko told Nour, \"Online beef is a trap. If I get angry, he wins. If I stay calm, people start asking why he's so angry.\"",
+    "glossary": [
+     [
+      "beef",
+      "خناقة / مشكلة بين اتنين"
+     ],
+     [
+      "diss",
+      "يهين / تراك هجوم"
+     ],
+     [
+      "no cap",
+      "من غير كدب / بجد"
+     ],
+     [
+      "lit",
+      "جامد / نار (حلو جدًا)"
+     ],
+     [
+      "punchline",
+      "السطر اللي فيه الضربة"
+     ],
+     [
+      "flex",
+      "يتباهى / يستعرض"
+     ],
+     [
+      "password",
+      "الباسورد / كلمة السر"
+     ],
+     [
+      "keep time",
+      "يمشي مظبوط مع الإيقاع (والساعة بتظبط الوقت)"
+     ],
+     [
+      "insult",
+      "إهانة / شتيمة"
+     ],
+     [
+      "salty",
+      "زعلان / متضايق (من غيرة)"
+     ],
+     [
+      "low-key",
+      "بشكل خفي / بصراحة شوية"
+     ],
+     [
+      "vibe",
+      "الجو / الإحساس"
+     ],
+     [
+      "shout",
+      "يزعق"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "اختصارات بتتقال ومابتتكتبش (في الرسمي)",
+    "html": "<p class=\"en\"><b>gonna</b> = going to — <b>wanna</b> = want to — <b>gotta</b> = have got to</p>\n<p class=\"en\"><b>ain't</b> = am not / isn't / haven't — <b>y'all</b> = you all</p>\n<p>⚠️ ينفع تقولهم في الكلام العادي ومع صحابك، بس <b>ماتكتبهمش في إيميل شغل</b>.</p>",
+    "examples": [
+     "I'm gonna win this battle.",
+     "You wanna try?",
+     "I gotta go.",
+     "That ain't real."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "lit",
+      "ar": "جامد / نار (حلو جدًا)"
+     },
+     {
+      "en": "flex",
+      "ar": "يتباهى / يستعرض"
+     },
+     {
+      "en": "beef",
+      "ar": "خناقة / مشكلة بين اتنين"
+     },
+     {
+      "en": "diss",
+      "ar": "يهين / تراك هجوم"
+     },
+     {
+      "en": "low-key",
+      "ar": "بشكل خفي / بصراحة شوية"
+     },
+     {
+      "en": "no cap",
+      "ar": "من غير كدب / بجد"
+     },
+     {
+      "en": "vibe",
+      "ar": "الجو / الإحساس"
+     },
+     {
+      "en": "salty",
+      "ar": "زعلان / متضايق (من غيرة)"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "Formal version of \"I'm gonna call you\":",
+      "options": [
+       "I'm going to call you.",
+       "I'm go to call you.",
+       "I gonna call you.",
+       "I'm going call you."
+      ],
+      "answer": 0,
+      "why": "<b>gonna</b> = <b>going to</b>."
+     },
+     {
+      "q": "\"Those two have beef\" means…",
+      "options": [
+       "They like meat",
+       "They have a problem with each other",
+       "They're business partners",
+       "They're brothers"
+      ],
+      "answer": 1,
+      "why": "<b>beef</b> في الـ slang = خناقة أو عداوة."
+     },
+     {
+      "q": "Where is it OK to write \"wanna\"?",
+      "options": [
+       "In a job application",
+       "In a text to your friend",
+       "In a school report",
+       "In an email to your boss"
+      ],
+      "answer": 1,
+      "why": "الـ slang للكلام والرسايل مع صحابك بس."
+     },
+     {
+      "q": "\"The vibe here is amazing\" means…",
+      "options": [
+       "The food is amazing",
+       "The feeling/atmosphere is amazing",
+       "The music is too loud",
+       "The price is good"
+      ],
+      "answer": 1,
+      "why": "<b>vibe</b> = الجو العام والإحساس اللي المكان بيديهولك."
+     },
+     {
+      "q": "Why did Ziko post a calm video instead of a diss track?",
+      "options": [
+       "He was scared of Blaze",
+       "He didn't see the diss",
+       "An angry reply would make the beef bigger",
+       "His phone was broken"
+      ],
+      "answer": 2,
+      "why": "الرد العصبي بيدّي الخصم اللي هو عايزه. الهدوء خلّى الناس تبص على Blaze بدل Ziko."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "I'm gonna win this",
+      "ar": "أنا هكسب دي"
+     },
+     {
+      "en": "No cap this beat is lit",
+      "ar": "من غير كدب، الإيقاع ده نار"
+     },
+     {
+      "en": "He's salty because he lost",
+      "ar": "هو متضايق عشان خسر"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "هو بيتباهى بعربيته الجديدة عشان متضايق إنه خسر.",
+      "en": "He's flexing his new car because he's salty that he lost."
+     },
+     {
+      "ar": "من غير كدب، رد Ziko الهادي كان أقوى من الـ diss track كله.",
+      "en": "No cap, Ziko's calm reply was stronger than the whole diss track."
+     },
+     {
+      "ar": "الخناقة أونلاين فخ: لو اتعصبت، هو اللي بيكسب.",
+      "en": "Online beef is a trap: if you get angry, he wins."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "No cap, this beat is lit."
+     },
+     {
+      "en": "I'm gonna win this battle."
+     },
+     {
+      "en": "He's just salty because he lost."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "بعد الباتل اللي فات، <b>Blaze</b> ماقدرش ينسى الخسارة، فنزّل <b>diss track</b> (أغنية كلها هجوم) على <b>Ziko</b>، والنت ولّع. هتاخد من الحكاية الـ slang اللي بتسمعه في الأغاني والميمز، ومع كل كلمة البديل المحترم، وهتشوف إزاي Ziko رد من غير ما يقع في الفخ.",
+ "gloss": [
+  [
+   "password",
+   "الباسورد / كلمة السر"
+  ],
+  [
+   "keep time",
+   "يمشي مظبوط مع الإيقاع (والساعة بتظبط الوقت)"
+  ],
+  [
+   "insult",
+   "إهانة / شتيمة"
+  ],
+  [
+   "punchline",
+   "السطر اللي فيه الضربة"
+  ],
+  [
+   "shout",
+   "يزعق"
+  ]
+ ]
+}

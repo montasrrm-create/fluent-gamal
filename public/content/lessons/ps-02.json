@@ -1,0 +1,237 @@
+{
+ "id": "ps-02",
+ "track": "ps",
+ "lvl": "B1",
+ "title": "العلاقات: اتعرّفنا، اتخانقنا، رجعنا",
+ "minutes": 8,
+ "words": [
+  [
+   "get along (with)",
+   "يتفاهم / علاقته كويسة بحد"
+  ],
+  [
+   "fall out (with)",
+   "يتخانق ويبعد عن حد"
+  ],
+  [
+   "break up",
+   "ينفصلوا (علاقة)"
+  ],
+  [
+   "get back together",
+   "يرجعوا لبعض"
+  ],
+  [
+   "make up",
+   "يتصالحوا"
+  ],
+  [
+   "open up (to)",
+   "يفتح قلبه / يحكي اللي جواه"
+  ],
+  [
+   "drift apart",
+   "يبعدوا عن بعض بالتدريج"
+  ],
+  [
+   "mindset",
+   "طريقة التفكير"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Different Mindsets",
+    "text": "Sara and Ali met at university. At first, they [got along|get along (with)] perfectly. They laughed at the same jokes and talked for hours.\n\nBut after graduation, things changed. Ali wanted to travel and take risks, while Sara wanted stability. They had different [mindsets|mindset]. They argued more and more, and eventually they [broke up|break up].\n\nFor months they didn't talk. Ali felt they had [drifted apart|drift apart] for good. Then one night, Sara sent him a long message. She [opened up|open up (to)] about how she really felt. She didn't write \"You never cared.\" She wrote, \"I felt alone when we stopped talking, and I miss our long conversations.\"\n\nThey met, talked honestly, and [made up|make up]. Two months later, they [got back together|get back together] — this time with a better understanding of each other.",
+    "glossary": [
+     [
+      "get along (with)",
+      "يتفاهم / علاقته كويسة بحد"
+     ],
+     [
+      "mindset",
+      "طريقة التفكير"
+     ],
+     [
+      "break up",
+      "ينفصلوا (علاقة)"
+     ],
+     [
+      "drift apart",
+      "يبعدوا عن بعض بالتدريج"
+     ],
+     [
+      "open up (to)",
+      "يفتح قلبه / يحكي اللي جواه"
+     ],
+     [
+      "make up",
+      "يتصالحوا"
+     ],
+     [
+      "get back together",
+      "يرجعوا لبعض"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "ماتترجمش حرفي من العربي",
+    "html": "<p>جملة مترجمة حرفي من العربي:</p><p class=\"en\">❌ we broke up for difference in the background in our minds, but we come back today</p>\n<p>بشكل طبيعي:</p><p class=\"en\">✅ We broke up <b>because of</b> differences in our <b>mindsets</b>, but we <b>got back together</b> today.</p>\n<p>أو: <span class=\"en\">We broke up because we <b>had different mindsets</b>, but today we <b>got back together</b>. I don't know how or why, but <b>that's what happened</b>.</span></p>",
+    "examples": [
+     "We broke up because we had different mindsets.",
+     "We got back together today.",
+     "I don't know how or why, but that's what happened."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "get along (with)",
+      "ar": "يتفاهم / علاقته كويسة بحد"
+     },
+     {
+      "en": "fall out (with)",
+      "ar": "يتخانق ويبعد عن حد"
+     },
+     {
+      "en": "break up",
+      "ar": "ينفصلوا (علاقة)"
+     },
+     {
+      "en": "get back together",
+      "ar": "يرجعوا لبعض"
+     },
+     {
+      "en": "make up",
+      "ar": "يتصالحوا"
+     },
+     {
+      "en": "open up (to)",
+      "ar": "يفتح قلبه / يحكي اللي جواه"
+     },
+     {
+      "en": "drift apart",
+      "ar": "يبعدوا عن بعض بالتدريج"
+     },
+     {
+      "en": "mindset",
+      "ar": "طريقة التفكير"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "\"رجعنا لبعض\" =",
+      "options": [
+       "We met again.",
+       "We returned together.",
+       "We got back together.",
+       "We went home."
+      ],
+      "answer": 2,
+      "why": "<b>get back together</b> هو التعبير الطبيعي للعلاقات."
+     },
+     {
+      "q": "\"They fell out\" means…",
+      "options": [
+       "They fell on the ground",
+       "They had an argument and stopped being friends",
+       "They went outside",
+       "They fell in love"
+      ],
+      "answer": 1,
+      "why": "<b>fall out with</b> = تتخانق مع حد ومابقتوش زي الأول."
+     },
+     {
+      "q": "Which is correct?",
+      "options": [
+       "We broke up for differences.",
+       "We broke up because of differences.",
+       "We broke up of differences.",
+       "We broke because differences."
+      ],
+      "answer": 1,
+      "why": "<b>because of</b> + اسم / <b>because</b> + جملة كاملة."
+     },
+     {
+      "q": "Opposite of \"get along with\":",
+      "options": [
+       "make up with",
+       "fall out with",
+       "open up to",
+       "get back together with"
+      ],
+      "answer": 1,
+      "why": "<b>fall out with</b>."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "We broke up because of our different mindsets",
+      "ar": "انفصلنا بسبب اختلاف طريقة تفكيرنا"
+     },
+     {
+      "en": "We got back together today",
+      "ar": "رجعنا لبعض النهارده"
+     },
+     {
+      "en": "I don't know how but that's what happened",
+      "ar": "مش عارف إزاي، بس ده اللي حصل"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "اتخانقنا امبارح، بس اتصالحنا الصبح.",
+      "en": "We argued yesterday, but we made up this morning."
+     },
+     {
+      "ar": "بدل ما تقوله إنت أناني، قوله أنا حسيت إني لوحدي.",
+      "en": "Instead of saying 'you're selfish', say 'I felt alone'."
+     },
+     {
+      "ar": "بعدنا عن بعض عشان ماحدش فينا فتح قلبه.",
+      "en": "We drifted apart because neither of us opened up."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "We broke up because we had different mindsets."
+     },
+     {
+      "en": "We made up and got back together."
+     },
+     {
+      "en": "It's hard for me to open up."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "الدرس اللي فات حللنا شخصيات الناس؛ النهارده العلاقات اللي بينهم. <b>سارة</b> و<b>علي</b> اتعرّفوا في الجامعة، وبعدين اتخانقوا وبعدوا، ورجعوا تاني. هتتعلم تحكي عن أي علاقة أو صحوبية بالإنجليزي بشكل طبيعي، وإزاي رسالة واحدة صح ممكن تصلّح علاقة."
+}

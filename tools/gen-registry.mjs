@@ -3,6 +3,7 @@
 //   src/exercises/kinds.gen.ts     server-safe: name, icon, schema, items()       (lessons validation, MCP, scripts)
 //   src/exercises/views.gen.ts     client: View components, loaded only when used  (lesson, practice, review)
 //   src/exercises/fixtures.gen.ts  sample data per type                              (tests, gallery, Playwright)
+//   src/exercises/legacy.gen.ts    old-lesson converters, for types that have legacy.ts (content conversion)
 // Adding a type = adding its folder (npm run new:exercise <type>); never edit these generated files.
 // Runs before dev, build, test and check (package.json "pre*" scripts). Exit 1 = a folder is missing a required file.
 import { readdirSync, existsSync, writeFileSync, readFileSync } from "node:fs";
@@ -39,5 +40,11 @@ write("views.gen.ts", head + `import type { ComponentType } from "preact";\n\n` 
 write("fixtures.gen.ts", head +
   types.map(t => `import { fixture as ${id(t)} } from "./${t}/fixture";`).join("\n") +
   `\n\nexport const FIXTURES: Record<string, unknown> = {\n${types.map(t => `  ${JSON.stringify(t)}: ${id(t)},`).join("\n")}\n};\n`);
+
+const withLegacy = types.filter(t => existsSync(new URL(`${t}/legacy.ts`, DIR)));
+write("legacy.gen.ts", head +
+  withLegacy.map(t => `import { fromLegacy as ${id(t)} } from "./${t}/legacy";`).join("\n") +
+  `\n\n/** type → (old lesson object → this step's data, or undefined when the lesson has no such part) */\n` +
+  `export const FROM_LEGACY: Record<string, (L: Record<string, unknown>) => unknown> = {\n${withLegacy.map(t => `  ${JSON.stringify(t)}: ${id(t)},`).join("\n")}\n};\n`);
 
 console.log(`${types.length} step types: ${types.join(", ")}`);

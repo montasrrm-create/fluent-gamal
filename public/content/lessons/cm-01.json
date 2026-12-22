@@ -1,0 +1,240 @@
+{
+ "id": "cm-01",
+ "track": "cm",
+ "lvl": "A2",
+ "title": "إزاي تكسب وقت وإنت بتفكر (fillers)",
+ "minutes": 7,
+ "words": [
+  [
+   "well…",
+   "طيب… / بص…"
+  ],
+  [
+   "let me think",
+   "خليني أفكر"
+  ],
+  [
+   "to be honest",
+   "بصراحة"
+  ],
+  [
+   "I mean",
+   "أقصد"
+  ],
+  [
+   "actually",
+   "في الحقيقة"
+  ],
+  [
+   "kind of like",
+   "حاجة زي"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "A Real Conversation",
+    "text": "At his first tech [meetup], Omar was standing alone with a cup of coffee. A woman with a sticker on her laptop that said \"Ship it!\" smiled at him.\n\n\"Hi, I'm Mai. So, what do you do?\"\n\"[Well…|well…], I'm Omar. I'm a developer. [I mean|I mean], I build websites and apps, mostly for small businesses. What about you?\"\n\"I run a small [startup]. We make a study app. Do you enjoy your work?\"\n\"[To be honest|to be honest], it depends on the day. Some days it's amazing, some days it's… how can I say this… [kind of like|kind of like] fighting with a computer for ten hours.\"\n\"Ha! I know that feeling. What's the hardest part?\"\n\"[Hmm], [let me think]. [Actually|actually], it's not the code. It's understanding what the client really wants. How do you deal with that in your startup?\"\n\nThey talked for twenty minutes. Before she left, Mai gave him her card. \"We're hiring,\" she said.\n\nNotice: Omar isn't perfect, but he never stops. He uses small phrases to think, he adds a detail to every answer, and he always asks a question back. That's why the conversation keeps flowing.",
+    "glossary": [
+     [
+      "meetup",
+      "تجمّع لناس شغالة في نفس المجال"
+     ],
+     [
+      "well…",
+      "طيب… / بص…"
+     ],
+     [
+      "I mean",
+      "أقصد"
+     ],
+     [
+      "startup",
+      "شركة ناشئة"
+     ],
+     [
+      "to be honest",
+      "بصراحة"
+     ],
+     [
+      "kind of like",
+      "حاجة زي"
+     ],
+     [
+      "hmm",
+      "امم (وإنت بتفكر)"
+     ],
+     [
+      "let me think",
+      "خليني أفكر"
+     ],
+     [
+      "actually",
+      "في الحقيقة"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "عبارات تكسب بيها ثواني",
+    "html": "<p><b>تفكر</b>: <span class=\"en\">Well… / Let me think… / Hmm, that's a good question.</span></p>\n<p><b>تدوّر على كلمة</b>: <span class=\"en\">How can I say this… / What's the word… / It's like a…</span></p>\n<p><b>توضّح</b>: <span class=\"en\">I mean… / What I'm trying to say is…</span></p>\n<p><b>صراحة</b>: <span class=\"en\">To be honest… / Actually…</span></p>\n<p>💡 لو مش فاكر الكلمة، <b>اوصفها</b>: <span class=\"en\">\"It's the thing you use to open a bottle\"</span> بدل ما تسكت.</p>",
+    "examples": [
+     "Well, let me think.",
+     "To be honest, I'm not sure.",
+     "How can I say this… it's like a small car.",
+     "What I'm trying to say is that I need more time."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "well…",
+      "ar": "طيب… / بص…"
+     },
+     {
+      "en": "let me think",
+      "ar": "خليني أفكر"
+     },
+     {
+      "en": "to be honest",
+      "ar": "بصراحة"
+     },
+     {
+      "en": "I mean",
+      "ar": "أقصد"
+     },
+     {
+      "en": "actually",
+      "ar": "في الحقيقة"
+     },
+     {
+      "en": "kind of like",
+      "ar": "حاجة زي"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "You forgot the English word for \"فتّاحة\". Best strategy:",
+      "options": [
+       "Stop talking",
+       "Say it in Arabic",
+       "Describe it: \"the thing you use to open a bottle\"",
+       "Change the topic"
+      ],
+      "answer": 2,
+      "why": "وصف الحاجة أحسن بكتير من السكوت."
+     },
+     {
+      "q": "Someone asks a hard question. You say:",
+      "options": [
+       "…… (silence)",
+       "That's a good question. Let me think…",
+       "No.",
+       "I don't speak English."
+      ],
+      "answer": 1,
+      "why": "عبارة زي دي بتكسبك ثانيتين تفكر فيهم."
+     },
+     {
+      "q": "\"To be honest\" is used to…",
+      "options": [
+       "lie",
+       "say what you really think",
+       "finish a conversation",
+       "say hello"
+      ],
+      "answer": 1,
+      "why": "<b>to be honest</b> = بصراحة."
+     },
+     {
+      "q": "Mai asks: \"Do you enjoy your work?\" Which answer keeps the chat going?",
+      "options": [
+       "Yes.",
+       "No.",
+       "Yes, mostly. I love building apps. What about you?",
+       "Maybe."
+      ],
+      "answer": 2,
+      "why": "جاوب، زوّد تفصيلة، رجّع سؤال: كده الكلام مايقفش."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "To be honest I'm not sure",
+      "ar": "بصراحة، أنا مش متأكد"
+     },
+     {
+      "en": "Hmm let me think",
+      "ar": "امم، خليني أفكر"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "بصراحة، شغلي حلو، بس ساعات بيبقى صعب. وإنت بتشتغل إيه؟",
+      "en": "To be honest, my job is nice, but sometimes it's hard. What do you do?"
+     },
+     {
+      "ar": "أقصد إن أصعب حاجة مش الكود، إنما فهم العميل.",
+      "en": "I mean, the hardest part isn't the code, it's understanding the client."
+     },
+     {
+      "ar": "خليني أفكر… هو حاجة زي لعبة بس للمذاكرة.",
+      "en": "Let me think… it's kind of like a game, but for studying."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "Well, let me think."
+     },
+     {
+      "en": "To be honest, I'm not really sure."
+     },
+     {
+      "en": "How can I say this… it's kind of like a game."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "أول فصل في الحكاية: <b>Omar</b>، مبرمج مصري، رايح أول <b>tech meetup</b> (تجمّع لناس شغالة في التكنولوجيا)، والكل بيتكلم إنجليزي. أكبر خوفه إنه يسكت وهو بيدوّر على كلمة. هتتعلم عبارات تكسب بيها ثواني (<b>fillers</b>)، وإزاي تخلي الدردشة ماتموتش.",
+ "gloss": [
+  [
+   "meetup",
+   "تجمّع لناس شغالة في نفس المجال"
+  ],
+  [
+   "startup",
+   "شركة ناشئة"
+  ],
+  [
+   "hmm",
+   "امم (وإنت بتفكر)"
+  ]
+ ]
+}

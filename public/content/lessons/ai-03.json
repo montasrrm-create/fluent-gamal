@@ -1,0 +1,248 @@
+{
+ "id": "ai-03",
+ "track": "ai",
+ "lvl": "B1",
+ "title": "اشرح مشروعك: إزاي اتعمل",
+ "minutes": 8,
+ "words": [
+  [
+   "build",
+   "يبني"
+  ],
+  [
+   "feature",
+   "ميزة / خاصية"
+  ],
+  [
+   "bug",
+   "خطأ في الكود"
+  ],
+  [
+   "fix",
+   "يصلّح"
+  ],
+  [
+   "user",
+   "المستخدم"
+  ],
+  [
+   "handle",
+   "يتعامل مع / يدير"
+  ],
+  [
+   "improve",
+   "يحسّن"
+  ],
+  [
+   "challenge",
+   "تحدّي"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Interview: 'Tell Me About Your Project'",
+    "text": "The interviewer looked at Sami's CV. \"So, tell me about a project you're proud of.\"\n\nSami took a breath. \"Sure. It's a web app that helps small shops manage their orders. I [built|build] it with Next.js and Firebase. The main [feature] is a [dashboard] where the owner can see all orders in real time.\"\n\n\"Interesting. What was the biggest [challenge]?\"\n\n\"At first, the app was slow, because it loaded all the data at once. Many [users|user] complained. So I changed it to load data page by page. That [fixed|fix] the problem and [improved|improve] the speed by about 60%.\"\n\n\"Any [bugs|bug] you remember?\"\n\n\"Plenty! But now the app [handles|handle] around two thousand orders a day without problems.\"\n\nThe interviewer smiled and wrote something down. Two days later, Sami got the job.",
+    "glossary": [
+     [
+      "build",
+      "يبني"
+     ],
+     [
+      "feature",
+      "ميزة / خاصية"
+     ],
+     [
+      "dashboard",
+      "لوحة التحكم"
+     ],
+     [
+      "challenge",
+      "تحدّي"
+     ],
+     [
+      "user",
+      "المستخدم"
+     ],
+     [
+      "fix",
+      "يصلّح"
+     ],
+     [
+      "improve",
+      "يحسّن"
+     ],
+     [
+      "bug",
+      "خطأ في الكود"
+     ],
+     [
+      "handle",
+      "يتعامل مع / يدير"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "إزاي تشرح مشروع في إنترفيو",
+    "html": "<p><b>1. هو إيه</b>: <span class=\"en\">It's a … that helps users …</span></p>\n<p><b>2. اتعمل إزاي</b>: <span class=\"en\">It <b>was built with</b> … / I <b>used</b> … for …</span></p>\n<p><b>3. التحدي</b>: <span class=\"en\">The biggest challenge was … , so I …</span></p>\n<p><b>4. النتيجة</b>: <span class=\"en\">As a result, … / Now it handles …</span></p>",
+    "examples": [
+     "It's a web app that helps users learn English.",
+     "It was built with JavaScript.",
+     "The biggest challenge was speech recognition.",
+     "As a result, users can practice speaking."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "build",
+      "ar": "يبني"
+     },
+     {
+      "en": "feature",
+      "ar": "ميزة / خاصية"
+     },
+     {
+      "en": "bug",
+      "ar": "خطأ في الكود"
+     },
+     {
+      "en": "fix",
+      "ar": "يصلّح"
+     },
+     {
+      "en": "user",
+      "ar": "المستخدم"
+     },
+     {
+      "en": "handle",
+      "ar": "يتعامل مع / يدير"
+     },
+     {
+      "en": "improve",
+      "ar": "يحسّن"
+     },
+     {
+      "en": "challenge",
+      "ar": "تحدّي"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "Best way to start describing your project:",
+      "options": [
+       "My project very good.",
+       "It's an app that helps users …",
+       "I made project for users.",
+       "Project is app."
+      ],
+      "answer": 1,
+      "why": "ابدأ بـ <b>It's a … that helps …</b>"
+     },
+     {
+      "q": "The app ___ with Python.",
+      "options": [
+       "built",
+       "was built",
+       "is build",
+       "has built"
+      ],
+      "answer": 1,
+      "why": "passive ← <b>was built with</b>."
+     },
+     {
+      "q": "\"The server handles 1,000 requests\" means…",
+      "options": [
+       "It refuses them",
+       "It deals with them",
+       "It loses them",
+       "It holds them in hand"
+      ],
+      "answer": 1,
+      "why": "<b>handle</b> = يتعامل مع / يستحمل."
+     },
+     {
+      "q": "I ___ the bug yesterday.",
+      "options": [
+       "fix",
+       "fixed",
+       "have fixed yesterday",
+       "fixing"
+      ],
+      "answer": 1,
+      "why": "yesterday ← past simple: <b>fixed</b>."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "It's an app that helps users learn",
+      "ar": "ده تطبيق بيساعد المستخدمين يتعلموا"
+     },
+     {
+      "en": "It was built with JavaScript",
+      "ar": "اتعمل بـ JavaScript"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "ده تطبيق ويب بيساعد المحلات الصغيرة تنظّم طلباتها.",
+      "en": "It's a web app that helps small shops manage their orders."
+     },
+     {
+      "ar": "أكبر تحدي كان السرعة، فغيّرت طريقة تحميل الداتا.",
+      "en": "The biggest challenge was speed, so I changed how the data loads."
+     },
+     {
+      "ar": "التطبيق اتعمل بـ JavaScript، وبيتعامل مع ألفين طلب في اليوم.",
+      "en": "The app was built with JavaScript, and it handles two thousand orders a day."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "It's a web app that helps small businesses."
+     },
+     {
+      "en": "It was built with JavaScript and Firebase."
+     },
+     {
+      "en": "The biggest challenge was speed."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "<b>سامي</b> اتعلم يقرا الـ docs وبنى أول مشروع حقيقي، ودلوقتي عنده إنترفيو في شركة بره. وأصعب سؤال: «احكيلي عن مشروع إنت فخور بيه». هتتعلم تشرح أي مشروع بالإنجليزي: بيعمل إيه، واتعمل بإيه، وإيه التحدي، والنتيجة بالأرقام. وده ينفع في الفريلانس والإنترفيو وأي شغل بره.",
+ "gloss": [
+  [
+   "dashboard",
+   "لوحة التحكم"
+  ]
+ ]
+}

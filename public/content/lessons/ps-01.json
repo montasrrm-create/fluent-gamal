@@ -1,0 +1,237 @@
+{
+ "id": "ps-01",
+ "track": "ps",
+ "lvl": "B1",
+ "title": "صفات الشخصية: حلّل أي حد",
+ "minutes": 8,
+ "words": [
+  [
+   "confident",
+   "واثق من نفسه"
+  ],
+  [
+   "arrogant",
+   "مغرور / متكبر"
+  ],
+  [
+   "stubborn",
+   "عنيد"
+  ],
+  [
+   "ambitious",
+   "طموح"
+  ],
+  [
+   "introverted / an introvert",
+   "انطوائي"
+  ],
+  [
+   "outgoing",
+   "اجتماعي / منفتح"
+  ],
+  [
+   "reliable",
+   "يُعتمد عليه"
+  ],
+  [
+   "insecure",
+   "مش واثق من نفسه / عنده عدم أمان"
+  ],
+  [
+   "empathetic",
+   "بيحس بالناس"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Two Founders, Two Personalities",
+    "text": "Adam and Youssef started a company together. On the outside, they looked like the perfect team.\n\nAdam was [outgoing] and [confident]. He loved meeting investors, giving talks, and being on camera. But he could also be [arrogant] — he rarely admitted his mistakes, and he was extremely [stubborn].\n\nYoussef was an [introvert|introverted / an introvert]. He preferred working quietly at night. He was [reliable] and [empathetic]: the team trusted him, and they came to him with their problems. But deep inside, he was a bit [insecure]. He often thought his ideas weren't good enough.\n\nBoth of them were [ambitious]. Their personalities were different, but that was exactly why the company worked: each one covered the other's weak points.",
+    "glossary": [
+     [
+      "outgoing",
+      "اجتماعي / منفتح"
+     ],
+     [
+      "confident",
+      "واثق من نفسه"
+     ],
+     [
+      "arrogant",
+      "مغرور / متكبر"
+     ],
+     [
+      "stubborn",
+      "عنيد"
+     ],
+     [
+      "introverted / an introvert",
+      "انطوائي"
+     ],
+     [
+      "reliable",
+      "يُعتمد عليه"
+     ],
+     [
+      "empathetic",
+      "بيحس بالناس"
+     ],
+     [
+      "insecure",
+      "مش واثق من نفسه / عنده عدم أمان"
+     ],
+     [
+      "ambitious",
+      "طموح"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "confident",
+      "ar": "واثق من نفسه"
+     },
+     {
+      "en": "arrogant",
+      "ar": "مغرور / متكبر"
+     },
+     {
+      "en": "stubborn",
+      "ar": "عنيد"
+     },
+     {
+      "en": "ambitious",
+      "ar": "طموح"
+     },
+     {
+      "en": "introverted / an introvert",
+      "ar": "انطوائي"
+     },
+     {
+      "en": "outgoing",
+      "ar": "اجتماعي / منفتح"
+     },
+     {
+      "en": "reliable",
+      "ar": "يُعتمد عليه"
+     },
+     {
+      "en": "insecure",
+      "ar": "مش واثق من نفسه / عنده عدم أمان"
+     },
+     {
+      "en": "empathetic",
+      "ar": "بيحس بالناس"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "What's the difference between confident and arrogant?",
+      "options": [
+       "No difference",
+       "Confident = believes in himself; arrogant = thinks he's better than others",
+       "Arrogant is a positive word",
+       "Confident is negative"
+      ],
+      "answer": 1,
+      "why": "<b>confident</b> صفة حلوة. <b>arrogant</b> وحشة: الشخص ده شايف نفسه أحسن من الكل."
+     },
+     {
+      "q": "Someone who understands how others feel is…",
+      "options": [
+       "empathetic",
+       "stubborn",
+       "insecure",
+       "arrogant"
+      ],
+      "answer": 0,
+      "why": "<b>empathetic</b> من <b>empathy</b> = إنك تحس باللي قدامك."
+     },
+     {
+      "q": "\"She's insecure\" means…",
+      "options": [
+       "She's not safe",
+       "She doubts herself",
+       "She's very confident",
+       "She's dangerous"
+      ],
+      "answer": 1,
+      "why": "<b>insecure</b> = عندها عدم ثقة في نفسها."
+     },
+     {
+      "q": "The opposite of introverted:",
+      "options": [
+       "shy",
+       "quiet",
+       "outgoing",
+       "stubborn"
+      ],
+      "answer": 2,
+      "why": "<b>outgoing</b> أو <b>extroverted</b>."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "He is confident but a bit arrogant",
+      "ar": "هو واثق من نفسه، بس مغرور شوية"
+     },
+     {
+      "en": "She is shy but very reliable",
+      "ar": "هي خجولة، بس تقدر تعتمد عليها جدًا"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "آدم واثق من نفسه، بس ساعات بيبقى مغرور وعنيد.",
+      "en": "Adam is confident, but sometimes he can be arrogant and stubborn."
+     },
+     {
+      "ar": "يوسف انطوائي، بس الفريق كله بيعتمد عليه.",
+      "en": "Youssef is an introvert, but the whole team relies on him."
+     },
+     {
+      "ar": "الفريق الناجح فيه ناس شخصياتهم بتكمّل بعض.",
+      "en": "A successful team has people whose personalities complete each other."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "He's confident, but sometimes a bit arrogant."
+     },
+     {
+      "en": "She's an introvert, but she's very reliable."
+     },
+     {
+      "en": "I can be really stubborn."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "بتحب تحلّل الناس اللي حواليك؟ هنا هتقابل <b>آدم</b> و<b>يوسف</b>: صاحبين عملوا شركة سوا، وشخصياتهم عكس بعض تمامًا. من حكايتهم هتاخد كلمات توصف بيها أي حد بالإنجليزي، ومش هتقف عند good و bad."
+}

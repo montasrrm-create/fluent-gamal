@@ -1,0 +1,271 @@
+{
+ "id": "br-03",
+ "track": "br",
+ "lvl": "A2",
+ "title": "التشبيه والمقارنة: سلاح الباتل",
+ "minutes": 8,
+ "words": [
+  [
+   "like a …",
+   "زي (تشبيه)"
+  ],
+  [
+   "as … as",
+   "بنفس درجة"
+  ],
+  [
+   "worse / the worst",
+   "أوحش / الأوحش"
+  ],
+  [
+   "better / the best",
+   "أحسن / الأحسن"
+  ],
+  [
+   "weak",
+   "ضعيف"
+  ],
+  [
+   "sharp",
+   "حاد / ذكي"
+  ],
+  [
+   "fake",
+   "مزيف / فيك"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Comparison Bars",
+    "text": "A week after the battle, Nour met Ziko in a quiet coffee shop. She opened her notebook. \"I wrote my first bars,\" she said. \"But they sound… boring.\"\n\n\"Read them,\" Ziko said.\n\n\"You're slow like a [turtle], you're cold like ice…\"\n\nZiko shook his head. \"Those comparisons are [weak]. Everybody has heard them a thousand times. A comparison is [like a …|like a …] joke: if people heard it before, nobody laughs. Don't just say your [opponent] is bad. Find a picture that says something true about him.\"\n\nNour thought for ten minutes, then tried again. This time, her opponent was a rapper who looks perfect online:\n\n\"You're [as fake as|as … as] a [filter]: perfect skin on the screen,\nbut in real life, you're the [worst|worse / the worst] version I've seen.\nI'm not the [best|better / the best] yet. I'm just [better|better / the best] than yesterday.\nYou've been 'the best' since [primary school]… and you're still there today.\"\n\nZiko laughed. \"'Still there today'? You took 'the best' and turned it into a prison. Now THAT is [sharp].\" He drew a star next to the last line. \"And the filter is perfect, because a filter hides the truth. Simple words, but every picture has an idea behind it.\"",
+    "glossary": [
+     [
+      "turtle",
+      "سلحفاة"
+     ],
+     [
+      "weak",
+      "ضعيف"
+     ],
+     [
+      "like a …",
+      "زي (تشبيه)"
+     ],
+     [
+      "opponent",
+      "الخصم"
+     ],
+     [
+      "as … as",
+      "بنفس درجة"
+     ],
+     [
+      "filter",
+      "فلتر الصور اللي بيحلّي الوش"
+     ],
+     [
+      "worse / the worst",
+      "أوحش / الأوحش"
+     ],
+     [
+      "better / the best",
+      "أحسن / الأحسن"
+     ],
+     [
+      "primary school",
+      "المدرسة الابتدائي"
+     ],
+     [
+      "sharp",
+      "حاد / ذكي"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "قارن واضرب",
+    "html": "<p><b>كلمة قصيرة</b> ← <span class=\"en\">-er than / the -est</span>: <span class=\"en\">fast → faster → the fastest</span></p>\n<p><b>كلمة طويلة</b> ← <span class=\"en\">more … than / the most</span>: <span class=\"en\">dangerous → more dangerous → the most dangerous</span></p>\n<p><b>شواذ</b>: <span class=\"en\">good → better → the best</span> / <span class=\"en\">bad → worse → the worst</span></p>\n<p><b>التشبيه</b>: <span class=\"en\"><b>like</b> a crazy driver</span> / <span class=\"en\"><b>as</b> fresh <b>as</b> morning bread</span></p>",
+    "examples": [
+     "I'm better than I was yesterday.",
+     "You're the worst version of yourself I've seen.",
+     "Your flow is slower than Cairo traffic.",
+     "You're as useful as a winter coat in August."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "like a …",
+      "ar": "زي (تشبيه)"
+     },
+     {
+      "en": "as … as",
+      "ar": "بنفس درجة"
+     },
+     {
+      "en": "worse / the worst",
+      "ar": "أوحش / الأوحش"
+     },
+     {
+      "en": "better / the best",
+      "ar": "أحسن / الأحسن"
+     },
+     {
+      "en": "weak",
+      "ar": "ضعيف"
+     },
+     {
+      "en": "sharp",
+      "ar": "حاد / ذكي"
+     },
+     {
+      "en": "fake",
+      "ar": "مزيف / فيك"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "She is ___ rapper in Egypt.",
+      "options": [
+       "the most good",
+       "the best",
+       "the better",
+       "most best"
+      ],
+      "answer": 1,
+      "why": "good → better → <b>the best</b>."
+     },
+     {
+      "q": "Which is correct?",
+      "options": [
+       "more fast",
+       "fastest than",
+       "faster than",
+       "more faster"
+      ],
+      "answer": 2,
+      "why": "كلمة قصيرة: <b>faster than</b>. ❌ more faster غلط."
+     },
+     {
+      "q": "This is ___ dangerous job in the world.",
+      "options": [
+       "the dangerousest",
+       "the most dangerous",
+       "more dangerous",
+       "most dangerous than"
+      ],
+      "answer": 1,
+      "why": "كلمة طويلة ← <b>the most</b> dangerous."
+     },
+     {
+      "q": "My life is ___ a movie.",
+      "options": [
+       "as",
+       "like",
+       "than",
+       "same"
+      ],
+      "answer": 1,
+      "why": "تشبيه مباشر ← <b>like</b> a movie."
+     },
+     {
+      "q": "Which comparison is the freshest?",
+      "options": [
+       "as cold as ice",
+       "as slow as a turtle",
+       "as fake as a filter",
+       "as strong as a lion"
+      ],
+      "answer": 2,
+      "why": "التلاتة التانيين مستهلكين. <b>as fake as a filter</b> صورة جديدة وفيها معنى: الفلتر بيخبّي الحقيقة."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "I'm better than I was yesterday",
+      "ar": "أنا أحسن من امبارح"
+     },
+     {
+      "en": "I'm not the best yet but I'm better",
+      "ar": "أنا لسه مش الأحسن، بس بقيت أحسن"
+     },
+     {
+      "en": "You're as fake as a filter",
+      "ar": "إنت مزيف زي فلتر الصور"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "إنت أبطأ من زحمة القاهرة الساعة خمسة.",
+      "en": "You're slower than Cairo traffic at five o'clock."
+     },
+     {
+      "ar": "التشبيه الجامد قصير وواضح وفيه هزار خفيف.",
+      "en": "A great comparison is short, clear and a little bit funny."
+     },
+     {
+      "ar": "أنا أحسن من امبارح، وده سبب إني بطلع لفوق.",
+      "en": "I'm better than yesterday, and that's why I rise."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "I'm better than I was yesterday."
+     },
+     {
+      "en": "I'm not the best yet. I'm better than yesterday."
+     },
+     {
+      "en": "You're as fake as a filter."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "<b>Nour</b> قررت تكتب أول bars ليها، وفرّجتها لـ <b>Ziko</b>. قالها: «عشان تكسب لازم تخلي خصمك يبان صغير، وأقوى سلاح التشبيه والمقارنة». هتتعلم <b>like</b> و <b>as … as</b> و <b>-er than</b> و <b>the -est</b>، وإزاي تختار تشبيه جديد مش مستهلك.",
+ "gloss": [
+  [
+   "turtle",
+   "سلحفاة"
+  ],
+  [
+   "opponent",
+   "الخصم"
+  ],
+  [
+   "filter",
+   "فلتر الصور اللي بيحلّي الوش"
+  ],
+  [
+   "primary school",
+   "المدرسة الابتدائي"
+  ]
+ ]
+}

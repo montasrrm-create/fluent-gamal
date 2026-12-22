@@ -1,0 +1,264 @@
+{
+ "id": "ps-03",
+ "track": "ps",
+ "lvl": "B1",
+ "title": "أكيد / ممكن / مستحيل: استنتج زي المحقق",
+ "minutes": 8,
+ "words": [
+  [
+   "must be",
+   "أكيد هو / أكيد"
+  ],
+  [
+   "might be",
+   "ممكن يكون"
+  ],
+  [
+   "can't be",
+   "مستحيل يكون"
+  ],
+  [
+   "clue",
+   "دليل / خيط"
+  ],
+  [
+   "body language",
+   "لغة الجسد"
+  ],
+  [
+   "avoid eye contact",
+   "يتجنب يبص في العين"
+  ],
+  [
+   "nervous",
+   "متوتر"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Reading People",
+    "text": "A man walks into a job interview with Youssef, the quiet founder from our first lesson. He's sweating, he keeps touching his face, and he [avoids eye contact|avoid eye contact]. What can we say about him?\n\nHe [must be|must be] [nervous] — that's the easy part. But why? He [might be|might be] [inexperienced]. He [might be|might be] hiding something. Or maybe he just really needs the job.\n\nGood analysts [look for] [clues|clue]. His shoes are expensive, but old. His CV says \"manager\", but he talks like a [beginner]. \"He [can't be|can't be] a real manager,\" Youssef thinks.\n\nBut [body language] can lie too. Some people are calm when they're lying, and nervous when they're telling the truth. Youssef knows this well — he's an [introvert], and he used to sweat in interviews too. So he doesn't judge too fast. He smiles and asks one more question: \"Tell me about the hardest project you've ever managed.\"",
+    "glossary": [
+     [
+      "avoid eye contact",
+      "يتجنب يبص في العين"
+     ],
+     [
+      "must be",
+      "أكيد هو / أكيد"
+     ],
+     [
+      "nervous",
+      "متوتر"
+     ],
+     [
+      "might be",
+      "ممكن يكون"
+     ],
+     [
+      "inexperienced",
+      "معندوش خبرة"
+     ],
+     [
+      "look for",
+      "يدوّر على"
+     ],
+     [
+      "clue",
+      "دليل / خيط"
+     ],
+     [
+      "beginner",
+      "مبتدئ"
+     ],
+     [
+      "can't be",
+      "مستحيل يكون"
+     ],
+     [
+      "body language",
+      "لغة الجسد"
+     ],
+     [
+      "introvert",
+      "انطوائي"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "قد إيه إنت متأكد؟",
+    "html": "<p><b class=\"en\">must be</b> = أكيد (90%) — <span class=\"en\">He's always smiling. He <b>must be</b> happy.</span></p>\n<p><b class=\"en\">might / may / could be</b> = ممكن (50%) — <span class=\"en\">She <b>might be</b> tired.</span></p>\n<p><b class=\"en\">can't be</b> = مستحيل — <span class=\"en\">He <b>can't be</b> 40. He looks 20!</span></p>\n<p>⚠️ عكس <b>must be</b> هو <b>can't be</b>. ماتقولش mustn't be.</p>",
+    "examples": [
+     "She must be really smart.",
+     "He might be lying.",
+     "That can't be true!",
+     "They must have argued."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "must be",
+      "ar": "أكيد هو / أكيد"
+     },
+     {
+      "en": "might be",
+      "ar": "ممكن يكون"
+     },
+     {
+      "en": "can't be",
+      "ar": "مستحيل يكون"
+     },
+     {
+      "en": "clue",
+      "ar": "دليل / خيط"
+     },
+     {
+      "en": "body language",
+      "ar": "لغة الجسد"
+     },
+     {
+      "en": "avoid eye contact",
+      "ar": "يتجنب يبص في العين"
+     },
+     {
+      "en": "nervous",
+      "ar": "متوتر"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "He has five cars and a big house. He ___ rich.",
+      "options": [
+       "must be",
+       "can't be",
+       "might not",
+       "isn't"
+      ],
+      "answer": 0,
+      "why": "كل الأدلة بتقول كده ← <b>must be</b>."
+     },
+     {
+      "q": "She didn't study at all. She ___ the top student.",
+      "options": [
+       "must be",
+       "can't be",
+       "is must",
+       "might being"
+      ],
+      "answer": 1,
+      "why": "مستحيل ← <b>can't be</b>."
+     },
+     {
+      "q": "\"He might be lying\" means…",
+      "options": [
+       "He's definitely lying",
+       "It's possible he's lying",
+       "He's not lying",
+       "He must lie"
+      ],
+      "answer": 1,
+      "why": "<b>might</b> = احتمال."
+     },
+     {
+      "q": "Which one means \"maybe\"?",
+      "options": [
+       "must",
+       "can't",
+       "could",
+       "will"
+      ],
+      "answer": 2,
+      "why": "<b>could / might / may</b> = ممكن."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "He must be really tired",
+      "ar": "أكيد هو تعبان جدًا"
+     },
+     {
+      "en": "That can't be true",
+      "ar": "مستحيل يكون ده صح"
+     },
+     {
+      "en": "She might be at home",
+      "ar": "ممكن تكون في البيت"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "ممكن يكون متوتر بس، مش لازم يكون بيكدب.",
+      "en": "He might just be nervous; he isn't necessarily lying."
+     },
+     {
+      "ar": "مستحيل يكون مدير بجد، ده بيتكلم زي واحد لسه مبتدئ.",
+      "en": "He can't be a real manager; he talks like a beginner."
+     },
+     {
+      "ar": "دليل واحد مش كفاية عشان تحكم على حد.",
+      "en": "One clue isn't enough to judge a person fairly."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "You must be joking!"
+     },
+     {
+      "en": "That can't be true."
+     },
+     {
+      "en": "He might be lying."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "حللنا الشخصيات والعلاقات؛ النهارده نقرا الناس من تصرفاتهم. <b>Youssef</b>، الشريك الهادي من أول درس، بيعمل إنترفيو لواحد: عرقان، وبيلمس وشه، ومش قادر يبص في عينه. تقول عنه إيه؟ لما بتحلّل حد إنت بتستنتج، والإنجليزي فيه كلمات بتقول قد إيه إنت متأكد: must و might و can't.",
+ "gloss": [
+  [
+   "inexperienced",
+   "معندوش خبرة"
+  ],
+  [
+   "look for",
+   "يدوّر على"
+  ],
+  [
+   "beginner",
+   "مبتدئ"
+  ],
+  [
+   "introvert",
+   "انطوائي"
+  ]
+ ]
+}

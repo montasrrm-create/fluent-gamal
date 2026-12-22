@@ -1,0 +1,259 @@
+{
+ "id": "ps-05",
+ "track": "ps",
+ "lvl": "B2",
+ "title": "Toxic ولا healthy؟ علامات الخطر في العلاقات",
+ "minutes": 10,
+ "words": [
+  [
+   "gaslighting",
+   "إنه يخليك تشك في عقلك وذاكرتك"
+  ],
+  [
+   "boundaries",
+   "حدود شخصية"
+  ],
+  [
+   "manipulative",
+   "بيتلاعب بيك"
+  ],
+  [
+   "supportive",
+   "بيدعمك"
+  ],
+  [
+   "passive-aggressive",
+   "بيضايقك بشكل غير مباشر"
+  ],
+  [
+   "take (someone) for granted",
+   "يتعامل مع وجودك كأنه مضمون"
+  ],
+  [
+   "red flag / green flag",
+   "علامة خطر / علامة حلوة"
+  ],
+  [
+   "walk on eggshells",
+   "تمشي على قشر بيض (خايف تزعّله)"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Three Messages",
+    "text": "Nour showed her friend three messages and asked, \"Am I [overthinking|overthink] this?\"\n\nMessage one, from Karim: \"You're so sensitive. I never said that. You always imagine things.\" Her friend [frowned|frown]. \"If he keeps saying things never happened, that's [gaslighting]. It makes you doubt your own memory.\"\n\nMessage two: \"Fine. Do whatever you want. I don't care :)\". \"That's [passive-aggressive|passive-aggressive],\" her friend said. \"He's angry, but he won't say it directly.\"\n\nMessage three: \"Why didn't you answer in 5 minutes? Who were you with?\" \"That one is a [red flag|red flag / green flag]. Checking your phone and controlling your time — that's not love, that's control.\"\n\nNour sighed. \"Although he's sweet sometimes, I always feel like I'm [walking on eggshells|walk on eggshells].\"\n\n\"Healthy people are [supportive],\" her friend said. \"They respect your [boundaries]. They don't make you feel crazy, and they don't [take you for granted|take (someone) for granted]. Despite the sweet moments, a [manipulative] person makes you smaller, not bigger.\"\n\nNour looked at her phone for a long time. Then she wrote one sentence: \"I need some time to think.\"",
+    "glossary": [
+     [
+      "overthink",
+      "يفكّر زيادة عن اللزوم"
+     ],
+     [
+      "frown",
+      "يكشّر / يقطّب حواجبه"
+     ],
+     [
+      "gaslighting",
+      "إنه يخليك تشك في عقلك وذاكرتك"
+     ],
+     [
+      "passive-aggressive",
+      "بيضايقك بشكل غير مباشر"
+     ],
+     [
+      "red flag / green flag",
+      "علامة خطر / علامة حلوة"
+     ],
+     [
+      "walk on eggshells",
+      "تمشي على قشر بيض (خايف تزعّله)"
+     ],
+     [
+      "supportive",
+      "بيدعمك"
+     ],
+     [
+      "boundaries",
+      "حدود شخصية"
+     ],
+     [
+      "take (someone) for granted",
+      "يتعامل مع وجودك كأنه مضمون"
+     ],
+     [
+      "manipulative",
+      "بيتلاعب بيك"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "التحليل الناضج = تناقض",
+    "html": "<p><b class=\"en\">Although</b> + جملة: <span class=\"en\">Although he's sweet sometimes, I feel unsafe.</span></p>\n<p><b class=\"en\">Despite</b> + اسم أو -ing: <span class=\"en\">Despite the sweet moments, …</span></p>\n<p><b class=\"en\">However,</b> في أول جملة جديدة: <span class=\"en\">He apologised. However, he did it again.</span></p>",
+    "examples": [
+     "Although he's sweet sometimes, I feel like I'm walking on eggshells.",
+     "Despite the sweet moments, it's not healthy.",
+     "He said sorry. However, he did it again."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "gaslighting",
+      "ar": "إنه يخليك تشك في عقلك وذاكرتك"
+     },
+     {
+      "en": "boundaries",
+      "ar": "حدود شخصية"
+     },
+     {
+      "en": "manipulative",
+      "ar": "بيتلاعب بيك"
+     },
+     {
+      "en": "supportive",
+      "ar": "بيدعمك"
+     },
+     {
+      "en": "passive-aggressive",
+      "ar": "بيضايقك بشكل غير مباشر"
+     },
+     {
+      "en": "take (someone) for granted",
+      "ar": "يتعامل مع وجودك كأنه مضمون"
+     },
+     {
+      "en": "red flag / green flag",
+      "ar": "علامة خطر / علامة حلوة"
+     },
+     {
+      "en": "walk on eggshells",
+      "ar": "تمشي على قشر بيض (خايف تزعّله)"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "\"I never said that. You imagine things.\" (but he did say it) — this is…",
+      "options": [
+       "supportive",
+       "gaslighting",
+       "a green flag",
+       "a boundary"
+      ],
+      "answer": 1,
+      "why": "لما حد يخليك تشك في ذاكرتك = <b class='en'>gaslighting</b>."
+     },
+     {
+      "q": "Which sentence is correct?",
+      "options": [
+       "Despite he is sweet, …",
+       "Although he is sweet, …",
+       "Although of him being sweet, …",
+       "Despite of sweet, …"
+      ],
+      "answer": 1,
+      "why": "<b class='en'>although</b> + جملة كاملة."
+     },
+     {
+      "q": "\"Walking on eggshells\" means…",
+      "options": [
+       "you feel relaxed",
+       "you're afraid to upset someone",
+       "you're cooking",
+       "you're angry"
+      ],
+      "answer": 1,
+      "why": "دايمًا خايف أي كلمة تزعّل الشخص التاني."
+     },
+     {
+      "q": "If you were Nour's friend, what would you advise?",
+      "options": [
+       "Talk to him directly",
+       "Take some time apart",
+       "End it",
+       "Give him one more chance"
+      ],
+      "answer": null,
+      "why": "مافيش إجابة واحدة صح في العلاقات. قول نصيحتك: <span class='en'>If I were you, I'd…</span>"
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "Healthy people respect your boundaries",
+      "ar": "الناس الأسوياء بيحترموا حدودك"
+     },
+     {
+      "en": "Although he is sweet I don't feel safe",
+      "ar": "رغم إنه لطيف، مش حاسة بالأمان"
+     },
+     {
+      "en": "Don't take your friends for granted",
+      "ar": "ماتعتبرش وجود صحابك حاجة مضمونة"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "رغم إنه لطيف ساعات، دايمًا حاسة إني ماشية على قشر بيض.",
+      "en": "Although he's sweet sometimes, I always feel like I'm walking on eggshells."
+     },
+     {
+      "ar": "الصاحب الحقيقي بيدعمك وبيحترم حدودك.",
+      "en": "A real friend is supportive and respects your boundaries."
+     },
+     {
+      "ar": "مرة واحدة تبقى غلطة، بس لو اتكررت تبقى red flag.",
+      "en": "Once is a mistake, but if it keeps happening, it's a red flag."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "Healthy people respect your boundaries."
+     },
+     {
+      "en": "Although he's sweet sometimes, I feel like I'm walking on eggshells."
+     },
+     {
+      "en": "That's not love. That's control."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "عرفنا نقرا الناس ونصلّح الخناقات؛ النهارده أهم تحليل: العلاقة دي صحية ولا لأ؟ <b>نور</b> وصلها 3 رسايل من <b>كريم</b>، الشخص اللي بتحبه، ومش عارفة هي اللي بتتخيل ولا فيه حاجة غلط فعلًا. هنا الكلام اللي بيتقال في أي فيديو أو بودكاست عن العلاقات، وإزاي تحلّل موقف بجملة فيها «رغم إن».",
+ "gloss": [
+  [
+   "overthink",
+   "يفكّر زيادة عن اللزوم"
+  ],
+  [
+   "frown",
+   "يكشّر / يقطّب حواجبه"
+  ]
+ ]
+}

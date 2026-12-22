@@ -1,0 +1,73 @@
+.prompt {
+  margin: 0;
+  color: var(--text-2);
+}
+
+/* two equal columns that may shrink below their content: long meanings wrap instead of overflowing 360px */
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.cell {
+  flex: 1;
+  inline-size: 100%;
+  min-block-size: var(--tap);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border: 1.5px solid var(--border-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.picked {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.right {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+}

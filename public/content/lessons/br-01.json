@@ -1,0 +1,270 @@
+{
+ "id": "br-01",
+ "track": "br",
+ "lvl": "A2",
+ "title": "القافية والنطق: الحروف اللي مابتتنطقش",
+ "minutes": 8,
+ "words": [
+  [
+   "flow",
+   "طريقة إلقاء الراب / التدفق"
+  ],
+  [
+   "beat",
+   "البيت (الإيقاع)"
+  ],
+  [
+   "rhyme",
+   "قافية / يقفّي"
+  ],
+  [
+   "bars",
+   "سطور الراب"
+  ],
+  [
+   "crowd",
+   "الجمهور"
+  ],
+  [
+   "opponent",
+   "الخصم / المنافس"
+  ],
+  [
+   "punchline",
+   "السطر اللي فيه الضربة / الإفيه"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Battle Night",
+    "text": "Nour had never seen a rap battle before. Tonight her friend took her to the Basement, a small club downtown. The [crowd] was loud. Two rappers stood face to face: Blaze, tall and loud, and Ziko, quiet, with a small notebook in his pocket. The DJ dropped the [beat], and Blaze began:\n\n\"You walk in so quiet, you don't say a word,\nYou're the kind of rapper that nobody's heard.\nYou hold that notebook like it's your best friend,\n'Cause it's the only friend you'll have at the end.\"\n\nEveryone laughed. His [flow] was smooth, and every line had a [rhyme]. But his [opponent] just smiled. When it was his turn, Ziko spoke slowly, with a calm voice:\n\n\"You say I'm too quiet, I don't make a sound.\nI'm the K in 'know': you can't hear me, it's true.\nBut [take me away|take away], and look what you found:\n'know' turns into 'now'… and now, you don't know what to do.\"\n\nHis [bars] were simple, but his last [punchline] had a real idea. Blaze called him quiet, so Ziko became a [silent] letter, the one the word can't live without. The whole room went silent for a second… and then [exploded|explode].\n\nAfter the battle, Nour found Ziko near the door. \"How did you do that?\" she asked. He laughed. \"Rhyme is about sound, not spelling. Word and heard, true and do: different letters, same sound. [Come back|come back] next week.\"",
+    "glossary": [
+     [
+      "crowd",
+      "الجمهور"
+     ],
+     [
+      "beat",
+      "البيت (الإيقاع)"
+     ],
+     [
+      "flow",
+      "طريقة إلقاء الراب / التدفق"
+     ],
+     [
+      "rhyme",
+      "قافية / يقفّي"
+     ],
+     [
+      "opponent",
+      "الخصم / المنافس"
+     ],
+     [
+      "take away",
+      "يشيل حاجة / ياخدها بعيد"
+     ],
+     [
+      "bars",
+      "سطور الراب"
+     ],
+     [
+      "punchline",
+      "السطر اللي فيه الضربة / الإفيه"
+     ],
+     [
+      "silent",
+      "ساكت / مابيتنطقش"
+     ],
+     [
+      "explode",
+      "ينفجر"
+     ],
+     [
+      "come back",
+      "يرجع تاني"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "الكتابة ≠ النطق",
+    "html": "<p>في الإنجليزي ساعات كلمتين يتكتبوا مختلف بس نطقهم قافية واحدة:</p>\n<p class=\"en\"><b>night / light / bite / write</b> — كلهم بيتنطقوا «-ايت»</p>\n<p class=\"en\"><b>flow / though / go / know</b> — كلهم «-أو»</p>\n<p><b>حروف مابتتنطقش (silent)</b>:<br>\n<span class=\"en\"><b>k</b>now, <b>k</b>nife, <b>w</b>rite, ni<b>gh</b>t, ha<b>l</b>f, ta<b>l</b>k, lis<b>t</b>en</span><br>\nوالـ <b>h</b> مابتتنطقش في <span class=\"en\"><b>h</b>onest</span> و <span class=\"en\"><b>h</b>our</span> (عشان كده بنقول <span class=\"en\">an hour</span>).</p>\n<p>قول الكلمات دي بصوت عالي وحس بالإيقاع.</p>",
+    "examples": [
+     "Word rhymes with heard, but the spelling is different.",
+     "True rhymes with do.",
+     "Know rhymes with flow, but not with now."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "flow",
+      "ar": "طريقة إلقاء الراب / التدفق"
+     },
+     {
+      "en": "beat",
+      "ar": "البيت (الإيقاع)"
+     },
+     {
+      "en": "rhyme",
+      "ar": "قافية / يقفّي"
+     },
+     {
+      "en": "bars",
+      "ar": "سطور الراب"
+     },
+     {
+      "en": "crowd",
+      "ar": "الجمهور"
+     },
+     {
+      "en": "opponent",
+      "ar": "الخصم / المنافس"
+     },
+     {
+      "en": "punchline",
+      "ar": "السطر اللي فيه الضربة / الإفيه"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "Which word does NOT rhyme with \"go\"?",
+      "options": [
+       "know",
+       "flow",
+       "though",
+       "now"
+      ],
+      "answer": 3,
+      "why": "<b>now</b> بتتنطق «ناو»، مش «-أو» زي الباقي."
+     },
+     {
+      "q": "In \"know\", which letter is silent?",
+      "options": [
+       "n",
+       "k",
+       "o",
+       "w"
+      ],
+      "answer": 1,
+      "why": "الـ <b>k</b> قبل n في أول الكلمة مابتتنطقش: know، knife، knee."
+     },
+     {
+      "q": "In \"listen\", which letter is silent?",
+      "options": [
+       "l",
+       "s",
+       "t",
+       "n"
+      ],
+      "answer": 2,
+      "why": "<b>listen</b> = «ليسن». نفس الحكاية في often و castle."
+     },
+     {
+      "q": "Which pair rhymes?",
+      "options": [
+       "fight / eight",
+       "bite / write",
+       "great / meat",
+       "love / move"
+      ],
+      "answer": 1,
+      "why": "<b>bite</b> و <b>write</b> الاتنين «-آيت». أما eight فبتتنطق «إيت» (زي great)، فمش قافية مع fight."
+     },
+     {
+      "q": "Ziko's lines end with sound / true / found / do. What's the rhyme scheme?",
+      "options": [
+       "AABB",
+       "ABAB",
+       "ABBA",
+       "No rhyme"
+      ],
+      "answer": 1,
+      "why": "السطر 1 مع 3 (<b>sound / found</b>) والسطر 2 مع 4 (<b>true / do</b>) = <b>ABAB</b>."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "I am the silent letter in know",
+      "ar": "أنا الحرف الساكت في know"
+     },
+     {
+      "en": "You can't hear me but I'm always around",
+      "ar": "مش سامعني، بس أنا موجود دايمًا"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "القافية بالصوت مش بالكتابة، فاسمع الكلمة الأول.",
+      "en": "Rhyme is about sound, not spelling, so listen to the word first."
+     },
+     {
+      "ar": "الجمهور سكت ثانية، وبعدين انفجر بعد الـ punchline.",
+      "en": "The crowd went silent for a second, then exploded after the punchline."
+     },
+     {
+      "ar": "خصمه ابتسم وقال سطور بسيطة بس فيها فكرة.",
+      "en": "His opponent smiled and said simple bars with a real idea."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "I'm the K in know: you can't hear me, it's true."
+     },
+     {
+      "en": "Know turns into now."
+     },
+     {
+      "en": "Word rhymes with heard."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "الـ <b>battle rap</b> منافسة بين رابرين قصاد بعض قدام جمهور: كل واحد بيقول سطور مقفّاة (<b>bars</b>) يحفّل بيها على التاني، والجمهور بصريخه هو الحَكَم. في الـ track ده هتتابع <b>Nour</b>، بنت بتحضر أول باتل في حياتها، وبتتعلم الصنعة من <b>Ziko</b> خطوة بخطوة. أول سلاح: القافية والنطق.",
+ "gloss": [
+  [
+   "take away",
+   "يشيل حاجة / ياخدها بعيد"
+  ],
+  [
+   "silent",
+   "ساكت / مابيتنطقش"
+  ],
+  [
+   "explode",
+   "ينفجر"
+  ],
+  [
+   "come back",
+   "يرجع تاني"
+  ]
+ ]
+}

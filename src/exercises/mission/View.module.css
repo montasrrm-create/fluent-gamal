@@ -1,0 +1,94 @@
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--primary-text);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.task {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.inputRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.answer {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: calc(var(--tap) * 3);
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--border-2);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.answer:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+.feedback {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--r);
+  background: var(--surface-2);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--primary-text);
+  font-weight: 700;
+}
+
+.line {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.words {
+  font-weight: 700;
+}
+
+.example {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.label {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.exampleText {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 0.9rem;
+}

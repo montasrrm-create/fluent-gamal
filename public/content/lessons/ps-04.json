@@ -1,0 +1,248 @@
+{
+ "id": "ps-04",
+ "track": "ps",
+ "lvl": "B1",
+ "title": "حلّل محتوى ومنصات: أدوات الربط",
+ "minutes": 9,
+ "words": [
+  [
+   "however",
+   "لكن / ومع ذلك (في أول الجملة)"
+  ],
+  [
+   "although",
+   "بالرغم إن"
+  ],
+  [
+   "whereas",
+   "في حين إن"
+  ],
+  [
+   "therefore",
+   "وعشان كده / بالتالي"
+  ],
+  [
+   "due to",
+   "بسبب"
+  ],
+  [
+   "algorithm",
+   "الخوارزمية"
+  ],
+  [
+   "engagement",
+   "التفاعل"
+  ],
+  [
+   "addictive",
+   "بيسبب إدمان"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Why Is TikTok So Addictive?",
+    "text": "TikTok has over a billion users. [Although] most videos are only a few seconds long, people spend hours on the app every day. Why?\n\nThe secret is the [algorithm]. Instagram mostly shows you content from people you follow, [whereas] TikTok shows you content it thinks you will like — even from strangers. [Therefore], every [swipe] feels like a surprise.\n\n[However], this design has a dark side. The app is extremely [addictive], [due to] the constant rewards our brain receives. Creators also feel pressure: [engagement] drops quickly if they don't post every day.\n\nDespite these problems, brands love the platform. A single video can reach millions of people overnight — something that almost never happens on older platforms.",
+    "glossary": [
+     [
+      "although",
+      "بالرغم إن"
+     ],
+     [
+      "algorithm",
+      "الخوارزمية"
+     ],
+     [
+      "whereas",
+      "في حين إن"
+     ],
+     [
+      "therefore",
+      "وعشان كده / بالتالي"
+     ],
+     [
+      "swipe",
+      "تقليب الفيديو بصباعك"
+     ],
+     [
+      "however",
+      "لكن / ومع ذلك (في أول الجملة)"
+     ],
+     [
+      "addictive",
+      "بيسبب إدمان"
+     ],
+     [
+      "due to",
+      "بسبب"
+     ],
+     [
+      "engagement",
+      "التفاعل"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "اربط أفكارك زي المحترفين",
+    "html": "<p><b>تناقض</b>: <span class=\"en\">however, although, but, while / whereas, despite (+ ing)</span></p>\n<p><b>سبب</b>: <span class=\"en\">because (+ جملة), because of (+ اسم), since, due to</span></p>\n<p><b>نتيجة</b>: <span class=\"en\">so, therefore, as a result</span></p>\n<p><b>إضافة</b>: <span class=\"en\">also, in addition, moreover, on top of that</span></p>\n<p class=\"en\"><b>Although</b> TikTok is fun, it's addictive. / TikTok is fun. <b>However</b>, it's addictive.</p>\n<p class=\"en\"><b>Despite being</b> tired, he finished.</p>",
+    "examples": [
+     "Although the app is free, it makes millions.",
+     "YouTube rewards long videos, whereas TikTok rewards short ones.",
+     "Despite having millions of followers, he's not happy.",
+     "As a result, people spend hours on their phones."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "however",
+      "ar": "لكن / ومع ذلك (في أول الجملة)"
+     },
+     {
+      "en": "although",
+      "ar": "بالرغم إن"
+     },
+     {
+      "en": "whereas",
+      "ar": "في حين إن"
+     },
+     {
+      "en": "therefore",
+      "ar": "وعشان كده / بالتالي"
+     },
+     {
+      "en": "due to",
+      "ar": "بسبب"
+     },
+     {
+      "en": "algorithm",
+      "ar": "الخوارزمية"
+     },
+     {
+      "en": "engagement",
+      "ar": "التفاعل"
+     },
+     {
+      "en": "addictive",
+      "ar": "بيسبب إدمان"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "___ being exhausted, he finished the marathon.",
+      "options": [
+       "Although",
+       "Despite",
+       "However",
+       "Even"
+      ],
+      "answer": 1,
+      "why": "<b>Despite</b> + ing / اسم. أما <b>Although</b> فلازم بعدها جملة: Although he was exhausted…"
+     },
+     {
+      "q": "Which is correct?",
+      "options": [
+       "Although it's cheap, but it's bad.",
+       "Although it's cheap, it's bad.",
+       "Although cheap, but bad.",
+       "However it's cheap, it's bad."
+      ],
+      "answer": 1,
+      "why": "⚠️ ماتجمعش <b>although</b> و <b>but</b> في جملة واحدة. دي غلطة عربي شائعة («بالرغم… إلا إن»)."
+     },
+     {
+      "q": "The flight was delayed ___ a technical problem.",
+      "options": [
+       "because",
+       "due to",
+       "therefore",
+       "although"
+      ],
+      "answer": 1,
+      "why": "بعدها اسم ← <b>due to</b> أو <b>because of</b>."
+     },
+     {
+      "q": "High ___ means many likes, comments and shares.",
+      "options": [
+       "algorithm",
+       "engagement",
+       "addictive",
+       "profit"
+      ],
+      "answer": 1,
+      "why": "<b>engagement</b> = التفاعل."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "Although it's free it makes millions",
+      "ar": "رغم إنه ببلاش، بيكسب ملايين"
+     },
+     {
+      "en": "However the app is very addictive",
+      "ar": "ومع ذلك، التطبيق بيسبب إدمان جامد"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "رغم إن التطبيق ببلاش، بيكسب مليارات من وقتنا.",
+      "en": "Although the app is free, it makes billions from our time."
+     },
+     {
+      "ar": "التطبيق بيسبب إدمان، عشان كده لازم أحط حدود لنفسي.",
+      "en": "The app is addictive; therefore, I need to set limits for myself."
+     },
+     {
+      "ar": "إنستجرام بيوريك الناس اللي متابعهم، في حين إن تيك توك بيوريك ناس غريبة.",
+      "en": "Instagram shows you people you follow, whereas TikTok shows you strangers."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "Although the app is free, it makes billions."
+     },
+     {
+      "en": "However, it's extremely addictive."
+     },
+     {
+      "en": "Despite having millions of followers, he isn't happy."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "قرينا الناس؛ النهارده نقرا التطبيقات اللي بتقرانا إحنا! ليه الناس بتقعد ساعات على TikTok مع إن كل فيديو ثواني؟ هنحلّل السؤال ده، وهتعرف التطبيق بيشدّك إزاي، وإنت بتتعلم أدوات الربط (although و however و therefore…) اللي بتخلي أي تحليل يبان احترافي.",
+ "gloss": [
+  [
+   "swipe",
+   "تقليب الفيديو بصباعك"
+  ]
+ ]
+}

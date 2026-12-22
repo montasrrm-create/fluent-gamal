@@ -4,9 +4,13 @@ import type { ComponentType } from "preact";
 // each View is its own chunk: a page downloads only the types it shows
 export const VIEWS: Record<string, () => Promise<{ default: ComponentType<never> }>> = {
   "gaps": () => import("./gaps/View"),
+  "match": () => import("./match/View"),
+  "mission": () => import("./mission/View"),
+  "note": () => import("./note/View"),
   "order": () => import("./order/View"),
   "quiz": () => import("./quiz/View"),
   "shadow": () => import("./shadow/View"),
+  "skill": () => import("./skill/View"),
   "story": () => import("./story/View"),
   "translate": () => import("./translate/View"),
   "words": () => import("./words/View"),

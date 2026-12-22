@@ -1,0 +1,259 @@
+{
+ "id": "hp-06",
+ "track": "hp",
+ "lvl": "B1",
+ "title": "قبعة التصنيف: إنت من أنهي بيت؟",
+ "minutes": 9,
+ "words": [
+  [
+   "ambitious",
+   "طموح (عايز يوصل لفوق)"
+  ],
+  [
+   "loyal",
+   "وفي / مخلص"
+  ],
+  [
+   "cunning",
+   "مكّار / بيعرف يلف"
+  ],
+  [
+   "brave",
+   "شجاع"
+  ],
+  [
+   "curious",
+   "فضولي / بيحب يعرف"
+  ],
+  [
+   "reckless",
+   "متهوّر"
+  ],
+  [
+   "humble",
+   "متواضع"
+  ],
+  [
+   "arrogant",
+   "متكبّر / شايف نفسه"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "The Hat Talks to You",
+    "text": "You sit on the [stool]. The old hat covers your eyes, and a voice speaks inside your head.\n\n\"Hmm… interesting. You are [curious] — you ask 'why' about everything. That's a Ravenclaw quality. But I also see someone who is [ambitious]. You want to build something big, don't you?\"\n\n\"Is that bad?\" you think.\n\n\"Not at all. [Ambition|ambition] is only a problem when it makes people [arrogant]. The best leaders I've sorted were [humble]. They knew what they didn't know.\"\n\nThe hat goes quiet for a moment. \"You are also [loyal]. You don't leave your friends behind. And you're [brave] — but careful. Brave people who don't think become [reckless].\"\n\n\"So where do I go?\"\n\n\"A person who is curious, ambitious and loyal… a [cunning|cunning] Slytherin would use that to win. A Ravenclaw would use it to understand. The choice, I think, is yours. What do you want MORE — to win, or to understand?\"",
+    "glossary": [
+     [
+      "stool",
+      "كرسي صغير من غير ضهر"
+     ],
+     [
+      "curious",
+      "فضولي / بيحب يعرف"
+     ],
+     [
+      "ambitious",
+      "طموح (عايز يوصل لفوق)"
+     ],
+     [
+      "ambition",
+      "الطموح"
+     ],
+     [
+      "arrogant",
+      "متكبّر / شايف نفسه"
+     ],
+     [
+      "humble",
+      "متواضع"
+     ],
+     [
+      "loyal",
+      "وفي / مخلص"
+     ],
+     [
+      "brave",
+      "شجاع"
+     ],
+     [
+      "reckless",
+      "متهوّر"
+     ],
+     [
+      "cunning",
+      "مكّار / بيعرف يلف"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "اوصف الشخص بجملة كاملة",
+    "html": "<p>بدل ما تقول صفة لوحدها، قول <b class=\"en\">someone who…</b>:</p>\n<p><span class=\"en\">A loyal person is <b>someone who</b> never leaves their friends.</span></p>\n<p>و <b class=\"en\">the kind of person who…</b> = النوع اللي…</p>\n<p><span class=\"en\">I'm <b>the kind of person who</b> asks too many questions.</span></p>",
+    "examples": [
+     "An arrogant person is someone who never listens.",
+     "I'm the kind of person who needs to understand why.",
+     "Reckless people are people who act before they think."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "ambitious",
+      "ar": "طموح (عايز يوصل لفوق)"
+     },
+     {
+      "en": "loyal",
+      "ar": "وفي / مخلص"
+     },
+     {
+      "en": "cunning",
+      "ar": "مكّار / بيعرف يلف"
+     },
+     {
+      "en": "brave",
+      "ar": "شجاع"
+     },
+     {
+      "en": "curious",
+      "ar": "فضولي / بيحب يعرف"
+     },
+     {
+      "en": "reckless",
+      "ar": "متهوّر"
+     },
+     {
+      "en": "humble",
+      "ar": "متواضع"
+     },
+     {
+      "en": "arrogant",
+      "ar": "متكبّر / شايف نفسه"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "What's the difference between 'brave' and 'reckless'?",
+      "options": [
+       "No difference",
+       "Reckless = brave without thinking",
+       "Brave = afraid of everything",
+       "Reckless = very humble"
+      ],
+      "answer": 1,
+      "why": "<b class='en'>reckless</b> = شجاعة من غير تفكير، وده خطر."
+     },
+     {
+      "q": "'Cunning' is…",
+      "options": [
+       "always positive",
+       "always negative",
+       "smart, but not always honest",
+       "the same as honest"
+      ],
+      "answer": 2,
+      "why": "<b class='en'>cunning</b> = ذكي بطريقة فيها لف ومكر. ممكن تبقى مدح أو ذم حسب السياق."
+     },
+     {
+      "q": "The hat asks: what do you want MORE?",
+      "options": [
+       "To win",
+       "To understand",
+       "To protect my people",
+       "To prove I'm brave"
+      ],
+      "answer": null,
+      "why": "مافيش إجابة غلط! to win يعني Slytherin: <span class='en'>I'm ambitious.</span> to understand يعني Ravenclaw: <span class='en'>I'm curious.</span> protect يعني Hufflepuff: <span class='en'>I'm loyal.</span> brave يعني Gryffindor: <span class='en'>I'm brave.</span>"
+     },
+     {
+      "q": "\"He's the kind of person ___ never says sorry.\"",
+      "options": [
+       "which",
+       "who",
+       "where",
+       "whose"
+      ],
+      "answer": 1,
+      "why": "للناس: <b class='en'>who</b>."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "She is someone who never stops trying",
+      "ar": "هي واحدة عمرها ما بتبطّل تحاول"
+     },
+     {
+      "en": "I'm the kind of person who asks why",
+      "ar": "أنا من النوع اللي بيسأل «ليه؟»"
+     },
+     {
+      "en": "Brave people think before they act",
+      "ar": "الشجعان بيفكروا قبل ما يتصرفوا"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "أنا من النوع اللي بيسأل «ليه» عن كل حاجة.",
+      "en": "I'm the kind of person who asks why about everything."
+     },
+     {
+      "ar": "الشجاعة حلوة، بس الشجعان اللي مابيفكروش بيبقوا متهورين.",
+      "en": "Being brave is good, but brave people who don't think become reckless."
+     },
+     {
+      "ar": "الطموح مش مشكلة إلا لو خلاك متكبّر.",
+      "en": "Ambition is only a problem when it makes you arrogant."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "I'm the kind of person who needs to understand why."
+     },
+     {
+      "en": "Ambition is only a problem when it makes you arrogant."
+     },
+     {
+      "en": "Brave is good. Reckless is dangerous."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "حللنا Neville وHermione وSnape وDobby؛ النهارده الدور عليك إنت! أول ما طالب جديد يوصل Hogwarts بيلبس <b>قبعة التصنيف</b> (Sorting Hat): قبعة سحرية بتقرا شخصيتك وتختارلك بيت من 4 (زي الفرق في المدرسة): <b>Gryffindor</b> للشجعان، و<b>Hufflepuff</b> للأوفيا، و<b>Ravenclaw</b> للفضوليين، و<b>Slytherin</b> للطموحين اللي بيعرفوا يلفّوا. القبعة على راسك، ومعاها صفات شخصية مستوى أعلى.",
+ "gloss": [
+  [
+   "stool",
+   "كرسي صغير من غير ضهر"
+  ],
+  [
+   "ambition",
+   "الطموح"
+  ]
+ ]
+}

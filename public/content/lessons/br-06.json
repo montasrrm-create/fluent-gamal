@@ -1,0 +1,262 @@
+{
+ "id": "br-06",
+ "track": "br",
+ "lvl": "B2",
+ "title": "الرد الساحق: idioms للتحفيل بشياكة",
+ "minutes": 9,
+ "words": [
+  [
+   "all bark and no bite",
+   "كلام كتير ومافيش فعل"
+  ],
+  [
+   "out of your league",
+   "أعلى من مستواك"
+  ],
+  [
+   "step up",
+   "ترفع مستواك / تتقدّم للتحدي"
+  ],
+  [
+   "fall off",
+   "يقع / مستواه ينزل"
+  ],
+  [
+   "talk trash",
+   "يحفّل / يتكلم بثقة على الخصم"
+  ],
+  [
+   "hype",
+   "حماس مبالغ فيه / دوشة"
+  ],
+  [
+   "comeback",
+   "رد قوي / رجوع بعد غياب"
+  ],
+  [
+   "hold your own",
+   "تثبت وتقف قصاد الأقوى"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "The Comeback",
+    "text": "Two years after Nour's first open mic, things were different. Nour had her own fans now. And Ziko? He [fell off|fall off]. He lost two battles in a row, and new rappers laughed at him online.\n\nTonight he was battling Venom — young, loud, and full of [hype]. Nour was in the front row. Venom went first and [talked trash|talk trash] for two minutes. \"Ziko, you're the 'Previously on…' part of the show. Everybody presses Skip! This stage is [out of your league|out of your league] now.\"\n\nThe crowd went crazy. It was such a strong round that people thought it was over.\n\nThen Ziko [stepped up|step up]. He didn't shout. He just smiled.\n\n\"You call me old? Look closer, kid: 'old' is sitting inside 'gold'. Your name is Venom, but you're [all bark and no bite]. A snake that only barks? That's not venom. That's a dog in a [costume]. You've got enough followers, but not enough bars.\"\n\nSilence. Then the whole room exploded.\n\nVenom tried to [hold his own|hold your own], but his second round was too slow and not sharp enough. Ziko won three rounds to zero. It wasn't just a win. It was a [comeback].\n\nAfter the battle, Nour hugged him. \"You didn't shout once,\" she said. Ziko smiled. \"I never need to. I just listen. His words give me my bars.\"",
+    "glossary": [
+     [
+      "fall off",
+      "يقع / مستواه ينزل"
+     ],
+     [
+      "hype",
+      "حماس مبالغ فيه / دوشة"
+     ],
+     [
+      "talk trash",
+      "يحفّل / يتكلم بثقة على الخصم"
+     ],
+     [
+      "out of your league",
+      "أعلى من مستواك"
+     ],
+     [
+      "step up",
+      "ترفع مستواك / تتقدّم للتحدي"
+     ],
+     [
+      "all bark and no bite",
+      "كلام كتير ومافيش فعل"
+     ],
+     [
+      "costume",
+      "بدلة تنكرية"
+     ],
+     [
+      "hold your own",
+      "تثبت وتقف قصاد الأقوى"
+     ],
+     [
+      "comeback",
+      "رد قوي / رجوع بعد غياب"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "too / enough / so / such في التحفيل",
+    "html": "<p><b class=\"en\">too</b> + صفة: <span class=\"en\">You're too slow.</span></p>\n<p>صفة + <b class=\"en\">enough</b>: <span class=\"en\">not sharp enough</span> · <b class=\"en\">enough</b> + اسم: <span class=\"en\">enough followers</span></p>\n<p><b class=\"en\">so</b> + صفة: <span class=\"en\">You talk so much.</span> · <b class=\"en\">such a</b> + صفة + اسم: <span class=\"en\">such a strong round</span></p>",
+    "examples": [
+     "You've got enough followers, but not enough bars.",
+     "You're all bark and no bite.",
+     "It was such a strong round."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "all bark and no bite",
+      "ar": "كلام كتير ومافيش فعل"
+     },
+     {
+      "en": "out of your league",
+      "ar": "أعلى من مستواك"
+     },
+     {
+      "en": "step up",
+      "ar": "ترفع مستواك / تتقدّم للتحدي"
+     },
+     {
+      "en": "fall off",
+      "ar": "يقع / مستواه ينزل"
+     },
+     {
+      "en": "talk trash",
+      "ar": "يحفّل / يتكلم بثقة على الخصم"
+     },
+     {
+      "en": "hype",
+      "ar": "حماس مبالغ فيه / دوشة"
+     },
+     {
+      "en": "comeback",
+      "ar": "رد قوي / رجوع بعد غياب"
+     },
+     {
+      "en": "hold your own",
+      "ar": "تثبت وتقف قصاد الأقوى"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "\"She held her own against a legend.\" Did she lose badly?",
+      "options": [
+       "Yes",
+       "No — she stayed strong",
+       "She didn't battle",
+       "She fell off"
+      ],
+      "answer": 1,
+      "why": "<b class='en'>hold your own</b> = ثبتّ ماتهزّتش قدام حد أقوى."
+     },
+     {
+      "q": "Which is correct?",
+      "options": [
+       "You're not enough good.",
+       "You're not good enough.",
+       "You're enough not good.",
+       "You're good not enough."
+      ],
+      "answer": 1,
+      "why": "صفة + <b class='en'>enough</b>."
+     },
+     {
+      "q": "\"It was ___ a strong round.\"",
+      "options": [
+       "so",
+       "such",
+       "too",
+       "enough"
+      ],
+      "answer": 1,
+      "why": "<b class='en'>such a</b> + صفة + اسم."
+     },
+     {
+      "q": "Venom called Ziko old. What did Ziko do with that word?",
+      "options": [
+       "He ignored it",
+       "He agreed and went home",
+       "He flipped it: 'old' is inside 'gold'",
+       "He shouted louder"
+      ],
+      "answer": 2,
+      "why": "دي حركة الـ <b class='en'>flip</b>: كلمة الخصم بقت هي السلاح."
+     },
+     {
+      "q": "If someone talks trash to you, what's YOUR style?",
+      "options": [
+       "Stay calm and smile like Ziko",
+       "Shout louder",
+       "Ignore them completely",
+       "Make a joke"
+      ],
+      "answer": null,
+      "why": "Ziko كسب بالهدوء. قول ستايلك: <span class='en'>I usually… because…</span>"
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "You are all bark and no bite",
+      "ar": "إنت كلام كتير ومفيش فعل"
+     },
+     {
+      "en": "This stage is out of your league",
+      "ar": "المسرح ده أعلى من مستواك"
+     },
+     {
+      "en": "You talk so much but say nothing",
+      "ar": "بتتكلم كتير أوي بس مابتقولش حاجة"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "إنت بتتكلم كتير أوي، بس سطورك مش حادة كفاية.",
+      "en": "You talk so much, but your bars aren't sharp enough."
+     },
+     {
+      "ar": "ماتردش بشتيمة: خد كلمته واقلبها عليه.",
+      "en": "Don't answer with an insult: take his word and flip it."
+     },
+     {
+      "ar": "كانت رجعة قوية لدرجة إن القاعة كلها انفجرت.",
+      "en": "It was such a strong comeback that the whole room exploded."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "You're all bark and no bite."
+     },
+     {
+      "en": "A snake that only barks is a dog in a costume."
+     },
+     {
+      "en": "It wasn't just a win. It was a comeback."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "آخر فصل في الحكاية: بعد سنتين، مستوى <b>Ziko</b> وقع، والليلة بيواجه <b>Venom</b>، رابر صغير مغرور بيحفّل عليه بكلام اسمه <b>trash talk</b>، و<b>Nour</b> في الصف الأول. هتتعلم تعبيرات التحفيل، و too و enough و so و such، والأهم: إزاي ترد على إهانة بذكاء من غير شتيمة.",
+ "gloss": [
+  [
+   "costume",
+   "بدلة تنكرية"
+  ]
+ ]
+}

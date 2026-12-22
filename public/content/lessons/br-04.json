@@ -1,0 +1,275 @@
+{
+ "id": "br-04",
+ "track": "br",
+ "lvl": "A2",
+ "title": "الكلام السريع: إزاي أصحاب اللغة بيوصلوا الكلمات ببعض",
+ "minutes": 8,
+ "words": [
+  [
+   "whatcha",
+   "إنت هت… إيه / إنت بت… إيه (اختصار what are you / what do you)"
+  ],
+  [
+   "lemme",
+   "خليني (اختصار let me)"
+  ],
+  [
+   "gimme",
+   "إدّيني (اختصار give me)"
+  ],
+  [
+   "dunno",
+   "مش عارف (اختصار don't know)"
+  ],
+  [
+   "kinda",
+   "kind of = شوية / نوعًا ما"
+  ],
+  [
+   "y'know",
+   "you know = إنت عارف"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Backstage Talk",
+    "text": "It was Nour's first open mic night at the Basement. Her name was third on the list, and her hands were shaking.\n\nZiko found her [backstage]. \"Yo! [Whatcha|whatcha] doing here? You're on in five minutes.\"\n\"I [dunno], man. I'm [kinda] scared. What if I forget my bars?\"\n\"[Lemme] tell you a secret. Everybody's scared. Me too, every single time.\"\n\"Really?\"\n\"Really. [Gimme] your notebook.\" He closed it and put it in her bag. \"You don't need it. Don't [think about|think about] the whole room. [Breathe|breathe] in for four seconds, out for four. Say your first line slower than you want to. And look at three friendly faces, not at the whole room.\"\n\"That's it?\"\n\"That's it. And don't say 'I'm nervous.' Say 'I'm excited.' It's the same feeling, [y'know]? Your body doesn't know the difference.\"\n\nHer phone rang. It was her mum. \"Mum, I'll [call you back|call back]!\"\n\nNour walked on stage, found three smiling faces and started slowly. Her first line was about her own hands: \"My hands are shaking? Relax. They're just practicing the [applause].\" The crowd laughed, and by the second line, she was flying. After the show, everybody wanted to [hang out|hang out] with her.\n\nReal conversations are fast and full of short forms like these. Listen to the story slowly first, then at normal speed. Can you hear how the words join together?",
+    "glossary": [
+     [
+      "backstage",
+      "ورا الكواليس"
+     ],
+     [
+      "whatcha",
+      "إنت هت… إيه / إنت بت… إيه (اختصار what are you / what do you)"
+     ],
+     [
+      "dunno",
+      "مش عارف (اختصار don't know)"
+     ],
+     [
+      "kinda",
+      "kind of = شوية / نوعًا ما"
+     ],
+     [
+      "lemme",
+      "خليني (اختصار let me)"
+     ],
+     [
+      "gimme",
+      "إدّيني (اختصار give me)"
+     ],
+     [
+      "think about",
+      "يفكّر في"
+     ],
+     [
+      "breathe",
+      "يتنفّس"
+     ],
+     [
+      "y'know",
+      "you know = إنت عارف"
+     ],
+     [
+      "call back",
+      "يكلّم حد تاني بعدين / يرد على مكالمته"
+     ],
+     [
+      "applause",
+      "تصفيق"
+     ],
+     [
+      "hang out",
+      "يخرج ويقعد مع صحابه"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "اللي بيتكتب vs اللي بيتقال",
+    "html": "<p class=\"en\">What are you doing? → <b>Whatcha doin'?</b></p>\n<p class=\"en\">Let me see → <b>Lemme see</b> — Give me → <b>Gimme</b></p>\n<p class=\"en\">I don't know → <b>I dunno</b> — kind of → <b>kinda</b> — sort of → <b>sorta</b></p>\n<p class=\"en\">Did you eat? → <b>Didja eat?</b> / <b>Jeet?</b></p>\n<p class=\"en\">an apple → «a-napple» — turn it off → «tur-ni-toff»</p>\n<p>مش لازم تتكلم كده، بس لازم <b>تفهمها</b> لما تسمعها.</p>",
+    "examples": [
+     "Whatcha doing tonight?",
+     "Lemme think about it.",
+     "I dunno, man.",
+     "Gimme a second."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "whatcha",
+      "ar": "إنت هت… إيه / إنت بت… إيه (اختصار what are you / what do you)"
+     },
+     {
+      "en": "lemme",
+      "ar": "خليني (اختصار let me)"
+     },
+     {
+      "en": "gimme",
+      "ar": "إدّيني (اختصار give me)"
+     },
+     {
+      "en": "dunno",
+      "ar": "مش عارف (اختصار don't know)"
+     },
+     {
+      "en": "kinda",
+      "ar": "kind of = شوية / نوعًا ما"
+     },
+     {
+      "en": "y'know",
+      "ar": "you know = إنت عارف"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "\"Gimme a sec\" means…",
+      "options": [
+       "Give me a second",
+       "Gimme is a name",
+       "Get me a sandwich",
+       "Go in a second"
+      ],
+      "answer": 0,
+      "why": "<b>gimme</b> = give me، و <b>sec</b> = second."
+     },
+     {
+      "q": "\"Whatcha want?\" =",
+      "options": [
+       "What you want?",
+       "What do you want?",
+       "Watch what you want",
+       "What a want"
+      ],
+      "answer": 1,
+      "why": "<b>whatcha</b> = what do you / what are you حسب الجملة."
+     },
+     {
+      "q": "\"I'm kinda busy\" means…",
+      "options": [
+       "I'm very busy",
+       "I'm a little busy",
+       "I'm not busy",
+       "I'm kind"
+      ],
+      "answer": 1,
+      "why": "<b>kinda</b> = شوية / نوعًا ما."
+     },
+     {
+      "q": "Which is fine in a job email?",
+      "options": [
+       "I dunno",
+       "Lemme know",
+       "Please let me know",
+       "Gimme info"
+      ],
+      "answer": 2,
+      "why": "في الرسمي: <b>Please let me know</b>."
+     },
+     {
+      "q": "Ziko says: \"Say 'I'm excited', not 'I'm nervous'.\" Why?",
+      "options": [
+       "Excited is an easier word",
+       "It's the same feeling, but your mind sees a chance, not a danger",
+       "Nervous is a bad word",
+       "To lie to the crowd"
+      ],
+      "answer": 1,
+      "why": "ده اسمه <b>reframing</b>: نفس الإحساس، بس بتديله اسم بيساعدك."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "Let me think about it",
+      "ar": "سيبني أفكر فيها"
+     },
+     {
+      "en": "I don't know where he is",
+      "ar": "معرفش هو فين"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "معرفش، أنا خايفة شوية. افرض نسيت الكلام؟",
+      "en": "I don't know, I'm kind of scared. What if I forget my bars?"
+     },
+     {
+      "ar": "سيبني أقولك سر: كله بيخاف، حتى المحترفين.",
+      "en": "Let me tell you a secret: everybody's scared, even the pros."
+     },
+     {
+      "ar": "قول أول سطر ببطء، وبص لتلات وشوش مبتسمة.",
+      "en": "Say your first line slowly and look at three smiling faces."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "Whatcha doing tonight?"
+     },
+     {
+      "en": "Lemme think about it."
+     },
+     {
+      "en": "I dunno, I'm kinda tired."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "<b>Nour</b> كتبت bars ليها، والنهارده أول <b>open mic</b> (ليلة أي حد يطلع فيها يقول الراب بتاعه)، وإيديها بتترعش. ورا الكواليس <b>Ziko</b> بيكلمها بسرعة وبيوصّل الكلمات ببعض (<b>connected speech</b>). هتتعلم تفهم الكلام السريع ده، ووصفة Ziko ضد رهبة المسرح.",
+ "gloss": [
+  [
+   "think about",
+   "يفكّر في"
+  ],
+  [
+   "breathe",
+   "يتنفّس"
+  ],
+  [
+   "call back",
+   "يكلّم حد تاني بعدين / يرد على مكالمته"
+  ],
+  [
+   "applause",
+   "تصفيق"
+  ],
+  [
+   "hang out",
+   "يخرج ويقعد مع صحابه"
+  ],
+  [
+   "backstage",
+   "ورا الكواليس"
+  ]
+ ]
+}

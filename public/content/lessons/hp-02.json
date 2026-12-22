@@ -1,0 +1,235 @@
+{
+ "id": "hp-02",
+ "track": "hp",
+ "lvl": "B1",
+ "title": "هيرميون: البنت اللي بتلاقي حل لكل حاجة",
+ "minutes": 8,
+ "words": [
+  [
+   "figure out",
+   "يفهم / يوصل لحل"
+  ],
+  [
+   "come up with",
+   "يطلع بفكرة"
+  ],
+  [
+   "look into",
+   "يدوّر في الموضوع / يبحث فيه"
+  ],
+  [
+   "run out of",
+   "يخلص منه (حاجة كانت معاه)"
+  ],
+  [
+   "put off",
+   "يأجّل"
+  ],
+  [
+   "catch up (with)",
+   "يلحق / يعوّض اللي فاته"
+  ],
+  [
+   "show off",
+   "يتمنظر / يستعرض"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Hermione Granger: The Girl With a Plan",
+    "text": "Hermione was the kind of student who never [put off] her homework. While Ron and Harry were playing [chess], she was in the library, [looking into|look into] old books that most students had never opened.\n\nSome people thought she was [showing off|show off]. She always raised her hand first and she knew every answer. But when her friends were in trouble, Hermione was the one who [figured out|figure out] what was really going on.\n\nWhen they [ran out of|run out of] ideas, she [came up with|come up with] a new plan. When Harry missed lessons because of his adventures, she helped him [catch up|catch up (with)]. She even helped Neville, who was always losing his homework.\n\nBut there was something behind all that hard work. Hermione's parents weren't [wizards|wizard], and she always felt she had to prove she belonged at Hogwarts. When she made a mistake, she was much harder on herself than anyone else was.\n\nWithout Hermione, Harry and Ron would probably have failed — not only their exams, but their whole mission.",
+    "glossary": [
+     [
+      "put off",
+      "يأجّل"
+     ],
+     [
+      "chess",
+      "الشطرنج"
+     ],
+     [
+      "look into",
+      "يدوّر في الموضوع / يبحث فيه"
+     ],
+     [
+      "show off",
+      "يتمنظر / يستعرض"
+     ],
+     [
+      "figure out",
+      "يفهم / يوصل لحل"
+     ],
+     [
+      "run out of",
+      "يخلص منه (حاجة كانت معاه)"
+     ],
+     [
+      "come up with",
+      "يطلع بفكرة"
+     ],
+     [
+      "catch up (with)",
+      "يلحق / يعوّض اللي فاته"
+     ],
+     [
+      "wizard",
+      "ساحر"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "figure out",
+      "ar": "يفهم / يوصل لحل"
+     },
+     {
+      "en": "come up with",
+      "ar": "يطلع بفكرة"
+     },
+     {
+      "en": "look into",
+      "ar": "يدوّر في الموضوع / يبحث فيه"
+     },
+     {
+      "en": "run out of",
+      "ar": "يخلص منه (حاجة كانت معاه)"
+     },
+     {
+      "en": "put off",
+      "ar": "يأجّل"
+     },
+     {
+      "en": "catch up (with)",
+      "ar": "يلحق / يعوّض اللي فاته"
+     },
+     {
+      "en": "show off",
+      "ar": "يتمنظر / يستعرض"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "I was sick for a week, so now I have to ___ my classes.",
+      "options": [
+       "catch up with",
+       "put off",
+       "show off",
+       "run out of"
+      ],
+      "answer": 0,
+      "why": "<b>catch up with</b> = تلحق وتعوّض اللي فاتك."
+     },
+     {
+      "q": "\"We've run out of coffee\" means…",
+      "options": [
+       "We ran outside for coffee",
+       "We have no coffee left",
+       "We had coffee while running",
+       "Coffee is too expensive"
+      ],
+      "answer": 1,
+      "why": "<b>run out of</b> + حاجة = الحاجة خلصت. We've run out of money = الفلوس خلصت."
+     },
+     {
+      "q": "Which sentence is correct?",
+      "options": [
+       "She came up a good idea.",
+       "She came with up a good idea.",
+       "She came up with a good idea.",
+       "She came a good idea up."
+      ],
+      "answer": 2,
+      "why": "الـ phrasal verb اللي من 3 كلمات بيفضل مع بعض: <b>come up with</b> + الحاجة."
+     },
+     {
+      "q": "\"Let's put the meeting off\" — what does this mean?",
+      "options": [
+       "Cancel the meeting forever",
+       "Move the meeting to a later time",
+       "Start the meeting now",
+       "Close the door"
+      ],
+      "answer": 1,
+      "why": "<b>put off</b> = تأجّل. وينفع تقسمها: put <b>the meeting</b> off أو put off <b>the meeting</b>."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "We ran out of time",
+      "ar": "الوقت خلص مننا"
+     },
+     {
+      "en": "Can you figure it out",
+      "ar": "تقدر تلاقي لها حل؟"
+     },
+     {
+      "en": "I need to catch up with my work",
+      "ar": "محتاج ألحق الشغل اللي فاتني"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "هيرميون دايمًا بتطلع بخطة لما الكل بيخلص منه الأفكار.",
+      "en": "Hermione always comes up with a plan when everyone runs out of ideas."
+     },
+     {
+      "ar": "ماتأجلش الشغل لحد آخر يوم.",
+      "en": "Don't put off your work until the last day."
+     },
+     {
+      "ar": "هي مش بتتمنظر، هي بس عايزة تثبت نفسها.",
+      "en": "She isn't showing off; she just wants to prove herself."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "I can't figure it out."
+     },
+     {
+      "en": "We've run out of time."
+     },
+     {
+      "en": "Stop putting it off!"
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "الدرس اللي فات حللنا <b>Neville</b>: عايز إيه، خايف من إيه، واتغيّر إزاي. النهارده دور <b>Hermione</b>: أشطر طالبة في Hogwarts، وأقرب صاحبة لهاري ولصاحبه الأنتيم <b>Ron</b>. ناس كتير شايفاها «دحيحة» وبتتمنظر، بس في كل مصيبة هي اللي بتلاقي الحل. من حكايتها هتاخد 7 phrasal verbs بتتقال كل يوم في الكلام والشغل.",
+ "gloss": [
+  [
+   "chess",
+   "الشطرنج"
+  ],
+  [
+   "wizard",
+   "ساحر"
+  ]
+ ]
+}

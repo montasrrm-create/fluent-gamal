@@ -1,0 +1,264 @@
+{
+ "id": "cm-04",
+ "track": "cm",
+ "lvl": "A2",
+ "title": "حروف الجر اللي بتلزق في الكلام",
+ "minutes": 8,
+ "words": [
+  [
+   "interested in",
+   "مهتم بـ"
+  ],
+  [
+   "good at",
+   "شاطر في"
+  ],
+  [
+   "afraid of",
+   "خايف من"
+  ],
+  [
+   "proud of",
+   "فخور بـ"
+  ],
+  [
+   "depend on",
+   "يعتمد على"
+  ],
+  [
+   "wait for",
+   "يستنى"
+  ],
+  [
+   "apply for",
+   "يقدّم على"
+  ],
+  [
+   "listen to",
+   "يسمع لـ"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "A Message to My Future Self",
+    "text": "Dear future me,\n\nRight now, I'm [interested in|interested in] so many things: business, psychology, AI and rap. I'm [good at|good at] [analysing|analyse] people, but I'm still [afraid of|afraid of] speaking English in front of others. Still, last month, at my first tech [meetup], I talked to a stranger in English for twenty minutes, and nothing bad happened. That stranger is now my boss!\n\nI've decided to stop [waiting for|wait for] the \"perfect moment\". Every day, I [listen to|listen to] English, I [practise] speaking, and I write a little. My success doesn't [depend on|depend on] talent — it depends on what I do every day.\n\nOne day, I'll [apply for|apply for] a job abroad, and I'll do the interview in English without fear. When that happens, I want you to remember this message — and be [proud of|proud of] how far we've come.\n\n— Omar",
+    "glossary": [
+     [
+      "interested in",
+      "مهتم بـ"
+     ],
+     [
+      "good at",
+      "شاطر في"
+     ],
+     [
+      "analyse",
+      "يحلّل"
+     ],
+     [
+      "afraid of",
+      "خايف من"
+     ],
+     [
+      "meetup",
+      "تجمّع لناس شغالة في نفس المجال"
+     ],
+     [
+      "wait for",
+      "يستنى"
+     ],
+     [
+      "listen to",
+      "يسمع لـ"
+     ],
+     [
+      "practise",
+      "يتمرّن"
+     ],
+     [
+      "depend on",
+      "يعتمد على"
+     ],
+     [
+      "apply for",
+      "يقدّم على"
+     ],
+     [
+      "proud of",
+      "فخور بـ"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "احفظها قطعة واحدة",
+    "html": "<p><b>فعل + حرف</b>: <span class=\"en\">depend <b>on</b>, listen <b>to</b>, wait <b>for</b>, look <b>for</b>, think <b>about</b>, belong <b>to</b>, apply <b>for</b></span></p>\n<p><b>صفة + حرف</b>: <span class=\"en\">good <b>at</b>, interested <b>in</b>, afraid <b>of</b>, proud <b>of</b>, married <b>to</b>, angry <b>with</b> (someone), excited <b>about</b></span></p>\n<p>⚠️ أخطاء العرب الشهيرة:<br>\n<span class=\"en\">❌ married with → ✅ married <b>to</b></span><br>\n<span class=\"en\">❌ depend of → ✅ depend <b>on</b></span><br>\n<span class=\"en\">❌ discuss about → ✅ discuss (من غير حرف)</span></p>",
+    "examples": [
+     "I'm interested in psychology.",
+     "She's really good at coding.",
+     "It depends on the price.",
+     "He's married to a doctor."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "interested in",
+      "ar": "مهتم بـ"
+     },
+     {
+      "en": "good at",
+      "ar": "شاطر في"
+     },
+     {
+      "en": "afraid of",
+      "ar": "خايف من"
+     },
+     {
+      "en": "proud of",
+      "ar": "فخور بـ"
+     },
+     {
+      "en": "depend on",
+      "ar": "يعتمد على"
+     },
+     {
+      "en": "wait for",
+      "ar": "يستنى"
+     },
+     {
+      "en": "apply for",
+      "ar": "يقدّم على"
+     },
+     {
+      "en": "listen to",
+      "ar": "يسمع لـ"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "Which is correct?",
+      "options": [
+       "I'm interesting in music.",
+       "I'm interested in music.",
+       "I'm interested on music.",
+       "I interest in music."
+      ],
+      "answer": 1,
+      "why": "<b>interested in</b> = أنا مهتم. أما <b>interesting</b> فمعناها «ممتع». الفرق: The film is interesting / I'm interested."
+     },
+     {
+      "q": "Let's discuss ___ the plan.",
+      "options": [
+       "about",
+       "on",
+       "— (nothing)",
+       "of"
+      ],
+      "answer": 2,
+      "why": "<b>discuss</b> مابياخدش حرف جر: Let's discuss the plan."
+     },
+     {
+      "q": "I applied ___ a job at Google.",
+      "options": [
+       "to",
+       "for",
+       "in",
+       "at"
+      ],
+      "answer": 1,
+      "why": "<b>apply for</b> + الوظيفة، و <b>apply to</b> + الشركة."
+     },
+     {
+      "q": "She's very proud ___ her son.",
+      "options": [
+       "on",
+       "about",
+       "of",
+       "with"
+      ],
+      "answer": 2,
+      "why": "<b>proud of</b>."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "I'm interested in psychology and business",
+      "ar": "أنا مهتم بعلم النفس والبيزنس"
+     },
+     {
+      "en": "It depends on what you do every day",
+      "ar": "ده بيعتمد على اللي بتعمله كل يوم"
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "أنا مهتم بالبيزنس، وشاطر في تحليل الناس.",
+      "en": "I'm interested in business, and I'm good at analysing people."
+     },
+     {
+      "ar": "لسه خايف أتكلم إنجليزي قدام الناس، بس بتمرن كل يوم.",
+      "en": "I'm still afraid of speaking English in front of people, but I practise every day."
+     },
+     {
+      "ar": "يوم من الأيام هقدّم على شغل بره، وهبقى فخور بنفسي.",
+      "en": "One day, I'll apply for a job abroad, and I'll be proud of myself."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "I'm interested in psychology and business."
+     },
+     {
+      "en": "It depends on what you do every day."
+     },
+     {
+      "en": "I'm proud of how far I've come."
+     }
+    ]
+   }
+  }
+ ],
+ "intro": "<b>Omar</b> كتب رسالة لنفسه يفتحها بعد سنة. الرسالة دي نفسها أحسن إجابة لأشهر سؤال في الإنترفيوهات: <b>Tell me about yourself</b>. ومعاها هتحفظ حروف الجر مع الكلمة اللي قبلها كقطعة واحدة (<b>interested in</b>، <b>good at</b>) بدل ما تحفظها لوحدها.",
+ "gloss": [
+  [
+   "analyse",
+   "يحلّل"
+  ],
+  [
+   "meetup",
+   "تجمّع لناس شغالة في نفس المجال"
+  ],
+  [
+   "practise",
+   "يتمرّن"
+  ]
+ ]
+}
