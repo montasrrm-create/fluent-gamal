@@ -41,10 +41,10 @@ test("the card: note, hearing normally and slowly, X closes", () => {
   fireEvent.click(word("running"));
   expect(lit()).toEqual(["running", "out", "of"]);
   expect(card()!.textContent).toContain("لما حاجة تقرّب تخلص");
-  expect(said).toEqual([]);
+  expect(said).toEqual(["run out of"]);
   fireEvent.click(screen.getByRole("button", { name: "اسمع" }));
   fireEvent.click(screen.getByRole("button", { name: "اسمع ببطء" }));
-  expect(said).toEqual(["run out of", "run out of"]);
+  expect(said).toEqual(["run out of", "run out of", "run out of"]);
   expect(card()).not.toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "اقفل" }));
   expect(card()).toBeNull();

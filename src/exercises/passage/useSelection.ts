@@ -1,7 +1,8 @@
 // Which unit is open and which word Tab lands on; arrows walk the words, Escape or a tap on empty space closes.
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { sideFor, type CardSide } from "../_core/MeaningCard";
+import { useCallback, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 
-export interface Picked { p: number; unit: number; token: number }
+export interface Picked { p: number; unit: number; token: number; side: CardSide }
 
 const STEP: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 
@@ -10,18 +11,12 @@ export function useSelection(first: { p: number; token: number }) {
   const [picked, setPicked] = useState<Picked | null>(null);
   const [rover, setRover] = useState(first);
   const onPick = useCallback((p: number, unit: number, token: number) => {
-    setPicked({ p, unit, token });
+    const el = root.current?.querySelector(`[data-w="${p}:${token}"]`);
+    setPicked({ p, unit, token, side: el ? sideFor(el) : "bottom" });
     setRover({ p, token });
   }, []);
 
   const word = (id: string) => root.current?.querySelector<HTMLElement>(`[data-w="${id}"]`);
-  // the card sits over the bottom of the screen: a tapped word under it is scrolled back into sight
-  useEffect(() => {
-    const el = picked && word(`${picked.p}:${picked.token}`);
-    const card = root.current?.querySelector("[data-card]");
-    if (el && card && el.getBoundingClientRect().bottom > card.getBoundingClientRect().top) el.scrollIntoView?.({ block: "center" });
-  }, [picked]);
-
   const close = () => {
     if (picked) word(`${picked.p}:${picked.token}`)?.focus();
     setPicked(null);

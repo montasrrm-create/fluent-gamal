@@ -48,7 +48,7 @@ test("the component: an answer shows why and is saved; the round ends with the r
   const one: GrammarUnit = { ...unit, items: unit.items.slice(0, 4) };
   const { container } = render(<Drill pool={poolOf([one])} questions={1} progress={progress} onDone={() => undefined} />);
   for (let i = 0; i < 4 && !screen.queryByText("من أول مرة"); i++) {
-    const give = screen.queryByText("مش عارف، وريني الإجابة");
+    const give = screen.queryByText("وريني الإجابة");
     fireEvent.click(give ?? container.querySelector<HTMLElement>("[data-state=idle]") ?? screen.getByText("صح"));
     expect(container.querySelector("[data-why]")?.textContent?.length).toBeGreaterThan(20);
     fireEvent.click(screen.queryByText("كمّل") ?? screen.getByText("النتيجة"));

@@ -6,6 +6,7 @@
 }
 
 .word {
+  border-radius: 4px;
   cursor: pointer;
   user-select: text;
 }
@@ -14,10 +15,10 @@
   white-space: pre-wrap;
 }
 
-/* a faint line so learners notice that these words are one unit */
+/* the words of one unit (a phrasal verb, a term) share a soft shade: no line under them (DESIGN-SYSTEM.md) */
 .multi {
-  text-decoration: underline dotted var(--text-3);
-  text-underline-offset: 0.35em;
+  background: var(--primary-soft);
+  color: var(--focus);
 }
 
 .word:focus-visible {
@@ -25,9 +26,8 @@
   outline-offset: 2px;
 }
 
+/* the open unit: colour only, so nothing around it moves */
 .on {
-  background: var(--primary);
-  color: var(--on-primary);
-  text-decoration-color: var(--on-primary);
-  box-decoration-break: clone;
+  background: var(--selection);
+  color: var(--text);
 }

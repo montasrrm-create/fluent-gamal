@@ -18,6 +18,19 @@ test("invalid data is an error with details, never a half lesson", async () => {
   expect(!r.ok && r.details?.length).toBeGreaterThan(0);
 });
 
+test("one broken step and one unknown type are left out, the lesson opens", async () => {
+  const steps = [{ type: "gaps", data: {} }, { type: "hologram", data: {} }, { type: "gaps", data: gaps }];
+  const r = await loadLesson(content({ ok: true, body: { format: "new", data: { ...good, steps } } }), "hp-01");
+  expect(r.ok && r.lesson.steps.map(s => s.type)).toEqual(["gaps"]);
+  expect(r.ok && r.left).toHaveLength(2);
+});
+
+test("a text that is too long, an emoji or a new field never closes a lesson", async () => {
+  const note = { type: "note", data: { title: "عنوان 🎉", html: `<p>${"كلام طويل ".repeat(400)}</p>`, future: 1 } };
+  const r = await loadLesson(content({ ok: true, body: { format: "new", data: { ...good, extra: true, steps: [note] } } }), "hp-01");
+  expect(r.ok && r.lesson.steps).toHaveLength(1);
+});
+
 test("content errors pass through", async () => {
   expect(await loadLesson(content({ ok: false, error: "pro_required" }), "x")).toEqual({ ok: false, error: "pro_required" });
 });

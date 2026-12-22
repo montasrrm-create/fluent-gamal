@@ -21,24 +21,30 @@ test("no story markup reaches the page: brackets and keys are gone", () => {
   expect(container.textContent).toContain("came up with");
 });
 
-test("tapping a term opens its meaning (aria-expanded), speaks it, and tapping again closes it", () => {
-  const { said } = setup();
+const card = () => screen.queryByRole("region", { name: "معنى الكلمة" });
+
+test("tapping a term speaks it and opens its meaning outside the text; the sentence itself does not change", () => {
+  const { said, container } = setup();
+  const text = container.querySelector("article")!.textContent;
   const [word] = screen.getAllByRole("button", { name: "stubborn" });
   fireEvent.click(word!);
-  expect(word!.getAttribute("aria-expanded")).toBe("true");
-  expect(screen.getByRole("note").textContent).toBe("عنيد / راسه ناشفة");
+  expect(word!.getAttribute("aria-pressed")).toBe("true");
+  expect(card()!.textContent).toContain("عنيد / راسه ناشفة");
+  expect(container.querySelector("article")!.contains(card())).toBe(false);
+  expect(container.querySelector("article")!.textContent).toBe(text);
   expect(said).toEqual(["stubborn"]);
   fireEvent.click(word!);
-  expect(word!.getAttribute("aria-expanded")).toBe("false");
-  expect(screen.queryByRole("note")).toBeNull();
+  expect(card()).toBeNull();
 });
 
-test("only one meaning is open at a time", () => {
-  setup();
+test("only one meaning is open at a time; a tap elsewhere closes it", () => {
+  const { container } = setup();
   fireEvent.click(screen.getByRole("button", { name: "risk" }));
   fireEvent.click(screen.getByRole("button", { name: "crunchy" }));
-  expect(screen.getAllByRole("note")).toHaveLength(1);
-  expect(screen.getByRole("note").textContent).toBe("مقرمش");
+  expect(screen.getAllByRole("region")).toHaveLength(1);
+  expect(card()!.textContent).toContain("مقرمش");
+  fireEvent.click(container.querySelector("h2")!);
+  expect(card()).toBeNull();
 });
 
 test("«اسمع القصة» reads the title, then each paragraph without markup", async () => {

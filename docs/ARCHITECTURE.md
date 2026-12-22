@@ -2,7 +2,7 @@
 
 # الـ architecture: فين كل حاجة
 
-الخطة الكاملة والسبب في `../../ARCHITECTURE-PLAN.md`. القرارات مكتوبة في `docs/decisions/`.
+الخطة الكاملة والسبب في `../../ARCHITECTURE-PLAN.md`. القرارات مكتوبة في `docs/decisions/`. **قبل أي تعديل في الشكل اقرا `docs/DESIGN-SYSTEM.md`.**
 
 ## الطبقات (من تحت لفوق)
 
@@ -29,7 +29,10 @@
 | نوع خطوة جديد في رفع الدروس | ملف في `server/modules/authoring/steps/` واسمه في `steps/index.ts` |
 | أداة MCP جديدة | `server/modules/mcp/tools/` |
 | feature جديدة (بحث، دفع، محادثات) | فولدر جديد في `server/modules/`، وتسجيله في `server/container.ts` و`server/app.ts` |
-| قاعدة بيانات تانية | adapter جديد في `server/core/db/` |
+| قاعدة بيانات تانية | adapter جديد في `server/core/db/`، وسطر في `connect.ts`، وسطر في `scripts/lib/engines.mjs` عشان نفس الاختبارات تمشي عليها |
+| شركة AI أو صوت تانية | adapter جديد في `server/core/ai/`، وسطر في `providers.ts`، والاختيار بـ `AI_PROVIDER` |
+| استضافة تانية | ملف في `server/platform/`: ‏`pages.ts` لـ Cloudflare، و`node.ts` لأي سيرفر عليه Node. ملفات الـ VPS في `deploy/vps/` |
+| نقل البيانات من قاعدة لقاعدة | `scripts/move-database.mjs` |
 
 اختبار نسخة منشورة: `node scripts/smoke-host.mjs <الموقع> <نسخة للمقارنة> [ملف المفتاح]`. المفتاح بيتحط مع `dev` بس، مش مع الموقع الأساسي.
 
@@ -38,6 +41,9 @@
 | عايز | روح على |
 |---|---|
 | نوع سؤال جديد | `npm run new:exercise <type> "<الاسم>"`، وبعدين املا الـ TODO |
+| القطعة اللي كل كلمة فيها بتتداس | `src/exercises/passage/`، وقواعد مطابقة الـ phrasal verbs في `shared/` (السيرفر بياخد نسخة متولّدة منها) |
+| كلام عربي وإنجليزي شكله غلط | `src/ui/text/` (العرض)، و`server/modules/authoring/text/` (وقت الرفع). ممنوع تصلّحه في درس لوحده |
+| درس مش راضي يفتح | `src/exercises/playable.ts`: الخطوة المكسورة بتتشال لوحدها وتتسجل، والباقي بيفتح |
 | شكل سؤال معيّن | `src/exercises/<type>/View.tsx` و`View.module.css` |
 | تصحيح سؤال معيّن | `src/exercises/<type>/check.ts` |
 | شكل بيانات سؤال في الدرس | `src/exercises/<type>/kind.ts` |
@@ -55,7 +61,7 @@
 |---|---|
 | `npm run check` | الأنواع، وlint (ESLint، وstylelint، وحدود الطبقات)، والـ unit tests، واختبارات السيرفر، وإن `dist/` مبنية من آخر كود |
 | `npm run e2e` | كل الصفحات والتمارين في متصفح حقيقي على 360 و768 و1280 |
-| `npm run audit:text` | مكان كل حرف عربي وإنجليزي في كل شاشة من كل درس وقاعدة (على `dist/`) |
+| `npm run audit:text` | مكان كل حرف عربي وإنجليزي في كل شاشة من كل درس وقاعدة (على `dist/`)، ومعاهم درس الفخاخ `scripts/fixtures/tricky-lesson.json`. جزء بس: `-- --match "id=hp"` |
 | `npm run test:offline` | إن التطبيق والدروس بتفتح من غير نت (على `dist/`) |
 
 ## النشر

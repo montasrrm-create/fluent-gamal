@@ -6,6 +6,7 @@ import { Card } from "@ui/Card/Card";
 import { WordDiff } from "@ui/WordDiff/WordDiff";
 import type { ExerciseViewProps } from "../_core/view";
 import { SpeakButton } from "../_core/SpeakButton";
+import { MicButton } from "../_core/MicButton";
 import { MicNote } from "../_core/MicNote";
 import { useListen } from "../_core/useListen";
 import type { ShadowItem } from "./kind";
@@ -38,7 +39,7 @@ export default function ShadowView({ item, onResult }: ExerciseViewProps<ShadowI
   const [tries, setTries] = useState(0);
   const [solved, setSolved] = useState(false);
 
-  const { canListen, listening, listen, problem } = useListen(text => {
+  const { canListen, mic, listen, problem } = useListen(text => {
     const check = checkShadow(item, text, tries + 1);
     setTries(tries + 1);
     setPhase({ at: "scored", check, heard: text });
@@ -59,9 +60,7 @@ export default function ShadowView({ item, onResult }: ExerciseViewProps<ShadowI
           <SpeakButton text={item.en} look="button" slow />
         </div>
         {canListen ? (
-          <Button variant="primary" size="lg" block icon={listening ? "square" : "mic"} pressed={listening} onClick={start}>
-            {listening ? "بسمعك… دوس لما تخلّص" : "قول الجملة"}
-          </Button>
+          <MicButton state={mic} onTap={start} extra={solved}>{phase.at === "scored" ? "قولها تاني" : "قول الجملة"}</MicButton>
         ) : (
           <>
             <p className={css.note}>المايك مش متاح على الجهاز ده. اسمع الجملة وقولها بصوت عالي</p>

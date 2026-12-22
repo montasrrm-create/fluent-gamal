@@ -25,7 +25,7 @@ export function TypeQuestion({ p, answered, onAnswer }: Props) {
           <div className={css.row}>
             {hint ? <p className={css.hint}>بتبدأ بـ: <b lang="en" dir="ltr">{firstLetters(p.answer)}</b></p>
               : <Button variant="ghost" icon="lightbulb" onClick={() => setHint(true)}>لمحة</Button>}
-            <Button variant="ghost" icon="eye" onClick={() => onAnswer(false, true)}>مش عارف، وريني الإجابة</Button>
+            <Button variant="ghost" icon="eye" onClick={() => onAnswer(false, true)}>وريني الإجابة</Button>
           </div>
         </>
       )}

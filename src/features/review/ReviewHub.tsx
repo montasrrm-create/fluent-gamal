@@ -32,8 +32,8 @@ function wordsText(w: Waiting): ReactNode {
   return w.words ? "مفيش كلمات ميعادها النهارده. ارجع بكرة." : "خلّص أول درس والكلمات هتظهر هنا.";
 }
 const laterText = (n: number): ReactNode =>
-  (n ? <>{countedNoun(n, "تمرين", "تمارين")} عدّيته أو دوست فيه «مش عارف». مستنيينك هنا وقت ما تحب.</>
-    : "أي تمرين تتخطّاه أو تدوس فيه «مش عارف» هيستناك هنا، فاتخطّى وإنت مرتاح.");
+  (n ? <>{countedNoun(n, "تمرين", "تمارين")} عدّيته أو دوست فيه «وريني الإجابة». مستنيينك هنا وقت ما تحب.</>
+    : "أي تمرين تتخطّاه أو تدوس فيه «وريني الإجابة» هيستناك هنا، فاتخطّى وإنت مرتاح.");
 
 export function ReviewHub({ waiting: w, onStart }: { waiting: Waiting; onStart: (s: Session) => void }) {
   const first = mostUseful(w);

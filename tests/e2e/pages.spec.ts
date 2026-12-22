@@ -35,7 +35,7 @@ test("topics: a track opens its lessons", async ({ page }) => {
 for (const type of ["story", "words", "gaps", "quiz", "order", "translate", "shadow"]) {
   test(`practice ${type}: a whole round`, async ({ page }) => {
     const errors = await openAs(page, LEARNER, `/practice.html?type=${type}`);
-    const end = page.locator("[data-src='ui/EndCard/EndCard.tsx']"), next = button(page, /^(كمّل|تخطّى، سيبه لبعدين|خلصت القصة)$/).first();
+    const end = page.locator("[data-src='ui/EndCard/EndCard.tsx']"), next = button(page, /^(كمّل|تخطّى|خلصت القصة)$/).first();
     await next.waitFor();
     await looksRight(page, `practice-${type}`, errors);
     for (let i = 0; i < 30 && !(await end.count()); i++) await next.click();
@@ -48,7 +48,7 @@ test("review: mistakes of every form explain the answer; the hub counts go down 
   const errors = await openAs(page, LEARNER, "/review.html");
   await button(page, "راجع غلطاتك").click();
   for (let i = 0; i < 4; i++) {
-    await button(page, /مش عارف/).click();
+    await button(page, /^وريني الإجابة$/).click();
     await expect(page.getByText("دي الإجابة الصح")).toBeVisible();
     await expect(page.locator("[data-src='ui/Why/Why.tsx']")).toBeVisible();   // old mistakes: looked up in their lesson
     await looksRight(page, `review-${i}`, errors);
@@ -66,7 +66,7 @@ test("grammar: a round from the rule to the stars, with a reason after every ans
   const errors = await openAs(page, LEARNER, "/grammar.html?u=g-pres");
   await button(page, /جولة كمان/).click();
   for (let i = 0; i < 40 && !(await page.locator("[data-src='exercises/_drill/DrillEnd.tsx']").count()); i++) {
-    const give = button(page, /مش عارف|^غلط$/), pick = page.locator("button[data-state=idle], [lang=en][dir=ltr] > button");
+    const give = button(page, /^وريني الإجابة$|^غلط$/), pick = page.locator("button[data-state=idle], [lang=en][dir=ltr] > button");
     await give.or(pick).first().waitFor();
     if (await give.count()) await give.first().click(); else await pick.first().click();   // right or wrong: a reason either way
     await expect(page.locator("[data-src='ui/Why/Why.tsx']").first()).toBeVisible();

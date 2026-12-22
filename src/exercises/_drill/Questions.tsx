@@ -74,7 +74,7 @@ function OrderQuestion({ p, answered, onAnswer }: Of<"order">) {
   return (
     <div className={css.stack} inert={answered}>
       <OrderView item={toItem({ en: p.full, ar: p.ar }, 0)} onResult={r => onAnswer(r.verdict === "right")} />
-      {!answered && <Button variant="ghost" icon="eye" onClick={() => onAnswer(false, true)}>مش عارف، وريني الإجابة</Button>}
+      {!answered && <Button variant="ghost" icon="eye" onClick={() => onAnswer(false, true)}>وريني الإجابة</Button>}
     </div>
   );
 }

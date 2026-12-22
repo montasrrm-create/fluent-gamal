@@ -38,7 +38,7 @@ export function AskMistake({ mistake: m, onReply }: Props) {
       {m.t === "mcq" ? <Card><div className={css.stack}>{head}{body}</div></Card> : <>{head}{body}</>}
       {!answered && (m.t === "say"
         ? <Button variant="ghost" icon="chevrons-left" onClick={() => reply("later")}>مش دلوقتي، سيبها لبعدين</Button>
-        : <Button variant="ghost" icon="eye" onClick={() => reply("unknown")}>مش عارف، وريني الإجابة</Button>)}
+        : <Button variant="ghost" icon="eye" onClick={() => reply("unknown")}>وريني الإجابة</Button>)}
     </div>
   );
 }

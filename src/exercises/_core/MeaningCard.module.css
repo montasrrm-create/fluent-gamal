@@ -1,0 +1,53 @@
+.card {
+  position: fixed;
+  z-index: 30;
+  inset-inline: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-inline-size: 34rem;
+  max-block-size: 45vh;
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4);
+  overflow-y: auto;
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-lg);
+  background: var(--surface-3);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+.bottom {
+  inset-block-end: calc(var(--safe-b) + var(--space-3));
+}
+
+/* under the bar with the progress and the exit button */
+.top {
+  inset-block-start: 4.5rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.word {
+  flex: 1;
+  min-inline-size: 0;
+  font-size: 1.15rem;
+  text-align: end;   /* it is left-to-right text in a right-to-left card */
+  overflow-wrap: anywhere;
+}
+
+.meaning {
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}

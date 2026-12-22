@@ -5,11 +5,6 @@
   min-inline-size: 0;
 }
 
-/* room to scroll the last lines and the finish button above the fixed card */
-.open {
-  padding-block-end: 12rem;
-}
-
 .listen {
   display: flex;
   flex-wrap: wrap;

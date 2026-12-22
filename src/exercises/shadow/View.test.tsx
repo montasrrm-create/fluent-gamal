@@ -33,7 +33,7 @@ test("a low score is wrong and marks the missed words; a retry at 100% is right 
   await screen.findByText("60%");
   expect(screen.getByText(/^جرّب تاني/)).toBeTruthy();
   expect([...document.querySelectorAll('[data-hit="false"]')].map(e => e.textContent)).toEqual(["want", "to"]);
-  fireEvent.click(screen.getByText("قول الجملة"));
+  fireEvent.click(screen.getByText("قولها تاني"));
   await screen.findByText("100%");
   expect(screen.getByText("ممتاز")).toBeTruthy();
   expect(results).toEqual([{ verdict: "wrong", tries: 1, score: 60 }, { verdict: "right", tries: 2, score: 100 }]);
@@ -43,7 +43,7 @@ test("after right, more tries are practice only (no new result)", async () => {
   const { results } = setup({ listen: hearing("I want go home", "I go home") });
   fireEvent.click(screen.getByText("قول الجملة"));
   await screen.findByText("كويس جدًا");
-  fireEvent.click(screen.getByText("قول الجملة"));
+  fireEvent.click(screen.getByText("قولها تاني"));
   await screen.findByText("60%");
   expect(results).toEqual([{ verdict: "right", tries: 1, score: 80 }]);
 });
@@ -60,8 +60,11 @@ test("a second tap while listening ends it", () => {
   const stop = vi.fn();
   setup({ stop, listen: () => new Promise(() => undefined) });
   fireEvent.click(screen.getByText("قول الجملة"));
-  fireEvent.click(screen.getByText(/^بسمعك/));
+  const live = screen.getByText("اتكلم، سامعك").closest("button")!;
+  expect(live.getAttribute("aria-busy")).toBeNull();                 // an open mic is not "loading"
+  fireEvent.click(live);
   expect(stop).toHaveBeenCalledTimes(1);
+  expect(screen.getByText("بشوف قلت إيه…").closest("button")!.getAttribute("aria-busy")).toBe("true");
 });
 
 test("no mic → note and «قلتها» gives done", async () => {

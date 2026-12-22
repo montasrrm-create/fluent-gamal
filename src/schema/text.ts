@@ -1,6 +1,7 @@
 // Text field rules shared by every content schema (client, server, MCP, scripts).
 // One place decides what "plain text", "rich HTML" and "an English sentence" mean.
 import { z } from "zod";
+import { STYLE } from "./tolerant";
 
 const EMOJI = /\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]|\u200D|\u20E3/u;
 const RICH_MARKERS = /❌\uFE0F?|✅\uFE0F?|✔\uFE0F?|⚠\uFE0F?|💡/gu;
@@ -13,15 +14,15 @@ export const plain = (max: number, min = 1) =>
   z.string()
     .min(min, `must not be empty${min > 1 ? ` (at least ${min} characters)` : ""}`)
     .max(max, `too long (max ${max} characters)`)
-    .refine(v => v === v.trim(), "remove leading/trailing spaces")
-    .refine(v => !/[<>]/.test(v), "plain text only, no HTML tags or < > characters")
-    .refine(v => !EMOJI.test(v), "no emoji allowed (the UI uses icons, never emoji)");
+    .refine(v => v === v.trim(), { message: "remove leading/trailing spaces", params: STYLE })
+    .refine(v => !/[<>]/.test(v), { message: "plain text only, no HTML tags or < > characters", params: STYLE })
+    .refine(v => !EMOJI.test(v), { message: "no emoji allowed (the UI uses icons, never emoji)", params: STYLE });
 
 /** Arabic (Egyptian) text */
-export const arabic = (max: number, min = 3) => plain(max, min).refine(v => ARABIC.test(v), "must be Arabic (Egyptian)");
+export const arabic = (max: number, min = 3) => plain(max, min).refine(v => ARABIC.test(v), { message: "must be Arabic (Egyptian)", params: STYLE });
 
 /** an English sentence: plain, no Arabic letters */
-export const english = (max: number) => plain(max).refine(v => !ARABIC.test(v), "must be English (no Arabic letters)");
+export const english = (max: number) => plain(max).refine(v => !ARABIC.test(v), { message: "must be English (no Arabic letters)", params: STYLE });
 
 function richProblem(v: string): string | null {
   if (EMOJI.test(v.replace(RICH_MARKERS, ""))) return "no emoji allowed (only the markers ❌ ✅ ⚠️ 💡, which become icons)";
@@ -38,7 +39,7 @@ function richProblem(v: string): string | null {
 export const rich = (max: number) =>
   z.string().min(1).max(max, `too long (max ${max} characters)`).superRefine((v, ctx) => {
     const p = richProblem(v);
-    if (p) ctx.addIssue({ code: "custom", message: p });
+    if (p) ctx.addIssue({ code: "custom", message: p, params: STYLE });   // unknown tags are dropped when shown
   });
 
 /** "why is this the answer": shown after every question, right or wrong. Required for uploads (server/modules/authoring);

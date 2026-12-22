@@ -1,13 +1,14 @@
 // القطعة, the whole step: listen (title then paragraph by paragraph), the passage as ordinary text where every
 // word can be tapped (a whole phrasal verb or term lights up), the meaning card, and «خلصت القطعة».
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Button } from "@ui/Button/Button";
 import { Card } from "@ui/Card/Card";
 import { Icon } from "@ui/Icon/Icon";
 import { useReadAloud } from "../_core/useReadAloud";
+import { useCapabilities } from "../_core/capabilities";
 import type { ContentViewProps } from "../_core/view";
 import type { PassageData } from "./kind";
-import { MeaningCard } from "./MeaningCard";
+import { MeaningCard } from "../_core/MeaningCard";
 import { Paragraph } from "./Paragraph";
 import { analyse } from "./shared/match";
 import { useSelection } from "./useSelection";
@@ -31,27 +32,29 @@ export default function PassageView({ data, onDone }: ContentViewProps<PassageDa
   const parts = useMemo(() => [data.title, ...paras.map(p => p.text)], [data.title, paras]);
   const start = paras[0]?.unitOf.findIndex(u => u >= 0) ?? 0;
   const { root, picked, rover, onPick, close, onKeyDown, onClick } = useSelection({ p: 0, token: start });
+  const { speak } = useCapabilities();
+  const pick = useCallback((p: number, u: number, token: number) => { onPick(p, u, token); void speak(paras[p]?.units[u]?.label ?? ""); }, [paras, onPick, speak]);
   const unit = picked ? paras[picked.p]?.units[picked.unit] : undefined;
 
   return (
-    <div data-src={__FILE__} ref={root} className={unit ? `${css.passage} ${css.open}` : css.passage}
+    <div data-src={__FILE__} ref={root} className={css.passage}
       onKeyDown={onKeyDown} onClick={onClick}>
       <Listen parts={parts} />
       <p className={css.hint}>
         <Icon name="hand" />
-        <span>دوس على أي كلمة تعرف معناها. الكلام اللي تحته نقط معناه واحد مع بعضه.</span>
+        <span>دوس على أي كلمة تعرف معناها. المتظلل تعبير كامل، معناه مع بعضه.</span>
       </p>
       <Card>
         <article className={css.article} lang="en" dir="ltr">
           <h2 className={css.title}>{data.title}</h2>
           {paras.map((p, i) => (
-            <Paragraph key={i} para={p} index={i} onPick={onPick}
+            <Paragraph key={i} para={p} index={i} onPick={pick}
               selected={picked?.p === i ? picked.unit : -1} rover={rover.p === i ? rover.token : -1} />
           ))}
         </article>
       </Card>
       <Button variant="primary" block icon="circle-check" onClick={onDone}>خلصت القطعة</Button>
-      <div aria-live="polite">{unit && <MeaningCard unit={unit} onClose={close} />}</div>
+      <div aria-live="polite">{unit && picked && <MeaningCard word={unit.label} meaning={unit.ar} note={unit.note} side={picked.side} onClose={close} />}</div>
     </div>
   );
 }

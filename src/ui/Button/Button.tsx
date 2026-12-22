@@ -1,7 +1,7 @@
 // The app's button. Every action in every type and page uses it, so one change here restyles them all.
 //   primary   → the main action of a card (gold): «قول الجملة», «خلصت القصة»
 //   secondary → other actions (outlined): «اسمع», «قارن بالأصلية»
-//   ghost     → quiet actions without a box: «لمحة», «مش عارف»
+//   ghost     → quiet actions without a box: «لمحة», «وريني الإجابة»
 // Icon-only buttons need `label` (read by screen readers).
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "../Icon/Icon";
@@ -13,9 +13,11 @@ export interface ButtonProps {
   /** full width of its container */
   block?: boolean;
   icon?: IconName;
+  /** a live picture in the place of the icon (the bars of an open microphone) */
+  art?: ReactNode;
   /** for icon-only buttons and when the visible text is not enough */
   label?: string;
-  /** working (listening, checking…): shows a spinner, ignores taps */
+  /** waiting for something (sending, checking…): shows a spinner, ignores taps */
   busy?: boolean;
   /** toggle buttons (play/stop) */
   pressed?: boolean;
@@ -43,7 +45,7 @@ export function Button(p: ButtonProps) {
       disabled={(p.disabled ?? false) || busy}
       onClick={p.onClick}
     >
-      {busy ? <span className={css.spin} aria-hidden="true" /> : p.icon && <Icon name={p.icon} />}
+      {busy ? <span className={css.spin} aria-hidden="true" /> : p.art ?? (p.icon && <Icon name={p.icon} />)}
       {p.children && <span className={css.text}>{p.children}</span>}
     </button>
   );

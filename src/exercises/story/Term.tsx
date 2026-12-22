@@ -1,31 +1,21 @@
-// One linked term inside the English story: a tappable word, and its Arabic meaning in a small inline bubble.
-// Open/closed state belongs to the story (one bubble at a time); this only draws it.
+// One word of the story that has a meaning: softly shaded, tappable. Tapping changes its colour only, never its size,
+// so the sentence stays exactly where it is; the meaning shows in _core/MeaningCard. A span, not a <button>: a button is
+// a box of its own, and the comma after it could drop to the next line.
+import type { KeyboardEvent, MouseEvent } from "react";
 import css from "./Term.module.css";
 
-interface Props {
-  shown: string;
-  meaning: string;
-  open: boolean;
-  /** id of the meaning bubble (aria-controls) */
-  id: string;
-  onToggle: () => void;
-}
+interface Props { shown: string; open: boolean; onPick: (tapped: Element) => void }
 
-export function Term({ shown, meaning, open, id, onToggle }: Props) {
+export function Term({ shown, open, onPick }: Props) {
+  const press = (e: KeyboardEvent) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    onPick(e.currentTarget);
+  };
   return (
-    <span data-src={__FILE__} className={css.term}>
-      <button
-        type="button"
-        className={`${css.word} ${open ? css.on : ""}`}
-        aria-expanded={open}
-        aria-controls={open ? id : undefined}
-        onClick={onToggle}
-      >
-        {shown}
-      </button>
-      {open && (
-        <span id={id} role="note" className={css.meaning} lang="ar" dir="rtl">{meaning}</span>
-      )}
+    <span data-src={__FILE__} role="button" tabIndex={0} aria-pressed={open} className={open ? `${css.word} ${css.on}` : css.word}
+      onClick={(e: MouseEvent) => onPick(e.currentTarget)} onKeyDown={press}>
+      {shown}
     </span>
   );
 }

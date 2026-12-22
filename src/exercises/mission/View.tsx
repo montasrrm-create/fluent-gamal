@@ -5,6 +5,7 @@ import { Button } from "@ui/Button/Button";
 import { Card } from "@ui/Card/Card";
 import { Icon } from "@ui/Icon/Icon";
 import { useCapabilities } from "../_core/capabilities";
+import { MicButton } from "../_core/MicButton";
 import { MicNote } from "../_core/MicNote";
 import { useListen } from "../_core/useListen";
 import type { ExerciseViewProps } from "../_core/view";
@@ -20,7 +21,7 @@ export default function MissionView({ item, onResult }: ExerciseViewProps<Missio
   const [hint, setHint] = useState("");
   const [result, setResult] = useState<MissionCheck | null>(null);
   const [tries, setTries] = useState(0);
-  const { canListen, listening, listen, problem } = useListen(heard => { setText(appendHeard(text, heard)); setHint(""); });
+  const { canListen, mic, listen, problem } = useListen(heard => { setText(appendHeard(text, heard)); setHint(""); });
 
   const finish = () => {
     const r = checkMission(item, text);
@@ -48,9 +49,9 @@ export default function MissionView({ item, onResult }: ExerciseViewProps<Missio
           spellCheck={false}
           onChange={e => setText(e.currentTarget.value)}
         />
-        {canListen && <Button icon={listening ? "square" : "mic"} label={listening ? "وقّف" : "اتكلم"} pressed={listening} onClick={() => void listen()} />}
+        {canListen && <MicButton state={mic} onTap={() => void listen()} />}
       </div>
-      <MicNote problem={problem} />
+      <MicNote problem={problem} state={mic} />
       {hint && <p className={css.hint} role="status">{hint}</p>}
       <Button block icon={result ? "rotate-ccw" : "check"} onClick={finish}>
         {result ? "عدّلت؟ شوف تاني" : "خلّصت المهمة"}

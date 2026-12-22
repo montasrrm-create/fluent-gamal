@@ -1,7 +1,7 @@
 // The rules of the mixed-text engine, one test per rule (ported from the first engine, which was checked in a real
 // browser on every page). They are decisions: change one only on purpose, and run `npm run audit:text` after it.
 import { isolate as B } from "./isolate";
-import { formulaLines as LINES } from "./tidy";
+import { formulaLines as LINES, tidy } from "./tidy";
 
 const eq = (a: unknown, b: unknown) => { expect(a).toBe(b); };
 const has = (s: string, re: RegExp) => { expect(s).toMatch(re); };
@@ -102,4 +102,14 @@ test("an ellipsis followed by a full stop stays together, and two English senten
 test("a number after \"word:\" goes with the Arabic after it", () => {
   eq(B("مستوى B1: 0 من 13"), "مستوى <bdi>B1</bdi>: 0 من 13");
   eq(B("نسخة Node 18 أو أحدث"), "نسخة <bdi>Node 18</bdi> أو أحدث");
+});
+test("an \"English\" box that is mostly Arabic becomes an Arabic line; a sentence with its gloss stays", () => {
+  eq(tidy('<p class="en"><b>night / bite</b> — كلهم بيتنطقوا «-ايت»</p>'), "<p><b>night / bite</b> — كلهم بيتنطقوا «-ايت»</p>");
+  expect(tidy('<p class="en">I finally gave up on the old plan. (استسلمت)</p>')).toMatch(/^<p class="en">/);
+});
+test("a sign stays on the left of its number", () => {
+  eq(B("+15"), "<bdi>+15</bdi>");
+  eq(B("كسبت +15 نقطة"), "كسبت <bdi>+15</bdi> نقطة");
+  eq(B("الحرارة -5."), "الحرارة <bdi>-5</bdi>.");
+  eq(B(B("كسبت +15 نقطة")), "كسبت <bdi>+15</bdi> نقطة");
 });

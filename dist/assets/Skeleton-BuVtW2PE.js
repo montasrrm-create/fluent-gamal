@@ -1,1 +1,0 @@
-import{D as e}from"./Page-D3U5zIOj.js";var t={box:`_box_zmv25_1`,row:`_row_zmv25_6`,glow:`_glow_zmv25_24`},n=e();function r({rows:e=3}){return(0,n.jsx)(`div`,{"data-src":`ui/Skeleton/Skeleton.tsx`,className:t.box,"aria-busy":`true`,"aria-label":`بيحمّل`,children:Array.from({length:e},(e,r)=>(0,n.jsx)(`span`,{className:t.row},r))})}export{r as t};

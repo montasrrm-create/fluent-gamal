@@ -1,0 +1,56 @@
+.mic {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.tip {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* a live microphone: bars that rise and fall like a voice */
+.bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  block-size: 1.2em;
+}
+
+.bars i {
+  inline-size: 3px;
+  block-size: 100%;
+  border-radius: 2px;
+  background: currentcolor;
+  animation: talk 0.9s ease-in-out infinite;
+}
+
+.bars i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.bars i:nth-child(3) {
+  animation-delay: 0.45s;
+}
+
+.bars i:nth-child(4) {
+  animation-delay: 0.1s;
+}
+
+@keyframes talk {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bars i {
+    animation: none;
+  }
+}

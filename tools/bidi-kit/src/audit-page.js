@@ -85,6 +85,8 @@
         if (chars[j].k === k) { last = j; j++; continue; }
         if (chars[j].k === "S" || chars[j].k === "N") {
           let m = j, brk = false; while (m < n && (chars[m].k === "S" || chars[m].k === "N")) { if (BREAKERS.test(chars[m].ch)) brk = true; m++; }
+          const gap = chars.slice(j, m).map(c => c.ch).join(""), figure = m < n && /\d/.test(chars[m].ch);
+          if (k === "E" && figure && (/[:;,]\s/.test(gap) || (gap.includes("=") && /[\d%]/.test(chars[last].ch)))) brk = true;   // "vesting: 4 سنين", "50,000 = 5,000 دولار": the figure goes with the Arabic
           if (!brk && m < n && chars[m].k === k) { last = m; j = m + 1; continue; }
         }
         break;
@@ -136,7 +138,9 @@
         const prev = [...runs].reverse().find(r => r.end < idx), next = runs.find(r => r.start > idx);
         const dist = box => box ? Math.max(0, c.r.l - box.r, box.l - c.r.r) : Infinity;
         if ((prev && lineSpan(prev) > 1) || (next && lineSpan(next) > 1)) return;   // the neighbour wraps over lines
-        const d = Math.min(dist(prev && unitBox(prev, c.line)), dist(next && unitBox(next, c.line)));
+        const isolate = prev && chars[prev.end].el.closest("bdi");             // the mark sits beside the whole isolated piece, not beside its last word
+        const beside = isolate ? Math.min(...[...isolate.getClientRects()].filter(r => c.r.cy > r.top && c.r.cy < r.bottom).map(r => dist({ l: r.left, r: r.right }))) : Infinity;
+        const d = Math.min(beside, dist(prev && unitBox(prev, c.line)), dist(next && unitBox(next, c.line)));
         if (d !== Infinity && d > Math.max(c.fs * 1.6, 12)) add("punctuation-detached", "error", idx - 3, idx + 3, { detail: `"${c.ch}" is ${Math.round(d)}px away from the words it belongs to` });
         const p = chars[idx - 1], q = chars[idx + 1];
         // . : , ; belong to the sentence: in a right-to-left line they show on the left of the English word they follow

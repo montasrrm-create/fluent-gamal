@@ -27,7 +27,7 @@ test("lesson: every step and the end screen fit the screen", async ({ page }) =>
     await page.waitForTimeout(150);
     expect(await overflowing(page), `screen ${i}`).toEqual([]);
     if (await page.locator("[data-src='features/lesson/LessonEnd.tsx']").count()) break;
-    const next = page.getByRole("button", { name: /^(كمّل|تخطّى، سيبه لبعدين|خلصت القصة)$/ }).first();
+    const next = page.getByRole("button", { name: /^(كمّل|تخطّى|خلصت القصة)$/ }).first();
     if (await next.count()) await next.click();
     else await page.getByRole("button").filter({ hasText: /عرفتها|خلصت|فهمت|تمام|يلا/ }).first().click();
   }

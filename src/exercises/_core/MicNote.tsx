@@ -1,5 +1,6 @@
 // Why the microphone gave nothing, and what to do now. The same words in every exercise that listens.
 import type { MicProblem } from "./capabilities";
+import type { MicState } from "./useListen";
 import css from "./MicNote.module.css";
 
 const TYPE = "أو اكتب الجملة بإيدك.";
@@ -12,6 +13,9 @@ const TEXT: Record<MicProblem, string> = {
   "unsupported": `المتصفح ده مش بيحوّل الصوت لكلام. افتح الموقع من Google Chrome، ${TYPE}`,
 };
 
-export function MicNote({ problem }: { problem: MicProblem | null }) {
-  return <p data-src={__FILE__} className={css.note} role="status">{problem && TEXT[problem]}</p>;
+const LIVE: Partial<Record<MicState, string>> = { open: "اتكلم، سامعك. لما تخلّص دوس على المايك تاني.", working: "بشوف قلت إيه…" };
+
+/** `state`: for the small mic beside a text box, which has no words of its own */
+export function MicNote({ problem, state = "off" }: { problem: MicProblem | null; state?: MicState }) {
+  return <p data-src={__FILE__} className={LIVE[state] ? `${css.note} ${css.live}` : css.note} role="status">{LIVE[state] ?? (problem && TEXT[problem])}</p>;
 }

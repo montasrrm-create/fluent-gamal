@@ -7,7 +7,7 @@ import { KINDS } from "./kinds.gen";
 
 export interface Validation { ok: boolean; errors: string[] }
 
-const lines = (prefix: string, e: z.ZodError) =>
+export const lines = (prefix: string, e: z.ZodError) =>
   e.issues.map(i => `${prefix}${i.path.map(p => (typeof p === "number" ? `[${p}]` : `.${String(p)}`)).join("")}: ${i.message}`);
 
 export function validateLesson(raw: unknown): Validation {

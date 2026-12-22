@@ -27,8 +27,8 @@ test("plays every step, reports each item once, ends with the summary and the ne
   fireEvent.click(await screen.findByText("drink"));
   expect(onItem).toHaveBeenLastCalledWith({ outcome: { kind: "solved", firstTry: true, points: 10 }, mistakes: [] });
   fireEvent.click(screen.getByText("كمّل"));
-  fireEvent.click(screen.getByText("تخطّى، سيبه لبعدين"));
-  fireEvent.click(screen.getByText("تخطّى، سيبه لبعدين"));
+  fireEvent.click(screen.getByText("تخطّى"));
+  fireEvent.click(screen.getByText("تخطّى"));
   await waitFor(() => expect(onFinish).toHaveBeenCalledWith({ firstTry: 1, mistakes: 0, later: 2, points: 10 }));
   expect((await screen.findByRole("link", { name: /اللي بعده/ })).getAttribute("href")).toBe("lesson.html?id=hp-02&from=path");
   expect(screen.getByText("+35")).toBeTruthy();

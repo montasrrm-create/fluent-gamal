@@ -50,10 +50,16 @@ function once(html: string): string {
   return out;
 }
 
+/** <p class="en"> that is really an Arabic line about English words: it reads right to left like its neighbours */
+const unboxArabic = (html: string): string => html.replace(/<(p|div|li) class="en">([\s\S]*?)<\/\1>/g, (all, tag: string, body: string) => {
+  const plain = body.replace(/<[^>]*>/g, ""), arabic = (plain.match(/[\u0600-\u06FF]/g) ?? []).length, latin = (plain.match(/[A-Za-z]/g) ?? []).length;
+  return arabic * 2 > latin ? `<${tag}>${body}</${tag}>` : all;                          // a short gloss after a sentence stays
+});
+
 /** a new line can show another one (a list after a heading), so it goes on until nothing changes */
 export function tidy(html: string): string {
   if (!AR.test(html)) return html;                                                       // an English text is not an explanation
-  let now = html;
+  let now = unboxArabic(html);
   for (let i = 0; i < 5; i++) { const next = once(now); if (next === now) break; now = next; }
   return now;
 }

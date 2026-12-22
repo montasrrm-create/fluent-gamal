@@ -21,7 +21,7 @@ test("plays items in order and ends the step after the last", async () => {
   fireEvent.click(await screen.findByText("drink"));
   expect(onItem).toHaveBeenLastCalledWith("0", { outcome: { kind: "solved", firstTry: true, points: 10 }, mistakes: [] });
   fireEvent.click(screen.getByText("كمّل"));
-  fireEvent.click(screen.getByText("تخطّى، سيبه لبعدين"));
+  fireEvent.click(screen.getByText("تخطّى"));
   expect(onItem).toHaveBeenLastCalledWith("1", ends("later", "g:1"));
   fireEvent.click(screen.getByText("lost"));
   fireEvent.click(screen.getByText("كمّل"));
@@ -33,7 +33,7 @@ test("a wrong pick keeps the item open; «وريني الإجابة» shows the 
   await waitFor(() => screen.getByText("walked"));
   fireEvent.click(screen.getByText("walked"));
   expect(onItem).not.toHaveBeenCalled();
-  expect(screen.getByText("تخطّى، سيبه لبعدين")).toBeTruthy();
+  expect(screen.getByText("تخطّى")).toBeTruthy();
   fireEvent.click(screen.getByText("وريني الإجابة"));
   expect(screen.getByText("I drink coffee every morning before work.")).toBeTruthy();
   expect(onItem).toHaveBeenLastCalledWith("0", ends("later", "g:0"));

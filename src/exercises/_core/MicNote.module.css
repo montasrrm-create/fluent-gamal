@@ -3,6 +3,11 @@
   color: var(--reward);
 }
 
+/* the mic is open or working: news, not a problem */
+.live {
+  color: var(--text-2);
+}
+
 .note:empty {
   display: none;
 }

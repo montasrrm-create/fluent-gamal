@@ -22,13 +22,14 @@ const site = args.url ? null : await serveDist({ api });
 const base = args.url ? args.url.replace(/\/?$/, "/") : site.base;
 
 const { GRAMMAR, LESSONS } = loadBuiltins();
-const GIVE_UP = /مش عارف|^وريني الإجابة$/, NEXT = /^(كمّل|التالي|تخطّى، سيبه لبعدين|خلصت القصة|خلصت القطعة|فهمت|تخطّى القاعدة دلوقتي)$|عرفتها|خلصت|^تمام|^يلا/;
+const GIVE_UP = /مش عارف|^وريني الإجابة$/, NEXT = /^(كمّل|التالي|تخطّى|خلصت القصة|خلصت القطعة|فهمت|تخطّى القاعدة دلوقتي)$|عرفتها|خلصت|^تمام|^يلا/;
 const button = (page, name) => page.getByRole("button", { name }).filter({ visible: true }).and(page.locator(":enabled")).first();
 /** every screen of the lesson: as it opens, and again with the answer and its «ليه؟» shown */
 const lessonSteps = async (page, audit) => {
   const adult = button(page, /فوق 18/);                          // the +18 question of explicit tracks
-  if (await adult.count()) { await audit("adult question"); await adult.click(); }
-  await page.locator("[data-src='features/lesson/Segments.tsx']").waitFor();
+  const started = page.locator("[data-src='features/lesson/Segments.tsx']");
+  await adult.or(started).first().waitFor();
+  if (await adult.count()) { await audit("adult question"); await adult.click(); await started.waitFor(); }
   for (let i = 1; i <= 120; i++) {
     await audit(`screen${i}`);
     if (await page.locator("[data-src='features/lesson/LessonEnd.tsx']").count()) return;
