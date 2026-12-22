@@ -133,7 +133,7 @@ ok(validateGrammar(unit).ok, "g-phr (as g-p-phrasal-2) is valid", validateGramma
 
 console.log("upsert_lesson");
 const bad = structuredClone(lesson);
-bad.id = "hp-01"; bad.min = "8"; bad.extra = 1; bad.words[0] = ["give up"]; bad.gaps[0][0] = "no gap here";
+bad.id = "hp-01"; bad.min = "eight"; bad.extra = 1; bad.words[0] = ["give up"]; bad.gaps[0][0] = "no gap here";
 bad.quiz[0][2] = 9; bad.story.text = bad.story.text.replace("[clumsy]", "[clumsyy]"); bad.ar += " 🎉"; bad.note = { title: "x", html: "<a href='x'>y</a>" };
 t = await tool("upsert_lesson", { lesson: bad });
 const errs = (t.data && t.data.errors) || [];
@@ -416,6 +416,45 @@ const gu = structuredClone((await tool("get_content", { id: (await tool("list_co
 t = await tool("upsert_grammar_unit", { unit: { ...gu, id: "g-p-newtrack1", t: "gq", new_track: { id: "gq", name: "Grammar Quest" } } });
 ok(t.data.ok && t.data.track_created && t.data.track === "gq", "works for grammar units too", t.data);
 ok((await tool("get_authoring_guide", {})).text.includes("NO create_track in your tool list"), "guide tells old clients what to do");
+
+console.log("friendly to weak models");
+{
+  const { ICON_NAMES, TRACK_ICONS } = await import("../functions/_lib/friendly.js");
+  const real = new Function(readFileSync(root + "js/icons.js", "utf8") + ";return Object.keys(ICONS)")();
+  ok(JSON.stringify([...real].sort()) === JSON.stringify([...ICON_NAMES].sort()) && TRACK_ICONS.every(i => real.includes(i)), "icon names offered to the AI exist in the app");
+}
+t = await tool("upsert_lesson", {});
+ok(t.res.isError && t.data.correct_call.lesson.words && t.data.next.includes("Nothing was saved"), "empty call: shows the right shape", t.data);
+t = await tool("upsert_lesson", { lesson: "{bad" });
+ok(t.res.isError && t.data.errors[0].includes("not valid JSON"), "broken JSON is explained", t.data);
+const W = L2("cm-p90", "درس الموديل الضعيف");
+const { lvl, min, ...rest90 } = W;
+const sloppy = { ...rest90, level: lvl.toLowerCase(), minutes: String(min), words: W.words.map(w => ({ en: w[0], ar: w[1], ...(w[2] ? { example: w[2] } : {}) })),
+  gaps: W.gaps.map(g => ({ sentence: g[0], answer: g[1] })), quiz: W.quiz.map(q => q[2] >= 0 ? { question: q[0], options: q[1], answer: q[1][q[2]], why: q[3] } : q), status: "draft" };
+t = await tool("upsert_lesson", sloppy);
+ok(t.data.ok && t.data.status === "draft" && t.data.auto_fixed.length >= 5 && t.data.next.startsWith("Done"), "flat, renamed, object-style lesson is accepted; status draft is respected", t.data);
+const st90 = (await tool("get_content", { id: "cm-p90" })).data.data;
+ok(JSON.stringify(st90.quiz) === JSON.stringify(W.quiz) && JSON.stringify(st90.words) === JSON.stringify(W.words) && st90.min === W.min && st90.lvl === W.lvl, "and stored exactly like the clean one");
+t = await tool("upsert_lesson", { lesson: { ...W, quiz: W.quiz.map(q => ({ question: q[0], options: q[1], answer: 1 })) } });
+ok(t.res.isError && t.data.correct_shape.quiz, "an ambiguous answer number is never guessed", t.data);
+t = await tool("upsert_lesson", { lesson: { ...W, title: "English title" } });
+ok(t.res.isError && t.data.errors.some(e => e.includes("You probably mean: ar")), "unknown field: says the right one", t.data);
+t = await tool("create_track", { id: "phone-calls", name: "Phone Calls" });
+ok(t.res.isError && t.data.suggested_call.id === "pc", "bad track id: ready call suggested", t.data);
+t = await tool("create_track", { id: "pc", name: "Phone Calls", icon: "headset" });
+ok(t.data.ok && t.data.auto_fixed.some(n => n.includes("headset")), "unknown icon is reported, not silent", t.data);
+t = await tool("get_content", {});
+ok(t.res.isError && t.data.errors[0].startsWith("id: required"), "missing argument is named", t.data);
+t = await tool("get_content", { id: "hp-01" });
+ok(t.res.isError && t.data.error.includes("built into the app"), "built-in item: explained", t.data);
+t = await tool("set_status", { id: "cm-p90", status: "publish" });
+ok(t.data.ok && t.data.status === "published", "publish = published", t.data);
+t = await tool("create_lesson", {});
+ok(t.res.isError && t.data.use_instead === "upsert_lesson", "wrong tool name: says the right one", t.data);
+t = await tool("list_content", { track: "nope" });
+ok(t.res.isError && t.data.tracks.includes("hp"), "list_content: unknown track is an error, not an empty list", t.data);
+ok((await tool("get_authoring_guide", {})).text.includes("What is normal here, and what is not"), "guide opens with quick start + normal/not normal");
+await tool("delete_content", { id: "cm-p90" });
 
 console.log("delete");
 t = await tool("delete_content", { id: "hp-p01" });

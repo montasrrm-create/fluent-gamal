@@ -26,7 +26,8 @@ export const RULES_TEXT = "FluentVibes Content Management Rules\n\n" + RULES.map
   " answers with text_normalized listing what it changed, and rejects the one thing it cannot fix by machine (English word + الـ + English word); stored content is normalized again when served; normalize_content backfills old rows.";
 
 export const INSTRUCTIONS = "Write and manage English lessons and grammar units (also tests) for FluentVibes, an app for Egyptian Arabic speakers. " +
-  "Always call get_authoring_guide first and follow it exactly. Before creating anything call list_tracks and list_content, and check_content_similarity for a new subject. " +
+  "Always call get_authoring_guide first and follow it exactly (it starts with a 4-step quick start and what is normal or not). " +
+  "Every refusal lists all problems with the correct shape and a next step: do what next says, never probe with test uploads. Before creating anything call list_tracks and list_content, and check_content_similarity for a new subject. " +
   "RULES (same for every AI; full text in resource fluentvibes://content-rules): new content is PUBLISHED by default (draft only if the owner explicitly asks, publish:false); " +
   "every new independent subject gets its OWN track via create_track, never merged into an existing track unless the owner says so; " +
   "warn the owner about similar existing topics but still do what was asked; never move or change existing content silently (move_content only on request); " +

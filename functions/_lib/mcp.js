@@ -8,6 +8,7 @@ import { normalizeContent } from "./bidi-text.js";
 import { validateLesson, validateGrammar, metaOf, sizeError, authoringGuide, grammarIdRe, trackIdRe } from "./content.js";
 import { TRACK_IDS, TRACKS_INFO, BUILTIN_LESSONS, BUILTIN_GRAMMAR } from "./builtin-ids.js";
 import { RULES_TEXT, INSTRUCTIONS, similarity } from "./rules.js";
+import { prepareArgs, explain, crashed, unknownTool, LESSON_SCHEMA, UNIT_SCHEMA, TRACK_ICONS } from "./friendly.js";
 import { errorReport, errorEvents, KEEP_DAYS } from "./errlog.js";
 
 export const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
@@ -59,13 +60,13 @@ export const TOOLS = [
   { name: "upsert_lesson", title: "Create or replace a lesson",
     description: "Validate and save a lesson object (shape in get_authoring_guide; id like hp-p01). Invalid objects are rejected with a list of exact problems — fix them all and call again with the full object. Returns a preview URL.",
     inputSchema: { type: "object", additionalProperties: false, required: ["lesson"], properties: {
-      lesson: { type: "object", description: "The lesson: {id, ar, min, lvl?, intro?, drill?, words, story:{title,text}, note?, gaps, quiz, order?, shadow?, mission?, new_track?: {id, name, desc?, icon?} to create its track in the same call}. See get_authoring_guide." },
+      lesson: LESSON_SCHEMA,
       ...UPSERT_OPTS } },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: "upsert_grammar_unit", title: "Create or replace a grammar unit / test",
     description: "Validate and save a grammar unit (also used for tests/exams: mix items from several rules). Shape in get_authoring_guide; id like g-p-mixed-cond. Invalid objects are rejected with exact problems. Returns a preview URL.",
     inputSchema: { type: "object", additionalProperties: false, required: ["unit"], properties: {
-      unit: { type: "object", description: "The unit: {id, t, lvl, en, ar, hook, rule, ex?, items:[[\"sentence with {answer}\", [wrong options], \"Arabic meaning\", \"tip?\"], ...], new_track?: {id, name, desc?, icon?} to create its track in the same call}. See get_authoring_guide." },
+      unit: UNIT_SCHEMA,
       ...UPSERT_OPTS } },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: "create_track", title: "Create a new track (section)",
@@ -74,7 +75,7 @@ export const TOOLS = [
       id: STR("Short unique id: lowercase letters/digits, 2-12 chars, no dash, e.g. cc. It becomes the prefix of lesson ids (cc-p01)."),
       name: STR("Track name shown to learners, e.g. Call Center English."),
       desc: STR("One-line description shown under the name (Egyptian Arabic is fine)."),
-      icon: STR("Optional icon name from the app's icon set; unknown names fall back to a book icon."),
+      icon: STR(`Optional icon, one of: ${TRACK_ICONS.join(", ")}.`),
       color: STR("Optional #RRGGBB accent color. Omit = the server picks one."),
       order: { type: "integer", description: "Position among the extra tracks (after the built-in ones). Omit = last." },
       metadata: { type: "object", description: "Optional extra data (JSON object, small)." } } },
@@ -180,7 +181,7 @@ function newTrackErrors(a, extra, ids) {
   else if (ids.includes(a.id)) E.push(`id: track "${a.id}" already exists (${trackName(extra, a.id)}). Pick another id: this tool never overwrites a track.`);
   if (typeof a.name !== "string" || a.name.trim().length < 2 || a.name.length > 80 || /[<>]/.test(a.name)) E.push("name: 2-80 characters, plain text");
   if (a.desc !== undefined && (typeof a.desc !== "string" || a.desc.length > 300 || /[<>]/.test(a.desc))) E.push("desc: plain text up to 300 characters");
-  if (a.icon !== undefined && !(typeof a.icon === "string" && ICON_RE.test(a.icon))) E.push("icon: an icon name like headset (lowercase letters, digits, dashes)");
+  if (a.icon !== undefined && !(typeof a.icon === "string" && ICON_RE.test(a.icon))) E.push("icon: an icon name like puzzle (lowercase letters, digits, dashes)");
   if (a.color !== undefined && !(typeof a.color === "string" && HEX.test(a.color))) E.push("color: #RRGGBB");
   if (a.order !== undefined && !(Number.isInteger(a.order) && Math.abs(a.order) < 1e6)) E.push("order: an integer");
   if (a.metadata !== undefined && (!a.metadata || typeof a.metadata !== "object" || Array.isArray(a.metadata) || JSON.stringify(a.metadata).length > 2000)) E.push("metadata: a JSON object up to 2000 characters");
@@ -257,13 +258,35 @@ async function upsert(env, origin, kind, obj, args) {
   const published = back.status === "published";
   return text({ ok: true, verified: true, id: back.id, kind, created: !existing, status: back.status, published, tier: back.tier, sort: back.sort,
     track: back.track, track_name: trackName(extra, back.track), ...(nt ? { track_created: true } : {}),
+    next: `Done: saved and verified, no other call is needed. Tell the owner it is ${published ? "published" : "a draft"} in the track "${trackName(extra, back.track)}"${published ? " and give them public_url" : ""}.`,
     preview_url: previewUrl(origin, kind, back.id),
     ...(published ? { public_url: kind === "lesson" ? `${origin}/lesson.html?id=${back.id}` : `${origin}/grammar.html?u=${back.id}`, topics_url: `${origin}/topics.html` } : { note: PREVIEW_NOTE }),
     ...(warnings ? { similar_content: warnings } : {}),
     ...(nz.summary ? { text_normalized: { ...nz.summary, note: "The server corrected these mechanical Arabic/English text issues before storing. Write them right next time: Arabic punctuation (، ؛ ؟) in Arabic sentences, Western digits, no <bdi>/dir/style/invisible marks (rule 13 in fluentvibes://content-rules)." } } : {}) });
 }
 
-async function callTool(env, origin, name, a) {
+/** every tool call goes through here: obvious slips are accepted, refusals are explained (functions/_lib/friendly.js) */
+async function callTool(env, origin, name, input) {
+  const tool = TOOLS.find(t => t.name === name);
+  if (!tool) return text(unknownTool(name, TOOLS), true);
+  const p = prepareArgs(tool, input);
+  let r;
+  try { r = p.fail ? text(p.fail, true) : await runTool(env, origin, name, p.args); }
+  catch (e) { console.error("mcp tool", name, e); return text(crashed(tool, e), true); }
+  if (!r.isError && !p.notes.length) return r;
+  let out;
+  try { out = JSON.parse(r.content[0].text); } catch { return r; }
+  if (!out || typeof out !== "object" || Array.isArray(out)) return r;
+  if (r.isError && out.verified !== false) {
+    const ctx = { trackIds: [], ids: [] };
+    try { ctx.trackIds = (await trackList(env)).ids; ctx.ids = (await contentDb(env).list({})).map(x => x.id); } catch { /* the explanation works without them */ }
+    out = explain(tool, p.args, out, ctx);
+  }
+  if (p.notes.length) out.auto_fixed = p.notes;
+  return text(out, !!r.isError);
+}
+
+async function runTool(env, origin, name, a) {
   const C = contentDb(env);
   a = a || {};
   switch (name) {
@@ -301,7 +324,7 @@ async function callTool(env, origin, name, a) {
       const E = [];
       if (a.name !== undefined && (typeof a.name !== "string" || a.name.trim().length < 2 || a.name.length > 80 || /[<>]/.test(a.name))) E.push("name: 2-80 characters, plain text");
       if (a.desc !== undefined && (typeof a.desc !== "string" || a.desc.length > 300 || /[<>]/.test(a.desc))) E.push("desc: plain text up to 300 characters");
-      if (a.icon !== undefined && !(typeof a.icon === "string" && ICON_RE.test(a.icon))) E.push("icon: an icon name like headset");
+      if (a.icon !== undefined && !(typeof a.icon === "string" && ICON_RE.test(a.icon))) E.push("icon: an icon name like puzzle");
       if (a.color !== undefined && !(typeof a.color === "string" && HEX.test(a.color))) E.push("color: #RRGGBB");
       if (a.order !== undefined && !(Number.isInteger(a.order) && Math.abs(a.order) < 1e6)) E.push("order: an integer");
       if (a.metadata !== undefined && (!a.metadata || typeof a.metadata !== "object" || Array.isArray(a.metadata) || JSON.stringify(a.metadata).length > 2000)) E.push("metadata: a JSON object up to 2000 characters");
@@ -338,6 +361,8 @@ async function callTool(env, origin, name, a) {
       return text({ ok: true, topic: a.topic, ...similarity({ topic: a.topic, ...await similarityData(env, extra, typeof a.exclude_track === "string" ? a.exclude_track : null, null) }) });
     }
     case "list_content": {
+      const { ids } = await trackList(env);
+      if (a.track !== undefined && !ids.includes(a.track)) return text({ ok: false, error: `no track "${a.track}"`, tracks: ids }, true);
       const items = await C.list({ kind: a.kind ?? null, track: a.track ?? null, status: a.status ?? null });
       return text({ count: items.length, items });
     }

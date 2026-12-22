@@ -2,6 +2,7 @@
 // The validators accept EXACTLY what js/lesson.js and js/drill.js can run, so a bad upload is refused
 // here with a message the authoring AI can fix from, instead of breaking a learner's screen.
 import { bidiLint } from "./bidi-lint.js";
+import { QUICK_START } from "./friendly.js";
 import { TRACK_IDS, TRACKS_INFO, BUILTIN_LESSON_IDS, BUILTIN_GRAMMAR_IDS, EXAMPLE_LESSON, EXAMPLE_GRAMMAR } from "./builtin-ids.js";
 
 // CEFR level of every uploaded item (required): content is picked by level after the placement test
@@ -101,7 +102,7 @@ export function validateLesson(L, trackIds = TRACK_IDS) {
   if (!T.obj("lesson", L, LESSON_KEYS)) return { ok: false, errors: E };
 
   if (typeof L.id !== "string" || !lessonIdRegex(trackIds).test(L.id))
-    E.push(`id: must look like "<track>-p<number or slug>", e.g. "hp-p01" or "st-p-negotiation-2" (lowercase; track one of ${trackIds.join(", ")}; ${NEW_TRACK_HINT})`);
+    E.push(`id: must look like "<track>-p<number or slug>", e.g. "hp-p01" or "st-p02" (lowercase; track one of ${trackIds.join(", ")}; ${NEW_TRACK_HINT})`);
   else if (BUILTIN_LESSON_IDS.includes(L.id)) E.push(`id: "${L.id}" is a built-in lesson id`);
   T.plain("ar", L.ar, { min: 3, max: 120 });
   if (!LEVELS.includes(L.lvl)) E.push(`lvl: required CEFR level, one of ${LEVELS.join(", ")}`);
@@ -323,7 +324,8 @@ FluentVibes teaches English to Egyptian Arabic speakers (level A2 → B1, some B
 You write NEW lessons and grammar units; the server validates them against the exact shape the app's engine runs,
 publishes them right away (a draft only when the owner asks for one), and tells you the final status and track. Uploaded content is on the paid "pro" plan by default.
 
-## Workflow
+${QUICK_START}
+## Workflow (details)
 Read the rules in resource fluentvibes://content-rules (or prompt content_management_rules) too: they are the same for every AI.
 1. Call list_tracks (themes) and list_content (what already exists). For a NEW subject also call check_content_similarity and tell the owner about any overlap (a warning, never a reason to merge or skip).
 2. A new independent subject gets its OWN track: call create_track first. Never put a new subject into an existing track unless the owner explicitly asks.
