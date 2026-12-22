@@ -11,6 +11,7 @@ import type { OrderItem } from "./kind";
 import { checkOrder } from "./check";
 import { isFull, placeTile, removeTile, type Slots } from "./slots";
 import { Tile, type TileState } from "@ui/Tile/Tile";
+import { Mixed } from "@ui/Mixed/Mixed";
 import css from "./View.module.css";
 
 export default function OrderView({ item, onResult }: ExerciseViewProps<OrderItem>) {
@@ -43,7 +44,7 @@ export default function OrderView({ item, onResult }: ExerciseViewProps<OrderIte
   return (
     <Card tone={solved ? "right" : "plain"}>
       <div data-src={__FILE__} class={css.head}>
-        <p class={css.meaning}>{item.ar}</p>
+        <p class={css.meaning}><Mixed text={item.ar} /></p>
         {!solved && (
           <button type="button" class={css.reset} onClick={reset} disabled={!placed.length} aria-label="من الأول" title="من الأول">
             <Icon name="rotate-ccw" />

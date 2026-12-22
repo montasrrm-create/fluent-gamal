@@ -1,6 +1,7 @@
 // Tests for the MCP server (/mcp) and /api/content/* against an in-memory SQLite (node:sqlite)
 // wrapped to look like Cloudflare D1. Nothing touches a real database or the network.
 //   node scripts/test-mcp.mjs
+import { ICON_PATHS } from "../src/ui/Icon/paths.gen.ts";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -415,7 +416,7 @@ ok((await tool("get_authoring_guide", {})).text.includes("NO create_track in you
 
 console.log("friendly to weak models");
 {
-  const real = new Function(readFileSync(root + "js/icons.js", "utf8") + ";return Object.keys(ICONS)")();
+  const real = Object.keys(ICON_PATHS);
   ok(JSON.stringify([...real].sort()) === JSON.stringify([...ICON_NAMES].sort()) && TRACK_ICONS.every(i => real.includes(i)), "icon names offered to the AI exist in the app");
 }
 t = await tool("upsert_lesson", {});

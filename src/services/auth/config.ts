@@ -1,4 +1,4 @@
-// Firebase project "gamalwebsite" (Auth only, Google provider): the same public values as js/cloud.js, safe to ship.
+// Firebase project "gamalwebsite" (Auth only, Google provider): public values, safe to ship.
 // Google's sign-in window names the authDomain ("continue to …"). On our own sites the auth helper pages are served
 // from the site itself (functions/_middleware.js proxies /__/auth/* to Firebase); anywhere else (localhost) → Firebase's.
 

@@ -1,12 +1,10 @@
-// Tests for /api/tts (server/modules/speech) with a fake env.AI / cache / R2, plus the client text helpers in js/common.js.
+// Tests for /api/tts (server/modules/speech) with a fake env.AI / cache / R2, plus the app's own sentence splitter.
 // Run: node scripts/test-tts.mjs   (Node 20+, no deps, no Cloudflare account)
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import vm from "node:vm";
-import { fileURLToPath } from "node:url";
+import { ttsClean, ttsSplit } from "../src/services/audio/text.ts";
+import { loadBuiltins } from "./lib/builtins.mjs";
 import { cacheKey, handleTts, MAX_CHARS, normalizeText, TTS_VERSION, TTS_VOICE, validateText as validate } from "./lib/server.mjs";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
 let passed = 0;
 const test = async (name, fn) => { try { await fn(); passed++; console.log("ok  ", name); } catch (e) { console.error("FAIL", name, "\n", e); process.exitCode = 1; } };
 
@@ -123,13 +121,7 @@ await test("TTS_VOICE env override (only known voices)", async () => {
   const b = fakeEnv({ voice: "evil" }); await run(req("Voice."), b.env, fakeCache()); assert.equal(b.calls[0].input.speaker, TTS_VOICE);
 });
 
-// ----- client helpers (js/common.js) and every sentence the app can say -----
-const common = fs.readFileSync(root + "js/common.js", "utf8");
-const grab = name => { const m = common.match(new RegExp(`function ${name}\\(.*?\\r?\\n}\\r?\\n`, "s")); assert.ok(m, name); return m[0]; };
-const ctx = vm.createContext({ TTS_MAX: 380 });
-vm.runInContext(`const TTS_MAX = 380;\n${grab("ttsClean")}\n${grab("ttsLively")}\n${grab("ttsSplit")}\nthis.ttsClean = ttsClean; this.ttsSplit = ttsSplit;`, ctx);
-const { ttsClean, ttsSplit } = ctx;
-
+// ----- the app's own clean/split (src/services/audio/text.ts) and every sentence it can say -----
 await test("client split: sentences, abbreviations, decimals, long text", () => {
   assert.deepEqual([...ttsSplit("Hi there. How are you? I'm fine!")], ["Hi there.", "How are you?", "I'm fine!"]);
   assert.deepEqual([...ttsSplit("Mr. Smith paid 3.5 dollars.\n\nThe end.")], ["Mr. Smith paid 3.5 dollars.", "The end."]);
@@ -146,43 +138,21 @@ await test("client clean == server normalise (same cache entry), and server acce
   }
 });
 await test("every lesson/drill sentence splits into chunks the server accepts", () => {
-  const box = vm.createContext({ LESSONS: [], console });
-  const files = fs.readdirSync(root + "data").filter(f => f.endsWith(".js")).sort((a, b) => (b === "tracks.js") - (a === "tracks.js"));  // tracks.js declares LESSONS
-  for (const f of files) {
-    try { vm.runInContext(fs.readFileSync(root + "data/" + f, "utf8").replace(/^const (\w+)\s*=/gm, "var $1 ="), box); } catch (e) { console.log("      (skipped " + f + ": " + e.message + ")"); }
-  }
+  const { LESSONS, GRAMMAR } = loadBuiltins();
   const texts = [];
-  for (const L of box.LESSONS) {
+  for (const L of LESSONS) {
     if (L.story) texts.push(L.story.title, L.story.text);
     if (L.note) texts.push(...(L.note.ex || []));
     for (const w of L.words || []) texts.push(w[0], w[2]);
     texts.push(...(L.shadow || []), ...(L.order || []), ...(L.gaps || []).map(g => g[0].replace("___", g[1])));
   }
-  for (const U of box.GRAMMAR || []) for (const it of U.items || []) { const m = it[0].match(/^(.*?)\{([^}]+)\}(.*)$/); if (m) texts.push(m[1] + m[2] + m[3]); }
+  for (const U of GRAMMAR) for (const it of U.items || []) { const m = it[0].match(/^(.*?)\{([^}]+)\}(.*)$/); if (m) texts.push(m[1] + m[2] + m[3]); }
   const chunks = new Set(texts.filter(Boolean).flatMap(t => [...ttsSplit(t)]));
   const bad = [...chunks].filter(c => validate(c).error);
-  assert.ok(box.LESSONS.length > 0, "lessons loaded");
+  assert.ok(LESSONS.length > 0, "lessons loaded");
   assert.deepEqual(bad, []);
   const chars = [...chunks].reduce((n, c) => n + c.length, 0);
-  console.log(`      ${box.LESSONS.length} lessons, ${chunks.size} unique clips, ${chars} chars total (one full cache fill)`);
-});
-
-await test("client: every MP3 clip gets ~0.3 s of silent frames in its own format (end of words never clipped)", async () => {
-  const src = fs.readFileSync(root + "js/common.js", "utf8");
-  const consts = src.match(/^const MP3_KBPS[^\n]*\n^const MP3_HZ[^\n]*$/m)[0];
-  const box = vm.createContext({ Blob, Uint8Array, Array });
-  vm.runInContext(`${consts}\nasync ${grab("ttsPadTail")}\nthis.ttsPadTail = ttsPadTail;`, box);
-  const aura = new Uint8Array(7344); aura.set([0xFF, 0xF3, 0x64, 0xC4]);           // the voice's real header: MPEG-2 L3, 48 kbps, 24 kHz, mono
-  const out = new Uint8Array(await (await box.ttsPadTail(new Blob([aura], { type: "audio/mpeg" }))).arrayBuffer());
-  assert.equal(out.length, 7344 + 13 * 144);                                        // 13 frames x 24 ms = 0.31 s
-  assert.deepEqual([...out.slice(7344, 7348)], [0xFF, 0xF3, 0x64, 0xC4]);
-  assert.ok(out.slice(7348, 7344 + 144).every(x => x === 0));
-  const m1 = new Uint8Array(5000); m1.set([0xFF, 0xFB, 0x92, 0x64]);               // MPEG-1 L3 128 kbps 44.1 kHz stereo-ish header
-  const o1 = new Uint8Array(await (await box.ttsPadTail(new Blob([m1]))).arrayBuffer());
-  assert.equal((o1.length - 5000) % 417, 0); assert.ok(o1.length > 5000);
-  for (const odd of [new Uint8Array([0x49, 0x44, 0x33, 3, 0]), new Uint8Array([0x4F, 0x67, 0x67, 0x53]), new Uint8Array(0)]) {
-    const b = new Blob([odd]); assert.equal(await box.ttsPadTail(b), b);              // ID3 / Ogg / empty: untouched
-  }
+  console.log(`      ${LESSONS.length} lessons, ${chunks.size} unique clips, ${chars} chars total (one full cache fill)`);
 });
 
 console.log(`\n${passed} passed${process.exitCode ? ", some FAILED" : ""}`);

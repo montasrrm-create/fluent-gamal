@@ -1,4 +1,4 @@
-آخر تحديث: 2026-12-11
+آخر تحديث: 2026-12-22
 
 # نوع السؤال `translate`: «ترجم»
 
@@ -13,7 +13,7 @@
 | `check.ts` | المقارنة (pure) بـ `compareSentences`، والاختبار في `check.test.ts` |
 | `View.tsx` + `View.module.css` | شكل السؤال الواحد: زراير `@ui/Button` (المايك والـ listen من `_core/useListen`) |
 | `Compare.tsx` | صندوق المقارنة بعد «قارن بالأصلية»: الترجمة بـ `_core/SpeakButton` (look="line") والكلمات بـ `@ui/WordDiff` |
-| `legacy.ts` | تحويل حقل `translate` من الدروس القديمة (`data/*.js`)، والاختبار في `legacy.test.ts` على كل الدروس القديمة |
+| `legacy.ts` | تحويل حقل `translate` من الدروس القديمة (`content/`)، والاختبار في `legacy.test.ts` على كل الدروس القديمة |
 | `fixture.ts` | مثال للبيانات (فيه جملة طويلة)، للـ tests وصفحة المعرض وفحص Playwright |
 
 **التصحيح (verdict) للتوجيه بس، مش بيظهر للمتعلم:** 100 = `right`، من 85 = `close`، من 60 = `done`، أقل من 60 = `wrong` (بتروح للأخطاء). الـ `score` بيتبعت مع النتيجة.

@@ -1,0 +1,214 @@
+{
+ "id": "cm-06",
+ "level": "B2",
+ "lvl": "B2",
+ "ar": "اختلف بأدب: نقاش بمستوى عالي",
+ "min": 9,
+ "drill": "g-rep",
+ "intro": "آخر فصل: <b>Mai</b> عملت بودكاست للشركة، وضيوف الحلقة <b>Omar</b> و<b>Rana</b>، باحثة في الـ AI. السؤال: هل الـ AI هياخد شغلنا؟ في درس الاجتماع اتعلمنا «فاهمك، بس…»؛ هنا هنطلع مستوى: تعبيرات نقاش B2، وإزاي تسمع الرأي التاني بجد قبل ما ترد، وتحكي النقاش بعدين بالـ reported speech.",
+ "words": [
+  [
+   "I see your point, but…",
+   "فاهم وجهة نظرك، بس…",
+   "I see your point, but I don't agree."
+  ],
+  [
+   "with all due respect",
+   "مع كامل احترامي",
+   "With all due respect, that's not true."
+  ],
+  [
+   "that's a fair point",
+   "دي نقطة منطقية",
+   "OK, that's a fair point."
+  ],
+  [
+   "I'd argue that…",
+   "أنا شايف إن… (رأي قوي بأدب)",
+   "I'd argue that AI creates more jobs."
+  ],
+  [
+   "play devil's advocate",
+   "تدافع عن الرأي التاني عشان النقاش",
+   "Let me play devil's advocate."
+  ],
+  [
+   "agree to disagree",
+   "نتفق إننا مختلفين",
+   "Let's agree to disagree."
+  ],
+  [
+   "it depends on",
+   "يعتمد على",
+   "It depends on the situation."
+  ],
+  [
+   "to be fair",
+   "للأمانة / عشان نكون منصفين",
+   "To be fair, he worked hard."
+  ]
+ ],
+ "story": {
+  "title": "The Podcast Debate",
+  "text": "On Mai's new company podcast, two guests were discussing a hot question: \"Will AI take our jobs?\"\n\nRana, an AI researcher, said, \"Absolutely. In ten years, half of today's jobs will be gone.\"\n\nOmar smiled. \"[I see your point, but…|I see your point, but…] history doesn't agree. [I'd argue that|I'd argue that…] new technology always creates new kinds of work.\"\n\n\"[With all due respect], this time is different,\" Rana replied. \"AI doesn't just do physical work. It writes, it designs, it codes.\"\n\n\"[That's a fair point],\" Omar admitted. \"[To be fair], some jobs will disappear. But [it depends on] how fast people learn new skills.\"\n\nMai, the host, jumped in. \"Let me [play devil's advocate]. What if people can't learn fast enough?\"\n\nOmar thought for a moment. \"Then governments and companies must help. That's the real challenge.\"\n\nAt the end, Mai asked what they had learned. Rana said she still believed many jobs were in danger. Omar said he was more optimistic. \"So we [agree to disagree]?\" Mai asked. They both laughed. \"Yes — but respectfully.\""
+ },
+ "skill": {
+  "name": "الاستماع الفعّال في النقاش",
+  "title": "اكسب النقاش من غير ما تخسر الشخص: افهمه قبل ما ترد",
+  "html": "<p>في درس الاجتماع اتعلمنا نختلف بأدب. هنا Omar بيعمل حاجة أعلى مستوى اسمها <b>الاستماع الفعّال</b> (<span class=\"en\">active listening</span>): بيثبت إنه فهم الرأي التاني <b>قبل</b> ما يرد عليه.</p>\n<ol><li><b>اسمع للآخر</b>: لما Rana قالت إن الـ AI بيكتب ويصمم ويبرمج، Omar ماقاطعهاش وماهاجمش.</li>\n<li><b>اعترف بالجزء الصح</b>: <span class=\"en\">That's a fair point. To be fair, some jobs will disappear.</span> ده بيخلي كلامك بعدها مصدّق أكتر.</li>\n<li><b>قول رأيك بدليل</b>: <span class=\"en\">I'd argue that…</span> + مثال، زي «التاريخ بيقول إن التكنولوجيا بتعمل شغل جديد».</li>\n<li><b>اقفل بأدب</b>: مش لازم حد يكسب. <span class=\"en\">Let's agree to disagree.</span></li></ol>\n<p>💡 الـ <span class=\"en\">devil's advocate</span> تمرين جامد لعقلك: دافع عن الرأي العكسي دقيقة، هتلاقي ثغرات في رأيك إنت وتقوّيه.</p>\n<p><b>في حياتك</b>: في أي نقاش سخن، قبل ما ترد قول: «يعني إنت شايف إن…؟» لو قال «أيوه بالظبط»، ساعتها قول رأيك. الناس بتسمع اللي حاسّين إنه سمعهم.</p>",
+  "terms": [
+   [
+    "active listening",
+    "الاستماع الفعّال"
+   ],
+   [
+    "counterargument",
+    "حجة مضادة"
+   ],
+   [
+    "evidence",
+    "دليل"
+   ],
+   [
+    "common ground",
+    "نقطة متفقين عليها"
+   ]
+  ]
+ },
+ "note": {
+  "title": "احكي النقاش بالـ reported speech",
+  "html": "<p>\"AI <b>will</b> take our jobs.\" ← Rana said AI <b>would</b> take our jobs.</p>\n<p>\"I <b>see</b> your point.\" ← He said he <b>saw</b> her point.</p>\n<p>\"What <b>have</b> you learned?\" ← The host asked what they <b>had</b> learned.</p>\n<p><b class=\"en\">admitted</b> (اعترف) · <b class=\"en\">replied</b> (رد) · <b class=\"en\">argued</b> (جادل)، بدايل لـ said.</p>",
+  "ex": [
+   "She said half of today's jobs would be gone.",
+   "He admitted that some jobs would disappear.",
+   "The host asked what they had learned."
+  ]
+ },
+ "gaps": [
+  [
+   "OK, you're right about that. That's a ___ point.",
+   "fair",
+   "تعبير fair point معناه ملاحظة في محلها، و you're right بتأكد إنه موافق."
+  ],
+  [
+   "We can't agree, so let's agree to ___.",
+   "disagree",
+   "تعبير agree to disagree ثابت، ومعناه نتفق إننا مختلفين ونقفل النقاش."
+  ],
+  [
+   "With all due ___, that's not true.",
+   "respect",
+   "تعبير With all due respect معناه مع كامل احترامي، وبيمهّد لاعتراض."
+  ],
+  [
+   "I don't really believe it, but let me play devil's ___.",
+   "advocate",
+   "تعبير play devil's advocate معناه أقول الرأي العكس للنقاش، و don't really believe it بتشرحه."
+  ],
+  [
+   "Is it good or bad? It ___ on the situation.",
+   "depends",
+   "كلمة depend معاها on. والفاعل It، فقلنا depends بالـ s."
+  ]
+ ],
+ "quiz": [
+  [
+   "Which is the most polite way to disagree?",
+   [
+    "You're wrong.",
+    "No!",
+    "I see your point, but I don't agree.",
+    "That's stupid."
+   ],
+   2,
+   "بتبدأ بإنك فاهم وجهة نظره، وبعدها تعترض على الرأي مش على الشخص. باقي الاختيارات هجوم وبتقفل النقاش."
+  ],
+  [
+   "\"AI will take our jobs.\" → She said AI ___ take our jobs.",
+   [
+    "will",
+    "would",
+    "is",
+    "had"
+   ],
+   1,
+   "وإحنا بننقل الكلام، will بترجع خطوة وتبقى would، والفعل بعدها take على أصله."
+  ],
+  [
+   "'To play devil's advocate' means…",
+   [
+    "to be evil",
+    "to argue the other side for discussion",
+    "to agree completely",
+    "to stop talking"
+   ],
+   1,
+   "التعبير معناه تدافع عن الرأي العكس حتى لو مش مقتنع، عشان النقاش يتعمّق. مالوش علاقة بالشر رغم كلمة devil."
+  ],
+  [
+   "Before giving his opinion, what did Omar do with Rana's argument?",
+   [
+    "He ignored it",
+    "He said it was stupid",
+    "He admitted it was a fair point",
+    "He changed the topic"
+   ],
+   2,
+   "اعترف بالجزء الصح الأول (<span class='en'>That's a fair point</span>)، فكلامه بعدها بقى مصدّق أكتر."
+  ],
+  [
+   "Will AI take most jobs? YOUR opinion:",
+   [
+    "Yes, most jobs",
+    "Some jobs, but new ones will appear",
+    "No, it's just hype",
+    "It depends on how fast people learn"
+   ],
+   -1,
+   "ده رأيك إنت، فمفيش غلط. المهم تقوله بأدب ومعاه سبب: <span class=\"en\">I'd argue that… / To be fair, …</span>"
+  ]
+ ],
+ "order": [
+  {
+   "en": "I see your point but I don't agree",
+   "ar": "فاهم وجهة نظرك، بس مش موافق",
+   "why": "نبدأ بإنك فاهمه I see your point، وبعدها but والاعتراض don't agree."
+  },
+  {
+   "en": "With all due respect that's not true",
+   "ar": "مع كامل احترامي، ده مش صح",
+   "why": "تعبير With all due respect في الأول، وبعده الاعتراض that's not true."
+  },
+  {
+   "en": "Let's agree to disagree",
+   "ar": "خلّينا نتفق إننا مختلفين",
+   "why": "كلمة Let's بعدها فعل على أصله agree، وبعده to disagree."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "للأمانة، بعض الشغلانات هتختفي، بس هيظهر شغل جديد.",
+   "en": "To be fair, some jobs will disappear, but new ones will appear.",
+   "why": "كلمة will للتوقع. و ones بدل jobs عشان مانكررش الكلمة."
+  },
+  {
+   "ar": "مع كامل احترامي، أنا شايف إن المرة دي مختلفة.",
+   "en": "With all due respect, I'd argue that this time is different.",
+   "why": "تعبير I'd argue that معناه «أنا شايف إن»، وأهدى من I think you're wrong."
+  },
+  {
+   "ar": "هي قالت إنها لسه مقتنعة إن شغلانات كتير في خطر.",
+   "en": "She said she still believed many jobs were in danger.",
+   "why": "كلام منقول: believe بقت believed، و are بقت were. و still قبل الفعل."
+  }
+ ],
+ "shadow": [
+  "I see your point, but I'd argue that new technology creates new jobs.",
+  "With all due respect, this time is different.",
+  "To be fair, it depends on how fast people learn."
+ ],
+ "mission": [
+  "Topic: \"Should students use AI to do their homework?\" Write 5–6 sentences: give your opinion with evidence, explain the other side's opinion fairly, admit one good point, then end politely. Use 4 phrases from this lesson.",
+  "اكتب رأيك بدليل (I'd argue that…)، ولخّص رأي الطرف التاني بأمانة، واعترف بنقطة صح فيه (To be fair أو That's a fair point)، واقفل بأدب (Let's agree to disagree)."
+ ]
+}

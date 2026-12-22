@@ -1,5 +1,5 @@
-// Old lesson (data/*.js) → this step's data. Pure; undefined when there is nothing to convert.
-// The old match had no field of its own: js/lesson.js built it from `words: [english, meaning, example?][]`
+// Old-format lesson → this step's data. Pure; undefined when there is nothing to convert.
+// The old match had no field of its own: it is built from `words: [english, meaning, example?][]`
 // (6 random words, "6 pairs fit one phone screen"). Here: the first 6 usable words, in the lesson's order
 // (the board is shuffled when played). Repeated words or meanings are skipped (a board needs unique pairs).
 import type { MatchData } from "./kind";

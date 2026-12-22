@@ -8,17 +8,21 @@ import { loadLesson } from "../loadLesson";
 
 const TYPE: Record<string, string> = { g: "gaps", q: "quiz", o: "order", t: "translate" };
 
+async function unitWhy(content: Content, id: string, index: number): Promise<string | undefined> {
+  const u = await loadUnit(content, id);
+  return u.ok ? u.unit.items[index]?.why : undefined;
+}
+
+async function lessonWhy(content: Content, id: string, type: string | undefined, index: number): Promise<string | undefined> {
+  const kind = type ? kindOf(type) : undefined, l = kind && await loadLesson(content, id);
+  const step = l?.ok ? l.lesson.steps.find(s => s.type === type) : undefined;
+  const play = kind && step && playsOf(kind, step.data)[index];
+  return play && kind.why?.(play.item);
+}
+
 export async function whyOf(content: Content, key: string, m: Mistake): Promise<string | undefined> {
   if (m.why) return m.why;
   const [from, id = "", a = "", b = ""] = key.split(":");
-  if (from === "G") {
-    const u = await loadUnit(content, id);
-    return u.ok ? u.unit.items[Number(a)]?.why : undefined;
-  }
-  const type = TYPE[a], kind = type ? kindOf(type) : undefined;
-  if (from !== "L" || !kind) return undefined;
-  const l = await loadLesson(content, id);
-  const data = l.ok ? l.lesson.steps.find(s => s.type === type)?.data : undefined;
-  const play = data === undefined ? undefined : playsOf(kind, data)[Number(b)];
-  return play && kind.why?.(play.item);
+  if (from === "G") return unitWhy(content, id, Number(a));
+  return from === "L" ? lessonWhy(content, id, TYPE[a], Number(b)) : undefined;
 }

@@ -1,0 +1,213 @@
+{
+ "id": "st-06",
+ "level": "B2",
+ "lvl": "B2",
+ "ar": "ليه قالوا «I'm out»؟ الـ red flags",
+ "min": 10,
+ "drill": "g-rep",
+ "intro": "فاكر <b>كريم</b> من درس الـ collocations؟ بعد ما شركة التوصيل قفلت، رجع بفكرة جرابات موبايل ووقف قدام 5 Sharks. وكل واحد قال «I'm out» لسبب مختلف. يا ترى اتعلم من غلطته الأولانية؟ هتعرف الـ red flags اللي بتخلي المستثمر يرفض، وتحكي اللي اتقال بالـ reported speech.",
+ "words": [
+  [
+   "overvalued",
+   "متقيّم بأكتر من حقه",
+   "The company is overvalued."
+  ],
+  [
+   "saturated market",
+   "سوق مليان منافسين",
+   "Phone cases are a saturated market."
+  ],
+  [
+   "customer acquisition cost",
+   "تكلفة جذب العميل الواحد",
+   "Their customer acquisition cost is too high."
+  ],
+  [
+   "patent",
+   "براءة اختراع",
+   "Do you have a patent?"
+  ],
+  [
+   "competitive advantage",
+   "ميزة تنافسية",
+   "What's your competitive advantage?"
+  ],
+  [
+   "red flag",
+   "علامة خطر",
+   "Not knowing your numbers is a red flag."
+  ],
+  [
+   "cash flow",
+   "حركة الفلوس الداخلة والخارجة",
+   "They have a cash flow problem."
+  ],
+  [
+   "break even",
+   "توصل لنقطة لا مكسب ولا خسارة",
+   "We'll break even next year."
+  ]
+ ],
+ "gloss": [
+  [
+   "salesman",
+   "بيّاع شاطر"
+  ],
+  [
+   "come back",
+   "يرجع تاني"
+  ]
+ ],
+ "story": {
+  "title": "Five Sharks, Five 'I'm Out's",
+  "text": "Karim was back — this time with a phone-case company. He asked for $200,000 for 5%. That meant a $4 million valuation.\n\nNadia said the company was [overvalued]. \"You sold only $150,000 last year,\" she said. \"I can't value you at four million.\"\n\nVictor asked if Karim had a [patent]. He didn't. \"Then anyone can copy you tomorrow,\" he said. \"I'm out.\"\n\nThe third Shark told him that phone cases were a [saturated market]. \"There are a million brands. What's your [competitive advantage]?\" Karim said his cases were \"really nice\". That was a [red flag|red flag].\n\nThe fourth Shark asked how much it cost to get one customer. Karim said it was $40 — but each case sold for $25. \"Your [customer acquisition cost] is higher than your price!\" she said. \"You'll never [break even].\"\n\nThe last Shark was kind. He said Karim was a great [salesman] but had a [cash flow] problem. \"[Come back|come back] when you know your numbers,\" he said. \"I'm out — for now.\""
+ },
+ "skill": {
+  "name": "عين المستثمر",
+  "title": "5 علامات خطر بتخلي أي مستثمر يقول «I'm out»",
+  "html": "<p>كل Shark رفض كريم لسبب، والأسباب دي هي الـ checklist اللي أي مستثمر بيمشي عليها:</p>\n<ol><li><b>تقييم مبالغ فيه:</b> 4 مليون لشركة مبيعاتها 150 ألف = حوالي <b>27 مرة</b> قد مبيعاتها.</li><li><b>مفيش حماية:</b> لا <span class=\"en\">patent</span> ولا براند قوي، يعني أي حد ينسخك بكرة.</li><li><b>سوق زحمة من غير ميزة:</b> «جراباتي حلوة» مش <span class=\"en\">competitive advantage</span>.</li><li><b>البيعة الواحدة بتخسر:</b> جذب العميل بـ 40 دولار والجراب بـ 25، يعني خسارة 15 دولار في كل بيعة، وده قبل ما يحسب تمن الجراب نفسه.</li><li><b>مش عارف أرقامه:</b> أخطر red flag على الإطلاق. ونفس غلطة شركته الأولانية!</li></ol>\n<p>💡 <b>القاعدة الذهبية:</b> المكسب اللي بيجيلك من العميل طول ما هو معاك (<span class=\"en\">LTV</span>) لازم يكون حوالي <b>3 أضعاف</b> تكلفة جذبه (<span class=\"en\">CAC</span>) على الأقل. كريم بيكسب أقل من 25 من العميل، وبيصرف 40 عشان يجيبه.</p>\n<p>جرّب الـ checklist دي قبل ما تدخل شراكة مع حد، أو حتى قبل ما تشتري كورس بيوعدك بالمليون.</p>",
+  "terms": [
+   [
+    "CAC (customer acquisition cost)",
+    "تكلفة جذب العميل الواحد"
+   ],
+   [
+    "LTV (lifetime value)",
+    "المكسب من العميل طول ما هو معاك"
+   ],
+   [
+    "red flag",
+    "علامة خطر"
+   ],
+   [
+    "moat",
+    "حماية بتمنع المنافسين ينسخوك"
+   ]
+  ]
+ },
+ "note": {
+  "title": "احكي اللي اتقال (reported speech)",
+  "html": "<p>\"The company <b>is</b> overvalued.\" ← She said the company <b>was</b> overvalued.</p>\n<p>\"Do you <b>have</b> a patent?\" ← He asked <b>if</b> Karim <b>had</b> a patent.</p>\n<p>\"You<b>'ll</b> never break even.\" ← She said he <b>would</b> never break even.</p>\n<p><b class=\"en\">told</b> + شخص: He <b>told him</b> that… · <b class=\"en\">said</b> من غير شخص.</p>",
+  "ex": [
+   "She said the company was overvalued.",
+   "He asked if Karim had a patent.",
+   "She told him he would never break even."
+  ]
+ },
+ "gaps": [
+  [
+   "$4 million for a company with $150k sales? It's ___.",
+   "overvalued",
+   "كلمة overvalued معناها متقيّمة بأكتر من حقها: 4 مليون على مبيعات قليلة."
+  ],
+  [
+   "Without a ___, anyone can copy your product.",
+   "patent",
+   "كلمة patent معناها براءة اختراع، وهي اللي بتمنع التقليد."
+  ],
+  [
+   "There are a million brands. It's a ___.",
+   "saturated market",
+   "كلمة saturated market معناها سوق مليان منافسين، و a million brands بتشرحها."
+  ],
+  [
+   "Not knowing your own numbers is a big ___.",
+   "red flag",
+   "كلمة red flag معناها علامة خطر، ومعرفة الأرقام أساسية لأي صاحب شركة."
+  ],
+  [
+   "We spend as much as we earn. We just ___.",
+   "break even",
+   "كلمة break even معناها لا مكسب ولا خسارة: المصروف قد الدخل."
+  ]
+ ],
+ "quiz": [
+  [
+   "$200,000 for 5% means the valuation is…",
+   [
+    "$1 million",
+    "$2 million",
+    "$4 million",
+    "$10 million"
+   ],
+   2,
+   "لو 5% بـ 200,000 دولار، يبقى الشركة كلها (100%) 20 ضعف المبلغ: 200,000 × 20 = 4 مليون. اقسم المبلغ على النسبة دايمًا."
+  ],
+  [
+   "\"Do you have a patent?\" → He asked…",
+   [
+    "if Karim has a patent",
+    "if Karim had a patent",
+    "does Karim have a patent",
+    "that Karim had a patent?"
+   ],
+   1,
+   "سؤال إجابته آه أو لأ بيتنقل بـ if، والزمن بيرجع خطوة: have بقت had. ومفيش does لأنه مابقاش سؤال مباشر."
+  ],
+  [
+   "Why was the customer acquisition cost a disaster?",
+   [
+    "It was $0",
+    "It was higher than the price",
+    "It was a patent",
+    "The market was empty"
+   ],
+   1,
+   "بيصرف 40 دولار عشان يجيب زبون بيشتري حاجة بـ 25. يعني كل بيعة خسارة، ولو باع أكتر هيخسر أكتر."
+  ],
+  [
+   "You're a Shark. Would you invest in Karim if he fixed ONE thing first?",
+   [
+    "Lower the valuation",
+    "Get a patent",
+    "Lower the acquisition cost",
+    "No — I'd never invest"
+   ],
+   -1,
+   "معظم الـ Sharks كانوا شايفين إن تكلفة جذب العميل هي المشكلة الأكبر. قول رأيك: <span class='en'>I'd invest if he…</span>"
+  ]
+ ],
+ "order": [
+  {
+   "en": "She said the company was overvalued",
+   "ar": "قالت إن الشركة متقيّمة بأكتر من حقها",
+   "why": "كلام منقول، فـ is بقت was. و said من غير شخص بعدها."
+  },
+  {
+   "en": "He asked if he had a patent",
+   "ar": "سأله إذا كان عنده براءة اختراع",
+   "why": "سؤال آه أو لأ بيتنقل بـ if، والترتيب عادي he had من غير did."
+  },
+  {
+   "en": "Come back when you know your numbers",
+   "ar": "ارجع لما تكون فاهم أرقامك كويس",
+   "why": "أمر بيبدأ بالفعل Come back. وبعد when مضارع you know، مش will."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "قالت إن الشركة متقيّمة بأكتر من حقها.",
+   "en": "She said that the company was overvalued.",
+   "why": "كلام منقول: is رجعت خطوة وبقت was. و that ممكن تتشال من غير ما المعنى يتغير."
+  },
+  {
+   "ar": "سأله إذا كان عنده براءة اختراع، وهو ماكانش عنده.",
+   "en": "He asked if he had a patent, and he didn't.",
+   "why": "السؤال المنقول بـ if وترتيب عادي. و he didn't اختصار لـ he didn't have one."
+  },
+  {
+   "ar": "قالتله إنه عمره ما هيوصل لنقطة التعادل بالأسعار دي.",
+   "en": "She told him that he would never break even at these prices.",
+   "why": "كلمة told بعدها شخص him. و will رجعت خطوة وبقت would. و at للأسعار."
+  }
+ ],
+ "shadow": [
+  "She said the company was overvalued.",
+  "He asked if Karim had a patent.",
+  "Your customer acquisition cost is higher than your price."
+ ],
+ "mission": [
+  "You're a Shark. A founder asks for $300,000 for 10%. Sales were $60,000, and a customer costs $50 to get but pays $30. In 4–6 sentences, report what you said and asked (I told her that…, I asked if…), name two red flags, and end with 'I'm out' or an offer.",
+  "التقييم = 300 ألف ÷ 10% = 3 مليون، لمبيعات 60 ألف بس. وتكلفة جذب العميل أكبر من اللي بيدفعه. احكي بالـ reported speech."
+ ]
+}

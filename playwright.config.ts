@@ -6,7 +6,8 @@ export default defineConfig({
   testDir: "tests/e2e",
   reporter: [["list"]],
   webServer: { command: "npx vite --port 5179 --strictPort", port: 5179, reuseExistingServer: true },
-  use: { baseURL: "http://localhost:5179", channel: "chrome", headless: true },
+  timeout: 60_000,
+  use: { actionTimeout: 8_000, baseURL: "http://localhost:5179", channel: "chrome", headless: true },
   projects: [
     { name: "phone", use: { viewport: { width: 360, height: 780 } } },
     { name: "tablet", use: { viewport: { width: 768, height: 1024 } } },

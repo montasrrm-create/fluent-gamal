@@ -1,4 +1,4 @@
-// The saved progress, in the SAME shape the old app keeps under localStorage "fluent_v1" (see js/common.js top).
+// The saved progress, in the shape kept under localStorage "fluent_v1" since the first version (never change a key).
 // Every field falls back on its own: one broken field never wipes the rest, and fields this file does not know
 // (added by the old app or a later version) survive a read → write round trip untouched.
 import { z } from "zod";

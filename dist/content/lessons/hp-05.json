@@ -1,0 +1,384 @@
+{
+ "id": "hp-05",
+ "track": "hp",
+ "lvl": "B2",
+ "title": "لغز العصاية المسروقة",
+ "minutes": 10,
+ "words": [
+  [
+   "suspect",
+   "مشتبه فيه",
+   "There are three suspects."
+  ],
+  [
+   "evidence",
+   "دليل / أدلة",
+   "We don't have enough evidence."
+  ],
+  [
+   "clue",
+   "طرف خيط / دليل صغير",
+   "The mud on his shoes was the first clue."
+  ],
+  [
+   "alibi",
+   "حجة غياب (كنت فين وقتها)",
+   "She has a strong alibi."
+  ],
+  [
+   "motive",
+   "دافع",
+   "What was his motive?"
+  ],
+  [
+   "guilty",
+   "مذنب",
+   "He looked guilty."
+  ],
+  [
+   "innocent",
+   "بريء",
+   "She's innocent — she was in class."
+  ],
+  [
+   "accuse (someone of)",
+   "يتهم (حد بـ)",
+   "Don't accuse me of lying!"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "The Case of the Stolen Wand",
+    "text": "On Friday morning, Professor Flitwick's wand disappeared from his office. There were three [suspects|suspect].\n\nPeeves the [poltergeist] loves chaos, so he had a [motive]. But Peeves can't hold real objects for long — he drops them after a few seconds. He can't have carried a wand all the way out of the castle.\n\nDraco Malfoy was angry because Flitwick gave him a bad mark. But Draco had an [alibi]: he was in the Great Hall at breakfast, and fifty students saw him.\n\nThe third suspect was a new student called Tom Brix. Nobody knew him well. Hermione found the first [clue]: there was fresh mud on the office floor, and it had rained only near the greenhouses. Then Harry noticed Tom's boots — they were covered in the same mud.\n\n\"He must have come from the greenhouses straight to the office,\" said Hermione. \"That's not [evidence|evidence] enough,\" said Ron. \"Lots of people go to the greenhouses.\"\n\nThen Neville [gasped|gasp]. \"Wait — the greenhouses were locked on Friday. Only one person asked Professor Sprout, the plant teacher, for the key…\"\n\nEveryone turned to Tom. He looked [guilty]. \"OK, OK!\" he said. \"I only wanted to borrow it. I should have asked.\" He wasn't a bad person — just a very silly one. Nobody [accused|accuse (someone of)] Malfoy again… at least, not that week.",
+    "glossary": [
+     [
+      "suspect",
+      "مشتبه فيه"
+     ],
+     [
+      "poltergeist",
+      "شبح مشاغب بيحرّك الحاجات"
+     ],
+     [
+      "motive",
+      "دافع"
+     ],
+     [
+      "alibi",
+      "حجة غياب (كنت فين وقتها)"
+     ],
+     [
+      "clue",
+      "طرف خيط / دليل صغير"
+     ],
+     [
+      "evidence",
+      "دليل / أدلة"
+     ],
+     [
+      "gasp",
+      "يشهق (من الخضة)"
+     ],
+     [
+      "guilty",
+      "مذنب"
+     ],
+     [
+      "accuse (someone of)",
+      "يتهم (حد بـ)"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "skill",
+   "data": {
+    "name": "التفكير زي المحقق",
+    "title": "دافع + فرصة + دليل: ماتحكمش على حد من سمعته",
+    "html": "<p>المحققين بيسألوا 3 أسئلة قبل ما يتهموا حد:</p>\n<ol><li><b>الدافع</b> (<span class=\"en\">motive</span>): عنده سبب؟ Peeves وDraco الاتنين عندهم.</li>\n<li><b>الفرصة والقدرة</b> (<span class=\"en\">opportunity</span>): كان يقدر يعملها فعلًا؟ Peeves مايقدرش يشيل حاجة، وDraco كان في الفطار.</li>\n<li><b>الدليل</b> (<span class=\"en\">evidence</span>): فيه حاجة ملموسة؟ الطين على جزمة Tom، ومفتاح الصوبة.</li></ol>\n<p>⚠️ لاحظ: الكل كان شاكك في Draco عشان سمعته وحشة. ده اسمه <span class=\"en\">bias</span>: إنك تحكم من الصورة اللي في دماغك مش من الأدلة. واللي عملها كان أكتر واحد محدش خد باله منه.</p>\n<p>وRon كان صح لما قال «الدليل ده مش كفاية»: دليل واحد = <span class=\"en\">might have</span>، وأدلة كتير بتأكد بعض = <span class=\"en\">must have</span>. وفاكر Neville اللي كان خجول؟ هو اللي جاب الدليل الحاسم.</p>\n<p>💡 في حياتك: قبل ما تتهم حد في البيت أو الشغل، عدّي على الـ 3 أسئلة. هتوفر على نفسك خناقات كتير.</p>",
+    "terms": [
+     [
+      "motive",
+      "دافع"
+     ],
+     [
+      "opportunity",
+      "فرصة: كان يقدر يعملها"
+     ],
+     [
+      "bias",
+      "تحيّز / حكم مسبق"
+     ],
+     [
+      "jump to conclusions",
+      "يحكم بسرعة من غير دليل"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "المحقق بيتكلم عن الماضي",
+    "html": "<p><b class=\"en\">must have + V3</b> = أكيد حصل (عندي دليل). <span class=\"en\">He must have come from the greenhouses.</span></p>\n<p><b class=\"en\">can't have + V3</b> = مستحيل يكون حصل. <span class=\"en\">Peeves can't have carried it.</span></p>\n<p><b class=\"en\">might have + V3</b> = يمكن حصل (مش متأكد).</p>\n<p><b class=\"en\">should have + V3</b> = كان المفروض (وماحصلش). <span class=\"en\">I should have asked.</span></p>",
+    "examples": [
+     "He must have taken it.",
+     "She can't have done it — she was at breakfast.",
+     "I should have asked first."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "suspect",
+      "ar": "مشتبه فيه",
+      "ex": "There are three suspects."
+     },
+     {
+      "en": "evidence",
+      "ar": "دليل / أدلة",
+      "ex": "We don't have enough evidence."
+     },
+     {
+      "en": "clue",
+      "ar": "طرف خيط / دليل صغير",
+      "ex": "The mud on his shoes was the first clue."
+     },
+     {
+      "en": "alibi",
+      "ar": "حجة غياب (كنت فين وقتها)",
+      "ex": "She has a strong alibi."
+     },
+     {
+      "en": "motive",
+      "ar": "دافع",
+      "ex": "What was his motive?"
+     },
+     {
+      "en": "guilty",
+      "ar": "مذنب",
+      "ex": "He looked guilty."
+     },
+     {
+      "en": "innocent",
+      "ar": "بريء",
+      "ex": "She's innocent — she was in class."
+     },
+     {
+      "en": "accuse (someone of)",
+      "ar": "يتهم (حد بـ)",
+      "ex": "Don't accuse me of lying!"
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "suspect",
+      "مشتبه فيه"
+     ],
+     [
+      "evidence",
+      "دليل / أدلة"
+     ],
+     [
+      "clue",
+      "طرف خيط / دليل صغير"
+     ],
+     [
+      "alibi",
+      "حجة غياب (كنت فين وقتها)"
+     ],
+     [
+      "motive",
+      "دافع"
+     ],
+     [
+      "guilty",
+      "مذنب"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "Draco had an ___: fifty people saw him at breakfast.",
+      "answer": "alibi",
+      "why": "كلمة alibi معناها دليل إنك كنت في مكان تاني، و fifty people شهود على ده."
+     },
+     {
+      "text": "The mud on his boots was an important ___.",
+      "answer": "clue",
+      "why": "كلمة clue معناها علامة بتساعد في الحل، زي الطين على الجزمة."
+     },
+     {
+      "text": "Peeves loves chaos, so he had a ___.",
+      "answer": "motive",
+      "why": "كلمة motive معناها الدافع. حبه للفوضى هو السبب اللي يخليه يعملها."
+     },
+     {
+      "text": "We can't arrest him. We need more ___.",
+      "answer": "evidence",
+      "why": "كلمة evidence معناها أدلة، ومابتتعدّش، فمن غير s بعد more."
+     },
+     {
+      "text": "She was in class all morning, so she's ___.",
+      "answer": "innocent",
+      "why": "كلمة innocent معناها بريء، ووجودها في الفصل بيثبت ده."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "Why can't Peeves be the thief?",
+      "options": [
+       "He loves Flitwick",
+       "He can't hold objects for long",
+       "He was at breakfast",
+       "He has no motive"
+      ],
+      "answer": 1,
+      "why": "Peeves بيوقّع الحاجات بعد ثواني، يبقى <b class='en'>he can't have carried it</b>."
+     },
+     {
+      "q": "\"He must have come from the greenhouses.\" How sure is Hermione?",
+      "options": [
+       "Not sure at all",
+       "50%",
+       "Almost 100%",
+       "She's joking"
+      ],
+      "answer": 2,
+      "why": "كلمة must have معناها استنتاج قوي من دليل، يعني شبه متأكدة. لو مش متأكدة كانت هتقول might have."
+     },
+     {
+      "q": "Which sentence means 'it was a mistake not to ask'?",
+      "options": [
+       "I must have asked.",
+       "I should have asked.",
+       "I can't have asked.",
+       "I might have asked."
+      ],
+      "answer": 1,
+      "why": "كلمة should have asked معناها كان المفروض أسأل وماسألتش، وده ندم. أما must have asked فمعناها أكيد سألت."
+     },
+     {
+      "q": "You're the detective. What would YOU do with Tom?",
+      "options": [
+       "Report him to the head of the school",
+       "Give him a second chance",
+       "Make him say sorry to Flitwick in public",
+       "Ask for more evidence first"
+      ],
+      "answer": null,
+      "why": "في القصة، Flitwick سامحه، بس خلاه ينضّف الفصل أسبوع. جرّب تقول رأيك بالإنجليزي: <span class='en'>I would… because…</span>"
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "He must have taken the wand",
+      "ar": "أكيد هو اللي خد العصاية",
+      "why": "كلمة must have وبعدها التصريف التالت taken، والمعنى أكيد خدها."
+     },
+     {
+      "en": "She can't have done it",
+      "ar": "مستحيل تكون هي اللي عملتها",
+      "why": "كلمة can't have وبعدها done، والمعنى مستحيل تكون عملتها."
+     },
+     {
+      "en": "I should have asked first",
+      "ar": "كان المفروض أستأذن الأول",
+      "why": "كلمة should have وبعدها asked، والمعنى كان المفروض أسأل."
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "دراكو مستحيل يكون عملها، عشان كان في الفطار.",
+      "en": "Draco can't have done it because he was at breakfast.",
+      "why": "عنده حجة غياب، فالاستنتاج can't have done. و because بعدها جملة."
+     },
+     {
+      "ar": "ماتتهمش حد إنه سرق من غير أي دليل.",
+      "en": "Don't accuse someone of stealing without any evidence.",
+      "why": "كلمة accuse معاها of، وبعد of الفعل بياخد ing. و without any = من غير أي."
+     },
+     {
+      "ar": "أكيد راح الصوبة الأول، فيه طين على جزمته.",
+      "en": "He must have gone to the greenhouses first; there's mud on his boots.",
+      "why": "الطين دليل قوي، فقلنا must have gone. التصريف التالت من go هو gone مش went."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "He must have come from the greenhouses."
+     },
+     {
+      "en": "She can't have done it. She has an alibi."
+     },
+     {
+      "en": "I should have asked first."
+     }
+    ]
+   }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Be the detective: something went missing or wrong at home, school or work. In 4–6 sentences say who had a motive, who had the chance, what evidence you have, and your conclusion. Use must have / can't have / might have.",
+    "example": "مثال: My brother had a motive, but he can't have done it because… It must have been… because there was…",
+    "words": [
+     "suspect",
+     "evidence",
+     "clue",
+     "alibi",
+     "motive",
+     "guilty",
+     "innocent",
+     "accuse (someone of)"
+    ]
+   }
+  }
+ ],
+ "intro": "اتعلمنا نحلل الشخصيات؛ النهارده نستخدم ده في تحقيق! عصاية <b>Professor Flitwick</b> اختفت من مكتبه في Hogwarts، والعصاية للساحر زي الموبايل لينا. المشتبه فيهم: <b>Peeves</b> شبح شقي بيحب الفوضى، و<b>Draco Malfoy</b> طالب متكبر زعلان من درجته، وطالب جديد محدش يعرفه. بيساعدك هاري وصحابه <b>Hermione</b> و<b>Ron</b> و<b>Neville</b>. اقرا الأدلة، وقول مين الحرامي.",
+ "drill": "g-should",
+ "gloss": [
+  [
+   "poltergeist",
+   "شبح مشاغب بيحرّك الحاجات"
+  ],
+  [
+   "gasp",
+   "يشهق (من الخضة)"
+  ]
+ ]
+}

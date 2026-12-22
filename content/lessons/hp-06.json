@@ -1,0 +1,213 @@
+{
+ "id": "hp-06",
+ "level": "B1",
+ "lvl": "B1+",
+ "ar": "قبعة التصنيف: إنت من أنهي بيت؟",
+ "min": 9,
+ "drill": "g-rel",
+ "intro": "حللنا Neville وHermione وSnape وDobby؛ النهارده الدور عليك إنت! أول ما طالب جديد يوصل Hogwarts بيلبس <b>قبعة التصنيف</b> (Sorting Hat): قبعة سحرية بتقرا شخصيتك وتختارلك بيت من 4 (زي الفرق في المدرسة): <b>Gryffindor</b> للشجعان، و<b>Hufflepuff</b> للأوفيا، و<b>Ravenclaw</b> للفضوليين، و<b>Slytherin</b> للطموحين اللي بيعرفوا يلفّوا. القبعة على راسك، ومعاها صفات شخصية مستوى أعلى.",
+ "words": [
+  [
+   "ambitious",
+   "طموح (عايز يوصل لفوق)",
+   "Slytherins are very ambitious."
+  ],
+  [
+   "loyal",
+   "وفي / مخلص",
+   "Hufflepuffs are loyal to their friends."
+  ],
+  [
+   "cunning",
+   "مكّار / بيعرف يلف",
+   "He's cunning — he always has a plan B."
+  ],
+  [
+   "brave",
+   "شجاع",
+   "You can be afraid and still be brave."
+  ],
+  [
+   "curious",
+   "فضولي / بيحب يعرف",
+   "Ravenclaws are curious about everything."
+  ],
+  [
+   "reckless",
+   "متهوّر",
+   "Brave is good. Reckless is dangerous."
+  ],
+  [
+   "humble",
+   "متواضع",
+   "Despite his fame, he's humble."
+  ],
+  [
+   "arrogant",
+   "متكبّر / شايف نفسه",
+   "Arrogant people rarely listen."
+  ]
+ ],
+ "gloss": [
+  [
+   "stool",
+   "كرسي صغير من غير ضهر"
+  ],
+  [
+   "ambition",
+   "الطموح"
+  ]
+ ],
+ "story": {
+  "title": "The Hat Talks to You",
+  "text": "You sit on the [stool]. The old hat covers your eyes, and a voice speaks inside your head.\n\n\"Hmm… interesting. You are [curious] — you ask 'why' about everything. That's a Ravenclaw quality. But I also see someone who is [ambitious]. You want to build something big, don't you?\"\n\n\"Is that bad?\" you think.\n\n\"Not at all. [Ambition|ambition] is only a problem when it makes people [arrogant]. The best leaders I've sorted were [humble]. They knew what they didn't know.\"\n\nThe hat goes quiet for a moment. \"You are also [loyal]. You don't leave your friends behind. And you're [brave] — but careful. Brave people who don't think become [reckless].\"\n\n\"So where do I go?\"\n\n\"A person who is curious, ambitious and loyal… a [cunning|cunning] Slytherin would use that to win. A Ravenclaw would use it to understand. The choice, I think, is yours. What do you want MORE — to win, or to understand?\""
+ },
+ "skill": {
+  "name": "اعرف نفسك: الصفة وظلّها",
+  "title": "كل صفة حلوة ليها ظل: حلّل نفسك زي قبعة التصنيف",
+  "html": "<p>القبعة ماسألتكش «إنت كويس ولا وحش؟». سألتك <b>بتقدّر إيه أكتر؟</b> وده سر تحليل النفس: قيمك (<span class=\"en\">values</span>) هي اللي بتحرك اختياراتك.</p>\n<p>وكل صفة حلوة ليها «ظل» (<span class=\"en\">shadow side</span>) لما تزيد:</p>\n<ul><li><span class=\"en\">brave</span> لو زادت تبقى <span class=\"en\">reckless</span></li>\n<li><span class=\"en\">ambitious</span> لو زادت تبقى <span class=\"en\">arrogant</span></li>\n<li><span class=\"en\">loyal</span> لو زادت تدافع عن صاحبك وهو غلطان</li>\n<li><span class=\"en\">curious</span> لو زادت تدخل في اللي مالكش فيه</li></ul>\n<p>فاكر Hermione؟ شطارتها كانت قوتها، ولما زادت بانت «تمنظر». نفس الفكرة بالظبط.</p>\n<p>💡 في حياتك: اختار أقوى صفة فيك، واكتب ظلها، وافتكر موقف واحد الظل غلبك فيه. الـ <span class=\"en\">self-awareness</span> مش إنك تبقى كامل؛ هي إنك تعرف إمتى بتزوّدها.</p>",
+  "terms": [
+   [
+    "values",
+    "القيم: الحاجات اللي بتقدّرها"
+   ],
+   [
+    "self-awareness",
+    "الوعي بالذات"
+   ],
+   [
+    "shadow side",
+    "الوش السلبي للصفة"
+   ],
+   [
+    "trait",
+    "صفة شخصية"
+   ]
+  ]
+ },
+ "note": {
+  "title": "اوصف الشخص بجملة كاملة",
+  "html": "<p>بدل ما تقول صفة لوحدها، قول <b class=\"en\">someone who…</b>:</p>\n<p><span class=\"en\">A loyal person is <b>someone who</b> never leaves their friends.</span></p>\n<p>و <b class=\"en\">the kind of person who…</b> = النوع اللي…</p>\n<p><span class=\"en\">I'm <b>the kind of person who</b> asks too many questions.</span></p>",
+  "ex": [
+   "An arrogant person is someone who never listens.",
+   "I'm the kind of person who needs to understand why.",
+   "Reckless people are people who act before they think."
+  ]
+ },
+ "gaps": [
+  [
+   "She never leaves her friends behind. She's very ___.",
+   "loyal",
+   "كلمة loyal معناها وفيّ، يعني مابيسيبش أصحابه."
+  ],
+  [
+   "He jumped from the roof for a video. That's not brave, that's ___.",
+   "reckless",
+   "كلمة reckless معناها متهور. الجملة بتفرّق بينها وبين brave، لأن المخاطرة هنا من غير سبب."
+  ],
+  [
+   "He's famous but still ___. He talks to everyone.",
+   "humble",
+   "كلمة humble معناها متواضع، والدليل إنه مشهور وبيكلم الكل."
+  ],
+  [
+   "She wants to be the CEO before 30. She's really ___.",
+   "ambitious",
+   "كلمة ambitious معناها طموح، وده باين من هدفها الكبير."
+  ],
+  [
+   "He always asks 'why?'. He's so ___.",
+   "curious",
+   "كلمة curious معناها فضولي، والدليل إنه بيسأل «ليه» دايمًا."
+  ]
+ ],
+ "quiz": [
+  [
+   "What's the difference between 'brave' and 'reckless'?",
+   [
+    "No difference",
+    "Reckless = brave without thinking",
+    "Brave = afraid of everything",
+    "Reckless = very humble"
+   ],
+   1,
+   "كلمة brave معناها شجاع بيفكر الأول. أما reckless فمعناها متهور، يعني بيخاطر من غير ما يحسب النتيجة."
+  ],
+  [
+   "'Cunning' is…",
+   [
+    "always positive",
+    "always negative",
+    "smart, but not always honest",
+    "the same as honest"
+   ],
+   2,
+   "<b class='en'>cunning</b> = ذكي بطريقة فيها لف ومكر. ممكن تبقى مدح أو ذم حسب السياق."
+  ],
+  [
+   "The hat asks: what do you want MORE?",
+   [
+    "To win",
+    "To understand",
+    "To protect my people",
+    "To prove I'm brave"
+   ],
+   -1,
+   "مافيش إجابة غلط! to win يعني Slytherin: <span class='en'>I'm ambitious.</span> to understand يعني Ravenclaw: <span class='en'>I'm curious.</span> protect يعني Hufflepuff: <span class='en'>I'm loyal.</span> brave يعني Gryffindor: <span class='en'>I'm brave.</span>"
+  ],
+  [
+   "\"He's the kind of person ___ never says sorry.\"",
+   [
+    "which",
+    "who",
+    "where",
+    "whose"
+   ],
+   1,
+   "كلمة person إنسان، والإنسان بياخد who. أما which فللحاجات، و whose للملكية."
+  ]
+ ],
+ "order": [
+  {
+   "en": "She is someone who never stops trying",
+   "ar": "هي واحدة عمرها ما بتبطّل تحاول",
+   "why": "كلمة who بتربط someone بوصفه. و stop بعدها trying بـ ing، يعني مابتبطلش تحاول."
+  },
+  {
+   "en": "I'm the kind of person who asks why",
+   "ar": "أنا من النوع اللي بيسأل «ليه؟»",
+   "why": "تعبير the kind of person who معناه من النوع اللي. و person مفرد، فقلنا asks."
+  },
+  {
+   "en": "Brave people think before they act",
+   "ar": "الشجعان بيفكروا قبل ما يتصرفوا",
+   "why": "كلمة Brave people جمع، فالفعل think من غير s. وبعد before جملة they act."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "أنا من النوع اللي بيسأل «ليه» عن كل حاجة.",
+   "en": "I'm the kind of person who asks why about everything.",
+   "why": "كلمة person مفرد، فالفعل بعد who خد s: asks. وبعدها why about everything."
+  },
+  {
+   "ar": "الشجاعة حلوة، بس الشجعان اللي مابيفكروش بيبقوا متهورين.",
+   "en": "Being brave is good, but brave people who don't think become reckless.",
+   "why": "كلمة Being brave جاية كاسم في أول الجملة، يعني «الشجاعة». و who don't think بتوصف الناس."
+  },
+  {
+   "ar": "الطموح مش مشكلة إلا لو خلاك متكبّر.",
+   "en": "Ambition is only a problem when it makes you arrogant.",
+   "why": "كلمة only بتيجي بعد is. و make + حد + صفة: makes you arrogant."
+  }
+ ],
+ "shadow": [
+  "I'm the kind of person who needs to understand why.",
+  "Ambition is only a problem when it makes you arrogant.",
+  "Brave is good. Reckless is dangerous."
+ ],
+ "mission": [
+  "Which Hogwarts house are you, honestly? Describe yourself with 3 words from this lesson, give a real example for each, then name the bad side of your strongest quality. Use 'I'm the kind of person who…'.",
+  "مثال: I'm loyal. I'm the kind of person who… But sometimes I defend my friends even when they're wrong."
+ ]
+}

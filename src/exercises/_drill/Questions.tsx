@@ -37,7 +37,7 @@ function ChoiceQuestion({ p, q, answered, onAnswer }: Of<"mcq" | "listen" | "tra
     <>
       <Prompt p={p} format={q.format} />
       <div class={css.stack}>
-        {q.options.map((o, k) => <Choice key={k} state={state(k, o.right)} onPick={() => { setPicked(k); onAnswer(o.right); }}><Mixed text={o.text} /></Choice>)}
+        {q.options.map((o, k) => <Choice key={k} state={state(k, o.right)} onPick={() => { setPicked(k); onAnswer(o.right); }} text={o.text} />)}
       </div>
     </>
   );

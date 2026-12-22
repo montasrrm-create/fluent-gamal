@@ -42,16 +42,29 @@
 | تصحيح سؤال معيّن | `src/exercises/<type>/check.ts` |
 | شكل بيانات سؤال في الدرس | `src/exercises/<type>/kind.ts` |
 | رسالة غلط في رفع درس | `src/schema/` أو `src/exercises/<type>/kind.ts` (الرسالة بتقول الـ path) |
+| درس أو قاعدة مدمجة | `content/`، وبعدين `npm run content:convert` |
+| صفحة | `src/pages/<name>/`، والشغل نفسه في `src/features/<name>/` |
+| الـ service worker (من غير نت، والإشعارات) | `public/sw.js`، و`tools/release-plugin.ts` بيملا قايمة الملفات |
+| أيقونة جديدة | `tools/icons.json`، وبعدين `node tools/gen-icons.mjs` |
 | لون، مسافة، خط | `src/styles/tokens.css` بس |
 | عنصر شايفه على الشاشة | Inspect، وبعدين `data-src` بتاعه = الملف |
 
 ## الفحص
 
-- `npm run check`: بيشغّل typecheck، وlint (ESLint، وstylelint، وحدود الطبقات)، والـ unit tests.
-- `npm run test:server`: اختبارات السيرفر لوحدها.
-- `npm run e2e`: بيشغّل Playwright على 360 و768 و1280، وبيتأكد إن مفيش حاجة خارجة بره الشاشة في كل أنواع الأسئلة.
+| الأمر | بيتأكد من |
+|---|---|
+| `npm run check` | الأنواع، وlint (ESLint، وstylelint، وحدود الطبقات)، والـ unit tests، واختبارات السيرفر، وإن `dist/` مبنية من آخر كود |
+| `npm run e2e` | كل الصفحات والتمارين في متصفح حقيقي على 360 و768 و1280 |
+| `npm run audit:text` | مكان كل حرف عربي وإنجليزي في كل شاشة من كل درس وقاعدة (على `dist/`) |
+| `npm run test:offline` | إن التطبيق والدروس بتفتح من غير نت (على `dist/`) |
+
+## النشر
+
+`npm run build`، وبعدين commit للكود و`dist/` مع بعض. `dev` بيتنشر على `dev.fluent-gamal.pages.dev`، و`main` على الموقع الأساسي. السبب في `decisions/0004-dist-in-git.md`.
 
 ## الملفات المتولّدة (ممنوع تعدّلها بإيدك)
 
 - `src/exercises/*.gen.ts`: من `tools/gen-registry.mjs`، وبتتعمل لوحدها قبل dev وbuild وtest.
 - `src/ui/Icon/paths.gen.ts`: من `tools/gen-icons.mjs`.
+- `public/content/` و`server/modules/authoring/builtin.gen.ts`: من `content/`، بـ `npm run content:convert`.
+- `dist/`: من `npm run build`.

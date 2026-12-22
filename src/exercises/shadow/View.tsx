@@ -9,6 +9,7 @@ import { SpeakButton } from "../_core/SpeakButton";
 import { useListen } from "../_core/useListen";
 import type { ShadowItem } from "./kind";
 import { checkShadow, feedback, saidAloud, type ShadowCheck } from "./check";
+import { Mixed } from "@ui/Mixed/Mixed";
 import css from "./View.module.css";
 
 type Phase =
@@ -54,7 +55,7 @@ export default function ShadowView({ item, onResult }: ExerciseViewProps<ShadowI
     <Card tone={solved ? "right" : "plain"}>
       <div data-src={__FILE__} class={css.body}>
         <p class={css.sentence} lang="en" dir="ltr">{item.en}</p>
-        {item.ar && <p class={css.meaning}>{item.ar}</p>}
+        {item.ar && <p class={css.meaning}><Mixed text={item.ar} /></p>}
         <div class={css.listenRow}>
           <SpeakButton text={item.en} look="button" />
           <SpeakButton text={item.en} look="button" slow />

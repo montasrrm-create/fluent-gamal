@@ -1,4 +1,4 @@
-// Old lesson (data/*.js) → this step's data. Old field: `words: [english, arabic, example?][]`.
+// Old-format lesson → this step's data. Old field: `words: [english, arabic, example?][]`.
 // Pure; undefined when there is nothing to convert.
 import type { WordsData } from "./kind";
 

@@ -1,0 +1,61 @@
+// The one thing to do now: the next step of the personal path, resuming exactly where the learner stopped.
+import type { Track } from "@schema/catalog";
+import { HREF, stepHref } from "@services/path/links";
+import type { PathStep } from "@services/path/path";
+import { Badge } from "@ui/Badge/Badge";
+import { LinkButton } from "@ui/Button/LinkButton";
+import { Card } from "@ui/Card/Card";
+import { Icon } from "@ui/Icon/Icon";
+import { Mixed } from "@ui/Mixed/Mixed";
+import { ProgressBar } from "@ui/ProgressBar/ProgressBar";
+import { TrackIcon } from "@ui/TrackIcon/TrackIcon";
+import css from "./NextCard.module.css";
+
+interface Props {
+  step: PathStep | null;
+  track: Track | undefined;
+  level: { level: string; total: number; done: number };
+  /** practised anything before */
+  started: boolean;
+}
+
+const hintOf = (s: PathStep): string =>
+  s.resume ? "هتكمّل من نفس المكان اللي وقفت فيه" : s.kind === "lesson" ? `${s.minutes} دقايق: قصة، وكلمات، وتمارين` : "شرح القاعدة، وبعدين أسئلة سريعة";
+
+function AllDone() {
+  return (
+    <Card>
+      <div data-src={__FILE__} class={css.box}>
+        <span class={css.badge}><Icon name="trophy" /></span>
+        <h2 class={css.title}>خلّصت كل اللي عندنا</h2>
+        <p class={css.hint}>دروس جديدة جاية قريب. لحد ما تنزل، المراجعة مستنياك.</p>
+        <LinkButton href={HREF.review} variant="primary" size="lg" block icon="layers">روح للمراجعة</LinkButton>
+      </div>
+    </Card>
+  );
+}
+
+export function NextCard({ step, track, level, started }: Props) {
+  if (!step) return <AllDone />;
+  const lesson = step.kind === "lesson";
+  return (
+    <Card>
+      <div data-src={__FILE__} class={css.box}>
+        <p class={css.line}>
+          {lesson ? <TrackIcon track={track} /> : <Icon name="dumbbell" />}
+          <span>{lesson ? "درس" : "تمرين قواعد"} · {lesson && track ? <Mixed text={track.name} /> : `${step.minutes} دقايق`}</span>
+          <Badge>{step.level}</Badge>
+        </p>
+        <h2 class={css.title}><Mixed text={step.title} /></h2>
+        <p class={css.hint}>{hintOf(step)}</p>
+        <LinkButton href={stepHref(step)} variant="primary" size="lg" block icon="chevron-left">{step.resume || started ? "كمّل" : "ابدأ"}</LinkButton>
+        {level.total > 0 && (
+          <div class={css.level}>
+            <span class={css.hint}>مستوى <bdi>{level.level}</bdi>: <bdi>{level.done}</bdi> من <bdi>{level.total}</bdi></span>
+            <ProgressBar value={level.done / level.total} label={`تقدّمك في مستوى ${level.level}`} />
+          </div>
+        )}
+      </div>
+    </Card>
+  );
+}

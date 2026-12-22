@@ -1,5 +1,4 @@
 // The auth service (`Auth` in contracts.ts): loading(remembered) → guest | signed-in, from Firebase's onIdTokenChanged.
-// Ported from js/cloud.js (start, google, signOut) and js/common.js (the "fv-acct" snapshot).
 // Firebase starts loading at creation; until it answers, state() shows the remembered account (never a token).
 import type { Auth, AuthState, ErrLog, Store } from "../contracts";
 import { firebaseConfig } from "./config";

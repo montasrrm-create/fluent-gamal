@@ -1,0 +1,37 @@
+.list,
+.setting {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title,
+.hint {
+  margin: 0;
+}
+
+.title {
+  font-size: 1rem;
+}
+
+.hint {
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.select {
+  flex: 1;
+  min-block-size: var(--tap);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}

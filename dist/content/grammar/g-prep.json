@@ -1,0 +1,146 @@
+{
+ "id": "g-prep",
+ "track": "cm",
+ "lvl": "A2",
+ "title": "in ولا on ولا at؟",
+ "titleEn": "Prepositions of time & place: in / on / at",
+ "hook": "ثلاث كلمات صغيرة بيغلط فيها الكل. احفظ <b>الهرم</b>: at للنقطة الصغيرة، on لليوم، in للحاجة الكبيرة.",
+ "rule": "<div class=\"formula\">نقطة → <i>at</i><br>يوم أو سطح → <i>on</i><br>حاجة كبيرة أو جوه → <i>in</i></div>\n<p>الصورة اللي تحفظها: at نقطة على الخريطة، و on سطح، و in صندوق إنت جواه.</p>\n<p><b>في الوقت:</b></p>\n<ul><li>at للساعة: at 5 o'clock. وكمان at night.</li><li>on لليوم والتاريخ: on Monday و on July 14th.</li><li>in للفترة الأطول: in May و in 2019 و in the summer و in the morning.</li><li>in + مدة معناها «كمان قد إيه»: in ten minutes.</li></ul>\n<p><b>في المكان:</b></p>\n<ul><li>at لمكان كنقطة أو نشاط: at home و at work.</li><li>on لسطح: on the table. وكمان المنصات: on TikTok و on YouTube.</li><li>in لجوه حاجة أو مدينة أو دولة: in the room و in Cairo.</li></ul>\n<p>⚠️ أجزاء اليوم بتاخد in، ما عدا الليل: in the morning، بس at night.</p>",
+ "examples": [
+  "See you at 5 on Friday.",
+  "I was born in 1998.",
+  "I saw it on YouTube."
+ ],
+ "items": [
+  {
+   "sentence": "See you {at} 5 o'clock.",
+   "wrong": [
+    "in",
+    "on",
+    "by"
+   ],
+   "ar": "أشوفك الساعة 5.",
+   "why": "الساعة نقطة محددة في اليوم، والنقطة بتاخد at."
+  },
+  {
+   "sentence": "The meeting is {on} Monday.",
+   "wrong": [
+    "in",
+    "at",
+    "by"
+   ],
+   "ar": "الاجتماع يوم الاتنين.",
+   "why": "أيام الأسبوع بتاخد on دايمًا."
+  },
+  {
+   "sentence": "I was born {in} 1998.",
+   "wrong": [
+    "on",
+    "at",
+    "since"
+   ],
+   "ar": "أنا مولود سنة 98.",
+   "why": "السنة فترة طويلة، فبتاخد in. كلمة since معناها «من ساعة» ومحتاجة زمن مختلف."
+  },
+  {
+   "sentence": "I usually study {in} the morning.",
+   "wrong": [
+    "on",
+    "at",
+    "by"
+   ],
+   "ar": "عادة بذاكر الصبح.",
+   "why": "أجزاء اليوم زي the morning و the evening بتاخد in."
+  },
+  {
+   "sentence": "I can't sleep {at} night.",
+   "wrong": [
+    "in",
+    "on",
+    "by"
+   ],
+   "ar": "مش بعرف أنام بالليل.",
+   "why": "كلمة night حالة خاصة وبتاخد at، على عكس in the morning."
+  },
+  {
+   "sentence": "She lives {in} Alexandria.",
+   "wrong": [
+    "at",
+    "on",
+    "by"
+   ],
+   "ar": "ساكنة في إسكندرية.",
+   "why": "المدن والدول بتاخد in، لأنك جواها."
+  },
+  {
+   "sentence": "I saw that video {on} TikTok.",
+   "wrong": [
+    "in",
+    "at",
+    "by"
+   ],
+   "ar": "شفت الفيديو ده على تيك توك.",
+   "why": "المنصات والمواقع بتاخد on: on TikTok و on YouTube."
+  },
+  {
+   "sentence": "He's {at} work right now.",
+   "wrong": [
+    "in",
+    "on",
+    "by"
+   ],
+   "ar": "هو في الشغل دلوقتي.",
+   "why": "تعبير at work معناه «في الشغل»، والمكان هنا نقطة أو نشاط مش مبنى جواه."
+  },
+  {
+   "sentence": "My birthday is {on} July 14th.",
+   "wrong": [
+    "in",
+    "at",
+    "by"
+   ],
+   "ar": "عيد ميلادي 14 يوليو.",
+   "why": "تاريخ باليوم، والأيام بتاخد on."
+  },
+  {
+   "sentence": "Your keys are {on} the table.",
+   "wrong": [
+    "in",
+    "at",
+    "by"
+   ],
+   "ar": "مفاتيحك على الترابيزة.",
+   "why": "المفاتيح فوق سطح الترابيزة، والسطح بياخد on."
+  },
+  {
+   "sentence": "I'll be {at} home all day.",
+   "wrong": [
+    "in",
+    "on",
+    "to"
+   ],
+   "ar": "هبقى في البيت طول اليوم.",
+   "why": "تعبير at home ثابت، ومعناه «في البيت»."
+  },
+  {
+   "sentence": "The battle starts {in} ten minutes.",
+   "wrong": [
+    "on",
+    "at",
+    "after ten"
+   ],
+   "ar": "الباتل هيبدأ كمان 10 دقايق.",
+   "why": "كلمة in قبل مدة معناها «كمان»: بعد 10 دقايق من دلوقتي. و at محتاجة ساعة محددة."
+  },
+  {
+   "sentence": "We met {in} 2019, in the summer.",
+   "wrong": [
+    "on",
+    "at",
+    "since"
+   ],
+   "ar": "اتقابلنا سنة 2019، في الصيف.",
+   "why": "السنة فترة طويلة، فبتاخد in، زيها زي in the summer."
+  }
+ ]
+}

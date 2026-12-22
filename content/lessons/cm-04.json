@@ -1,0 +1,216 @@
+{
+ "id": "cm-04",
+ "level": "A2",
+ "ar": "حروف الجر اللي بتلزق في الكلام",
+ "min": 8,
+ "intro": "<b>Omar</b> كتب رسالة لنفسه يفتحها بعد سنة. الرسالة دي نفسها أحسن إجابة لأشهر سؤال في الإنترفيوهات: <b>Tell me about yourself</b>. ومعاها هتحفظ حروف الجر مع الكلمة اللي قبلها كقطعة واحدة (<b>interested in</b>، <b>good at</b>) بدل ما تحفظها لوحدها.",
+ "note": {
+  "title": "احفظها قطعة واحدة",
+  "html": "<p><b>فعل + حرف</b>: <span class=\"en\">depend <b>on</b>, listen <b>to</b>, wait <b>for</b>, look <b>for</b>, think <b>about</b>, belong <b>to</b>, apply <b>for</b></span></p>\n<p><b>صفة + حرف</b>: <span class=\"en\">good <b>at</b>, interested <b>in</b>, afraid <b>of</b>, proud <b>of</b>, married <b>to</b>, angry <b>with</b> (someone), excited <b>about</b></span></p>\n<p>⚠️ أخطاء العرب الشهيرة:<br>\n<span class=\"en\">❌ married with → ✅ married <b>to</b></span><br>\n<span class=\"en\">❌ depend of → ✅ depend <b>on</b></span><br>\n<span class=\"en\">❌ discuss about → ✅ discuss (من غير حرف)</span></p>",
+  "ex": [
+   "I'm interested in psychology.",
+   "She's really good at coding.",
+   "It depends on the price.",
+   "He's married to a doctor."
+  ]
+ },
+ "words": [
+  [
+   "interested in",
+   "مهتم بـ",
+   "I'm interested in business."
+  ],
+  [
+   "good at",
+   "شاطر في",
+   "He's good at football."
+  ],
+  [
+   "afraid of",
+   "خايف من",
+   "I'm afraid of heights."
+  ],
+  [
+   "proud of",
+   "فخور بـ",
+   "I'm proud of you."
+  ],
+  [
+   "depend on",
+   "يعتمد على",
+   "It depends on you."
+  ],
+  [
+   "wait for",
+   "يستنى",
+   "I'm waiting for the bus."
+  ],
+  [
+   "apply for",
+   "يقدّم على",
+   "I applied for a job."
+  ],
+  [
+   "listen to",
+   "يسمع لـ",
+   "Listen to me!"
+  ]
+ ],
+ "gloss": [
+  [
+   "analyse",
+   "يحلّل"
+  ],
+  [
+   "meetup",
+   "تجمّع لناس شغالة في نفس المجال"
+  ],
+  [
+   "practise",
+   "يتمرّن"
+  ]
+ ],
+ "story": {
+  "title": "A Message to My Future Self",
+  "text": "Dear future me,\n\nRight now, I'm [interested in|interested in] so many things: business, psychology, AI and rap. I'm [good at|good at] [analysing|analyse] people, but I'm still [afraid of|afraid of] speaking English in front of others. Still, last month, at my first tech [meetup], I talked to a stranger in English for twenty minutes, and nothing bad happened. That stranger is now my boss!\n\nI've decided to stop [waiting for|wait for] the \"perfect moment\". Every day, I [listen to|listen to] English, I [practise] speaking, and I write a little. My success doesn't [depend on|depend on] talent — it depends on what I do every day.\n\nOne day, I'll [apply for|apply for] a job abroad, and I'll do the interview in English without fear. When that happens, I want you to remember this message — and be [proud of|proud of] how far we've come.\n\n— Omar"
+ },
+ "skill": {
+  "name": "تقديم نفسك",
+  "title": "Tell me about yourself: عرّف نفسك في 30 ثانية بحاضر وماضي ومستقبل",
+  "html": "<p>أشهر سؤال في أي إنترفيو أو تعارف: <span class=\"en\">Tell me about yourself</span>. ناس كتير بتحكي حياتها من ابتدائي. الأحسن <b>3 أجزاء في 30 ثانية</b>، ورسالة Omar فيها التلاتة:</p>\n<ol><li><b>الحاضر</b>: إنت مين وبتحب إيه. <span class=\"en\">I'm interested in… / I'm good at…</span></li>\n<li><b>الماضي (الدليل)</b>: موقف واحد بيثبت كلامك. Omar ماقالش «أنا بقيت أشجع»، قال إنه اتكلم 20 دقيقة إنجليزي مع واحدة غريبة في الـ meetup.</li>\n<li><b>المستقبل</b>: رايح على فين. <span class=\"en\">One day, I'll apply for…</span></li></ol>\n<p>💡 حروف الجر هنا مش تفصيلة: <span class=\"en\">interested in</span> و <span class=\"en\">good at</span> أول حاجة بتطلع في أي تعريف بالنفس، وغلطة زي <span class=\"en\">interested about</span> بتبان من أول جملة.</p>\n<p>⚠️ ممكن تقول نقطة ضعف بصدق، بشرط يكون معاها خطة، زي Omar: <span class=\"en\">afraid of</span> الكلام قدام الناس، بس بيتمرن كل يوم.</p>\n<p><b>في حياتك</b>: اكتب تعريفك بالمعادلة دي واحفظه. هتحتاجه في الإنترفيو والكورس وأي مكان جديد.</p>",
+  "terms": [
+   [
+    "elevator pitch",
+    "تعريف سريع بنفسك أو بفكرتك في 30 ثانية"
+   ],
+   [
+    "strength",
+    "نقطة قوة"
+   ],
+   [
+    "weakness",
+    "نقطة ضعف"
+   ],
+   [
+    "goal",
+    "هدف"
+   ]
+  ]
+ },
+ "gaps": [
+  [
+   "I'm really interested ___ marketing.",
+   "in",
+   "كلمة interested دايمًا معاها in. بالعربي «مهتم بـ»، بس مابنترجمهاش by."
+  ],
+  [
+   "She's good ___ maths but bad at physics.",
+   "at",
+   "كلمة good at معناها شاطر في، والدليل bad at في نفس الجملة."
+  ],
+  [
+   "It depends ___ the weather.",
+   "on",
+   "كلمة depend دايمًا معاها on. بالعربي «على حسب»."
+  ],
+  [
+   "I've been waiting ___ you for an hour!",
+   "for",
+   "كلمة wait لازم بعدها for قبل الشخص. بالعربي «مستنيك» من غير حرف، فبننساها."
+  ],
+  [
+   "My sister is afraid ___ dogs.",
+   "of",
+   "كلمة afraid دايمًا معاها of، يعني خايف من. ومانقولش from."
+  ],
+  [
+   "He's married ___ an engineer.",
+   "to",
+   "كلمة married معاها to، مش with، رغم إننا بنقول «متجوز من»."
+  ]
+ ],
+ "quiz": [
+  [
+   "Which is correct?",
+   [
+    "I'm interesting in music.",
+    "I'm interested in music.",
+    "I'm interested on music.",
+    "I interest in music."
+   ],
+   1,
+   "<b>interested in</b> = أنا مهتم. أما <b>interesting</b> فمعناها «ممتع». الفرق: The film is interesting / I'm interested."
+  ],
+  [
+   "Let's discuss ___ the plan.",
+   [
+    "about",
+    "on",
+    "— (nothing)",
+    "of"
+   ],
+   2,
+   "كلمة discuss معناها يناقش، وبعدها الموضوع على طول من غير about. أما talk فبتاخد about."
+  ],
+  [
+   "I applied ___ a job at Google.",
+   [
+    "to",
+    "for",
+    "in",
+    "at"
+   ],
+   1,
+   "كلمة apply for بعدها الوظيفة (a job). أما apply to فبعدها المكان نفسه: apply to Google."
+  ],
+  [
+   "She's very proud ___ her son.",
+   [
+    "on",
+    "about",
+    "of",
+    "with"
+   ],
+   2,
+   "كلمة proud دايمًا معاها of. بالعربي «فخور بـ»، بس مانترجمهاش with ولا about."
+  ]
+ ],
+ "order": [
+  {
+   "en": "I'm interested in psychology and business",
+   "ar": "أنا مهتم بعلم النفس والبيزنس",
+   "why": "كلمة interested معاها in، وبعدها الحاجتين بينهم and."
+  },
+  {
+   "en": "It depends on what you do every day",
+   "ar": "ده بيعتمد على اللي بتعمله كل يوم",
+   "why": "كلمة depends on وبعدها what. والترتيب بعد what عادي you do لأنه مش سؤال."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "أنا مهتم بالبيزنس، وشاطر في تحليل الناس.",
+   "en": "I'm interested in business, and I'm good at analysing people.",
+   "why": "كلمة interested معاها in، و good معاها at. وبعد at الفعل بياخد ing: analysing."
+  },
+  {
+   "ar": "لسه خايف أتكلم إنجليزي قدام الناس، بس بتمرن كل يوم.",
+   "en": "I'm still afraid of speaking English in front of people, but I practise every day.",
+   "why": "كلمة afraid of حرف جر، فبعدها speaking بـ ing. و still بتيجي بعد I'm."
+  },
+  {
+   "ar": "يوم من الأيام هقدّم على شغل بره، وهبقى فخور بنفسي.",
+   "en": "One day, I'll apply for a job abroad, and I'll be proud of myself.",
+   "why": "المستقبل بـ I'll. وبنقول apply for a job، و proud of، وكل كلمة بحرفها."
+  }
+ ],
+ "shadow": [
+  "I'm interested in psychology and business.",
+  "It depends on what you do every day.",
+  "I'm proud of how far I've come."
+ ],
+ "mission": [
+  "Answer the interview question \"Tell me about yourself\" in 4–6 sentences. Use the present, past, future structure and at least 4 phrases from this lesson (interested in, good at, afraid of, proud of, apply for…).",
+  "ابدأ بالحاضر (I'm interested in… / I'm good at…)، وبعدين موقف واحد من الماضي يثبت كلامك، واختم بالمستقبل (One day, I'll apply for…)."
+ ]
+}

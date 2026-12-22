@@ -1,0 +1,146 @@
+{
+ "id": "g-comp",
+ "track": "br",
+ "lvl": "A2",
+ "title": "أنا أقوى منك: المقارنة",
+ "titleEn": "Comparatives & superlatives",
+ "hook": "الباتل راب كله مقارنات: «<b>I'm colder than</b> winter»، «<b>the best</b> in the game». المقارنة سلاح في الـ bars.",
+ "rule": "<div class=\"formula\">بين اتنين → <i>colder than</i><br>الأول على الكل → <i>the coldest</i><br>زي بعض → <i>as cold as</i></div>\n<p><b>كلمة قصيرة (مقطع واحد، أو آخرها y):</b></p>\n<ul><li>بنزوّد er للمقارنة و est للأعلى: fast ← faster ← the fastest.</li><li>لو آخرها y بتتقلب i: funny ← funnier ← the funniest.</li></ul>\n<p><b>كلمة طويلة:</b></p>\n<ul><li>مابنغيرش الكلمة، بنحط قبلها more أو the most: more dangerous و the most dangerous.</li></ul>\n<p><b>كلمات شاذة لازم تتحفظ:</b></p>\n<ul><li>good ← better ← the best</li><li>bad ← worse ← the worst</li></ul>\n<p><b>علامات تساعدك:</b></p>\n<ul><li>كلمة than معناها مقارنة بين اتنين.</li><li>كلمة the مع in the city أو of the year معناها الأول على الكل.</li><li>للتأكيد نحط much قبل المقارنة: much heavier.</li></ul>\n<p>⚠️ مانجمعش علامتين: more better و more colder غلط. واحدة بس كفاية.</p>",
+ "examples": [
+  "I'm colder than December.",
+  "My flow is better than yours.",
+  "He's the most dangerous MC in the city."
+ ],
+ "items": [
+  {
+   "sentence": "I'm {colder} than December.",
+   "wrong": [
+    "more cold",
+    "coldest",
+    "more colder"
+   ],
+   "ar": "أنا أبرد من ديسمبر.",
+   "why": "كلمة than معناها مقارنة بين اتنين، و cold قصيرة فبتاخد er. و more colder فيها علامتين مقارنة."
+  },
+  {
+   "sentence": "My flow is {better} than yours.",
+   "wrong": [
+    "more better",
+    "gooder",
+    "best"
+   ],
+   "ar": "الفلو بتاعي أحسن من بتاعك.",
+   "why": "كلمة good شاذة: المقارنة منها better. ومانحطش more قبلها لأنها مقارنة جاهزة."
+  },
+  {
+   "sentence": "He's the {most dangerous} MC in the city.",
+   "wrong": [
+    "dangerousest",
+    "more dangerous",
+    "most dangerousest"
+   ],
+   "ar": "هو أخطر MC في المدينة.",
+   "why": "كلمة the و in the city معناهم الأول على الكل. وكلمة dangerous طويلة، فبنستخدم most من غير est."
+  },
+  {
+   "sentence": "Your bars are {worse} than last time.",
+   "wrong": [
+    "badder",
+    "more bad",
+    "worst"
+   ],
+   "ar": "الـ bars بتاعتك أوحش من المرة اللي فاتت.",
+   "why": "كلمة bad شاذة: المقارنة منها worse. كلمة worst معناها الأوحش على الكل، و than محتاجة مقارنة."
+  },
+  {
+   "sentence": "This is the {best} battle of the year!",
+   "wrong": [
+    "better",
+    "most good",
+    "goodest"
+   ],
+   "ar": "دي أحسن باتل في السنة!",
+   "why": "كلمة of the year معناها الأول على كل الباتلات، والأعلى من good هو best."
+  },
+  {
+   "sentence": "She's {faster} than any rapper I know.",
+   "wrong": [
+    "more fast",
+    "fastest",
+    "more faster"
+   ],
+   "ar": "هي أسرع من أي رابر أعرفه.",
+   "why": "كلمة than معناها مقارنة، و fast قصيرة فبتاخد er. أما fastest فللأول على الكل."
+  },
+  {
+   "sentence": "That was the {funniest} punchline tonight.",
+   "wrong": [
+    "most funny",
+    "funnier",
+    "funnyest"
+   ],
+   "ar": "دي كانت أضحك punchline الليلة.",
+   "why": "كلمة the و tonight معناهم الأول الليلة دي. كلمة funny آخرها y، فبتتقلب i وبنزوّد est."
+  },
+  {
+   "sentence": "Your rhymes are {more predictable} than a weather app.",
+   "wrong": [
+    "predictabler",
+    "most predictable",
+    "more predictabler"
+   ],
+   "ar": "قوافيك متوقعة أكتر من أبلكيشن الطقس.",
+   "why": "كلمة predictable طويلة، فالمقارنة بـ more قبلها، ومن غير er في آخرها."
+  },
+  {
+   "sentence": "I'm not as loud {as} him, but I'm smarter.",
+   "wrong": [
+    "than",
+    "like",
+    "so"
+   ],
+   "ar": "أنا مش عالي زيه، بس أذكى.",
+   "why": "تركيب not as + صفة + as معناه «مش زي». كلمة than بتيجي مع er أو more بس."
+  },
+  {
+   "sentence": "He is {the hungriest} rapper in the league.",
+   "wrong": [
+    "hungriest",
+    "the most hungry",
+    "the hungrier"
+   ],
+   "ar": "هو أجوع رابر في الدوري.",
+   "why": "كلمة in the league معناها الأول على الكل، والأعلى محتاج the. hungry آخرها y، فبتبقى hungriest."
+  },
+  {
+   "sentence": "Your career is {shorter} than your bars.",
+   "wrong": [
+    "more short",
+    "shortest",
+    "more shorter"
+   ],
+   "ar": "مشوارك أقصر من الـ bars بتاعتك.",
+   "why": "كلمة than معناها مقارنة، و short قصيرة فبتاخد er بس من غير more."
+  },
+  {
+   "sentence": "This beat is much {heavier} than the last one.",
+   "wrong": [
+    "more heavy",
+    "heavyer",
+    "heaviest"
+   ],
+   "ar": "البيت ده أتقل بكتير من اللي قبله.",
+   "why": "كلمة much بتقوّي المقارنة، وبعدها heavier. الـ y في heavy بتتقلب i قبل er."
+  },
+  {
+   "sentence": "Who's the {greatest} of all time?",
+   "wrong": [
+    "greater",
+    "most great",
+    "greatiest"
+   ],
+   "ar": "مين أعظم واحد في التاريخ؟",
+   "why": "كلمة of all time معناها الأعظم على الكل، و great قصيرة فبتاخد est."
+  }
+ ]
+}

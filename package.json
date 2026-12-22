@@ -9,21 +9,23 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:site": "node tools/build-site.mjs",
     "vendor": "node tools/vendor-hono.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && stylelint \"src/**/*.css\" && depcruise src server --config .dependency-cruiser.cjs",
     "test": "vitest run --maxWorkers=4",
     "test:server": "node scripts/test-server.mjs",
     "e2e": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run test:server",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run test:server && npm run check:dist",
     "new:exercise": "node tools/new-exercise.mjs",
     "codemap": "node tools/codemap.mjs",
     "predev": "node tools/gen-registry.mjs",
     "prebuild": "node tools/gen-registry.mjs",
     "pretest": "node tools/gen-registry.mjs",
     "precheck": "node tools/gen-registry.mjs",
-    "content:convert": "node tools/gen-registry.mjs && node tools/convert-lessons.mjs"
+    "content:convert": "node tools/gen-registry.mjs && node tools/convert-lessons.mjs && node scripts/gen-builtin-ids.mjs",
+    "check:dist": "node tools/check-dist.mjs",
+    "audit:text": "node scripts/audit-bidi.mjs",
+    "test:offline": "node scripts/test-offline.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261217.1",

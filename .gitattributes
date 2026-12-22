@@ -1,4 +1,6 @@
 * text=auto eol=lf
+# built files: stored byte for byte
+dist/** -text
 *.png binary
 *.jpg binary
 *.webp binary

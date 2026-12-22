@@ -1,0 +1,136 @@
+{
+ "id": "g-used",
+ "track": "ps",
+ "lvl": "B1",
+ "title": "كنت زمان / متعوّد / بدأت أتعوّد",
+ "titleEn": "used to / be used to / get used to",
+ "hook": "تلات جمل شبه بعض ومعناهم مختلف خالص. ودول أكتر حاجة بتستخدمها وإنت بتحكي عن نفسك وإزاي اتغيرت.",
+ "rule": "<div class=\"formula\"><i>used to</i> + verb = كنت زمان<br><i>be used to</i> + ing = متعوّد<br><i>get used to</i> + ing = بتعوّد</div>\n<p><b>used to + فعل:</b></p>\n<ul><li>عادة أو حالة في الماضي انتهت: I used to be shy.</li><li>النفي والسؤال بـ did، وساعتها بنشيل الـ d: didn't use to و Did you use to?</li></ul>\n<p><b>be used to + ing أو اسم:</b></p>\n<ul><li>الحاجة بقت عادية بالنسبة لك: I'm used to working at night.</li><li>كلمة be بتتغير حسب الزمن: am و is و was.</li></ul>\n<p><b>get used to + ing أو اسم:</b></p>\n<ul><li>لسه بتتعوّد، يعني العملية نفسها: You'll get used to it.</li></ul>\n<p>💡 طريقة سريعة: لو قبلها am / is / are أو get، يبقى المعنى «تعوّد» وبعدها ing. لو مفيش، يبقى المعنى «زمان» وبعدها فعل على أصله.</p>",
+ "examples": [
+  "I used to be very shy.",
+  "I'm used to working at night.",
+  "You'll get used to speaking English."
+ ],
+ "items": [
+  {
+   "sentence": "I {used to} be very shy, but now I love talking.",
+   "wrong": [
+    "was used to",
+    "use to be",
+    "got used to"
+   ],
+   "ar": "كنت خجول جدًا زمان، ودلوقتي بحب الكلام.",
+   "why": "كان خجول زمان ودلوقتي لأ، فبنستخدم used to + be. was used to معناها كان متعوّد."
+  },
+  {
+   "sentence": "I'm used to {working} at night.",
+   "wrong": [
+    "work",
+    "worked",
+    "to work"
+   ],
+   "ar": "أنا متعوّد أشتغل بالليل.",
+   "why": "قبلها I'm، يبقى المعنى «متعوّد»، وبعدها ing: used to working."
+  },
+  {
+   "sentence": "You'll get used to {speaking} English every day.",
+   "wrong": [
+    "speak",
+    "spoke",
+    "to speak"
+   ],
+   "ar": "هتتعوّد تتكلم إنجليزي كل يوم.",
+   "why": "تعبير get used to معناه «تتعوّد»، وبعده ing دايمًا: speaking."
+  },
+  {
+   "sentence": "He {didn't use to} like coffee.",
+   "wrong": [
+    "didn't used to",
+    "wasn't used",
+    "not used to"
+   ],
+   "ar": "ماكانش بيحب القهوة زمان.",
+   "why": "النفي بـ didn't، و did شالت الماضي، فبنكتب use to من غير d."
+  },
+  {
+   "sentence": "{Did you use to} play football as a kid?",
+   "wrong": [
+    "Did you used to",
+    "Were you used to",
+    "Used you to"
+   ],
+   "ar": "كنت بتلعب كورة وإنت صغير؟",
+   "why": "السؤال بـ Did، فبنكتب use to من غير d. Were you used to معناها كنت متعوّد."
+  },
+  {
+   "sentence": "It's hard to {get used to} the new office.",
+   "wrong": [
+    "used to",
+    "be use to",
+    "getting use"
+   ],
+   "ar": "صعب تتعوّد على المكتب الجديد.",
+   "why": "المعنى «تتعوّد» كعملية جديدة، فبنقول get used to. used to لوحدها معناها «كان زمان»."
+  },
+  {
+   "sentence": "She {is used to} criticism — she's a YouTuber.",
+   "wrong": [
+    "used to",
+    "use to",
+    "is use to"
+   ],
+   "ar": "هي متعوّدة على الانتقاد، دي يوتيوبر.",
+   "why": "بعدها اسم criticism، والمعنى «متعوّدة عليه»، فلازم is used to."
+  },
+  {
+   "sentence": "We {used to} live in Giza.",
+   "wrong": [
+    "are used to",
+    "use to",
+    "were used"
+   ],
+   "ar": "كنا ساكنين في الجيزة زمان.",
+   "why": "كنا ساكنين زمان ودلوقتي لأ، فبنستخدم used to + فعل live."
+  },
+  {
+   "sentence": "I'm not used to {waking} up early.",
+   "wrong": [
+    "wake",
+    "woke",
+    "to wake"
+   ],
+   "ar": "مش متعوّد أصحى بدري.",
+   "why": "قبلها I'm not، يبقى المعنى «مش متعوّد»، وبعدها ing: waking."
+  },
+  {
+   "sentence": "He {used to} be my best friend.",
+   "wrong": [
+    "is used to",
+    "was used to",
+    "use"
+   ],
+   "ar": "كان أعز صاحب ليا زمان.",
+   "why": "كان صاحبي زمان ودلوقتي لأ، فبنقول used to be."
+  },
+  {
+   "sentence": "After a month, I {got used to} the cold.",
+   "wrong": [
+    "used to",
+    "was use to",
+    "get used"
+   ],
+   "ar": "بعد شهر اتعودت على البرد.",
+   "why": "بعد شهر حصل التعوّد، فبنستخدم الماضي من get: got used to."
+  },
+  {
+   "sentence": "People {used to} write letters.",
+   "wrong": [
+    "were used to",
+    "are used to",
+    "use to"
+   ],
+   "ar": "الناس زمان كانت بتكتب جوابات.",
+   "why": "عادة كانت زمان وانتهت، فبنقول used to + write."
+  }
+ ]
+}

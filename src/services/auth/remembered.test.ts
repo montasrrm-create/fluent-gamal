@@ -21,7 +21,7 @@ test("nothing, broken JSON or a snapshot without uid = no remembered account", (
   expect(readRemembered(setup({ user: { uid: "u1", displayName: 5 } }).store)).toEqual({ uid: "u1", name: "", email: "", photo: "" });
 });
 
-test("writes the same JSON as js/common.js; missing fields become empty strings", () => {
+test("writes the same JSON as the first version of the app; missing fields become empty strings", () => {
   const { store, backend } = setup();
   remember(store, { uid: "u2", displayName: null, email: null, photoURL: null });
   expect(backend.dump()[ACCT_KEY]).toBe('{"user":{"uid":"u2","displayName":"","email":"","photoURL":""}}');

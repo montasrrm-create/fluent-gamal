@@ -1,0 +1,1 @@
+import{A as e,T as t}from"./Page-DIHdG5Au.js";function n(n){let r=t(),[i,a]=e(!1);return{canListen:r.canListen,listening:i,listen:async()=>{if(!i){a(!0);try{let e=await r.listen();n(e&&e.text.trim()?e.text.trim():null)}finally{a(!1)}}}}}export{n as t};

@@ -36,7 +36,7 @@ export default defineKind<WordsData, WordsItem>({
   type: "words",
   name: "الكلمات",
   blurb: "اسمع الكلمة، وشوف معناها، وقول لنفسك كنت عارفها ولا لأ",
-  icon: "book-open",
+  icon: "layers",
   role: "exercise",
   practice: { one: "كلمة", many: "كلمات", as: chooseMeaning },
   schema: WordsData,

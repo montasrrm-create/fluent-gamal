@@ -1,11 +1,10 @@
 // Tests for the error log: server storage + grouping (server/modules/errorlog), the /api and /mcp middleware,
-// POST /api/log, the MCP tools error_report / error_events, and the browser logger (js/errlog.js) in a fake page.
+// POST /api/log, the MCP tools error_report / error_events. (The browser half: src/services/errlog/*.test.ts.)
 // In-memory SQLite (node:sqlite) wrapped as D1; no network.   node scripts/test-errlog.mjs
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import vm from "node:vm";
 import { cleanPage, errorEvents, errorReport, fingerprint, logApi, logEvents, mcp, withErrorLog } from "./lib/server.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -114,59 +113,6 @@ const rows = env => { try { return env.DB._db.prepare("SELECT * FROM errors ORDE
     body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }) }), env, params: {} });
   const names = (await list.json()).result.tools.map(t => t.name);
   ok(names.includes("error_report") && names.includes("error_events"), "tools are listed");
-}
-
-// ---------- browser logger (js/errlog.js) in a fake page ----------
-async function page(path, { online = true, fetchOk = true } = {}) {
-  const store = new Map(), listeners = {}, sent = [], timers = [];
-  const ctx = {
-    console, URL, JSON, Math, Date, Map, Set, Promise, String, Array, Object,
-    localStorage: { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) },
-    location: { href: "https://h.test" + path, pathname: path.split("?")[0], origin: "https://h.test" },
-    navigator: { onLine: online }, document: { currentScript: { src: "https://h.test/js/errlog.js?v=TESTV" }, referrer: "https://h.test/index.html?x=1" },
-    setTimeout: (f, ms) => { timers.push(f); return timers.length; }, clearTimeout: () => {},
-    addEventListener: (t, f) => { (listeners[t] = listeners[t] || []).push(f); },
-    fetch: async (url, o) => { sent.push(JSON.parse(o.body)); return { ok: fetchOk, status: fetchOk ? 204 : 500 }; },
-  };
-  ctx.window = ctx;
-  vm.createContext(ctx);
-  vm.runInContext(readFileSync(root + "js/errlog.js", "utf8"), ctx);
-  const fire = (t, e) => (listeners[t] || []).forEach(f => f(e));
-  const flushAll = async (max = 6) => { for (let i = 0; i < max && timers.length; i++) await timers.shift()(); };
-  const queue = () => JSON.parse(store.get("fv-errq") || "[]");
-  return { ctx, fire, flushAll, queue, sent, store };
-}
-{
-  const p = await page("/lesson.html?id=hp-01&key=SECRET");
-  p.fire("error", { message: "x is not defined", error: { stack: "ReferenceError at lesson.js:10" } });
-  p.fire("error", { message: "x is not defined", error: { stack: "ReferenceError at lesson.js:10" } });
-  p.fire("error", { message: "ResizeObserver loop completed with undelivered notifications." });
-  p.fire("error", { message: "Script error." });
-  p.fire("unhandledrejection", { reason: { name: "AbortError", message: "aborted" } });
-  p.ctx.logErr("mic_network", "recording upload");
-  const q = p.queue();
-  ok(q.length === 2 && q[0].n === 2, "same error on the same view folds (n=2); noise and cancelled requests are skipped", q);
-  ok(q[0].page === "/lesson.html?id=hp-01" && q[0].ver === "TESTV" && q[0].dev, "page without the admin key, site version and device id");
-  await p.flushAll();
-  ok(p.sent.length === 1 && p.sent[0].events.length === 2 && !("k" in p.sent[0].events[0]) && p.queue().length === 0, "sent in one batch, then the queue is empty", p.sent);
-}
-{
-  const p = await page("/lesson.html", { online: false });
-  p.ctx.logErr("sync_push_failed", "offline");
-  await p.flushAll();
-  ok(p.sent.length === 0 && p.queue().length === 1, "offline: kept on the device for later");
-  const p2 = await page("/lesson.html", { fetchOk: false });
-  p2.ctx.logErr("x_y", "1");
-  await p2.flushAll();
-  ok(p2.sent.length >= 1 && p2.queue().length === 1, "server error: kept and retried later");
-}
-{
-  const p = await page("/lessons/old-link");
-  ok(p.queue().some(e => e.code === "page_not_found" && e.msg === "/lessons/old-link" && /from \/index\.html$/.test(e.stack)), "unknown page is reported with where the learner came from", p.queue());
-  const p2 = await page("/lesson");
-  ok(!p2.queue().length, "real pages (with or without .html) are not reported");
-  for (let i = 0; i < 40; i++) p2.ctx.logErr("loop_" + i, "x");
-  ok(p2.queue().length === 25, "an error loop on one page stops at 25");
 }
 
 console.log(`\n${n - failed}/${n} passed`);

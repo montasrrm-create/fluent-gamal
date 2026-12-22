@@ -1,0 +1,157 @@
+{
+ "id": "g-ger",
+ "t": "cm",
+ "lvl": "B1",
+ "level": "B1",
+ "en": "Gerund vs infinitive",
+ "ar": "enjoy doing ولا want to do؟",
+ "hook": "«بحب <b>أتكلم</b>»، «عايز <b>أتعلم</b>»، «بطّلت <b>أدخّن</b>». في الإنجليزي كل فعل ليه ذوقه: ناس بتحب -ing، وناس بتحب to.",
+ "rule": "<div class=\"formula\">enjoy, finish, avoid, mind, keep, suggest → <i>ing</i><br>want, need, decide, hope, plan, promise, refuse → <i>to + verb</i><br>حرف جر → <i>ing</i></div>\n<p>لما فعلين ييجوا ورا بعض، <b>الفعل الأول</b> هو اللي بيقرر شكل التاني.</p>\n<p><b>بعده ing:</b></p>\n<ul><li>غالبًا أفعال عن حاجة موجودة أو بتتعمل: enjoy watching و keep practising و finish reading.</li></ul>\n<p><b>بعده to:</b></p>\n<ul><li>غالبًا أفعال عن حاجة لسه جاية: want to improve و decide to quit و hope to see.</li></ul>\n<p><b>بعد أي حرف جر:</b></p>\n<ul><li>دايمًا ing: good at making و think about starting و without saying.</li></ul>\n<p><b>حالات خاصة:</b></p>\n<ul><li>like و love و hate ينفع معاهم الاتنين.</li><li>stop smoking = بطّل التدخين.</li><li>stop to smoke = وقف عشان يدخّن.</li></ul>\n<p>⚠️ مانجمعش الاتنين: want to improve، مش want to improving.</p>",
+ "ex": [
+  "I enjoy watching battle rap.",
+  "I want to improve my English.",
+  "I'm good at making people laugh."
+ ],
+ "items": [
+  [
+   "I enjoy {watching} battle rap.",
+   [
+    "to watch",
+    "watch",
+    "watched"
+   ],
+   "بستمتع بمشاهدة الباتل راب.",
+   "الفعل enjoy بييجي بعده ing دايمًا، فبنقول enjoy watching."
+  ],
+  [
+   "I want {to improve} my English.",
+   [
+    "improving",
+    "improve",
+    "to improving"
+   ],
+   "عايز أحسّن إنجليزيتي.",
+   "الفعل want عن حاجة لسه جاية، فبعده to + الفعل على أصله. to improving فيها العلامتين مع بعض."
+  ],
+  [
+   "He finally stopped {smoking}.",
+   [
+    "to smoke",
+    "smoke",
+    "smoked"
+   ],
+   "أخيرًا بطّل تدخين.",
+   "المعنى إنه بطّل العادة، فبعد stop بييجي ing. لو قلنا stopped to smoke هيبقى وقف عشان يدخّن."
+  ],
+  [
+   "I'm good at {making} people laugh.",
+   [
+    "make",
+    "to make",
+    "made"
+   ],
+   "أنا شاطر في إني أضحّك الناس.",
+   "كلمة at حرف جر، وبعد حرف الجر الفعل بياخد ing: good at making."
+  ],
+  [
+   "She decided {to quit} her job.",
+   [
+    "quitting",
+    "quit",
+    "to quitting"
+   ],
+   "قررت تسيب شغلها.",
+   "الفعل decide عن قرار جاي، فبعده to + فعل: decided to quit."
+  ],
+  [
+   "Do you mind {waiting} a minute?",
+   [
+    "to wait",
+    "wait",
+    "waited"
+   ],
+   "تمانع تستنى دقيقة؟",
+   "الفعل mind معناه «تمانع»، وبعده ing دايمًا: Do you mind waiting?"
+  ],
+  [
+   "We need {to talk}.",
+   [
+    "talking",
+    "talk",
+    "to talking"
+   ],
+   "لازم نتكلم.",
+   "الفعل need بعده to + الفعل على أصله: need to talk."
+  ],
+  [
+   "Keep {practising} — it gets easier!",
+   [
+    "to practise",
+    "practise",
+    "practised"
+   ],
+   "كمّل تمرين، هتسهل!",
+   "الفعل keep معناه «كمّل»، وبعده ing دايمًا: keep practising."
+  ],
+  [
+   "I'm thinking about {starting} a YouTube channel.",
+   [
+    "to start",
+    "start",
+    "started"
+   ],
+   "بفكر أبدأ قناة يوتيوب.",
+   "كلمة about حرف جر، فبعدها ing: thinking about starting."
+  ],
+  [
+   "He refused {to answer} the question.",
+   [
+    "answering",
+    "answer",
+    "to answering"
+   ],
+   "رفض يجاوب على السؤال.",
+   "الفعل refuse بعده to + فعل: refused to answer."
+  ],
+  [
+   "Avoid {making} promises you can't keep.",
+   [
+    "to make",
+    "make",
+    "made"
+   ],
+   "ابعد عن إنك توعد بحاجات مش هتقدر عليها.",
+   "الفعل avoid بعده ing دايمًا: avoid making."
+  ],
+  [
+   "I hope {to see} you soon.",
+   [
+    "seeing",
+    "see",
+    "to seeing"
+   ],
+   "أتمنى أشوفك قريب.",
+   "الأمل عن حاجة جاية، فالفعل hope بعده to + فعل: hope to see."
+  ],
+  [
+   "She left without {saying} goodbye.",
+   [
+    "to say",
+    "say",
+    "said"
+   ],
+   "مشيت من غير ما تقول باي.",
+   "كلمة without حرف جر، فبعدها ing. بالعربي بنقول «من غير ما تقول»، وبالإنجليزي without saying."
+  ],
+  [
+   "They plan {to launch} in March.",
+   [
+    "launching",
+    "launch",
+    "to launching"
+   ],
+   "مخططين يطلقوا في مارس.",
+   "الفعل plan عن خطة جاية، فبعده to + فعل: plan to launch."
+  ]
+ ]
+}

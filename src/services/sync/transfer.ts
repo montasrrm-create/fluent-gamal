@@ -1,4 +1,4 @@
-// The two network moves of the sync (port of js/cloud.js pull/push), over the state createSync keeps.
+// The two network moves of the sync, over the state createSync keeps.
 // pull: GET the account copy → mergeState with local → save → PUT. A failed GET never leads to a PUT.
 // push: PUT {data: state} only after a successful pull for this account; a failed PUT is owed again.
 import type { Api, Auth, ErrLog } from "../contracts";
@@ -16,11 +16,14 @@ export interface SyncState {
   /** a PUT failed: send again even though progress.markSynced() already ran */
   owed: boolean;
   error: boolean;
+  /** when the account last accepted a copy (ms) */
+  savedAt: number | null;
 }
 
 export interface Ctx {
   auth: Auth; api: Api; progress: Progress; log: ErrLog;
   st: SyncState;
+  now: () => number;
   /** recompute the status and tell listeners if it changed */
   emit: () => void;
 }
@@ -46,6 +49,7 @@ export async function push(c: Ctx, opts: { keepalive?: boolean } = {}): Promise<
   } finally {
     st.sending--;
     st.error = !ok;
+    if (ok) st.savedAt = c.now();
     if (!ok) st.owed = true;   // not accepted: owed again, retried on the next tick
     c.emit();
   }

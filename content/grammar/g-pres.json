@@ -1,0 +1,167 @@
+{
+ "id": "g-pres",
+ "t": "hp",
+ "lvl": "A2",
+ "level": "A2",
+ "en": "Present simple vs present continuous",
+ "ar": "المضارع البسيط ولا المستمر؟",
+ "hook": "في Hogwarts، مدرسة السحر في هاري بوتر، فيه حاجات بتحصل <b>كل يوم</b> (روتين)، وحاجات بتحصل <b>دلوقتي حالًا</b> قدام عينك. كل واحدة ليها زمن.",
+ "rule": "<div class=\"formula\">روتين → <i>he plays</i><br>دلوقتي → <i>he is playing</i></div>\n<p><b>المضارع البسيط (he plays):</b></p>\n<ul><li>عادة أو روتين بيتكرر: every day و usually و always و never.</li><li>حقيقة ثابتة: Owls deliver the post.</li><li>مواعيد وجداول: The train leaves at eleven.</li></ul>\n<p><b>المضارع المستمر (he is playing):</b></p>\n<ul><li>حاجة بتحصل وإنت بتتكلم: now و right now و Look! وغيرهم.</li><li>حاجة مؤقتة الفترة دي: this week و this summer.</li></ul>\n<p><b>إزاي تكوّنه:</b></p>\n<ul><li>في البسيط، مع he و she و it بنزوّد s للفعل: he plays.</li><li>في السؤال والنفي، الـ s بتروح للمساعد والفعل بيرجع لأصله: Does he play? و He doesn't play.</li><li>المستمر محتاج حاجتين مع بعض: am / is / are وبعدهم فعل فيه ing.</li></ul>\n<p>⚠️ أفعال الرأي والإحساس (know, like, want, need, believe) مابتاخدش ing حتى لو بتتكلم عن دلوقتي: I need help now.</p>",
+ "ex": [
+  "Harry plays Quidditch every Saturday.",
+  "Look! Harry is flying over the lake.",
+  "I think Malfoy is jealous."
+ ],
+ "items": [
+  [
+   "Hermione {studies} in the library every evening.",
+   [
+    "is studying",
+    "study",
+    "studying"
+   ],
+   "هيرميون بتذاكر في المكتبة كل ليلة.",
+   "كلمة every evening معناها عادة بتتكرر، والعادة بتاخد مضارع بسيط. الفاعل Hermione مفرد (زي she)، فبنزوّد s للفعل."
+  ],
+  [
+   "Look! Harry {is flying} over the lake right now.",
+   [
+    "flies",
+    "fly",
+    "is fly"
+   ],
+   "بص! هاري طاير فوق البحيرة دلوقتي.",
+   "كلمة Look! و right now معناهم إن الحاجة بتحصل قدامك حالًا، فبنستخدم is + flying. أما flies فمعناها إنه بيطير كعادة."
+  ],
+  [
+   "Ron {doesn't like} spiders.",
+   [
+    "isn't liking",
+    "don't like",
+    "not like"
+   ],
+   "رون مابيحبش العناكب.",
+   "الفعل like إحساس، فمابياخدش ing. والنفي مع Ron (زي he) بيبقى doesn't، والفعل بعدها من غير s."
+  ],
+  [
+   "Shh! Snape {is watching} us.",
+   [
+    "watches",
+    "watch",
+    "watching"
+   ],
+   "هس! سناب بيبص علينا.",
+   "كلمة Shh! معناها إن ده بيحصل دلوقتي وإحنا بنتكلم، فبنقول is watching. كلمة watching لوحدها ناقصها is."
+  ],
+  [
+   "The Hogwarts Express {leaves} at eleven o'clock.",
+   [
+    "leave",
+    "leaving",
+    "is leave"
+   ],
+   "قطر هوجورتس بيتحرك الساعة 11.",
+   "مواعيد القطر جدول ثابت، والجداول بتاخد مضارع بسيط حتى لو الميعاد لسه جاي. القطر مفرد، فالفعل بياخد s."
+  ],
+  [
+   "{Do you know} the answer, Neville?",
+   [
+    "Are you knowing",
+    "Does you know",
+    "Know you"
+   ],
+   "تعرف الإجابة يا نيفيل؟",
+   "الفعل know مابياخدش ing، فالسؤال بيبدأ بـ Do مش Are. ومع you المساعد هو Do، أما Does فلـ he و she و it."
+  ],
+  [
+   "Hagrid {is building} a new hut this week.",
+   [
+    "builds",
+    "build",
+    "is build"
+   ],
+   "هاجريد بيبني كوخ جديد الأسبوع ده.",
+   "كلمة this week بتقول إن البناء شغال الفترة دي ومؤقت، فبنستخدم is building. أما builds فمعناها إن دي شغلانته على طول."
+  ],
+  [
+   "Dumbledore usually {speaks} very calmly.",
+   [
+    "is speaking",
+    "speak",
+    "speaking"
+   ],
+   "دمبلدور عادةً بيتكلم بهدوء.",
+   "كلمة usually علامة على العادة، يبقى مضارع بسيط. Dumbledore مفرد، فبنقول speaks بالـ s."
+  ],
+  [
+   "Why {are you laughing}, Fred? It's not funny!",
+   [
+    "do you laugh",
+    "you are laughing",
+    "are you laugh"
+   ],
+   "بتضحك ليه يا فريد؟ مش مضحك!",
+   "هو بيضحك دلوقتي حالًا، فالسؤال مستمر. وفي السؤال are بتيجي قبل you، عشان كده ترتيب you are laughing غلط هنا."
+  ],
+  [
+   "Owls {deliver} the post at Hogwarts.",
+   [
+    "are delivering",
+    "delivers",
+    "delivering"
+   ],
+   "البوم بيوصّل البريد في هوجورتس.",
+   "دي حقيقة ثابتة عن Hogwarts، فالزمن مضارع بسيط. كلمة Owls جمع، والجمع مابياخدش s في الفعل."
+  ],
+  [
+   "I {think} Malfoy is jealous.",
+   [
+    "am thinking",
+    "thinks",
+    "thinking"
+   ],
+   "أعتقد إن مالفوي غيران.",
+   "كلمة think هنا معناها «رأيي إن»، والرأي مابياخدش ing. ومع I الفعل بيفضل من غير s."
+  ],
+  [
+   "Harry {is staying} with the Weasleys this summer.",
+   [
+    "stays",
+    "stay",
+    "staying"
+   ],
+   "هاري قاعد عند عيلة ويزلي الصيف ده.",
+   "كلمة this summer بتقول إنها إقامة مؤقتة، فبنستخدم is staying. لو قلنا stays يبقى ده بيته كل مرة."
+  ],
+  [
+   "She never {forgets} a spell.",
+   [
+    "is forgetting",
+    "forget",
+    "forgetting"
+   ],
+   "هي عمرها ما بتنسى تعويذة.",
+   "كلمة never بتتكلم عن طبعها على طول، يبقى مضارع بسيط. الفاعل She، فبنقول forgets بالـ s."
+  ],
+  [
+   "What {does this spell do}?",
+   [
+    "does this spell does",
+    "this spell does",
+    "do this spell do"
+   ],
+   "التعويذة دي بتعمل إيه؟",
+   "السؤال عن وظيفة التعويذة، ودي حقيقة ثابتة. كلمة does شالت الـ s، فالفعل الأخير do بيفضل على أصله."
+  ],
+  [
+   "Neville {needs} help with Potions.",
+   [
+    "is needing",
+    "need",
+    "needing"
+   ],
+   "نيفيل محتاج مساعدة في الجرعات.",
+   "الفعل need مابياخدش ing حتى لو الاحتياج دلوقتي. Neville مفرد، فبنقول needs بالـ s."
+  ]
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "id": "ai-05",
+ "level": "B1",
+ "lvl": "B1+",
+ "ar": "الـ Prompting زي المحترفين",
+ "min": 9,
+ "drill": "g-ger",
+ "intro": "فاكر لما <b>نور</b> قالت لسامي إن الـ AI بيتوقّع الكلمة اللي جاية؟ ده بالظبط ليه الطلب الكويس بيفرق. الـ prompt هو الطلب اللي بتكتبه لأي AI. <b>سامي</b> كتب prompt من كلمتين وجاله رد ملوش لازمة، ونور وريته الفرق. هتتعلم معادلة الـ prompt المحترم بالإنجليزي، والكلام اللي بتقراه في أي مقال عن الـ AI.",
+ "words": [
+  [
+   "prompt",
+   "التعليمات اللي بتكتبها للـ AI",
+   "Write a clear prompt."
+  ],
+  [
+   "context",
+   "الخلفية / المعلومات اللي حوالين الطلب",
+   "Give the model more context."
+  ],
+  [
+   "hallucinate",
+   "يخترع معلومة مش حقيقية بثقة",
+   "AI models can hallucinate facts."
+  ],
+  [
+   "output",
+   "الناتج",
+   "The output was too long."
+  ],
+  [
+   "fine-tune",
+   "يدرّب موديل زيادة على داتا معينة",
+   "They fine-tuned the model on medical data."
+  ],
+  [
+   "token",
+   "حتة صغيرة من الكلام الموديل بيقراها",
+   "Long prompts use more tokens."
+  ],
+  [
+   "edge case",
+   "حالة نادرة على الأطراف",
+   "Test the edge cases."
+  ],
+  [
+   "iterate",
+   "تعدّل وتجرّب تاني وتالت",
+   "Iterate on your prompt."
+  ]
+ ],
+ "gloss": [
+  [
+   "annoyed",
+   "متضايق"
+  ],
+  [
+   "rewrite",
+   "يكتب تاني"
+  ],
+  [
+   "caption",
+   "الكلام اللي بيتكتب مع البوست"
+  ],
+  [
+   "emoji",
+   "إيموجي (الوشوش الصغيرة)"
+  ],
+  [
+   "vague",
+   "مش واضح / عام قوي"
+  ]
+ ],
+ "story": {
+  "title": "Why Your Prompt Didn't Work",
+  "text": "Sami typed: \"Write about marketing.\" The [output] was long, boring and useless. He was [annoyed]. \"This AI is stupid,\" he said.\n\nNour laughed. \"It's not stupid. You gave it zero [context]. Imagine asking a new employee to 'write about marketing'. What would they do?\"\n\nShe [rewrote|rewrite] the [prompt]: \"You're a marketing expert. Write 5 Instagram [captions|caption] for a small coffee shop in Cairo. The audience is university students. Keep each caption under 20 words and add one [emoji].\"\n\nThe result was perfect.\n\n\"Three rules,\" Nour said. \"One: avoid being [vague] — give the role, the task, the audience and the format. Two: ask it to say 'I don't know' when it isn't sure, because models sometimes [hallucinate]. Three: [iterate]. Your first prompt is rarely your best one.\"\n\n\"And if I need it to be an expert in one area?\" Sami asked. \"Companies [fine-tune|fine-tune] models for that. But for you, a good prompt is enough. Oh, and long prompts cost more [tokens|token] — so be clear, not long.\"\n\nSami tried one more thing: a strange [edge case|edge case] — a coffee shop that only opens at night. The model handled it well. He smiled. \"OK. Maybe it's not stupid.\""
+ },
+ "skill": {
+  "name": "استخدام الـ AI صح",
+  "title": "معادلة الـ prompt الرباعية: دور، مهمة، جمهور، شكل",
+  "html": "<p>الـ AI زي موظف جديد شاطر جدًا، بس مايعرفش عنك أي حاجة. أي حاجة مش مكتوبة في الـ prompt، هو بيخمّنها. عشان كده اكتب الـ 4 حاجات دي:</p>\n<ol><li><b class=\"en\">Role</b> (الدور): <span class=\"en\">You're a marketing expert.</span></li><li><b class=\"en\">Task</b> (المهمة بالظبط): <span class=\"en\">Write 5 Instagram captions for a coffee shop.</span></li><li><b class=\"en\">Audience</b> (لمين): <span class=\"en\">University students in Cairo.</span></li><li><b class=\"en\">Format</b> (الشكل): <span class=\"en\">Under 20 words each, as a list.</span></li></ol>\n<p>وبعدها ضيف <b>قواعد</b>: <span class=\"en\">Avoid using jargon. If you're not sure, say \"I don't know\".</span> الجملة الأخيرة بتقلّل الـ hallucination اللي اتكلمنا عنه مع نور.</p>\n<p>💡 <b class=\"en\">Iterate:</b> أول رد مش النهائي. قوله بالظبط إيه اللي مش عاجبك: <span class=\"en\">Make it funnier. Make it shorter.</span></p>\n<p>⚠️ طويل مش معناه أحسن: الـ prompt الواضح أحسن من الطويل، والطويل بياكل <span class=\"en\">tokens</span> أكتر.</p>\n<p>جرّبها النهارده في حاجة حقيقية: إيميل لمديرك، أو خطة مذاكرة، أو شرح درس مش فاهمه.</p>",
+  "terms": [
+   [
+    "role",
+    "الدور اللي بتديه للـ AI"
+   ],
+   [
+    "constraint",
+    "شرط أو حد على الإجابة"
+   ],
+   [
+    "example",
+    "مثال بتدّيه للـ AI عشان يقلّده"
+   ],
+   [
+    "iterate",
+    "تعدّل وتجرّب تاني"
+   ]
+  ]
+ },
+ "note": {
+  "title": "لغة الـ prompts: أوامر + gerund/infinitive",
+  "html": "<p>الـ prompt بيبدأ بأمر: <span class=\"en\"><b>Write</b>… <b>Keep</b>… <b>Avoid</b>… <b>Don't</b>…</span></p>\n<p>بعد <b class=\"en\">avoid / keep / stop / suggest</b> ← <b>-ing</b>: <span class=\"en\">Avoid using jargon.</span></p>\n<p>بعد <b class=\"en\">want / need / try / ask it</b> ← <b>to</b>: <span class=\"en\">Ask it to explain step by step.</span></p>",
+  "ex": [
+   "Avoid using technical words.",
+   "Keep each answer under twenty words.",
+   "Ask it to explain step by step."
+  ]
+ },
+ "gaps": [
+  [
+   "The AI invented a fake study. It ___ .",
+   "hallucinated",
+   "كلمة hallucinated معناها ألّف معلومة، و invented a fake study بتشرحها."
+  ],
+  [
+   "Give the model more ___: who, what, for whom.",
+   "context",
+   "كلمة context معناها الخلفية والتفاصيل: مين، وإيه، ولمين."
+  ],
+  [
+   "Your first prompt isn't perfect. ___ on it.",
+   "Iterate",
+   "كلمة Iterate معناها عدّل وجرّب تاني، وبعدها on. الجملة أمر، فبدأت بالفعل."
+  ],
+  [
+   "The ___ was too long, so I asked for a summary.",
+   "output",
+   "كلمة output معناها اللي الموديل طلّعه. كان طويل، فطلب ملخص."
+  ],
+  [
+   "A rare, strange situation is called an ___.",
+   "edge case",
+   "كلمة edge case معناها حالة نادرة، و rare بتشرحها. و an لأن أولها صوت متحرك."
+  ]
+ ],
+ "quiz": [
+  [
+   "Which prompt is better?",
+   [
+    "Write about coffee.",
+    "Write 5 short captions for a Cairo coffee shop for students.",
+    "Coffee!!!",
+    "Tell me everything."
+   ],
+   1,
+   "الطلب ده محدد: العدد 5، والشكل captions، والمكان، والجمهور طلبة. كل ما الطلب يوضح، الموديل يخمّن أقل."
+  ],
+  [
+   "\"Avoid ___ difficult words.\"",
+   [
+    "to use",
+    "using",
+    "use",
+    "used"
+   ],
+   1,
+   "كلمة avoid بعدها ing دايمًا: avoid using. أما to use فبتيجي بعد أفعال زي want و decide."
+  ],
+  [
+   "'Hallucinate' in AI means…",
+   [
+    "it sees images",
+    "it gives false information confidently",
+    "it sleeps",
+    "it repeats the prompt"
+   ],
+   1,
+   "الموديل بيألّف معلومة غلط وبيقولها بثقة. عشان كده بنطلب منه يقول إنه مش عارف لو مش متأكد."
+  ],
+  [
+   "Which AI project would YOU build first?",
+   [
+    "An English teacher app that knows what I like",
+    "An app that checks Shark Tank pitches",
+    "An app that helps me write rap songs",
+    "An app that reads chats and describes personalities"
+   ],
+   -1,
+   "كلها مشاريع حقيقية، فمفيش غلط. اختار اللي هتستخدمه إنت بنفسك، لأنك هتعرف عيوبه: <span class=\"en\">I'd build… because…</span>"
+  ]
+ ],
+ "order": [
+  {
+   "en": "Avoid using technical words",
+   "ar": "ابعد عن الكلمات التقنية",
+   "why": "كلمة Avoid بعدها ing: using. والصفة technical قبل words."
+  },
+  {
+   "en": "Ask it to explain step by step",
+   "ar": "اطلب منه يشرح خطوة بخطوة",
+   "why": "كلمة ask + حد + to + فعل: Ask it to explain. و step by step في الآخر."
+  },
+  {
+   "en": "Give the model more context",
+   "ar": "ادّي الموديل تفاصيل أكتر عن طلبك",
+   "why": "كلمة Give بعدها الشخص أو الحاجة، وبعدها اللي هتدّيه: the model، وبعدها more context."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "ادّي الموديل تفاصيل أكتر: مين الجمهور، وعايز الشكل إزاي.",
+   "en": "Give the model more context: who the audience is and what format you want.",
+   "why": "كلمة who the audience is ترتيبها عادي، is في الآخر، لأنه مش سؤال مباشر."
+  },
+  {
+   "ar": "ابعد عن الكلام التقني، وخلّي كل إجابة أقل من عشرين كلمة.",
+   "en": "Avoid using technical words, and keep each answer under twenty words.",
+   "why": "كلمة Avoid بعدها ing. و keep + حاجة + وصف: خلّيها كده."
+  },
+  {
+   "ar": "أول prompt نادرًا ما بيكون أحسن واحد، فعدّل وجرّب تاني.",
+   "en": "Your first prompt is rarely your best one, so iterate on it.",
+   "why": "كلمة rarely معناها نادرًا، وبتيجي بعد is. و best one اختصار لـ best prompt."
+  }
+ ],
+ "shadow": [
+  "Give the model the role, the task, the audience and the format.",
+  "Avoid using technical words.",
+  "Your first prompt is rarely your best one."
+ ],
+ "mission": [
+  "Write a real prompt you will use this week (for study, work or fun). Include the role, the task, the audience and the format, plus two rules with 'Avoid using…' and 'Keep …'. Then add one sentence saying how you'd iterate if the first answer is weak.",
+  "المعادلة: Role + Task + Audience + Format. وقاعدتين: Avoid using… و Keep each… وجملة أخيرة: If the answer is too long, I'll ask it to…"
+ ]
+}

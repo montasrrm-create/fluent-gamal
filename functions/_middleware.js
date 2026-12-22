@@ -1,5 +1,5 @@
 // Firebase Auth on our own domain (Gamal, 2026-12-10): Google's sign-in window used to say
-// "continue to gamalwebsite.firebaseapp.com". The client's authDomain is now the site itself (js/cloud.js), so the
+// "continue to gamalwebsite.firebaseapp.com". The client's authDomain is now the site itself (src/services/auth/config.ts), so the
 // sign-in helper pages (/__/auth/handler, /__/auth/iframe, …) are served from here by forwarding them to Firebase's
 // own hosting of the project. The OAuth client lists https://<site>/__/auth/handler as an authorized redirect URI.
 // Everything else passes straight through.

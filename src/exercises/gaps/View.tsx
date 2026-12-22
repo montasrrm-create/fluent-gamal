@@ -26,7 +26,7 @@ export default function GapsView({ item, onResult }: ExerciseViewProps<GapItem>)
         {item.before}<span class={css.gap}>{solved ? item.answer : " "}</span>{item.after}
       </p>
       <div class={css.choices}>
-        {item.choices.map(c => <Choice key={c} state={stateOf(c)} onPick={() => pick(c)}>{c}</Choice>)}
+        {item.choices.map(c => <Choice key={c} state={stateOf(c)} text={c} onPick={() => pick(c)} />)}
       </div>
     </Card>
   );

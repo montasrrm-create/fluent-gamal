@@ -1,0 +1,18 @@
+.grid,
+.main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+@media (width >= 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .side {
+    position: sticky;
+    align-self: start;
+    inset-block-start: 80px;
+  }
+}

@@ -1,4 +1,4 @@
-// Pure: an OLD lesson object (data/*.js, lessons uploaded before the rebuild) → this step's data.
+// Pure: a lesson in the authoring format (content/, uploads) → this step's data.
 // Old shape: skill {name, title, html, terms?: [[en, ar], …]}. Malformed terms are dropped.
 import type { SkillData } from "./kind";
 

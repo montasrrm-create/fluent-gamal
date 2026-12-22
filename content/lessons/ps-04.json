@@ -1,0 +1,203 @@
+{
+ "id": "ps-04",
+ "level": "B1",
+ "ar": "حلّل محتوى ومنصات: أدوات الربط",
+ "min": 9,
+ "intro": "قرينا الناس؛ النهارده نقرا التطبيقات اللي بتقرانا إحنا! ليه الناس بتقعد ساعات على TikTok مع إن كل فيديو ثواني؟ هنحلّل السؤال ده، وهتعرف التطبيق بيشدّك إزاي، وإنت بتتعلم أدوات الربط (although و however و therefore…) اللي بتخلي أي تحليل يبان احترافي.",
+ "note": {
+  "title": "اربط أفكارك زي المحترفين",
+  "html": "<p><b>تناقض</b>: <span class=\"en\">however, although, but, while / whereas, despite (+ ing)</span></p>\n<p><b>سبب</b>: <span class=\"en\">because (+ جملة), because of (+ اسم), since, due to</span></p>\n<p><b>نتيجة</b>: <span class=\"en\">so, therefore, as a result</span></p>\n<p><b>إضافة</b>: <span class=\"en\">also, in addition, moreover, on top of that</span></p>\n<p class=\"en\"><b>Although</b> TikTok is fun, it's addictive. / TikTok is fun. <b>However</b>, it's addictive.</p>\n<p class=\"en\"><b>Despite being</b> tired, he finished.</p>",
+  "ex": [
+   "Although the app is free, it makes millions.",
+   "YouTube rewards long videos, whereas TikTok rewards short ones.",
+   "Despite having millions of followers, he's not happy.",
+   "As a result, people spend hours on their phones."
+  ]
+ },
+ "words": [
+  [
+   "however",
+   "لكن / ومع ذلك (في أول الجملة)",
+   "It's cheap. However, it's slow."
+  ],
+  [
+   "although",
+   "بالرغم إن",
+   "Although it rained, we played football."
+  ],
+  [
+   "whereas",
+   "في حين إن",
+   "I like tea, whereas she likes coffee."
+  ],
+  [
+   "therefore",
+   "وعشان كده / بالتالي",
+   "He was late. Therefore, he missed it."
+  ],
+  [
+   "due to",
+   "بسبب",
+   "The flight was delayed due to the weather."
+  ],
+  [
+   "algorithm",
+   "الخوارزمية",
+   "The algorithm decides what you see."
+  ],
+  [
+   "engagement",
+   "التفاعل",
+   "This post has high engagement."
+  ],
+  [
+   "addictive",
+   "بيسبب إدمان",
+   "Social media is very addictive."
+  ]
+ ],
+ "gloss": [
+  [
+   "swipe",
+   "تقليب الفيديو بصباعك"
+  ]
+ ],
+ "story": {
+  "title": "Why Is TikTok So Addictive?",
+  "text": "TikTok has over a billion users. [Although] most videos are only a few seconds long, people spend hours on the app every day. Why?\n\nThe secret is the [algorithm]. Instagram mostly shows you content from people you follow, [whereas] TikTok shows you content it thinks you will like — even from strangers. [Therefore], every [swipe] feels like a surprise.\n\n[However], this design has a dark side. The app is extremely [addictive], [due to] the constant rewards our brain receives. Creators also feel pressure: [engagement] drops quickly if they don't post every day.\n\nDespite these problems, brands love the platform. A single video can reach millions of people overnight — something that almost never happens on older platforms."
+ },
+ "skill": {
+  "name": "الوعي الإعلامي",
+  "title": "التطبيق بيصطادك إزاي؟ وإزاي تبقى إنت صاحب القرار",
+  "html": "<p>TikTok مش «ببلاش». إنت بتدفع حاجة أغلى من الفلوس: <b>وقتك وانتباهك</b>. ده اسمه <span class=\"en\">attention economy</span>. والتطبيق متصمم بـ 3 حيل:</p>\n<ol><li><b>المكافأة المفاجئة</b> (<span class=\"en\">variable reward</span>): مش عارف الفيديو الجاي هيبقى حلو ولا لأ، فتفضل تقلّب. نفس فكرة ماكينات القمار.</li>\n<li><b>مفيش نهاية</b> (<span class=\"en\">infinite scroll</span>): مفيش لحظة تقولك «خلصت»، فمش بتقف تفكر.</li>\n<li><b>الـ <span class=\"en\">algorithm</span> بيتعلّمك</b>: كل ثانية بتقف فيها على فيديو بتقوله إنت بتحب إيه.</li></ol>\n<p>💡 ده مش معناه إن التطبيق شر. معناه إنك لازم تبقى إنت اللي بتختار: حط وقت معين، أو اقفل الإشعارات. والتحليل الناضج بيشوف الوشين: <span class=\"en\">Although it's fun, it's addictive.</span></p>\n<p>في حياتك: افتح إعدادات الموبايل وشوف «وقت الشاشة» (<span class=\"en\">screen time</span>). لو الرقم فاجئك، إنت دلوقتي فهمت ليه.</p>",
+  "terms": [
+   [
+    "attention economy",
+    "اقتصاد الانتباه: الشركات بتكسب من وقتك"
+   ],
+   [
+    "variable reward",
+    "مكافأة مش متوقعة بتخليك تكمّل"
+   ],
+   [
+    "infinite scroll",
+    "تقليب من غير نهاية"
+   ],
+   [
+    "screen time",
+    "وقت الشاشة"
+   ]
+  ]
+ },
+ "gaps": [
+  [
+   "___ the app is free, the company makes billions.",
+   "Although",
+   "بعدها جملة كاملة the app is free، والمعنى رغم إن، فبنقول Although."
+  ],
+  [
+   "The match was cancelled ___ the bad weather.",
+   "due to",
+   "كلمة due to معناها بسبب، وبعدها اسم the bad weather."
+  ],
+  [
+   "He studied hard. ___, he passed easily.",
+   "Therefore",
+   "النجاح نتيجة المذاكرة، و Therefore معناها «عشان كده». أما However فللعكس."
+  ],
+  [
+   "I love YouTube, ___ my brother prefers TikTok.",
+   "whereas",
+   "كلمة whereas بتقارن بين اتنين مختلفين: أنا كذا، في حين إن أخويا كذا."
+  ],
+  [
+   "The video was great. ___, nobody watched it.",
+   "However",
+   "الفيديو حلو بس محدش شافه، وده تناقض. وفيه نقطة قبلها وفاصلة بعدها، فبنقول However."
+  ]
+ ],
+ "quiz": [
+  [
+   "___ being exhausted, he finished the marathon.",
+   [
+    "Although",
+    "Despite",
+    "However",
+    "Even"
+   ],
+   1,
+   "<b>Despite</b> + ing / اسم. أما <b>Although</b> فلازم بعدها جملة: Although he was exhausted…"
+  ],
+  [
+   "Which is correct?",
+   [
+    "Although it's cheap, but it's bad.",
+    "Although it's cheap, it's bad.",
+    "Although cheap, but bad.",
+    "However it's cheap, it's bad."
+   ],
+   1,
+   "⚠️ ماتجمعش <b>although</b> و <b>but</b> في جملة واحدة. دي غلطة عربي شائعة («بالرغم… إلا إن»)."
+  ],
+  [
+   "The flight was delayed ___ a technical problem.",
+   [
+    "because",
+    "due to",
+    "therefore",
+    "although"
+   ],
+   1,
+   "بعدها اسم (a technical problem) مش جملة، فبنقول due to. أما because فبعدها جملة، و therefore معناها عشان كده."
+  ],
+  [
+   "High ___ means many likes, comments and shares.",
+   [
+    "algorithm",
+    "engagement",
+    "addictive",
+    "profit"
+   ],
+   1,
+   "كلمة engagement معناها تفاعل الناس: لايكات وكومنتات ومشاركات. أما algorithm فهو النظام اللي بيختار يعرض إيه."
+  ]
+ ],
+ "order": [
+  {
+   "en": "Although it's free it makes millions",
+   "ar": "رغم إنه ببلاش، بيكسب ملايين",
+   "why": "نبدأ بـ Although + جملة، وبعدها الجملة الأساسية من غير but."
+  },
+  {
+   "en": "However the app is very addictive",
+   "ar": "ومع ذلك، التطبيق بيسبب إدمان جامد",
+   "why": "كلمة However في أول الجملة وبعدها فاصلة، وبعدها ترتيب عادي."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "رغم إن التطبيق ببلاش، بيكسب مليارات من وقتنا.",
+   "en": "Although the app is free, it makes billions from our time.",
+   "why": "كلمة Although كفاية للتناقض، فمابنزوّدش but. و makes بالـ s لأن it مفرد."
+  },
+  {
+   "ar": "التطبيق بيسبب إدمان، عشان كده لازم أحط حدود لنفسي.",
+   "en": "The app is addictive; therefore, I need to set limits for myself.",
+   "why": "كلمة therefore بتربط السبب بالنتيجة. و addictive معناها بيسبب إدمان، للحاجة مش للشخص."
+  },
+  {
+   "ar": "إنستجرام بيوريك الناس اللي متابعهم، في حين إن تيك توك بيوريك ناس غريبة.",
+   "en": "Instagram shows you people you follow, whereas TikTok shows you strangers.",
+   "why": "كلمة whereas بتقارن بين الاتنين. و people you follow فيها «اللي» محذوفة وده عادي."
+  }
+ ],
+ "shadow": [
+  "Although the app is free, it makes billions.",
+  "However, it's extremely addictive.",
+  "Despite having millions of followers, he isn't happy."
+ ],
+ "mission": [
+  "Analyse your own phone habits. Which app takes most of your time, and why is it so addictive? What's good, what's bad, and what limit will you set? Use 4 linking words (although, however, therefore, whereas, due to).",
+  "4–6 جمل. مثال: Although Instagram helps me…, it's very addictive due to… Therefore, I will…"
+ ]
+}

@@ -1,21 +1,12 @@
-import { readFileSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { runInNewContext } from "node:vm";
+// Every built-in lesson converts to valid step data.
+import { builtinLessons } from "../_core/builtin.fixture";
 import kind from "./kind";
 import { fromLegacy } from "./legacy";
 
-// the real old lessons: data/*.js are scripts that do LESSONS.push({...}, ...) (tests run from the project root)
-const DATA = resolve("data");
-function oldLessons(file: string): Record<string, unknown>[] {
-  const LESSONS: Record<string, unknown>[] = [];
-  runInNewContext(readFileSync(join(DATA, file), "utf8"), { LESSONS });
-  return LESSONS;
-}
-const withStory = readdirSync(DATA).filter(f => f.endsWith(".js"))
-  .flatMap(oldLessons).filter(l => l.story !== undefined);
+const withStory = builtinLessons().filter(l => l.story !== undefined);
 
 test("hp-01 (Neville) converts: words and gloss become one glossary, in story order", () => {
-  const neville = oldLessons("hp.js").find(l => l.id === "hp-01")!;
+  const neville = builtinLessons().find(l => l.id === "hp-01")!;
   const d = fromLegacy(neville)!;
   expect(d.title).toBe("Neville Longbottom: The Boy Who Never Gave Up");
   expect(d.glossary[0]).toEqual(["clumsy", "أخرق / إيده تقيلة"]);

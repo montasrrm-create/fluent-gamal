@@ -1,0 +1,137 @@
+{
+ "id": "g-too",
+ "t": "br",
+ "lvl": "B1",
+ "level": "B1",
+ "en": "too / enough / so / such",
+ "ar": "أوي / كفاية / so و such",
+ "hook": "التحفيل في الباتل: «إنت <b>too slow</b>»، «مش <b>good enough</b>»، «<b>such a</b> weak verse». الكلمات دي بتدي punch.",
+ "rule": "<div class=\"formula\"><i>too</i> + صفة = زيادة عن اللزوم<br>صفة + <i>enough</i> = كفاية<br><i>so</i> + صفة = جدًا<br><i>such a</i> + صفة + اسم = جدًا</div>\n<p><b>كلمة too:</b></p>\n<ul><li>معناها زيادة لدرجة فيها مشكلة: too fast for me = سريع لدرجة إني مش ملاحق.</li><li>مش زي very، لأن very مجرد «جدًا» من غير مشكلة.</li></ul>\n<p><b>كلمة enough مكانها بيتغير:</b></p>\n<ul><li>بعد الصفة: good enough.</li><li>قبل الاسم: enough time.</li></ul>\n<p><b>so ولا such؟ بص على اللي بعدها:</b></p>\n<ul><li>صفة لوحدها بتاخد so: so weak.</li><li>صفة وبعدها اسم بتاخد such: such a weak verse.</li><li>لو الاسم مفرد بيتعدّ، لازم a أو an بعد such: such an amazing night.</li></ul>\n<p><b>عشان تقول «لدرجة إن»:</b></p>\n<ul><li>so + صفة + that: so loud that I couldn't hear.</li></ul>\n<p>❌ <span class=\"en\">You're enough good.</span></p>\n<p>✅ <span class=\"en\">You're good enough.</span></p>",
+ "ex": [
+  "You're too slow for this beat.",
+  "Your bars aren't good enough.",
+  "That was such a weak verse!"
+ ],
+ "items": [
+  [
+   "You're {too} slow for this beat.",
+   [
+    "enough",
+    "so much",
+    "such"
+   ],
+   "إنت بطيء زيادة على البيت ده.",
+   "المعنى بطيء زيادة عن اللزوم، فبنستخدم too قبل الصفة. كلمة such محتاجة اسم بعدها."
+  ],
+  [
+   "Your bars aren't good {enough}.",
+   [
+    "too",
+    "so",
+    "such"
+   ],
+   "الـ bars بتاعتك مش كويسة كفاية.",
+   "كلمة enough بتيجي بعد الصفة: good enough. باقي الاختيارات بتيجي قبل الصفة."
+  ],
+  [
+   "That was {such} a weak verse!",
+   [
+    "so",
+    "too",
+    "enough"
+   ],
+   "ده كان verse ضعيف أوي!",
+   "بعدها a + صفة + اسم (a weak verse)، وده تركيب such. كلمة so بعدها صفة بس."
+  ],
+  [
+   "Your punchline was {so} predictable.",
+   [
+    "such",
+    "too much",
+    "enough"
+   ],
+   "الـ punchline بتاعتك كانت متوقعة جدًا.",
+   "بعدها صفة لوحدها predictable من غير اسم، فبنستخدم so."
+  ],
+  [
+   "He didn't have {enough} time to finish.",
+   [
+    "too",
+    "so",
+    "such"
+   ],
+   "ماكانش معاه وقت كفاية يخلّص.",
+   "كلمة time اسم، و enough بتيجي قبل الاسم: enough time."
+  ],
+  [
+   "It's {too} late to apologize now.",
+   [
+    "enough",
+    "such",
+    "so much"
+   ],
+   "فات الأوان تعتذر دلوقتي.",
+   "الوقت متأخر لدرجة إن الاعتذار مابقاش ينفع، فبنستخدم too. التركيب too + صفة + to + فعل."
+  ],
+  [
+   "She's {such} a talented writer.",
+   [
+    "so",
+    "too",
+    "enough"
+   ],
+   "هي كاتبة موهوبة جدًا.",
+   "بعدها a + صفة + اسم (a talented writer)، فبنستخدم such."
+  ],
+  [
+   "The crowd was {so} loud that I couldn't hear.",
+   [
+    "such",
+    "too much",
+    "enough"
+   ],
+   "الجمهور كان عالي أوي لدرجة إني ماسمعتش.",
+   "كلمة loud صفة وبعدها that = «لدرجة إن»، والتركيب so + صفة + that."
+  ],
+  [
+   "You're not old {enough} to battle here.",
+   [
+    "too",
+    "so",
+    "such"
+   ],
+   "إنت لسه صغير على الباتل هنا.",
+   "كلمة enough بتيجي بعد الصفة: old enough، والمعنى لسه ماكبرتش كفاية."
+  ],
+  [
+   "This beat is {too} fast for me.",
+   [
+    "enough",
+    "such",
+    "so much"
+   ],
+   "البيت ده سريع زيادة عليا.",
+   "كلمة for me بتوضح إن السرعة زيادة عليه هو، وده معنى too."
+  ],
+  [
+   "It was {such} an amazing night!",
+   [
+    "so",
+    "too",
+    "enough"
+   ],
+   "كانت ليلة تحفة!",
+   "بعدها an + صفة + اسم (an amazing night)، فبنستخدم such."
+  ],
+  [
+   "Is your mic loud {enough}?",
+   [
+    "too",
+    "so",
+    "such"
+   ],
+   "المايك بتاعك عالي كفاية؟",
+   "كلمة enough بتيجي بعد الصفة: loud enough. لو قلنا too كانت هتيجي قبلها وبمعنى تاني."
+  ]
+ ]
+}

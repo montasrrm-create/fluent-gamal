@@ -1,4 +1,4 @@
-// What one error event looks like and how its parts are cleaned, byte-for-byte as the old js/errlog.js,
+// What one error event looks like and how its parts are cleaned, in the shape the server groups by,
 // because server/modules/errorlog and the MCP tools error_report / error_events read these exact fields.
 
 /** one queued event; `k` (view|code|msg) folds repeats and is never sent */

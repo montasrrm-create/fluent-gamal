@@ -1,4 +1,4 @@
-// Pure: an OLD lesson object (data/*.js, lessons uploaded before the rebuild) → this step's data.
+// Pure: a lesson in the authoring format (content/, uploads) → this step's data.
 // Old shape: note {title, html, ex?: [English sentence, …]}. Empty or malformed examples are dropped.
 import type { NoteData } from "./kind";
 

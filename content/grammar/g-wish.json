@@ -1,0 +1,137 @@
+{
+ "id": "g-wish",
+ "t": "hp",
+ "lvl": "B2",
+ "level": "B2",
+ "en": "wish / if only",
+ "ar": "يا ريت: wish و if only",
+ "hook": "في هاري بوتر فيه مراية سحرية (Mirror of Erised)، أي حد يبص فيها يشوف أكتر حاجة نفسه فيها. <b>I wish</b> = «يا ريت»، والزمن بيرجع خطوة لورا عشان الأمنية مش حقيقية.",
+ "rule": "<div class=\"formula\">عن دلوقتي → I wish I <i>had / were / could</i><br>عن الماضي → I wish I <i>had done</i><br>متضايق من حاجة → I wish it <i>would stop</i></div>\n<p>كلمة wish معناها «يا ريت»، والحقيقة عكس اللي بتقوله. عشان نبيّن إنه مش حقيقي، <b>الزمن بيرجع خطوة لورا</b>.</p>\n<p><b>أمنية عن دلوقتي، بناخد ماضي بسيط:</b></p>\n<ul><li>I don't know ← I wish I knew.</li><li>I can't ← I wish I could.</li><li>مع be بنستخدم were مع الكل: I wish I were taller.</li></ul>\n<p><b>ندم على الماضي، بناخد had + التصريف التالت:</b></p>\n<ul><li>I didn't study ← I wish I had studied.</li></ul>\n<p><b>عايز حد أو حاجة تتغير، بناخد would:</b></p>\n<ul><li>I wish you would stop talking.</li><li>مانستخدمهاش مع نفسنا: مانقولش I wish I would.</li></ul>\n<p>كلمة If only نفس القاعدة بالظبط، بس الإحساس أقوى: If only I had more time!</p>",
+ "ex": [
+  "I wish I could do magic.",
+  "Harry wished his parents were alive.",
+  "I wish I had studied harder."
+ ],
+ "items": [
+  [
+   "I wish I {could} do magic.",
+   [
+    "can",
+    "will",
+    "could to"
+   ],
+   "يا ريتني أقدر أعمل سحر.",
+   "هو مايقدرش دلوقتي، فـ can بترجع خطوة وتبقى could."
+  ],
+  [
+   "Harry wishes his parents {were} alive.",
+   [
+    "are",
+    "will be",
+    "have been"
+   ],
+   "هاري بيتمنى أهله يكونوا عايشين.",
+   "أهله مش عايشين، والأمنية عكس الحقيقة، فبنستخدم were بدل are."
+  ],
+  [
+   "I wish I {had studied} harder last year.",
+   [
+    "studied",
+    "have studied",
+    "would study"
+   ],
+   "يا ريتني كنت ذاكرت أكتر السنة اللي فاتت.",
+   "كلمة last year معناها ندم على الماضي، فبنستخدم had + التصريف التالت studied."
+  ],
+  [
+   "If only I {had} more time!",
+   [
+    "have",
+    "would have",
+    "will have"
+   ],
+   "يا ريت كان معايا وقت أكتر!",
+   "هو مامعاهوش وقت دلوقتي، فبنستخدم الماضي had. و If only زي I wish بالظبط."
+  ],
+  [
+   "I wish you {would stop} talking during the movie.",
+   [
+    "stop",
+    "will stop",
+    "stopped to"
+   ],
+   "يا ريت تبطّل كلام وقت الفيلم.",
+   "هو متضايق وعايز حد تاني يغيّر تصرفه، فبنستخدم would + فعل."
+  ],
+  [
+   "Ron wishes he {weren't} so poor.",
+   [
+    "isn't",
+    "wouldn't be",
+    "won't be"
+   ],
+   "رون نفسه مايكونش فقير كده.",
+   "هو فقير دلوقتي، والأمنية العكس، فبنستخدم weren't. were بتيجي مع كل الضمائر هنا."
+  ],
+  [
+   "I wish I {hadn't said} that.",
+   [
+    "didn't say",
+    "haven't said",
+    "wouldn't say"
+   ],
+   "يا ريتني ماكنتش قلت كده.",
+   "هو قال الكلام فعلًا وندمان، فبنستخدم hadn't + التصريف التالت said."
+  ],
+  [
+   "If only I {knew} her number.",
+   [
+    "know",
+    "would know",
+    "have known"
+   ],
+   "يا ريتني أعرف رقمها.",
+   "هو مايعرفش الرقم دلوقتي، فـ know بترجع خطوة وتبقى knew."
+  ],
+  [
+   "She wishes she {lived} closer to the sea.",
+   [
+    "lives",
+    "will live",
+    "has lived"
+   ],
+   "نفسها تسكن قريب من البحر.",
+   "هي مش ساكنة قريب دلوقتي، فـ live بترجع خطوة وتبقى lived."
+  ],
+  [
+   "Neville wished he {had been} braver in his first year.",
+   [
+    "was",
+    "has been",
+    "would be"
+   ],
+   "نيفيل اتمنى لو كان أشجع في أول سنة.",
+   "كلمة in his first year عن ماضي خلص، فبنستخدم had been."
+  ],
+  [
+   "I wish it {would stop} raining.",
+   [
+    "stops",
+    "will stop",
+    "stopped to"
+   ],
+   "يا ريت المطر يوقف.",
+   "المطر حاجة برّه إيده وعايزها تتغير، فبنستخدم would stop."
+  ],
+  [
+   "Do you ever wish you {were} someone else?",
+   [
+    "are",
+    "will be",
+    "be"
+   ],
+   "عمرك اتمنيت تكون حد تاني؟",
+   "إنت مش حد تاني في الحقيقة، فبنستخدم were مع you."
+  ]
+ ]
+}

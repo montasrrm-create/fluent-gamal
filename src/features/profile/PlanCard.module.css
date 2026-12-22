@@ -1,0 +1,59 @@
+.anchor {
+  scroll-margin-block-start: 80px;
+}
+
+.box {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.head > div {
+  display: grid;
+}
+
+.icon {
+  color: var(--primary-text);
+  font-size: 1.8rem;
+}
+
+.plan {
+  font-size: 1.3rem;
+}
+
+.hint,
+.line {
+  margin: 0;
+}
+
+.hint {
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.history > summary {
+  min-block-size: var(--tap);
+  align-content: center;
+  cursor: pointer;
+}
+
+.history ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}

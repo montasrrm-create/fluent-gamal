@@ -1,0 +1,229 @@
+{
+ "id": "br-05",
+ "level": "B1",
+ "lvl": "B1+",
+ "ar": "الـ Punchline: كلمة واحدة بمعنيين",
+ "min": 9,
+ "drill": "g-comp",
+ "intro": "بعد أول open mic، <b>Nour</b> سألت <b>Ziko</b>: «ليه الجمهور صرخ على آخر سطر ليك ومش ليّا؟» الإجابة: الـ <b>punchline</b>، السطر اللي بيضرب في الآخر زي آخر جملة في النكتة. هتعرف إزاي الرابرز بيلعبوا بالكلام: كلمتين نطقهم واحد، وكلمة بمعنيين، واستعارة بتضرب.",
+ "words": [
+  [
+   "punchline",
+   "الجملة اللي بتضرب في الآخر",
+   "The punchline made the crowd scream."
+  ],
+  [
+   "wordplay",
+   "لعب بالكلمات",
+   "His wordplay is next level."
+  ],
+  [
+   "double meaning",
+   "معنى مزدوج",
+   "That line has a double meaning."
+  ],
+  [
+   "homophone",
+   "كلمتين نفس النطق ومعنى مختلف",
+   "'Right' and 'write' are homophones."
+  ],
+  [
+   "simile",
+   "تشبيه بـ like / as",
+   "'Cold like ice' is a simile."
+  ],
+  [
+   "metaphor",
+   "استعارة (من غير like)",
+   "'I'm a lion' is a metaphor."
+  ],
+  [
+   "flow",
+   "طريقة ركوب الكلام على البيت",
+   "Her flow is so smooth."
+  ],
+  [
+   "bars",
+   "سطور الراب / الأبيات",
+   "He wrote new bars last night."
+  ]
+ ],
+ "gloss": [
+  [
+   "rival",
+   "منافس"
+  ],
+  [
+   "ceiling",
+   "السقف"
+  ],
+  [
+   "power cut",
+   "انقطاع الكهربا"
+  ],
+  [
+   "show up",
+   "يظهر / ييجي"
+  ],
+  [
+   "callback",
+   "رجوع لحاجة اتقالت قبل كده"
+  ],
+  [
+   "turn around",
+   "يلف حوالين حاجة"
+  ]
+ ],
+ "story": {
+  "title": "How a Punchline Works",
+  "text": "After her first open mic, Nour had one question for Ziko: \"Why did the crowd scream at your last line, but not at mine?\" Ziko opened his notebook and explained.\n\nA [punchline] is like a joke: the setup comes first, and the hit comes last. The crowd doesn't know what's coming until the final word.\n\nThe best rappers use [wordplay]. Take this line, for a rapper who should stop writing: \"You have the right to stay silent, so please, stop trying to write.\" The words \"right\" and \"write\" sound the same. That's a [homophone]. Your brain hears one meaning, then suddenly gets the second one. Boom.\n\nSome lines have a [double meaning]: \"You're not my [rival], you're my fan. All you do is [turn around|turn around] me and make noise.\" A fan is a person who loves you… and the machine on the [ceiling] in August.\n\nA [simile] uses \"like\" or \"as\": \"Your bars are like a message on 'seen': everybody read them, nobody replied.\" A [metaphor] skips \"like\": \"I'm the [power cut] in your summer: when I [show up|show up], your fan stops.\" Metaphors usually hit harder because they're more direct. And this one is a [callback]: it uses the fan from the line before again.\n\nBut even great [bars] die without [flow]. If the rhythm is wrong, the punchline lands late — and a late punchline is like a late joke. Nobody laughs.\n\nThat night, Nour wrote one rule on the first page of her notebook: \"Setup first. Surprise last. And every line needs an idea.\""
+ },
+ "skill": {
+  "name": "بناء الـ punchline",
+  "title": "التمهيد والمفاجأة: نفس سر النكتة والإعلان والخطبة",
+  "html": "<p>كل punchline ناجح (وكل نكتة) ماشي على <b>3 مراحل</b>:</p>\n<ol><li><b>التمهيد</b> (<span class=\"en\">setup</span>): بتخلي الجمهور يتوقع معنى معيّن. <span class=\"en\">You have the right to stay silent…</span></li>\n<li><b>التحويلة</b> (<span class=\"en\">misdirection</span>): كلمة ليها معنيين أو نطقها زي كلمة تانية، والجمهور لسه شايف المعنى الأول بس.</li>\n<li><b>الكشف</b> (<span class=\"en\">reveal</span>): المعنى التاني يظهر في <b>آخر كلمة</b>: <span class=\"en\">…so please, stop trying to write.</span> الدماغ يلقط الصورتين مع بعض، فيحصل الانفجار.</li></ol>\n<p>⚠️ أكبر غلطة إنك تكشف المفاجأة في نص السطر. أي كلام بعد الكشف بيموّت الضحكة. عشان كده: <b class=\"en\">Setup first. Surprise last.</b></p>\n<p>💡 الـ <span class=\"en\">callback</span>: ترجع لكلمة اتقالت قبل كده. المروحة (<span class=\"en\">fan</span>) اتقالت في سطر، ورجعت في السطر اللي بعده مع انقطاع الكهربا، فالجمهور يحس إنك مخطط لكل حاجة.</p>\n<p>⚠️ اللعب بالكلام لوحده مش كفاية: المعنى التاني لازم يقول حاجة حقيقية عن الخصم. <span class=\"en\">fan</span> هنا بتقول «إنت مش منافسي، إنت بتلف حواليّا».</p>\n<p><b>في حياتك</b>: نفس الهيكل بيعمل جملة ختام قوية في presentation أو بوست: مهّد للفكرة، وسيب الكلمة اللي بتفرق للآخر خالص.</p>",
+  "terms": [
+   [
+    "setup",
+    "التمهيد"
+   ],
+   [
+    "misdirection",
+    "تشتيت التوقع"
+   ],
+   [
+    "reveal",
+    "لحظة الكشف"
+   ],
+   [
+    "callback",
+    "ترجع لكلمة اتقالت قبل كده"
+   ]
+  ]
+ },
+ "note": {
+  "title": "اعمل punchline بالمقارنة",
+  "html": "<p>المقارنة هي أسهل punchline:</p>\n<p class=\"en\"><b>Your verse is longer than</b> … · <b>You're slower than</b> … · <b>the hardest-working</b> … <b>in</b> …</p>\n<p>تشبيه: <b class=\"en\">as useful as a winter coat in August</b> · <b class=\"en\">like a…</b></p>\n<p>الكلمات اللي شبه بعض: <span class=\"en\">break/brake · sole/soul · right/write · knight/night · bars (سطور) / bars (سجن)</span></p>",
+  "ex": [
+   "Your verse is longer than the line at the bank.",
+   "You're the hardest-working fan in the building.",
+   "Your bars are like a message on seen."
+  ]
+ },
+ "gaps": [
+  [
+   "'Right' and 'write' sound the same. They're a ___ pair.",
+   "homophone",
+   "كلمة homophone معناها كلمتين نفس الصوت ومعنى مختلف، و sound the same بتشرحها."
+  ],
+  [
+   "'Cold as ice' uses 'as', so it's a ___.",
+   "simile",
+   "كلمة simile معناها تشبيه بـ as أو like. لو من غيرهم تبقى metaphor."
+  ],
+  [
+   "The last line that makes everyone scream is the ___.",
+   "punchline",
+   "كلمة punchline هي السطر الأخير اللي بيضرب، و last line بتشرحها."
+  ],
+  [
+   "Her rhythm is perfect. She has great ___.",
+   "flow",
+   "كلمة flow معناها ركوب الكلام على الإيقاع، و rhythm بتوضح ده."
+  ],
+  [
+   "That line has a ___: it means two things at once.",
+   "double meaning",
+   "كلمة double meaning معناها معنيين في نفس السطر، و two things at once بتشرحها."
+  ]
+ ],
+ "quiz": [
+  [
+   "\"I'm the power cut in your summer.\" This is a…",
+   [
+    "simile",
+    "metaphor",
+    "homophone",
+    "question"
+   ],
+   1,
+   "قال I'm the power cut على طول من غير like أو as، يبقى metaphor. لو قال I'm like a power cut تبقى simile."
+  ],
+  [
+   "Which pair are homophones?",
+   [
+    "cold / hot",
+    "right / write",
+    "fast / quick",
+    "bar / beat"
+   ],
+   1,
+   "كلمة right و write كتابتهم ومعناهم مختلفين، بس نطقهم واحد. أما fast و quick فنفس المعنى، ونطقهم مختلف."
+  ],
+  [
+   "Why does a punchline usually come at the END of the line?",
+   [
+    "Because rappers are lazy",
+    "So the surprise hits last",
+    "It's a grammar rule",
+    "Because of the beat only"
+   ],
+   1,
+   "التمهيد بيخلي الجمهور يتوقع حاجة، والمفاجأة في آخر كلمة بتكسر التوقع. لو المفاجأة جت بدري، باقي السطر بيقع."
+  ],
+  [
+   "Pick the line YOU like most:",
+   [
+    "You have the right to stay silent, so stop trying to write.",
+    "You're not my rival, you're my fan.",
+    "Your bars are like a message on seen.",
+    "I'm the power cut in your summer."
+   ],
+   -1,
+   "كلهم شغالين! الأول homophone (right / write)، والتاني fan بمعنيين، والتالت تشبيه، والرابع استعارة وcallback للمروحة. جرّب تكتب واحدة زيهم في المهمة."
+  ]
+ ],
+ "order": [
+  {
+   "en": "You're not my rival, you're my fan",
+   "ar": "إنت مش منافسي، إنت معجب بيّا",
+   "why": "نفي الأول You're not my rival، وبعده التصحيح you're my fan."
+  },
+  {
+   "en": "Your verse is longer than the line at the bank",
+   "ar": "الكوبليه بتاعك أطول من طابور البنك",
+   "why": "كلمة longer مقارنة، وبعدها than، وبعدها الحاجة اللي بتقارن بيها."
+  },
+  {
+   "en": "I'm the power cut in your summer",
+   "ar": "أنا انقطاع الكهربا في صيفك",
+   "why": "استعارة، فبنقول I'm + الحاجة على طول، من غير like أو as."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "التمهيد الأول، والمفاجأة في آخر كلمة.",
+   "en": "The setup comes first, and the surprise comes at the last word.",
+   "why": "حقيقة عامة، فالمضارع بسيط: comes. و at the last word نقطة محددة، فخدت at."
+  },
+  {
+   "ar": "الـ punchline المتأخر زي النكتة المتأخرة: محدش بيضحك.",
+   "en": "A late punchline is like a late joke: nobody laughs.",
+   "why": "كلمة like للتشبيه باسم. و nobody فيها النفي جاهز، فالفعل مثبت laughs."
+  },
+  {
+   "ar": "الاستعارة بتضرب أقوى من التشبيه عشان أقصر وأكتر مباشرة.",
+   "en": "A metaphor hits harder than a simile because it's shorter and more direct.",
+   "why": "كلمة hit هنا فعل، فقلنا harder. و direct كلمة أطول، فخدت more."
+  }
+ ],
+ "shadow": [
+  "You have the right to stay silent.",
+  "You're not my rival, you're my fan.",
+  "A late punchline is like a late joke."
+ ],
+ "mission": [
+  "Write 4 bars that end with a punchline. Lines 1 to 3 are the setup; line 4 reveals a double meaning or a homophone in its LAST word. The second meaning must say something true about your opponent. Use at least one -er than or the most.",
+  "السطور من 1 لـ 3 تمهيد، والسطر الرابع فيه المفاجأة في آخر كلمة (كلمة بمعنيين زي bars، أو كلمتين نفس النطق زي right و write). من غير شتيمة: الذكاء هو اللي بيضحّك."
+ ]
+}

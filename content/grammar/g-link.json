@@ -1,0 +1,137 @@
+{
+ "id": "g-link",
+ "t": "ps",
+ "lvl": "B2",
+ "level": "B2",
+ "en": "although / despite / however / even though",
+ "ar": "رغم إن… / ومع ذلك",
+ "hook": "التحليل الحلو فيه تناقض: «<b>رغم إنه</b> ناجح، <b>إلا إنه</b> مش مبسوط». الكلمات دي بتخلي كلامك يبان ناضج.",
+ "rule": "<div class=\"formula\"><i>although / even though</i> + جملة<br><i>despite / in spite of</i> + اسم أو ing<br>جملة. <i>However,</i> جملة</div>\n<p>التلاتة بيربطوا فكرتين عكس بعض، والفرق في <b>اللي بييجي بعدهم</b>.</p>\n<p><b>although و even though (رغم إن):</b></p>\n<ul><li>بعدهم فاعل وفعل: Although he's successful, he isn't happy.</li><li>كلمة even though أقوى في التأكيد.</li></ul>\n<p><b>despite و in spite of (رغم):</b></p>\n<ul><li>بعدهم اسم: despite the problems.</li><li>أو فعل فيه ing: despite being famous.</li><li>كلمة of بتيجي مع in spite بس، ومانقولش despite of.</li></ul>\n<p><b>However (ومع ذلك):</b></p>\n<ul><li>بتبدأ جملة جديدة بعد نقطة، وبعدها فاصلة: The idea is great. However, the price is too high.</li></ul>\n<p>❌ <span class=\"en\">Despite he was rich, he was sad.</span></p>\n<p>✅ <span class=\"en\">Although he was rich, he was sad.</span></p>\n<p>⚠️ مانقولش although و but في نفس الجملة. واحدة منهم كفاية.</p>",
+ "ex": [
+  "Although he's successful, he isn't happy.",
+  "Despite being famous, she's very humble.",
+  "The idea is great. However, the price is too high."
+ ],
+ "items": [
+  [
+   "{Although} he's successful, he isn't happy.",
+   [
+    "Despite",
+    "However",
+    "In spite"
+   ],
+   "رغم إنه ناجح، مش مبسوط.",
+   "بعدها جملة كاملة he's successful، فبنستخدم Although. كلمة Despite بعدها اسم أو ing."
+  ],
+  [
+   "{Despite} being famous, she's very humble.",
+   [
+    "Although",
+    "Even though",
+    "However"
+   ],
+   "رغم إنها مشهورة، متواضعة جدًا.",
+   "بعدها being، يعني ing من غير فاعل، فبنستخدم Despite."
+  ],
+  [
+   "The idea is great. {However}, the price is too high.",
+   [
+    "Although",
+    "Despite",
+    "Even"
+   ],
+   "الفكرة حلوة. ومع ذلك، السعر عالي أوي.",
+   "فيه نقطة قبلها وفاصلة بعدها، يعني بتربط جملتين منفصلتين، وده مكان However."
+  ],
+  [
+   "{Even though} I was tired, I finished the lesson.",
+   [
+    "Despite",
+    "In spite of",
+    "However"
+   ],
+   "رغم إني كنت تعبان، خلّصت الدرس.",
+   "بعدها فاعل وفعل I was tired، فبنستخدم Even though. كلمة Despite مابياخدش بعدها جملة."
+  ],
+  [
+   "They stayed together {despite} all the problems.",
+   [
+    "although",
+    "even though",
+    "however"
+   ],
+   "فضلوا مع بعض رغم كل المشاكل.",
+   "بعدها اسم بس all the problems، فبنستخدم despite."
+  ],
+  [
+   "He smiled {although} he was angry inside.",
+   [
+    "despite",
+    "in spite of",
+    "however"
+   ],
+   "ابتسم رغم إنه كان متضايق من جوّه.",
+   "بعدها جملة كاملة he was angry، فبنستخدم although. كلمة however محتاجة نقطة قبلها."
+  ],
+  [
+   "In spite {of} the rain, the concert continued.",
+   [
+    "that",
+    "from",
+    "for"
+   ],
+   "رغم المطر، الحفلة كمّلت.",
+   "التعبير الكامل in spite of، والـ of جزء ثابت منه."
+  ],
+  [
+   "She's confident. {However}, she hates public speaking.",
+   [
+    "Although",
+    "Despite",
+    "Even though"
+   ],
+   "هي واثقة في نفسها. ومع ذلك بتكره الكلام قدام الناس.",
+   "جملة جديدة بعد نقطة، وبعد الكلمة فاصلة، يبقى However."
+  ],
+  [
+   "{Despite} the high valuation, two Sharks made offers.",
+   [
+    "Although",
+    "However",
+    "Even though"
+   ],
+   "رغم التقييم العالي، اتنين Sharks عملوا عروض.",
+   "بعدها اسم the high valuation من غير فعل، فبنستخدم Despite."
+  ],
+  [
+   "Although the video was short, {—} it got millions of views.",
+   [
+    "but",
+    "however but",
+    "so"
+   ],
+   "رغم إن الفيديو قصير، جاب ملايين المشاهدات.",
+   "كلمة Although عملت التناقض خلاص، فمانحطش but. العربي بيقول «رغم… إلا إن»، والإنجليزي بيكتفي بواحدة."
+  ],
+  [
+   "He's toxic, {even though} he says he cares.",
+   [
+    "despite",
+    "in spite",
+    "however"
+   ],
+   "هو toxic، رغم إنه بيقول إنه بيهتم.",
+   "بعدها جملة he says، فبنستخدم even though. و in spite ناقصها of وبعدها اسم."
+  ],
+  [
+   "{Despite} not having a degree, she became a senior developer.",
+   [
+    "Although",
+    "Even though",
+    "However"
+   ],
+   "رغم إنها مامعاهاش شهادة، بقت senior developer.",
+   "بعدها not having، يعني ing، فبنستخدم Despite. والنفي بيتحط قبل الـ ing."
+  ]
+ ]
+}

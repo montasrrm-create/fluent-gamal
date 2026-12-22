@@ -1,0 +1,136 @@
+{
+ "id": "g-wish",
+ "track": "hp",
+ "lvl": "B2",
+ "title": "يا ريت: wish و if only",
+ "titleEn": "wish / if only",
+ "hook": "في هاري بوتر فيه مراية سحرية (Mirror of Erised)، أي حد يبص فيها يشوف أكتر حاجة نفسه فيها. <b>I wish</b> = «يا ريت»، والزمن بيرجع خطوة لورا عشان الأمنية مش حقيقية.",
+ "rule": "<div class=\"formula\">عن دلوقتي → I wish I <i>had / were / could</i><br>عن الماضي → I wish I <i>had done</i><br>متضايق من حاجة → I wish it <i>would stop</i></div>\n<p>كلمة wish معناها «يا ريت»، والحقيقة عكس اللي بتقوله. عشان نبيّن إنه مش حقيقي، <b>الزمن بيرجع خطوة لورا</b>.</p>\n<p><b>أمنية عن دلوقتي، بناخد ماضي بسيط:</b></p>\n<ul><li>I don't know ← I wish I knew.</li><li>I can't ← I wish I could.</li><li>مع be بنستخدم were مع الكل: I wish I were taller.</li></ul>\n<p><b>ندم على الماضي، بناخد had + التصريف التالت:</b></p>\n<ul><li>I didn't study ← I wish I had studied.</li></ul>\n<p><b>عايز حد أو حاجة تتغير، بناخد would:</b></p>\n<ul><li>I wish you would stop talking.</li><li>مانستخدمهاش مع نفسنا: مانقولش I wish I would.</li></ul>\n<p>كلمة If only نفس القاعدة بالظبط، بس الإحساس أقوى: If only I had more time!</p>",
+ "examples": [
+  "I wish I could do magic.",
+  "Harry wished his parents were alive.",
+  "I wish I had studied harder."
+ ],
+ "items": [
+  {
+   "sentence": "I wish I {could} do magic.",
+   "wrong": [
+    "can",
+    "will",
+    "could to"
+   ],
+   "ar": "يا ريتني أقدر أعمل سحر.",
+   "why": "هو مايقدرش دلوقتي، فـ can بترجع خطوة وتبقى could."
+  },
+  {
+   "sentence": "Harry wishes his parents {were} alive.",
+   "wrong": [
+    "are",
+    "will be",
+    "have been"
+   ],
+   "ar": "هاري بيتمنى أهله يكونوا عايشين.",
+   "why": "أهله مش عايشين، والأمنية عكس الحقيقة، فبنستخدم were بدل are."
+  },
+  {
+   "sentence": "I wish I {had studied} harder last year.",
+   "wrong": [
+    "studied",
+    "have studied",
+    "would study"
+   ],
+   "ar": "يا ريتني كنت ذاكرت أكتر السنة اللي فاتت.",
+   "why": "كلمة last year معناها ندم على الماضي، فبنستخدم had + التصريف التالت studied."
+  },
+  {
+   "sentence": "If only I {had} more time!",
+   "wrong": [
+    "have",
+    "would have",
+    "will have"
+   ],
+   "ar": "يا ريت كان معايا وقت أكتر!",
+   "why": "هو مامعاهوش وقت دلوقتي، فبنستخدم الماضي had. و If only زي I wish بالظبط."
+  },
+  {
+   "sentence": "I wish you {would stop} talking during the movie.",
+   "wrong": [
+    "stop",
+    "will stop",
+    "stopped to"
+   ],
+   "ar": "يا ريت تبطّل كلام وقت الفيلم.",
+   "why": "هو متضايق وعايز حد تاني يغيّر تصرفه، فبنستخدم would + فعل."
+  },
+  {
+   "sentence": "Ron wishes he {weren't} so poor.",
+   "wrong": [
+    "isn't",
+    "wouldn't be",
+    "won't be"
+   ],
+   "ar": "رون نفسه مايكونش فقير كده.",
+   "why": "هو فقير دلوقتي، والأمنية العكس، فبنستخدم weren't. were بتيجي مع كل الضمائر هنا."
+  },
+  {
+   "sentence": "I wish I {hadn't said} that.",
+   "wrong": [
+    "didn't say",
+    "haven't said",
+    "wouldn't say"
+   ],
+   "ar": "يا ريتني ماكنتش قلت كده.",
+   "why": "هو قال الكلام فعلًا وندمان، فبنستخدم hadn't + التصريف التالت said."
+  },
+  {
+   "sentence": "If only I {knew} her number.",
+   "wrong": [
+    "know",
+    "would know",
+    "have known"
+   ],
+   "ar": "يا ريتني أعرف رقمها.",
+   "why": "هو مايعرفش الرقم دلوقتي، فـ know بترجع خطوة وتبقى knew."
+  },
+  {
+   "sentence": "She wishes she {lived} closer to the sea.",
+   "wrong": [
+    "lives",
+    "will live",
+    "has lived"
+   ],
+   "ar": "نفسها تسكن قريب من البحر.",
+   "why": "هي مش ساكنة قريب دلوقتي، فـ live بترجع خطوة وتبقى lived."
+  },
+  {
+   "sentence": "Neville wished he {had been} braver in his first year.",
+   "wrong": [
+    "was",
+    "has been",
+    "would be"
+   ],
+   "ar": "نيفيل اتمنى لو كان أشجع في أول سنة.",
+   "why": "كلمة in his first year عن ماضي خلص، فبنستخدم had been."
+  },
+  {
+   "sentence": "I wish it {would stop} raining.",
+   "wrong": [
+    "stops",
+    "will stop",
+    "stopped to"
+   ],
+   "ar": "يا ريت المطر يوقف.",
+   "why": "المطر حاجة برّه إيده وعايزها تتغير، فبنستخدم would stop."
+  },
+  {
+   "sentence": "Do you ever wish you {were} someone else?",
+   "wrong": [
+    "are",
+    "will be",
+    "be"
+   ],
+   "ar": "عمرك اتمنيت تكون حد تاني؟",
+   "why": "إنت مش حد تاني في الحقيقة، فبنستخدم were مع you."
+  }
+ ]
+}

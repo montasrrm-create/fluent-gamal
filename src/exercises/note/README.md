@@ -1,4 +1,4 @@
-آخر تحديث: 2026-12-11
+آخر تحديث: 2026-12-22
 
 # نوع المحتوى `note`: «الفكرة»
 
@@ -8,7 +8,7 @@
 |---|---|
 | `kind.ts` | الاسم والأيقونة، والـ schema: `title` عربي (ممكن فيه كلام إنجليزي) لحد 60 حرف، و`html` منسّق (`rich()`) لحد 1000، و`examples` اختياري من 1 لـ 6 جمل إنجليزي (لحد 140 حرف) |
 | `View.tsx` + `View.module.css` | شكل الخطوة كلها: العنوان، والشرح بـ `Rich` (من غير innerHTML)، والأمثلة بـ `SpeakButton look="line"`، و«فهمت» (`Button` primary block) |
-| `legacy.ts` | `fromLegacy()`: بيحوّل `note` من درس قديم (`ex` بقت `examples`)، والاختبار على كل دروس `data/*.js` الحقيقية |
+| `legacy.ts` | `fromLegacy()`: بيحوّل `note` من درس قديم (`ex` بقت `examples`)، والاختبار على كل دروس `content/lessons/` الحقيقية |
 | `fixture.ts` | الفكرة بتاعة الدرس القديم `hp-03` (الندم عن حاجة في الماضي) |
 
 **في الدرس:** `{"type": "note", "data": {"title": "...", "html": "<p>... <span class=\"en\">...</span></p>", "examples": ["I should have called you."]}}`

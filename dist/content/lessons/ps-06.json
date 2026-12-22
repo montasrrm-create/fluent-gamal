@@ -1,0 +1,388 @@
+{
+ "id": "ps-06",
+ "track": "ps",
+ "lvl": "B1",
+ "title": "ليه الفيديو ده عمل viral؟",
+ "minutes": 9,
+ "words": [
+  [
+   "hook",
+   "أول ثواني بتشدّك",
+   "The hook is the first three seconds."
+  ],
+  [
+   "retention",
+   "قد إيه الناس بتكمّل الفيديو",
+   "Good retention means people watch till the end."
+  ],
+  [
+   "relatable",
+   "حاجة الناس بتحس إنها عنها",
+   "The video was so relatable."
+  ],
+  [
+   "engagement",
+   "تفاعل (لايكات، كومنتات، شير)",
+   "Questions increase engagement."
+  ],
+  [
+   "niche",
+   "مجال صغير محدد",
+   "Find your niche."
+  ],
+  [
+   "authentic",
+   "حقيقي / مش متصنّع",
+   "People love authentic creators."
+  ],
+  [
+   "algorithm",
+   "الخوارزمية اللي بتقرر مين يشوف إيه",
+   "The algorithm pushed the video."
+  ],
+  [
+   "controversial",
+   "مثير للجدل",
+   "Controversial titles get clicks."
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Inside a Viral Video",
+    "text": "The video was only 28 seconds long. It was posted at 9 p.m. on a Tuesday, and by Friday it had been watched twelve million times. Why?\n\nFirst, the [hook]. The first line was: \"Nobody tells you this about your first job.\" In two seconds, you're curious. Hooks are designed to create a question in your head.\n\nSecond, it was [relatable]. A young guy was shown pretending to understand a meeting full of business words. Millions of people thought, \"That's me!\" Relatable videos are shared because people want to say \"this is so us.\"\n\nThird, [retention]. The video was edited fast — a new joke every four seconds — so almost nobody left early. When people watch till the end, the [algorithm] understands that the video is good, and it's pushed to more people.\n\nFourth, the [caption] asked a slightly [controversial] question: \"Is it OK to fake it at work?\" The comments [exploded|explode]. That's [engagement].\n\nFinally, it felt [authentic]. It wasn't filmed in a studio. It was filmed in a bedroom with bad lighting. The creator found his [niche]: office life comedy. Today, he has two million followers.",
+    "glossary": [
+     [
+      "hook",
+      "أول ثواني بتشدّك"
+     ],
+     [
+      "relatable",
+      "حاجة الناس بتحس إنها عنها"
+     ],
+     [
+      "retention",
+      "قد إيه الناس بتكمّل الفيديو"
+     ],
+     [
+      "algorithm",
+      "الخوارزمية اللي بتقرر مين يشوف إيه"
+     ],
+     [
+      "caption",
+      "الكلام اللي بيتكتب مع البوست"
+     ],
+     [
+      "controversial",
+      "مثير للجدل"
+     ],
+     [
+      "explode",
+      "انفجر (هنا: الكومنتات كترت جدًا فجأة)"
+     ],
+     [
+      "engagement",
+      "تفاعل (لايكات، كومنتات، شير)"
+     ],
+     [
+      "authentic",
+      "حقيقي / مش متصنّع"
+     ],
+     [
+      "niche",
+      "مجال صغير محدد"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "skill",
+   "data": {
+    "name": "تحليل المحتوى",
+    "title": "5 أسئلة تشرّح بيها أي فيديو viral (وتعمل زيه)",
+    "html": "<p>أي فيديو انتشر تقدر تشرّحه بـ 5 أسئلة:</p>\n<ol><li><b><span class=\"en\">Hook</span></b>: أول 3 ثواني عملوا سؤال في دماغي؟</li>\n<li><b><span class=\"en\">Relatable</span></b>: حسيت إنه عني أو عن حد أعرفه؟</li>\n<li><b><span class=\"en\">Retention</span></b>: فيه حاجة جديدة كل كام ثانية عشان أكمّل؟</li>\n<li><b><span class=\"en\">Engagement</span></b>: فيه حاجة بتخليني أكتب كومنت أو أعمل share؟</li>\n<li><b><span class=\"en\">Authentic</span></b>: حاسس إنه حقيقي ولا إعلان متصنّع؟</li></ol>\n<p>⚠️ وخد بالك من حيلة سادسة: الـ <span class=\"en\">controversial</span>. الجدل بيجيب كومنتات، فساعات صناع المحتوى بيعملوا خناقة مقصودة. لما تلاقي نفسك متعصب من فيديو، اسأل: هو عايزني أتعصب؟ ده اسمه <span class=\"en\">rage bait</span>.</p>\n<p>💡 في حياتك: نفس الأسئلة دي تنفع لأي عرض تقديمي أو بوست أو حتى رسالة مهمة: ابدأ بـ hook، وخلّيه relatable، وماتطوّلش.</p>",
+    "terms": [
+     [
+      "hook",
+      "أول ثواني بتشدّ"
+     ],
+     [
+      "call to action",
+      "طلب واضح من المشاهد (comment، share…)"
+     ],
+     [
+      "rage bait",
+      "محتوى معمول مخصوص عشان يعصّبك"
+     ],
+     [
+      "audience",
+      "الجمهور"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "المبني للمجهول في تحليل المحتوى",
+    "html": "<p>لما بنحلل، غالبًا مش مهم مين عمل، المهم إيه اللي حصل للفيديو:</p>\n<p><span class=\"en\">It <b>was posted</b> at 9 p.m.</span> · <span class=\"en\">It <b>had been watched</b> 12 million times.</span></p>\n<p><span class=\"en\">Hooks <b>are designed</b> to…</span> · <span class=\"en\">It <b>is pushed</b> to more people.</span></p>",
+    "examples": [
+     "The video was watched twelve million times.",
+     "Hooks are designed to make you curious.",
+     "Relatable videos are shared more."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "hook",
+      "ar": "أول ثواني بتشدّك",
+      "ex": "The hook is the first three seconds."
+     },
+     {
+      "en": "retention",
+      "ar": "قد إيه الناس بتكمّل الفيديو",
+      "ex": "Good retention means people watch till the end."
+     },
+     {
+      "en": "relatable",
+      "ar": "حاجة الناس بتحس إنها عنها",
+      "ex": "The video was so relatable."
+     },
+     {
+      "en": "engagement",
+      "ar": "تفاعل (لايكات، كومنتات، شير)",
+      "ex": "Questions increase engagement."
+     },
+     {
+      "en": "niche",
+      "ar": "مجال صغير محدد",
+      "ex": "Find your niche."
+     },
+     {
+      "en": "authentic",
+      "ar": "حقيقي / مش متصنّع",
+      "ex": "People love authentic creators."
+     },
+     {
+      "en": "algorithm",
+      "ar": "الخوارزمية اللي بتقرر مين يشوف إيه",
+      "ex": "The algorithm pushed the video."
+     },
+     {
+      "en": "controversial",
+      "ar": "مثير للجدل",
+      "ex": "Controversial titles get clicks."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "hook",
+      "أول ثواني بتشدّك"
+     ],
+     [
+      "retention",
+      "قد إيه الناس بتكمّل الفيديو"
+     ],
+     [
+      "relatable",
+      "حاجة الناس بتحس إنها عنها"
+     ],
+     [
+      "engagement",
+      "تفاعل (لايكات، كومنتات، شير)"
+     ],
+     [
+      "niche",
+      "مجال صغير محدد"
+     ],
+     [
+      "authentic",
+      "حقيقي / مش متصنّع"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "The first three seconds are called the ___.",
+      "answer": "hook",
+      "why": "كلمة hook معناها أول ثواني بتشد المشاهد، زي السنّارة."
+     },
+     {
+      "text": "Everyone felt it was about them. It was so ___.",
+      "answer": "relatable",
+      "why": "كلمة relatable معناها الناس بتحس إنه عنها، والجملة الأولى بتشرحها."
+     },
+     {
+      "text": "Likes, comments and shares = ___.",
+      "answer": "engagement",
+      "why": "كلمة engagement معناها تفاعل الناس: لايكات وكومنتات ومشاركات."
+     },
+     {
+      "text": "He doesn't fake anything. He's very ___.",
+      "answer": "authentic",
+      "why": "كلمة authentic معناها على طبيعته ومش بيمثّل، و doesn't fake بتشرحها."
+     },
+     {
+      "text": "Office comedy is his ___.",
+      "answer": "niche",
+      "why": "كلمة niche معناها التخصص اللي بيعمل فيه محتوى."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "Good retention means…",
+      "options": [
+       "people leave early",
+       "people watch until the end",
+       "the video is long",
+       "nobody comments"
+      ],
+      "answer": 1,
+      "why": "كلمة retention جاية من retain يعني يحتفظ. يعني الفيديو احتفظ بالناس لحد الآخر. مش معناها إن الفيديو طويل."
+     },
+     {
+      "q": "Which sentence is passive?",
+      "options": [
+       "He posted the video.",
+       "The video was posted at 9.",
+       "People share it.",
+       "The algorithm loves it."
+      ],
+      "answer": 1,
+      "why": "الفيديو اتنشر، مش هو اللي نشر، والعلامة was + التصريف التالت posted. في باقي الجمل الفاعل هو اللي بيعمل."
+     },
+     {
+      "q": "Why did the controversial caption help?",
+      "options": [
+       "It was funny",
+       "It made people argue in the comments",
+       "It was short",
+       "It was in a studio"
+      ],
+      "answer": 1,
+      "why": "الجدل خلّى الناس تكتب كومنتات. الكومنتات تفاعل، والتفاعل بيخلي الـ algorithm يعرض الفيديو لناس أكتر."
+     },
+     {
+      "q": "If YOU started a channel tomorrow, what would your niche be?",
+      "options": [
+       "AI & tech explained simply",
+       "Shark Tank-style business breakdowns",
+       "Battle rap reactions",
+       "Personality & relationships analysis"
+      ],
+      "answer": null,
+      "why": "كلهم تخصصات ناجحة، فمفيش غلط. الأهم تختار حاجة تقدر تتكلم فيها كتير: <span class=\"en\">My niche would be… because…</span>"
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "The video was watched millions of times",
+      "ar": "الفيديو اتشاف ملايين المرات",
+      "why": "الفيديو اتشاف، فبنقول was watched. والعدد millions of times في الآخر."
+     },
+     {
+      "en": "Hooks are designed to make you curious",
+      "ar": "الـ hooks معمولة عشان تخليك فضولي",
+      "why": "كلمة Hooks جمع واتصمّمت، فبنقول are designed، وبعدها to + فعل."
+     },
+     {
+      "en": "People love authentic creators",
+      "ar": "الناس بتحب صناع المحتوى الحقيقيين",
+      "why": "الترتيب: People + love + المفعول. والصفة authentic قبل creators."
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "الفيديو اتنشر الساعة 9 واتشاف ملايين المرات في 3 أيام.",
+      "en": "The video was posted at 9 and watched millions of times in three days.",
+      "why": "الفيديو اتنشر واتشاف، فالاتنين مجهول: was posted. و was مش لازم تتكرر قبل watched."
+     },
+     {
+      "ar": "الفيديوهات اللي الناس بتحس إنها عنهم بتتشير أكتر.",
+      "en": "Relatable videos are shared more because people see themselves in them.",
+      "why": "كلمة videos جمع، فقلنا are shared. و themselves معناها نفسهم."
+     },
+     {
+      "ar": "العناوين المثيرة للجدل معمولة عشان تعصّبك وتخليك تكتب كومنت.",
+      "en": "Controversial titles are designed to make you angry and comment.",
+      "why": "كلمة are designed to معناها معمولة عشان. و make + حد + صفة: make you angry."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "The video was watched twelve million times."
+     },
+     {
+      "en": "Relatable videos are shared because people want to say 'this is so us'."
+     },
+     {
+      "en": "Hooks are designed to create a question in your head."
+     }
+    ]
+   }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Plan your own 30-second video. Write the hook (first line), say who it's relatable for, how you'll keep retention, and one question for engagement. Use 2 passive sentences (It will be filmed…, It is designed to…).",
+    "example": "4–6 جمل. مثال: My hook would be: '…'. It is designed to make people curious. It will be filmed in…",
+    "words": [
+     "hook",
+     "retention",
+     "relatable",
+     "engagement",
+     "niche",
+     "authentic",
+     "algorithm",
+     "controversial"
+    ]
+   }
+  }
+ ],
+ "intro": "في درس TikTok شفنا التطبيقات بتشدّنا إزاي كمشاهدين؛ النهارده نقف في مكان صانع المحتوى. فيديو طوله 28 ثانية، اتصور في أوضة نوم بإضاءة وحشة، واتشاف 12 مليون مرة في 3 أيام. ليه؟ هنحلّله زي المحترفين: الـ hook والـ retention والـ algorithm.",
+ "drill": "g-pass",
+ "gloss": [
+  [
+   "caption",
+   "الكلام اللي بيتكتب مع البوست"
+  ],
+  [
+   "explode",
+   "انفجر (هنا: الكومنتات كترت جدًا فجأة)"
+  ]
+ ]
+}

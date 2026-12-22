@@ -5,6 +5,8 @@ import type { HtmlTagDescriptor, Plugin } from "vite";
 
 const HOME = "home";
 const NOT_FOUND = "404";
+/** opened in development only, never published */
+export const DEV_ONLY = ["gallery"];
 
 /** page names: every folder with an index.html (folders starting with _ are shared code) */
 export const pageNames = (dir: string): string[] =>
@@ -45,7 +47,7 @@ export function sitePages(dir: string, outDir: string): Plugin {
     closeBundle() {
       const built = `${outDir}/src/pages`;
       if (!building || !existsSync(built)) return;
-      for (const n of names) renameSync(`${built}/${n}/index.html`, `${outDir}/${n === HOME ? "index" : n}.html`);
+      for (const n of names.filter(x => !DEV_ONLY.includes(x))) renameSync(`${built}/${n}/index.html`, `${outDir}/${n === HOME ? "index" : n}.html`);
       rmSync(`${outDir}/src`, { recursive: true });
       if (!existsSync(`${outDir}/${NOT_FOUND}.html`)) throw new Error("no 404 page: unknown addresses would show the home page");
     },

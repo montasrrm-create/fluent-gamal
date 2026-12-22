@@ -20,3 +20,7 @@
 .answer {
   border: 1px solid var(--primary);
 }
+
+.answer p {
+  margin: 0;
+}

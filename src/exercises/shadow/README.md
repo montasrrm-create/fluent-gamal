@@ -1,4 +1,4 @@
-آخر تحديث: 2026-12-11
+آخر تحديث: 2026-12-22
 
 # نوع السؤال `shadow`: «قول ورايا»
 
@@ -15,7 +15,7 @@
 | `kind.ts` | الاسم والأيقونة، والـ schema، وتقسيم الخطوة لأسئلة (`items`) |
 | `check.ts` | التصحيح (pure) وسطر التعليق تحت النسبة، والاختبار بتاعه في `check.test.ts` |
 | `View.tsx` + `View.module.css` | شكل السؤال الواحد، والاختبار بتاعه بـ Capabilities مزيفة في `View.test.tsx` |
-| `legacy.ts` | تحويل الحقل القديم `shadow` (مصفوفة جمل) من `data/*.js`، والاختبار في `legacy.test.ts` |
+| `legacy.ts` | تحويل الحقل القديم `shadow` (مصفوفة جمل) من `content/`، والاختبار في `legacy.test.ts` |
 | `fixture.ts` | مثال للبيانات، بيستخدمه الـ tests وصفحة المعرض (gallery) وفحص Playwright |
 
 **في الدرس:** `{"type": "shadow", "data": {"items": [{"en": "You must be joking!", "ar": "أكيد إنت بتهزر!"}, ...]}}`

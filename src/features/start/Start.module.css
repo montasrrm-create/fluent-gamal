@@ -1,0 +1,116 @@
+.screen,
+.interests,
+.question {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.screen {
+  justify-items: center;
+  padding-block: var(--space-5);
+  text-align: center;
+}
+
+.logo {
+  border-radius: var(--r-lg);
+}
+
+.badge {
+  color: var(--primary-text);
+  font-size: 3rem;
+}
+
+.title,
+.text,
+.head {
+  margin: 0;
+}
+
+.title {
+  font-size: 1.6rem;
+  line-height: 1.45;
+}
+
+.text {
+  color: var(--text-2);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+
+.list > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.list svg {
+  color: var(--primary-text);
+}
+
+.picks {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 2px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.pick[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.pick:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.about {
+  display: grid;
+  flex: 1;
+}
+
+.about > .text {
+  font-size: 0.9rem;
+}
+
+.check {
+  inline-size: 24px;
+  color: var(--primary-text);
+}
+
+.cta {
+  position: sticky;
+  inset-block-end: 0;
+  padding-block: var(--space-3) calc(var(--space-3) + var(--safe-b));
+  background: var(--bg);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.head > span {
+  flex: none;
+  color: var(--text-3);
+}

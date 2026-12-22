@@ -1,0 +1,202 @@
+{
+ "id": "hp-02",
+ "level": "B1",
+ "ar": "هيرميون: البنت اللي بتلاقي حل لكل حاجة",
+ "min": 8,
+ "intro": "الدرس اللي فات حللنا <b>Neville</b>: عايز إيه، خايف من إيه، واتغيّر إزاي. النهارده دور <b>Hermione</b>: أشطر طالبة في Hogwarts، وأقرب صاحبة لهاري ولصاحبه الأنتيم <b>Ron</b>. ناس كتير شايفاها «دحيحة» وبتتمنظر، بس في كل مصيبة هي اللي بتلاقي الحل. من حكايتها هتاخد 7 phrasal verbs بتتقال كل يوم في الكلام والشغل.",
+ "words": [
+  [
+   "figure out",
+   "يفهم / يوصل لحل",
+   "I can't figure out this problem."
+  ],
+  [
+   "come up with",
+   "يطلع بفكرة",
+   "She came up with a great idea."
+  ],
+  [
+   "look into",
+   "يدوّر في الموضوع / يبحث فيه",
+   "The police are looking into the case."
+  ],
+  [
+   "run out of",
+   "يخلص منه (حاجة كانت معاه)",
+   "We ran out of time."
+  ],
+  [
+   "put off",
+   "يأجّل",
+   "Stop putting off your homework!"
+  ],
+  [
+   "catch up (with)",
+   "يلحق / يعوّض اللي فاته",
+   "I need to catch up with my work."
+  ],
+  [
+   "show off",
+   "يتمنظر / يستعرض",
+   "He's always showing off his car."
+  ]
+ ],
+ "gloss": [
+  [
+   "chess",
+   "الشطرنج"
+  ],
+  [
+   "wizard",
+   "ساحر"
+  ]
+ ],
+ "story": {
+  "title": "Hermione Granger: The Girl With a Plan",
+  "text": "Hermione was the kind of student who never [put off] her homework. While Ron and Harry were playing [chess], she was in the library, [looking into|look into] old books that most students had never opened.\n\nSome people thought she was [showing off|show off]. She always raised her hand first and she knew every answer. But when her friends were in trouble, Hermione was the one who [figured out|figure out] what was really going on.\n\nWhen they [ran out of|run out of] ideas, she [came up with|come up with] a new plan. When Harry missed lessons because of his adventures, she helped him [catch up|catch up (with)]. She even helped Neville, who was always losing his homework.\n\nBut there was something behind all that hard work. Hermione's parents weren't [wizards|wizard], and she always felt she had to prove she belonged at Hogwarts. When she made a mistake, she was much harder on herself than anyone else was.\n\nWithout Hermione, Harry and Ron would probably have failed — not only their exams, but their whole mission."
+ },
+ "skill": {
+  "name": "نقطة القوة ونقطة الضعف",
+  "title": "ليه أحلى صفة فيك ممكن تبقى عيبك؟ Hermione كمثال",
+  "html": "<p>في الدرس اللي فات سألنا: عايز إيه؟ خايف من إيه؟ اتغيّر إزاي؟ النهارده نزوّد أداة: <b>كل نقطة قوة ليها وش تاني</b>.</p>\n<ul><li><b>القوة</b> (<span class=\"en\">strength</span>): Hermione بتذاكر وبتخطط وبتلاقي حل لكل مشكلة.</li>\n<li><b>الوش التاني</b> (<span class=\"en\">flaw</span>): نفس الصفة لما تزيد بتبان «تمنظر»، وبتخليها تقسى على نفسها جدًا لو غلطت.</li>\n<li><b>الدافع اللي ورا</b>: أهلها مش سحرة، فكانت حاسة إنها لازم <b>تثبت</b> إنها تستاهل مكانها. المذاكرة كانت الدرع بتاعها.</li></ul>\n<p>💡 القاعدة: لما تلاقي حد «زيادة عن اللزوم» في حاجة، اسأل: <b>هو بيحمي نفسه من إيه؟</b> ساعات الشطارة الزيادة بتبقى خوف من الفشل.</p>\n<p>في حياتك: اكتب أحلى صفة فيك، وبعدين اسأل: إمتى بتزيد لدرجة إنها تضرني؟</p>",
+  "terms": [
+   [
+    "strength",
+    "نقطة قوة"
+   ],
+   [
+    "flaw",
+    "عيب / نقطة ضعف في الشخصية"
+   ],
+   [
+    "insecurity",
+    "عدم الأمان: إحساس إنك مش كفاية"
+   ],
+   [
+    "prove yourself",
+    "تثبت نفسك"
+   ]
+  ]
+ },
+ "gaps": [
+  [
+   "I can't ___ how this app works. Can you help me?",
+   "figure out",
+   "كلمة figure out معناها يفهم حاجة بعد تفكير، و Can you help me بتأكد إنه مش فاهم."
+  ],
+  [
+   "We ___ milk, so I went to the shop.",
+   "ran out of",
+   "كلمة run out of معناها الحاجة خلصت، وعشان كده راح المحل. الماضي ran."
+  ],
+  [
+   "My sister ___ a great idea for our summer trip.",
+   "came up with",
+   "كلمة come up with معناها يطلع بفكرة، وبعدها great idea. الماضي came."
+  ],
+  [
+   "Don't ___ your studying until the night before the exam!",
+   "put off",
+   "كلمة put off معناها يأجّل، و until بتأكد التأجيل لليلة الامتحان."
+  ],
+  [
+   "The company is ___ the problem. They'll call you tomorrow.",
+   "looking into",
+   "كلمة look into معناها يبحث في مشكلة، وهم هيتصلوا بعد ما يعرفوا السبب."
+  ],
+  [
+   "Stop ___! Nobody cares about your new phone.",
+   "showing off",
+   "كلمة show off معناها يتمنظر، وبعد Stop الفعل بياخد ing."
+  ]
+ ],
+ "quiz": [
+  [
+   "I was sick for a week, so now I have to ___ my classes.",
+   [
+    "catch up with",
+    "put off",
+    "show off",
+    "run out of"
+   ],
+   0,
+   "كان غايب أسبوع، فمحتاج يعوّض اللي فاته، وده معنى catch up with. أما put off فمعناها يأجّل، يعني العكس."
+  ],
+  [
+   "\"We've run out of coffee\" means…",
+   [
+    "We ran outside for coffee",
+    "We have no coffee left",
+    "We had coffee while running",
+    "Coffee is too expensive"
+   ],
+   1,
+   "<b>run out of</b> + حاجة = الحاجة خلصت. We've run out of money = الفلوس خلصت."
+  ],
+  [
+   "Which sentence is correct?",
+   [
+    "She came up a good idea.",
+    "She came with up a good idea.",
+    "She came up with a good idea.",
+    "She came a good idea up."
+   ],
+   2,
+   "الـ phrasal verb اللي من 3 كلمات بيفضل مع بعض: <b>come up with</b> + الحاجة."
+  ],
+  [
+   "\"Let's put the meeting off\" — what does this mean?",
+   [
+    "Cancel the meeting forever",
+    "Move the meeting to a later time",
+    "Start the meeting now",
+    "Close the door"
+   ],
+   1,
+   "<b>put off</b> = تأجّل. وينفع تقسمها: put <b>the meeting</b> off أو put off <b>the meeting</b>."
+  ]
+ ],
+ "order": [
+  {
+   "en": "We ran out of time",
+   "ar": "الوقت خلص مننا",
+   "why": "كلمة run out of تلات كلمات مع بعض، وبعدها الحاجة اللي خلصت time."
+  },
+  {
+   "en": "Can you figure it out",
+   "ar": "تقدر تلاقي لها حل؟",
+   "why": "لما المفعول it، لازم يبقى في النص: figure it out، مش figure out it."
+  },
+  {
+   "en": "I need to catch up with my work",
+   "ar": "محتاج ألحق الشغل اللي فاتني",
+   "why": "كلمة catch up with معناها ألحّق اللي فاتني، وقبلها need to."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "هيرميون دايمًا بتطلع بخطة لما الكل بيخلص منه الأفكار.",
+   "en": "Hermione always comes up with a plan when everyone runs out of ideas.",
+   "why": "عادة، فالأفعال مضارع بسيط بالـ s: comes up with. و everyone مفرد، فقلنا runs."
+  },
+  {
+   "ar": "ماتأجلش الشغل لحد آخر يوم.",
+   "en": "Don't put off your work until the last day.",
+   "why": "النهي بـ Don't + الفعل على أصله. و put off معناها تأجّل."
+  },
+  {
+   "ar": "هي مش بتتمنظر، هي بس عايزة تثبت نفسها.",
+   "en": "She isn't showing off; she just wants to prove herself.",
+   "why": "بتوصف اللي بيحصل دلوقتي، فقلنا isn't showing off. و prove herself معناها تثبت نفسها."
+  }
+ ],
+ "shadow": [
+  "I can't figure it out.",
+  "We've run out of time.",
+  "Stop putting it off!"
+ ],
+ "mission": [
+  "Write about your biggest strength. When does it help you? When does it become a weakness? Write 4–6 sentences with 2 of the new words from this lesson (figure out, come up with, put off…).",
+  "مثال: My biggest strength is… It helps me figure out… But sometimes it becomes a flaw because…"
+ ]
+}

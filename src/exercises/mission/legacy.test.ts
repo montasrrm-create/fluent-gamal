@@ -1,19 +1,10 @@
-// fromLegacy on REAL old lessons: data/*.js (path from the site root, where vitest runs), loaded the way the old
-// site did (tracks.js first, then every track file into one shared LESSONS).
-import { readFileSync } from "node:fs";
-import { createContext, runInContext } from "node:vm";
+// Every built-in lesson converts to valid step data.
+import { builtinLessons } from "../_core/builtin.fixture";
 import kind from "./kind";
 import { fromLegacy } from "./legacy";
 import { checkMission } from "./check";
 
-const allOldLessons = (): Record<string, unknown>[] => {
-  const ctx = createContext({});
-  for (const f of ["tracks", "hp", "st", "br", "ps", "ai", "cm", "s2"]) runInContext(readFileSync(`data/${f}.js`, "utf8"), ctx);
-  runInContext("globalThis.__ = LESSONS", ctx);
-  return (ctx as { __: Record<string, unknown>[] }).__;
-};
-
-const lessons = allOldLessons();
+const lessons = builtinLessons();
 
 test("hp-01: task, example and the lesson's English words", () => {
   const L = lessons.find(l => l.id === "hp-01")!;

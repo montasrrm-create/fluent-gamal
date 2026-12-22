@@ -1,0 +1,388 @@
+{
+ "id": "ps-05",
+ "track": "ps",
+ "lvl": "B2",
+ "title": "Toxic ولا healthy؟ علامات الخطر في العلاقات",
+ "minutes": 10,
+ "words": [
+  [
+   "gaslighting",
+   "إنه يخليك تشك في عقلك وذاكرتك",
+   "Saying 'that never happened' again and again is gaslighting."
+  ],
+  [
+   "boundaries",
+   "حدود شخصية",
+   "Healthy people respect your boundaries."
+  ],
+  [
+   "manipulative",
+   "بيتلاعب بيك",
+   "He's charming but manipulative."
+  ],
+  [
+   "supportive",
+   "بيدعمك",
+   "She's always supportive."
+  ],
+  [
+   "passive-aggressive",
+   "بيضايقك بشكل غير مباشر",
+   "'Fine. Whatever.' is so passive-aggressive."
+  ],
+  [
+   "take (someone) for granted",
+   "يتعامل مع وجودك كأنه مضمون",
+   "Don't take your friends for granted."
+  ],
+  [
+   "red flag / green flag",
+   "علامة خطر / علامة حلوة",
+   "Listening carefully is a green flag."
+  ],
+  [
+   "walk on eggshells",
+   "تمشي على قشر بيض (خايف تزعّله)",
+   "I feel like I'm walking on eggshells."
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Three Messages",
+    "text": "Nour showed her friend three messages and asked, \"Am I [overthinking|overthink] this?\"\n\nMessage one, from Karim: \"You're so sensitive. I never said that. You always imagine things.\" Her friend [frowned|frown]. \"If he keeps saying things never happened, that's [gaslighting]. It makes you doubt your own memory.\"\n\nMessage two: \"Fine. Do whatever you want. I don't care :)\". \"That's [passive-aggressive|passive-aggressive],\" her friend said. \"He's angry, but he won't say it directly.\"\n\nMessage three: \"Why didn't you answer in 5 minutes? Who were you with?\" \"That one is a [red flag|red flag / green flag]. Checking your phone and controlling your time — that's not love, that's control.\"\n\nNour sighed. \"Although he's sweet sometimes, I always feel like I'm [walking on eggshells|walk on eggshells].\"\n\n\"Healthy people are [supportive],\" her friend said. \"They respect your [boundaries]. They don't make you feel crazy, and they don't [take you for granted|take (someone) for granted]. Despite the sweet moments, a [manipulative] person makes you smaller, not bigger.\"\n\nNour looked at her phone for a long time. Then she wrote one sentence: \"I need some time to think.\"",
+    "glossary": [
+     [
+      "overthink",
+      "يفكّر زيادة عن اللزوم"
+     ],
+     [
+      "frown",
+      "يكشّر / يقطّب حواجبه"
+     ],
+     [
+      "gaslighting",
+      "إنه يخليك تشك في عقلك وذاكرتك"
+     ],
+     [
+      "passive-aggressive",
+      "بيضايقك بشكل غير مباشر"
+     ],
+     [
+      "red flag / green flag",
+      "علامة خطر / علامة حلوة"
+     ],
+     [
+      "walk on eggshells",
+      "تمشي على قشر بيض (خايف تزعّله)"
+     ],
+     [
+      "supportive",
+      "بيدعمك"
+     ],
+     [
+      "boundaries",
+      "حدود شخصية"
+     ],
+     [
+      "take (someone) for granted",
+      "يتعامل مع وجودك كأنه مضمون"
+     ],
+     [
+      "manipulative",
+      "بيتلاعب بيك"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "skill",
+   "data": {
+    "name": "العلاقات الصحية والحدود",
+    "title": "red flag ولا يوم وحش؟ وإزاي تحط حدودك بجملة واحدة",
+    "html": "<p>أي حد ممكن يبعت رسالة سخيفة في يوم وحش. الفرق بين يوم وحش وعلاقة <span class=\"en\">toxic</span> هو <b>التكرار</b> (<span class=\"en\">pattern</span>). اسأل 3 أسئلة:</p>\n<ol><li><b>بيتكرر؟</b> مرة = غلطة. كل أسبوع = <span class=\"en\">pattern</span>.</li>\n<li><b>بحس بإيه بعد ما أكلمه؟</b> أكبر ولا أصغر؟ مطمّن ولا <span class=\"en\">walking on eggshells</span>؟</li>\n<li><b>لما بقول «لأ» بيحصل إيه؟</b> الشخص الصحي بيحترم الـ <span class=\"en\">boundaries</span>، والـ <span class=\"en\">manipulative</span> بيزعل أو يعاقبك.</li></ol>\n<p>💡 الحد (<span class=\"en\">boundary</span>) مش عقاب للتاني. هو جملة هادية عنك إنت، زي اللي اتعلمناها في درس سارة وعلي: <span class=\"en\">I'm not comfortable with this. I need…</span> وزي جملة نور في الآخر: <span class=\"en\">I need some time to think.</span></p>\n<p>⚠️ ده مش للحب بس: نفس العلامات بتظهر في صحوبية، أو مع مدير في الشغل.</p>\n<p>في حياتك: فكّر في علاقة مهمة ليك، وجاوب على الـ 3 أسئلة بصراحة.</p>",
+    "terms": [
+     [
+      "pattern",
+      "حاجة بتتكرر"
+     ],
+     [
+      "boundary",
+      "حد شخصي"
+     ],
+     [
+      "toxic",
+      "مؤذي / سام"
+     ],
+     [
+      "healthy relationship",
+      "علاقة صحية"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "التحليل الناضج = تناقض",
+    "html": "<p><b class=\"en\">Although</b> + جملة: <span class=\"en\">Although he's sweet sometimes, I feel unsafe.</span></p>\n<p><b class=\"en\">Despite</b> + اسم أو -ing: <span class=\"en\">Despite the sweet moments, …</span></p>\n<p><b class=\"en\">However,</b> في أول جملة جديدة: <span class=\"en\">He apologised. However, he did it again.</span></p>",
+    "examples": [
+     "Although he's sweet sometimes, I feel like I'm walking on eggshells.",
+     "Despite the sweet moments, it's not healthy.",
+     "He said sorry. However, he did it again."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "gaslighting",
+      "ar": "إنه يخليك تشك في عقلك وذاكرتك",
+      "ex": "Saying 'that never happened' again and again is gaslighting."
+     },
+     {
+      "en": "boundaries",
+      "ar": "حدود شخصية",
+      "ex": "Healthy people respect your boundaries."
+     },
+     {
+      "en": "manipulative",
+      "ar": "بيتلاعب بيك",
+      "ex": "He's charming but manipulative."
+     },
+     {
+      "en": "supportive",
+      "ar": "بيدعمك",
+      "ex": "She's always supportive."
+     },
+     {
+      "en": "passive-aggressive",
+      "ar": "بيضايقك بشكل غير مباشر",
+      "ex": "'Fine. Whatever.' is so passive-aggressive."
+     },
+     {
+      "en": "take (someone) for granted",
+      "ar": "يتعامل مع وجودك كأنه مضمون",
+      "ex": "Don't take your friends for granted."
+     },
+     {
+      "en": "red flag / green flag",
+      "ar": "علامة خطر / علامة حلوة",
+      "ex": "Listening carefully is a green flag."
+     },
+     {
+      "en": "walk on eggshells",
+      "ar": "تمشي على قشر بيض (خايف تزعّله)",
+      "ex": "I feel like I'm walking on eggshells."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "gaslighting",
+      "إنه يخليك تشك في عقلك وذاكرتك"
+     ],
+     [
+      "boundaries",
+      "حدود شخصية"
+     ],
+     [
+      "manipulative",
+      "بيتلاعب بيك"
+     ],
+     [
+      "supportive",
+      "بيدعمك"
+     ],
+     [
+      "passive-aggressive",
+      "بيضايقك بشكل غير مباشر"
+     ],
+     [
+      "take (someone) for granted",
+      "يتعامل مع وجودك كأنه مضمون"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "She always encourages me. She's very ___.",
+      "answer": "supportive",
+      "why": "كلمة supportive معناها بيدعمك، و encourages me بتشرحها."
+     },
+     {
+      "text": "He says I imagine things that really happened. That's ___.",
+      "answer": "gaslighting",
+      "why": "كلمة gaslighting معناها يشككك في اللي حصل فعلًا، وده بالظبط اللي بيعمله."
+     },
+     {
+      "text": "Healthy people respect your ___.",
+      "answer": "boundaries",
+      "why": "كلمة boundaries معناها حدودك، والفعل المعتاد معاها respect."
+     },
+     {
+      "text": "'Fine. Whatever.' sounds so ___.",
+      "answer": "passive-aggressive",
+      "why": "كلمة passive-aggressive معناها بيبيّن زعله بشكل غير مباشر، زي Fine. Whatever."
+     },
+     {
+      "text": "He's charming, but he uses people. He's ___.",
+      "answer": "manipulative",
+      "why": "كلمة manipulative معناها بيستغل الناس ويحرّكهم، و uses people بتشرحها."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "\"I never said that. You imagine things.\" (but he did say it) — this is…",
+      "options": [
+       "supportive",
+       "gaslighting",
+       "a green flag",
+       "a boundary"
+      ],
+      "answer": 1,
+      "why": "هو قال الكلام فعلًا، وبيخليها تشك في ذاكرتها، وده تعريف الـ gaslighting. أما boundary فمعناها حد بتحطه لنفسك."
+     },
+     {
+      "q": "Which sentence is correct?",
+      "options": [
+       "Despite he is sweet, …",
+       "Although he is sweet, …",
+       "Although of him being sweet, …",
+       "Despite of sweet, …"
+      ],
+      "answer": 1,
+      "why": "بعدها جملة كاملة he is sweet، فبنستخدم Although. أما Despite فبعدها اسم أو ing، ومابتاخدش of."
+     },
+     {
+      "q": "\"Walking on eggshells\" means…",
+      "options": [
+       "you feel relaxed",
+       "you're afraid to upset someone",
+       "you're cooking",
+       "you're angry"
+      ],
+      "answer": 1,
+      "why": "قشر البيض بيتكسر من أي خطوة، فالتعبير معناه إنك خايف أي كلمة تزعّل اللي قدامك."
+     },
+     {
+      "q": "If you were Nour's friend, what would you advise?",
+      "options": [
+       "Talk to him directly",
+       "Take some time apart",
+       "End it",
+       "Give him one more chance"
+      ],
+      "answer": null,
+      "why": "مافيش إجابة واحدة صح في العلاقات. قول نصيحتك: <span class='en'>If I were you, I'd…</span>"
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "Healthy people respect your boundaries",
+      "ar": "الناس الأسوياء بيحترموا حدودك",
+      "why": "كلمة people جمع، فالفعل respect من غير s، وبعده your boundaries."
+     },
+     {
+      "en": "Although he is sweet I don't feel safe",
+      "ar": "رغم إنه لطيف، مش حاسة بالأمان",
+      "why": "كلمة Although + جملة، وبعدها الجملة الأساسية من غير but."
+     },
+     {
+      "en": "Don't take your friends for granted",
+      "ar": "ماتعتبرش وجود صحابك حاجة مضمونة",
+      "why": "تعبير take for granted معناه تعتبره مضمون، والشخص بييجي في النص بعد take."
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "رغم إنه لطيف ساعات، دايمًا حاسة إني ماشية على قشر بيض.",
+      "en": "Although he's sweet sometimes, I always feel like I'm walking on eggshells.",
+      "why": "كلمة Although كفاية من غير but. و walking on eggshells تعبير معناه خايف تغلط في أي كلمة."
+     },
+     {
+      "ar": "الصاحب الحقيقي بيدعمك وبيحترم حدودك.",
+      "en": "A real friend is supportive and respects your boundaries.",
+      "why": "كلمة friend مفرد، فالفعل respects خد s، و is قبل الصفة supportive."
+     },
+     {
+      "ar": "مرة واحدة تبقى غلطة، بس لو اتكررت تبقى red flag.",
+      "en": "Once is a mistake, but if it keeps happening, it's a red flag.",
+      "why": "كلمة keep بعدها ing: keeps happening، يعني بيتكرر. ونص الشرط مضارع."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "Healthy people respect your boundaries."
+     },
+     {
+      "en": "Although he's sweet sometimes, I feel like I'm walking on eggshells."
+     },
+     {
+      "en": "That's not love. That's control."
+     }
+    ]
+   }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Write the boundary message you'd send in a situation that bothers you (a friend who's always late, someone at work who takes credit, a relative who compares you…). Explain the problem calmly and say what you need. Use although or however.",
+    "example": "4–6 جمل. ابدأ بإحساسك: I feel… when… Although I…, I need… من غير اتهام ولا شتيمة.",
+    "words": [
+     "gaslighting",
+     "boundaries",
+     "manipulative",
+     "supportive",
+     "passive-aggressive",
+     "take (someone) for granted",
+     "red flag / green flag",
+     "walk on eggshells"
+    ]
+   }
+  }
+ ],
+ "intro": "عرفنا نقرا الناس ونصلّح الخناقات؛ النهارده أهم تحليل: العلاقة دي صحية ولا لأ؟ <b>نور</b> وصلها 3 رسايل من <b>كريم</b>، الشخص اللي بتحبه، ومش عارفة هي اللي بتتخيل ولا فيه حاجة غلط فعلًا. هنا الكلام اللي بيتقال في أي فيديو أو بودكاست عن العلاقات، وإزاي تحلّل موقف بجملة فيها «رغم إن».",
+ "drill": "g-link",
+ "gloss": [
+  [
+   "overthink",
+   "يفكّر زيادة عن اللزوم"
+  ],
+  [
+   "frown",
+   "يكشّر / يقطّب حواجبه"
+  ]
+ ]
+}

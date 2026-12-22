@@ -1,0 +1,359 @@
+{
+ "id": "hp-04",
+ "track": "hp",
+ "lvl": "B1",
+ "title": "دوبي: المبني للمجهول (اتعمل / اتعامل)",
+ "minutes": 8,
+ "words": [
+  [
+   "be treated",
+   "يتعامل (بطريقة معينة)",
+   "He was treated like a slave."
+  ],
+  [
+   "be freed",
+   "يتحرر / يطلع حر",
+   "The prisoners were freed."
+  ],
+  [
+   "be punished",
+   "يتعاقب",
+   "He was punished for lying."
+  ],
+  [
+   "owner",
+   "صاحب الحاجة / المالك",
+   "The owner of the shop is nice."
+  ],
+  [
+   "sock",
+   "شراب",
+   "He lost one sock."
+  ],
+  [
+   "grateful",
+   "ممتن / شاكر",
+   "I'm really grateful for your help."
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Dobby: Free at Last",
+    "text": "Dobby was a [house-elf]. For years, he [was treated|be treated] [terribly] by his [owners|owner], the Malfoy family. He [was punished|be punished] for every small mistake, and he was never allowed to wear real clothes.\n\nA house-elf can only be set free if he is given clothes by his master. One day, Harry tricked Lucius Malfoy into giving Dobby a [sock]. Dobby [was freed|be freed]!\n\nDobby was so [grateful] that he decided to help Harry, no matter what. Years later, Harry and his friends were captured and locked in a dark room. Dobby appeared and saved them all. Sadly, he was killed during the escape.\n\nHe was buried by Harry himself, without magic. The elf who was once treated like a slave died as a hero, and as a free elf. He was never given much in his life, but he chose to give everything.",
+    "glossary": [
+     [
+      "house-elf",
+      "قزم خدّام في عالم هاري بوتر"
+     ],
+     [
+      "be treated",
+      "يتعامل (بطريقة معينة)"
+     ],
+     [
+      "terribly",
+      "بشكل فظيع"
+     ],
+     [
+      "owner",
+      "صاحب الحاجة / المالك"
+     ],
+     [
+      "be punished",
+      "يتعاقب"
+     ],
+     [
+      "sock",
+      "شراب"
+     ],
+     [
+      "be freed",
+      "يتحرر / يطلع حر"
+     ],
+     [
+      "grateful",
+      "ممتن / شاكر"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "skill",
+   "data": {
+    "name": "الظروف والاختيار",
+    "title": "اللي اتعمل فيك واللي إنت عملته: درس Dobby",
+    "html": "<p>أداة جديدة لتحليل أي شخصية: افصل بين <b>اللي اتعمل فيها</b> و<b>اللي هي اختارته</b>. والجميل إن الإنجليزي نفسه بيفرّق بينهم:</p>\n<ul><li><b>المبني للمجهول</b> = الظروف: <span class=\"en\">Dobby was treated badly. He was punished.</span> هنا Dobby مش في إيده حاجة.</li>\n<li><b>المبني للمعلوم</b> = الاختيار: <span class=\"en\">Dobby decided to help Harry. He saved them.</span> هنا هو صاحب القرار.</li></ul>\n<p>💡 قوس Dobby كله إنه اتنقل من جمل passive لجمل active. ده اسمه <span class=\"en\">agency</span>: إنك تبقى صاحب قرارك. ونقطة التحوّل كانت شراب واحد!</p>\n<p>وفيه درس تاني: Dobby حس بامتنان (<span class=\"en\">gratitude</span>) كبير لحد عامله باحترام، فرد الجميل بحياته. الاحترام البسيط بيفرق مع الناس أكتر ما تتخيل.</p>\n<p>في حياتك: احكي يومك بجملتين: واحدة عن حاجة «اتعملت فيك»، وواحدة عن حاجة «إنت اخترتها». ركّز على التانية.</p>",
+    "terms": [
+     [
+      "agency",
+      "إنك صاحب قرارك وبتأثر في حياتك"
+     ],
+     [
+      "circumstances",
+      "الظروف"
+     ],
+     [
+      "gratitude",
+      "الامتنان"
+     ],
+     [
+      "turning point",
+      "نقطة التحوّل"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "اتعمل / اتبنى / اتعامل",
+    "html": "<p>في العربي بنقول «الكوبري <b>اتبنى</b> سنة 90». في الإنجليزي:</p>\n<p class=\"en\"><b>was / were + V3</b> (للماضي) — <b>is / are + V3</b> (للحاضر)</p>\n<p class=\"en\">This bridge <b>was built</b> in 1990. ✅<br>This bridge <s>has build</s> in 1990. ❌</p>\n<p>ولو عايز تقول مين عملها، استخدم <b>by</b>: <span class=\"en\">The book was written <b>by</b> J.K. Rowling.</span></p>",
+    "examples": [
+     "Dobby was treated badly.",
+     "He was given a sock.",
+     "English is spoken all over the world.",
+     "The match was cancelled because of the rain."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "be treated",
+      "ar": "يتعامل (بطريقة معينة)",
+      "ex": "He was treated like a slave."
+     },
+     {
+      "en": "be freed",
+      "ar": "يتحرر / يطلع حر",
+      "ex": "The prisoners were freed."
+     },
+     {
+      "en": "be punished",
+      "ar": "يتعاقب",
+      "ex": "He was punished for lying."
+     },
+     {
+      "en": "owner",
+      "ar": "صاحب الحاجة / المالك",
+      "ex": "The owner of the shop is nice."
+     },
+     {
+      "en": "sock",
+      "ar": "شراب",
+      "ex": "He lost one sock."
+     },
+     {
+      "en": "grateful",
+      "ar": "ممتن / شاكر",
+      "ex": "I'm really grateful for your help."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "be treated",
+      "يتعامل (بطريقة معينة)"
+     ],
+     [
+      "be freed",
+      "يتحرر / يطلع حر"
+     ],
+     [
+      "be punished",
+      "يتعاقب"
+     ],
+     [
+      "owner",
+      "صاحب الحاجة / المالك"
+     ],
+     [
+      "sock",
+      "شراب"
+     ],
+     [
+      "grateful",
+      "ممتن / شاكر"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "The Harry Potter books ___ by J.K. Rowling.",
+      "answer": "were written",
+      "why": "الكتب اتكتبت، مش هي اللي كتبت. الكلمة جمع، فبنقول were + written."
+     },
+     {
+      "text": "Dobby ___ a sock by Lucius Malfoy.",
+      "answer": "was given",
+      "why": "كلمة Dobby هو اللي خد الشراب، يعني اتدّاله، فبنقول was + given."
+     },
+     {
+      "text": "The match ___ because of the snow.",
+      "answer": "was cancelled",
+      "why": "الماتش اتلغى بسبب التلج، والماتش مفرد، فبنقول was cancelled."
+     },
+     {
+      "text": "English ___ in more than 50 countries.",
+      "answer": "is spoken",
+      "why": "حقيقة عامة دلوقتي، والإنجليزي بيُتكلم، فبنقول is + التصريف التالت spoken."
+     },
+     {
+      "text": "My phone ___ last night. Someone took it from my car!",
+      "answer": "was stolen",
+      "why": "الموبايل اتسرق، و last night ماضي، فبنقول was + stolen."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "\"الموبايل ده اتعمل في الصين\" =",
+      "options": [
+       "This phone made in China.",
+       "This phone was made in China.",
+       "This phone has made in China.",
+       "This phone is make in China."
+      ],
+      "answer": 1,
+      "why": "الموبايل اتعمل، فبنقول was + التصريف التالت made. من غير was الجملة ناقصة، و make مش تصريف تالت."
+     },
+     {
+      "q": "Which is passive?",
+      "options": [
+       "Harry saved Dobby.",
+       "Dobby saved Harry.",
+       "Dobby was saved by Harry.",
+       "Harry was saving Dobby."
+      ],
+      "answer": 2,
+      "why": "دوبي هو اللي اتنقذ، و by Harry بتقول مين اللي أنقذه. في باقي الجمل الفاعل هو اللي بيعمل الفعل بنفسه."
+     },
+     {
+      "q": "The new iPhone ___ next month.",
+      "options": [
+       "will release",
+       "will be released",
+       "is releasing",
+       "released"
+      ],
+      "answer": 1,
+      "why": "الموبايل هيتنزّل، مش هو اللي هينزّل. والمستقبل في المجهول بيبقى will be + التصريف التالت released."
+     },
+     {
+      "q": "Millions of videos ___ on YouTube every day.",
+      "options": [
+       "watch",
+       "are watched",
+       "is watched",
+       "watched"
+      ],
+      "answer": 1,
+      "why": "الفيديوهات بتتشاف، فبنستخدم المجهول. و videos جمع، فبنقول are مش is."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "The book was written by Rowling",
+      "ar": "الكتاب اتكتب بإيد Rowling",
+      "why": "الترتيب: الحاجة The book، وبعدها was written، وبعدها by + اللي عمل."
+     },
+     {
+      "en": "He was given a sock",
+      "ar": "اتداله شراب",
+      "why": "الشخص اللي خد الحاجة بيبدأ الجملة: He was given، وبعده a sock."
+     },
+     {
+      "en": "My bike was stolen yesterday",
+      "ar": "العجلة بتاعتي اتسرقت امبارح",
+      "why": "الحاجة الأول My bike، وبعدها was stolen، والوقت yesterday في الآخر."
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "دوبي اتعامل وحش سنين، بس في الآخر اتحرر.",
+      "en": "Dobby was treated badly for years, but in the end he was freed.",
+      "why": "دوبي هو اللي اتعامل واتحرر، فالاتنين مجهول: was treated و was freed."
+     },
+     {
+      "ar": "كان ممتن جدًا لدرجة إنه قرر يساعد هاري.",
+      "en": "He was so grateful that he decided to help Harry.",
+      "why": "تركيب so + صفة + that معناه «لدرجة إن». و decide بعدها to + فعل."
+     },
+     {
+      "ar": "إحنا مش بنختار ظروفنا، بس بنختار هنعمل إيه بعدها.",
+      "en": "We don't choose our circumstances, but we choose what we do next.",
+      "why": "حقيقة عامة، فالمضارع بسيط. وبعد what الترتيب عادي we do لأنه مش سؤال."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "Dobby was treated badly."
+     },
+     {
+      "en": "The match was cancelled."
+     },
+     {
+      "en": "English is spoken everywhere."
+     }
+    ]
+   }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Tell a short story about a time something was done to you (you were helped, treated unfairly, given a chance…) and what YOU decided to do next. Use 2 passive and 2 active sentences (4–6 sentences).",
+    "example": "جملتين passive للي اتعمل فيك (I was given… / I was treated…) وجملتين active للي إنت اخترته (So I decided…).",
+    "words": [
+     "be treated",
+     "be freed",
+     "be punished",
+     "owner",
+     "sock",
+     "grateful"
+    ]
+   }
+  }
+ ],
+ "intro": "شفنا الدافع الخفي عند Snape. النهارده شخصية صغيرة في الحجم وكبيرة في الشجاعة: <b>Dobby</b>، من الـ house-elves: مخلوقات سحرية بتخدم العيلات الغنية من غير أجر ولا حرية. عيلة <b>Malfoy</b> كانت بتعامله أوحش معاملة. حكايته مثالية للمبني للمجهول (passive): لما المهم هو اللي حصل للشخص، مش مين اللي عمله. «اتعامل، اتعاقب، اتحرر».",
+ "drill": "g-pass",
+ "gloss": [
+  [
+   "house-elf",
+   "قزم خدّام في عالم هاري بوتر"
+  ],
+  [
+   "terribly",
+   "بشكل فظيع"
+  ]
+ ]
+}

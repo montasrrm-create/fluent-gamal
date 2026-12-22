@@ -8,6 +8,7 @@ import type { ExerciseViewProps } from "../_core/view";
 import type { TranslateItem } from "./kind";
 import { checkTranslate, enoughWords, type TranslateCheck } from "./check";
 import { Compare } from "./Compare";
+import { Mixed } from "@ui/Mixed/Mixed";
 import css from "./View.module.css";
 
 export default function TranslateView({ item, onResult }: ExerciseViewProps<TranslateItem>) {
@@ -30,7 +31,7 @@ export default function TranslateView({ item, onResult }: ExerciseViewProps<Tran
 
   return (
     <Card>
-      <p data-src={__FILE__} class={css.arabic}>{item.ar}</p>
+      <p data-src={__FILE__} class={css.arabic}><Mixed text={item.ar} /></p>
       <div class={css.inputRow}>
         <textarea
           class={css.answer}

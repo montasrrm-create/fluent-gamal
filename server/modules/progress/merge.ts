@@ -1,6 +1,6 @@
 // Merge of two copies of one learner's progress (guest + account, or two devices): never loses anything.
 // Union of finished lessons, max XP, newest review answer, mistakes / profile / resume point by last edit.
-// The browser has the same rules (js/common.js mergeState, src/services/progress/merge.ts); a test compares them.
+// The browser has the same rules (src/services/progress/merge.ts); a test compares them.
 type Dict<T> = Record<string, T>;
 interface Srs { box: number; due: string | number; at?: number }
 interface Gram { b?: Dict<number>; rounds?: number; best?: number }

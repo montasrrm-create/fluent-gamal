@@ -50,5 +50,5 @@ export default defineKind<MatchData, MatchItem>({
     id: `w:${en}`,
     mistake: { t: "mcq", ar: "معناها إيه؟", q: en, say: en, a: ar, opts: fourOptions(ar, item.pairs.map(p => p[1])), why: `<b>${en}</b> = ${ar}` },
   })),
-  reveal: item => item.pairs.map(([en, ar]) => `${en} = ${ar}`).join("  ·  "),
+  reveal: item => item.pairs.map(([en, ar]) => `${en} = ${ar}`).join("\n"),
 });

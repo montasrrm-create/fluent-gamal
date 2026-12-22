@@ -29,7 +29,7 @@ export interface StepKind<D = unknown, I = unknown> {
   itemKey?(item: I, index: number): string;
   /** «لمحة»: a nudge that does not give the answer away (e.g. first letters). Omit = no hint button. */
   hint?(item: I): string;
-  /** «وريني الإجابة»: the full answer, shown when the learner gives up. Omit = no reveal button. */
+  /** «وريني الإجابة»: the full answer, shown when the learner gives up (one line per "\n"). Omit = no reveal button. */
   reveal?(item: I): string;
   /** «ليه؟»: why this is the answer (rich Arabic). Shown by the player after EVERY answer, right or wrong. */
   why?(item: I): string | undefined;

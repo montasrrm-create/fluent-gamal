@@ -1,18 +1,18 @@
-// Pure progress updates, the same as the old app's addXP / lesson "done" / mistake() / mistakeAnswer() in js/.
+// Pure progress updates, over the saved progress.
 // Each takes the state and returns a NEW one (never edits its input). Time comes in from the caller
 // (`today` as "YYYY-MM-DD" in the learner's local time, `at` in ms): nothing here reads the clock.
 import type { MistEntry, State } from "./state";
 
-/** bonus for finishing a lesson the first time (js/lesson.js) */
+/** bonus for finishing a lesson the first time */
 export const FIRST_DONE_BONUS = 25;
-/** right answers in review before a mistake is cleared (js/common.js MIST_OK) */
+/** right answers in review before a mistake is cleared */
 export const MIST_OK = 2;
 /** cleared mistakes are only kept so a merge with an older copy does not bring them back */
 export const GONE_KEEP_MS = 60 * 864e5;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** "YYYY-MM-DD" of a moment in the learner's local time zone (js/common.js localDate) */
+/** "YYYY-MM-DD" of a moment in the learner's local time zone */
 export function localDate(ms: number): string {
   const d = new Date(ms);
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;

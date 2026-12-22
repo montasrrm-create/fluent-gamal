@@ -1,0 +1,388 @@
+{
+ "id": "st-01",
+ "track": "st",
+ "lvl": "A2",
+ "title": "الـ Pitch: اعرض فكرتك في دقيقة",
+ "minutes": 8,
+ "words": [
+  [
+   "pitch",
+   "عرض الفكرة (للمستثمرين)",
+   "She gave an amazing pitch."
+  ],
+  [
+   "investor",
+   "مستثمر",
+   "We need an investor."
+  ],
+  [
+   "stake / equity",
+   "حصة / نسبة في الشركة",
+   "I'm offering a 10% stake."
+  ],
+  [
+   "valuation",
+   "تقييم الشركة (بكام)",
+   "That's a crazy valuation!"
+  ],
+  [
+   "revenue",
+   "الإيرادات (كل الفلوس اللي دخلت)",
+   "Our revenue last year was $500,000."
+  ],
+  [
+   "profit",
+   "الربح (بعد المصاريف)",
+   "We made a profit of $80,000."
+  ],
+  [
+   "sales",
+   "المبيعات",
+   "Our sales doubled this year."
+  ],
+  [
+   "deal",
+   "اتفاق / صفقة",
+   "Do we have a deal?"
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "The Pitch: 'SnackBox'",
+    "text": "\"Hi Sharks! My name is Omar, and I'm the founder of SnackBox. Today I'm asking for $100,000 for a 10% [stake|stake / equity] in my company.\"\n\n\"SnackBox is a monthly box of healthy [snacks|snack] from different countries. Last year, our [revenue] was $400,000, and we made a [profit] of $60,000. Our [sales] have grown every month for two years.\"\n\nNadia, the Shark who loves numbers, [leaned forward|lean forward]. \"Wait. $100,000 for 10%? That means you think your company is worth one million dollars. That's a big [valuation] for a snack box.\"\n\nOmar smiled. \"I know. But we already have 5,000 customers, and 40% of them [come back] every month.\"\n\nThen Victor, the Shark who makes the most deals, said, \"I like you, and I like the numbers. I'll give you $100,000 — but for 20%.\" Omar thought for a moment and said, \"[Deal]!\"",
+    "glossary": [
+     [
+      "stake / equity",
+      "حصة / نسبة في الشركة"
+     ],
+     [
+      "snack",
+      "سناكس / أكل خفيف"
+     ],
+     [
+      "revenue",
+      "الإيرادات (كل الفلوس اللي دخلت)"
+     ],
+     [
+      "profit",
+      "الربح (بعد المصاريف)"
+     ],
+     [
+      "sales",
+      "المبيعات"
+     ],
+     [
+      "lean forward",
+      "يميل لقدّام"
+     ],
+     [
+      "valuation",
+      "تقييم الشركة (بكام)"
+     ],
+     [
+      "come back",
+      "يرجع تاني"
+     ],
+     [
+      "deal",
+      "اتفاق / صفقة"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "skill",
+   "data": {
+    "name": "حسبة الاستثمار",
+    "title": "الشركة دي تسوى كام؟ احسبها في 3 خطوات زي الـ Sharks",
+    "html": "<p>أول حاجة أي Shark بيحسبها في دماغه هي الـ <b class=\"en\">valuation</b>: صاحب المشروع شايف شركته تسوى كام؟</p>\n<p><b>1. احسب التقييم:</b> المبلغ ÷ النسبة. عمر طلب <span class=\"en\">$100,000</span> مقابل <span class=\"en\">10%</span>، يعني 100,000 ÷ 0.10 = <b>مليون دولار</b>.</p>\n<p><b>2. قارنه بالإيرادات:</b> مليون ÷ 400 ألف = <b>2.5 مرة</b> قد الإيرادات، وحوالي 17 مرة قد الربح (60 ألف). عشان كده نادية قالت «big valuation».</p>\n<p><b>3. شوف الصفقة النهائية:</b> فيكتور دفع نفس الـ 100 ألف بس خد <span class=\"en\">20%</span>، يعني التقييم نزل لـ <b>500 ألف</b>. عمر اتنازل عن نص تقييمه مقابل الفلوس وخبرة شريك قوي.</p>\n<p>💡 الـ <span class=\"en\">revenue</span> مش فلوسك. اللي يفرق هو الـ <span class=\"en\">profit margin</span>: 60 ÷ 400 = <b>15%</b>، يعني من كل 100 دولار بتدخل، 15 بس بيفضلوا.</p>\n<p>جرّبها على أي مشروع حواليك: لو صاحبك عايز 50 ألف جنيه مقابل ربع محله، يبقى شايف المحل بـ 200 ألف. منطقي ولا مبالغ؟</p>",
+    "terms": [
+     [
+      "valuation",
+      "تقييم الشركة"
+     ],
+     [
+      "equity",
+      "نسبة الملكية في الشركة"
+     ],
+     [
+      "profit margin",
+      "هامش الربح (الربح ÷ الإيرادات)"
+     ],
+     [
+      "revenue multiple",
+      "التقييم كام مرة قد الإيرادات"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "إزاي تقول الأرقام الكبيرة",
+    "html": "<p><span class=\"en\">$100,000</span> = <b class=\"en\">a hundred thousand dollars</b></p>\n<p><span class=\"en\">$1,500,000</span> = <b class=\"en\">one point five million dollars</b> / <b class=\"en\">a million and a half</b></p>\n<p><span class=\"en\">10%</span> = <b class=\"en\">ten percent</b> — ماتقولش «percentage» هنا.</p>\n<p>الجملة الأشهر في البرنامج: <b class=\"en\">I'm asking for [money] for [X]% of my company.</b></p>",
+    "examples": [
+     "I'm asking for twenty thousand dollars for ten percent.",
+     "Our revenue is two point three million dollars.",
+     "We made a profit of thirty thousand dollars."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "pitch",
+      "ar": "عرض الفكرة (للمستثمرين)",
+      "ex": "She gave an amazing pitch."
+     },
+     {
+      "en": "investor",
+      "ar": "مستثمر",
+      "ex": "We need an investor."
+     },
+     {
+      "en": "stake / equity",
+      "ar": "حصة / نسبة في الشركة",
+      "ex": "I'm offering a 10% stake."
+     },
+     {
+      "en": "valuation",
+      "ar": "تقييم الشركة (بكام)",
+      "ex": "That's a crazy valuation!"
+     },
+     {
+      "en": "revenue",
+      "ar": "الإيرادات (كل الفلوس اللي دخلت)",
+      "ex": "Our revenue last year was $500,000."
+     },
+     {
+      "en": "profit",
+      "ar": "الربح (بعد المصاريف)",
+      "ex": "We made a profit of $80,000."
+     },
+     {
+      "en": "sales",
+      "ar": "المبيعات",
+      "ex": "Our sales doubled this year."
+     },
+     {
+      "en": "deal",
+      "ar": "اتفاق / صفقة",
+      "ex": "Do we have a deal?"
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "pitch",
+      "عرض الفكرة (للمستثمرين)"
+     ],
+     [
+      "investor",
+      "مستثمر"
+     ],
+     [
+      "stake / equity",
+      "حصة / نسبة في الشركة"
+     ],
+     [
+      "valuation",
+      "تقييم الشركة (بكام)"
+     ],
+     [
+      "revenue",
+      "الإيرادات (كل الفلوس اللي دخلت)"
+     ],
+     [
+      "profit",
+      "الربح (بعد المصاريف)"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "I'm ___ $200,000 for 15% of my company.",
+      "answer": "asking for",
+      "why": "كلمة ask for معناها يطلب، وبعدها المبلغ. for التانية معناها مقابل."
+     },
+     {
+      "text": "Our ___ was $1 million, but after costs our profit was only $50,000.",
+      "answer": "revenue",
+      "why": "كلمة revenue معناها الإيراد كله قبل المصاريف، والربح profit بييجي بعدها."
+     },
+     {
+      "text": "The Shark offered money, and the founder said: \"You have a ___!\"",
+      "answer": "deal",
+      "why": "كلمة deal معناها صفقة، و You have a deal معناها أنا موافق."
+     },
+     {
+      "text": "She's an ___. She puts money into small companies.",
+      "answer": "investor",
+      "why": "كلمة investor معناها مستثمر، و puts money into بتشرحها. و an لأن أولها صوت متحرك."
+     },
+     {
+      "text": "After paying everything, we made a ___ of $20,000.",
+      "answer": "profit",
+      "why": "كلمة profit معناها اللي بيفضل بعد المصاريف، و After paying everything بتشرحها."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "What's the difference between revenue and profit?",
+      "options": [
+       "They're the same",
+       "Revenue is all the money in; profit is what's left after costs",
+       "Profit is bigger than revenue",
+       "Revenue is only online sales"
+      ],
+      "answer": 1,
+      "why": "<b>revenue</b> = كل الفلوس اللي دخلت. <b>profit</b> = اللي فضل بعد ما دفعت كل المصاريف."
+     },
+     {
+      "q": "How do you say $220,000?",
+      "options": [
+       "two hundreds twenty thousands dollars",
+       "two hundred and twenty thousand dollars",
+       "two hundred twenty thousands dollar",
+       "twenty-two thousand dollars"
+      ],
+      "answer": 1,
+      "why": "hundred و thousand و million مابياخدوش s لما يكون قبلهم رقم."
+     },
+     {
+      "q": "\"I'm asking for $50,000 for 10%\". What's the valuation?",
+      "options": [
+       "$50,000",
+       "$500,000",
+       "$5,000,000",
+       "$5,000"
+      ],
+      "answer": 1,
+      "why": "لو 10% بـ 50 ألف، يبقى الـ 100% بـ <b>$500,000</b>. ده الـ valuation."
+     },
+     {
+      "q": "Our sales ___ every month since 2022.",
+      "options": [
+       "grow",
+       "grew",
+       "have grown",
+       "are growing"
+      ],
+      "answer": 2,
+      "why": "<b>since</b> + فعل بدأ في الماضي ولسه مستمر ← <b>have grown</b> (present perfect)."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "I'm asking for twenty thousand dollars",
+      "ar": "أنا طالب عشرين ألف دولار",
+      "why": "كلمة asking for وبعدها المبلغ. و thousand بعد رقم من غير s."
+     },
+     {
+      "en": "Our sales have grown every month",
+      "ar": "مبيعاتنا زادت كل شهر",
+      "why": "نتيجة لحد دلوقتي، فقلنا have grown. و every month في الآخر."
+     },
+     {
+      "en": "Do we have a deal",
+      "ar": "اتفقنا؟",
+      "why": "سؤال، فالمساعد Do قبل we، وبعدها الفعل have."
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "أنا طالب مية ألف دولار مقابل عشرة في المية من شركتي.",
+      "en": "I'm asking for one hundred thousand dollars for ten percent of my company.",
+      "why": "كلمة for الأولى جزء من ask for، والتانية معناها مقابل. و hundred thousand من غير s."
+     },
+     {
+      "ar": "إيراداتنا كانت أربعمية ألف، بس ربحنا كان ستين ألف بس.",
+      "en": "Our revenue was $400,000, but our profit was only $60,000.",
+      "why": "كلمة revenue كل الفلوس اللي دخلت، و profit اللي فضل. و only قبل الرقم."
+     },
+     {
+      "ar": "لو عشرة في المية بمية ألف، يبقى الشركة تسوى مليون.",
+      "en": "If ten percent costs a hundred thousand, the company is worth a million.",
+      "why": "كلمة costs خدت s لأن ten percent بتتعامل كمبلغ واحد. و is worth معناها تسوى."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "I'm asking for one hundred thousand dollars for ten percent of my company."
+     },
+     {
+      "en": "Our revenue last year was half a million dollars."
+     },
+     {
+      "en": "Do we have a deal?"
+     }
+    ]
+   }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Pitch your own product to the Sharks in 4–6 sentences. Say your name and product, your revenue and profit (any numbers you like), how much you're asking for and for what percent, and the valuation that means.",
+    "example": "اخترع منتج واعرضه: الإيرادات والربح، وطالب كام مقابل كام في المية. والتقييم = المبلغ ÷ النسبة، مثلًا 50 ألف مقابل 10% = 500 ألف.",
+    "words": [
+     "pitch",
+     "investor",
+     "stake / equity",
+     "valuation",
+     "revenue",
+     "profit",
+     "sales",
+     "deal"
+    ]
+   }
+  }
+ ],
+ "intro": "<b>Shark Tank</b> برنامج أمريكي مشهور: صاحب مشروع صغير بيقف قدام 5 مستثمرين أغنيا، البرنامج بيسميهم «الـ Sharks» (أسماك القرش). بيعرض فكرته في دقايق، ويطلب مبلغ مقابل نسبة من شركته. لو الفكرة عجبتهم بيدّوله عرض، ولو ماعجبتهمش كل واحد بيقول «I'm out». العرض ده اسمه <b>pitch</b>. هنا هتتعلم كلام الـ pitch، وإزاي الأرقام الكبيرة بتتقال.",
+ "drill": "g-quant",
+ "gloss": [
+  [
+   "snack",
+   "سناكس / أكل خفيف"
+  ],
+  [
+   "lean forward",
+   "يميل لقدّام"
+  ],
+  [
+   "come back",
+   "يرجع تاني"
+  ]
+ ]
+}

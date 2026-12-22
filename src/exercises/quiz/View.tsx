@@ -2,25 +2,22 @@
 // marked, and the player shows «ليه؟» under it.
 // Opinion question (answer null) → any pick is fine.
 import { useState } from "preact/hooks";
-import { ARABIC } from "@schema/text";
 import { Card } from "@ui/Card/Card";
 import { Choice, type ChoiceState } from "@ui/Choice/Choice";
 import { Icon } from "@ui/Icon/Icon";
+import { TextBlock } from "@ui/Mixed/Mixed";
+import { directionOf } from "@ui/text/direction";
 import type { ExerciseViewProps } from "../_core/view";
 import { SpeakButton } from "../_core/SpeakButton";
 import type { QuizItem } from "./kind";
 import { checkQuiz } from "./check";
 import css from "./View.module.css";
 
-const langOf = (s: string): "ar" | "en" => (ARABIC.test(s) ? "ar" : "en");
-const dirOf = (s: string): "rtl" | "ltr" => (ARABIC.test(s) ? "rtl" : "ltr");
-
 function Question({ q }: { q: string }) {
-  const english = langOf(q) === "en";
   return (
     <div data-src={__FILE__} class={css.question}>
-      <p class={css.prompt} lang={langOf(q)} dir={dirOf(q)}>{q}</p>
-      {english && <SpeakButton text={q} label="اسمع السؤال" />}
+      <TextBlock class={css.prompt} text={q} />
+      {directionOf(q) === "ltr" && <SpeakButton text={q} label="اسمع السؤال" />}
     </div>
   );
 }
@@ -48,7 +45,7 @@ export default function QuizView({ item, onResult }: ExerciseViewProps<QuizItem>
         <Question q={item.q} />
         <div class={css.choices}>
           {item.options.map((o, k) => (
-            <Choice key={o} state={stateOf(k)} lang={langOf(o)} onPick={() => pick(k)}>{o}</Choice>
+            <Choice key={o} state={stateOf(k)} text={o} onPick={() => pick(k)} />
           ))}
         </div>
       </div>

@@ -1,0 +1,41 @@
+.box {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--reward);
+  font-size: 1.3rem;
+}
+
+.grow {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+}
+
+.hint {
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.change {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--tap);
+  min-block-size: var(--tap);
+  color: var(--primary-text);
+}

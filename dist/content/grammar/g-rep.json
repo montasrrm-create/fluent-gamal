@@ -1,0 +1,136 @@
+{
+ "id": "g-rep",
+ "track": "st",
+ "lvl": "B1",
+ "title": "هو قال إن…: الكلام المنقول",
+ "titleEn": "Reported speech",
+ "hook": "بعد الحلقة بتحكي لصاحبك: «<b>الـ Shark قال إن التقييم عالي أوي</b>». لما تنقل كلام حد، الزمن بيرجع خطوة لورا.",
+ "rule": "<div class=\"formula\">\"I <i>am</i> out.\" → He said he <i>was</i> out.</div>\n<p>لما تنقل كلام حد بعد ما قاله، بيتغير 3 حاجات.</p>\n<p><b>1- الزمن بيرجع خطوة لورا:</b></p>\n<ul><li>is ← was</li><li>will ← would</li><li>can ← could</li><li>have done أو did ← had done</li></ul>\n<p><b>2- الضمير بيتغير حسب مين بيتكلم:</b></p>\n<ul><li>\"I will invest.\" ← He said he would invest.</li></ul>\n<p><b>3- الوقت بيتغير:</b></p>\n<ul><li>tomorrow ← the next day</li></ul>\n<p><b>said ولا told؟</b></p>\n<ul><li>told لازم بعدها شخص: He told me.</li><li>said من غير شخص: He said that.</li></ul>\n<p><b>نقل السؤال:</b></p>\n<ul><li>سؤال إجابته آه أو لأ بيتنقل بـ if: She asked if we had a patent.</li><li>سؤال بكلمة زي where بيفضل بيها، بس الترتيب بيرجع لترتيب الجملة: She asked where I lived.</li></ul>\n<p><b>نقل الأمر:</b></p>\n<ul><li>told + شخص + to: He told me to call him.</li></ul>",
+ "examples": [
+  "She said the valuation was too high.",
+  "He told me he would invest.",
+  "She asked if we had a patent."
+ ],
+ "items": [
+  {
+   "sentence": "\"The valuation is too high.\" → She said the valuation {was} too high.",
+   "wrong": [
+    "is being",
+    "will be",
+    "were"
+   ],
+   "ar": "قالت إن التقييم عالي أوي.",
+   "why": "وإحنا بننقل الكلام، is بترجع خطوة وتبقى was. كلمة valuation مفرد، فمابناخدش were."
+  },
+  {
+   "sentence": "\"I will invest.\" → He said he {would} invest.",
+   "wrong": [
+    "will",
+    "is going",
+    "wants"
+   ],
+   "ar": "قال إنه هيستثمر.",
+   "why": "في الكلام المنقول will بتبقى would، والفعل بعدها بيفضل على أصله."
+  },
+  {
+   "sentence": "He {told} me that he was out.",
+   "wrong": [
+    "said",
+    "said me",
+    "told to"
+   ],
+   "ar": "قالي إنه خارج.",
+   "why": "بعدها شخص (me)، فبنستخدم told. كلمة said مابياخدش بعدها شخص على طول."
+  },
+  {
+   "sentence": "She {said} that she loved the product.",
+   "wrong": [
+    "told",
+    "said me",
+    "told that"
+   ],
+   "ar": "قالت إنها حبت المنتج.",
+   "why": "مفيش شخص بعد الفعل، فبنستخدم said. كلمة told لازم بعدها حد: told me."
+  },
+  {
+   "sentence": "\"Do you have a patent?\" → She asked {if} we had a patent.",
+   "wrong": [
+    "that",
+    "do",
+    "what if"
+   ],
+   "ar": "سألت لو معانا براءة اختراع.",
+   "why": "السؤال إجابته آه أو لأ، فبننقله بـ if = «لو» أو «إذا كان»."
+  },
+  {
+   "sentence": "\"We can grow fast.\" → They said they {could} grow fast.",
+   "wrong": [
+    "can",
+    "will can",
+    "could to"
+   ],
+   "ar": "قالوا إنهم يقدروا يكبروا بسرعة.",
+   "why": "في الكلام المنقول can بتبقى could، وبعدها الفعل على أصله من غير to."
+  },
+  {
+   "sentence": "\"We have sold 5,000 units.\" → He said they {had sold} 5,000 units.",
+   "wrong": [
+    "have sold",
+    "sell",
+    "has sold"
+   ],
+   "ar": "قال إنهم باعوا 5,000 قطعة.",
+   "why": "كلمة have sold بترجع خطوة وتبقى had sold."
+  },
+  {
+   "sentence": "\"Where do you live?\" → She asked me where {I lived}.",
+   "wrong": [
+    "did I live",
+    "do I live",
+    "I live did"
+   ],
+   "ar": "سألتني ساكن فين.",
+   "why": "في السؤال المنقول الترتيب زي الجملة العادية: الفاعل وبعده الفعل، فمفيش did. و live بقت lived."
+  },
+  {
+   "sentence": "\"I'm not interested.\" → She told him she {wasn't} interested.",
+   "wrong": [
+    "isn't",
+    "doesn't",
+    "not was"
+   ],
+   "ar": "قالتله إنها مش مهتمة.",
+   "why": "كلمة am not بترجع خطوة وتبقى wasn't مع she."
+  },
+  {
+   "sentence": "He asked me what {I wanted}.",
+   "wrong": [
+    "did I want",
+    "I want did",
+    "do I want"
+   ],
+   "ar": "سألني عايز إيه.",
+   "why": "كلمة what ربطت الجملتين، وبعدها ترتيب عادي: I wanted. مانستخدمش did لأن ده مش سؤال مباشر."
+  },
+  {
+   "sentence": "\"I made a mistake.\" → She admitted she {had made} a mistake.",
+   "wrong": [
+    "has made",
+    "makes",
+    "made had"
+   ],
+   "ar": "اعترفت إنها غلطت.",
+   "why": "كلمة made ماضي، ولما نرجعها خطوة بتبقى had made."
+  },
+  {
+   "sentence": "\"Call me tomorrow.\" → He told me {to call} him the next day.",
+   "wrong": [
+    "call",
+    "calling",
+    "that call"
+   ],
+   "ar": "قالي أكلمه تاني يوم.",
+   "why": "نقل الأمر بيبقى told + شخص + to + فعل: told me to call."
+  }
+ ]
+}

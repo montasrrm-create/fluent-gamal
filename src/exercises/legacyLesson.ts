@@ -1,5 +1,5 @@
-// An OLD lesson object (data/*.js, lessons uploaded before the rebuild) → a lesson in the new format.
-// Each part goes through its type's own converter (legacy.gen.ts); the order is the old lesson's order (js/lesson.js).
+// A lesson in the authoring format (content/, uploads over MCP) → a lesson in the new format.
+// Each part goes through its type's own converter (legacy.gen.ts); the order is the lesson's fixed order.
 // Parts with no converter yet are listed in `skipped`, never silently lost: the conversion tool reports them.
 import type { Lesson } from "@schema/lesson";
 import { FROM_LEGACY } from "./legacy.gen";

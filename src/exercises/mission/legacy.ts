@@ -1,4 +1,4 @@
-// Old lesson (data/*.js) → this step's data. Old fields: `mission: [task (English), example/hint (Arabic or English)]`
+// Old-format lesson → this step's data. Old fields: `mission: [task (English), example/hint (Arabic or English)]`
 // and `words: [english, arabic, example][]` (only the English is kept, as the words to try using).
 // Pure; undefined when there is nothing to convert.
 import type { MissionData } from "./kind";

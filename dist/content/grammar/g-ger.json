@@ -1,0 +1,156 @@
+{
+ "id": "g-ger",
+ "track": "cm",
+ "lvl": "B1",
+ "title": "enjoy doing ولا want to do؟",
+ "titleEn": "Gerund vs infinitive",
+ "hook": "«بحب <b>أتكلم</b>»، «عايز <b>أتعلم</b>»، «بطّلت <b>أدخّن</b>». في الإنجليزي كل فعل ليه ذوقه: ناس بتحب -ing، وناس بتحب to.",
+ "rule": "<div class=\"formula\">enjoy, finish, avoid, mind, keep, suggest → <i>ing</i><br>want, need, decide, hope, plan, promise, refuse → <i>to + verb</i><br>حرف جر → <i>ing</i></div>\n<p>لما فعلين ييجوا ورا بعض، <b>الفعل الأول</b> هو اللي بيقرر شكل التاني.</p>\n<p><b>بعده ing:</b></p>\n<ul><li>غالبًا أفعال عن حاجة موجودة أو بتتعمل: enjoy watching و keep practising و finish reading.</li></ul>\n<p><b>بعده to:</b></p>\n<ul><li>غالبًا أفعال عن حاجة لسه جاية: want to improve و decide to quit و hope to see.</li></ul>\n<p><b>بعد أي حرف جر:</b></p>\n<ul><li>دايمًا ing: good at making و think about starting و without saying.</li></ul>\n<p><b>حالات خاصة:</b></p>\n<ul><li>like و love و hate ينفع معاهم الاتنين.</li><li>stop smoking = بطّل التدخين.</li><li>stop to smoke = وقف عشان يدخّن.</li></ul>\n<p>⚠️ مانجمعش الاتنين: want to improve، مش want to improving.</p>",
+ "examples": [
+  "I enjoy watching battle rap.",
+  "I want to improve my English.",
+  "I'm good at making people laugh."
+ ],
+ "items": [
+  {
+   "sentence": "I enjoy {watching} battle rap.",
+   "wrong": [
+    "to watch",
+    "watch",
+    "watched"
+   ],
+   "ar": "بستمتع بمشاهدة الباتل راب.",
+   "why": "الفعل enjoy بييجي بعده ing دايمًا، فبنقول enjoy watching."
+  },
+  {
+   "sentence": "I want {to improve} my English.",
+   "wrong": [
+    "improving",
+    "improve",
+    "to improving"
+   ],
+   "ar": "عايز أحسّن إنجليزيتي.",
+   "why": "الفعل want عن حاجة لسه جاية، فبعده to + الفعل على أصله. to improving فيها العلامتين مع بعض."
+  },
+  {
+   "sentence": "He finally stopped {smoking}.",
+   "wrong": [
+    "to smoke",
+    "smoke",
+    "smoked"
+   ],
+   "ar": "أخيرًا بطّل تدخين.",
+   "why": "المعنى إنه بطّل العادة، فبعد stop بييجي ing. لو قلنا stopped to smoke هيبقى وقف عشان يدخّن."
+  },
+  {
+   "sentence": "I'm good at {making} people laugh.",
+   "wrong": [
+    "make",
+    "to make",
+    "made"
+   ],
+   "ar": "أنا شاطر في إني أضحّك الناس.",
+   "why": "كلمة at حرف جر، وبعد حرف الجر الفعل بياخد ing: good at making."
+  },
+  {
+   "sentence": "She decided {to quit} her job.",
+   "wrong": [
+    "quitting",
+    "quit",
+    "to quitting"
+   ],
+   "ar": "قررت تسيب شغلها.",
+   "why": "الفعل decide عن قرار جاي، فبعده to + فعل: decided to quit."
+  },
+  {
+   "sentence": "Do you mind {waiting} a minute?",
+   "wrong": [
+    "to wait",
+    "wait",
+    "waited"
+   ],
+   "ar": "تمانع تستنى دقيقة؟",
+   "why": "الفعل mind معناه «تمانع»، وبعده ing دايمًا: Do you mind waiting?"
+  },
+  {
+   "sentence": "We need {to talk}.",
+   "wrong": [
+    "talking",
+    "talk",
+    "to talking"
+   ],
+   "ar": "لازم نتكلم.",
+   "why": "الفعل need بعده to + الفعل على أصله: need to talk."
+  },
+  {
+   "sentence": "Keep {practising} — it gets easier!",
+   "wrong": [
+    "to practise",
+    "practise",
+    "practised"
+   ],
+   "ar": "كمّل تمرين، هتسهل!",
+   "why": "الفعل keep معناه «كمّل»، وبعده ing دايمًا: keep practising."
+  },
+  {
+   "sentence": "I'm thinking about {starting} a YouTube channel.",
+   "wrong": [
+    "to start",
+    "start",
+    "started"
+   ],
+   "ar": "بفكر أبدأ قناة يوتيوب.",
+   "why": "كلمة about حرف جر، فبعدها ing: thinking about starting."
+  },
+  {
+   "sentence": "He refused {to answer} the question.",
+   "wrong": [
+    "answering",
+    "answer",
+    "to answering"
+   ],
+   "ar": "رفض يجاوب على السؤال.",
+   "why": "الفعل refuse بعده to + فعل: refused to answer."
+  },
+  {
+   "sentence": "Avoid {making} promises you can't keep.",
+   "wrong": [
+    "to make",
+    "make",
+    "made"
+   ],
+   "ar": "ابعد عن إنك توعد بحاجات مش هتقدر عليها.",
+   "why": "الفعل avoid بعده ing دايمًا: avoid making."
+  },
+  {
+   "sentence": "I hope {to see} you soon.",
+   "wrong": [
+    "seeing",
+    "see",
+    "to seeing"
+   ],
+   "ar": "أتمنى أشوفك قريب.",
+   "why": "الأمل عن حاجة جاية، فالفعل hope بعده to + فعل: hope to see."
+  },
+  {
+   "sentence": "She left without {saying} goodbye.",
+   "wrong": [
+    "to say",
+    "say",
+    "said"
+   ],
+   "ar": "مشيت من غير ما تقول باي.",
+   "why": "كلمة without حرف جر، فبعدها ing. بالعربي بنقول «من غير ما تقول»، وبالإنجليزي without saying."
+  },
+  {
+   "sentence": "They plan {to launch} in March.",
+   "wrong": [
+    "launching",
+    "launch",
+    "to launching"
+   ],
+   "ar": "مخططين يطلقوا في مارس.",
+   "why": "الفعل plan عن خطة جاية، فبعده to + فعل: plan to launch."
+  }
+ ]
+}

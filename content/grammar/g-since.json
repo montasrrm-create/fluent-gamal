@@ -1,0 +1,146 @@
+{
+ "id": "g-since",
+ "t": "st",
+ "lvl": "B1",
+ "level": "B1",
+ "en": "For / since + present perfect continuous",
+ "ar": "بقالي قد إيه: for و since",
+ "hook": "«<b>بقالي 3 سنين شغال على الفكرة دي</b>». الجملة دي بتتقال في كل pitch، وبيغلط فيها ناس كتير بالمضارع.",
+ "rule": "<div class=\"formula\">for + مدة → <i>for three years</i><br>since + نقطة بداية → <i>since 2021</i></div>\n<p>«بقالي كذا بعمل كذا» معناها إن الحاجة بدأت زمان ولسه شغالة. العربي بيستخدم المضارع، والإنجليزي بيستخدم <b>have / has been + ing</b>.</p>\n<p><b>تختار for ولا since؟</b></p>\n<ul><li>كلمة for بعدها مدة تتعدّ: ten minutes و two hours و six months.</li><li>كلمة since بعدها لحظة البداية: 2021 و March و last summer، أو جملة كاملة: since we joined.</li></ul>\n<p><b>الزمن:</b></p>\n<ul><li>حاجة بتعملها ولسه: I have been working here since March.</li><li>أفعال زي know و have (يمتلك) مابتاخدش ing، فبنقول have known و have had.</li><li>السؤال: How long have you been + ing?</li></ul>\n<p>❌ <span class=\"en\">I am working here since 2020.</span></p>\n<p>✅ <span class=\"en\">I have been working here since 2020.</span></p>",
+ "ex": [
+  "I've been working on this idea for three years.",
+  "We've been selling online since 2021."
+ ],
+ "items": [
+  [
+   "I've been working on this idea {for} three years.",
+   [
+    "since",
+    "from",
+    "during"
+   ],
+   "بقالي 3 سنين شغال على الفكرة دي.",
+   "كلمة three years مدة بتتعدّ، والمدة بتاخد for. أما since فمحتاجة نقطة بداية زي 2021."
+  ],
+  [
+   "We've been selling online {since} 2021.",
+   [
+    "for",
+    "from",
+    "ago"
+   ],
+   "بنبيع أونلاين من 2021.",
+   "سنة 2021 هي نقطة البداية، فبنستخدم since. لو كنا بنقول عدد السنين كنا هنستخدم for."
+  ],
+  [
+   "I {have been working} here since March.",
+   [
+    "am working",
+    "work",
+    "was working"
+   ],
+   "أنا شغال هنا من مارس.",
+   "الشغل بدأ في مارس ولسه مستمر، فبنقول have been working. المضارع am working مابيجيش مع since رغم إننا بنقولها كده بالعربي."
+  ],
+  [
+   "How long {have you been running} this company?",
+   [
+    "are you running",
+    "do you run",
+    "you have been running"
+   ],
+   "بقالك قد إيه ماسك الشركة دي؟",
+   "كلمة How long بتسأل عن مدة لسه شغالة، فبنستخدم have been + ing. وفي السؤال have بتيجي قبل you."
+  ],
+  [
+   "She has been a Shark {since} the first season.",
+   [
+    "for",
+    "from",
+    "in"
+   ],
+   "هي Shark من أول موسم.",
+   "الموسم الأول هو نقطة البداية، مش مدة، فبنستخدم since."
+  ],
+  [
+   "They've been waiting {for} two hours!",
+   [
+    "since",
+    "during",
+    "until"
+   ],
+   "بقالهم ساعتين مستنيين!",
+   "كلمة two hours مدة، فبناخد for. كلمة until معناها «لحد»، فمعناها مختلف."
+  ],
+  [
+   "I {have known} my co-founder since school.",
+   [
+    "know",
+    "am knowing",
+    "have been knowing"
+   ],
+   "أعرف شريكي من أيام المدرسة.",
+   "المعرفة بدأت من أيام المدرسة ولسه، فبنحتاج have. والفعل know مابياخدش ing، فبنقول have known مش have been knowing."
+  ],
+  [
+   "We have been growing {since} we joined Amazon.",
+   [
+    "for",
+    "from when",
+    "after"
+   ],
+   "بنكبر من ساعة ما دخلنا أمازون.",
+   "جملة we joined Amazon هي لحظة البداية، وكلمة since ممكن ييجي بعدها جملة كاملة."
+  ],
+  [
+   "He's been talking {for} ten minutes and still no numbers!",
+   [
+    "since",
+    "in",
+    "during"
+   ],
+   "بقاله 10 دقايق بيتكلم ولسه مافيش أرقام!",
+   "كلمة ten minutes مدة، فبناخد for. ولاحظ إن during بعدها اسم حدث زي the meeting، مش عدد دقايق."
+  ],
+  [
+   "{How long} have you been working on it?",
+   [
+    "How much",
+    "How many",
+    "Since when time"
+   ],
+   "بقالك قد إيه شغال عليها؟",
+   "السؤال عن المدة، وده دور How long. كلمة How much للكمية، و How many للعدد."
+  ],
+  [
+   "I {have had} this car for five years.",
+   [
+    "have",
+    "am having",
+    "had since"
+   ],
+   "العربية دي معايا من 5 سنين.",
+   "العربية معاه من 5 سنين ولسه، فبنستخدم have had. كلمة have هنا معناها «يمتلك»، وبالمعنى ده مابتاخدش ing."
+  ],
+  [
+   "Our app has been live {for} six months.",
+   [
+    "since",
+    "from",
+    "ago"
+   ],
+   "الأبلكيشن شغال بقاله 6 شهور.",
+   "كلمة six months مدة، فبناخد for. كلمة ago بتيجي بعد المدة وللحاجة اللي خلصت."
+  ],
+  [
+   "We {have been testing} the product since last summer.",
+   [
+    "are testing",
+    "test",
+    "tested since"
+   ],
+   "بنجرّب المنتج من الصيف اللي فات.",
+   "التجربة بدأت الصيف اللي فات ولسه شغالة، فبنقول have been testing. المضارع are testing مابيجيش مع since."
+  ]
+ ]
+}

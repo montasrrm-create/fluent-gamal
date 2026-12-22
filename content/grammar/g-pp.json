@@ -1,0 +1,157 @@
+{
+ "id": "g-pp",
+ "t": "st",
+ "lvl": "B1",
+ "level": "B1",
+ "en": "Present perfect vs past simple",
+ "ar": "Have done ولا did؟",
+ "hook": "في Shark Tank (البرنامج اللي أصحاب المشاريع بيعرضوا فيه أفكارهم على مستثمرين) أهم سؤال: «<b>بعت كام لحد دلوقتي؟</b>» ده present perfect. و«<b>بعت كام السنة اللي فاتت؟</b>» ده past simple.",
+ "rule": "<div class=\"formula\">لحد دلوقتي → <i>have / has + V3</i><br>وقت محدد خلص → <i>V2</i></div>\n<p>اسأل نفسك سؤال واحد: <b>هل الجملة بتقول إمتى بالظبط؟</b></p>\n<p><b>لو آه، يبقى ماضي بسيط:</b></p>\n<ul><li>last year و yesterday و in 2020 و two years ago كلها أوقات خلصت: We sold 4,000 units last year.</li><li>السؤال بكلمة When برضه ماضي بسيط: When did you start?</li></ul>\n<p><b>لو لأ، والموضوع لسه مرتبط بدلوقتي، يبقى have / has + V3:</b></p>\n<ul><li>نتيجة لحد دلوقتي: so far و since January.</li><li>تجربة في حياتك: ever و never و before.</li><li>حاجة لسه حاصلة أو لسه ماحصلتش: just و already و yet.</li></ul>\n<p><b>إزاي تكوّنه:</b></p>\n<ul><li>بنقول has مع he و she و it، وبنقول have مع الباقي.</li><li>بعدهم التصريف التالت: sold و raised و made و seen.</li><li>كلمة yet بتيجي في آخر النفي والسؤال: We haven't made a profit yet.</li></ul>",
+ "ex": [
+  "We have sold 10,000 units so far.",
+  "Last year we sold 4,000 units.",
+  "Have you ever pitched to investors?"
+ ],
+ "items": [
+  [
+   "We {have sold} 10,000 boxes so far.",
+   [
+    "sold",
+    "have sell",
+    "are selling"
+   ],
+   "بعنا 10,000 علبة لحد دلوقتي.",
+   "كلمة so far معناها «لحد دلوقتي»، والبيع لسه مستمر، فبنستخدم have + التصريف التالت. تصريف sell التالت هو sold."
+  ],
+  [
+   "Last year we {sold} 4,000 boxes.",
+   [
+    "have sold",
+    "sell",
+    "have been sold"
+   ],
+   "السنة اللي فاتت بعنا 4,000 علبة.",
+   "كلمة Last year وقت محدد وخلص، فلازم ماضي بسيط. have sold ماينفعش مع وقت خلص."
+  ],
+  [
+   "{Have you ever} pitched to investors before?",
+   [
+    "Did you ever",
+    "Have you never",
+    "Are you ever"
+   ],
+   "عمرك عرضت على مستثمرين قبل كده؟",
+   "السؤال عن تجربة في أي وقت من حياتك لحد دلوقتي (ever و before)، فبنقول Have you ever وبعدها التصريف التالت pitched."
+  ],
+  [
+   "I started the company two years {ago}.",
+   [
+    "before two years",
+    "since",
+    "for"
+   ],
+   "بدأت الشركة من سنتين.",
+   "كلمة ago معناها «من كذا»، وبتيجي بعد المدة: two years ago. لو ترجمناها بالحرف وقلنا before two years تبقى غلط."
+  ],
+  [
+   "She {has already raised} $2 million.",
+   [
+    "already raised yesterday",
+    "has raise",
+    "is already raising"
+   ],
+   "هي جمعت بالفعل 2 مليون دولار.",
+   "كلمة already معناها إن الحاجة تمّت ونتيجتها موجودة دلوقتي، فبنستخدم has raised. و yesterday ماتنفعش هنا لأنها وقت محدد."
+  ],
+  [
+   "We {haven't made} a profit yet.",
+   [
+    "didn't make",
+    "don't made",
+    "haven't make"
+   ],
+   "لسه ماعملناش ربح.",
+   "كلمة yet معناها «لسه لحد دلوقتي»، فبنستخدم haven't + التصريف التالت made."
+  ],
+  [
+   "In 2022, we {launched} our first product.",
+   [
+    "have launched",
+    "launch",
+    "were launch"
+   ],
+   "في 2022 أطلقنا أول منتج.",
+   "كلمة In 2022 وقت محدد خلص، فبنستخدم ماضي بسيط launched. have launched ماتجيش مع سنة فاتت."
+  ],
+  [
+   "How many customers {have you got} now?",
+   [
+    "did you get",
+    "you have got",
+    "have you get"
+   ],
+   "عندك كام عميل دلوقتي؟",
+   "كلمة have got معناها «عندك»، وفي السؤال have بتيجي قبل you. عشان كده you have got ترتيبها ترتيب جملة مش سؤال."
+  ],
+  [
+   "I {have never seen} a valuation that crazy!",
+   [
+    "never saw ever",
+    "have never saw",
+    "didn't never see"
+   ],
+   "عمري ما شفت تقييم مجنون كده!",
+   "هو بيتكلم عن حياته كلها لحد دلوقتي، فبنقول have never seen. بعد have بييجي التصريف التالت seen مش saw."
+  ],
+  [
+   "Our sales {have doubled} since January.",
+   [
+    "doubled",
+    "double",
+    "are doubling since"
+   ],
+   "مبيعاتنا اتضاعفت من يناير.",
+   "كلمة since January يعني من يناير لحد دلوقتي، والفترة دي بتاخد have + التصريف التالت."
+  ],
+  [
+   "When {did you start} the business?",
+   [
+    "have you started",
+    "you started",
+    "did you started"
+   ],
+   "بدأت البيزنس إمتى؟",
+   "السؤال بكلمة When عايز وقت محدد، فبيبقى ماضي بسيط بـ did. والفعل بعد did على أصله start."
+  ],
+  [
+   "The Shark {has just made} an offer!",
+   [
+    "just made yesterday",
+    "has just make",
+    "is just made"
+   ],
+   "الـ Shark لسه عامل عرض!",
+   "كلمة just معناها «لسه حالًا»، وبتيجي بين has والتصريف التالت: has just made."
+  ],
+  [
+   "We {lost} money in our first year.",
+   [
+    "have lost",
+    "lose",
+    "were lost"
+   ],
+   "خسرنا فلوس في أول سنة.",
+   "كلمة in our first year فترة خلصت، يبقى ماضي بسيط. ماضي lose هو lost."
+  ],
+  [
+   "{Has he signed} the deal yet?",
+   [
+    "Did he signed",
+    "Has he sign",
+    "Is he signed"
+   ],
+   "مضى على الصفقة ولا لسه؟",
+   "كلمة yet في السؤال معناها «ولا لسه؟»، فبنستخدم Has he + التصريف التالت signed."
+  ]
+ ]
+}

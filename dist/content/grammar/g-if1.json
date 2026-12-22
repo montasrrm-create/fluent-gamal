@@ -1,0 +1,135 @@
+{
+ "id": "g-if1",
+ "track": "st",
+ "lvl": "B1",
+ "title": "الشرط الأول: لغة التفاوض",
+ "titleEn": "First conditional (real deals)",
+ "hook": "«<b>لو اديتني 20%، هديك 200 ألف</b>». ده الشرط الأول، لغة أي صفقة حقيقية ممكن تحصل فعلًا.",
+ "rule": "<div class=\"formula\">If + مضارع → <i>will + verb</i></div>\n<p>بنستخدمه لحاجة <b>ممكن تحصل فعلًا</b>: صفقة، أو خطة، أو تحذير.</p>\n<p><b>الجملة ليها نصين:</b></p>\n<ul><li>نص الشرط (بعد if) بياخد مضارع بسيط: If you give me 20%.</li><li>نص النتيجة بياخد will: I'll invest.</li><li>النصين ممكن يتبدلوا، والقاعدة ماتتغيرش: I'll invest if you give me 20%.</li></ul>\n<p><b>كلمة unless:</b></p>\n<ul><li>معناها «إلا لو»، يعني if not.</li><li>فيها نفي جاهز، فمانحطش don't بعدها: Unless you agree, there's no deal.</li></ul>\n<p>❌ <span class=\"en\">If you will give me 20%, I'll invest.</span></p>\n<p>✅ <span class=\"en\">If you give me 20%, I'll invest.</span></p>\n<p>💡 المعنى مستقبل في النصين، بس will بتتقال مرة واحدة بس، في نص النتيجة.</p>",
+ "examples": [
+  "If you give me 20%, I'll invest 200 thousand.",
+  "I won't do the deal unless you lower the price."
+ ],
+ "items": [
+  {
+   "sentence": "If you {give} me 20%, I'll invest $200,000.",
+   "wrong": [
+    "will give",
+    "gave",
+    "giving"
+   ],
+   "ar": "لو اديتني 20%، هستثمر 200 ألف.",
+   "why": "نص الشرط بعد If بياخد مضارع بسيط حتى لو معناه مستقبل. كلمة will مكانها في النص التاني بس."
+  },
+  {
+   "sentence": "If the numbers are good, I{'ll make} an offer.",
+   "wrong": [
+    "make",
+    "made",
+    "would made"
+   ],
+   "ar": "لو الأرقام حلوة، هعمل عرض.",
+   "why": "ده نص النتيجة في شرط ممكن يحصل، فبياخد will + فعل على أصله (اختصارها 'll)."
+  },
+  {
+   "sentence": "I won't invest {unless} you have a patent.",
+   "wrong": [
+    "if",
+    "until",
+    "except"
+   ],
+   "ar": "مش هستثمر إلا لو معاك براءة اختراع.",
+   "why": "المعنى «إلا لو معاك براءة اختراع»، وده دور unless. لو حطينا if هيبقى المعنى معكوس."
+  },
+  {
+   "sentence": "If you {don't lower} the valuation, I'm out.",
+   "wrong": [
+    "won't lower",
+    "didn't lower",
+    "not lower"
+   ],
+   "ar": "لو مانزّلتش التقييم، أنا برّه.",
+   "why": "النفي في نص الشرط بيبقى بالمضارع البسيط don't. مانقولش won't بعد If."
+  },
+  {
+   "sentence": "What {will you do} if Amazon copies your product?",
+   "wrong": [
+    "do you do",
+    "would you did",
+    "will you doing"
+   ],
+   "ar": "هتعمل إيه لو أمازون قلّدت منتجك؟",
+   "why": "السؤال عن النتيجة، والنتيجة بتاخد will. في السؤال will بتيجي قبل you."
+  },
+  {
+   "sentence": "If we sell more, the price {will go} down.",
+   "wrong": [
+    "goes down will",
+    "go",
+    "would going"
+   ],
+   "ar": "لو بعنا أكتر، السعر هينزل.",
+   "why": "نص النتيجة محتاج will وبعدها الفعل على أصله go. كلمة would للشرط الخيالي مش الحقيقي."
+  },
+  {
+   "sentence": "{If} you accept now, I'll add my team's support.",
+   "wrong": [
+    "Unless",
+    "When if",
+    "Will"
+   ],
+   "ar": "لو وافقت دلوقتي، هضيفلك دعم فريقي.",
+   "why": "المعنى «لو وافقت دلوقتي»، فبنستخدم If. كلمة Unless معناها «إلا لو» وبتعكس المعنى."
+  },
+  {
+   "sentence": "She'll walk away if you {ask} for too much.",
+   "wrong": [
+    "will ask",
+    "asked",
+    "asking"
+   ],
+   "ar": "هتمشي لو طلبت كتير.",
+   "why": "حتى لو if جت في نص الجملة، اللي بعدها بياخد مضارع بسيط: if you ask."
+  },
+  {
+   "sentence": "If I {invest}, I want to be involved.",
+   "wrong": [
+    "will invest",
+    "invested",
+    "am investing will"
+   ],
+   "ar": "لو استثمرت، عايز أبقى مشارك.",
+   "why": "نص الشرط بياخد مضارع بسيط: If I invest. مانحطش will بعد If."
+  },
+  {
+   "sentence": "We'll be profitable {if} sales keep growing.",
+   "wrong": [
+    "unless",
+    "so",
+    "until"
+   ],
+   "ar": "هنكسب لو المبيعات فضلت تزيد.",
+   "why": "المكسب مشروط بإن المبيعات تزيد، فبنستخدم if. كلمة unless كانت هتقول إننا هنكسب لو المبيعات وقفت."
+  },
+  {
+   "sentence": "Unless you {agree}, there's no deal.",
+   "wrong": [
+    "don't agree",
+    "will agree",
+    "agreed"
+   ],
+   "ar": "إلا لو وافقت، مافيش صفقة.",
+   "why": "كلمة Unless فيها النفي جاهز (إلا لو وافقت)، فبعدها agree من غير don't."
+  },
+  {
+   "sentence": "If it {rains} tomorrow, we'll cancel the event.",
+   "wrong": [
+    "will rain",
+    "rained",
+    "rain"
+   ],
+   "ar": "لو مطرت بكرة، هنلغي الإيفنت.",
+   "why": "نص الشرط مضارع بسيط، و it بتاخد s في الفعل: rains."
+  }
+ ]
+}

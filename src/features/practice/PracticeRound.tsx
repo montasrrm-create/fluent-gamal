@@ -25,6 +25,17 @@ export function practiceRecord(p: PracticePlay, r: ItemRecord): ItemRecord {
   return halved({ ...r, mistakes: mine });
 }
 
+function RoundEnd({ right, of, points, onAgain }: { right: number; of: number; points: number; onAgain: () => void }) {
+  const great = of > 0 && right / of >= GREAT;
+  const lines = [...(of ? [`جاوبت ${right} صح من ${of}.`] : []), ...(right < of ? ["الأسئلة اللي غلطت فيها أو سبتها مستنياك في المراجعة."] : [])];
+  return (
+    <EndCard icon={great ? "trophy" : "dumbbell"} title={great ? "برافو عليك" : of ? "كويس إنك اتمرّنت" : "خلّصت القصة"} points={points} lines={lines}>
+      <Button variant="primary" block icon="rotate-ccw" onClick={onAgain}>جولة تانية</Button>
+      <LinkButton href={HREF.home} block icon="house">الرئيسية</LinkButton>
+    </EndCard>
+  );
+}
+
 interface Props {
   kind: AnyKind;
   plan: RoundPlan;
@@ -47,18 +58,11 @@ export function PracticeRound({ kind, plan, onSave, onPoints, onEnd, onAgain, on
     onSave(p, rec);
   };
   const read = () => { onPoints(CONTENT_POINTS); earn(CONTENT_POINTS); setReading(false); if (!n) finish(); };
-  const great = n > 0 && score.right / n >= GREAT;
   return (
     <FocusPage closeLabel="اخرج من التمرين" onClose={onClose} top={<ProgressBar value={over ? 1 : at / Math.max(1, n)} label={`تقدّمك في «${kind.name}»`} />}>
       {reading && plan.content && <StepPlayer type={plan.content.type} data={plan.content.data} onItem={() => undefined} onDone={read} />}
       {!reading && !over && <SequencePlayer plays={plan.plays} onItem={onItem} onMove={setAt} onDone={finish} />}
-      {over && (
-        <EndCard icon={great ? "trophy" : "dumbbell"} title={great ? "برافو عليك" : n ? "كويس إنك اتمرّنت" : "خلّصت القصة"} points={score.points}
-          lines={[...(n ? [`جاوبت ${score.right} صح من ${n}.`] : []), ...(score.right < n ? ["الأسئلة اللي غلطت فيها أو سبتها مستنياك في المراجعة."] : [])]}>
-          <Button variant="primary" block icon="rotate-ccw" onClick={onAgain}>جولة تانية</Button>
-          <LinkButton href={HREF.home} block icon="house">الرئيسية</LinkButton>
-        </EndCard>
-      )}
+      {over && <RoundEnd {...score} of={n} onAgain={onAgain} />}
     </FocusPage>
   );
 }

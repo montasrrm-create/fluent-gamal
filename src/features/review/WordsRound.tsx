@@ -12,6 +12,7 @@ import { Card } from "@ui/Card/Card";
 import { EndCard } from "@ui/EndCard/EndCard";
 import { Counter, FocusPage } from "@ui/FocusPage/FocusPage";
 import { ProgressBar } from "@ui/ProgressBar/ProgressBar";
+import { Mixed } from "@ui/Mixed/Mixed";
 import css from "./WordsRound.module.css";
 
 const POINTS = 2;
@@ -22,10 +23,10 @@ function Flash({ w, side, flipped }: { w: SrsWord; side: Side; flipped: boolean 
   return (
     <Card>
       <div data-src={__FILE__} class={css.card}>
-        {side === "en" ? english : <p class={css.arabic}>{w.ar}</p>}
+        {side === "en" ? english : <p class={css.arabic}><Mixed text={w.ar} /></p>}
         {!flipped && side === "ar" && <p class={css.hint}>قولها بالإنجليزي في دماغك أو بصوت عالي</p>}
         {flipped && <hr class={css.line} />}
-        {flipped && (side === "en" ? <p class={css.arabic}>{w.ar}</p> : english)}
+        {flipped && (side === "en" ? <p class={css.arabic}><Mixed text={w.ar} /></p> : english)}
         {flipped && w.ex && <SpeakButton text={w.ex} look="line" label="اسمع المثال" />}
       </div>
     </Card>

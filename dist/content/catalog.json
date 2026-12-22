@@ -1,0 +1,833 @@
+{
+ "tracks": [
+  {
+   "id": "hp",
+   "name": "عالم هاري بوتر",
+   "desc": "حكايات من مدرسة السحر في هاري بوتر: phrasal verbs والأزمنة",
+   "color": "#9FA8FF",
+   "icon": "wand-sparkles"
+  },
+  {
+   "id": "st",
+   "name": "Shark Tank والبيزنس",
+   "desc": "برنامج المستثمرين الشهير: تعرض فكرة، وتتفاوض، وتتكلم أرقام وفلوس",
+   "color": "#5FD3C8",
+   "icon": "briefcase-business"
+  },
+  {
+   "id": "br",
+   "name": "الباتل راب",
+   "desc": "نطق وقوافي وكلام الشارع، وتكتب bars بنفسك",
+   "color": "#C8DC6E",
+   "icon": "mic-vocal"
+  },
+  {
+   "id": "ps",
+   "name": "تحليل الشخصيات والعلاقات",
+   "desc": "تحلل الناس والعلاقات والمحتوى بالإنجليزي",
+   "color": "#D29BE8",
+   "icon": "brain"
+  },
+  {
+   "id": "ai",
+   "name": "الـ AI والبرمجة",
+   "desc": "تقرا docs وتتكلم تكنولوجيا",
+   "color": "#6FB8F5",
+   "icon": "bot"
+  },
+  {
+   "id": "cm",
+   "name": "الكلام الارتجالي",
+   "desc": "تتكلم من غير ما تفكر كتير: small talk، رأي، حكاية",
+   "color": "#F49AC1",
+   "icon": "messages-square"
+  },
+  {
+   "id": "mk",
+   "name": "الماركتينج والبراندينج: حكاية Apple",
+   "desc": "إزاي Apple بنت أقوى براند في العالم: الإعلانات، والعروض، والبساطة. تتعلم الماركتينج وتطبّقه على مشروعك، بالإنجليزي",
+   "color": "#F5C451",
+   "icon": "target"
+  },
+  {
+   "id": "sl",
+   "name": "السلانج وكلام الشارع",
+   "desc": "إنجليزي الشارع والراب والإنترنت زي ما بيتقال بجد، بالشتايم والألفاظ القاسية. للكبار بس (+18)",
+   "color": "#FF8A5B",
+   "icon": "flame",
+   "explicit": true
+  }
+ ],
+ "lessons": [
+  {
+   "id": "hp-01",
+   "track": "hp",
+   "lvl": "B1",
+   "title": "نيفيل: الولد اللي عمره ما استسلم",
+   "minutes": 8,
+   "counts": {
+    "gaps": 6,
+    "order": 3,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "st-01",
+   "track": "st",
+   "lvl": "A2",
+   "title": "الـ Pitch: اعرض فكرتك في دقيقة",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "ps-01",
+   "track": "ps",
+   "lvl": "B1",
+   "title": "صفات الشخصية: حلّل أي حد",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 2,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 9
+   }
+  },
+  {
+   "id": "cm-01",
+   "track": "cm",
+   "lvl": "A2",
+   "title": "إزاي تكسب وقت وإنت بتفكر (fillers)",
+   "minutes": 7,
+   "counts": {
+    "gaps": 4,
+    "order": 2,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 6
+   }
+  },
+  {
+   "id": "br-01",
+   "track": "br",
+   "lvl": "A2",
+   "title": "القافية والنطق: الحروف اللي مابتتنطقش",
+   "minutes": 8,
+   "counts": {
+    "gaps": 4,
+    "order": 2,
+    "quiz": 5,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 7
+   }
+  },
+  {
+   "id": "ai-01",
+   "track": "ai",
+   "lvl": "B1",
+   "title": "كلام الـ AI اللي بتسمعه كل يوم",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 2,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "hp-02",
+   "track": "hp",
+   "lvl": "B1",
+   "title": "هيرميون: البنت اللي بتلاقي حل لكل حاجة",
+   "minutes": 8,
+   "counts": {
+    "gaps": 6,
+    "order": 3,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 7
+   }
+  },
+  {
+   "id": "ps-02",
+   "track": "ps",
+   "lvl": "B1",
+   "title": "العلاقات: اتعرّفنا، اتخانقنا، رجعنا",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "st-02",
+   "track": "st",
+   "lvl": "B1",
+   "title": "التفاوض: «I'm out» ولا «Deal»؟",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 7
+   }
+  },
+  {
+   "id": "cm-02",
+   "track": "cm",
+   "lvl": "B1",
+   "title": "قول رأيك، واتفق واختلف بأدب",
+   "minutes": 8,
+   "counts": {
+    "gaps": 4,
+    "order": 2,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 6
+   }
+  },
+  {
+   "id": "br-02",
+   "track": "br",
+   "lvl": "A2",
+   "title": "كلام الشارع (slang) اللي هتسمعه في كل حتة",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 5,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "ai-02",
+   "track": "ai",
+   "lvl": "A2",
+   "title": "اقرا الـ docs: أوامر وتعليمات",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 2,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "hp-03",
+   "track": "hp",
+   "lvl": "B1",
+   "title": "سنيب: لو كان… كان (الـ third conditional)",
+   "minutes": 9,
+   "counts": {
+    "gaps": 4,
+    "order": 3,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 6
+   }
+  },
+  {
+   "id": "st-03",
+   "track": "st",
+   "lvl": "A2",
+   "title": "احكي قصة نجاح: الـ present perfect",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 7
+   }
+  },
+  {
+   "id": "ps-03",
+   "track": "ps",
+   "lvl": "B1",
+   "title": "أكيد / ممكن / مستحيل: استنتج زي المحقق",
+   "minutes": 8,
+   "counts": {
+    "gaps": 4,
+    "order": 3,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 7
+   }
+  },
+  {
+   "id": "cm-03",
+   "track": "cm",
+   "lvl": "A2",
+   "title": "احكي حكاية: كان بيحصل… وفجأة",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 2,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 6
+   }
+  },
+  {
+   "id": "br-03",
+   "track": "br",
+   "lvl": "A2",
+   "title": "التشبيه والمقارنة: سلاح الباتل",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 5,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 7
+   }
+  },
+  {
+   "id": "ai-03",
+   "track": "ai",
+   "lvl": "B1",
+   "title": "اشرح مشروعك: إزاي اتعمل",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 2,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "hp-04",
+   "track": "hp",
+   "lvl": "B1",
+   "title": "دوبي: المبني للمجهول (اتعمل / اتعامل)",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 6
+   }
+  },
+  {
+   "id": "ps-04",
+   "track": "ps",
+   "lvl": "B1",
+   "title": "حلّل محتوى ومنصات: أدوات الربط",
+   "minutes": 9,
+   "counts": {
+    "gaps": 5,
+    "order": 2,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "st-04",
+   "track": "st",
+   "lvl": "B1",
+   "title": "كلام البيزنس اللي بييجي مع بعض (collocations)",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "cm-04",
+   "track": "cm",
+   "lvl": "A2",
+   "title": "حروف الجر اللي بتلزق في الكلام",
+   "minutes": 8,
+   "counts": {
+    "gaps": 6,
+    "order": 2,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "br-04",
+   "track": "br",
+   "lvl": "A2",
+   "title": "الكلام السريع: إزاي أصحاب اللغة بيوصلوا الكلمات ببعض",
+   "minutes": 8,
+   "counts": {
+    "gaps": 4,
+    "order": 2,
+    "quiz": 5,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 6
+   }
+  },
+  {
+   "id": "ai-04",
+   "track": "ai",
+   "lvl": "B1",
+   "title": "مستقبل الـ AI: إديني رأيك وتوقّعك",
+   "minutes": 8,
+   "counts": {
+    "gaps": 5,
+    "order": 2,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 7
+   }
+  },
+  {
+   "id": "hp-05",
+   "track": "hp",
+   "lvl": "B2",
+   "title": "لغز العصاية المسروقة",
+   "minutes": 10,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 3,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "st-05",
+   "track": "st",
+   "lvl": "B2",
+   "title": "التفاوض المتقدم: counteroffer و royalty",
+   "minutes": 10,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 3,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "ps-05",
+   "track": "ps",
+   "lvl": "B2",
+   "title": "Toxic ولا healthy؟ علامات الخطر في العلاقات",
+   "minutes": 10,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 3,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "br-05",
+   "track": "br",
+   "lvl": "B1",
+   "title": "الـ Punchline: كلمة واحدة بمعنيين",
+   "minutes": 9,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 3,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "ai-05",
+   "track": "ai",
+   "lvl": "B1",
+   "title": "الـ Prompting زي المحترفين",
+   "minutes": 9,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 3,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "cm-05",
+   "track": "cm",
+   "lvl": "B1",
+   "title": "احكي حكاية تشدّ: الـ plot twist",
+   "minutes": 9,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 3,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "st-06",
+   "track": "st",
+   "lvl": "B2",
+   "title": "ليه قالوا «I'm out»؟ الـ red flags",
+   "minutes": 10,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 3,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "hp-06",
+   "track": "hp",
+   "lvl": "B1",
+   "title": "قبعة التصنيف: إنت من أنهي بيت؟",
+   "minutes": 9,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 3,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "ps-06",
+   "track": "ps",
+   "lvl": "B1",
+   "title": "ليه الفيديو ده عمل viral؟",
+   "minutes": 9,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 3,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "br-06",
+   "track": "br",
+   "lvl": "B2",
+   "title": "الرد الساحق: idioms للتحفيل بشياكة",
+   "minutes": 9,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "ai-06",
+   "track": "ai",
+   "lvl": "B2",
+   "title": "قصة bug: الساعة 3 الفجر",
+   "minutes": 10,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 3,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  },
+  {
+   "id": "cm-06",
+   "track": "cm",
+   "lvl": "B2",
+   "title": "اختلف بأدب: نقاش بمستوى عالي",
+   "minutes": 9,
+   "counts": {
+    "gaps": 5,
+    "order": 3,
+    "quiz": 4,
+    "shadow": 3,
+    "story": 1,
+    "translate": 3,
+    "words": 8
+   }
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g-pres",
+   "track": "hp",
+   "lvl": "A2",
+   "title": "المضارع البسيط ولا المستمر؟",
+   "titleEn": "Present simple vs present continuous",
+   "items": 15
+  },
+  {
+   "id": "g-past",
+   "track": "hp",
+   "lvl": "A2",
+   "title": "الماضي البسيط والماضي المستمر",
+   "titleEn": "Past simple vs past continuous",
+   "items": 14
+  },
+  {
+   "id": "g-pp",
+   "track": "st",
+   "lvl": "B1",
+   "title": "Have done ولا did؟",
+   "titleEn": "Present perfect vs past simple",
+   "items": 14
+  },
+  {
+   "id": "g-since",
+   "track": "st",
+   "lvl": "B1",
+   "title": "بقالي قد إيه: for و since",
+   "titleEn": "For / since + present perfect continuous",
+   "items": 13
+  },
+  {
+   "id": "g-fut",
+   "track": "st",
+   "lvl": "B1",
+   "title": "المستقبل: will ولا going to؟",
+   "titleEn": "will / going to / present continuous",
+   "items": 12
+  },
+  {
+   "id": "g-if1",
+   "track": "st",
+   "lvl": "B1",
+   "title": "الشرط الأول: لغة التفاوض",
+   "titleEn": "First conditional (real deals)",
+   "items": 12
+  },
+  {
+   "id": "g-if2",
+   "track": "st",
+   "lvl": "B1",
+   "title": "الشرط التاني: لو كنت Shark",
+   "titleEn": "Second conditional (imagine)",
+   "items": 12
+  },
+  {
+   "id": "g-if3",
+   "track": "hp",
+   "lvl": "B2",
+   "title": "الشرط التالت: لو ماكانش حصل…",
+   "titleEn": "Third conditional (what if…)",
+   "items": 12
+  },
+  {
+   "id": "g-should",
+   "track": "hp",
+   "lvl": "B2",
+   "title": "كان المفروض… / أكيد… / مستحيل يكون…",
+   "titleEn": "should have / must have / can't have",
+   "items": 12
+  },
+  {
+   "id": "g-deduce",
+   "track": "ps",
+   "lvl": "B1",
+   "title": "المحقق: أكيد / يمكن / مستحيل",
+   "titleEn": "must / might / can't (right now)",
+   "items": 12
+  },
+  {
+   "id": "g-pass",
+   "track": "ai",
+   "lvl": "B1",
+   "title": "المبني للمجهول: الموديل اتدرّب",
+   "titleEn": "Passive voice",
+   "items": 13
+  },
+  {
+   "id": "g-comp",
+   "track": "br",
+   "lvl": "A2",
+   "title": "أنا أقوى منك: المقارنة",
+   "titleEn": "Comparatives & superlatives",
+   "items": 13
+  },
+  {
+   "id": "g-rel",
+   "track": "ps",
+   "lvl": "B1",
+   "title": "الشخص اللي… / الحاجة اللي…",
+   "titleEn": "Relative clauses: who / which / that / where",
+   "items": 12
+  },
+  {
+   "id": "g-ger",
+   "track": "cm",
+   "lvl": "B1",
+   "title": "enjoy doing ولا want to do؟",
+   "titleEn": "Gerund vs infinitive",
+   "items": 14
+  },
+  {
+   "id": "g-rep",
+   "track": "st",
+   "lvl": "B1",
+   "title": "هو قال إن…: الكلام المنقول",
+   "titleEn": "Reported speech",
+   "items": 12
+  },
+  {
+   "id": "g-art",
+   "track": "ai",
+   "lvl": "A2",
+   "title": "a ولا the ولا ولا حاجة؟",
+   "titleEn": "Articles: a / an / the / —",
+   "items": 13
+  },
+  {
+   "id": "g-prep",
+   "track": "cm",
+   "lvl": "A2",
+   "title": "in ولا on ولا at؟",
+   "titleEn": "Prepositions of time & place: in / on / at",
+   "items": 13
+  },
+  {
+   "id": "g-q",
+   "track": "cm",
+   "lvl": "A2",
+   "title": "إزاي تسأل سؤال صح",
+   "titleEn": "Making questions",
+   "items": 12
+  },
+  {
+   "id": "g-used",
+   "track": "ps",
+   "lvl": "B1",
+   "title": "كنت زمان / متعوّد / بدأت أتعوّد",
+   "titleEn": "used to / be used to / get used to",
+   "items": 12
+  },
+  {
+   "id": "g-phr",
+   "track": "hp",
+   "lvl": "B1",
+   "title": "phrasal verbs من قصص هوجورتس",
+   "titleEn": "Phrasal verbs (Hogwarts edition)",
+   "items": 14
+  },
+  {
+   "id": "g-quant",
+   "track": "st",
+   "lvl": "A2",
+   "title": "كتير وقليل: much ولا many؟",
+   "titleEn": "much / many / a few / a little",
+   "items": 12
+  },
+  {
+   "id": "g-link",
+   "track": "ps",
+   "lvl": "B2",
+   "title": "رغم إن… / ومع ذلك",
+   "titleEn": "although / despite / however / even though",
+   "items": 12
+  },
+  {
+   "id": "g-wish",
+   "track": "hp",
+   "lvl": "B2",
+   "title": "يا ريت: wish و if only",
+   "titleEn": "wish / if only",
+   "items": 12
+  },
+  {
+   "id": "g-too",
+   "track": "br",
+   "lvl": "B1",
+   "title": "أوي / كفاية / so و such",
+   "titleEn": "too / enough / so / such",
+   "items": 12
+  }
+ ]
+}

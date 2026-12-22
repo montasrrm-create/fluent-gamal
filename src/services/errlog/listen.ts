@@ -1,6 +1,6 @@
 // Wires an ErrLog to a window: JavaScript errors, rejected promises, scripts/styles that failed to load,
 // unknown pages, the layout guard, and the flushes (page hide, back online, leftovers of an earlier visit).
-// The window is passed in, so tests give a fake one. Same codes and messages as the old js/errlog.js.
+// The window is passed in, so tests give a fake one. The codes and messages are what error_report groups by.
 import type { ErrLog } from "../contracts";
 import type { Timers } from "./errlog";
 import { createOverflowGuard, type OverflowWin } from "./overflow";

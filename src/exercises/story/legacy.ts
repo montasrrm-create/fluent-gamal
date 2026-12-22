@@ -1,4 +1,4 @@
-// Pure: an OLD lesson object (data/*.js, lessons uploaded before the rebuild) → this step's data.
+// Pure: a lesson in the authoring format (content/, uploads) → this step's data.
 // Old shape: story {title, text}; words [[en, ar, example?], …] (practised); gloss [[en, ar], …] (shown only).
 // The glossary keeps only the terms the story links, in the order they first appear, so the schema's
 // "every glossary entry is linked" rule holds. A link to an unknown word loses its brackets (plain text).

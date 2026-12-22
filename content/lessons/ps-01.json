@@ -1,0 +1,192 @@
+{
+ "id": "ps-01",
+ "level": "B1",
+ "ar": "صفات الشخصية: حلّل أي حد",
+ "min": 8,
+ "intro": "بتحب تحلّل الناس اللي حواليك؟ هنا هتقابل <b>آدم</b> و<b>يوسف</b>: صاحبين عملوا شركة سوا، وشخصياتهم عكس بعض تمامًا. من حكايتهم هتاخد كلمات توصف بيها أي حد بالإنجليزي، ومش هتقف عند good و bad.",
+ "words": [
+  [
+   "confident",
+   "واثق من نفسه",
+   "She's confident when she speaks."
+  ],
+  [
+   "arrogant",
+   "مغرور / متكبر",
+   "He's so arrogant — he never listens."
+  ],
+  [
+   "stubborn",
+   "عنيد",
+   "My dad is really stubborn."
+  ],
+  [
+   "ambitious",
+   "طموح",
+   "She's very ambitious."
+  ],
+  [
+   "introverted / an introvert",
+   "انطوائي",
+   "Introverts need time alone."
+  ],
+  [
+   "outgoing",
+   "اجتماعي / منفتح",
+   "He's outgoing and makes friends fast."
+  ],
+  [
+   "reliable",
+   "يُعتمد عليه",
+   "He's reliable — he's never late."
+  ],
+  [
+   "insecure",
+   "مش واثق من نفسه / عنده عدم أمان",
+   "She feels insecure about her looks."
+  ],
+  [
+   "empathetic",
+   "بيحس بالناس",
+   "A good doctor is empathetic."
+  ]
+ ],
+ "story": {
+  "title": "Two Founders, Two Personalities",
+  "text": "Adam and Youssef started a company together. On the outside, they looked like the perfect team.\n\nAdam was [outgoing] and [confident]. He loved meeting investors, giving talks, and being on camera. But he could also be [arrogant] — he rarely admitted his mistakes, and he was extremely [stubborn].\n\nYoussef was an [introvert|introverted / an introvert]. He preferred working quietly at night. He was [reliable] and [empathetic]: the team trusted him, and they came to him with their problems. But deep inside, he was a bit [insecure]. He often thought his ideas weren't good enough.\n\nBoth of them were [ambitious]. Their personalities were different, but that was exactly why the company worked: each one covered the other's weak points."
+ },
+ "skill": {
+  "name": "قراءة الشخصيات بإنصاف",
+  "title": "ماتلزقش لحد صفة واحدة: الصفة + الموقف + المثال",
+  "html": "<p>أسهل غلطة في الحكم على الناس إنك تلزق صفة واحدة: «ده مغرور وخلاص». المحلل الشاطر بيمشي 3 خطوات:</p>\n<ol><li><b>الصفة</b> (<span class=\"en\">trait</span>): Adam <span class=\"en\">confident</span>.</li>\n<li><b>الموقف</b>: إمتى بتظهر؟ قدام المستثمرين بيبقى نجم، بس في الاجتماعات مابيعترفش بغلطه.</li>\n<li><b>المثال</b>: موقف حقيقي يثبت كلامك، مش مجرد إحساس.</li></ol>\n<p>💡 وفكرة مهمة من حكاية Adam وYoussef: الفريق الناجح مش ناس شبه بعض. ده ناس بتكمّل بعض (<span class=\"en\">complementary</span>): واحد <span class=\"en\">outgoing</span> يقابل الناس، وواحد <span class=\"en\">reliable</span> يمسك الشغل.</p>\n<p>⚠️ والفرق بين <span class=\"en\">confident</span> و<span class=\"en\">arrogant</span>: الواثق بيقول «أنا أقدر»، والمغرور بيقول «إنتوا ماتقدروش».</p>\n<p>في حياتك: لما تختار شريك في مشروع أو مذاكرة، دوّر على اللي عنده الصفة اللي ناقصاك، مش اللي شبهك.</p>",
+  "terms": [
+   [
+    "trait",
+    "صفة شخصية"
+   ],
+   [
+    "strengths and weaknesses",
+    "نقاط القوة والضعف"
+   ],
+   [
+    "complementary",
+    "بيكمّلوا بعض"
+   ],
+   [
+    "first impression",
+    "الانطباع الأول"
+   ]
+  ]
+ },
+ "gaps": [
+  [
+   "He never changes his mind, even when he's wrong. He's so ___.",
+   "stubborn",
+   "كلمة stubborn معناها عنيد، ومعناها موجود في الجملة: مابيغيّرش رأيه حتى لو غلطان."
+  ],
+  [
+   "She talks to everyone at parties. She's very ___.",
+   "outgoing",
+   "كلمة outgoing معناها اجتماعي، والدليل إنها بتكلم الناس كلها."
+  ],
+  [
+   "You can always trust him. He's really ___.",
+   "reliable",
+   "كلمة reliable معناها يُعتمد عليه، و always trust him بتشرحها."
+  ],
+  [
+   "He thinks he's better than everyone. He's ___.",
+   "arrogant",
+   "كلمة arrogant معناها مغرور، يعني شايف نفسه أحسن من الكل. confident بس معناها واثق."
+  ],
+  [
+   "She wants to be the CEO in five years. She's very ___.",
+   "ambitious",
+   "كلمة ambitious معناها طموح، والدليل إن عندها هدف كبير."
+  ]
+ ],
+ "quiz": [
+  [
+   "What's the difference between confident and arrogant?",
+   [
+    "No difference",
+    "Confident = believes in himself; arrogant = thinks he's better than others",
+    "Arrogant is a positive word",
+    "Confident is negative"
+   ],
+   1,
+   "<b>confident</b> صفة حلوة. <b>arrogant</b> وحشة: الشخص ده شايف نفسه أحسن من الكل."
+  ],
+  [
+   "Someone who understands how others feel is…",
+   [
+    "empathetic",
+    "stubborn",
+    "insecure",
+    "arrogant"
+   ],
+   0,
+   "كلمة empathetic معناها بيحس باللي قدامه، وجاية من empathy. أما insecure فمعناها مش واثق في نفسه."
+  ],
+  [
+   "\"She's insecure\" means…",
+   [
+    "She's not safe",
+    "She doubts herself",
+    "She's very confident",
+    "She's dangerous"
+   ],
+   1,
+   "كلمة insecure عن الشخص معناها مش واثق في نفسه. أما «مش في أمان» فبنقول عنها not safe."
+  ],
+  [
+   "The opposite of introverted:",
+   [
+    "shy",
+    "quiet",
+    "outgoing",
+    "stubborn"
+   ],
+   2,
+   "كلمة introverted معناها انطوائي، وعكسها outgoing أو extroverted، يعني اجتماعي. أما shy و quiet فقريبين منها مش عكسها."
+  ]
+ ],
+ "order": [
+  {
+   "en": "He is confident but a bit arrogant",
+   "ar": "هو واثق من نفسه، بس مغرور شوية",
+   "why": "كلمة is مرة واحدة بتشيل الصفتين. و a bit معناها شوية وبتيجي قبل الصفة."
+  },
+  {
+   "en": "She is shy but very reliable",
+   "ar": "هي خجولة، بس تقدر تعتمد عليها جدًا",
+   "why": "كلمة but بين صفتين عكس بعض، و very قبل الصفة reliable."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "آدم واثق من نفسه، بس ساعات بيبقى مغرور وعنيد.",
+   "en": "Adam is confident, but sometimes he can be arrogant and stubborn.",
+   "why": "كلمة can be معناها ساعات بيبقى. و sometimes جت في أول الجزء التاني."
+  },
+  {
+   "ar": "يوسف انطوائي، بس الفريق كله بيعتمد عليه.",
+   "en": "Youssef is an introvert, but the whole team relies on him.",
+   "why": "كلمة rely معاها on. و team هنا مفرد، فقلنا relies بالـ s."
+  },
+  {
+   "ar": "الفريق الناجح فيه ناس شخصياتهم بتكمّل بعض.",
+   "en": "A successful team has people whose personalities complete each other.",
+   "why": "كلمة whose معناها «اللي … بتاعتهم»، وبعدها الاسم على طول: whose personalities."
+  }
+ ],
+ "shadow": [
+  "He's confident, but sometimes a bit arrogant.",
+  "She's an introvert, but she's very reliable.",
+  "I can be really stubborn."
+ ],
+ "mission": [
+  "Describe a friend or family member fairly: 2 strengths and 1 weakness. For each one, say when it shows and give a real example. Use at least 4 words from this lesson (4–6 sentences).",
+  "مثال: My brother is reliable. Last month he… But he can be stubborn when… (الصفة + الموقف + المثال)"
+ ]
+}

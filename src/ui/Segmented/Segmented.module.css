@@ -1,0 +1,46 @@
+.bar {
+  display: flex;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--r);
+  background: var(--surface-2);
+}
+
+.option {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.face {
+  display: grid;
+  place-items: center;
+  min-block-size: var(--tap);
+  padding: var(--space-1);
+  border-radius: var(--r-sm);
+  text-align: center;
+}
+
+.face > small {
+  color: var(--text-2);
+}
+
+.input:checked + .face {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+.input:focus-visible + .face {
+  outline: 2px solid var(--focus);
+}

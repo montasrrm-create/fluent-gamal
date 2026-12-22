@@ -1,0 +1,136 @@
+{
+ "id": "g-if2",
+ "t": "st",
+ "lvl": "B1",
+ "level": "B1",
+ "en": "Second conditional (imagine)",
+ "ar": "الشرط التاني: لو كنت Shark",
+ "hook": "«<b>لو كنت مليونير، كنت هستثمر في…</b>». تخيّل حاجة مش حقيقية دلوقتي. ودي من أمتع الأسئلة في الكلام.",
+ "rule": "<div class=\"formula\">If + ماضي → <i>would + verb</i></div>\n<p>بنستخدمه عشان <b>نتخيّل</b> حاجة مش حقيقية دلوقتي، أو صعب تحصل.</p>\n<p><b>الجملة ليها نصين:</b></p>\n<ul><li>نص الخيال (بعد if) بياخد ماضي بسيط: If I had a million dollars.</li><li>نص النتيجة بياخد would: I would buy a company.</li></ul>\n<p>⚠️ الفعل شكله ماضي، بس المعنى عن <b>دلوقتي</b>. الماضي هنا علامة إننا بنتخيل.</p>\n<p><b>كلمة were:</b></p>\n<ul><li>بتيجي مع كل الضمائر في الشرط ده: If I were و If it were.</li><li>في الكلام العادي هتسمع was كمان، بس were هي الأصح.</li><li>للنصيحة بنقول: If I were you, I'd accept.</li></ul>\n<p><b>الفرق عن الشرط الأول:</b></p>\n<ul><li>If you give me 20%, I'll invest: عرض حقيقي ممكن يحصل.</li><li>If I had a million, I'd invest: خيال، مامعاهوش مليون.</li></ul>",
+ "ex": [
+  "If I were a Shark, I'd invest in AI startups.",
+  "If I had a million dollars, I would travel the world."
+ ],
+ "items": [
+  [
+   "If I {were} a Shark, I'd invest in AI.",
+   [
+    "am",
+    "will be",
+    "would be"
+   ],
+   "لو كنت Shark كنت هستثمر في الـ AI.",
+   "هو مش Shark، ده خيال، فبعد If بييجي ماضي. وفي الشرط ده بنستخدم were مع كل الضمائر، حتى I."
+  ],
+  [
+   "If I had a million dollars, I {would buy} a company.",
+   [
+    "will buy",
+    "bought",
+    "would bought"
+   ],
+   "لو معايا مليون دولار كنت هشتري شركة.",
+   "ده نص النتيجة في موقف خيالي، فبياخد would + فعل على أصله. كلمة will كانت هتخليه عرض حقيقي."
+  ],
+  [
+   "If I were you, I{'d accept} the offer.",
+   [
+    "'ll accept",
+    "accepted",
+    "'d accepted"
+   ],
+   "لو مكانك كنت قبلت العرض.",
+   "جملة If I were you نصيحة خيالية (أنا مش إنت)، ونتيجتها would. الاختصار 'd هنا معناه would، وبعده accept على أصله."
+  ],
+  [
+   "What {would you do} if you won the lottery?",
+   [
+    "will you do",
+    "did you do",
+    "would you did"
+   ],
+   "كنت هتعمل إيه لو كسبت اليانصيب؟",
+   "السؤال عن نتيجة موقف خيالي، فبنستخدم would قبل you والفعل على أصله do."
+  ],
+  [
+   "If she {knew} the numbers, she wouldn't invest.",
+   [
+    "knows",
+    "would know",
+    "has known"
+   ],
+   "لو كانت تعرف الأرقام ماكانتش هتستثمر.",
+   "هي مش عارفة الأرقام، وإحنا بنتخيل العكس، فبعد If ماضي بسيط knew. كلمة would مابتجيش بعد If."
+  ],
+  [
+   "He would be richer if he {didn't spend} so much.",
+   [
+    "doesn't spend",
+    "wouldn't spend",
+    "not spent"
+   ],
+   "كان هيبقى أغنى لو مابيصرفش كده.",
+   "هو في الحقيقة بيصرف كتير، وبنتخيل العكس، فبنستخدم النفي بالماضي didn't spend."
+  ],
+  [
+   "If we {had} more time, we'd build a better app.",
+   [
+    "have",
+    "would have",
+    "will have"
+   ],
+   "لو معانا وقت أكتر كنا هنعمل أبلكيشن أحسن.",
+   "إحنا مامعاناش وقت، ده خيال، فبعد If بنقول had. كلمة would مكانها في نص النتيجة."
+  ],
+  [
+   "I {wouldn't do} that if I were you.",
+   [
+    "won't do",
+    "didn't do",
+    "don't do"
+   ],
+   "ماكنتش عملت كده لو مكانك.",
+   "دي نصيحة مع if I were you، والنتيجة بتاخد would، والنفي منها wouldn't."
+  ],
+  [
+   "If you could live anywhere, where {would you live}?",
+   [
+    "will you live",
+    "you would live",
+    "did you live"
+   ],
+   "لو تقدر تعيش في أي مكان، كنت هتعيش فين؟",
+   "السؤال عن نتيجة خيالية، فبنستخدم would you live. في السؤال would بتيجي قبل you."
+  ],
+  [
+   "If my English {were} perfect, I'd move to Canada.",
+   [
+    "is",
+    "will be",
+    "would be"
+   ],
+   "لو إنجليزيتي كانت ممتازة كنت هسافر كندا.",
+   "إنجليزيته مش ممتازة، وده خيال، فبنستخدم were مع my English كمان."
+  ],
+  [
+   "She'd say yes if you {asked} her nicely.",
+   [
+    "ask",
+    "would ask",
+    "will ask"
+   ],
+   "كانت هتوافق لو طلبت منها بلطف.",
+   "بعد if في الشرط الخيالي بييجي ماضي بسيط: asked. كلمة would موجودة أصلًا في النص الأول She'd."
+  ],
+  [
+   "If it {were} cheaper, everyone would buy it.",
+   [
+    "is",
+    "will be",
+    "be"
+   ],
+   "لو كان أرخص كان الكل هيشتريه.",
+   "هو غالي في الحقيقة، وبنتخيل إنه أرخص، فبنقول were مع it."
+  ]
+ ]
+}

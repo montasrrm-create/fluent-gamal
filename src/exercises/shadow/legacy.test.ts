@@ -1,18 +1,10 @@
-// fromLegacy on a REAL old lesson: data/ps.js (from the project root, where vitest runs) with a fake LESSONS array.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { runInNewContext } from "node:vm";
+// Every built-in lesson converts to valid step data.
+import { builtinLessons } from "../_core/builtin.fixture";
 import kind from "./kind";
 import { fromLegacy } from "./legacy";
 
-const oldLessons = (file: string): Record<string, unknown>[] => {
-  const ctx = { LESSONS: [] as Record<string, unknown>[] };
-  runInNewContext(readFileSync(join(process.cwd(), "data", file), "utf8"), ctx);
-  return ctx.LESSONS;
-};
-
 test("ps-01: the old sentences become valid {en} items", () => {
-  const L = oldLessons("ps.js").find(l => l.id === "ps-01")!;
+  const L = builtinLessons().find(l => l.id === "ps-01")!;
   const data = fromLegacy(L)!;
   expect(data.items[0]).toEqual({ en: "He's confident, but sometimes a bit arrogant." });
   expect(data.items).toHaveLength((L.shadow as unknown[]).length);

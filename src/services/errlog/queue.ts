@@ -1,4 +1,4 @@
-// The waiting queue and the device id in storage: same keys and limits as the old js/errlog.js.
+// The waiting queue and the device id in storage: keys and limits never changed.
 import type { Store } from "../contracts";
 import type { QueuedEvent } from "./event";
 
@@ -18,7 +18,7 @@ export function saveQueue(store: Store, q: QueuedEvent[]): void {
 
 /** this browser's random id (10 chars), made once; "nostore" when storage refuses */
 export function deviceId(store: Store, random: () => number): string {
-  // a raw string, exactly like js/errlog.js stores it, so a device keeps its id across the old and new app
+  // a raw string, as the first version stored it, so a device keeps its id
   const raw = store.readText(DEV_KEY);
   if (raw) return raw;
   const dev = random().toString(36).slice(2, 12);

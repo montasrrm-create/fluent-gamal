@@ -1,0 +1,86 @@
+.list {
+  display: grid;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.track {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.grow {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.up {
+  transform: rotate(180deg);
+}
+
+.body {
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.lessons {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: var(--tap);
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.head:focus-visible,
+.lesson:focus-visible {
+  outline: 2px solid var(--focus);
+}
+
+.done {
+  color: var(--success);
+}
+
+@media (width >= 900px) {
+  .list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

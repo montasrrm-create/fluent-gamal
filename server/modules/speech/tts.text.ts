@@ -1,4 +1,4 @@
-// The text of a clip: cleaned, checked and turned into a cache key. The browser cleans the same way (js/common.js ttsClean).
+// The text of a clip: cleaned, checked and turned into a cache key. The browser cleans the same way (src/services/audio/text.ts).
 import { sha256hex } from "../../core/crypto/encoding.ts";
 import { badRequest, HttpError } from "../../core/http/errors.ts";
 

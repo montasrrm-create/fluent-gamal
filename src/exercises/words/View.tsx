@@ -8,6 +8,7 @@ import { SpeakButton } from "../_core/SpeakButton";
 import type { ExerciseViewProps } from "../_core/view";
 import type { WordsItem } from "./kind";
 import { checkWords, type SelfReport } from "./check";
+import { Mixed } from "@ui/Mixed/Mixed";
 import css from "./View.module.css";
 
 const REPORTS: { report: SelfReport; label: string }[] = [
@@ -35,7 +36,7 @@ export default function WordsView({ item, onResult }: ExerciseViewProps<WordsIte
       </div>
       {shown ? (
         <>
-          <p class={css.meaning}>{item.ar}</p>
+          <p class={css.meaning}><Mixed text={item.ar} /></p>
           {item.ex && <SpeakButton text={item.ex} look="line" label="اسمع المثال" />}
         </>
       ) : (
@@ -44,7 +45,7 @@ export default function WordsView({ item, onResult }: ExerciseViewProps<WordsIte
       {shown && (
         <div class={css.reports}>
           {REPORTS.map(({ report: r, label }) => (
-            <Choice key={r} lang="ar" state={stateOf(r)} onPick={() => answer(r)}>{label}</Choice>
+            <Choice key={r} text={label} state={stateOf(r)} onPick={() => answer(r)} />
           ))}
         </div>
       )}

@@ -1,4 +1,4 @@
-// The learner's progress ⇄ their account (port of js/cloud.js lines 36-80). It protects progress, so it is strict:
+// The learner's progress ⇄ their account. It protects progress, so it is strict:
 // on sign-in the account copy is MERGED into the local one (GET → mergeState → PUT); a failed GET never leads to a PUT
 // (no blind overwrite of the account) and is retried on the next tick; a failed PUT is owed again until it goes through.
 // This file wires the triggers (auth changes, the 30 s tick, page hide); the moves themselves are in transfer.ts.
@@ -27,8 +27,8 @@ export function createSync(d: SyncDeps): Sync & { stop(): void } {
   const listeners = new Set<(s: SyncStatus) => void>();
   let last: SyncStatus | null = null;
   const c: Ctx = {
-    auth: d.auth, api: d.api, progress: d.progress, log: d.log,
-    st: { pulledFor: null, pulling: false, sending: 0, owed: false, error: false },
+    auth: d.auth, api: d.api, progress: d.progress, log: d.log, now: Date.now,
+    st: { pulledFor: null, pulling: false, sending: 0, owed: false, error: false, savedAt: null },
     emit() {
       const s = syncStatus(facts(c));
       if (s === last) return;
@@ -39,7 +39,7 @@ export function createSync(d: SyncDeps): Sync & { stop(): void } {
   const run = (p: Promise<void>) => { p.catch((e: unknown) => d.log.log("sync_failed", e instanceof Error ? e.message : String(e))); };
 
   const onAuth = (s: AuthState) => {
-    if (signedInUid(s) === null) Object.assign(c.st, { pulledFor: null, error: false });   // signed out: forget the account
+    if (signedInUid(s) === null) Object.assign(c.st, { pulledFor: null, error: false, savedAt: null });   // signed out: forget the account
     else if (needsPull(facts(c))) run(pull(c));
     c.emit();
   };
@@ -60,6 +60,7 @@ export function createSync(d: SyncDeps): Sync & { stop(): void } {
 
   return {
     status: () => syncStatus(facts(c)),
+    lastSaved: () => c.st.savedAt,
     subscribe(listener) {
       listeners.add(listener);
       return () => { listeners.delete(listener); };

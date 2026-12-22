@@ -1,0 +1,220 @@
+{
+ "id": "br-06",
+ "level": "B2",
+ "lvl": "B2",
+ "ar": "الرد الساحق: idioms للتحفيل بشياكة",
+ "min": 9,
+ "drill": "g-too",
+ "intro": "آخر فصل في الحكاية: بعد سنتين، مستوى <b>Ziko</b> وقع، والليلة بيواجه <b>Venom</b>، رابر صغير مغرور بيحفّل عليه بكلام اسمه <b>trash talk</b>، و<b>Nour</b> في الصف الأول. هتتعلم تعبيرات التحفيل، و too و enough و so و such، والأهم: إزاي ترد على إهانة بذكاء من غير شتيمة.",
+ "words": [
+  [
+   "all bark and no bite",
+   "كلام كتير ومافيش فعل",
+   "He's all bark and no bite."
+  ],
+  [
+   "out of your league",
+   "أعلى من مستواك",
+   "This battle is out of your league."
+  ],
+  [
+   "step up",
+   "ترفع مستواك / تتقدّم للتحدي",
+   "It's time to step up."
+  ],
+  [
+   "fall off",
+   "يقع / مستواه ينزل",
+   "He used to be great, but he fell off."
+  ],
+  [
+   "talk trash",
+   "يحفّل / يتكلم بثقة على الخصم",
+   "Stop talking trash and rap."
+  ],
+  [
+   "hype",
+   "حماس مبالغ فيه / دوشة",
+   "Too much hype, too little skill."
+  ],
+  [
+   "comeback",
+   "رد قوي / رجوع بعد غياب",
+   "What a comeback!"
+  ],
+  [
+   "hold your own",
+   "تثبت وتقف قصاد الأقوى",
+   "She held her own against a legend."
+  ]
+ ],
+ "gloss": [
+  [
+   "costume",
+   "بدلة تنكرية"
+  ]
+ ],
+ "story": {
+  "title": "The Comeback",
+  "text": "Two years after Nour's first open mic, things were different. Nour had her own fans now. And Ziko? He [fell off|fall off]. He lost two battles in a row, and new rappers laughed at him online.\n\nTonight he was battling Venom — young, loud, and full of [hype]. Nour was in the front row. Venom went first and [talked trash|talk trash] for two minutes. \"Ziko, you're the 'Previously on…' part of the show. Everybody presses Skip! This stage is [out of your league|out of your league] now.\"\n\nThe crowd went crazy. It was such a strong round that people thought it was over.\n\nThen Ziko [stepped up|step up]. He didn't shout. He just smiled.\n\n\"You call me old? Look closer, kid: 'old' is sitting inside 'gold'. Your name is Venom, but you're [all bark and no bite]. A snake that only barks? That's not venom. That's a dog in a [costume]. You've got enough followers, but not enough bars.\"\n\nSilence. Then the whole room exploded.\n\nVenom tried to [hold his own|hold your own], but his second round was too slow and not sharp enough. Ziko won three rounds to zero. It wasn't just a win. It was a [comeback].\n\nAfter the battle, Nour hugged him. \"You didn't shout once,\" she said. Ziko smiled. \"I never need to. I just listen. His words give me my bars.\""
+ },
+ "skill": {
+  "name": "سرعة البديهة",
+  "title": "تقلب الإهانة لصالحك: رد Ziko في 3 حركات",
+  "html": "<p>Venom قال كلام كتير وعالي، وZiko رد بـ 4 سطور بس وكسب. ليه؟ لأنه استخدم <b>3 حركات</b> تنفع في أي موقف:</p>\n<ol><li><b>اهدى واسمع</b>: ابتسامة وثانيتين سكوت. الهدوء بيقول للجمهور «أنا مش متهز» قبل ما تفتح بقك، وبيديك وقت تفكّر.</li>\n<li><b>خد كلمته واقلبها</b> (<span class=\"en\">flip</span>): Venom قال عليه «قديم»، فـ Ziko رد إن <span class=\"en\">old</span> قاعدة جوه <span class=\"en\">gold</span>. واسم Venom نفسه بقى ضده: تعبان مابيعضّش وكله نباح؟ ده كلب لابس بدلة تعبان. مش محتاج تألّف من الصفر، خصمك إداك المادة.</li>\n<li><b>اقفل بجملة قصيرة</b>: آخر سطر قصير وواضح، والكلمة المهمة في الآخر، زي ما اتعلمنا في درس الـ punchline.</li></ol>\n<p>⚠️ الشتيمة مش رد ذكي. بتقول للناس إنك اتضايقت، يعني الخصم كسب.</p>\n<p><b>في حياتك</b>: لو حد قال «إنجليزيتك وحشة»، جرّب: <span class=\"en\">Maybe. But it's better than yesterday, and that's enough for me.</span> هادي، بياخد كلامه، وبيقفل بثقة.</p>",
+  "terms": [
+   [
+    "comeback",
+    "رد سريع وذكي"
+   ],
+   [
+    "flip the script",
+    "تقلب الموقف لصالحك"
+   ],
+   [
+    "keep your cool",
+    "تحافظ على هدوءك"
+   ],
+   [
+    "quick wit",
+    "سرعة البديهة"
+   ]
+  ]
+ },
+ "note": {
+  "title": "too / enough / so / such في التحفيل",
+  "html": "<p><b class=\"en\">too</b> + صفة: <span class=\"en\">You're too slow.</span></p>\n<p>صفة + <b class=\"en\">enough</b>: <span class=\"en\">not sharp enough</span> · <b class=\"en\">enough</b> + اسم: <span class=\"en\">enough followers</span></p>\n<p><b class=\"en\">so</b> + صفة: <span class=\"en\">You talk so much.</span> · <b class=\"en\">such a</b> + صفة + اسم: <span class=\"en\">such a strong round</span></p>",
+  "ex": [
+   "You've got enough followers, but not enough bars.",
+   "You're all bark and no bite.",
+   "It was such a strong round."
+  ]
+ },
+ "gaps": [
+  [
+   "He talks a lot but never does anything. He's all bark and no ___.",
+   "bite",
+   "تعبير all bark and no bite معناه كلام كتير من غير فعل، زي كلب بينبح ومابيعضّش."
+  ],
+  [
+   "He was the best, but in the last two years he ___.",
+   "fell off",
+   "كلمة fell off معناها مستواه وقع، والدليل إنه كان الأحسن قبل كده."
+  ],
+  [
+   "This level is too high for you. It's out of your ___.",
+   "league",
+   "تعبير out of your league معناه أعلى من مستواك، و too high بتشرحه."
+  ],
+  [
+   "Everyone was talking about him. Too much ___.",
+   "hype",
+   "كلمة hype معناها دوشة وكلام كتير على حد، و everyone was talking بتوضح."
+  ],
+  [
+   "Nobody believed in him, but he won. What a ___!",
+   "comeback",
+   "كلمة comeback معناها رجعة قوية: محدش صدّقه وكسب."
+  ]
+ ],
+ "quiz": [
+  [
+   "\"She held her own against a legend.\" Did she lose badly?",
+   [
+    "Yes",
+    "No — she stayed strong",
+    "She didn't battle",
+    "She fell off"
+   ],
+   1,
+   "تعبير hold your own معناه ثبت قدام حد أقوى منه. ممكن ماتكسبش، بس ماتهزّتش ومابانش عليها ضعف."
+  ],
+  [
+   "Which is correct?",
+   [
+    "You're not enough good.",
+    "You're not good enough.",
+    "You're enough not good.",
+    "You're good not enough."
+   ],
+   1,
+   "كلمة enough بتيجي بعد الصفة: good enough. وكلمة not بتيجي بعد are على طول."
+  ],
+  [
+   "\"It was ___ a strong round.\"",
+   [
+    "so",
+    "such",
+    "too",
+    "enough"
+   ],
+   1,
+   "بعدها a + صفة + اسم (a strong round)، فبنستخدم such. أما so فبعدها صفة لوحدها: so strong."
+  ],
+  [
+   "Venom called Ziko old. What did Ziko do with that word?",
+   [
+    "He ignored it",
+    "He agreed and went home",
+    "He flipped it: 'old' is inside 'gold'",
+    "He shouted louder"
+   ],
+   2,
+   "دي حركة الـ flip: خد كلمة الخصم old ولقاها جوه gold، فالشتيمة بقت مدح. الرد بالكلمة نفسها أقوى من الصوت العالي."
+  ],
+  [
+   "If someone talks trash to you, what's YOUR style?",
+   [
+    "Stay calm and smile like Ziko",
+    "Shout louder",
+    "Ignore them completely",
+    "Make a joke"
+   ],
+   -1,
+   "مفيش إجابة غلط هنا. زيكو كسب بالهدوء، لأن اللي بيتعصب بيبيّن إن الكلام وجعه. قول أسلوبك: <span class=\"en\">I usually… because…</span>"
+  ]
+ ],
+ "order": [
+  {
+   "en": "You are all bark and no bite",
+   "ar": "إنت كلام كتير ومفيش فعل",
+   "why": "كلمة all هنا معناها «كله على بعضه»، والتعبير ثابت: bark قبل bite."
+  },
+  {
+   "en": "This stage is out of your league",
+   "ar": "المسرح ده أعلى من مستواك",
+   "why": "تعبير out of + your league ثابت، وقبله is."
+  },
+  {
+   "en": "You talk so much but say nothing",
+   "ar": "بتتكلم كتير أوي بس مابتقولش حاجة",
+   "why": "كلمة so much بتيجي بعد الفعل talk. و nothing فيها النفي جاهز، فقلنا say من غير don't."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "إنت بتتكلم كتير أوي، بس سطورك مش حادة كفاية.",
+   "en": "You talk so much, but your bars aren't sharp enough.",
+   "why": "كلمة enough بتيجي بعد الصفة: sharp enough. و bars جمع، فقلنا aren't."
+  },
+  {
+   "ar": "ماتردش بشتيمة: خد كلمته واقلبها عليه.",
+   "en": "Don't answer with an insult: take his word and flip it.",
+   "why": "النهي بـ Don't + فعل. و flip it معناها اقلبها، و it في النص أو بعد الفعل على طول."
+  },
+  {
+   "ar": "كانت رجعة قوية لدرجة إن القاعة كلها انفجرت.",
+   "en": "It was such a strong comeback that the whole room exploded.",
+   "why": "كلمة comeback اسم، فقلنا such a strong comeback. و that معناها لدرجة إن."
+  }
+ ],
+ "shadow": [
+  "You're all bark and no bite.",
+  "A snake that only barks is a dog in a costume.",
+  "It wasn't just a win. It was a comeback."
+ ],
+ "mission": [
+  "Someone tells you: \"Your English is too weak for this job.\" Write a 4 to 6 line comeback with Ziko's 3 moves: stay calm, flip their words, end with a short strong line. Use too, enough, so or such. No insults!",
+  "ابدأ هادي، خد كلمة weak أو too منه واقلبها، واقفل بسطر قصير قوي. استخدم too و enough و so و such، ومن غير أي شتيمة."
+ ]
+}

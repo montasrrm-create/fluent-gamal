@@ -1,0 +1,207 @@
+{
+ "id": "hp-01",
+ "level": "B1",
+ "ar": "نيفيل: الولد اللي عمره ما استسلم",
+ "min": 8,
+ "intro": "<b>هاري بوتر</b> سلسلة روايات وأفلام عن ولد يتيم يكتشف إنه ساحر، ويروح يدرس في <b>Hogwarts</b>: مدرسة داخلية للسحرة جوه قلعة ضخمة. <b>Neville</b> واحد من زمايله: خجول، وإيده تقيلة، وبيترعب من مدرس قاسي اسمه <b>Snape</b>. كله كان بيقول عليه «مش هيطلع منه حاجة»… بس استنى تشوف آخرته. في حكايته 6 phrasal verbs (فعل + حرف صغير بيغيّر معناه). اسمعها الأول من غير ما تقرا.",
+ "words": [
+  [
+   "give up",
+   "يستسلم / يبطّل",
+   "Don't give up on your dreams."
+  ],
+  [
+   "stand up for",
+   "يدافع عن (حد أو حاجة)",
+   "Always stand up for your friends."
+  ],
+  [
+   "stand up to",
+   "يقف قصاد حد ويواجهه",
+   "He stood up to the bigger boys."
+  ],
+  [
+   "find out",
+   "يكتشف / يعرف معلومة جديدة",
+   "I found out the truth last night."
+  ],
+  [
+   "look up to",
+   "يعتبره قدوة",
+   "I look up to my father."
+  ],
+  [
+   "turn out",
+   "يطلع في الآخر / يتضح إن",
+   "The test turned out to be easy."
+  ],
+  [
+   "clumsy",
+   "أخرق / إيده تقيلة",
+   "I'm so clumsy — I broke another glass."
+  ],
+  [
+   "brave",
+   "شجاع",
+   "You were really brave today."
+  ]
+ ],
+ "gloss": [
+  [
+   "wizard",
+   "ساحر"
+  ],
+  [
+   "forgetful",
+   "كتير النسيان"
+  ]
+ ],
+ "story": {
+  "title": "Neville Longbottom: The Boy Who Never Gave Up",
+  "text": "When Neville first arrived at Hogwarts, nobody expected much from him. He was [clumsy], he forgot everything, and he was scared of almost everyone — especially Professor Snape. Some days, he just wanted to [give up].\n\nBut Neville had something special. He always [stood up for|stand up for] what was right. In his first year, he even [stood up to|stand up to] his own friends when he thought they were breaking the rules.\n\nAs the years passed, Neville [found out|find out] that being [brave] doesn't mean you're never afraid. He [looked up to|look up to] his parents, who had fought against dark [wizards|wizard], and he wanted to make them proud.\n\nIn the end, the shy, [forgetful] boy [turned out|turn out] to be one of the bravest heroes of the whole story."
+ },
+ "skill": {
+  "name": "قوس تطوّر الشخصية",
+  "title": "3 أسئلة تحلل بيها أي شخصية: Neville كمثال",
+  "html": "<p>أي شخصية حلوة في قصة (أو في الحياة) تقدر تفهمها بـ 3 أسئلة:</p>\n<ol><li><b>عايز إيه؟</b> (<span class=\"en\">motivation</span>): Neville كان عايز يخلّي أهله فخورين بيه.</li>\n<li><b>خايف من إيه؟</b> (<span class=\"en\">fear</span>): خايف يفشل، وخايف من Snape، وخايف يبان ضعيف قدام الناس.</li>\n<li><b>اتغيّر إزاي؟</b> (<span class=\"en\">character arc</span>): من ولد بيترعش لواحد بيقف قصاد الكل.</li></ol>\n<p>💡 سر قوس Neville: الشجاعة ماجتش مرة واحدة. اتبنت من مواقف صغيرة: مرة يقف قصاد صحابه، ومرة يدافع عن حد. يعني الـ <span class=\"en\">growth</span> بيحصل بخطوات صغيرة، مش بمعجزة.</p>\n<p>في حياتك: لو حاسس إنك «مش هيطلع منك حاجة»، اسأل نفسك الـ 3 أسئلة، واختار موقف صغير واحد الأسبوع ده تبقى فيه أشجع حبة صغيرين.</p>",
+  "terms": [
+   [
+    "motivation",
+    "الدافع: الشخص عايز إيه"
+   ],
+   [
+    "fear",
+    "الخوف اللي بيحرّك الشخصية"
+   ],
+   [
+    "character arc",
+    "قوس التطوّر: الشخصية اتغيرت إزاي من الأول للآخر"
+   ],
+   [
+    "growth",
+    "النمو / التطوّر"
+   ]
+  ]
+ },
+ "gaps": [
+  [
+   "Hermione never ___ when a spell was difficult. She tried again and again until she got it right.",
+   "gave up",
+   "كلمة give up معناها يستسلم، و tried again and again عكسها، فمعنى never gave up إنها كمّلت."
+  ],
+  [
+   "In the end, Harry ___ that Snape had been protecting him all along.",
+   "found out",
+   "كلمة find out معناها يكتشف معلومة، وماضيها found out."
+  ],
+  [
+   "Ron ___ his older brothers, especially Bill and Charlie.",
+   "looked up to",
+   "كلمة look up to معناها يعتبره قدوة، وده بيبقى مع حد أكبر أو أنجح."
+  ],
+  [
+   "Harry ___ Draco when Draco was laughing at Neville.",
+   "stood up to",
+   "كلمة stand up to معناها يقف قصاد حد، و Draco هو اللي كان بيضايق."
+  ],
+  [
+   "Hermione always ___ the younger students when people laughed at them.",
+   "stood up for",
+   "كلمة stand up for معناها يدافع عن حد، والطلبة الصغيرين هم اللي محتاجين دفاع."
+  ],
+  [
+   "Their kind new teacher ___ to be a wolf at night!",
+   "turned out",
+   "كلمة turn out معناها يطلع في الآخر عكس المتوقع: مدرس طيب طلع ديب."
+  ]
+ ],
+ "quiz": [
+  [
+   "My boss shouted at everyone, but Sara ___ him. She told him he was wrong.",
+   [
+    "stood up for",
+    "stood up to",
+    "looked up to",
+    "gave up"
+   ],
+   1,
+   "<b>stand up to</b> = تواجه حد أقوى منك. أما <b>stand up for</b> فمعناها تدافع عن حد تاني أو عن فكرة."
+  ],
+  [
+   "\"I look up to my brother\" means…",
+   [
+    "I'm taller than my brother",
+    "I respect my brother and want to be like him",
+    "I'm looking at my brother",
+    "I help my brother"
+   ],
+   1,
+   "<b>look up to</b> = تعتبره قدوة. عكسها <b>look down on</b> = تبص له من فوق وتحتقره."
+  ],
+  [
+   "The party ___ to be really boring.",
+   [
+    "found out",
+    "gave up",
+    "turned out",
+    "stood up"
+   ],
+   2,
+   "<b>turn out to be</b> = يطلع في الآخر. مثال: The new guy turned out to be funny."
+  ],
+  [
+   "How did you ___ about the surprise party?",
+   [
+    "find out",
+    "turn out",
+    "give up",
+    "look up"
+   ],
+   0,
+   "كلمة find out about معناها تعرف بخبر كان مستخبي. أما turn out فمعناها يطلع في الآخر، و look up يدوّر على معلومة."
+  ]
+ ],
+ "order": [
+  {
+   "en": "I will never give up",
+   "ar": "عمري ما هستسلم",
+   "why": "كلمة never بتيجي بين will والفعل: will never give up."
+  },
+  {
+   "en": "She found out the truth",
+   "ar": "هي عرفت الحقيقة",
+   "why": "الفعل found out ماييجيش بينه وبين الحرف حاجة هنا، وبعده the truth."
+  },
+  {
+   "en": "He turned out to be a hero",
+   "ar": "طلع في الآخر بطل",
+   "why": "كلمة turned out بعدها to be + الوصف: طلع بطل."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "نيفيل كان خايف، بس عمره ما استسلم.",
+   "en": "Neville was scared, but he never gave up.",
+   "why": "كلمة never معاها الفعل مثبت gave up. مانقولش didn't never لأن النفي مرة واحدة."
+  },
+  {
+   "ar": "طلع في الآخر من أشجع الأبطال في القصة.",
+   "en": "In the end, he turned out to be one of the bravest heroes.",
+   "why": "تعبير one of the بعده صفة عليا واسم جمع: one of the bravest heroes."
+  },
+  {
+   "ar": "أنا معتبر أهلي قدوة عشان عمرهم ما استسلموا.",
+   "en": "I look up to my parents because they never gave up.",
+   "why": "كلمة look up to مضارع لأنها حقيقة مستمرة. و never gave up ماضي، ومثبت بعد never."
+  }
+ ],
+ "shadow": [
+  "Don't give up.",
+  "I look up to my parents.",
+  "He turned out to be really brave."
+ ],
+ "mission": [
+  "Pick a character you love (book, film, series or game). Answer the 3 questions: What do they want? What are they afraid of? How did they change? Write 4–6 sentences with 2 of the new words from this lesson (stand up to, find out…).",
+  "اختار شخصية بتحبها وجاوب على الـ 3 أسئلة. مثلًا: At first, he was… but he turned out to be… He never gave up because…"
+ ]
+}

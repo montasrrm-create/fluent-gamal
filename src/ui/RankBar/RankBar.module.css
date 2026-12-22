@@ -1,0 +1,9 @@
+.rank {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.hint {
+  color: var(--text-2);
+  font-size: 0.9rem;
+}

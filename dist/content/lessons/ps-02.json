@@ -1,0 +1,366 @@
+{
+ "id": "ps-02",
+ "track": "ps",
+ "lvl": "B1",
+ "title": "العلاقات: اتعرّفنا، اتخانقنا، رجعنا",
+ "minutes": 8,
+ "words": [
+  [
+   "get along (with)",
+   "يتفاهم / علاقته كويسة بحد",
+   "I get along with my boss."
+  ],
+  [
+   "fall out (with)",
+   "يتخانق ويبعد عن حد",
+   "They fell out over money."
+  ],
+  [
+   "break up",
+   "ينفصلوا (علاقة)",
+   "We broke up last year."
+  ],
+  [
+   "get back together",
+   "يرجعوا لبعض",
+   "They got back together."
+  ],
+  [
+   "make up",
+   "يتصالحوا",
+   "They argued, then made up."
+  ],
+  [
+   "open up (to)",
+   "يفتح قلبه / يحكي اللي جواه",
+   "It's hard for me to open up."
+  ],
+  [
+   "drift apart",
+   "يبعدوا عن بعض بالتدريج",
+   "We drifted apart after college."
+  ],
+  [
+   "mindset",
+   "طريقة التفكير",
+   "We have different mindsets."
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Different Mindsets",
+    "text": "Sara and Ali met at university. At first, they [got along|get along (with)] perfectly. They laughed at the same jokes and talked for hours.\n\nBut after graduation, things changed. Ali wanted to travel and take risks, while Sara wanted stability. They had different [mindsets|mindset]. They argued more and more, and eventually they [broke up|break up].\n\nFor months they didn't talk. Ali felt they had [drifted apart|drift apart] for good. Then one night, Sara sent him a long message. She [opened up|open up (to)] about how she really felt. She didn't write \"You never cared.\" She wrote, \"I felt alone when we stopped talking, and I miss our long conversations.\"\n\nThey met, talked honestly, and [made up|make up]. Two months later, they [got back together|get back together] — this time with a better understanding of each other.",
+    "glossary": [
+     [
+      "get along (with)",
+      "يتفاهم / علاقته كويسة بحد"
+     ],
+     [
+      "mindset",
+      "طريقة التفكير"
+     ],
+     [
+      "break up",
+      "ينفصلوا (علاقة)"
+     ],
+     [
+      "drift apart",
+      "يبعدوا عن بعض بالتدريج"
+     ],
+     [
+      "open up (to)",
+      "يفتح قلبه / يحكي اللي جواه"
+     ],
+     [
+      "make up",
+      "يتصالحوا"
+     ],
+     [
+      "get back together",
+      "يرجعوا لبعض"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "skill",
+   "data": {
+    "name": "التواصل بعد الخناقة",
+    "title": "إزاي تصلّح علاقة: رسالة سارة اللي غيّرت كل حاجة",
+    "html": "<p>سارة وعلي مارجعوش عشان «الزمن بيداوي». رجعوا عشان سارة <b>فتحت قلبها</b> بطريقة صح. وده تقدر تعمله بـ 3 خطوات:</p>\n<ol><li><b>اتكلم عن إحساسك مش عن غلطه</b>: بدل «إنت عمرك ما اهتميت»، قول «أنا حسيت إني لوحدي». اسمها <span class=\"en\">I-statements</span>: <span class=\"en\">I felt…</span> بدل <span class=\"en\">You always…</span></li>\n<li><b>افهم طريقة تفكيره</b> (<span class=\"en\">mindset</span>): علي كان عايز مغامرة، وسارة عايزة استقرار. محدش فيهم غلطان، هما بس مختلفين.</li>\n<li><b>اتفقوا على حاجة جديدة</b>: مش «نرجع زي الأول»، لكن «نرجع بفهم أحسن».</li></ol>\n<p>💡 الخناقة مش هي اللي بتبوّظ العلاقات. اللي بيبوّظها السكوت الطويل اللي بيخلّي الناس <span class=\"en\">drift apart</span>.</p>\n<p>في حياتك: فيه حد بعدت عنه من غير سبب واضح؟ رسالة صغيرة فيها <span class=\"en\">I-statement</span> ممكن تفتح الباب تاني.</p>",
+    "terms": [
+     [
+      "I-statement",
+      "جملة بتبدأ بإحساسك مش باتهام"
+     ],
+     [
+      "conflict",
+      "خلاف"
+     ],
+     [
+      "compromise",
+      "حل وسط"
+     ],
+     [
+      "open up",
+      "يفتح قلبه"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "ماتترجمش حرفي من العربي",
+    "html": "<p>جملة مترجمة حرفي من العربي:</p><p class=\"en\">❌ we broke up for difference in the background in our minds, but we come back today</p>\n<p>بشكل طبيعي:</p><p class=\"en\">✅ We broke up <b>because of</b> differences in our <b>mindsets</b>, but we <b>got back together</b> today.</p>\n<p>أو: <span class=\"en\">We broke up because we <b>had different mindsets</b>, but today we <b>got back together</b>. I don't know how or why, but <b>that's what happened</b>.</span></p>",
+    "examples": [
+     "We broke up because we had different mindsets.",
+     "We got back together today.",
+     "I don't know how or why, but that's what happened."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "get along (with)",
+      "ar": "يتفاهم / علاقته كويسة بحد",
+      "ex": "I get along with my boss."
+     },
+     {
+      "en": "fall out (with)",
+      "ar": "يتخانق ويبعد عن حد",
+      "ex": "They fell out over money."
+     },
+     {
+      "en": "break up",
+      "ar": "ينفصلوا (علاقة)",
+      "ex": "We broke up last year."
+     },
+     {
+      "en": "get back together",
+      "ar": "يرجعوا لبعض",
+      "ex": "They got back together."
+     },
+     {
+      "en": "make up",
+      "ar": "يتصالحوا",
+      "ex": "They argued, then made up."
+     },
+     {
+      "en": "open up (to)",
+      "ar": "يفتح قلبه / يحكي اللي جواه",
+      "ex": "It's hard for me to open up."
+     },
+     {
+      "en": "drift apart",
+      "ar": "يبعدوا عن بعض بالتدريج",
+      "ex": "We drifted apart after college."
+     },
+     {
+      "en": "mindset",
+      "ar": "طريقة التفكير",
+      "ex": "We have different mindsets."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "get along (with)",
+      "يتفاهم / علاقته كويسة بحد"
+     ],
+     [
+      "fall out (with)",
+      "يتخانق ويبعد عن حد"
+     ],
+     [
+      "break up",
+      "ينفصلوا (علاقة)"
+     ],
+     [
+      "get back together",
+      "يرجعوا لبعض"
+     ],
+     [
+      "make up",
+      "يتصالحوا"
+     ],
+     [
+      "open up (to)",
+      "يفتح قلبه / يحكي اللي جواه"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "I ___ with the people at work — we're like a family.",
+      "answer": "get along",
+      "why": "كلمة get along معناها متفاهمين، و like a family بتأكد العلاقة الحلوة."
+     },
+     {
+      "text": "They ___ after five years together. It was sad.",
+      "answer": "broke up",
+      "why": "كلمة break up معناها ينفصلوا، و It was sad بتوضح. الماضي broke up."
+     },
+     {
+      "text": "We argued yesterday, but we ___ this morning.",
+      "answer": "made up",
+      "why": "كلمة make up هنا معناها يتصالحوا، وده عكس argued اللي قبلها. الماضي made up."
+     },
+     {
+      "text": "He finds it hard to ___ about his feelings.",
+      "answer": "open up",
+      "why": "كلمة open up معناها يفضفض ويتكلم عن مشاعره، وبعدها about."
+     },
+     {
+      "text": "We were best friends in school, but we ___ over time.",
+      "answer": "drifted apart",
+      "why": "كلمة drift apart معناها يبعدوا واحدة واحدة من غير خناقة، و over time بتأكد."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "\"رجعنا لبعض\" =",
+      "options": [
+       "We met again.",
+       "We returned together.",
+       "We got back together.",
+       "We went home."
+      ],
+      "answer": 2,
+      "why": "تعبير get back together معناه الاتنين اللي سابوا بعض رجعوا. أما met again فمعناها اتقابلوا تاني بس."
+     },
+     {
+      "q": "\"They fell out\" means…",
+      "options": [
+       "They fell on the ground",
+       "They had an argument and stopped being friends",
+       "They went outside",
+       "They fell in love"
+      ],
+      "answer": 1,
+      "why": "كلمة fall out معناها يتخانقوا ومايبقوش زي الأول. مش معناها وقعوا، لأن معنى الـ phrasal verb غير معنى الفعل."
+     },
+     {
+      "q": "Which is correct?",
+      "options": [
+       "We broke up for differences.",
+       "We broke up because of differences.",
+       "We broke up of differences.",
+       "We broke because differences."
+      ],
+      "answer": 1,
+      "why": "كلمة because of بعدها اسم زي differences. أما because لوحدها فبعدها جملة كاملة فيها فاعل وفعل."
+     },
+     {
+      "q": "Opposite of \"get along with\":",
+      "options": [
+       "make up with",
+       "fall out with",
+       "open up to",
+       "get back together with"
+      ],
+      "answer": 1,
+      "why": "كلمة get along with معناها متفاهم مع، وعكسها fall out with يتخانق مع. أما make up فمعناها يتصالح."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "We broke up because of our different mindsets",
+      "ar": "انفصلنا بسبب اختلاف طريقة تفكيرنا",
+      "why": "كلمة because of بعدها اسم، وهنا our different mindsets. أما because لوحدها فبعدها جملة."
+     },
+     {
+      "en": "We got back together today",
+      "ar": "رجعنا لبعض النهارده",
+      "why": "كلمة get back together معناها يرجعوا لبعض، والوقت today في الآخر."
+     },
+     {
+      "en": "I don't know how but that's what happened",
+      "ar": "مش عارف إزاي، بس ده اللي حصل",
+      "why": "بعد I don't know how بنكمل بـ but، وبعدها that's what happened، يعني ده اللي حصل."
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "اتخانقنا امبارح، بس اتصالحنا الصبح.",
+      "en": "We argued yesterday, but we made up this morning.",
+      "why": "حدثين في أوقات خلصت: yesterday و this morning، فالاتنين ماضي بسيط."
+     },
+     {
+      "ar": "بدل ما تقوله إنت أناني، قوله أنا حسيت إني لوحدي.",
+      "en": "Instead of saying 'you're selfish', say 'I felt alone'.",
+      "why": "كلمة Instead of بعدها saying بـ ing لأن of حرف جر. و felt ماضي feel."
+     },
+     {
+      "ar": "بعدنا عن بعض عشان ماحدش فينا فتح قلبه.",
+      "en": "We drifted apart because neither of us opened up.",
+      "why": "كلمة neither of us معناها ولا واحد فينا، وفيها النفي جاهز، فالفعل مثبت opened up."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "We broke up because we had different mindsets."
+     },
+     {
+      "en": "We made up and got back together."
+     },
+     {
+      "en": "It's hard for me to open up."
+     }
+    ]
+   }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Write a short message to someone you drifted apart from or fell out with (real or imagined). Open up with 2 I-statements (I felt…, I miss…) and suggest one way to make up. 4–6 sentences.",
+    "example": "مثال: Hi, I know we haven't talked for a while. I felt… I miss… Can we meet and talk?",
+    "words": [
+     "get along (with)",
+     "fall out (with)",
+     "break up",
+     "get back together",
+     "make up",
+     "open up (to)",
+     "drift apart",
+     "mindset"
+    ]
+   }
+  }
+ ],
+ "intro": "الدرس اللي فات حللنا شخصيات الناس؛ النهارده العلاقات اللي بينهم. <b>سارة</b> و<b>علي</b> اتعرّفوا في الجامعة، وبعدين اتخانقوا وبعدوا، ورجعوا تاني. هتتعلم تحكي عن أي علاقة أو صحوبية بالإنجليزي بشكل طبيعي، وإزاي رسالة واحدة صح ممكن تصلّح علاقة.",
+ "drill": "g-used"
+}

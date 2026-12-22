@@ -1,0 +1,156 @@
+{
+ "id": "g-past",
+ "t": "hp",
+ "lvl": "A2",
+ "level": "A2",
+ "en": "Past simple vs past continuous",
+ "ar": "الماضي البسيط والماضي المستمر",
+ "hook": "أي حكاية حلوة فيها <b>خلفية شغالة</b> (كان بيمشي…) وفجأة <b>حدث يقطعها</b> (لقى…). ده سر الحكي بالإنجليزي.",
+ "rule": "<div class=\"formula\">الخلفية الشغالة → <i>was / were + ing</i><br>الحدث اللي حصل → <i>V2 (saw, fell)</i></div>\n<p>تخيّل مشهد فيلم: فيه حاجة شغالة في الخلفية، وفجأة حصل حدث.</p>\n<p><b>الماضي المستمر (was walking):</b></p>\n<ul><li>للحاجة اللي كانت شغالة وماخلصتش وقتها.</li><li>بنقول was مع I و he و she و it، وبنقول were مع you و we و they.</li></ul>\n<p><b>الماضي البسيط (saw):</b></p>\n<ul><li>للحدث القصير اللي حصل وخلص.</li><li>لو أحداث ورا بعض في الحكاية، كلها ماضي بسيط: He smiled and left.</li><li>في النفي والسؤال بنستخدم did، والفعل بيرجع لأصله: I didn't see.</li></ul>\n<p><b>الربط بينهم:</b></p>\n<ul><li>كلمة when بتيجي قبل الحدث القصير: when he saw the ghost.</li><li>كلمة while بتيجي قبل الخلفية الطويلة: while Ron was sleeping.</li></ul>\n<p>⚠️ كلمة during معناها برضه «وقت كذا»، بس بعدها اسم مش جملة: during the lesson.</p>",
+ "ex": [
+  "Harry was walking to class when he saw the ghost.",
+  "While Ron was sleeping, Scabbers escaped."
+ ],
+ "items": [
+  [
+   "Harry {was walking} to class when he saw Peeves.",
+   [
+    "walked",
+    "is walking",
+    "were walking"
+   ],
+   "هاري كان ماشي للفصل لما شاف بيفز.",
+   "المشي كان شغال، وفجأة شاف Peeves وقطع عليه. الخلفية الشغالة بتاخد was + ing. ومع Harry بنقول was مش were."
+  ],
+  [
+   "While Ron was sleeping, Scabbers {escaped}.",
+   [
+    "was escaping",
+    "escapes",
+    "escape"
+   ],
+   "وهو رون نايم، سكابرز هرب.",
+   "هروب Scabbers حدث قصير حصل مرة وخلص وسط نوم Ron، فبياخد ماضي بسيط escaped."
+  ],
+  [
+   "Hermione {was reading} when the lights went out.",
+   [
+    "read",
+    "is reading",
+    "were reading"
+   ],
+   "هيرميون كانت بتقرا لما النور قطع.",
+   "القراية كانت شغالة لما النور قطع، يعني خلفية، فبنقول was reading. و Hermione مفرد فمابناخدش were."
+  ],
+  [
+   "Neville {fell} off his broom during the first lesson.",
+   [
+    "was falling",
+    "falls",
+    "felt"
+   ],
+   "نيفيل وقع من على المكنسة في أول حصة.",
+   "الوقوع حدث لحظي حصل وخلص، فبنستخدم الماضي البسيط من fall وهو fell. خد بالك، كلمة felt ماضي feel يعني حَس."
+  ],
+  [
+   "What {were you doing} at midnight, Potter?",
+   [
+    "did you doing",
+    "was you doing",
+    "you were doing"
+   ],
+   "كنت بتعمل إيه الساعة 12 بالليل يا بوتر؟",
+   "السؤال عن حاجة كانت شغالة وقت معيّن (at midnight)، فبنستخدم الماضي المستمر. ومع you بنقول were، وفي السؤال were بتيجي الأول."
+  ],
+  [
+   "The students were eating dinner when the troll {appeared}.",
+   [
+    "was appearing",
+    "appears",
+    "appeared it"
+   ],
+   "الطلبة كانوا بياكلوا لما الترول ظهر.",
+   "الأكل كان شغال، وظهور الترول هو الحدث اللي قطعه، فبياخد ماضي بسيط appeared."
+  ],
+  [
+   "I {didn't see} the Snitch.",
+   [
+    "didn't saw",
+    "wasn't see",
+    "not saw"
+   ],
+   "أنا ماشفتش السنيتش.",
+   "كلمة didn't شايلة الماضي لوحدها، فالفعل بعدها بيرجع لأصله see. عشان كده didn't saw فيها ماضي مرتين."
+  ],
+  [
+   "It {was raining} hard during the Quidditch match.",
+   [
+    "rained hardly",
+    "is raining",
+    "were raining"
+   ],
+   "المطر كان نازل جامد وقت الماتش.",
+   "المطر كان نازل طول وقت الماتش، يعني خلفية مستمرة، فبنقول was raining. و It بتاخد was مش were."
+  ],
+  [
+   "Fred and George {were laughing} while Filch was cleaning.",
+   [
+    "was laughing",
+    "laughed at",
+    "are laughing"
+   ],
+   "فريد وجورج كانوا بيضحكوا وفيلتش بينضّف.",
+   "الضحك والتنضيف كانوا شغالين في نفس الوقت، والاتنين بياخدوا ماضي مستمر. Fred and George اتنين، فبنقول were."
+  ],
+  [
+   "Harry {found} the Mirror of Erised last winter.",
+   [
+    "was finding",
+    "finds",
+    "founded"
+   ],
+   "هاري لقى مرآة إيريسيد الشتا اللي فات.",
+   "كلمة last winter وقت محدد خلص، فبنستخدم ماضي بسيط. ماضي find هو found، أما founded فمعناها «أسّس»."
+  ],
+  [
+   "{When} the door opened, everyone stopped talking.",
+   [
+    "While",
+    "During",
+    "Since"
+   ],
+   "لما الباب اتفتح، الكل سكت.",
+   "فتح الباب حدث قصير، وقبله بنستخدم When. كلمة While بتيجي مع حاجة طويلة شغالة، و During بعدها اسم بس."
+  ],
+  [
+   "{While} Snape was talking, Harry was looking at the clock.",
+   [
+    "During",
+    "When to",
+    "Meanwhile"
+   ],
+   "وسناب بيتكلم، هاري كان بيبص على الساعة.",
+   "كلام Snape كان شغال مدة، فبنربطه بـ While. كلمة During معناها قريب، بس بعدها اسم زي the lesson مش جملة كاملة."
+  ],
+  [
+   "Dumbledore {smiled} and left the room.",
+   [
+    "was smiling and left",
+    "smiles",
+    "smiled and was leaving"
+   ],
+   "دمبلدور ابتسم وخرج من الأوضة.",
+   "ابتسم وبعدين خرج: حدثين ورا بعض، والأحداث المتتالية بتاخد ماضي بسيط. وبما إن left ماضي، smiled لازم تبقى زيها."
+  ],
+  [
+   "They {were flying} home when the car broke down.",
+   [
+    "flew",
+    "fly",
+    "was flying"
+   ],
+   "كانوا طايرين للبيت لما العربية عطلت.",
+   "كانوا لسه في الطريق لما العربية عطلت، فالطيران خلفية شغالة: were flying. ومع They بنقول were مش was."
+  ]
+ ]
+}

@@ -1,7 +1,7 @@
-// Validates the BUILT-IN lessons (data/*.js) with the same rules as uploaded ones.
+// Validates the BUILT-IN lessons (content/) with the same rules as uploaded ones.
 // Usage: node scripts/check-lessons.mjs [track ...]   e.g. node scripts/check-lessons.mjs hp ps
 // Built-in quirks are mapped first: id gets "-p" form, lvl from `level`, string order items are skipped.
-import { loadBuiltins } from "./gen-builtin-ids.mjs";
+import { loadBuiltins } from "./lib/builtins.mjs";
 import { validateLesson } from "../server/modules/authoring/index.ts";
 
 const only = process.argv.slice(2);

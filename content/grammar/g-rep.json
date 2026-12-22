@@ -1,0 +1,137 @@
+{
+ "id": "g-rep",
+ "t": "st",
+ "lvl": "B1",
+ "level": "B1",
+ "en": "Reported speech",
+ "ar": "هو قال إن…: الكلام المنقول",
+ "hook": "بعد الحلقة بتحكي لصاحبك: «<b>الـ Shark قال إن التقييم عالي أوي</b>». لما تنقل كلام حد، الزمن بيرجع خطوة لورا.",
+ "rule": "<div class=\"formula\">\"I <i>am</i> out.\" → He said he <i>was</i> out.</div>\n<p>لما تنقل كلام حد بعد ما قاله، بيتغير 3 حاجات.</p>\n<p><b>1- الزمن بيرجع خطوة لورا:</b></p>\n<ul><li>is ← was</li><li>will ← would</li><li>can ← could</li><li>have done أو did ← had done</li></ul>\n<p><b>2- الضمير بيتغير حسب مين بيتكلم:</b></p>\n<ul><li>\"I will invest.\" ← He said he would invest.</li></ul>\n<p><b>3- الوقت بيتغير:</b></p>\n<ul><li>tomorrow ← the next day</li></ul>\n<p><b>said ولا told؟</b></p>\n<ul><li>told لازم بعدها شخص: He told me.</li><li>said من غير شخص: He said that.</li></ul>\n<p><b>نقل السؤال:</b></p>\n<ul><li>سؤال إجابته آه أو لأ بيتنقل بـ if: She asked if we had a patent.</li><li>سؤال بكلمة زي where بيفضل بيها، بس الترتيب بيرجع لترتيب الجملة: She asked where I lived.</li></ul>\n<p><b>نقل الأمر:</b></p>\n<ul><li>told + شخص + to: He told me to call him.</li></ul>",
+ "ex": [
+  "She said the valuation was too high.",
+  "He told me he would invest.",
+  "She asked if we had a patent."
+ ],
+ "items": [
+  [
+   "\"The valuation is too high.\" → She said the valuation {was} too high.",
+   [
+    "is being",
+    "will be",
+    "were"
+   ],
+   "قالت إن التقييم عالي أوي.",
+   "وإحنا بننقل الكلام، is بترجع خطوة وتبقى was. كلمة valuation مفرد، فمابناخدش were."
+  ],
+  [
+   "\"I will invest.\" → He said he {would} invest.",
+   [
+    "will",
+    "is going",
+    "wants"
+   ],
+   "قال إنه هيستثمر.",
+   "في الكلام المنقول will بتبقى would، والفعل بعدها بيفضل على أصله."
+  ],
+  [
+   "He {told} me that he was out.",
+   [
+    "said",
+    "said me",
+    "told to"
+   ],
+   "قالي إنه خارج.",
+   "بعدها شخص (me)، فبنستخدم told. كلمة said مابياخدش بعدها شخص على طول."
+  ],
+  [
+   "She {said} that she loved the product.",
+   [
+    "told",
+    "said me",
+    "told that"
+   ],
+   "قالت إنها حبت المنتج.",
+   "مفيش شخص بعد الفعل، فبنستخدم said. كلمة told لازم بعدها حد: told me."
+  ],
+  [
+   "\"Do you have a patent?\" → She asked {if} we had a patent.",
+   [
+    "that",
+    "do",
+    "what if"
+   ],
+   "سألت لو معانا براءة اختراع.",
+   "السؤال إجابته آه أو لأ، فبننقله بـ if = «لو» أو «إذا كان»."
+  ],
+  [
+   "\"We can grow fast.\" → They said they {could} grow fast.",
+   [
+    "can",
+    "will can",
+    "could to"
+   ],
+   "قالوا إنهم يقدروا يكبروا بسرعة.",
+   "في الكلام المنقول can بتبقى could، وبعدها الفعل على أصله من غير to."
+  ],
+  [
+   "\"We have sold 5,000 units.\" → He said they {had sold} 5,000 units.",
+   [
+    "have sold",
+    "sell",
+    "has sold"
+   ],
+   "قال إنهم باعوا 5,000 قطعة.",
+   "كلمة have sold بترجع خطوة وتبقى had sold."
+  ],
+  [
+   "\"Where do you live?\" → She asked me where {I lived}.",
+   [
+    "did I live",
+    "do I live",
+    "I live did"
+   ],
+   "سألتني ساكن فين.",
+   "في السؤال المنقول الترتيب زي الجملة العادية: الفاعل وبعده الفعل، فمفيش did. و live بقت lived."
+  ],
+  [
+   "\"I'm not interested.\" → She told him she {wasn't} interested.",
+   [
+    "isn't",
+    "doesn't",
+    "not was"
+   ],
+   "قالتله إنها مش مهتمة.",
+   "كلمة am not بترجع خطوة وتبقى wasn't مع she."
+  ],
+  [
+   "He asked me what {I wanted}.",
+   [
+    "did I want",
+    "I want did",
+    "do I want"
+   ],
+   "سألني عايز إيه.",
+   "كلمة what ربطت الجملتين، وبعدها ترتيب عادي: I wanted. مانستخدمش did لأن ده مش سؤال مباشر."
+  ],
+  [
+   "\"I made a mistake.\" → She admitted she {had made} a mistake.",
+   [
+    "has made",
+    "makes",
+    "made had"
+   ],
+   "اعترفت إنها غلطت.",
+   "كلمة made ماضي، ولما نرجعها خطوة بتبقى had made."
+  ],
+  [
+   "\"Call me tomorrow.\" → He told me {to call} him the next day.",
+   [
+    "call",
+    "calling",
+    "that call"
+   ],
+   "قالي أكلمه تاني يوم.",
+   "نقل الأمر بيبقى told + شخص + to + فعل: told me to call."
+  ]
+ ]
+}

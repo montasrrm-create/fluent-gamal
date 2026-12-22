@@ -1,0 +1,137 @@
+{
+ "id": "g-should",
+ "t": "hp",
+ "lvl": "B2",
+ "level": "B2",
+ "en": "should have / must have / can't have",
+ "ar": "كان المفروض… / أكيد… / مستحيل يكون…",
+ "hook": "بعد أي غلطة أو لغز في القصة: «<b>كان المفروض يقول</b>»، «<b>أكيد هو اللي عملها</b>»، «<b>مستحيل يكون هو</b>».",
+ "rule": "<div class=\"formula\"><i>should have</i> + V3 = كان المفروض<br><i>must have</i> + V3 = أكيد حصل<br><i>can't have</i> + V3 = مستحيل يكون حصل<br><i>might have</i> + V3 = يمكن حصل</div>\n<p>الأربعة بيتكلموا عن <b>الماضي</b>، والفرق في موقفك من اللي حصل.</p>\n<p><b>لوم أو ندم:</b></p>\n<ul><li>should have told: كان المفروض يقول، بس ماقالش.</li><li>shouldn't have said: ماكانش المفروض تقول، بس قلت.</li></ul>\n<p><b>استنتاج من دليل:</b></p>\n<ul><li>must have opened: عندك دليل قوي إنه حصل.</li><li>can't have been: عندك دليل إنه مستحيل.</li><li>might have fallen: مش متأكد، ده احتمال.</li></ul>\n<p><b>التركيب ثابت:</b></p>\n<ul><li>الكلمة + have + التصريف التالت، و have مابتبقاش has أبدًا: She must have won.</li></ul>\n<p>⚠️ في النطق بتسمعها should've وكأنها should of، بس الكتابة الصح should have.</p>",
+ "ex": [
+  "Harry should have told Dumbledore.",
+  "Someone must have opened the door.",
+  "It can't have been Hagrid — he was with us."
+ ],
+ "items": [
+  [
+   "Harry {should have told} Dumbledore about the voice.",
+   [
+    "should told",
+    "should have tell",
+    "must have told"
+   ],
+   "هاري كان المفروض يقول لدمبلدور على الصوت.",
+   "Harry ماقالش، وده لوم على الماضي، فبنستخدم should have + التصريف التالت told. أما must have told فمعناها إنه أكيد قال."
+  ],
+  [
+   "The door is open. Someone {must have opened} it.",
+   [
+    "should have opened",
+    "can't have opened",
+    "must opened"
+   ],
+   "الباب مفتوح. أكيد حد فتحه.",
+   "الباب المفتوح دليل قوي، فبنستنتج إن حد أكيد فتحه: must have opened. وماينفعش نشيل have."
+  ],
+  [
+   "It {can't have been} Hagrid — he was with us all night.",
+   [
+    "must have been",
+    "should have been",
+    "can't be been"
+   ],
+   "مستحيل يكون هاجريد، ده كان معانا طول الليل.",
+   "فيه دليل ينفي التهمة (كان معانا طول الليل)، فبنقول can't have been = مستحيل يكون هو."
+  ],
+  [
+   "Ron isn't answering. He {might have fallen} asleep.",
+   [
+    "might fallen",
+    "should have fallen",
+    "must fall"
+   ],
+   "رون مش بيرد. يمكن نام.",
+   "إحنا مش متأكدين، النوم مجرد احتمال، فبنستخدم might have. وبعد have التصريف التالت fallen."
+  ],
+  [
+   "You {shouldn't have said} that to Hermione.",
+   [
+    "shouldn't said",
+    "mustn't have said",
+    "shouldn't have say"
+   ],
+   "ماكانش المفروض تقول كده لهيرميون.",
+   "هو قال فعلًا وده كان غلط، فاللوم بيبقى shouldn't have + التصريف التالت said."
+  ],
+  [
+   "Malfoy looks happy. He {must have won} something.",
+   [
+    "can't have won",
+    "should have won",
+    "must won"
+   ],
+   "مالفوي باين عليه مبسوط. أكيد كسب حاجة.",
+   "فرحته دليل، فبنستنتج إنه أكيد كسب: must have won. كلمة can't have بتعكس المعنى."
+  ],
+  [
+   "I {should have studied} harder for the exam.",
+   [
+    "must have studied",
+    "should studied",
+    "should have study"
+   ],
+   "كان المفروض أذاكر أكتر للامتحان.",
+   "ده ندم على حاجة ماعملتهاش، فبنقول should have studied. أما must have studied فاستنتاج إنك أكيد ذاكرت."
+  ],
+  [
+   "She {can't have seen} us — it was too dark.",
+   [
+    "mustn't have seen",
+    "shouldn't have seen",
+    "can't saw"
+   ],
+   "مستحيل تكون شافتنا، الدنيا كانت ضلمة جدًا.",
+   "الضلمة دليل إنها ماشافتناش، فبنقول can't have seen. الاستنتاج المنفي بـ can't مش mustn't."
+  ],
+  [
+   "The founder {should have checked} the numbers before the pitch.",
+   [
+    "must checked",
+    "should have check",
+    "can't have checked"
+   ],
+   "صاحب الشركة كان المفروض يراجع الأرقام قبل العرض.",
+   "هو ماراجعش الأرقام، وده لوم، فبنقول should have checked. ماينفعش should have check لأن بعد have تصريف تالت."
+  ],
+  [
+   "The cake is gone. The twins {must have eaten} it!",
+   [
+    "should have eaten",
+    "can't have eaten",
+    "must ate"
+   ],
+   "التورتة اختفت. أكيد التوأم أكلوها!",
+   "التورتة اختفت، وده دليل قوي على التوأم، فبنقول must have eaten."
+  ],
+  [
+   "\"Where's my wand?\" \"You {might have left} it in class.\"",
+   [
+    "should have left",
+    "must leave",
+    "might left"
+   ],
+   "«العصاية بتاعتي فين؟» «يمكن سبتها في الفصل».",
+   "هو بيقترح احتمال ومش متأكد، فبنستخدم might have + التصريف التالت left."
+  ],
+  [
+   "They lost. They {should have practised} more.",
+   [
+    "should practised",
+    "must have practise",
+    "should have practise"
+   ],
+   "خسروا. كان المفروض يتمرنوا أكتر.",
+   "خسروا لأنهم ماتمرنوش كفاية، وده لوم على الماضي: should have practised."
+  ]
+ ]
+}

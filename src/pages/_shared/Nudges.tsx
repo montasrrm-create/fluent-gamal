@@ -1,5 +1,7 @@
 // The two gentle offers, one at a time and only when they make sense: save your progress (guests), a daily reminder.
 import type { Services } from "@services/app";
+import type { State } from "@services/progress/state";
+import type { Push, PushState } from "@services/push/types";
 import { isSnoozed, snooze, type Offer } from "@services/progress/snooze";
 import { Nudge } from "@ui/Nudge/Nudge";
 import { toast } from "@ui/Toast/toast";
@@ -24,20 +26,27 @@ export function SignInNudge({ onDismiss }: { onDismiss?: () => void }) {
 
 const MIN_POINTS = 30;
 
+/** the offers that make sense now */
+function fitting(s: State, today: string, guest: boolean, p: PushState): Record<Offer, boolean> {
+  const lessons = Object.keys(s.done).length, canRemind = p.supported || p.needsInstall;
+  return {
+    signIn: guest && !isSnoozed(s, "signIn", today) && (lessons > 0 || s.xp >= MIN_POINTS),
+    reminder: canRemind && !p.on && !p.denied && lessons > 0 && !isSnoozed(s, "reminder", today),
+  };
+}
+
+function ReminderNudge({ push, onDismiss }: { push: Push; onDismiss: () => void }) {
+  return push.state().needsInstall
+    ? <Nudge icon="bell" onDismiss={onDismiss}>عشان نفكّرك كل يوم: دوس «مشاركة»، وبعدين «إضافة إلى الشاشة الرئيسية»، وافتح التطبيق من هناك.</Nudge>
+    : <Nudge icon="bell" action={{ text: "فعّل التذكير اليومي", run: () => void turnReminderOn(push) }} onDismiss={onDismiss}>نفكّرك بكرة في نفس الوقت؟</Nudge>;
+}
+
 /** `first`: which offer wins when both fit */
 export function Nudges({ first }: { first: Offer }) {
   const { progress, auth, push } = useApp();
   const s = useStore(progress, p => p.get()), guest = useStore(auth, a => a.state()).status === "guest", p = useStore(push, x => x.state());
-  const today = progress.today(), lessons = Object.keys(s.done).length;
   const hide = (offer: Offer) => () => progress.update(st => snooze(st, offer, Date.now()));
-  const fits: Record<Offer, boolean> = {
-    signIn: guest && !isSnoozed(s, "signIn", today) && (lessons > 0 || s.xp >= MIN_POINTS),
-    reminder: !p.on && !p.denied && lessons > 0 && !isSnoozed(s, "reminder", today) && (p.supported || p.needsInstall),
-  };
-  const offer = fits[first] ? first : fits.signIn ? "signIn" : fits.reminder ? "reminder" : null;
+  const fits = fitting(s, progress.today(), guest, p), offer = ([first, "signIn", "reminder"] as const).find(o => fits[o]);
   if (offer === "signIn") return <SignInNudge onDismiss={hide("signIn")} />;
-  if (offer !== "reminder") return null;
-  return p.needsInstall
-    ? <Nudge icon="bell" onDismiss={hide("reminder")}>عشان نفكّرك كل يوم: دوس «مشاركة»، وبعدين «إضافة إلى الشاشة الرئيسية»، وافتح التطبيق من هناك.</Nudge>
-    : <Nudge icon="bell" action={{ text: "فعّل التذكير اليومي", run: () => void turnReminderOn(push) }} onDismiss={hide("reminder")}>نفكّرك بكرة في نفس الوقت؟</Nudge>;
+  return offer ? <ReminderNudge push={push} onDismiss={hide("reminder")} /> : null;
 }

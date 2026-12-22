@@ -4,9 +4,17 @@
 import { useState } from "preact/hooks";
 import { Button } from "@ui/Button/Button";
 import type { AnyKind } from "../_core/kind";
+import { Mixed } from "@ui/Mixed/Mixed";
+import { HAS_ARABIC } from "@ui/text/chars";
 import css from "./HelpRow.module.css";
 
 interface Props { kind: AnyKind; item: unknown; settled: boolean; onGiveUp: () => void }
+
+/** an English sentence, or lines of "word = meaning", which read right to left like the rest of the page */
+function Answer({ text }: { text: string }) {
+  if (!HAS_ARABIC.test(text)) return <p class={css.answer} lang="en" dir="ltr">{text}</p>;
+  return <div class={css.answer}>{text.split("\n").map(line => <p key={line}><Mixed text={line} /></p>)}</div>;
+}
 
 export function HelpRow({ kind, item, settled, onGiveUp }: Props) {
   const [hint, setHint] = useState<string | null>(null);
@@ -19,7 +27,7 @@ export function HelpRow({ kind, item, settled, onGiveUp }: Props) {
         <Button variant="ghost" icon={kind.reveal ? "eye" : "circle-help"} onClick={giveUp}>{kind.reveal ? "وريني الإجابة" : "مش عارف"}</Button>
       </div>}
       {hint && !answer && <p class={css.hint} lang="en" dir="ltr">{hint}</p>}
-      {answer && <p class={css.answer} lang="en" dir="ltr">{answer}</p>}
+      {answer && <Answer text={answer} />}
     </div>
   );
 }

@@ -1,0 +1,388 @@
+{
+ "id": "ai-06",
+ "track": "ai",
+ "lvl": "B2",
+ "title": "قصة bug: الساعة 3 الفجر",
+ "minutes": 10,
+ "words": [
+  [
+   "reproduce",
+   "تكرر الـ bug بنفسك",
+   "I can't reproduce the bug."
+  ],
+  [
+   "root cause",
+   "السبب الحقيقي",
+   "We finally found the root cause."
+  ],
+  [
+   "workaround",
+   "حل مؤقت يمشّي الحال",
+   "Here's a workaround until the fix."
+  ],
+  [
+   "deprecated",
+   "قديم ومش مستحسن تستخدمه",
+   "This function is deprecated."
+  ],
+  [
+   "regression",
+   "حاجة كانت شغالة واتكسرت بعد تحديث",
+   "The update caused a regression."
+  ],
+  [
+   "roll back",
+   "ترجع لنسخة قديمة",
+   "We rolled back the release."
+  ],
+  [
+   "stack trace",
+   "تفاصيل الخطأ وفين حصل",
+   "Send me the stack trace."
+  ],
+  [
+   "refactor",
+   "تعيد كتابة الكود أنضف من غير ما تغير وظيفته",
+   "Let's refactor this mess."
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "The 3 a.m. Bug",
+    "text": "At 3 a.m., Sami's phone was ringing. The payment page was down. Customers were trying to pay, but every payment was failing.\n\nHe opened his laptop. The error had started at 11 p.m., right after the new release. It was clearly a [regression|regression] — the page had worked perfectly the day before.\n\nFirst, he tried to [reproduce] the bug on his machine. It worked fine. Strange. Then he read the [stack trace]. The error came from an old library function. Somebody had updated the library, and that function was now [deprecated] — and on the server, it was completely removed.\n\nWhile he was searching for the [root cause], customers were still losing money. So he did the safe thing: he [rolled back|roll back] the release. In five minutes, payments were working again.\n\nThe next morning, the team wrote a [postmortem]. \"What went wrong? We updated a library without reading the [changelog]. What should we have done? We should have run the payment tests before releasing.\"\n\nThey added a quick [workaround] that day, and the next week they [refactored|refactor] the whole payment module. Sami didn't get much sleep — but he got a great story.",
+    "glossary": [
+     [
+      "regression",
+      "حاجة كانت شغالة واتكسرت بعد تحديث"
+     ],
+     [
+      "reproduce",
+      "تكرر الـ bug بنفسك"
+     ],
+     [
+      "stack trace",
+      "تفاصيل الخطأ وفين حصل"
+     ],
+     [
+      "deprecated",
+      "قديم ومش مستحسن تستخدمه"
+     ],
+     [
+      "root cause",
+      "السبب الحقيقي"
+     ],
+     [
+      "roll back",
+      "ترجع لنسخة قديمة"
+     ],
+     [
+      "postmortem",
+      "تقرير بعد المشكلة: حصل إيه وليه"
+     ],
+     [
+      "changelog",
+      "سجل التغييرات في كل نسخة"
+     ],
+     [
+      "workaround",
+      "حل مؤقت يمشّي الحال"
+     ],
+     [
+      "refactor",
+      "تعيد كتابة الكود أنضف من غير ما تغير وظيفته"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "skill",
+   "data": {
+    "name": "تفكير المبرمج",
+    "title": "وقت الأزمة: وقّف النزيف الأول، وبعدين دوّر على السبب",
+    "html": "<p>سامي ما بدأش يصلّح الكود وهو مرعوب. مشي بالترتيب اللي المحترفين بيمشوا بيه:</p>\n<ol><li><b>وقّف الخسارة</b> (<span class=\"en\">mitigate</span>): الفلوس بتضيع كل دقيقة، فعمل <span class=\"en\">roll back</span> للنسخة اللي كانت شغالة. الحل الكامل بييجي بعدين.</li><li><b>كرّر المشكلة</b> (<span class=\"en\">reproduce</span>): لو مش قادر تكررها، مش هتعرف إذا كنت صلّحتها ولا لأ.</li><li><b>اقرا الأدلة:</b> الـ <span class=\"en\">stack trace</span> قال فين بالظبط، والتوقيت قال «بعد الـ release».</li><li><b>اسأل «ليه؟» كذا مرة</b> لحد الـ <span class=\"en\">root cause</span>: الدفع وقع. ليه؟ دالة اتشالت. ليه؟ المكتبة اتحدثت. ليه محدش خد باله؟ محدش قرا الـ changelog ولا شغّل الاختبارات.</li><li><b>اكتب <span class=\"en\">postmortem</span> من غير لوم</b> (<span class=\"en\">blameless</span>): السؤال «إيه اللي في النظام سمح بده؟» مش «مين الغلطان؟».</li></ol>\n<p>💡 فاكر درس الـ docs؟ قراية الـ changelog كانت هتوفّر ليلة كاملة.</p>\n<p>ده ينفع في أي أزمة: عربيتك عطلت أو مشروع اتأخر. وقّف الضرر، افهم، وبعدين صلّح.</p>",
+    "terms": [
+     [
+      "mitigate",
+      "تقلّل الضرر بسرعة"
+     ],
+     [
+      "postmortem",
+      "تقرير بعد المشكلة: حصل إيه وليه"
+     ],
+     [
+      "blameless",
+      "من غير ما نلوم أشخاص"
+     ],
+     [
+      "5 whys",
+      "تسأل «ليه؟» كذا مرة لحد السبب الحقيقي"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "احكي المشكلة: 3 أزمنة ماضي",
+    "html": "<p><b>الخلفية</b> (past continuous): <span class=\"en\">Customers <b>were trying</b> to pay.</span></p>\n<p><b>الأحداث</b> (past simple): <span class=\"en\">He <b>opened</b> his laptop. He <b>rolled back</b> the release.</span></p>\n<p><b>حاجة حصلت قبلها</b> (past perfect = had + V3): <span class=\"en\">Somebody <b>had updated</b> the library.</span></p>",
+    "examples": [
+     "Customers were trying to pay when the page stopped working.",
+     "Somebody had updated the library.",
+     "We should have run the tests."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "reproduce",
+      "ar": "تكرر الـ bug بنفسك",
+      "ex": "I can't reproduce the bug."
+     },
+     {
+      "en": "root cause",
+      "ar": "السبب الحقيقي",
+      "ex": "We finally found the root cause."
+     },
+     {
+      "en": "workaround",
+      "ar": "حل مؤقت يمشّي الحال",
+      "ex": "Here's a workaround until the fix."
+     },
+     {
+      "en": "deprecated",
+      "ar": "قديم ومش مستحسن تستخدمه",
+      "ex": "This function is deprecated."
+     },
+     {
+      "en": "regression",
+      "ar": "حاجة كانت شغالة واتكسرت بعد تحديث",
+      "ex": "The update caused a regression."
+     },
+     {
+      "en": "roll back",
+      "ar": "ترجع لنسخة قديمة",
+      "ex": "We rolled back the release."
+     },
+     {
+      "en": "stack trace",
+      "ar": "تفاصيل الخطأ وفين حصل",
+      "ex": "Send me the stack trace."
+     },
+     {
+      "en": "refactor",
+      "ar": "تعيد كتابة الكود أنضف من غير ما تغير وظيفته",
+      "ex": "Let's refactor this mess."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "reproduce",
+      "تكرر الـ bug بنفسك"
+     ],
+     [
+      "root cause",
+      "السبب الحقيقي"
+     ],
+     [
+      "workaround",
+      "حل مؤقت يمشّي الحال"
+     ],
+     [
+      "deprecated",
+      "قديم ومش مستحسن تستخدمه"
+     ],
+     [
+      "regression",
+      "حاجة كانت شغالة واتكسرت بعد تحديث"
+     ],
+     [
+      "roll back",
+      "ترجع لنسخة قديمة"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "It worked yesterday but broke after the update. It's a ___.",
+      "answer": "regression",
+      "why": "كلمة regression معناها حاجة كانت شغالة وباظت بعد تحديث، والجملة بتشرحها."
+     },
+     {
+      "text": "I can't ___ the bug. It works on my machine!",
+      "answer": "reproduce",
+      "why": "كلمة reproduce معناها تخلّي المشكلة تحصل تاني قدامك، وهو مش عارف لأنها شغالة عنده."
+     },
+     {
+      "text": "We need the real reason — the ___.",
+      "answer": "root cause",
+      "why": "كلمة root cause معناها السبب الأصلي، و real reason بتشرحها."
+     },
+     {
+      "text": "This function is old and not recommended. It's ___.",
+      "answer": "deprecated",
+      "why": "كلمة deprecated معناها قديم ومش منصوح بيه، والجملة الأولى بتشرحها."
+     },
+     {
+      "text": "Payments are failing! ___ the release now!",
+      "answer": "Roll back",
+      "why": "كلمة Roll back معناها ارجع للنسخة القديمة، وده الحل السريع لما حاجة تبوظ."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "\"Somebody had updated the library\" happened…",
+      "options": [
+       "after the bug",
+       "before the bug",
+       "at the same time",
+       "in the future"
+      ],
+      "answer": 1,
+      "why": "كلمة had + التصريف التالت معناها حاجة حصلت قبل حدث تاني في الماضي. يعني التحديث الأول، وبعده ظهر العطل."
+     },
+     {
+      "q": "Which tense describes the background?",
+      "options": [
+       "He opened his laptop.",
+       "Customers were trying to pay.",
+       "He had read the trace.",
+       "He will fix it."
+      ],
+      "answer": 1,
+      "why": "كلمة were trying معناها حاجة كانت شغالة، ودي الخلفية. أما opened فحدث قصير، و had read حصل قبله."
+     },
+     {
+      "q": "A workaround is…",
+      "options": [
+       "the final perfect fix",
+       "a temporary solution",
+       "a new feature",
+       "a type of test"
+      ],
+      "answer": 1,
+      "why": "كلمة workaround معناها تلف حوالين المشكلة: حل مؤقت لحد ما الحل الحقيقي يجهز. الحل النهائي اسمه fix."
+     },
+     {
+      "q": "It's 3 a.m. and payments are failing. What do YOU do first?",
+      "options": [
+       "Roll back immediately",
+       "Find the root cause first",
+       "Call the whole team at 3 a.m.",
+       "Post a message to customers"
+      ],
+      "answer": null,
+      "why": "معظم الفرق بتعمل roll back الأول عشان توقف الخسارة، وبعدين تدوّر على السبب."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "We rolled back the release",
+      "ar": "رجّعنا النسخة اللي قبلها",
+      "why": "كلمة rolled back وبعدها الحاجة اللي رجعت فيها: the release."
+     },
+     {
+      "en": "Somebody had updated the library",
+      "ar": "حد كان حدّث المكتبة قبلها",
+      "why": "التحديث حصل قبل المشكلة، والحدث الأقدم بياخد had + التصريف التالت updated."
+     },
+     {
+      "en": "We should have run the tests",
+      "ar": "كان المفروض نشغّل الاختبارات",
+      "why": "لوم على الماضي: should have + run. التصريف التالت من run هو run زي ما هو."
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "العملا كانوا بيحاولوا يدفعوا لما الصفحة وقعت.",
+      "en": "Customers were trying to pay when the page stopped working.",
+      "why": "المحاولة كانت شغالة: were trying. ووقعة الصفحة قطعتها: stopped. و stop working معناها بطّلت تشتغل."
+     },
+     {
+      "ar": "حد كان حدّث المكتبة من غير ما يقرا الـ changelog.",
+      "en": "Somebody had updated the library without reading the changelog.",
+      "why": "التحديث حصل قبل العطل، فقلنا had updated. و without بعدها reading بـ ing."
+     },
+     {
+      "ar": "كان المفروض نشغّل اختبارات الدفع قبل ما ننزّل النسخة.",
+      "en": "We should have run the payment tests before releasing the update.",
+      "why": "لوم على حاجة ماحصلتش: should have run. و before بعدها releasing بـ ing."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "The update caused a regression."
+     },
+     {
+      "en": "While he was searching for the root cause, customers were still losing money."
+     },
+     {
+      "en": "We should have run the payment tests before releasing."
+     }
+    ]
+   }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Write a mini postmortem (4–6 sentences) about a problem you faced, in tech or in life. Say what was happening (past continuous), what you did first to stop the damage (past simple), what had happened before (had + V3), the root cause, and what you should have done.",
+    "example": "زي سامي: الخلفية بـ was/were + ing، والأحداث بالماضي البسيط، والسبب بـ had + V3، وآخر جملة: I should have…",
+    "words": [
+     "reproduce",
+     "root cause",
+     "workaround",
+     "deprecated",
+     "regression",
+     "roll back",
+     "stack trace",
+     "refactor"
+    ]
+   }
+  }
+ ],
+ "intro": "<b>سامي</b> بقاله شهور في شغله الجديد، والليلة دي الساعة 3 الفجر موبايله بيرن: صفحة الدفع واقعة، والعملا مش عارفين يدفعوا. بعد أي مشكلة زي دي، المبرمجين بيكتبوا تقرير اسمه <b>postmortem</b>: إيه اللي حصل وليه. هتتعلم تفكّر زي مبرمج وقت الأزمة، وتحكي اللي حصل بأزمنة الماضي.",
+ "drill": "g-past",
+ "gloss": [
+  [
+   "postmortem",
+   "تقرير بعد المشكلة: حصل إيه وليه"
+  ],
+  [
+   "changelog",
+   "سجل التغييرات في كل نسخة"
+  ]
+ ]
+}

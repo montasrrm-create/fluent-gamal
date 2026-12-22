@@ -1,0 +1,135 @@
+{
+ "id": "g-if2",
+ "track": "st",
+ "lvl": "B1",
+ "title": "الشرط التاني: لو كنت Shark",
+ "titleEn": "Second conditional (imagine)",
+ "hook": "«<b>لو كنت مليونير، كنت هستثمر في…</b>». تخيّل حاجة مش حقيقية دلوقتي. ودي من أمتع الأسئلة في الكلام.",
+ "rule": "<div class=\"formula\">If + ماضي → <i>would + verb</i></div>\n<p>بنستخدمه عشان <b>نتخيّل</b> حاجة مش حقيقية دلوقتي، أو صعب تحصل.</p>\n<p><b>الجملة ليها نصين:</b></p>\n<ul><li>نص الخيال (بعد if) بياخد ماضي بسيط: If I had a million dollars.</li><li>نص النتيجة بياخد would: I would buy a company.</li></ul>\n<p>⚠️ الفعل شكله ماضي، بس المعنى عن <b>دلوقتي</b>. الماضي هنا علامة إننا بنتخيل.</p>\n<p><b>كلمة were:</b></p>\n<ul><li>بتيجي مع كل الضمائر في الشرط ده: If I were و If it were.</li><li>في الكلام العادي هتسمع was كمان، بس were هي الأصح.</li><li>للنصيحة بنقول: If I were you, I'd accept.</li></ul>\n<p><b>الفرق عن الشرط الأول:</b></p>\n<ul><li>If you give me 20%, I'll invest: عرض حقيقي ممكن يحصل.</li><li>If I had a million, I'd invest: خيال، مامعاهوش مليون.</li></ul>",
+ "examples": [
+  "If I were a Shark, I'd invest in AI startups.",
+  "If I had a million dollars, I would travel the world."
+ ],
+ "items": [
+  {
+   "sentence": "If I {were} a Shark, I'd invest in AI.",
+   "wrong": [
+    "am",
+    "will be",
+    "would be"
+   ],
+   "ar": "لو كنت Shark كنت هستثمر في الـ AI.",
+   "why": "هو مش Shark، ده خيال، فبعد If بييجي ماضي. وفي الشرط ده بنستخدم were مع كل الضمائر، حتى I."
+  },
+  {
+   "sentence": "If I had a million dollars, I {would buy} a company.",
+   "wrong": [
+    "will buy",
+    "bought",
+    "would bought"
+   ],
+   "ar": "لو معايا مليون دولار كنت هشتري شركة.",
+   "why": "ده نص النتيجة في موقف خيالي، فبياخد would + فعل على أصله. كلمة will كانت هتخليه عرض حقيقي."
+  },
+  {
+   "sentence": "If I were you, I{'d accept} the offer.",
+   "wrong": [
+    "'ll accept",
+    "accepted",
+    "'d accepted"
+   ],
+   "ar": "لو مكانك كنت قبلت العرض.",
+   "why": "جملة If I were you نصيحة خيالية (أنا مش إنت)، ونتيجتها would. الاختصار 'd هنا معناه would، وبعده accept على أصله."
+  },
+  {
+   "sentence": "What {would you do} if you won the lottery?",
+   "wrong": [
+    "will you do",
+    "did you do",
+    "would you did"
+   ],
+   "ar": "كنت هتعمل إيه لو كسبت اليانصيب؟",
+   "why": "السؤال عن نتيجة موقف خيالي، فبنستخدم would قبل you والفعل على أصله do."
+  },
+  {
+   "sentence": "If she {knew} the numbers, she wouldn't invest.",
+   "wrong": [
+    "knows",
+    "would know",
+    "has known"
+   ],
+   "ar": "لو كانت تعرف الأرقام ماكانتش هتستثمر.",
+   "why": "هي مش عارفة الأرقام، وإحنا بنتخيل العكس، فبعد If ماضي بسيط knew. كلمة would مابتجيش بعد If."
+  },
+  {
+   "sentence": "He would be richer if he {didn't spend} so much.",
+   "wrong": [
+    "doesn't spend",
+    "wouldn't spend",
+    "not spent"
+   ],
+   "ar": "كان هيبقى أغنى لو مابيصرفش كده.",
+   "why": "هو في الحقيقة بيصرف كتير، وبنتخيل العكس، فبنستخدم النفي بالماضي didn't spend."
+  },
+  {
+   "sentence": "If we {had} more time, we'd build a better app.",
+   "wrong": [
+    "have",
+    "would have",
+    "will have"
+   ],
+   "ar": "لو معانا وقت أكتر كنا هنعمل أبلكيشن أحسن.",
+   "why": "إحنا مامعاناش وقت، ده خيال، فبعد If بنقول had. كلمة would مكانها في نص النتيجة."
+  },
+  {
+   "sentence": "I {wouldn't do} that if I were you.",
+   "wrong": [
+    "won't do",
+    "didn't do",
+    "don't do"
+   ],
+   "ar": "ماكنتش عملت كده لو مكانك.",
+   "why": "دي نصيحة مع if I were you، والنتيجة بتاخد would، والنفي منها wouldn't."
+  },
+  {
+   "sentence": "If you could live anywhere, where {would you live}?",
+   "wrong": [
+    "will you live",
+    "you would live",
+    "did you live"
+   ],
+   "ar": "لو تقدر تعيش في أي مكان، كنت هتعيش فين؟",
+   "why": "السؤال عن نتيجة خيالية، فبنستخدم would you live. في السؤال would بتيجي قبل you."
+  },
+  {
+   "sentence": "If my English {were} perfect, I'd move to Canada.",
+   "wrong": [
+    "is",
+    "will be",
+    "would be"
+   ],
+   "ar": "لو إنجليزيتي كانت ممتازة كنت هسافر كندا.",
+   "why": "إنجليزيته مش ممتازة، وده خيال، فبنستخدم were مع my English كمان."
+  },
+  {
+   "sentence": "She'd say yes if you {asked} her nicely.",
+   "wrong": [
+    "ask",
+    "would ask",
+    "will ask"
+   ],
+   "ar": "كانت هتوافق لو طلبت منها بلطف.",
+   "why": "بعد if في الشرط الخيالي بييجي ماضي بسيط: asked. كلمة would موجودة أصلًا في النص الأول She'd."
+  },
+  {
+   "sentence": "If it {were} cheaper, everyone would buy it.",
+   "wrong": [
+    "is",
+    "will be",
+    "be"
+   ],
+   "ar": "لو كان أرخص كان الكل هيشتريه.",
+   "why": "هو غالي في الحقيقة، وبنتخيل إنه أرخص، فبنقول were مع it."
+  }
+ ]
+}

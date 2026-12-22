@@ -83,6 +83,8 @@ export type SyncStatus = "off" | "pulling" | "synced" | "pending" | "error";
 
 export interface Sync {
   status(): SyncStatus;
+  /** when the account last accepted a copy (ms), null = not yet on this page */
+  lastSaved(): number | null;
   subscribe(listener: (s: SyncStatus) => void): () => void;
   /** send now (sign-out, page hide); keepalive survives the page closing */
   push(opts?: { keepalive?: boolean }): Promise<void>;

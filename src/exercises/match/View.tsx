@@ -9,6 +9,8 @@ import { useCapabilities } from "../_core/capabilities";
 import type { ExerciseViewProps } from "../_core/view";
 import type { MatchItem } from "./kind";
 import { boardResult, isPair } from "./check";
+import { Mixed } from "@ui/Mixed/Mixed";
+import { directionOf } from "@ui/text/direction";
 import css from "./View.module.css";
 
 const FLASH_MS = 450;
@@ -75,25 +77,25 @@ interface ColumnProps {
   onTap: (side: Side, k: number) => void;
 }
 
-/** one column of the board; the English side is LTR, meanings follow their own script (dir="auto") */
+/** one column of the board; the English side is LTR, a meaning follows the script it is mostly written in */
 function Column({ item, side, order, label, stateOf, onTap }: ColumnProps) {
   return (
     <div data-src={__FILE__} class={css.col} role="group" aria-label={label}>
       {order.map(k => {
-        const state = stateOf(side, k);
+        const state = stateOf(side, k), text = item.pairs[k]?.[side === "en" ? 0 : 1] ?? "";
         return (
           <button
             key={k}
             type="button"
             class={`${css.cell} ${css[state] ?? ""}`}
             lang={side === "en" ? "en" : undefined}
-            dir={side === "en" ? "ltr" : "auto"}
+            dir={side === "en" ? "ltr" : directionOf(text)}
             data-state={state}
             aria-pressed={state === "picked"}
             disabled={state === "right"}
             onClick={() => onTap(side, k)}
           >
-            {item.pairs[k]?.[side === "en" ? 0 : 1] ?? ""}
+            {side === "en" ? text : <Mixed text={text} />}
           </button>
         );
       })}

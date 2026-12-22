@@ -1,4 +1,4 @@
-// Old-format grammar unit (data/grammar.js, uploaded units) → GrammarUnit. Old item: [sentence, wrong[], ar, why?].
+// A grammar unit in the authoring format (content/grammar, uploaded units) → GrammarUnit. Old item: [sentence, wrong[], ar, why?].
 import { GrammarUnit } from "@schema/grammar";
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");

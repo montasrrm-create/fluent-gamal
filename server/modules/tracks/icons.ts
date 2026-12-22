@@ -1,4 +1,4 @@
-/** every icon in the app (js/icons.js; a test keeps the two lists equal) */
+/** every icon in the app (src/ui/Icon; a test keeps the two lists equal) */
 export const ICON_NAMES = [
   "bookmark", "eye", "chevrons-left", "arrow-left", "arrow-left-right", "bell", "bell-off", "book-open", "bot", "brain", "briefcase-business", "check",
   "chevron-down", "chevron-left", "chevron-right", "circle-check", "circle-help", "circle-x", "clipboard-check", "cloud", "copy", "dumbbell", "ear",

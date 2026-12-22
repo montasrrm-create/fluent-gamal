@@ -1,4 +1,4 @@
-// Old lesson (data/*.js) → this step's data. Old field: `translate: {ar, en}[]`.
+// Old-format lesson → this step's data. Old field: `translate: {ar, en}[]`.
 // Pure; undefined when there is nothing to convert.
 import { whyIn } from "../_core/legacyWhy";
 import type { TranslateData } from "./kind";

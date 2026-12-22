@@ -1,4 +1,4 @@
-// Pure rules of the progress ⇄ account sync (port of js/cloud.js pull/push): what to do on a tick,
+// Pure rules of the progress ⇄ account sync: what to do on a tick,
 // whether a push may go out, how the account copy is merged in, and what the UI shows.
 import type { AuthState, SyncStatus } from "../contracts";
 import { mergeState, type Mergeable } from "../progress/merge";

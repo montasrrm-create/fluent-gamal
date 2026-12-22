@@ -4,8 +4,8 @@ import { useEffect, useMemo, useState } from "preact/hooks";
 import type { McqMistake } from "@schema/mistake";
 import { Choice, type ChoiceState } from "@ui/Choice/Choice";
 import { Mixed } from "@ui/Mixed/Mixed";
+import { directionOf } from "@ui/text/direction";
 import { useCapabilities } from "../_core/capabilities";
-import { ARABIC } from "@schema/text";
 import { shuffle } from "../_core/random";
 import { SpeakButton } from "../_core/SpeakButton";
 import css from "./Mcq.module.css";
@@ -14,10 +14,10 @@ interface Props { q: McqMistake; answered: boolean; onAnswer: (right: boolean) =
 
 /** the question; a run of underscores is the missing part */
 function Question({ q }: { q: string }) {
-  const [before = "", after] = q.split(/_{2,}/), arabic = ARABIC.test(q);
+  const [before = "", after] = q.split(/_{2,}/), dir = directionOf(q);
   return (
-    <p class={css.question} lang={arabic ? "ar" : "en"} dir={arabic ? "rtl" : "ltr"}>
-      {arabic ? <Mixed text={before} /> : before}{after !== undefined && <><span class={css.gap}>?</span>{after}</>}
+    <p class={css.question} lang={dir === "rtl" ? "ar" : "en"} dir={dir}>
+      <Mixed text={before} dir={dir} />{after !== undefined && <><span class={css.gap}>?</span><Mixed text={after} dir={dir} /></>}
     </p>
   );
 }
@@ -35,7 +35,7 @@ export function Mcq({ q, answered, onAnswer }: Props) {
       {listen && <div class={css.row}><SpeakButton text={listen} look="button" /><SpeakButton text={listen} look="button" slow /></div>}
       <Question q={q.q} />
       {options.map(o => (
-        <Choice key={o} state={state(o)} lang={ARABIC.test(o) ? "ar" : "en"} onPick={() => { setPicked(o); onAnswer(o === q.a); }}>{o}</Choice>
+        <Choice key={o} state={state(o)} text={o} onPick={() => { setPicked(o); onAnswer(o === q.a); }} />
       ))}
     </div>
   );

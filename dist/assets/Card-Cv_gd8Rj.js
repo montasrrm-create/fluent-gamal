@@ -1,0 +1,1 @@
+import{E as e}from"./Page-DIHdG5Au.js";var t={card:`_card_1l04k_1`,right:`_right_1l04k_10`,wrong:`_wrong_1l04k_14`};function n({children:n,tone:r=`plain`}){return e(`div`,{"data-src":`ui/Card/Card.tsx`,class:`${t.card} ${t[r]??``}`,children:n})}export{n as t};

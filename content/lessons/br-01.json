@@ -1,0 +1,211 @@
+{
+ "id": "br-01",
+ "level": "A2",
+ "ar": "القافية والنطق: الحروف اللي مابتتنطقش",
+ "min": 8,
+ "intro": "الـ <b>battle rap</b> منافسة بين رابرين قصاد بعض قدام جمهور: كل واحد بيقول سطور مقفّاة (<b>bars</b>) يحفّل بيها على التاني، والجمهور بصريخه هو الحَكَم. في الـ track ده هتتابع <b>Nour</b>، بنت بتحضر أول باتل في حياتها، وبتتعلم الصنعة من <b>Ziko</b> خطوة بخطوة. أول سلاح: القافية والنطق.",
+ "note": {
+  "title": "الكتابة ≠ النطق",
+  "html": "<p>في الإنجليزي ساعات كلمتين يتكتبوا مختلف بس نطقهم قافية واحدة:</p>\n<p class=\"en\"><b>night / light / bite / write</b> — كلهم بيتنطقوا «-ايت»</p>\n<p class=\"en\"><b>flow / though / go / know</b> — كلهم «-أو»</p>\n<p><b>حروف مابتتنطقش (silent)</b>:<br>\n<span class=\"en\"><b>k</b>now, <b>k</b>nife, <b>w</b>rite, ni<b>gh</b>t, ha<b>l</b>f, ta<b>l</b>k, lis<b>t</b>en</span><br>\nوالـ <b>h</b> مابتتنطقش في <span class=\"en\"><b>h</b>onest</span> و <span class=\"en\"><b>h</b>our</span> (عشان كده بنقول <span class=\"en\">an hour</span>).</p>\n<p>قول الكلمات دي بصوت عالي وحس بالإيقاع.</p>",
+  "ex": [
+   "Word rhymes with heard, but the spelling is different.",
+   "True rhymes with do.",
+   "Know rhymes with flow, but not with now."
+  ]
+ },
+ "words": [
+  [
+   "flow",
+   "طريقة إلقاء الراب / التدفق",
+   "His flow is crazy."
+  ],
+  [
+   "beat",
+   "البيت (الإيقاع)",
+   "This beat is fire."
+  ],
+  [
+   "rhyme",
+   "قافية / يقفّي",
+   "Night rhymes with light."
+  ],
+  [
+   "bars",
+   "سطور الراب",
+   "He dropped some hard bars."
+  ],
+  [
+   "crowd",
+   "الجمهور",
+   "The crowd went wild."
+  ],
+  [
+   "opponent",
+   "الخصم / المنافس",
+   "He destroyed his opponent."
+  ],
+  [
+   "punchline",
+   "السطر اللي فيه الضربة / الإفيه",
+   "That punchline was so smart."
+  ]
+ ],
+ "gloss": [
+  [
+   "take away",
+   "يشيل حاجة / ياخدها بعيد"
+  ],
+  [
+   "silent",
+   "ساكت / مابيتنطقش"
+  ],
+  [
+   "explode",
+   "ينفجر"
+  ],
+  [
+   "come back",
+   "يرجع تاني"
+  ]
+ ],
+ "story": {
+  "title": "Battle Night",
+  "text": "Nour had never seen a rap battle before. Tonight her friend took her to the Basement, a small club downtown. The [crowd] was loud. Two rappers stood face to face: Blaze, tall and loud, and Ziko, quiet, with a small notebook in his pocket. The DJ dropped the [beat], and Blaze began:\n\n\"You walk in so quiet, you don't say a word,\nYou're the kind of rapper that nobody's heard.\nYou hold that notebook like it's your best friend,\n'Cause it's the only friend you'll have at the end.\"\n\nEveryone laughed. His [flow] was smooth, and every line had a [rhyme]. But his [opponent] just smiled. When it was his turn, Ziko spoke slowly, with a calm voice:\n\n\"You say I'm too quiet, I don't make a sound.\nI'm the K in 'know': you can't hear me, it's true.\nBut [take me away|take away], and look what you found:\n'know' turns into 'now'… and now, you don't know what to do.\"\n\nHis [bars] were simple, but his last [punchline] had a real idea. Blaze called him quiet, so Ziko became a [silent] letter, the one the word can't live without. The whole room went silent for a second… and then [exploded|explode].\n\nAfter the battle, Nour found Ziko near the door. \"How did you do that?\" she asked. He laughed. \"Rhyme is about sound, not spelling. Word and heard, true and do: different letters, same sound. [Come back|come back] next week.\""
+ },
+ "skill": {
+  "name": "صنعة القافية",
+  "title": "نظام القافية: إزاي تخلي سطورك ليها إيقاع يشدّ الودن",
+  "html": "<p>القافية في الإنجليزي <b>بالصوت مش بالحروف</b>: <span class=\"en\">knife</span> و <span class=\"en\">life</span> قافية، و <span class=\"en\">fight</span> و <span class=\"en\">night</span> قافية، حتى لو الكتابة مختلفة. اسمع الكلمة بودنك قبل ما تحكم.</p>\n<p><b>نظامين لازم تعرفهم</b> (<span class=\"en\">rhyme scheme</span>):</p>\n<ul><li><b>AABB</b>: كل سطرين ورا بعض قافية واحدة. ده اللي عمله Blaze: <span class=\"en\">word / heard</span> وبعدين <span class=\"en\">friend / end</span>. سهل وواضح، بس متوقع.</li>\n<li><b>ABAB</b>: السطر الأول مع التالت، والتاني مع الرابع. ده اللي عمله Ziko: <span class=\"en\">sound / true / found / do</span>. الودن بتستنى القافية، فلما تيجي بتفرح أكتر.</li></ul>\n<p>💡 <b>سر Ziko</b>: القافية بتخلّي الناس تسمع، بس <b>الفكرة</b> هي اللي بتفجّرهم. Blaze قال عليه «هادي»، فـ Ziko بقى الحرف الساكت في <span class=\"en\">know</span>: مش سامعينه، بس من غيره الكلمة تبقى <span class=\"en\">now</span>. وحط الضربة في <b>آخر السطر</b>.</p>\n<p><b>في حياتك</b>: نفس الفكرة بتنفع في كابشن أو شعار أو أي جملة عايز الناس تفتكرها: جملة قصيرة، قافية بالصوت، والكلمة المهمة في الآخر.</p>",
+  "terms": [
+   [
+    "rhyme scheme",
+    "نظام القافية"
+   ],
+   [
+    "couplet",
+    "سطرين ورا بعض بنفس القافية"
+   ],
+   [
+    "end rhyme",
+    "قافية في آخر السطر"
+   ]
+  ]
+ },
+ "gaps": [
+  [
+   "Night ___ with light.",
+   "rhymes",
+   "كلمة rhyme معناها على نفس القافية: night و light. الفاعل مفرد فالفعل خد s، وبعدها with."
+  ],
+  [
+   "The ___ went crazy when he finished.",
+   "crowd",
+   "كلمة crowd معناها الجمهور، وهو اللي went crazy، يعني اتجنن من الحماس."
+  ],
+  [
+   "His last ___ destroyed his opponent.",
+   "punchline",
+   "كلمة punchline هي آخر سطر جامد بيضرب الخصم، وعشان كده دمّرته."
+  ],
+  [
+   "I love this ___. Turn the music up!",
+   "beat",
+   "كلمة beat هي مزيكا الراب، و Turn the music up بتوضح إن الكلام عن المزيكا."
+  ]
+ ],
+ "quiz": [
+  [
+   "Which word does NOT rhyme with \"go\"?",
+   [
+    "know",
+    "flow",
+    "though",
+    "now"
+   ],
+   3,
+   "كلمة now آخرها بيتنطق «آو». الباقي آخرهم صوت «أو» زي go، حتى لو كتابتهم مختلفة. القافية بالصوت مش بالحروف."
+  ],
+  [
+   "In \"know\", which letter is silent?",
+   [
+    "n",
+    "k",
+    "o",
+    "w"
+   ],
+   1,
+   "حرف k قبل n في أول الكلمة مابيتنطقش: know و knife و knee. عشان كده know و no نفس النطق."
+  ],
+  [
+   "In \"listen\", which letter is silent?",
+   [
+    "l",
+    "s",
+    "t",
+    "n"
+   ],
+   2,
+   "كلمة listen بتتنطق «ليسن»، وحرف t ساكت. نفس الحكاية في often و castle."
+  ],
+  [
+   "Which pair rhymes?",
+   [
+    "fight / eight",
+    "bite / write",
+    "great / meat",
+    "love / move"
+   ],
+   1,
+   "<b>bite</b> و <b>write</b> الاتنين «-آيت». أما eight فبتتنطق «إيت» (زي great)، فمش قافية مع fight."
+  ],
+  [
+   "Ziko's lines end with sound / true / found / do. What's the rhyme scheme?",
+   [
+    "AABB",
+    "ABAB",
+    "ABBA",
+    "No rhyme"
+   ],
+   1,
+   "السطر 1 مع 3 (<b>sound / found</b>) والسطر 2 مع 4 (<b>true / do</b>) = <b>ABAB</b>."
+  ]
+ ],
+ "order": [
+  {
+   "en": "I am the silent letter in know",
+   "ar": "أنا الحرف الساكت في know",
+   "why": "الترتيب: I am + الوصف. الصفة silent قبل letter، وبعدها in know، يعني الحرف الساكت في الكلمة دي."
+  },
+  {
+   "en": "You can't hear me but I'm always around",
+   "ar": "مش سامعني، بس أنا موجود دايمًا",
+   "why": "كلمة but بتربط جملتين عكس بعض. و always بتيجي بعد I'm وقبل around."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "القافية بالصوت مش بالكتابة، فاسمع الكلمة الأول.",
+   "en": "Rhyme is about sound, not spelling, so listen to the word first.",
+   "why": "بنقول about sound, not spelling عشان نوضح الفرق. و listen دايمًا معاها to."
+  },
+  {
+   "ar": "الجمهور سكت ثانية، وبعدين انفجر بعد الـ punchline.",
+   "en": "The crowd went silent for a second, then exploded after the punchline.",
+   "why": "حدثين ورا بعض في الماضي: went و exploded. و go silent معناها يسكت."
+  },
+  {
+   "ar": "خصمه ابتسم وقال سطور بسيطة بس فيها فكرة.",
+   "en": "His opponent smiled and said simple bars with a real idea.",
+   "why": "الأحداث المتتالية بتاخد ماضي بسيط: smiled و said. و with هنا معناها «فيها»."
+  }
+ ],
+ "shadow": [
+  "I'm the K in know: you can't hear me, it's true.",
+  "Know turns into now.",
+  "Word rhymes with heard."
+ ],
+ "mission": [
+  "Write 4 bars about your day (or about learning English) with an ABAB rhyme scheme: lines 1 and 3 rhyme, and lines 2 and 4 rhyme. Build it on one idea about yourself, and put your strongest word at the end of line 4.",
+  "خد صفة فيك وخليها صورة، زي Ziko: هادي ← الحرف الساكت. كلمات بتقفّي بالصوت: day / way و night / light. وخلي آخر كلمة في السطر الرابع هي الأقوى."
+ ]
+}

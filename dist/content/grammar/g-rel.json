@@ -1,0 +1,135 @@
+{
+ "id": "g-rel",
+ "track": "ps",
+ "lvl": "B1",
+ "title": "الشخص اللي… / الحاجة اللي…",
+ "titleEn": "Relative clauses: who / which / that / where",
+ "hook": "وإنت بتحلل الناس: «<b>الشخص اللي</b> دايمًا بيقاطعك»، «<b>المكان اللي</b> بترتاح فيه». «اللي» دي ليها 4 أشكال.",
+ "rule": "<div class=\"formula\">ناس → <i>who</i><br>حاجات → <i>which</i><br>ناس أو حاجات → <i>that</i><br>مكان → <i>where</i><br>ملكية → <i>whose</i></div>\n<p>كلمة «اللي» بتربط جملتين عن نفس الشخص أو الحاجة. في الإنجليزي بتتغير حسب <b>اللي قبلها</b>.</p>\n<p><b>اختارها إزاي:</b></p>\n<ul><li>قبلها إنسان: a man who talks.</li><li>قبلها حاجة: an app which works.</li><li>كلمة that تنفع مكان الاتنين: the book that you gave me.</li><li>قبلها مكان، وبعدها جملة فيها فاعل: the café where we met.</li><li>بعدها حاجة بتاعة الشخص: the girl whose brother is a rapper.</li></ul>\n<p><b>اتنين بيتلخبطوا:</b></p>\n<ul><li>whose = اللي بتاعه / بتاعته.</li><li>who's = who is أو who has.</li></ul>\n<p>⚠️ مانكررش الضمير زي العربي: the book that you gave me، مش the book that you gave me it.</p>\n<p>⚠️ كلمة what مابتجيش بعد اسم: everything that he said، مش everything what he said.</p>",
+ "examples": [
+  "A narcissist is someone who needs constant attention.",
+  "That's the café where we first met."
+ ],
+ "items": [
+  {
+   "sentence": "A narcissist is someone {who} needs constant attention.",
+   "wrong": [
+    "which",
+    "where",
+    "whose"
+   ],
+   "ar": "النرجسي شخص محتاج اهتمام طول الوقت.",
+   "why": "كلمة someone إنسان، والإنسان بياخد who. كلمة which للحاجات."
+  },
+  {
+   "sentence": "That's the café {where} we first met.",
+   "wrong": [
+    "which",
+    "who",
+    "when"
+   ],
+   "ar": "ده الكافيه اللي اتقابلنا فيه أول مرة.",
+   "why": "كلمة café مكان، وبعدها جملة كاملة we met، فبنستخدم where = اللي اتقابلنا فيه."
+  },
+  {
+   "sentence": "I hate people {who} talk behind your back.",
+   "wrong": [
+    "which",
+    "whose",
+    "what"
+   ],
+   "ar": "بكره الناس اللي بتتكلم في ضهرك.",
+   "why": "كلمة people ناس، فبنستخدم who. كلمة what مابتجيش بعد اسم."
+  },
+  {
+   "sentence": "This is the app {which} changed my life.",
+   "wrong": [
+    "who",
+    "where",
+    "whose"
+   ],
+   "ar": "ده الأبلكيشن اللي غيّر حياتي.",
+   "why": "كلمة app حاجة مش إنسان، فبنستخدم which. وممكن كمان that."
+  },
+  {
+   "sentence": "He's the friend {whose} advice I always follow.",
+   "wrong": [
+    "who",
+    "who's",
+    "which"
+   ],
+   "ar": "ده الصاحب اللي دايمًا بسمع نصيحته.",
+   "why": "النصيحة بتاعته هو، فدي ملكية، ومحتاجة whose. كلمة who's اختصار who is ومعناها مختلف."
+  },
+  {
+   "sentence": "The book {that} you gave me is amazing.",
+   "wrong": [
+    "who",
+    "where",
+    "what"
+   ],
+   "ar": "الكتاب اللي اديتهولي تحفة.",
+   "why": "كلمة book حاجة، فبنستخدم that. كلمة what مابتجيش بعد الاسم رغم إن ترجمتها قريبة."
+  },
+  {
+   "sentence": "Introverts are people {who} recharge alone.",
+   "wrong": [
+    "which",
+    "where",
+    "they"
+   ],
+   "ar": "الانطوائيين ناس بيشحنوا طاقتهم لوحدهم.",
+   "why": "كلمة people ناس، فبنستخدم who. الضمير they مابيربطش جملتين."
+  },
+  {
+   "sentence": "Is this the house {where} Harry grew up?",
+   "wrong": [
+    "which",
+    "that",
+    "who"
+   ],
+   "ar": "ده البيت اللي هاري اتربى فيه؟",
+   "why": "كلمة house مكان، وبعدها جملة فيها فاعل Harry grew up، فبنقول where = اللي اتربى فيه."
+  },
+  {
+   "sentence": "I need a partner {who} is honest.",
+   "wrong": [
+    "which",
+    "what",
+    "whom is"
+   ],
+   "ar": "محتاج شريك صريح.",
+   "why": "كلمة partner إنسان، و who هنا هي فاعل is honest."
+  },
+  {
+   "sentence": "The video {which} went viral was only 15 seconds.",
+   "wrong": [
+    "who",
+    "where",
+    "what"
+   ],
+   "ar": "الفيديو اللي انتشر كان 15 ثانية بس.",
+   "why": "كلمة video حاجة، فبنستخدم which. كلمة where للمكان بس."
+  },
+  {
+   "sentence": "She's the girl {whose} brother is a rapper.",
+   "wrong": [
+    "who",
+    "who's",
+    "which"
+   ],
+   "ar": "دي البنت اللي أخوها رابر.",
+   "why": "الأخ بتاعها هي، يعني ملكية، فبنستخدم whose. who's معناها who is."
+  },
+  {
+   "sentence": "Everything {that} he said was a lie.",
+   "wrong": [
+    "what",
+    "who",
+    "where"
+   ],
+   "ar": "كل اللي قاله كان كدب.",
+   "why": "بعد كلمات زي everything و something بنستخدم that. كلمة what بعدها غلطة شائعة."
+  }
+ ]
+}

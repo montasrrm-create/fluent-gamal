@@ -1,0 +1,367 @@
+{
+ "id": "st-04",
+ "track": "st",
+ "lvl": "B1",
+ "title": "كلام البيزنس اللي بييجي مع بعض (collocations)",
+ "minutes": 8,
+ "words": [
+  [
+   "make a decision",
+   "ياخد قرار",
+   "I made a big decision."
+  ],
+  [
+   "make progress",
+   "يتقدّم / يحقق تقدم",
+   "You're making great progress!"
+  ],
+  [
+   "do business",
+   "يتعامل تجاريًا",
+   "We do business online."
+  ],
+  [
+   "take responsibility",
+   "يتحمل المسؤولية",
+   "A leader takes responsibility."
+  ],
+  [
+   "run a business",
+   "يدير بيزنس",
+   "He runs a small business."
+  ],
+  [
+   "raise money",
+   "يجمع فلوس / تمويل",
+   "The startup raised $2 million."
+  ],
+  [
+   "take a break",
+   "ياخد بريك / راحة",
+   "Let's take a break."
+  ],
+  [
+   "make a mistake",
+   "يغلط",
+   "Everyone makes mistakes."
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "Lessons From a Failed Startup",
+    "text": "Karim [raised|raise money] two million dollars for his food delivery app. Everyone believed in him. But one year later, the company was closed. The app was spending about $170,000 a month, and it lost money on almost every order.\n\n\"I [made|make a mistake] a lot of mistakes,\" he says. \"I [made|make a decision] decisions too quickly, and I didn't listen to my team. When things went wrong, I didn't [take responsibility] — I blamed the market.\"\n\nAfter that, Karim [took|take a break] a long break. He read, travelled, and talked to other founders. \"I realised you can't [run|run a business] a business alone.\"\n\nToday, he's working on a new idea: phone cases. \"We're [making progress|make progress] slowly, but this time we'll [do business] the right way,\" he says. Is he ready for the Sharks? We'll see.",
+    "glossary": [
+     [
+      "raise money",
+      "يجمع فلوس / تمويل"
+     ],
+     [
+      "make a mistake",
+      "يغلط"
+     ],
+     [
+      "make a decision",
+      "ياخد قرار"
+     ],
+     [
+      "take responsibility",
+      "يتحمل المسؤولية"
+     ],
+     [
+      "take a break",
+      "ياخد بريك / راحة"
+     ],
+     [
+      "run a business",
+      "يدير بيزنس"
+     ],
+     [
+      "make progress",
+      "يتقدّم / يحقق تقدم"
+     ],
+     [
+      "do business",
+      "يتعامل تجاريًا"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "skill",
+   "data": {
+    "name": "حسبة الفلوس: الـ runway",
+    "title": "ليه شركة معاها 2 مليون دولار تقفل في سنة؟",
+    "html": "<p>أشهر سبب بيقفل الستارتاب مش إن الفكرة وحشة: الفلوس بتخلص قبل ما الشركة تكسب.</p>\n<p><b>1. الـ <span class=\"en\">burn rate</span>:</b> الشركة بتصرف كام في الشهر زيادة عن اللي بيدخلها. كريم كان بيحرق حوالي <span class=\"en\">$170,000</span> في الشهر.</p>\n<p><b>2. الـ <span class=\"en\">runway</span>:</b> الفلوس اللي معاك ÷ الـ burn rate. يعني 2,000,000 ÷ 170,000 = <b>حوالي 12 شهر</b>. بعدها الشركة بتقف، إلا لو جمعت فلوس تاني أو بقت بتكسب.</p>\n<p><b>3. الـ <span class=\"en\">unit economics</span>:</b> بتكسب ولا بتخسر في الطلب الواحد؟ كريم كان بيخسر في كل طلب تقريبًا، فكل ما يبيع أكتر يخسر أسرع. ⚠️ النمو بخسارة مش نجاح.</p>\n<p>💡 وكريم عمل غلطة تانية: <span class=\"en\">he didn't take responsibility</span>. أول خطوة عشان تتعلم من الفشل إنك تسأل «أنا غلطت في إيه؟» مش «السوق وحش».</p>\n<p>جرّبها على فلوسك: معاك كام، وبتصرف كام في الشهر زيادة عن دخلك؟ الـ runway بتاعك كام شهر؟</p>",
+    "terms": [
+     [
+      "burn rate",
+      "الفلوس اللي بتتصرف كل شهر زيادة عن الدخل"
+     ],
+     [
+      "runway",
+      "عدد الشهور اللي الفلوس هتكفّيها"
+     ],
+     [
+      "unit economics",
+      "مكسب أو خسارة الوحدة الواحدة"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "make ولا do ولا take؟",
+    "html": "<p>في الإنجليزي فيه أفعال بتلزق في أسماء معينة، ومافيش قاعدة تحكمها. لازم تحفظهم كقطعة واحدة:</p>\n<p><b class=\"en\">make</b>: a profit, money, a decision, a mistake, progress, a deal, an offer</p>\n<p><b class=\"en\">do</b>: business, research, your best, a job</p>\n<p><b class=\"en\">take</b>: a risk, a break, responsibility, action, advice</p>\n<p><b class=\"en\">raise</b>: money / funds — <b class=\"en\">run</b>: a business / a company</p>",
+    "examples": [
+     "We need to make a decision today.",
+     "They do business with China.",
+     "You have to take risks.",
+     "She runs her own company."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "make a decision",
+      "ar": "ياخد قرار",
+      "ex": "I made a big decision."
+     },
+     {
+      "en": "make progress",
+      "ar": "يتقدّم / يحقق تقدم",
+      "ex": "You're making great progress!"
+     },
+     {
+      "en": "do business",
+      "ar": "يتعامل تجاريًا",
+      "ex": "We do business online."
+     },
+     {
+      "en": "take responsibility",
+      "ar": "يتحمل المسؤولية",
+      "ex": "A leader takes responsibility."
+     },
+     {
+      "en": "run a business",
+      "ar": "يدير بيزنس",
+      "ex": "He runs a small business."
+     },
+     {
+      "en": "raise money",
+      "ar": "يجمع فلوس / تمويل",
+      "ex": "The startup raised $2 million."
+     },
+     {
+      "en": "take a break",
+      "ar": "ياخد بريك / راحة",
+      "ex": "Let's take a break."
+     },
+     {
+      "en": "make a mistake",
+      "ar": "يغلط",
+      "ex": "Everyone makes mistakes."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "make a decision",
+      "ياخد قرار"
+     ],
+     [
+      "make progress",
+      "يتقدّم / يحقق تقدم"
+     ],
+     [
+      "do business",
+      "يتعامل تجاريًا"
+     ],
+     [
+      "take responsibility",
+      "يتحمل المسؤولية"
+     ],
+     [
+      "run a business",
+      "يدير بيزنس"
+     ],
+     [
+      "raise money",
+      "يجمع فلوس / تمويل"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "She's ___ great progress with her English.",
+      "answer": "making",
+      "why": "تعبير make progress ثابت، يعني بيتقدم. مانقولش do progress."
+     },
+     {
+      "text": "You need to ___ a risk if you want to grow.",
+      "answer": "take",
+      "why": "تعبير take a risk ثابت، يعني يخاطر. وبعد need to الفعل على أصله."
+     },
+     {
+      "text": "We ___ business with companies in the Gulf.",
+      "answer": "do",
+      "why": "تعبير do business ثابت، يعني نتعامل تجاريًا. مانقولش make business."
+     },
+     {
+      "text": "The startup ___ $5 million from investors.",
+      "answer": "raised",
+      "why": "تعبير raise money معناه يجمع تمويل، و from investors بتأكد. الماضي raised."
+     },
+     {
+      "text": "He ___ a small restaurant in Alexandria.",
+      "answer": "runs",
+      "why": "تعبير run a restaurant معناه بيديره. الفاعل He، فقلنا runs."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "She has ___ a lot of progress this year.",
+      "options": [
+       "did",
+       "made",
+       "taken",
+       "got"
+      ],
+      "answer": 1,
+      "why": "تعبير make progress ثابت، والتصريف التالت من make هو made. مانقولش do progress رغم إن معناهم قريب."
+     },
+     {
+      "q": "I'm tired. Let's ___ a break.",
+      "options": [
+       "make",
+       "do",
+       "take",
+       "have done"
+      ],
+      "answer": 2,
+      "why": "تعبير take a break ثابت، يعني ناخد استراحة. و Let's بعدها الفعل على أصله."
+     },
+     {
+      "q": "Which is correct?",
+      "options": [
+       "do a mistake",
+       "make a mistake",
+       "take a mistake",
+       "have a mistake"
+      ],
+      "answer": 1,
+      "why": "تعبير make a mistake ثابت. الغلطة الشائعة do a mistake جاية من ترجمة «يعمل غلطة» بالحرف."
+     },
+     {
+      "q": "A good leader ___ responsibility for the team's failure.",
+      "options": [
+       "makes",
+       "does",
+       "takes",
+       "gives"
+      ],
+      "answer": 2,
+      "why": "تعبير take responsibility ثابت، زي العربي «يتحمّل المسؤولية». والفاعل leader مفرد، فقلنا takes."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "We need to make a decision",
+      "ar": "محتاجين ناخد قرار",
+      "why": "تعبير make a decision ثابت، مش take. وقبله need to."
+     },
+     {
+      "en": "You have to take risks",
+      "ar": "لازم تخاطر",
+      "why": "كلمة have to وبعدها take. و take risks بالجمع معناها تخاطر عمومًا."
+     },
+     {
+      "en": "She runs her own business",
+      "ar": "هي بتدير البيزنس بتاعها",
+      "why": "كلمة runs بالـ s مع She. و own بتيجي بين her والاسم: her own business."
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "لازم ناخد قرار النهارده، ماينفعش نستنى أكتر من كده.",
+      "en": "We need to make a decision today. We can't wait any longer.",
+      "why": "بنقول make a decision، مش take زي العربي «ناخد قرار». و any longer معناها أكتر من كده."
+     },
+     {
+      "ar": "هو ماتحمّلش المسؤولية، ولام السوق.",
+      "en": "He didn't take responsibility, and he blamed the market.",
+      "why": "تعبير take responsibility ثابت. وبعد didn't الفعل على أصله. و blame بعدها الشخص على طول."
+     },
+     {
+      "ar": "الشركة كانت بتصرف كل شهر أكتر من اللي بتكسبه.",
+      "en": "The company was spending more than it was making every month.",
+      "why": "كلمة was spending كانت مستمرة وقتها. و more than مقارنة، و make هنا معناها تكسب."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "We need to make a decision today."
+     },
+     {
+      "en": "Everyone makes mistakes."
+     },
+     {
+      "en": "I'm making progress every day."
+     }
+    ]
+   }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "Your startup has $300,000 and spends $25,000 a month. Write 4–6 sentences to your team: say how many months your money will last, one mistake you made, and one decision you will make now. Use at least three word pairs from this lesson (make, take, do, run, raise).",
+    "example": "الـ runway = 300,000 ÷ 25,000 = 12 شهر. استخدم make a decision و take responsibility وأي collocation تانية من الدرس.",
+    "words": [
+     "make a decision",
+     "make progress",
+     "do business",
+     "take responsibility",
+     "run a business",
+     "raise money",
+     "take a break",
+     "make a mistake"
+    ]
+   }
+  }
+ ],
+ "intro": "شفنا منى نجحت، بس مش كل الحكايات كده. <b>كريم</b> جمع 2 مليون دولار لتطبيق توصيل أكل، وبعد سنة واحدة الشركة قفلت. هتعرف ليه الفلوس بتخلص بالسرعة دي، وهتتعلم الـ collocations: كلمات بتيجي مع بعض دايمًا، زي make a decision و take a risk. ودي من أكتر الحاجات اللي بتفرّق بين كلام مترجم وكلام طبيعي.",
+ "drill": "g-since"
+}

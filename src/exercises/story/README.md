@@ -1,4 +1,4 @@
-آخر تحديث: 2026-12-11
+آخر تحديث: 2026-12-22
 
 # نوع المحتوى `story`: «القصة»
 
@@ -11,7 +11,7 @@
 | `View.tsx` + `View.module.css` | شكل الخطوة كلها: زرار السماع («اسمع القصة»/«وقّف» بـ `Button` و`pressed`)، والنص، وزرار «خلصت القصة» (`Button` primary block) |
 | `Term.tsx` + `Term.module.css` | الكلمة الملوّنة وفقاعة المعنى (`aria-expanded`) |
 | `useReadAloud.ts` | قراية القصة جزء جزء عن طريق `useCapabilities()`. «وقّف» بيوقف بعد الجزء اللي بيتقري |
-| `legacy.ts` | `fromLegacy()`: بيحوّل درس قديم (`story` + `words` + `gloss`) للشكل الجديد، والاختبار على دروس `data/*.js` الحقيقية |
+| `legacy.ts` | `fromLegacy()`: بيحوّل درس قديم (`story` + `words` + `gloss`) للشكل الجديد، والاختبار على دروس `content/lessons/` الحقيقية |
 | `fixture.ts` | مثال طويل (المعرض، والـ tests، وPlaywright) |
 
 **طريقة الكتابة في النص:** الفقرات بينها سطر فاضي. الكلمة المتعلّمة `[word]` أو `[shown form|glossary word]`، والمقارنة مش بتفرق بين الحروف الكبيرة والصغيرة.

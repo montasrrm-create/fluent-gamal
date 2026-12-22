@@ -1,0 +1,65 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--tap);
+  cursor: pointer;
+}
+
+.text {
+  display: grid;
+  flex: 1;
+}
+
+.hint {
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.input {
+  position: relative;
+  flex: none;
+  inline-size: 50px;
+  block-size: 30px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--surface-3);
+  appearance: none;
+  cursor: pointer;
+}
+
+.input::after {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  background: var(--text);
+  content: "";
+}
+
+.input:checked {
+  background: var(--primary);
+}
+
+.input:checked::after {
+  inset-inline-start: 23px;
+  background: var(--on-primary);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .input::after {
+    transition: inset-inline-start 0.15s var(--ease);
+  }
+}

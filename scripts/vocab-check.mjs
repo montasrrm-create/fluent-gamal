@@ -6,13 +6,13 @@
 // generated once from the wordfreq package's English list) OR it is covered: a lesson word (words) or a gloss entry,
 // in the story as a tappable link, and anywhere else in the lesson by being in words/gloss.
 //
-// Usage: node scripts/vocab-check.mjs                       built-in lessons (data/*.js)
+// Usage: node scripts/vocab-check.mjs                       built-in lessons (content/)
 //        node scripts/vocab-check.mjs ../content-sl ...     uploaded lesson folders (*.json)
 //        add --json for machine output, --track br to filter built-ins
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadBuiltins } from "./gen-builtin-ids.mjs";
+import { loadBuiltins } from "./lib/builtins.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ZIPF = JSON.parse(fs.readFileSync(path.join(here, "data", "word-zipf.json"), "utf8"));

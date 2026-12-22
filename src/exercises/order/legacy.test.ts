@@ -1,16 +1,10 @@
+// Every built-in lesson converts to valid step data.
+import { builtinLessons } from "../_core/builtin.fixture";
 import kind from "./kind";
 import { fromLegacy } from "./legacy";
-import hpSource from "../../../data/hp.js?raw";
-
-/** run an old data file (it pushes lessons onto a global LESSONS array) and return its lessons */
-function loadLessons(source: string): Record<string, unknown>[] {
-  const LESSONS: Record<string, unknown>[] = [];
-  new Function("LESSONS", source)(LESSONS);
-  return LESSONS;
-}
 
 test("a real old lesson converts to valid step data", () => {
-  const lessons = loadLessons(hpSource);
+  const lessons = builtinLessons();
   const withOrder = lessons.filter(L => Array.isArray(L.order));
   expect(withOrder.length).toBeGreaterThan(0);
   for (const L of withOrder) {
@@ -18,7 +12,7 @@ test("a real old lesson converts to valid step data", () => {
     const r = kind.schema.safeParse(data);
     expect(r.success ? [] : r.error.issues).toEqual([]);
   }
-  expect(fromLegacy(withOrder[0]!)!.items[0]).toEqual({ en: "I will never give up", ar: "عمري ما هستسلم" });
+  expect(fromLegacy(withOrder.find(L => L.id === "hp-01")!)!.items[0]).toMatchObject({ en: "I will never give up", ar: "عمري ما هستسلم" });
 });
 
 test("no order field → undefined; pairs and objects are read, bare strings dropped", () => {

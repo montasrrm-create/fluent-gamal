@@ -4,7 +4,7 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "node_modules", "js", "css", "data", "functions", "scripts", ".parity", "sw.js", "**/*.gen.ts", "**/*.gen.js", "tools/templates", "tools/bidi-kit", "test-results", "playwright-report"] },
+  { ignores: ["dist", "node_modules", "functions", "scripts", ".parity", "**/*.gen.ts", "**/*.gen.js", "tools/templates", "tools/bidi-kit", "test-results", "playwright-report"] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
@@ -18,6 +18,7 @@ export default tseslint.config(
       "no-restricted-globals": ["error", "localStorage", "sessionStorage"],   // storage only through services/storage
       "no-restricted-syntax": ["error",
         { selector: "MemberExpression[object.name='window'][property.name=/^(fetch)$/]", message: "Network only through services/api." },
+        { selector: "JSXElement > JSXExpressionContainer > MemberExpression[property.name=/^(ar|desc|hint|why)$/]", message: "Arabic from data goes through <Mixed text>, <TextBlock text> or <Rich html>: raw text mixes up with English." },
         { selector: "TSAsExpression > TSAnyKeyword", message: "No `as any`: describe the type." }],
       "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/consistent-type-imports": "error",
@@ -38,6 +39,15 @@ export default tseslint.config(
   {
     files: ["**/*.test.{ts,tsx}", "tests/**"],
     rules: { "@typescript-eslint/no-non-null-assertion": "off", "max-lines-per-function": "off" },
+  },
+  {
+    files: ["tests/e2e/**"],                                                     // plays the browser's part: sets a device up
+    rules: { "no-restricted-globals": "off" },
+  },
+  {
+    files: ["public/sw.js"],
+    languageOptions: { globals: { self: "readonly", caches: "readonly", fetch: "readonly", URL: "readonly", location: "readonly" } },
+    rules: { "no-empty": ["error", { allowEmptyCatch: true }] },
   },
   {
     files: ["src/services/storage/**", "src/services/api/**"],

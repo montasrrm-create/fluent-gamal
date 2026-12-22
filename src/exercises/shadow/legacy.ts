@@ -1,4 +1,4 @@
-// Old lesson (data/*.js) → this step's data. Old field: `shadow: string[]` (English sentences, no meaning).
+// Old-format lesson → this step's data. Old field: `shadow: string[]` (English sentences, no meaning).
 // Pure; undefined when there is nothing to convert. Extra sentences beyond the schema's 10 are dropped.
 import type { ShadowData } from "./kind";
 

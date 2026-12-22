@@ -1,0 +1,357 @@
+{
+ "id": "cm-01",
+ "track": "cm",
+ "lvl": "A2",
+ "title": "إزاي تكسب وقت وإنت بتفكر (fillers)",
+ "minutes": 7,
+ "words": [
+  [
+   "well…",
+   "طيب… / بص…",
+   "Well, it depends."
+  ],
+  [
+   "let me think",
+   "خليني أفكر",
+   "Hmm, let me think."
+  ],
+  [
+   "to be honest",
+   "بصراحة",
+   "To be honest, I didn't like it."
+  ],
+  [
+   "I mean",
+   "أقصد",
+   "It's good. I mean, it's not perfect."
+  ],
+  [
+   "actually",
+   "في الحقيقة",
+   "Actually, I've never been there."
+  ],
+  [
+   "kind of like",
+   "حاجة زي",
+   "It's kind of like a game."
+  ]
+ ],
+ "steps": [
+  {
+   "type": "story",
+   "data": {
+    "title": "A Real Conversation",
+    "text": "At his first tech [meetup], Omar was standing alone with a cup of coffee. A woman with a sticker on her laptop that said \"Ship it!\" smiled at him.\n\n\"Hi, I'm Mai. So, what do you do?\"\n\"[Well…|well…], I'm Omar. I'm a developer. [I mean|I mean], I build websites and apps, mostly for small businesses. What about you?\"\n\"I run a small [startup]. We make a study app. Do you enjoy your work?\"\n\"[To be honest|to be honest], it depends on the day. Some days it's amazing, some days it's… how can I say this… [kind of like|kind of like] fighting with a computer for ten hours.\"\n\"Ha! I know that feeling. What's the hardest part?\"\n\"[Hmm], [let me think]. [Actually|actually], it's not the code. It's understanding what the client really wants. How do you deal with that in your startup?\"\n\nThey talked for twenty minutes. Before she left, Mai gave him her card. \"We're hiring,\" she said.\n\nNotice: Omar isn't perfect, but he never stops. He uses small phrases to think, he adds a detail to every answer, and he always asks a question back. That's why the conversation keeps flowing.",
+    "glossary": [
+     [
+      "meetup",
+      "تجمّع لناس شغالة في نفس المجال"
+     ],
+     [
+      "well…",
+      "طيب… / بص…"
+     ],
+     [
+      "I mean",
+      "أقصد"
+     ],
+     [
+      "startup",
+      "شركة ناشئة"
+     ],
+     [
+      "to be honest",
+      "بصراحة"
+     ],
+     [
+      "kind of like",
+      "حاجة زي"
+     ],
+     [
+      "hmm",
+      "امم (وإنت بتفكر)"
+     ],
+     [
+      "let me think",
+      "خليني أفكر"
+     ],
+     [
+      "actually",
+      "في الحقيقة"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "skill",
+   "data": {
+    "name": "فن الدردشة (small talk)",
+    "title": "إزاي الكلام مايقفش: جاوب، زوّد تفصيلة، رجّع السؤال",
+    "html": "<p>الدردشة بتموت لما حد يرد بكلمة: <span class=\"en\">\"Do you like your job?\" \"Yes.\"</span> وبعدين سكوت محرج. Omar ماشي على معادلة بسيطة:</p>\n<ol><li><b>جاوب</b>: <span class=\"en\">I'm a developer.</span></li>\n<li><b>زوّد تفصيلة</b>: <span class=\"en\">I build websites and apps, mostly for small businesses.</span> التفصيلة بتدّي اللي قدامك حاجة يمسك فيها.</li>\n<li><b>رجّع السؤال</b>: <span class=\"en\">What about you?</span> / <span class=\"en\">How do you deal with that?</span></li></ol>\n<p>💡 ولو وقفت على كلمة، ماتسكتش: <span class=\"en\">How can I say this…</span> بتكسبك ثانيتين، والناس بتشوفك بتفكر مش تايه.</p>\n<p>⚠️ السؤال المفتوح (<span class=\"en\">What / How / Why</span>) بيفتح كلام، والمقفول (<span class=\"en\">Do you…?</span>) إجابته غالبًا yes أو no.</p>\n<p><b>في حياتك</b>: في أي تعارف (شغل، كورس، فرح) جرّب المعادلة 3 مرات ورا بعض. Omar طلع من الدردشة دي بفرصة شغل.</p>",
+    "terms": [
+     [
+      "small talk",
+      "دردشة خفيفة مع حد لسه متعرف عليه"
+     ],
+     [
+      "follow-up question",
+      "سؤال بيكمّل على كلام اللي قدامك"
+     ],
+     [
+      "open question",
+      "سؤال مفتوح إجابته مش yes أو no"
+     ],
+     [
+      "networking",
+      "إنك تعمل علاقات في مجالك"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "note",
+   "data": {
+    "title": "عبارات تكسب بيها ثواني",
+    "html": "<p><b>تفكر</b>: <span class=\"en\">Well… / Let me think… / Hmm, that's a good question.</span></p>\n<p><b>تدوّر على كلمة</b>: <span class=\"en\">How can I say this… / What's the word… / It's like a…</span></p>\n<p><b>توضّح</b>: <span class=\"en\">I mean… / What I'm trying to say is…</span></p>\n<p><b>صراحة</b>: <span class=\"en\">To be honest… / Actually…</span></p>\n<p>💡 لو مش فاكر الكلمة، <b>اوصفها</b>: <span class=\"en\">\"It's the thing you use to open a bottle\"</span> بدل ما تسكت.</p>",
+    "examples": [
+     "Well, let me think.",
+     "To be honest, I'm not sure.",
+     "How can I say this… it's like a small car.",
+     "What I'm trying to say is that I need more time."
+    ]
+   }
+  },
+  {
+   "type": "words",
+   "data": {
+    "items": [
+     {
+      "en": "well…",
+      "ar": "طيب… / بص…",
+      "ex": "Well, it depends."
+     },
+     {
+      "en": "let me think",
+      "ar": "خليني أفكر",
+      "ex": "Hmm, let me think."
+     },
+     {
+      "en": "to be honest",
+      "ar": "بصراحة",
+      "ex": "To be honest, I didn't like it."
+     },
+     {
+      "en": "I mean",
+      "ar": "أقصد",
+      "ex": "It's good. I mean, it's not perfect."
+     },
+     {
+      "en": "actually",
+      "ar": "في الحقيقة",
+      "ex": "Actually, I've never been there."
+     },
+     {
+      "en": "kind of like",
+      "ar": "حاجة زي",
+      "ex": "It's kind of like a game."
+     }
+    ]
+   }
+  },
+  {
+   "type": "match",
+   "data": {
+    "pairs": [
+     [
+      "well…",
+      "طيب… / بص…"
+     ],
+     [
+      "let me think",
+      "خليني أفكر"
+     ],
+     [
+      "to be honest",
+      "بصراحة"
+     ],
+     [
+      "I mean",
+      "أقصد"
+     ],
+     [
+      "actually",
+      "في الحقيقة"
+     ],
+     [
+      "kind of like",
+      "حاجة زي"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "gaps",
+   "data": {
+    "items": [
+     {
+      "text": "___, I've never tried Japanese food. Is it good?",
+      "answer": "Actually",
+      "why": "كلمة Actually معناها «في الحقيقة»، وبتمهّد لمعلومة السامع مايعرفهاش."
+     },
+     {
+      "text": "Hmm, ___. I'll tell you tomorrow.",
+      "answer": "let me think",
+      "why": "تعبير let me think بيكسبك وقت، وجملة I'll tell you tomorrow بتقول إنه لسه بيفكر."
+     },
+     {
+      "text": "___, I didn't like the movie. It was boring.",
+      "answer": "To be honest",
+      "why": "تعبير To be honest معناه بصراحة، وبييجي قبل رأي ممكن يضايق."
+     },
+     {
+      "text": "It's a good job. ___, the salary isn't great, but I like it.",
+      "answer": "I mean",
+      "why": "تعبير I mean معناه «أقصد»، وبيوضح أو يعدّل اللي قلته قبله."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "q": "You forgot the English word for \"فتّاحة\". Best strategy:",
+      "options": [
+       "Stop talking",
+       "Say it in Arabic",
+       "Describe it: \"the thing you use to open a bottle\"",
+       "Change the topic"
+      ],
+      "answer": 2,
+      "why": "لو وصفت الحاجة، اللي قدامك هيفهمك وهيقولك الكلمة كمان. السكوت أو تغيير الموضوع بيوقف الكلام."
+     },
+     {
+      "q": "Someone asks a hard question. You say:",
+      "options": [
+       "…… (silence)",
+       "That's a good question. Let me think…",
+       "No.",
+       "I don't speak English."
+      ],
+      "answer": 1,
+      "why": "عبارة زي دي بتكسبك ثانيتين تفكر فيهم، وبتبيّن إنك مهتم بالسؤال. السكوت بيبان إنك مافهمتش."
+     },
+     {
+      "q": "\"To be honest\" is used to…",
+      "options": [
+       "lie",
+       "say what you really think",
+       "finish a conversation",
+       "say hello"
+      ],
+      "answer": 1,
+      "why": "تعبير to be honest معناه بصراحة، وبعده بتقول رأيك الحقيقي، وغالبًا بيكون رأي مش متوقع."
+     },
+     {
+      "q": "Mai asks: \"Do you enjoy your work?\" Which answer keeps the chat going?",
+      "options": [
+       "Yes.",
+       "No.",
+       "Yes, mostly. I love building apps. What about you?",
+       "Maybe."
+      ],
+      "answer": 2,
+      "why": "الإجابة فيها 3 حاجات: رد، وتفصيلة، وسؤال راجع. كلمة واحدة زي Yes بتقفل الكلام."
+     }
+    ]
+   }
+  },
+  {
+   "type": "order",
+   "data": {
+    "items": [
+     {
+      "en": "To be honest I'm not sure",
+      "ar": "بصراحة، أنا مش متأكد",
+      "why": "نبدأ بـ To be honest وبعدها جملة كاملة I'm not sure. و not بعد am."
+     },
+     {
+      "en": "Hmm let me think",
+      "ar": "امم، خليني أفكر",
+      "why": "بعد let me الفعل على أصله think من غير to."
+     }
+    ]
+   }
+  },
+  {
+   "type": "translate",
+   "data": {
+    "items": [
+     {
+      "ar": "بصراحة، شغلي حلو، بس ساعات بيبقى صعب. وإنت بتشتغل إيه؟",
+      "en": "To be honest, my job is nice, but sometimes it's hard. What do you do?",
+      "why": "عادة وحقيقة، فالزمن مضارع بسيط. وفي السؤال عن الشغل بنقول What do you do."
+     },
+     {
+      "ar": "أقصد إن أصعب حاجة مش الكود، إنما فهم العميل.",
+      "en": "I mean, the hardest part isn't the code, it's understanding the client.",
+      "why": "كلمة the hardest معناها الأصعب على الكل. و understanding بـ ing لأنها جاية كاسم: «فهم العميل»."
+     },
+     {
+      "ar": "خليني أفكر… هو حاجة زي لعبة بس للمذاكرة.",
+      "en": "Let me think… it's kind of like a game, but for studying.",
+      "why": "كلمة kind of معناها نوعًا ما، و like معناها زي. وبعد for استخدمنا studying بـ ing."
+     }
+    ]
+   }
+  },
+  {
+   "type": "shadow",
+   "data": {
+    "items": [
+     {
+      "en": "Well, let me think."
+     },
+     {
+      "en": "To be honest, I'm not really sure."
+     },
+     {
+      "en": "How can I say this… it's kind of like a game."
+     }
+    ]
+   }
+  },
+  {
+   "type": "mission",
+   "data": {
+    "task": "You meet someone new at an event. They ask: \"So, what do you do?\" Write your side of the chat in 4–6 sentences: answer, add a detail, ask a question back, and use at least 3 of these: well, I mean, to be honest…",
+    "example": "طبّق المعادلة: جاوب، زوّد تفصيلة، رجّع سؤال مفتوح (What أو How). واستخدم 3 fillers على الأقل عشان ماتسكتش.",
+    "words": [
+     "well…",
+     "let me think",
+     "to be honest",
+     "I mean",
+     "actually",
+     "kind of like"
+    ]
+   }
+  }
+ ],
+ "intro": "أول فصل في الحكاية: <b>Omar</b>، مبرمج مصري، رايح أول <b>tech meetup</b> (تجمّع لناس شغالة في التكنولوجيا)، والكل بيتكلم إنجليزي. أكبر خوفه إنه يسكت وهو بيدوّر على كلمة. هتتعلم عبارات تكسب بيها ثواني (<b>fillers</b>)، وإزاي تخلي الدردشة ماتموتش.",
+ "drill": "g-q",
+ "gloss": [
+  [
+   "meetup",
+   "تجمّع لناس شغالة في نفس المجال"
+  ],
+  [
+   "startup",
+   "شركة ناشئة"
+  ],
+  [
+   "hmm",
+   "امم (وإنت بتفكر)"
+  ]
+ ]
+}

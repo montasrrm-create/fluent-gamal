@@ -1,6 +1,6 @@
-// Old lesson (data/*.js) → this step's data. Pure; undefined when there is nothing to convert.
+// Old-format lesson → this step's data. Pure; undefined when there is nothing to convert.
 // Old field: `gaps: [sentence with "___", answer][]`. The choices are not stored: kind.ts builds them from all the
-// answers of the step, exactly like js/lesson.js did, so nothing has to be invented here.
+// answers of the step, as lessons always did, so nothing has to be invented here.
 // Kept: 3–10 sentences with exactly one "___" and an answer without "_"; fewer than 3, or fewer than
 // 2 different answers (no real choice) → undefined.
 // A sentence uploaded without «ليه؟» gets the meaning of its answer from the lesson's own words.

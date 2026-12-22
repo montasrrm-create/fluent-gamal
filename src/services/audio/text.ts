@@ -1,5 +1,5 @@
-// Text -> the sentences sent to /api/tts, same rules as js/common.js ttsClean/ttsSplit/ttsLively
-// (and server/modules/speech/tts.text.ts normalizeText on the server, so the cache keys match).
+// Text -> the sentences sent to /api/tts, cleaned the same way as on the
+// server (server/modules/speech/tts.text.ts normalizeText), so the cache keys match.
 
 export const TTS_MAX = 380;
 

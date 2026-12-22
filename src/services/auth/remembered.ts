@@ -1,5 +1,5 @@
 // The "fv-acct" snapshot: the last confirmed account on this device, so the account shows at once while Firebase loads.
-// Same key and JSON shape as js/common.js (acctSnap / acctRemember / acctForget), shared with the old pages:
+// Same key and JSON shape as the first version of the app, so nobody is signed out by the change:
 // {user:{uid,displayName,email,photoURL}, plan, sub}. plan/sub are written by other code; kept when the uid is the same.
 // It never holds a token.
 import type { AuthUser, Store } from "../contracts";

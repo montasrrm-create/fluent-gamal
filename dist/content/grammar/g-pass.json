@@ -1,0 +1,146 @@
+{
+ "id": "g-pass",
+ "track": "ai",
+ "lvl": "B1",
+ "title": "المبني للمجهول: الموديل اتدرّب",
+ "titleEn": "Passive voice",
+ "hook": "في الـ docs وأخبار التكنولوجيا مش مهم <b>مين</b> عمل الحاجة، المهم <b>إيه اللي حصلها</b>: «The model <b>was trained</b> on…».",
+ "rule": "<div class=\"formula\">be + V3 → <i>was trained</i></div>\n<p>بنستخدم المبني للمجهول لما <b>الحاجة اللي اتعمل فيها</b> أهم من <b>اللي عمل</b>، أو لما مانعرفش مين عمل.</p>\n<p>اسأل: الفاعل اللي في أول الجملة هو اللي بيعمل، ولا بيتعمل فيه؟ لو بيتعمل فيه، يبقى مجهول.</p>\n<p><b>كلمة be هي اللي بتشيل الزمن:</b></p>\n<ul><li>مضارع: is used / are generated.</li><li>ماضي: was trained / were made.</li><li>مستقبل: will be released.</li><li>لحد دلوقتي: has been fixed.</li><li>دلوقتي حالًا: is being processed.</li><li>بعد can و must: can be corrected / must be kept.</li></ul>\n<p>التصريف التالت مابيتغيرش في كل الأزمنة دي.</p>\n<p>لو عايز تقول مين اللي عمل، استخدم by: The app was built by two students.</p>\n<p>⚠️ أشهر غلطة إننا ننسى be: The model trained معناها إن الموديل هو اللي درّب.</p>",
+ "examples": [
+  "The model was trained on billions of words.",
+  "Your data is stored in the cloud.",
+  "This feature will be released next month."
+ ],
+ "items": [
+  {
+   "sentence": "The model {was trained} on billions of words.",
+   "wrong": [
+    "trained",
+    "was train",
+    "is training"
+   ],
+   "ar": "الموديل اتدرّب على مليارات الكلمات.",
+   "why": "الموديل مادرّبش نفسه، ده اتدرّب، فبنحتاج was + التصريف التالت trained. من غير was المعنى بيتقلب."
+  },
+  {
+   "sentence": "Your password {is stored} in an encrypted form.",
+   "wrong": [
+    "stores",
+    "is store",
+    "stored is"
+   ],
+   "ar": "الباسورد بتاعك متخزّن بشكل مشفّر.",
+   "why": "الباسورد بيتخزّن، مش هو اللي بيخزّن، فبنقول is + stored. is store ناقصها التصريف التالت."
+  },
+  {
+   "sentence": "This feature {will be released} next month.",
+   "wrong": [
+    "will release",
+    "will be release",
+    "is releasing"
+   ],
+   "ar": "الميزة دي هتنزل الشهر الجاي.",
+   "why": "الميزة هتتنزّل في المستقبل، فبنقول will be + التصريف التالت released."
+  },
+  {
+   "sentence": "The bug {has been fixed} in version 2.1.",
+   "wrong": [
+    "has fixed",
+    "has been fix",
+    "is fixing"
+   ],
+   "ar": "الـ bug اتصلّح في نسخة 2.1.",
+   "why": "الـ bug اتصلّح ونتيجته موجودة دلوقتي، فبنقول has been + fixed. من غير been هيبقى الـ bug هو اللي صلّح."
+  },
+  {
+   "sentence": "Python {is used} by millions of developers.",
+   "wrong": [
+    "uses",
+    "is using",
+    "used by is"
+   ],
+   "ar": "بايثون بيستخدمها ملايين المبرمجين.",
+   "why": "بايثون بتُستخدم، مش هي اللي بتستخدم، فبنقول is used. وكلمة by بعدها بتقول مين اللي بيستخدمها."
+  },
+  {
+   "sentence": "The app was built {by} two students.",
+   "wrong": [
+    "from",
+    "with",
+    "of"
+   ],
+   "ar": "الأبلكيشن اتعمل على إيد طالبين.",
+   "why": "اللي عمل الحاجة في المبني للمجهول بييجي بعد by. كلمة from و with مابيقولوش مين اللي عمل."
+  },
+  {
+   "sentence": "Mistakes {can be corrected} easily.",
+   "wrong": [
+    "can corrected",
+    "can be correct",
+    "can correct"
+   ],
+   "ar": "الأخطاء ممكن تتصلّح بسهولة.",
+   "why": "بعد can بنحط be وبعدها التصريف التالت: can be corrected. الأخطاء بتتصلّح، مش بتصلّح."
+  },
+  {
+   "sentence": "The API key {must be kept} secret.",
+   "wrong": [
+    "must keep",
+    "must be keep",
+    "must kept"
+   ],
+   "ar": "الـ API key لازم يفضل سري.",
+   "why": "المفتاح بيتحفظ سري، فبعد must بنحط be + التصريف التالت kept."
+  },
+  {
+   "sentence": "ChatGPT {was released} in November 2022.",
+   "wrong": [
+    "released",
+    "was release",
+    "has released in"
+   ],
+   "ar": "ChatGPT نزل في نوفمبر 2022.",
+   "why": "في نوفمبر 2022 وقت محدد خلص، والبرنامج اتنزّل، فبنقول was released."
+  },
+  {
+   "sentence": "Thousands of images {are generated} every second.",
+   "wrong": [
+    "generate",
+    "are generating by",
+    "is generated"
+   ],
+   "ar": "آلاف الصور بتتعمل كل ثانية.",
+   "why": "الصور بتتعمل كل ثانية، وكلمة images جمع، فبنقول are + generated."
+  },
+  {
+   "sentence": "The data {is being processed} right now.",
+   "wrong": [
+    "is processing",
+    "is been processed",
+    "being processed is"
+   ],
+   "ar": "الداتا بتتعالج دلوقتي.",
+   "why": "كلمة right now معناها إن المعالجة شغالة حالًا. المجهول المستمر بيتكوّن من is being + التصريف التالت."
+  },
+  {
+   "sentence": "Your account {has been deleted}.",
+   "wrong": [
+    "has deleted",
+    "was been deleted",
+    "is delete"
+   ],
+   "ar": "حسابك اتمسح.",
+   "why": "الحساب اتمسح ونتيجته باينة دلوقتي، فبنقول has been deleted. has deleted معناها إن الحساب هو اللي مسح."
+  },
+  {
+   "sentence": "This video {was watched} ten million times.",
+   "wrong": [
+    "watched",
+    "was watching",
+    "has watched"
+   ],
+   "ar": "الفيديو ده اتشاف 10 مليون مرة.",
+   "why": "الفيديو اتشاف، ومابيشوفش، فبنقول was + watched."
+  }
+ ]
+}

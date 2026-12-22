@@ -1,11 +1,9 @@
-// آخر تحديث: 2026-12-11
+// آخر تحديث: 2026-12-22
 // Icons: src/ui/Icon/paths.gen.ts holds only the Lucide icons the app uses (ISC license, https://lucide.dev).
-// Source today: the legacy js/icons.js set. Run: node tools/gen-icons.mjs
+// Source: tools/icons.json (name → the inside of its <svg>). To add an icon, add it there and run: node tools/gen-icons.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const src = readFileSync(new URL("../js/icons.js", import.meta.url), "utf8");
-const json = src.slice(src.indexOf("{"), src.indexOf("};") + 1);
-const icons = JSON.parse(json);
+const icons = JSON.parse(readFileSync(new URL("icons.json", import.meta.url), "utf8"));
 const names = Object.keys(icons).sort();
 const body = names.map(n => `  ${JSON.stringify(n)}: ${JSON.stringify(icons[n])},`).join("\n");
 writeFileSync(new URL("../src/ui/Icon/paths.gen.ts", import.meta.url),

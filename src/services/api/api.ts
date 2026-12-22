@@ -23,11 +23,12 @@ async function errorCode(r: Response): Promise<string> {
 
 export function createApi(deps: ApiDeps): Api {
   async function call<T>(path: string, init: RequestInit, timeoutMs: number, read: (r: Response) => Promise<T>): Promise<ApiResult<T>> {
-    if (!deps.online()) return { ok: false, status: 0, error: "offline" };
+    const server = path.startsWith("/api/");               // the site's own files open offline and never need the account
+    if (server && !deps.online()) return { ok: false, status: 0, error: "offline" };
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
-      const token = await deps.token();
+      const token = server ? await deps.token() : null;
       const headers = new Headers(init.headers);
       if (token) headers.set("authorization", `Bearer ${token}`);
       const r = await deps.fetch(path, { ...init, headers, signal: ctrl.signal });

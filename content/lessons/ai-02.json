@@ -1,0 +1,222 @@
+{
+ "id": "ai-02",
+ "level": "A2",
+ "ar": "اقرا الـ docs: أوامر وتعليمات",
+ "min": 8,
+ "intro": "<b>سامي</b> عايز يجرّب أول مشروع حقيقي، فـ<b>نور</b> بعتتله مشروع على GitHub وقالتله: «اقرا الـ README الأول». أي برنامج بييجي معاه دليل استخدام (documentation)، مكتوب كله بأسلوب الأوامر: اعمل كذا، واتأكد من كذا. بعد الدرس ده هتقرا أي setup guide وإنت فاهم، وهتعرف ترتيب قرايته اللي بيوفّر ساعات.",
+ "note": {
+  "title": "لغة التعليمات",
+  "html": "<p>التعليمات بتبدأ بالفعل على طول: <span class=\"en\"><b>Install</b> the package. <b>Run</b> the command.</span></p>\n<p><b class=\"en\">make sure</b> = اتأكد إن — <span class=\"en\">Make sure you have Node 18 or later.</span></p>\n<p><b class=\"en\">Before / After + ing</b>: <span class=\"en\"><b>Before running</b> the app, <b>install</b> the dependencies.</span></p>\n<p><b class=\"en\">If … , …</b>: <span class=\"en\"><b>If</b> you get an error, <b>restart</b> the server.</span></p>",
+  "ex": [
+   "Make sure you're logged in.",
+   "Before deploying, run the tests.",
+   "If it doesn't work, close it and try again."
+  ]
+ },
+ "words": [
+  [
+   "set up",
+   "يجهّز / يظبط",
+   "Set up your account first."
+  ],
+  [
+   "sign up",
+   "يعمل حساب جديد",
+   "Sign up for free."
+  ],
+  [
+   "log in",
+   "يسجّل دخول",
+   "Log in with Google."
+  ],
+  [
+   "install",
+   "ينزّل / يثبّت",
+   "Install the app."
+  ],
+  [
+   "run",
+   "يشغّل (أمر / برنامج)",
+   "Run the following command."
+  ],
+  [
+   "make sure",
+   "اتأكد إن",
+   "Make sure it's saved."
+  ],
+  [
+   "deploy",
+   "ينشر (الموقع / التطبيق)",
+   "Deploy to production."
+  ],
+  [
+   "requirement",
+   "متطلب",
+   "Check the requirements first."
+  ]
+ ],
+ "gloss": [
+  [
+   "dashboard",
+   "لوحة التحكم"
+  ],
+  [
+   "dependencies",
+   "المكتبات اللي المشروع محتاجها"
+  ],
+  [
+   "npm install",
+   "أمر بينزّل المكتبات"
+  ],
+  [
+   "upload",
+   "يرفع (ملف على النت)"
+  ],
+  [
+   "npm run dev",
+   "أمر بيشغّل المشروع على جهازك"
+  ],
+  [
+   "browser",
+   "المتصفح (Chrome مثلًا)"
+  ]
+ ],
+ "story": {
+  "title": "Getting Started",
+  "text": "Welcome! This guide will help you [set up] the project in five minutes.\n\n1. [Sign up|sign up] for a free account, then [log in|log in] to the [dashboard].\n2. [Make sure|make sure] your computer meets the [requirements|requirement]: Node.js 18 or later.\n3. [Install] the [dependencies] by [running|run] [npm install].\n4. Before starting the server, copy the example environment file and add your API key. Never share this key or [upload] it to GitHub.\n5. Run [npm run dev] and open the local link in your [browser].\n\nWhen you're ready, [deploy] your app with one click. If something goes wrong, check the logs or open an issue on GitHub."
+ },
+ "skill": {
+  "name": "قراية الـ docs",
+  "title": "الـ README مش رواية: اقراه بالترتيب ده وهتوفّر ساعات",
+  "html": "<p>أغلب المشاكل اللي المبتدئين بيقعوا فيها، حلّها مكتوب في الـ docs. بس محدش بيقراها بالترتيب. اقراها كده:</p>\n<ol><li><b>الـ <span class=\"en\">requirements</span> الأول:</b> لو المشروع عايز Node 18 وعندك 16، هتاخد errors غريبة. اكتب <code>node -v</code> واتأكد قبل أي حاجة.</li><li><b>نفّذ الخطوات بالترتيب:</b> ماتنطّش خطوة. <span class=\"en\">install</span> قبل <span class=\"en\">run</span>.</li><li><b>الإعدادات السرية:</b> الـ <span class=\"en\">API key</span> بيتحط في ملف <code>.env</code>. ⚠️ عمره ما يترفع على GitHub ولا يتبعت لحد، لأنه زي باسورد بيتحسب عليك فلوسه.</li><li><b>لو ظهر error:</b> اقرا الرسالة لآخرها، وانسخ أهم سطر فيها بالظبط في البحث أو في الـ <span class=\"en\">Issues</span> بتاعة المشروع. غالبًا حد قابله قبلك.</li></ol>\n<p>💡 الـ docs مكتوبة بالأوامر (<span class=\"en\">Install, Run, Make sure</span>)، فلو فهمت الأفعال دي هتفهم معظم أي دليل.</p>\n<p>نفس الترتيب ينفع في أي حاجة: جهاز جديد، أو ورق حكومي، أو امتحان. المتطلبات الأول، وبعدين الخطوات.</p>",
+  "terms": [
+   [
+    "README",
+    "ملف الشرح الأساسي للمشروع"
+   ],
+   [
+    "dependencies",
+    "المكتبات اللي المشروع محتاجها"
+   ],
+   [
+    "environment variable",
+    "إعداد سري بيتحط بره الكود"
+   ],
+   [
+    "changelog",
+    "سجل التغييرات في كل نسخة"
+   ]
+  ]
+ },
+ "gaps": [
+  [
+   "___ for a free account to get started.",
+   "Sign up",
+   "كلمة sign up معناها تعمل حساب جديد. أما log in فبتدخل بحساب موجود أصلًا."
+  ],
+  [
+   "___ you have the latest version before you continue.",
+   "Make sure",
+   "كلمة make sure معناها اتأكد. الجملة أمر، فبدأت بالفعل على طول من غير فاعل."
+  ],
+  [
+   "___ the following command in your terminal.",
+   "Run",
+   "الأوامر في الـ terminal بنقول معاها run a command، يعني شغّل الأمر."
+  ],
+  [
+   "We'll ___ the new version to production tonight.",
+   "deploy",
+   "كلمة deploy معناها تنزّل النسخة للناس، وكلمة to production بتأكد ده."
+  ],
+  [
+   "It takes 5 minutes to ___ the project.",
+   "set up",
+   "كلمة set up معناها تجهّز حاجة لأول مرة. وبعد It takes + وقت بييجي to + فعل."
+  ]
+ ],
+ "quiz": [
+  [
+   "\"Sign up\" vs \"log in\":",
+   [
+    "Same thing",
+    "Sign up = create a new account; log in = enter an existing one",
+    "Log in = create account",
+    "Sign up = leave the app"
+   ],
+   1,
+   "كلمة sign up بتعملها مرة واحدة عشان تفتح حساب جديد. وبعدها log in كل مرة عايز تدخل نفس الحساب."
+  ],
+  [
+   "Before ___ the app, install the dependencies.",
+   [
+    "run",
+    "to run",
+    "running",
+    "ran"
+   ],
+   2,
+   "كلمة before هنا حرف جر، وبعد حروف الجر الفعل بياخد ing. عشان كده running مش run ولا to run."
+  ],
+  [
+   "\"Make sure you save your work\" means…",
+   [
+    "Save your work maybe",
+    "Be certain that you save your work",
+    "Don't save",
+    "Make your work"
+   ],
+   1,
+   "كلمة make sure معناها اتأكد، و be certain نفس المعنى. مالهاش علاقة بمعنى make لوحدها (يعمل)."
+  ],
+  [
+   "\"Deploy\" means…",
+   [
+    "remove the app",
+    "put the app on a server for people to use",
+    "design the app",
+    "download the app"
+   ],
+   1,
+   "كلمة deploy معناها ترفع التطبيق على سيرفر والناس تستخدمه. أما download فالعكس: بتنزّل حاجة على جهازك."
+  ]
+ ],
+ "order": [
+  {
+   "en": "Make sure you have the latest version",
+   "ar": "اتأكد إن عندك آخر نسخة",
+   "why": "جملة أمر، فبتبدأ بالفعل Make sure، وبعدها الجملة اللي بتتأكد منها. و latest بتيجي قبل version."
+  },
+  {
+   "en": "Before running the app install the dependencies",
+   "ar": "قبل ما تشغّل التطبيق، نزّل الحاجات اللي محتاجها",
+   "why": "كلمة Before حرف جر هنا، فبعدها running بـ ing. وبعدها الأمر الأساسي install."
+  }
+ ],
+ "translate": [
+  {
+   "ar": "اتأكد إن عندك آخر نسخة قبل ما تكمّل.",
+   "en": "Make sure you have the latest version before you continue.",
+   "why": "بعد كلمة before استخدمنا المضارع you continue رغم إن المعنى جاي قدام."
+  },
+  {
+   "ar": "قبل ما تشغّل السيرفر، حط الـ API key بتاعك في الملف.",
+   "en": "Before running the server, add your API key to the file.",
+   "why": "لما الفاعل واحد في الجزئين، بنقول Before + ing. وبنقول add something to، يعني ضيف حاجة لحاجة."
+  },
+  {
+   "ar": "لو ظهرلك error، اقرا الرسالة كويس وبعدين دوّر عليها.",
+   "en": "If you get an error, read the message carefully and then search for it.",
+   "why": "نص الشرط مضارع If you get، والنص التاني أمر على طول read. وبنقول search for، يعني دوّر على."
+  }
+ ],
+ "shadow": [
+  "Sign up for a free account.",
+  "Make sure you're logged in.",
+  "Before deploying, run the tests."
+ ],
+ "mission": [
+  "Write a short README with 4–6 steps for something you know well (an app, a meal, a game). Start each step with an action word (Install, Open, Add…), and include one requirement, one 'Make sure…', one 'Before running…' and one 'If you get an error…' tip.",
+  "كل خطوة تبدأ بفعل: Install / Open / Add. واكتب متطلب واحد، و Make sure، و Before + ing، ونصيحة لو حصل error."
+ ]
+}

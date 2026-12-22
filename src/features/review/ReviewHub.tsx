@@ -22,8 +22,20 @@ function Part({ icon, title, children, action }: PartProps) {
   );
 }
 
+function mostUseful(w: Waiting): Session | null {
+  if (w.mistakes) return "mistakes";
+  return w.due ? "words" : w.later ? "later" : null;
+}
+function wordsText(w: Waiting): ComponentChildren {
+  if (w.due) return <><bdi>{w.due}</bdi> كلمة ميعاد مراجعتها النهارده.</>;
+  return w.words ? "مفيش كلمات ميعادها النهارده. ارجع بكرة." : "خلّص أول درس والكلمات هتظهر هنا.";
+}
+const laterText = (n: number): ComponentChildren =>
+  (n ? <><bdi>{n}</bdi> {n >= 2 && n <= 10 ? "تمارين" : "تمرين"} عدّيته أو دوست فيه «مش عارف». مستنيينك هنا وقت ما تحب.</>
+    : "أي تمرين تتخطّاه أو تدوس فيه «مش عارف» هيستناك هنا، فاتخطّى وإنت مرتاح.");
+
 export function ReviewHub({ waiting: w, onStart }: { waiting: Waiting; onStart: (s: Session) => void }) {
-  const first: Session | null = w.mistakes ? "mistakes" : w.due ? "words" : w.later ? "later" : null;
+  const first = mostUseful(w);
   const go = (s: Session, text: ComponentChildren) => ({ text, main: s === first, go: () => onStart(s) });
   const words = w.due ? go("words", "راجع الكلمات") : w.words ? go("all-words", <>راجع كل الكلمات (<bdi>{w.words}</bdi>)</>) : undefined;
   return (
@@ -32,10 +44,10 @@ export function ReviewHub({ waiting: w, onStart }: { waiting: Waiting; onStart: 
         {w.mistakes ? <><bdi>{w.mistakes}</bdi> سؤال غلطت فيه. هنسألهولك لحد ما تجاوبه صح مرتين.</> : "مفيش غلطات مستنياك. أي سؤال تغلط فيه هييجي هنا."}
       </Part>
       <Part icon="bookmark" title="سبتها لبعدين" action={w.later ? go("later", "اتمرّن عليهم") : undefined}>
-        {w.later ? <><bdi>{w.later}</bdi> {w.later >= 2 && w.later <= 10 ? "تمارين" : "تمرين"} عدّيته أو دوست فيه «مش عارف». مستنيينك هنا وقت ما تحب.</> : "أي تمرين تتخطّاه أو تدوس فيه «مش عارف» هيستناك هنا، فاتخطّى وإنت مرتاح."}
+        {laterText(w.later)}
       </Part>
       <Part icon="layers" title="الكلمات" action={words}>
-        {w.due ? <><bdi>{w.due}</bdi> كلمة ميعاد مراجعتها النهارده.</> : w.words ? "مفيش كلمات ميعادها النهارده. ارجع بكرة." : "خلّص أول درس والكلمات هتظهر هنا."}
+        {wordsText(w)}
       </Part>
     </div>
   );

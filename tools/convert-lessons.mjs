@@ -1,26 +1,17 @@
 // آخر تحديث: 2026-12-22
-// Converts the built-in OLD content (data/*.js) to the new format and writes it where the new app reads it:
+// Builds the files the app downloads from content/ (the single source, in the shape lessons are uploaded in):
 //   public/content/lessons/<id>.json   one lesson, validated by validateLesson (same rules as the app and MCP)
 //   public/content/grammar/<id>.json   one grammar unit (schema/grammar)
 //   public/content/placement.json      the level test's questions
 //   public/content/catalog.json        tracks + every lesson's and unit's card; lessons in the recommended order
 // Prints, per lesson, what failed validation and which old parts have no converter yet. Exit 1 = something is invalid.
-// Usage: npm run content:convert      (re-run after changing a converter or data/*.js; output is deterministic)
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
-import vm from "node:vm";
+// Usage: npm run content:convert      (re-run after changing a converter or anything in content/; output is deterministic)
+import { writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { createServer } from "vite";
+import { loadBuiltins } from "../scripts/lib/builtins.mjs";
 
-const FILES = ["tracks", "hp", "st", "br", "ps", "ai", "cm", "s2", "grammar", "why", "placement"];
-const TRACK_ICON = { hp: "wand-sparkles", st: "briefcase-business", br: "mic-vocal", ps: "brain", ai: "bot", cm: "messages-square", sl: "flame", mk: "target" };
 const OUT = new URL("../public/content/", import.meta.url);
 
-function loadOld() {
-  const ctx = {};
-  vm.createContext(ctx);
-  const src = FILES.map(f => readFileSync(new URL(`../data/${f}.js`, import.meta.url), "utf8")).join("\n");
-  vm.runInContext(`${src}\n;globalThis.__ = { LESSONS, TRACKS, GRAMMAR, ORDER, PLACEMENT };`, ctx);
-  return ctx.__;
-}
 const write = (path, value) => writeFileSync(new URL(path, OUT), JSON.stringify(value, null, 1) + "\n");
 const fresh = dir => { rmSync(new URL(dir, OUT), { recursive: true, force: true }); mkdirSync(new URL(dir, OUT), { recursive: true }); };
 
@@ -32,7 +23,7 @@ try {
   const { unitFromLegacy } = await vite.ssrLoadModule("/src/exercises/_drill/legacyUnit.ts");
   const { practiceCounts } = await vite.ssrLoadModule("/src/exercises/_player/practice.ts");
   const { PlacementBank } = await vite.ssrLoadModule("/src/schema/placement.ts");
-  const old = loadOld();
+  const old = loadBuiltins();
 
   const lessonCard = raw => {
     const { lesson, skipped } = fromLegacyLesson(raw);
@@ -51,11 +42,9 @@ try {
 
   fresh("lessons/");
   fresh("grammar/");
-  const byId = new Map(old.LESSONS.map(l => [l.id, l]));
-  const ordered = [...new Set([...old.ORDER, ...byId.keys()])].map(id => byId.get(id)).filter(Boolean);
-  const lessons = ordered.flatMap(lessonCard), grammar = old.GRAMMAR.flatMap(unitCard);
-  const tracks = old.TRACKS.map(t => ({ id: t.id, name: t.name, desc: t.desc, color: t.color, icon: TRACK_ICON[t.id], ...(t.explicit ? { explicit: true } : {}) }));
-  const bank = PlacementBank.safeParse(JSON.parse(JSON.stringify(old.PLACEMENT)));
+  const lessons = old.LESSONS.flatMap(lessonCard), grammar = old.GRAMMAR.flatMap(unitCard);
+  const tracks = old.TRACKS.map(t => ({ id: t.id, name: t.name, desc: t.desc, color: t.color, icon: t.icon, ...(t.explicit ? { explicit: true } : {}) }));
+  const bank = PlacementBank.safeParse(old.PLACEMENT);
   if (bank.success) write("placement.json", bank.data); else bad.push(`placement: ${bank.error.message}`);
   write("catalog.json", { tracks, lessons, grammar });
   console.log(`${lessons.length}/${old.LESSONS.length} lessons, ${grammar.length}/${old.GRAMMAR.length} grammar units, ${bank.data?.length ?? 0} placement questions`);

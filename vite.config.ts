@@ -4,7 +4,8 @@ import type { Plugin } from "vite";
 import preact from "@preact/preset-vite";
 import { fileURLToPath } from "node:url";
 import pkg from "./package.json" with { type: "json" };
-import { pageNames, sitePages } from "./tools/pages-plugin";
+import { DEV_ONLY, pageNames, sitePages } from "./tools/pages-plugin.ts";
+import { stampRelease } from "./tools/release-plugin.ts";
 
 const at = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const SRC = at("./src/").replace(/\\/g, "/");
@@ -16,15 +17,15 @@ const sourcePath = (): Plugin => ({
   transform(code, id) {
     const file = id.replace(/\\/g, "/").split("?")[0] ?? "";
     if (!file.startsWith(SRC) || !code.includes("__FILE__")) return null;
-    return code.replaceAll("__FILE__", JSON.stringify(file.slice(SRC.length)));
+    return { code: code.replaceAll("__FILE__", JSON.stringify(file.slice(SRC.length))), map: null };
   },
 });
 
 const PAGES = at("./src/pages"), OUT = at("./dist");
-const pages = Object.fromEntries(pageNames(PAGES).map(n => [n, `${PAGES}/${n}/index.html`]));
+const pages = Object.fromEntries(pageNames(PAGES).filter(n => !DEV_ONLY.includes(n)).map(n => [n, `${PAGES}/${n}/index.html`]));
 
 export default defineConfig({
-  plugins: [sourcePath(), preact(), sitePages(PAGES, OUT)],
+  plugins: [sourcePath(), preact(), sitePages(PAGES, OUT), stampRelease(OUT)],
   resolve: {
     alias: {
       "@schema": at("./src/schema"),
@@ -36,7 +37,8 @@ export default defineConfig({
   },
   define: { __BUILD__: JSON.stringify(pkg.version) },
   css: { modules: { localsConvention: "camelCaseOnly" } },
-  build: { outDir: "dist", sourcemap: true, rollupOptions: { input: pages } },          // source maps: an error in production points to the .ts/.tsx line
+  // the build is the same for the same code, so a production error is read by rebuilding that commit with --sourcemap
+  build: { outDir: "dist", rollupOptions: { input: pages } },
   test: {
     globals: true,
     environment: "happy-dom",

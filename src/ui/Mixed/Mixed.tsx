@@ -1,5 +1,5 @@
 // Plain text that may be Arabic, English or both, always in the right order.
-//   <Mixed text>      → inline, for titles, labels and buttons inside an Arabic box
+//   <Mixed text>      → inline, for titles, labels and buttons; `dir` = the direction of the box around it (Arabic)
 //   <TextBlock text>  → its own block: direction from the content; Arabic paragraphs get one sentence per line
 import { useMemo } from "preact/hooks";
 import { renderNodes } from "../Rich/nodes";
@@ -13,8 +13,9 @@ const nodesOf = (text: string, dir: Dir, prose: boolean) => {
   return renderNodes(parseRich(isolate(prose ? tidy(html) : html, dir)));
 };
 
-export function Mixed({ text }: { text: string }) {
-  return <>{useMemo(() => nodesOf(text, "rtl", false), [text])}</>;
+/** always one element: loose pieces inside a flex row would be spaced (and wrapped) as separate items */
+export function Mixed({ text, dir = "rtl" }: { text: string; dir?: Dir }) {
+  return <span>{useMemo(() => nodesOf(text, dir, false), [text, dir])}</span>;
 }
 
 interface BlockProps { text: string; class?: string | undefined; as?: "p" | "div" | "span" }

@@ -7,4 +7,7 @@ export function Badge({ children, icon, tone = "plain" }: { children: ComponentC
   return <span data-src={__FILE__} class={`${css.badge} ${css[tone] ?? ""}`}>{icon && <Icon name={icon} />}{children}</span>;
 }
 
+/** a track with explicit language */
+export const AdultBadge = () => <Badge tone="danger"><bdi dir="ltr">+18</bdi></Badge>;
+
 export const ProBadge = ({ locked }: { locked: boolean }) => <Badge tone="gold" icon={locked ? "lock" : undefined}>Pro</Badge>;
