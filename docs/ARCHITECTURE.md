@@ -1,4 +1,4 @@
-آخر تحديث: 2026-12-11
+آخر تحديث: 2026-12-22
 
 # الـ architecture: فين كل حاجة
 
@@ -17,7 +17,23 @@
 
 الحدود دي بيفرضها `.dependency-cruiser.cjs`، فأي استيراد غلط بيوقّع `npm run lint`.
 
-## عايز تصلّح أو تضيف إيه؟
+## السيرفر (`server/`)
+
+الطلب بيمشي كده: `functions/` (نقطة دخول فاضية)، ثم `server/app.ts` (الـ middleware والمسارات)، ثم controller، ثم service، ثم repository. السبب في `decisions/0003-server-modules.md`.
+
+| عايز | روح على |
+|---|---|
+| تعديل رد أو مسار API | `server/modules/<name>/<name>.controller.ts` |
+| تعديل قاعدة | الـ service في نفس الـ module |
+| تعديل SQL | الـ repository في نفس الـ module (ممنوع SQL في أي مكان تاني) |
+| نوع خطوة جديد في رفع الدروس | ملف في `server/modules/authoring/steps/` واسمه في `steps/index.ts` |
+| أداة MCP جديدة | `server/modules/mcp/tools/` |
+| feature جديدة (بحث، دفع، محادثات) | فولدر جديد في `server/modules/`، وتسجيله في `server/container.ts` و`server/app.ts` |
+| قاعدة بيانات تانية | adapter جديد في `server/core/db/` |
+
+اختبار نسخة منشورة: `node scripts/smoke-host.mjs <الموقع> <نسخة للمقارنة> [ملف المفتاح]`. المفتاح بيتحط مع `dev` بس، مش مع الموقع الأساسي.
+
+## الواجهة: عايز تصلّح أو تضيف إيه؟
 
 | عايز | روح على |
 |---|---|
@@ -32,6 +48,7 @@
 ## الفحص
 
 - `npm run check`: بيشغّل typecheck، وlint (ESLint، وstylelint، وحدود الطبقات)، والـ unit tests.
+- `npm run test:server`: اختبارات السيرفر لوحدها.
 - `npm run e2e`: بيشغّل Playwright على 360 و768 و1280، وبيتأكد إن مفيش حاجة خارجة بره الشاشة في كل أنواع الأسئلة.
 
 ## الملفات المتولّدة (ممنوع تعدّلها بإيدك)
