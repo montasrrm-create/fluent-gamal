@@ -49,6 +49,9 @@ const fixtures: [string, Mergeable | null | undefined, Mergeable | null | undefi
   ["srs: missing box", { srs: { w: { due: "2026-12-09" } } }, { srs: { w: { box: 0 } } }],
   ["profile on one side, cur null", { profile: { at: 1 }, cur: null }, { cur: { id: "x" } }],
   ["sound false must win over true", { sound: false }, { sound: true }],
+  ["settings: the newer choice", { goal: 100, setAt: 9, sound: true }, { goal: 20, setAt: 5, sound: false, speed: "calm" }],
+  ["settings: a new device never changed them", { goal: 50 }, { goal: 100, speed: "calm", sound: false, setAt: 5 }],
+  ["settings: saved before the date existed", { goal: 50 }, { goal: 100 }],
   ["gram with no b and no rounds", { gram: { u: { best: 2 } } }, { gram: { u: { b: { "1": 2 } } } }],
   ["goalHit / counters on one side", { goalHit: "2026-12-01", ptsSeen: 4 }, { lvlSeen: 3 }],
   ["own and practice rounds", ...prac],
@@ -89,4 +92,18 @@ test("practice: the later round wins, seen items of the same cycle add up, a new
   expect(m.prac?.["gaps"]).toEqual({ at: 9, n: 1, s: ["a:0", "a:1", "b:0"], q: ["a:1"], i: 1 });
   expect(m.prac?.["quiz"]).toEqual({ at: 8, n: 1, s: ["y:0"] });
   expect(m.own).toEqual({ "hp-01": 5, "g-pp": 7 });
+});
+
+describe("settings between two devices", () => {
+  const saved: Mergeable = { goal: 100, speed: "calm", sound: false };
+  const settings = (m: Mergeable | null | undefined) => [m?.goal, m?.speed, m?.sound];
+  test("signing in on a new phone keeps what the account chose, with or without a date", () => {
+    expect(settings(mergeState<Mergeable>({ goal: 50 }, saved))).toEqual([100, "calm", false]);
+    expect(settings(mergeState<Mergeable>({ goal: 50 }, { ...saved, setAt: 5 }))).toEqual([100, "calm", false]);
+  });
+  test("the last change reaches the other device, even back to the default", () => {
+    const newer: Mergeable = { goal: 50, speed: "native", sound: true, setAt: 9 };
+    expect(settings(mergeState({ ...saved, setAt: 5 }, newer))).toEqual([50, "native", true]);
+    expect(settings(mergeState(newer, { ...saved, setAt: 5 }))).toEqual([50, "native", true]);
+  });
 });

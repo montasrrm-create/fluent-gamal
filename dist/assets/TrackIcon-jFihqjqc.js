@@ -1,0 +1,1 @@
+import{O as e,T as t,w as n}from"./Page-DpU8-Qge.js";var r={icon:`_icon_1y5bk_1`},i=e();function a({track:e}){let a=e?.icon??``;return(0,i.jsx)(`span`,{"data-src":`ui/TrackIcon/TrackIcon.tsx`,className:r.icon,style:e?.color?{"--track":e.color}:void 0,children:(0,i.jsx)(n,{name:t(a)?a:`book-open`})})}export{a as t};

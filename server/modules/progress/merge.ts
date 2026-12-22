@@ -1,6 +1,8 @@
 // Merge of two copies of one learner's progress (guest + account, or two devices): never loses anything.
 // Union of finished lessons, max XP, newest review answer, mistakes / profile / resume point by last edit.
 // The browser has the same rules (src/services/progress/merge.ts); a test compares them.
+/** the goal a new device starts with */
+const NEW_GOAL = 50;
 type Dict<T> = Record<string, T>;
 interface Srs { box: number; due: string | number; at?: number }
 interface Gram { b?: Dict<number>; rounds?: number; best?: number }
@@ -12,7 +14,7 @@ export interface ProgressState extends Dict<unknown> {
   xp?: number; goal?: unknown; sound?: unknown; speed?: unknown;
   done?: Dict<unknown>; missions?: Dict<string>; srs?: Dict<Srs>; gram?: Dict<Gram>; mist?: Dict<Edited>; cel?: Dict<unknown>;
   own?: Dict<unknown>; prac?: Dict<Prac>;
-  streak?: Streak; daily?: Daily; profile?: Edited; cur?: Edited; goalHit?: string; lvlSeen?: number; ptsSeen?: number;
+  streak?: Streak; daily?: Daily; profile?: Edited; cur?: Edited; goalHit?: string; setAt?: number; lvlSeen?: number; ptsSeen?: number;
 }
 
 const later = (x: Edited, y: Edited): Edited => !x ? y : !y ? x : (x.at ?? 0) >= (y.at ?? 0) ? x : y;
@@ -74,12 +76,21 @@ function mergeExtras(a: ProgressState, b: ProgressState, m: ProgressState): void
   if (a.prac || b.prac) m.prac = mergePrac(a.prac, b.prac);
 }
 
+/** goal, voice speed and sounds: the device that changed them last wins. Saved before `setAt` existed: the first copy wins,
+ *  but the goal every new device starts with never replaces a chosen one */
+function mergeSettings(a: ProgressState, b: ProgressState): ProgressState {
+  const [x, y] = max(a.setAt) >= max(b.setAt) ? [a, b] : [b, a];
+  const chosen = x.setAt || x.goal !== NEW_GOAL;
+  return { goal: chosen ? x.goal || y.goal : y.goal || x.goal, sound: x.sound !== undefined ? x.sound : y.sound, speed: x.speed || y.speed };
+}
+
 export function mergeState(a: ProgressState, b: ProgressState): ProgressState {
-  const m: ProgressState = { ...b, goal: a.goal || b.goal, sound: a.sound !== undefined ? a.sound : b.sound, speed: a.speed || b.speed,
+  const m: ProgressState = { ...b, ...mergeSettings(a, b),
     xp: max(a.xp, b.xp), done: { ...a.done, ...b.done }, missions: mergeMissions(a.missions, b.missions),
     srs: mergeSrs(a.srs, b.srs), gram: mergeGram(a.gram, b.gram), streak: mergeStreak(a.streak, b.streak), daily: mergeDaily(a.daily, b.daily),
     profile: later(a.profile, b.profile), cur: later(a.cur, b.cur), mist: mergeMistakes(a.mist, b.mist), cel: { ...b.cel, ...a.cel } };
   for (const k of ["lvlSeen", "ptsSeen"] as const) if (a[k] != null || b[k] != null) m[k] = max(a[k], b[k]);
+  if (a.setAt || b.setAt) m.setAt = max(a.setAt, b.setAt);
   if (a.goalHit || b.goalHit) m.goalHit = (a.goalHit || "") > (b.goalHit || "") ? a.goalHit : b.goalHit;
   mergeExtras(a, b, m);
   delete m.celQ;

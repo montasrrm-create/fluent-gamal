@@ -97,10 +97,10 @@ await test("a key never reaches the log, wherever it appears", () => {
   for (const t of [`GET /mcp/${K}`, `GET /mcp/${K}/.well-known/x`, `failed: https://h.dev/mcp?key=${K}&a=1`, `at https://h.dev/lesson?id=1&key=${K}`, `Authorization: Bearer ${K}`]) assert.ok(!hideSecrets(t).includes(K), hideSecrets(t));
   assert.equal(hideSecrets(`GET /mcp/${K}/.well-known/x`), "GET /mcp/*/.well-known/x"); assert.equal(hideSecrets("GET /api/tts?text=a"), "GET /api/tts?text=a");
 });
-await test("keys logged in the past are rewritten when the owner reads the report", async () => {
+for (const tool of ["error_report", "error_events"]) await test(`keys logged in the past are rewritten before the owner reads ${tool}`, async () => {
   const K = "oldKey" + "y".repeat(37); await call("/nothing");
   mem.raw.prepare("INSERT INTO errors (at, source, code, page, fp, n) VALUES (?, 'server', 'server_http_405', ?, 'f', 1)").run(new Date().toISOString(), `GET /mcp/${K}/.well-known/x`);
-  const r = await app.fetch(new Request("https://x.test/mcp", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + KEY }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "error_report", arguments: {} } }) }), {});
+  const r = await app.fetch(new Request("https://x.test/mcp", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + KEY }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: tool, arguments: {} } }) }), {});
   assert.ok(!(await r.text()).includes(K)); assert.ok(!JSON.stringify(mem.raw.prepare("SELECT * FROM errors").all()).includes(K));
 });
 console.log(`${n} passed`);

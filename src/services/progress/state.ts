@@ -51,6 +51,8 @@ const StateSchema = z.looseObject({
   sound: z.boolean().optional().catch(undefined),
   /** the voice speed chosen in the profile (services/audio/speed.ts) */
   speed: z.enum(["calm", "normal", "native"]).optional().catch(undefined),
+  /** when the goal, the speed or the sounds were last changed: the newest choice wins between devices */
+  setAt: optNum,
   /** lessons and units opened from outside the chosen tracks (services/path/scope.ts) */
   own: tolerantRecord(z.number()).optional(),
   /** «اتمرّن على نوع واحد», per type */

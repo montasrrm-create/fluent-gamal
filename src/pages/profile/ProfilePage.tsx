@@ -53,7 +53,7 @@ function Learning({ state }: { state: State }) {
 
 function Choices({ state }: { state: State }) {
   const { progress, audio, push } = useApp();
-  const set = (change: Partial<State>) => progress.update(s => ({ ...s, ...change }));
+  const set = (change: Partial<State>) => progress.update(s => ({ ...s, ...change, setAt: Date.now() }));
   return (
     <Settings goal={state.goal} speed={state.speed ?? "normal"} sound={state.sound !== false} push={push} onReminderOn={() => turnReminderOn(push)}
       onGoal={goal => { set({ goal }); toast(`هدفك بقى ${goal} نقطة في اليوم`); }}

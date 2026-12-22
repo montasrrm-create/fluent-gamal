@@ -12,6 +12,9 @@ function need(repo: ErrorlogRepository | null): ErrorlogRepository {
   return repo;
 }
 
+/** rows written before keys were hidden: cleaned before anyone reads them */
+const clean = (repo: ErrorlogRepository) => repo.rewritePages("%/mcp/%", hideSecrets);
+
 export const errorlogService = (repo: ErrorlogRepository | null) => ({
   /** stores events; never throws (logging must not break anything). Returns how many were saved. */
   async log(events: unknown[], source: Source, uid: string | null = null): Promise<number> {
@@ -28,11 +31,13 @@ export const errorlogService = (repo: ErrorlogRepository | null) => ({
   /** groups of the same problem, most widespread first; code accepts * as wildcard */
   async report(o: { days?: unknown; source?: string | null; code?: string | null; limit?: unknown }) {
     const filter = { since: daysAgo(clamp(o.days, 7, KEEP_DAYS)), source: o.source, code: o.code?.replace(/\*/g, "%") };
-    await need(repo).rewritePages("%/mcp/%", hideSecrets);
+    await clean(need(repo));
     return { days: Number(o.days) || 7, ...await need(repo).report(filter, clamp(o.limit, 20, 100)) };
   },
   /** raw events of one group or one learner (or the latest of everything), newest first */
-  events: (o: { fp?: string | null; uid?: string | null; days?: unknown; limit?: unknown }) =>
-    need(repo).events({ since: daysAgo(clamp(o.days, 7, KEEP_DAYS)), fp: o.fp, uid: o.uid }, clamp(o.limit, 30, 200)),
+  async events(o: { fp?: string | null; uid?: string | null; days?: unknown; limit?: unknown }) {
+    await clean(need(repo));
+    return need(repo).events({ since: daysAgo(clamp(o.days, 7, KEEP_DAYS)), fp: o.fp, uid: o.uid }, clamp(o.limit, 30, 200));
+  },
 });
 export type ErrorlogService = ReturnType<typeof errorlogService>;

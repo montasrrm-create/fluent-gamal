@@ -3,6 +3,8 @@
 // Guest progress merged into an account, or two devices saving the same account, never lose anything:
 // union of finished lessons, max XP, newest SRS answer, mistakes / profile / resume point by last edit.
 
+/** the goal a new device starts with (emptyState in state.ts) */
+const NEW_GOAL = 50;
 type Rec<T> = Record<string, T>;
 interface SrsLike { at?: number; box?: number; due?: string | number; [k: string]: unknown }
 interface GramLike { b?: Rec<number>; rounds?: number; best?: number; [k: string]: unknown }
@@ -15,7 +17,7 @@ export interface Mergeable {
   streak?: { last?: string | null; count?: number }; daily?: { date?: string | null; xp?: number };
   profile?: StampedLike | null; cur?: StampedLike | null; mist?: Rec<StampedLike>; cel?: Rec<unknown>;
   own?: Rec<unknown>; prac?: Rec<PracLike>;
-  goal?: number; sound?: unknown; speed?: number | string | undefined; lvlSeen?: number | null; ptsSeen?: number | null; goalHit?: string;
+  goal?: number; sound?: unknown; speed?: number | string | undefined; lvlSeen?: number | null; ptsSeen?: number | null; goalHit?: string; setAt?: number;
   [k: string]: unknown;
 }
 
@@ -86,13 +88,22 @@ function mergePrac(a: Rec<PracLike> = {}, b: Rec<PracLike> = {}): Rec<PracLike> 
 
 function mergeCounters(a: Mergeable, b: Mergeable, m: Mergeable): void {
   (["lvlSeen", "ptsSeen"] as const).forEach(k => { if (a[k] != null || b[k] != null) m[k] = Math.max(a[k] || 0, b[k] || 0); });
+  if (a.setAt || b.setAt) m.setAt = Math.max(a.setAt || 0, b.setAt || 0);
   if (a.goalHit || b.goalHit) m.goalHit = (a.goalHit || "") > (b.goalHit || "") ? a.goalHit : b.goalHit;
+}
+
+/** goal, voice speed and sounds: the device that changed them last wins. Saved before `setAt` existed: the first copy wins,
+ *  but the goal every new device starts with never replaces a chosen one */
+function mergeSettings(a: Mergeable, b: Mergeable): Pick<Mergeable, "goal" | "sound" | "speed"> {
+  const [x, y] = (a.setAt || 0) >= (b.setAt || 0) ? [a, b] : [b, a];
+  const chosen = x.setAt || x.goal !== NEW_GOAL;
+  return { goal: chosen ? x.goal || y.goal : y.goal || x.goal, sound: x.sound !== undefined ? x.sound : y.sound, speed: x.speed || y.speed };
 }
 
 /** merge two saved progress objects (local + account copy) without losing anything; pure */
 export function mergeState<T extends Mergeable>(a: T | null | undefined, b: T | null | undefined): T | null | undefined {
   if (!b) return a; if (!a) return b;
-  const m: Mergeable = Object.assign({}, b, { goal: a.goal || b.goal, sound: a.sound !== undefined ? a.sound : b.sound, speed: a.speed || b.speed });
+  const m: Mergeable = Object.assign({}, b, mergeSettings(a, b));
   m.xp = Math.max(a.xp || 0, b.xp || 0);
   m.done = Object.assign({}, a.done, b.done);
   m.missions = mergeMissions(a, b);
