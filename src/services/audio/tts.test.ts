@@ -60,3 +60,18 @@ test("stop (wake) ends the wait at once, and nothing plays after", async () => {
   expect(el.plays).toEqual([]);
   expect(device).not.toHaveBeenCalled();
 });
+
+test("a slow clip and no device voice: the clip plays when it arrives", async () => {
+  vi.useFakeTimers();
+  let arrive: (url: string) => void = () => undefined;
+  const { el, d, s, device } = setup(new Promise(r => { arrive = r; }));
+  device.mockResolvedValue(false);
+  const p = playOne(d, s, "Hi.", 1);
+  await vi.advanceTimersByTimeAsync(TTS_WAIT);
+  arrive("blob:late");
+  await vi.advanceTimersByTimeAsync(1);
+  expect(el.src).toBe("blob:late");
+  el.end();
+  expect(await p).toBe(true);
+  vi.useRealTimers();
+});

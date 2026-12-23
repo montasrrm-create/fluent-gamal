@@ -48,3 +48,20 @@ test("an interruption is not logged, a real error is; no device voice at all is 
   expect(await createDeviceVoice({ log })("c", 1)).toBe(false);
   expect(log.codes).toEqual(["tts_device_synthesis-failed", "tts_no_device_voice"]);
 });
+
+test("Windows with no installed voice: speak() is never called (it closes Chrome); a voice that arrives later is used", async () => {
+  const synth = new FakeSynth([]), log = fakeLog();
+  const say = createDeviceVoice({ synth, Utterance: FakeUtterance, needsVoiceList: true, log });
+  expect(await say("a", 1)).toBe(false);
+  expect([synth.spoken.length, log.codes]).toEqual([0, ["tts_no_device_voice"]]);
+  synth.voices = [{ name: "Microsoft Aria", lang: "en-US" }];
+  const p = say("b", 1);
+  synth.finish();
+  expect(await p).toBe(true);
+});
+
+test("a phone that lists no voices still speaks", () => {
+  const synth = new FakeSynth([]);
+  void createDeviceVoice({ synth, Utterance: FakeUtterance, needsVoiceList: false, log: fakeLog() })("a", 1);
+  expect(synth.spoken).toHaveLength(1);
+});

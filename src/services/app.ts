@@ -46,6 +46,7 @@ function audioWin(): AudioWin {
     newAudio: typeof Audio === "undefined" ? undefined : () => new Audio(),
     synth: w.speechSynthesis,
     Utterance: w.SpeechSynthesisUtterance,
+    needsVoiceList: /Windows/.test(navigator.userAgent),
     AudioContext: w.AudioContext ?? w.webkitAudioContext,
     urls: { create: b => URL.createObjectURL(b), revoke: u => URL.revokeObjectURL(u) },
     saveData: (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true,

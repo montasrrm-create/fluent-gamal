@@ -1,6 +1,7 @@
 // Fallback: the device voice (speechSynthesis), preferring the natural/online English voices, a little faster than
 // the clip rate (capped at 1). Never leaves the caller waiting: some Android/Chrome builds never start or never end.
 import type { ErrLog } from "../contracts";
+import { canSpeak, type SpeakWin } from "./canSpeak";
 import type { SynthLike, UtteranceLike, VoiceLike } from "./win";
 
 export const DEVICE_GUARD_MS = 4000;
@@ -12,11 +13,7 @@ export function pickVoice(all: VoiceLike[]): VoiceLike | null {
     ?? us[0] ?? vs.find(v => /en[-_]GB/i.test(v.lang)) ?? vs[0] ?? null;
 }
 
-export interface DeviceDeps {
-  synth?: SynthLike;
-  Utterance?: new (text: string) => UtteranceLike;
-  log: ErrLog;
-}
+export interface DeviceDeps extends SpeakWin { log: ErrLog }
 
 /** false = it stayed silent */
 export type DeviceVoice = (text: string, rate: number) => Promise<boolean>;
@@ -49,6 +46,7 @@ export function createDeviceVoice(d: DeviceDeps): DeviceVoice {
 
   return async (text, rate) => {
     if (!synth || !Utterance) { log.log("tts_no_device_voice", "no speechSynthesis"); return false; }
+    if (!canSpeak(d)) { log.log("tts_no_device_voice", "no voice installed"); return false; }
     if (!voice) pick();
     try {
       if (await once({ synth, Utterance }, text, rate, voice) === "spoken") return true;

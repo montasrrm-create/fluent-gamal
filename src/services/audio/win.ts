@@ -59,6 +59,8 @@ export interface AudioWin {
   newAudio?: () => AudioEl;
   synth?: SynthLike;
   Utterance?: new (text: string) => UtteranceLike;
+  /** Windows: speak() with no installed voice closes the whole browser (Chrome 159), so the voice list must have one first */
+  needsVoiceList?: boolean;
   AudioContext?: new () => ToneCtx;
   /** URL.createObjectURL / revokeObjectURL */
   urls: { create(b: Blob): string; revoke(url: string): void };

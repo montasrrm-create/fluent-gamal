@@ -76,3 +76,12 @@ test("the first tap warms up the <audio> and the device voice", () => {
   expect(win.el.plays).toEqual([SILENT_WAV]);
   expect(win.synth.spoken[0]!.volume).toBe(0);
 });
+
+test("Windows with no installed voice: the first tap leaves the device voice alone", () => {
+  let tap: () => void = () => undefined;
+  const { win } = setup({ onFirstTap: fn => { tap = fn; }, needsVoiceList: true });
+  win.synth.voices = [];
+  tap();
+  expect(win.el.plays).toEqual([SILENT_WAV]);
+  expect(win.synth.spoken).toHaveLength(0);
+});

@@ -27,7 +27,7 @@ export function createAudio(d: AudioDeps): Audio {
   if (el) el.preload = "auto";
   const loader = createLoader({ api: d.api, log, urls: win.urls, now: d.now ?? Date.now });
   const load = (t: string) => (el ? loader.load(t) : Promise.resolve(null));
-  const device = createDeviceVoice({ synth: win.synth, Utterance: win.Utterance, log });
+  const device = createDeviceVoice({ synth: win.synth, Utterance: win.Utterance, needsVoiceList: win.needsVoiceList, log });
   const sfx = createSfx({ AudioContext: win.AudioContext, soundOn: d.soundOn, log });
   let session: Session = { live: false, wake: null };
   const warm = createWarmer(load, () => el !== null && !win.saveData);

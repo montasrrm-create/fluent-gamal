@@ -45,8 +45,17 @@ export function playOne(d: TtsDeps, s: Session, text: string, rate: number): Pro
     const stopped = () => finish(true);
     s.wake = stopped;
     const toDevice = () => { if (!s.live || settled) return; detach(d.el); void d.device(text, rate).then(finish); };
-    const timer = setTimeout(() => { late = true; toDevice(); }, TTS_WAIT);
-    void d.load(text).then(url => {
+    const clip = d.load(text);
+    const afterAll = (url: string | null) => {                 // no device voice either: a slow clip is better than silence
+      if (!url || !d.el || !s.live || settled) { finish(false); return; }
+      void playClip(d.el, url, rate, d.log).then(r => finish(r === "ended"));
+    };
+    const timer = setTimeout(() => {
+      late = true;
+      if (!s.live || settled) return;
+      void d.device(text, rate).then(spoken => { if (spoken) finish(true); else void clip.then(afterAll); });
+    }, TTS_WAIT);
+    void clip.then(url => {
       clearTimeout(timer);
       if (late || !s.live) return;
       if (!url || !d.el) { toDevice(); return; }
