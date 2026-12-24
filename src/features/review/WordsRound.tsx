@@ -1,10 +1,12 @@
-// الكلمات: flashcards. See (and hear) one side, remember the other, flip, say if you knew it. A forgotten word comes
-// back at the end of the round.
+// الكلمات: flashcards. See (and hear) one side, remember the other, flip (with the word's «ليه؟»), say if you knew it.
+// A forgotten word comes back at the end of the round.
 import { countedNoun } from "@ui/text/count";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { wordWhys } from "@exercises/_ask/wordWhys";
 import { useCapabilities } from "@exercises/_core/capabilities";
 import { shuffle } from "@exercises/_core/random";
 import { SpeakButton } from "@exercises/_core/SpeakButton";
+import type { Content } from "@services/content/content";
 import type { Progress } from "@services/progress/progress";
 import { addXP } from "@services/progress/rules";
 import { answerWord, type SrsWord } from "@services/progress/srs";
@@ -14,6 +16,8 @@ import { EndCard } from "@ui/EndCard/EndCard";
 import { Counter, FocusPage } from "@ui/FocusPage/FocusPage";
 import { ProgressBar } from "@ui/ProgressBar/ProgressBar";
 import { Mixed } from "@ui/Mixed/Mixed";
+import { Why } from "@ui/Why/Why";
+import { useLoaded } from "@ui/hooks/useStore";
 import css from "./WordsRound.module.css";
 
 const POINTS = 2;
@@ -34,13 +38,15 @@ function Flash({ w, side, flipped }: { w: SrsWord; side: Side; flipped: boolean 
   );
 }
 
-interface Props { words: SrsWord[]; progress: Progress; onEnd: () => void; onClose: () => void }
+interface Props { words: SrsWord[]; progress: Progress; content: Content; onEnd: () => void; onClose: () => void }
 
-export function WordsRound({ words, progress, onEnd, onClose }: Props) {
+export function WordsRound({ words, progress, content, onEnd, onClose }: Props) {
   const { speak } = useCapabilities();
   const [queue, setQueue] = useState(() => shuffle(words)), [side, setSide] = useState<Side>("en");
   const [flipped, setFlipped] = useState(false), [known, setKnown] = useState(0);
   const w = queue[0];
+  const whyOfWord = useMemo(() => wordWhys(content, Object.keys(progress.get().done)), []);
+  const why = useLoaded(() => (w ? whyOfWord(w.word) : Promise.resolve(undefined)), w?.word);
   useEffect(() => { if (w && (side === "en") !== flipped) void speak(w.word, { rate: 0.85 }); }, [w, side, flipped]);
   const answer = (knew: boolean) => {
     if (!w) return;
@@ -60,6 +66,7 @@ export function WordsRound({ words, progress, onEnd, onClose }: Props) {
       ) : (
         <>
           <Flash w={w} side={side} flipped={flipped} />
+          {flipped && <Why html={why ?? undefined} />}
           {flipped ? (
             <div className={css.row}>
               <Button block icon="rotate-ccw" onClick={() => answer(false)}>نسيتها</Button>

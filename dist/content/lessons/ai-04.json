@@ -121,37 +121,44 @@
      {
       "en": "in my opinion",
       "ar": "في رأيي",
-      "ex": "In my opinion, it's a good idea."
+      "ex": "In my opinion, it's a good idea.",
+      "why": "<p>«في رأيي». بتحمي نفسك: ده رأيي، مش حقيقة مطلقة.</p><p>in مش by: مفيش by my opinion.</p>"
      },
      {
       "en": "I'm convinced (that)",
       "ar": "أنا مقتنع إن",
-      "ex": "I'm convinced it will work."
+      "ex": "I'm convinced it will work.",
+      "why": "<p>أقوى من I think. إنت متأكد ومعاك أسباب.</p><p>من convince، يقنع. يعني حرفيًا «أنا اتقنعت».</p>"
      },
      {
       "en": "it depends on",
       "ar": "ده بيعتمد على",
-      "ex": "It depends on the price."
+      "ex": "It depends on the price.",
+      "why": "<p>«على حسب». على حسب السعر، والجو، ومزاج المدير.</p><p>الفعل بالـ s، وبعده on.</p>"
      },
      {
       "en": "likely / unlikely",
       "ar": "غالبًا هيحصل / مستبعد",
-      "ex": "It's unlikely to happen."
+      "ex": "It's unlikely to happen.",
+      "why": "<p>likely غالبًا هيحصل، و unlikely غالبًا لأ. مش آه ولأ، دي نسب.</p><p>الفوز في اللوتري very unlikely.</p>"
      },
      {
       "en": "predict",
       "ar": "يتوقع",
-      "ex": "Nobody can predict the future."
+      "ex": "Nobody can predict the future.",
+      "why": "<p>pre يعني قبل، و dict يعني يقول: بتقول الحاجة قبل ما تحصل.</p><p>الأرصاد بتعملها كل يوم، ومع ذلك بننزل من غير جاكيت.</p>"
      },
      {
       "en": "threat",
       "ar": "تهديد / خطر",
-      "ex": "Is AI a threat?"
+      "ex": "Is AI a threat?",
+      "why": "<p>حاجة ممكن تأذيك في المستقبل. فيها معنى الخطر والتهديد مع بعض.</p><p>الـ ea هنا «إي» قصيرة: «ثْرِت».</p>"
      },
      {
       "en": "opportunity",
       "ar": "فرصة",
-      "ex": "This is a huge opportunity."
+      "ex": "This is a huge opportunity.",
+      "why": "<p>باب مفتوح، يا تدخله يا يتقفل. فرصة شغل job opportunity.</p><p>chance قريبة منها بس بتيجي كمان بمعنى احتمال.</p>"
      }
     ]
    }
@@ -162,27 +169,33 @@
     "pairs": [
      [
       "in my opinion",
-      "في رأيي"
+      "في رأيي",
+      "<p>«في رأيي». بتحمي نفسك: ده رأيي، مش حقيقة مطلقة.</p><p>in مش by: مفيش by my opinion.</p>"
      ],
      [
       "I'm convinced (that)",
-      "أنا مقتنع إن"
+      "أنا مقتنع إن",
+      "<p>أقوى من I think. إنت متأكد ومعاك أسباب.</p><p>من convince، يقنع. يعني حرفيًا «أنا اتقنعت».</p>"
      ],
      [
       "it depends on",
-      "ده بيعتمد على"
+      "ده بيعتمد على",
+      "<p>«على حسب». على حسب السعر، والجو، ومزاج المدير.</p><p>الفعل بالـ s، وبعده on.</p>"
      ],
      [
       "likely / unlikely",
-      "غالبًا هيحصل / مستبعد"
+      "غالبًا هيحصل / مستبعد",
+      "<p>likely غالبًا هيحصل، و unlikely غالبًا لأ. مش آه ولأ، دي نسب.</p><p>الفوز في اللوتري very unlikely.</p>"
      ],
      [
       "predict",
-      "يتوقع"
+      "يتوقع",
+      "<p>pre يعني قبل، و dict يعني يقول: بتقول الحاجة قبل ما تحصل.</p><p>الأرصاد بتعملها كل يوم، ومع ذلك بننزل من غير جاكيت.</p>"
      ],
      [
       "threat",
-      "تهديد / خطر"
+      "تهديد / خطر",
+      "<p>حاجة ممكن تأذيك في المستقبل. فيها معنى الخطر والتهديد مع بعض.</p><p>الـ ea هنا «إي» قصيرة: «ثْرِت».</p>"
      ]
     ]
    }
@@ -194,27 +207,27 @@
      {
       "text": "___, AI will change education completely.",
       "answer": "In my opinion",
-      "why": "تعبير In my opinion معناه في رأيي، وبعده فاصلة وبعدين الرأي."
+      "why": "<p>بعد الفراغ فاصلة وبعدها جملة كاملة فيها رأي: In my opinion.</p><p>I'm convinced كانت هتحتاج that ومفيش فاصلة.</p>"
      },
      {
       "text": "I'm not sure. It ___ the situation.",
       "answer": "depends on",
-      "why": "كلمة depend دايمًا معاها on، والفاعل It خلّى الفعل ياخد s: depends on."
+      "why": "<p>مش متأكد، فالرد «على حسب الموقف»: depends on.</p><p>الـ s عشان It.</p>"
      },
      {
       "text": "Nobody can ___ what will happen next year.",
       "answer": "predict",
-      "why": "كلمة predict معناها يتوقع، و next year بتأكد إن الكلام عن المستقبل. بعد can الفعل على أصله."
+      "why": "<p>next year لسه ماجتش، ومحدش عارفها: predict.</p><p>Nobody فيها النفي، وعشان كده الفعل can مش can't.</p>"
      },
      {
       "text": "Some people see AI as a ___, others see it as an opportunity.",
       "answer": "threat",
-      "why": "كلمة threat معناها تهديد. الجملة بتقارنها بعكسها opportunity، يعني فرصة."
+      "why": "<p>ناس شايفاه فرصة، وناس شايفاه <b>العكس</b>: threat.</p><p>الجملة ميزان، وكل كفة عكس التانية.</p>"
      },
      {
       "text": "I've bought the tickets. I'm ___ travel next week.",
       "answer": "going to",
-      "why": "هو اشترى التذاكر خلاص، يعني خطة متقررة، فبنستخدم I'm going to."
+      "why": "<p>التذاكر في إيده! دي مش أمنية، دي خطة متقفلة: going to.</p><p>will بتتقال على قرار طالع دلوقتي حالًا، زي I'll get the door.</p>"
      }
     ]
    }
@@ -232,7 +245,7 @@
        "would"
       ],
       "answer": 1,
-      "why": "كلمة already decided معناها إن القرار اتاخد قبل الكلام، والخطة الجاهزة بتاخد going to. أما will فلقرار بييجي في اللحظة."
+      "why": "<p>already decided يعني القرار اتاخد قبل ما يتكلم: am going to.</p><p>will تنفع لو قرر وهو بيتكلم. و might معناها لسه بيفكر.</p>"
      },
      {
       "q": "I'm not sure, but it ___ rain later.",
@@ -243,7 +256,7 @@
        "must"
       ],
       "answer": 1,
-      "why": "جملة I'm not sure معناها احتمال، فبنقول might. أما must فلحاجة أكيدة، و is going ناقصها to."
+      "why": "<p>I'm not sure قالت كل حاجة: might.</p><p>will definitely عكس «مش متأكد». و is going ناقصها to.</p>"
      },
      {
       "q": "Which is correct?",
@@ -254,7 +267,7 @@
        "It's depend on you."
       ],
       "answer": 2,
-      "why": "كلمة depend دايمًا معاها on مش of. والفاعل It، فالفعل بياخد s: depends. ومن غير 's لأن depend هو الفعل نفسه."
+      "why": "<p>الحرف on، والفعل بالـ s، ومفيش 's. الاختيار الأول أشهر غلطة، لأن of بتيجي في الدماغ بسهولة.</p><p>It's depend فيها فعلين ورا بعض، وده ماينفعش.</p>"
      },
      {
       "q": "\"It's unlikely\" means…",
@@ -265,7 +278,7 @@
        "I don't like it"
       ],
       "answer": 1,
-      "why": "كلمة likely معناها غالبًا هيحصل، و un بتعكسها: غالبًا مش هيحصل. ولسه فيه احتمال، فهي مش impossible."
+      "why": "<p>un قلبت likely من «غالبًا آه» لـ«غالبًا لأ». لكن الباب لسه موارب، فمش impossible.</p><p>يعني لو قالولك إنه unlikely ييجي، برضه اعمل حسابه في الأكل.</p>"
      }
     ]
    }
@@ -277,12 +290,12 @@
      {
       "en": "In my opinion AI will create new jobs",
       "ar": "في رأيي، الذكاء الاصطناعي هيعمل وظايف جديدة",
-      "why": "نبدأ بـ In my opinion، وبعدها الفاعل AI وبعده will + فعل. و new قبل jobs."
+      "why": "<p>In my opinion، وبعدها AI will create، وبعدها new jobs.</p><p>الصفة new قبل jobs.</p>"
      },
      {
       "en": "It depends on how we use it",
       "ar": "ده بيعتمد على إحنا هنستخدمه إزاي",
-      "why": "كلمة It depends on وبعدها how. والترتيب بعد how عادي we use it لأنه مش سؤال."
+      "why": "<p>It depends on، وبعدها how، وبعدها we use it.</p><p>مش how do we use it، لأنه مش سؤال.</p>"
      }
     ]
    }
@@ -294,17 +307,17 @@
      {
       "ar": "في رأيي، الـ AI هيعمل وظايف أكتر من اللي هياخدها.",
       "en": "In my opinion, AI will create more jobs than it destroys.",
-      "why": "كلمة will للتوقع العام. و more jobs than معناها وظايف أكتر من اللي."
+      "why": "<p>«وظايف أكتر من اللي هياخدها» = more jobs than it destroys. الجزء التاني مضارع، رغم إن الكلام عن المستقبل.</p><p>و In my opinion في الأول وبعدها فاصلة.</p>"
      },
      {
       "ar": "أنا قررت خلاص، هتعلم أستخدم أدوات الـ AI السنة دي.",
       "en": "I've already decided. I'm going to learn AI tools this year.",
-      "why": "القرار اتاخد خلاص، فاستخدمنا I've decided وبعدها I'm going to للخطة."
+      "why": "<p>«قررت خلاص» = I've already decided. وبعدها الخطة: I'm going to.</p><p>القرار اتاخد قبل الكلام، فـ will مش مكانها.</p>"
      },
      {
       "ar": "مش متأكد، بس ممكن يغيّر شغلي. ده بيعتمد علينا.",
       "en": "I'm not sure, but it might change my job. It depends on us.",
-      "why": "كلمة might معناها ممكن، وبعدها الفعل على أصله. و depends معاها on، وبعدها us مش we."
+      "why": "<p>«ممكن يغيّر» = might change. و«بيعتمد علينا» = depends on us.</p><p>بعد حرف الجر us مش we.</p>"
      }
     ]
    }
@@ -314,13 +327,16 @@
    "data": {
     "items": [
      {
-      "en": "In my opinion, AI will create more jobs."
+      "en": "In my opinion, AI will create more jobs.",
+      "why": "<p>opinion: «أُپِنيِن»، الضغط على pin.</p><p>In my opinion حتة واحدة، وبعدها سكتة صغيرة.</p>"
      },
      {
-      "en": "It depends on how we use it."
+      "en": "It depends on how we use it.",
+      "why": "<p>depends on: «دِپِندزون»، ملزوقة. واضغط على how.</p>"
      },
      {
-      "en": "I'm going to learn how to use AI tools."
+      "en": "I'm going to learn how to use AI tools.",
+      "why": "<p>going to في الكلام بتبقى gonna: «جُنَّا».</p><p>و how to: «هاوتو». والضغط على learn وعلى AI.</p>"
      }
     ]
    }
@@ -338,7 +354,8 @@
      "predict",
      "threat",
      "opportunity"
-    ]
+    ],
+    "why": "<p>فكّر في يومك بالظبط: إيه الحاجات المملة اللي نفسك حد يشيلها عنك؟</p><p>مثال: I want to be a teacher. AI will correct simple tests, and I'm happy about that!</p><p>It might help me prepare lessons, but I'm not sure about my jokes.</p><p>In my opinion, only a human can see that a child is sad today. So this summer, I'm going to learn three AI tools and one magic trick.</p><p>will للي متوقعه، و might للي مش متأكد منه، و going to لخطتك.</p>"
    }
   }
  ],

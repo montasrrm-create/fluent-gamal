@@ -21,7 +21,7 @@
     "were"
    ],
    "قالت إن التقييم عالي أوي.",
-   "وإحنا بننقل الكلام، is بترجع خطوة وتبقى was. كلمة valuation مفرد، فمابناخدش were."
+   "<p>لما تنقل كلام حد، بترجع خطوة لورا في الزمن، لأن الكلام اتقال وخلص: is ← was.</p><p>valuation واحد، فـ was مش were.</p>"
   ],
   [
    "\"I will invest.\" → He said he {would} invest.",
@@ -31,7 +31,7 @@
     "wants"
    ],
    "قال إنه هيستثمر.",
-   "في الكلام المنقول will بتبقى would، والفعل بعدها بيفضل على أصله."
+   "<p>will بتتحول would في النقل. و I بقت he، لأنك مش إنت اللي هتستثمر.</p>"
   ],
   [
    "He {told} me that he was out.",
@@ -41,7 +41,7 @@
     "told to"
    ],
    "قالي إنه خارج.",
-   "بعدها شخص (me)، فبنستخدم told. كلمة said مابياخدش بعدها شخص على طول."
+   "<p>told لازم بعدها حد، زي تليفون لازم فيه طرف تاني: told me.</p><p>said me غلطة مشهورة، سببها «قال<b>لي</b>».</p>"
   ],
   [
    "She {said} that she loved the product.",
@@ -51,7 +51,7 @@
     "told that"
    ],
    "قالت إنها حبت المنتج.",
-   "مفيش شخص بعد الفعل، فبنستخدم said. كلمة told لازم بعدها حد: told me."
+   "<p>مفيش شخص بعد الفراغ، that على طول: said.</p><p>لو فيه me كنا قلنا told.</p>"
   ],
   [
    "\"Do you have a patent?\" → She asked {if} we had a patent.",
@@ -61,7 +61,7 @@
     "what if"
    ],
    "سألت لو معانا براءة اختراع.",
-   "السؤال إجابته آه أو لأ، فبننقله بـ if = «لو» أو «إذا كان»."
+   "<p>سؤال جوابه آه أو لأ، بيتنقل بـ if: «سألت <b>لو</b> معانا».</p><p>وكلمة Do اختفت، لأنه مابقاش سؤال.</p>"
   ],
   [
    "\"We can grow fast.\" → They said they {could} grow fast.",
@@ -71,7 +71,7 @@
     "could to"
    ],
    "قالوا إنهم يقدروا يكبروا بسرعة.",
-   "في الكلام المنقول can بتبقى could، وبعدها الفعل على أصله من غير to."
+   "<p>can ← could، وبعدها الفعل على أصله من غير to.</p>"
   ],
   [
    "\"We have sold 5,000 units.\" → He said they {had sold} 5,000 units.",
@@ -81,7 +81,7 @@
     "has sold"
    ],
    "قال إنهم باعوا 5,000 قطعة.",
-   "كلمة have sold بترجع خطوة وتبقى had sold."
+   "<p>have sold ← had sold. have بترجع خطوة زي أخواتها، والتصريف التالت ثابت مكانه.</p>"
   ],
   [
    "\"Where do you live?\" → She asked me where {I lived}.",
@@ -91,7 +91,7 @@
     "I live did"
    ],
    "سألتني ساكن فين.",
-   "في السؤال المنقول الترتيب زي الجملة العادية: الفاعل وبعده الفعل، فمفيش did. و live بقت lived."
+   "<p>ده خبر مش سؤال: «سألتني ساكن فين». فالترتيب عادي I lived، و did مشيت.</p><p>لو سبت did يبقى بتسأل من تاني وسط الحكاية.</p>"
   ],
   [
    "\"I'm not interested.\" → She told him she {wasn't} interested.",
@@ -101,7 +101,7 @@
     "not was"
    ],
    "قالتله إنها مش مهتمة.",
-   "كلمة am not بترجع خطوة وتبقى wasn't مع she."
+   "<p>I'm not ← she wasn't. حاجتين اتغيروا: مين، وإمتى.</p>"
   ],
   [
    "He asked me what {I wanted}.",
@@ -111,7 +111,7 @@
     "do I want"
    ],
    "سألني عايز إيه.",
-   "كلمة what ربطت الجملتين، وبعدها ترتيب عادي: I wanted. مانستخدمش did لأن ده مش سؤال مباشر."
+   "<p>what بعدها ترتيب عادي I wanted، من غير did.</p><p>وفي الآخر علامة نقطة، مش استفهام.</p>"
   ],
   [
    "\"I made a mistake.\" → She admitted she {had made} a mistake.",
@@ -121,7 +121,7 @@
     "made had"
    ],
    "اعترفت إنها غلطت.",
-   "كلمة made ماضي، ولما نرجعها خطوة بتبقى had made."
+   "<p>made ماضي أصلًا، فترجع خطوة أبعد: had made.</p><p>الاعتراف حصل، والغلطة حصلت <b>قبله</b>.</p>"
   ],
   [
    "\"Call me tomorrow.\" → He told me {to call} him the next day.",
@@ -131,7 +131,7 @@
     "that call"
    ],
    "قالي أكلمه تاني يوم.",
-   "نقل الأمر بيبقى told + شخص + to + فعل: told me to call."
+   "<p>أمر منقول: told + شخص + to + فعل: told me to call.</p><p>وكمان tomorrow بقت the next day، لأن «بكرة» ساعتها غير بكرة دلوقتي.</p>"
   ]
  ]
 }

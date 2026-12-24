@@ -18,42 +18,50 @@
   [
    "lit",
    "جامد / نار (حلو جدًا)",
-   "This party is lit!"
+   "This party is lit!",
+   "<p>حرفيًا «منوّر» أو «والع». والحفلة لما بتولع بتبقى lit.</p><p>للصحاب بس. ماتقولش لمديرك The meeting was lit.</p>"
   ],
   [
    "flex",
    "يتباهى / يستعرض",
-   "Stop flexing your new shoes."
+   "Stop flexing your new shoes.",
+   "<p>أصلها يشد عضلاته قدام المراية. وبقت لأي حد بيستعرض: ساعة، أو عربية، أو درجات.</p>"
   ],
   [
    "beef",
    "خناقة / مشكلة بين اتنين",
-   "Those rappers have beef."
+   "Those rappers have beef.",
+   "<p>لحمة بقري، بس في الشارع خناقة بين اتنين.</p><p>have beef with someone. ولو سمعتها في مطعم، غالبًا قصدهم اللحمة.</p>"
   ],
   [
    "diss",
    "يهين / تراك هجوم",
-   "He dropped a diss track."
+   "He dropped a diss track.",
+   "<p>من disrespect. يشتم أو يقلل من حد، غالبًا في أغنية.</p><p>النطق زي this تقريبًا، بس بـ d و s.</p>"
   ],
   [
    "low-key",
    "بشكل خفي / بصراحة شوية",
-   "I low-key love this song."
+   "I low-key love this song.",
+   "<p>من غير ما تعلنها. بتحب أغنية أطفال وعمرك 30؟ You low-key love it.</p><p>وعكسها high-key، يعني على المكشوف.</p>"
   ],
   [
    "no cap",
    "من غير كدب / بجد",
-   "No cap, that was the best show ever."
+   "No cap, that was the best show ever.",
+   "<p>cap كدب، و no cap من غير كدب. زي «وحياتك» كده.</p><p>وساعات الناس بتحط إيموجي كاب معناها «إنت بتكدب».</p>"
   ],
   [
    "vibe",
    "الجو / الإحساس",
-   "This place has a good vibe."
+   "This place has a good vibe.",
+   "<p>الإحساس اللي المكان أو الشخص بيبعته. من vibration، ذبذبة.</p>"
   ],
   [
    "salty",
    "زعلان / متضايق (من غيرة)",
-   "He's salty because he lost."
+   "He's salty because he lost.",
+   "<p>مالح! زعلان وبيلمّح، غالبًا عشان خسر أو غيران.</p>"
   ]
  ],
  "gloss": [
@@ -109,27 +117,27 @@
   [
    "This song is ___! Play it again!",
    "lit",
-   "كلمة lit معناها جامد جدًا، و Play it again بتأكد إنه عجبه."
+   "<p>Play it again، يعني عجبته جدًا: lit.</p><p>salty هتخلي الأغنية زعلانة.</p>"
   ],
   [
    "He's ___ because his ex is dating his friend.",
    "salty",
-   "كلمة salty معناها متضايق وغيران، والسبب موجود بعد because."
+   "<p>حبيبته القديمة مع صاحبه. أي حد هيبقى متضايق وغيران: salty.</p><p>lit عكس اللي هو فيه خالص.</p>"
   ],
   [
    "___, this is the best burger in Cairo.",
    "No cap",
-   "تعبير No cap معناه من غير كدب، وبيتقال قبل كلام عايز حد يصدّقه."
+   "<p>عايزك تصدّق إنه أحسن برجر، فبيحلف بالـ slang: No cap.</p>"
   ],
   [
    "I ___ want to stay home tonight.",
    "low-key",
-   "كلمة low-key معناها شوية ومن غير ما أعلنها، وبتيجي قبل الفعل want."
+   "<p>نفسه يقعد في البيت بس مش عايز يعلنها: low-key.</p><p>مكانها قبل الفعل want، زي really بالظبط.</p>"
   ],
   [
    "He's always ___ his money on Instagram.",
    "flexing",
-   "كلمة flexing معناها بيتباهى. وبعد He's always بييجي الفعل بـ ing."
+   "<p>بيوري الناس فلوسه: flexing.</p><p>always مع He's + ing فيها زهق: «دايمًا بيتفشخر!».</p>"
   ]
  ],
  "quiz": [
@@ -142,7 +150,7 @@
     "I'm going call you."
    ],
    0,
-   "كلمة gonna هي going to بالنطق السريع. والجملة الرسمية محتاجة تلات حاجات: I'm و going و to، والباقي ناقصه واحدة منهم."
+   "<p>gonna = going to. والجملة الكاملة فيها I'm و going و to، التلاتة.</p><p>وعلى فكرة I gonna من غير 'm غلط حتى في الـ slang.</p>"
   ],
   [
    "\"Those two have beef\" means…",
@@ -153,7 +161,7 @@
     "They're brothers"
    ],
    1,
-   "كلمة beef معناها لحمة بقري، بس في الـ slang معناها خناقة أو عداوة. وتعبير have beef with معناه بينهم مشكلة."
+   "<p>have beef = بينهم عداوة. لو الجزّارين هم اللي بيتكلموا، يمكن الأول يبقى صح!</p>"
   ],
   [
    "Where is it OK to write \"wanna\"?",
@@ -164,7 +172,7 @@
     "In an email to your boss"
    ],
    1,
-   "كلمة wanna كلام عادي بين الصحاب. في الشغل أو المدرسة بنكتب want to كاملة، عشان الرسمي مابياخدش اختصارات الشارع."
+   "<p>wanna للشات والصحاب. في التقديم على شغل بتبان كإنك داخل الإنترفيو بالشبشب.</p><p>اتكلم بيها عادي، بس اكتب want to في الرسمي.</p>"
   ],
   [
    "\"The vibe here is amazing\" means…",
@@ -175,7 +183,7 @@
     "The price is good"
    ],
    1,
-   "كلمة vibe معناها الجو العام والإحساس اللي المكان بيديهولك. مش بتوصف الأكل ولا السعر، بتوصف إحساسك هناك."
+   "<p>الـ vibe إحساس، مش أكل ولا سعر. ممكن الأكل وحش والـ vibe جامد، ونص كافيهات البلد كده.</p>"
   ],
   [
    "Why did Ziko post a calm video instead of a diss track?",
@@ -186,50 +194,60 @@
     "His phone was broken"
    ],
    2,
-   "الرد العصبي بيدّي الخصم اللي هو عايزه. الهدوء خلّى الناس تبص على Blaze بدل Ziko."
+   "<p>الرد العصبي بيدّي الخصم الشهرة اللي بيدوّر عليها. Ziko قالها: لو اتعصبت، هو كسب.</p><p>وسطر Passwords change ردّ على كلامه بكلمته هو.</p>"
   ]
  ],
  "order": [
   {
    "en": "I'm gonna win this",
    "ar": "أنا هكسب دي",
-   "why": "كلمة gonna هي going to في الكلام، عشان كده قبلها I'm وبعدها الفعل على أصله."
+   "why": "<p>I'm، وبعدها gonna، وبعدها win، وبعدها this.</p><p>بعد gonna الفعل على أصله، لأن to جواها أصلًا.</p>"
   },
   {
    "en": "No cap this beat is lit",
    "ar": "من غير كدب، الإيقاع ده نار",
-   "why": "تعبير No cap في الأول، وبعده جملة عادية: this beat + is + lit."
+   "why": "<p>No cap في الأول زي «والله»، وبعدها جملة عادية.</p>"
   },
   {
    "en": "He's salty because he lost",
    "ar": "هو متضايق عشان خسر",
-   "why": "الجملة الأساسية الأول، وبعدها because + السبب. و lost هي ماضي lose."
+   "why": "<p>He's salty، وبعدها because، وبعدها السبب he lost.</p><p>lost ماضي lose، ومعناها خسر أو ضيّع.</p>"
   }
  ],
  "translate": [
   {
    "ar": "هو بيتباهى بعربيته الجديدة عشان متضايق إنه خسر.",
    "en": "He's flexing his new car because he's salty that he lost.",
-   "why": "اللي بيحصل دلوقتي استخدمنا فيه He's flexing. والخسارة خلصت، فبنقول lost في الماضي."
+   "why": "<p>بيتباهى <b>دلوقتي</b>: He's flexing. والخسارة خلصت: he lost.</p>"
   },
   {
    "ar": "من غير كدب، رد Ziko الهادي كان أقوى من الـ diss track كله.",
    "en": "No cap, Ziko's calm reply was stronger than the whole diss track.",
-   "why": "كلمة stronger مقارنة، فلازم بعدها than. و 's في Ziko's معناها بتاع."
+   "why": "<p>«أقوى من» = stronger than. و«كله» = the whole قبل الاسم.</p>"
   },
   {
    "ar": "الخناقة أونلاين فخ: لو اتعصبت، هو اللي بيكسب.",
    "en": "Online beef is a trap: if you get angry, he wins.",
-   "why": "حقيقة عامة بـ if، فالنصين مضارع: get angry و he wins. و get angry معناها يتعصب."
+   "why": "<p>حقيقة عامة، فالاتنين مضارع: if you get angry, he wins.</p><p>get angry = يتعصب. get هنا يعني «يبقى».</p>"
   }
  ],
  "shadow": [
-  "No cap, this beat is lit.",
-  "I'm gonna win this battle.",
-  "He's just salty because he lost."
+  {
+   "en": "No cap, this beat is lit.",
+   "why": "<p>No cap سريعة: «نوكاپ»، والـ p مقفولة.</p><p>lit قصيرة: «لِت». لو طوّلتها هتبقى leet.</p>"
+  },
+  {
+   "en": "I'm gonna win this battle.",
+   "why": "<p>I'm gonna: «آيمَ جُنَّا»، ومع السرعة «آمَّنا».</p><p>واضغط على win.</p>"
+  },
+  {
+   "en": "He's just salty because he lost.",
+   "why": "<p>just salty: الـ t في just بتختفي: «جَس سولتي».</p><p>قولها بهدوء وابتسامة، كده بتوجع أكتر.</p>"
+  }
  ],
  "mission": [
   "Someone writes under your video: \"Your English is so bad, lol.\" Write 3 or 4 calm replies: one that ignores them nicely, one with a light joke, and one that answers with your work. Use at least 2 words from this lesson.",
-  "اكتب 3 أو 4 ردود هادية: واحد بيتجاهل بأدب، وواحد فيه هزار خفيف، وواحد بيرد بشغلك (زي See you on stage). استخدم كلمتين slang على الأقل زي no cap و vibe."
+  "اكتب 3 أو 4 ردود هادية: واحد بيتجاهل بأدب، وواحد فيه هزار خفيف، وواحد بيرد بشغلك (زي See you on stage). استخدم كلمتين slang على الأقل زي no cap و vibe.",
+  "<p>ارسم الموقف: التعليق نزل، وإيدك على الكيبورد، والعالم مستني. خد نفس.</p><p>مثال: 1. Thanks for watching till the end!</p><p>2. No cap, my English is still loading… 70% now.</p><p>3. I low-key agree, and that's why I practise every day. See you at 100%.</p><p>الردود دي بتقفل الكلام، لأن مفيش فيها حاجة يمسكها ويرد عليها.</p>"
  ]
 }

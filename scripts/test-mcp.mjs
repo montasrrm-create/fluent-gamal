@@ -425,7 +425,7 @@ t = await tool("upsert_lesson", { lesson: "{bad" });
 ok(t.res.isError && t.data.errors[0].includes("not valid JSON"), "broken JSON is explained", t.data);
 const W = L2("cm-p90", "درس الموديل الضعيف");
 const { lvl, min, ...rest90 } = W;
-const sloppy = { ...rest90, level: lvl.toLowerCase(), minutes: String(min), words: W.words.map(w => ({ en: w[0], ar: w[1], ...(w[2] ? { example: w[2] } : {}) })),
+const sloppy = { ...rest90, level: lvl.toLowerCase(), minutes: String(min), words: W.words.map(w => ({ en: w[0], ar: w[1], ...(w[2] ? { example: w[2] } : {}), why: w[3] })),
   gaps: W.gaps.map(g => ({ sentence: g[0], answer: g[1], explanation: g[2] })), quiz: W.quiz.map(q => q[2] >= 0 ? { question: q[0], options: q[1], answer: q[1][q[2]], why: q[3] } : q), status: "draft" };
 t = await tool("upsert_lesson", sloppy);
 ok(t.data.ok && t.data.status === "draft" && t.data.auto_fixed.length >= 5 && t.data.next.startsWith("Done"), "flat, renamed, object-style lesson is accepted; status draft is respected", t.data);
@@ -437,9 +437,19 @@ t = await tool("upsert_lesson", { lesson: { ...W, title: "English title" } });
 ok(t.res.isError && t.data.errors.some(e => e.includes("You probably mean: ar")), "unknown field: says the right one", t.data);
 // every question explains itself, and long text is laid out
 for (const [name, bad, path] of [["gaps", { gaps: W.gaps.map(g => g.slice(0, 2)) }, "gaps[0][2]"], ["quiz", { quiz: W.quiz.map(q => q.slice(0, 3)) }, "quiz[0][3]"],
-  ["order", { order: W.order.map(({ why, ...o }) => o) }, "order[0].why"], ["translate", { translate: W.translate.map(({ why, ...o }) => o) }, "translate[0].why"], ["thin", { gaps: W.gaps.map(g => [g[0], g[1], "صح"]) }, "gaps[0][2]"]]) {
+  ["order", { order: W.order.map(({ why, ...o }) => o) }, "order[0].why"], ["translate", { translate: W.translate.map(({ why, ...o }) => o) }, "translate[0].why"], ["thin", { gaps: W.gaps.map(g => [g[0], g[1], "صح"]) }, "gaps[0][2]"],
+  ["words", { words: W.words.map(w => w.slice(0, 3)) }, "words[0][3]"], ["shadow", { shadow: W.shadow.map(({ why, ...s }) => s) }, "shadow[0].why"], ["shadow as bare text", { shadow: W.shadow.map(s => s.en) }, "shadow[0]"],
+  ["mission", { mission: W.mission.slice(0, 2) }, "mission[2]"]]) {
   t = await tool("upsert_lesson", { lesson: { ...W, ...bad } });
   ok(t.res.isError && t.data.errors.some(e => e.startsWith(path + ":")) && t.data.correct_shape, `refused without a real explanation: ${name}`, t.data);
+}
+const longWhy = Array.from({ length: 60 }, (_, i) => `<p>الفكرة رقم ${i + 1}: هنا بنشرح للمتعلم حاجة جديدة بمثال كامل من غير ما نختصر أي جزء من الشرح.</p>`).join("");
+t = await tool("upsert_lesson", { lesson: { ...W, gaps: W.gaps.map(g => [g[0], g[1], longWhy]), note: { title: "شرح طويل", html: longWhy.repeat(3) } } });
+ok(t.data.ok && (await tool("get_content", { id: "cm-p90" })).data.data.gaps[0][2] === longWhy, "a long explanation is stored whole: there is no length limit", t.data);
+{
+  const told = [(await tool("get_authoring_guide", {})).text, JSON.stringify((await rpc("tools/list", {})).body ?? "")].join("\n");
+  ok(!/\b(concise|briefly|keep (it|them) short|short correction|too long)\b|rich Arabic ≤|وصف مختصر|باختصار/i.test(told), "nothing the AI reads asks for a short explanation");
+  ok(told.includes("NO length limit") && told.includes("The learner must ENJOY it"), "the guide asks for full explanations and an enjoyable lesson");
 }
 const wall = "القاعدة دي مهمة جدًا وبنستخدمها كل يوم في الكلام العادي مع الناس. بنحط الفاعل الأول وبعده الفعل المساعد وبعده الفعل الأساسي. لو الفاعل مفرد بنغيّر المساعد عشان يناسبه في الجملة. ولو الجملة سؤال بنقدّم المساعد على الفاعل ونسيب الباقي مكانه زي ما هو من غير تغيير.";
 t = await tool("upsert_grammar_unit", { unit: { ...gu, id: "g-p-wall", rule: wall } });

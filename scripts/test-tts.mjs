@@ -144,7 +144,7 @@ await test("every lesson/drill sentence splits into chunks the server accepts", 
     if (L.story) texts.push(L.story.title, L.story.text);
     if (L.note) texts.push(...(L.note.ex || []));
     for (const w of L.words || []) texts.push(w[0], w[2]);
-    texts.push(...(L.shadow || []), ...(L.order || []), ...(L.gaps || []).map(g => g[0].replace("___", g[1])));
+    texts.push(...(L.shadow || []).map(s => s.en ?? s), ...(L.order || []).map(o => o.en ?? o), ...(L.gaps || []).map(g => g[0].replace("___", g[1])));
   }
   for (const U of GRAMMAR) for (const it of U.items || []) { const m = it[0].match(/^(.*?)\{([^}]+)\}(.*)$/); if (m) texts.push(m[1] + m[2] + m[3]); }
   const chunks = new Set(texts.filter(Boolean).flatMap(t => [...ttsSplit(t)]));

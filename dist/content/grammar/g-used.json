@@ -20,7 +20,7 @@
     "got used to"
    ],
    "ar": "كنت خجول جدًا زمان، ودلوقتي بحب الكلام.",
-   "why": "كان خجول زمان ودلوقتي لأ، فبنستخدم used to + be. was used to معناها كان متعوّد."
+   "why": "<p>زمان خجول، ودلوقتي مابيسكتش. حاجة كانت وانتهت: used to be.</p><p>was used to معناها كان <b>متعوّد</b>، وده معنى تاني.</p>"
   },
   {
    "sentence": "I'm used to {working} at night.",
@@ -30,7 +30,7 @@
     "to work"
    ],
    "ar": "أنا متعوّد أشتغل بالليل.",
-   "why": "قبلها I'm، يبقى المعنى «متعوّد»، وبعدها ing: used to working."
+   "why": "<p>I'm قبلها، يبقى «متعوّد»، وبعدها ing: working.</p><p>to هنا حرف جر، زي at و in، مش to بتاعة الفعل. وده سر الـ ing.</p>"
   },
   {
    "sentence": "You'll get used to {speaking} English every day.",
@@ -40,7 +40,7 @@
     "to speak"
    ],
    "ar": "هتتعوّد تتكلم إنجليزي كل يوم.",
-   "why": "تعبير get used to معناه «تتعوّد»، وبعده ing دايمًا: speaking."
+   "why": "<p>get used to = تتعوّد واحدة واحدة، وبعدها ing: speaking.</p><p>وإنت دلوقتي في نص العملية دي بالظبط.</p>"
   },
   {
    "sentence": "He {didn't use to} like coffee.",
@@ -50,7 +50,7 @@
     "not used to"
    ],
    "ar": "ماكانش بيحب القهوة زمان.",
-   "why": "النفي بـ didn't، و did شالت الماضي، فبنكتب use to من غير d."
+   "why": "<p>didn't سحبت الماضي، فالـ d طارت: didn't use to.</p><p>النطق واحد تقريبًا، بس الكتابة بتفضحك.</p>"
   },
   {
    "sentence": "{Did you use to} play football as a kid?",
@@ -60,7 +60,7 @@
     "Used you to"
    ],
    "ar": "كنت بتلعب كورة وإنت صغير؟",
-   "why": "السؤال بـ Did، فبنكتب use to من غير d. Were you used to معناها كنت متعوّد."
+   "why": "<p>Did كمان بتاخد الماضي: Did you use to.</p><p>Were you used to سؤال تاني: كنت متعوّد؟</p>"
   },
   {
    "sentence": "It's hard to {get used to} the new office.",
@@ -70,7 +70,7 @@
     "getting use"
    ],
    "ar": "صعب تتعوّد على المكتب الجديد.",
-   "why": "المعنى «تتعوّد» كعملية جديدة، فبنقول get used to. used to لوحدها معناها «كان زمان»."
+   "why": "<p>«تتعوّد»، لسه بيحصل: get used to.</p><p>حتى الكرسي الجديد محتاج أسبوع.</p>"
   },
   {
    "sentence": "She {is used to} criticism — she's a YouTuber.",
@@ -80,7 +80,7 @@
     "is use to"
    ],
    "ar": "هي متعوّدة على الانتقاد، دي يوتيوبر.",
-   "why": "بعدها اسم criticism، والمعنى «متعوّدة عليه»، فلازم is used to."
+   "why": "<p>criticism اسم، والمعنى متعوّدة عليه: is used to.</p><p>من غير is، الجملة هتتفهم زمان، وهتحتاج فعل بعدها.</p>"
   },
   {
    "sentence": "We {used to} live in Giza.",
@@ -90,7 +90,7 @@
     "were used"
    ],
    "ar": "كنا ساكنين في الجيزة زمان.",
-   "why": "كنا ساكنين زمان ودلوقتي لأ، فبنستخدم used to + فعل live."
+   "why": "<p>كنا ساكنين ومشينا: used to live.</p><p>مفيش are ولا were قبلها، فبعدها فعل عادي.</p>"
   },
   {
    "sentence": "I'm not used to {waking} up early.",
@@ -100,7 +100,7 @@
     "to wake"
    ],
    "ar": "مش متعوّد أصحى بدري.",
-   "why": "قبلها I'm not، يبقى المعنى «مش متعوّد»، وبعدها ing: waking."
+   "why": "<p>I'm not، يبقى مش <b>متعوّد</b>: waking.</p><p>النص التاني من الجملة دايمًا «ومش ناوي أتعوّد».</p>"
   },
   {
    "sentence": "He {used to} be my best friend.",
@@ -110,7 +110,7 @@
     "use"
    ],
    "ar": "كان أعز صاحب ليا زمان.",
-   "why": "كان صاحبي زمان ودلوقتي لأ، فبنقول used to be."
+   "why": "<p>كان صاحبي… زمان: used to be. الجملة دي وراها حكاية.</p><p>is used to be مش موجودة.</p>"
   },
   {
    "sentence": "After a month, I {got used to} the cold.",
@@ -120,7 +120,7 @@
     "get used"
    ],
    "ar": "بعد شهر اتعودت على البرد.",
-   "why": "بعد شهر حصل التعوّد، فبنستخدم الماضي من get: got used to."
+   "why": "<p>بعد شهر حصل التعوّد: got used to، ماضي get.</p><p>used to لوحدها عن عادة قديمة، مش عن تعوّد.</p>"
   },
   {
    "sentence": "People {used to} write letters.",
@@ -130,7 +130,7 @@
     "use to"
    ],
    "ar": "الناس زمان كانت بتكتب جوابات.",
-   "why": "عادة كانت زمان وانتهت، فبنقول used to + write."
+   "why": "<p>عادة انقرضت: used to write.</p><p>النهارده بنكتب «تم» وخلاص.</p>"
   }
  ]
 }

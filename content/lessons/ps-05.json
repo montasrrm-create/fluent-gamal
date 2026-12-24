@@ -10,42 +10,50 @@
   [
    "gaslighting",
    "إنه يخليك تشك في عقلك وذاكرتك",
-   "Saying 'that never happened' again and again is gaslighting."
+   "Saying 'that never happened' again and again is gaslighting.",
+   "<p>حد بيخليك تشك في ذاكرتك وعقلك عشان يهرب من غلطته: «أنا ماقلتش كده، إنتي بتتخيلي».</p><p>الاسم جاي من فيلم قديم اسمه Gaslight، الزوج فيه كان بيوطّي نور الغاز ويقول لمراته إنها بتتخيل.</p><p>مش كل خلاف gaslighting. لازم يبقى متكرر ومقصود.</p>"
   ],
   [
    "boundaries",
    "حدود شخصية",
-   "Healthy people respect your boundaries."
+   "Healthy people respect your boundaries.",
+   "<p>خطوط بترسمها: لحد هنا آه، وبعد كده لأ. زي «ماتفتحش موبايلي».</p><p>دايمًا جمع في المعنى ده، ومعاها set أو respect.</p>"
   ],
   [
    "manipulative",
    "بيتلاعب بيك",
-   "He's charming but manipulative."
+   "He's charming but manipulative.",
+   "<p>بيحرّك الناس زي العرايس عشان ياخد اللي عايزه، وغالبًا بابتسامة.</p><p>من الفعل manipulate. وساعات بيحسّسك بالذنب عشان توافق.</p>"
   ],
   [
    "supportive",
    "بيدعمك",
-   "She's always supportive."
+   "She's always supportive.",
+   "<p>في ضهرك في الحلو والوحش. من support، يدعم.</p><p>مش معناه إنه بيوافقك على كل حاجة. الصاحب الـ supportive بيقولك الغلط بحنية.</p>"
   ],
   [
    "passive-aggressive",
    "بيضايقك بشكل غير مباشر",
-   "'Fine. Whatever.' is so passive-aggressive."
+   "'Fine. Whatever.' is so passive-aggressive.",
+   "<p>زعلان، بس مش هيقولك. هيقولك «لا أبدًا، مفيش حاجة» وهو بيرزع الباب.</p><p>passive يعني من تحت لتحت، و aggressive هجومي.</p>"
   ],
   [
    "take (someone) for granted",
    "يتعامل مع وجودك كأنه مضمون",
-   "Don't take your friends for granted."
+   "Don't take your friends for granted.",
+   "<p>granted يعني مضمون. متعوّد على وجودك لدرجة إنه بطّل يشكرك.</p><p>الشخص في النص: take <b>me</b> for granted.</p>"
   ],
   [
    "red flag / green flag",
    "علامة خطر / علامة حلوة",
-   "Listening carefully is a green flag."
+   "Listening carefully is a green flag.",
+   "<p>من الأعلام على البحر والسباقات: أحمر خطر، وأخضر أمان.</p><p>بيعامل الجرسون بأدب؟ Green flag كبيرة.</p>"
   ],
   [
    "walk on eggshells",
    "تمشي على قشر بيض (خايف تزعّله)",
-   "I feel like I'm walking on eggshells."
+   "I feel like I'm walking on eggshells.",
+   "<p>eggshells قشر بيض. تخيّل نفسك ماشي عليه حافي: كل خطوة بحساب عشان مايطقطقش.</p><p>كده بتحس مع حد ممكن ينفجر من أي كلمة.</p>"
   ]
  ],
  "gloss": [
@@ -98,27 +106,27 @@
   [
    "She always encourages me. She's very ___.",
    "supportive",
-   "كلمة supportive معناها بيدعمك، و encourages me بتشرحها."
+   "<p>always encourages me، دايمًا بتشجعني: supportive.</p><p>manipulative ممكن يشجعك برضه، بس على اللي في مصلحته هو.</p>"
   ],
   [
    "He says I imagine things that really happened. That's ___.",
    "gaslighting",
-   "كلمة gaslighting معناها يشككك في اللي حصل فعلًا، وده بالظبط اللي بيعمله."
+   "<p>الحاجة حصلت فعلًا (really happened)، وهو بيقولها إنها بتتخيل. ده gaslighting بالظبط.</p><p>لو كان بيزعّلها من تحت لتحت بس، كنا قلنا passive-aggressive.</p>"
   ],
   [
    "Healthy people respect your ___.",
    "boundaries",
-   "كلمة boundaries معناها حدودك، والفعل المعتاد معاها respect."
+   "<p>الناس السوية بتحترم <b>حدودك</b>: boundaries. وكلمة respect دليل، لأنها أشهر فعل بييجي معاها.</p>"
   ],
   [
    "'Fine. Whatever.' sounds so ___.",
    "passive-aggressive",
-   "كلمة passive-aggressive معناها بيبيّن زعله بشكل غير مباشر، زي Fine. Whatever."
+   "<p>'Fine. Whatever.' معناها الحقيقي «أنا متضايق جدًا»، بس متغلّف: passive-aggressive.</p><p>gaslighting بيغيّر الحقيقة، وده بيخبّي زعله بس.</p>"
   ],
   [
    "He's charming, but he uses people. He's ___.",
    "manipulative",
-   "كلمة manipulative معناها بيستغل الناس ويحرّكهم، و uses people بتشرحها."
+   "<p>لطيف (charming)، <b>بس</b> بيستغل الناس. اللطف هنا أداة: manipulative.</p><p>كلمة but هي اللي بتقولك إن الجاي وحش، فـ supportive مش ممكن.</p>"
   ]
  ],
  "quiz": [
@@ -131,7 +139,7 @@
     "a boundary"
    ],
    1,
-   "هو قال الكلام فعلًا، وبيخليها تشك في ذاكرتها، وده تعريف الـ gaslighting. أما boundary فمعناها حد بتحطه لنفسك."
+   "<p>المعلومة بين القوسين هي المفتاح: هو قالها فعلًا. يعني بينكر حاجة حصلت وبيرمي الغلط على خيالها.</p><p>لو كان ناسي بجد هيقول «مش فاكر»، مش «إنتي بتتخيلي».</p>"
   ],
   [
    "Which sentence is correct?",
@@ -142,7 +150,7 @@
     "Despite of sweet, …"
    ],
    1,
-   "بعدها جملة كاملة he is sweet، فبنستخدم Although. أما Despite فبعدها اسم أو ing، ومابتاخدش of."
+   "<p>بعد الفراغ عندنا he is sweet، جملة كاملة، فـ Although.</p><p>Despite بتاخد اسم أو ing: Despite being sweet.</p><p>و Despite of غلطة مشهورة، سببها إن in spite of فيها of فعلًا.</p>"
   ],
   [
    "\"Walking on eggshells\" means…",
@@ -153,7 +161,7 @@
     "you're angry"
    ],
    1,
-   "قشر البيض بيتكسر من أي خطوة، فالتعبير معناه إنك خايف أي كلمة تزعّل اللي قدامك."
+   "<p>قشر البيض بيتكسر من أقل لمسة. فإنت ماشي على أطراف صوابعك في الكلام، خايف تزعّله.</p><p>angry ده هو، مش إنت. إنت اللي خايف.</p>"
   ],
   [
    "If you were Nour's friend, what would you advise?",
@@ -164,50 +172,60 @@
     "Give him one more chance"
    ],
    -1,
-   "مافيش إجابة واحدة صح في العلاقات. قول نصيحتك: <span class='en'>If I were you, I'd…</span>"
+   "<p>في العلاقات مفيش إجابة نموذجية، فيه نصيحة وسببها.</p><p>ابدأ بالجملة اللي بتلطّف أي نصيحة: If I were you, I'd take some time apart, because…</p><p>لاحظ إن نور نفسها اختارت كده في آخر القصة.</p>"
   ]
  ],
  "order": [
   {
    "en": "Healthy people respect your boundaries",
    "ar": "الناس الأسوياء بيحترموا حدودك",
-   "why": "كلمة people جمع، فالفعل respect من غير s، وبعده your boundaries."
+   "why": "<p>Healthy people الفاعل، وبعده respect من غير s لأن people جمع، وبعدها your boundaries.</p>"
   },
   {
    "en": "Although he is sweet I don't feel safe",
    "ar": "رغم إنه لطيف، مش حاسة بالأمان",
-   "why": "كلمة Although + جملة، وبعدها الجملة الأساسية من غير but."
+   "why": "<p>Although he is sweet، وبعدها I don't feel safe.</p><p>ومن غير but في النص. والترتيب العكسي صح برضه: I don't feel safe although he is sweet.</p>"
   },
   {
    "en": "Don't take your friends for granted",
    "ar": "ماتعتبرش وجود صحابك حاجة مضمونة",
-   "why": "تعبير take for granted معناه تعتبره مضمون، والشخص بييجي في النص بعد take."
+   "why": "<p>نهي: Don't take. وبعدها الناس your friends، وبعدها for granted.</p><p>for granted ماتتفصلش عن بعضها، والأشخاص في النص.</p>"
   }
  ],
  "translate": [
   {
    "ar": "رغم إنه لطيف ساعات، دايمًا حاسة إني ماشية على قشر بيض.",
    "en": "Although he's sweet sometimes, I always feel like I'm walking on eggshells.",
-   "why": "كلمة Although كفاية من غير but. و walking on eggshells تعبير معناه خايف تغلط في أي كلمة."
+   "why": "<p>«رغم إنه لطيف» = Although he's sweet، من غير but بعدها.</p><p>«حاسة إني» = I feel like I'm. كلمة like هنا بتيجي بعدها جملة كاملة.</p>"
   },
   {
    "ar": "الصاحب الحقيقي بيدعمك وبيحترم حدودك.",
    "en": "A real friend is supportive and respects your boundaries.",
-   "why": "كلمة friend مفرد، فالفعل respects خد s، و is قبل الصفة supportive."
+   "why": "<p>فاعل واحد وعنده حاجتين: is supportive و respects.</p><p>A real friend مفرد، فالـ s في respects إجبارية.</p>"
   },
   {
    "ar": "مرة واحدة تبقى غلطة، بس لو اتكررت تبقى red flag.",
    "en": "Once is a mistake, but if it keeps happening, it's a red flag.",
-   "why": "كلمة keep بعدها ing: keeps happening، يعني بيتكرر. ونص الشرط مضارع."
+   "why": "<p>«مرة واحدة» = Once، مش one time في أول الجملة.</p><p>«لو اتكررت» = if it keeps happening. keep + ing معناها إن الحاجة بتحصل ورا بعض.</p>"
   }
  ],
  "shadow": [
-  "Healthy people respect your boundaries.",
-  "Although he's sweet sometimes, I feel like I'm walking on eggshells.",
-  "That's not love. That's control."
+  {
+   "en": "Healthy people respect your boundaries.",
+   "why": "<p>boundaries: «باوندريز»، تلات مقاطع والضغط على الأول.</p><p>و respect ضغطها على الآخر: «رِسپِكت».</p>"
+  },
+  {
+   "en": "Although he's sweet sometimes, I feel like I'm walking on eggshells.",
+   "why": "<p>جملة طويلة، فاقف عند الفاصلة.</p><p>feel like I'm بتتلزق: «فيل‌لايكَم». و eggshells «إجشِلز»، والضغط على egg.</p>"
+  },
+  {
+   "en": "That's not love. That's control.",
+   "why": "<p>جملتين قصيرين زي ضربتين. اضغط على love في الأولى، وعلى control في التانية.</p><p>الاختلاف في الضغط هو اللي بيوصّل المعنى.</p>"
+  }
  ],
  "mission": [
   "Write the boundary message you'd send in a situation that bothers you (a friend who's always late, someone at work who takes credit, a relative who compares you…). Explain the problem calmly and say what you need. Use although or however.",
-  "4–6 جمل. ابدأ بإحساسك: I feel… when… Although I…, I need… من غير اتهام ولا شتيمة."
+  "4–6 جمل. ابدأ بإحساسك: I feel… when… Although I…, I need… من غير اتهام ولا شتيمة.",
+  "<p>كل حد عنده الصاحب اللي بيقول «خمس دقايق وأكون عندك» وهو لسه في السرير. ابدأ من هناك.</p><p>الرسالة الهادية فيها تلات حاجات: موقف، وإحساس، وطلب واضح.</p><p>مثال: Hi Ali, I love going out with you. However, I feel frustrated when you arrive an hour late.</p><p>Although I know traffic is bad, it happens every week. I need you to tell me the real time.</p><p>If you're late again, I'll order without you, and I'll eat your fries too.</p><p>مفيش You always ولا شتيمة، وعشان كده غالبًا هيرد بأدب.</p>"
  ]
 }

@@ -18,32 +18,38 @@
   [
    "well…",
    "طيب… / بص…",
-   "Well, it depends."
+   "Well, it depends.",
+   "<p>مالهاش علاقة بـ«بخير» هنا. دي «طيب…» أو «بص…» اللي بنقولها قبل ما نبدأ الرد.</p><p>طوّلها شوية، Weeeell، وإنت كسبت ثانية كاملة تفكر.</p>"
   ],
   [
    "let me think",
    "خليني أفكر",
-   "Hmm, let me think."
+   "Hmm, let me think.",
+   "<p>قول اللي بتعمله بدل ما تسكت. السكوت بيحرج، والجملة دي بتطمّن إنك سامع وبتجهز رد.</p><p>بعد let me الفعل على أصله، من غير to.</p>"
   ],
   [
    "to be honest",
    "بصراحة",
-   "To be honest, I didn't like it."
+   "To be honest, I didn't like it.",
+   "<p>«بصراحة». بتمهّد لرأي ممكن يفاجئ أو يزعّل شوية.</p><p>ماتحطهاش قبل كل جملة، وإلا الناس هتسأل: طب والباقي كان إيه؟</p>"
   ],
   [
    "I mean",
    "أقصد",
-   "It's good. I mean, it's not perfect."
+   "It's good. I mean, it's not perfect.",
+   "<p>«أقصد». بتنقذك لما الجملة تطلع مش مظبوطة، فتعيدها بشكل أحسن.</p><p>يعني مسموح تغلط وتصلّح في نص الكلام، والإنجليز نفسهم بيعملوها طول الوقت.</p>"
   ],
   [
    "actually",
    "في الحقيقة",
-   "Actually, I've never been there."
+   "Actually, I've never been there.",
+   "<p><b>مش</b> «حاليًا»! شبهها بس كلمة تانية، حاليًا currently.</p><p>معناها «في الحقيقة»، وبتقول حاجة اللي قدامك مش متوقعها.</p>"
   ],
   [
    "kind of like",
    "حاجة زي",
-   "It's kind of like a game."
+   "It's kind of like a game.",
+   "<p>«حاجة زي». بتنقذك لما الكلمة الدقيقة تهرب منك.</p><p>في الكلام بتتنطق kinda like.</p>"
   ]
  ],
  "gloss": [
@@ -91,22 +97,22 @@
   [
    "___, I've never tried Japanese food. Is it good?",
    "Actually",
-   "كلمة Actually معناها «في الحقيقة»، وبتمهّد لمعلومة السامع مايعرفهاش."
+   "<p>بعد الفراغ معلومة ممكن تفاجئ اللي قدامك: عمري ما جربته. ده مكان Actually، «في الحقيقة».</p><p>وبعدها سؤال Is it good? وده شاطر جدًا، لأنه رمى الكورة لصاحبه.</p>"
   ],
   [
    "Hmm, ___. I'll tell you tomorrow.",
    "let me think",
-   "تعبير let me think بيكسبك وقت، وجملة I'll tell you tomorrow بتقول إنه لسه بيفكر."
+   "<p>Hmm، وهيردّ بكرة. يعني محتاج وقت: let me think.</p><p>وبيبان مهتم بدل ما يقول I don't know ويقفل الموضوع.</p>"
   ],
   [
    "___, I didn't like the movie. It was boring.",
    "To be honest",
-   "تعبير To be honest معناه بصراحة، وبييجي قبل رأي ممكن يضايق."
+   "<p>رأي سلبي: الفيلم ممل. قبل الكلام اللي ممكن يزعّل حد بنقول To be honest.</p><p>خصوصًا لو صاحبك هو اللي اختار الفيلم.</p>"
   ],
   [
    "It's a good job. ___, the salary isn't great, but I like it.",
    "I mean",
-   "تعبير I mean معناه «أقصد»، وبيوضح أو يعدّل اللي قلته قبله."
+   "<p>قال good job، وبعدين حس إنها محتاجة توضيح: المرتب مش أوي. الرجوع عشان توضّح هو I mean.</p>"
   ]
  ],
  "quiz": [
@@ -119,7 +125,7 @@
     "Change the topic"
    ],
    2,
-   "لو وصفت الحاجة، اللي قدامك هيفهمك وهيقولك الكلمة كمان. السكوت أو تغيير الموضوع بيوقف الكلام."
+   "<p>نسيت الكلمة؟ عادي. اوصف الحاجة: the thing you use to open a bottle.</p><p>اللي قدامك هيقولك Ah, a bottle opener! فكسبت كلمة جديدة ببلاش والكلام ماوقفش.</p><p>السكوت بيقتل المحادثة، وده المهارة رقم واحد عند أي حد بيتكلم لغة تانية.</p>"
   ],
   [
    "Someone asks a hard question. You say:",
@@ -130,7 +136,7 @@
     "I don't speak English."
    ],
    1,
-   "عبارة زي دي بتكسبك ثانيتين تفكر فيهم، وبتبيّن إنك مهتم بالسؤال. السكوت بيبان إنك مافهمتش."
+   "<p>That's a good question بتعمل تلات حاجات: بتمدح السؤال، وبتكسبك وقت، وبتبيّن إنك فاهم.</p><p>السياسيين بيستخدموها طول الوقت، ولنفس السبب!</p><p>I don't speak English بتقفل الباب، وإنت أصلًا بتتكلم.</p>"
   ],
   [
    "\"To be honest\" is used to…",
@@ -141,7 +147,7 @@
     "say hello"
    ],
    1,
-   "تعبير to be honest معناه بصراحة، وبعده بتقول رأيك الحقيقي، وغالبًا بيكون رأي مش متوقع."
+   "<p>honest يعني صريح. بعدها بتقول رأيك الحقيقي، حتى لو مش اللي مستنيينه.</p><p>lie هي عكسها حرفيًا.</p>"
   ],
   [
    "Mai asks: \"Do you enjoy your work?\" Which answer keeps the chat going?",
@@ -152,45 +158,55 @@
     "Maybe."
    ],
    2,
-   "الإجابة فيها 3 حاجات: رد، وتفصيلة، وسؤال راجع. كلمة واحدة زي Yes بتقفل الكلام."
+   "<p>كلمة Yes إجابة صح، بس بتموّت الكلام، والتاني لازم يدوّر على سؤال جديد.</p><p>الإجابة الحلوة تلات حتت: رد، وتفصيلة، وسؤال راجع: What about you?</p><p>عمر عمل كده طول القصة، وخرج منها بفرصة شغل.</p>"
   ]
  ],
  "order": [
   {
    "en": "To be honest I'm not sure",
    "ar": "بصراحة، أنا مش متأكد",
-   "why": "نبدأ بـ To be honest وبعدها جملة كاملة I'm not sure. و not بعد am."
+   "why": "<p>To be honest في الأول زي مقدمة، وبعدها الجملة العادية I'm not sure.</p><p>في الكتابة فاصلة بينهم.</p>"
   },
   {
    "en": "Hmm let me think",
    "ar": "امم، خليني أفكر",
-   "why": "بعد let me الفعل على أصله think من غير to."
+   "why": "<p>Hmm، وبعدها let me، وبعدها think.</p><p>الترتيب ده ثابت زي ما بنقول «خليني أفكر» بالظبط.</p>"
   }
  ],
  "translate": [
   {
    "ar": "بصراحة، شغلي حلو، بس ساعات بيبقى صعب. وإنت بتشتغل إيه؟",
    "en": "To be honest, my job is nice, but sometimes it's hard. What do you do?",
-   "why": "عادة وحقيقة، فالزمن مضارع بسيط. وفي السؤال عن الشغل بنقول What do you do."
+   "why": "<p>«بصراحة» في الأول: To be honest.</p><p>وسؤال «بتشتغل إيه» = What do you do? من غير كلمة job ولا work. حرفيًا «بتعمل إيه؟»، والكل بيفهم إنها عن الشغل.</p>"
   },
   {
    "ar": "أقصد إن أصعب حاجة مش الكود، إنما فهم العميل.",
    "en": "I mean, the hardest part isn't the code, it's understanding the client.",
-   "why": "كلمة the hardest معناها الأصعب على الكل. و understanding بـ ing لأنها جاية كاسم: «فهم العميل»."
+   "why": "<p>«أقصد» = I mean. وأصعب حاجة = the hardest part.</p><p>«فهم العميل» اسم، فالفعل اتحول بـ ing: understanding the client.</p><p>وأي مبرمج هيهز راسه وهو بيقرا الجملة دي.</p>"
   },
   {
    "ar": "خليني أفكر… هو حاجة زي لعبة بس للمذاكرة.",
    "en": "Let me think… it's kind of like a game, but for studying.",
-   "why": "كلمة kind of معناها نوعًا ما، و like معناها زي. وبعد for استخدمنا studying بـ ing."
+   "why": "<p>«حاجة زي لعبة» = kind of like a game.</p><p>بعد for الفعل بـ ing: for studying، لأنها غرض الحاجة.</p>"
   }
  ],
  "shadow": [
-  "Well, let me think.",
-  "To be honest, I'm not really sure.",
-  "How can I say this… it's kind of like a game."
+  {
+   "en": "Well, let me think.",
+   "why": "<p>Well طوّلها، وبعدها let me بتتلزق: «لِمي».</p><p>وكلمة think أولها لسانك بين سنانك، مش «سينك» ولا «تينك».</p>"
+  },
+  {
+   "en": "To be honest, I'm not really sure.",
+   "why": "<p>To be honest: حرف الـ h مابيتنطقش، «أونِست».</p><p>و really sure خليها أهدى، زي حد بيهز كتفه.</p>"
+  },
+  {
+   "en": "How can I say this… it's kind of like a game.",
+   "why": "<p>How can I say this بتتقال ببطء، لأنك فعلًا بتدوّر على الكلمة.</p><p>kind of like: «كايندا لايك»، بسرعة وخفّة.</p>"
+  }
  ],
  "mission": [
   "You meet someone new at an event. They ask: \"So, what do you do?\" Write your side of the chat in 4–6 sentences: answer, add a detail, ask a question back, and use at least 3 of these: well, I mean, to be honest…",
-  "طبّق المعادلة: جاوب، زوّد تفصيلة، رجّع سؤال مفتوح (What أو How). واستخدم 3 fillers على الأقل عشان ماتسكتش."
+  "طبّق المعادلة: جاوب، زوّد تفصيلة، رجّع سؤال مفتوح (What أو How). واستخدم 3 fillers على الأقل عشان ماتسكتش.",
+  "<p>مش مطلوب إنجليزي كامل، مطلوب إنك ماتقفش. عمر كسب كارت شغل وهو بيقول how can I say this.</p><p>مثال: Well, I'm an accountant. I mean, I play with numbers all day.</p><p>To be honest, it's not as boring as people think. It's kind of like solving puzzles.</p><p>How about you? What do you do when you're not at events like this?</p><p>لو شغلك طالب، قول بتدرس إيه وإيه أغرب حاجة فيه. وآخر جملة لازم سؤال راجع.</p>"
  ]
 }

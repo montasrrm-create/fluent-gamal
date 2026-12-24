@@ -137,42 +137,50 @@
      {
       "en": "pitch",
       "ar": "عرض الفكرة (للمستثمرين)",
-      "ex": "She gave an amazing pitch."
+      "ex": "She gave an amazing pitch.",
+      "why": "<p>عرض سريع هدفه تقنع حد بفكرتك، زي ما بيحصل في Shark Tank.</p><p>بتتقال اسم وفعل: give a pitch، أو pitch an idea.</p><p>ولو قدام مستثمر في أسانسير ومعاك 30 ثانية، ده اسمه elevator pitch.</p>"
      },
      {
       "en": "investor",
       "ar": "مستثمر",
-      "ex": "We need an investor."
+      "ex": "We need an investor.",
+      "why": "<p>حد بيحط فلوسه في مشروعك وبيستنى يكسب منه.</p><p>من الفعل invest، وبعده in: invest in a company. مش invest at ولا invest on.</p>"
      },
      {
       "en": "stake / equity",
       "ar": "حصة / نسبة في الشركة",
-      "ex": "I'm offering a 10% stake."
+      "ex": "I'm offering a 10% stake.",
+      "why": "<p>الحتة بتاعتك من التورتة. لو معاك 10% stake، يبقى معاك عُشر الشركة.</p><p>كلمة equity نفس المعنى تقريبًا بس بتتقال كلام مال أكتر. وخد بالك: steak اللي بتتاكل بتتنطق زي stake بالظبط!</p>"
      },
      {
       "en": "valuation",
       "ar": "تقييم الشركة (بكام)",
-      "ex": "That's a crazy valuation!"
+      "ex": "That's a crazy valuation!",
+      "why": "<p>رقم بيقول الشركة كلها تسوى كام.</p><p>بتتحسب من العرض نفسه: لو 10% بـ 100 ألف، يبقى الـ 100% بمليون.</p><p>دي أكتر نقطة الـ Sharks بيتخانقوا عليها.</p>"
      },
      {
       "en": "revenue",
       "ar": "الإيرادات (كل الفلوس اللي دخلت)",
-      "ex": "Our revenue last year was $500,000."
+      "ex": "Our revenue last year was $500,000.",
+      "why": "<p>كل الفلوس اللي دخلت الدرج، قبل ما تدفع إيجار ولا مرتبات.</p><p>رقمها كبير وبيبهر، بس مش بيقول إنت كسبت ولا لأ.</p><p>الضغط على الأول: «رِڤِنيو».</p>"
      },
      {
       "en": "profit",
       "ar": "الربح (بعد المصاريف)",
-      "ex": "We made a profit of $80,000."
+      "ex": "We made a profit of $80,000.",
+      "why": "<p>اللي بيفضل في جيبك بعد ما تدفع كل حاجة.</p><p>محل بيع بـ 100 ألف وصرف 95، الـ revenue بتاعه 100 والـ profit بتاعه 5 بس.</p><p>بنقول make a profit، مش do a profit.</p>"
      },
      {
       "en": "sales",
       "ar": "المبيعات",
-      "ex": "Our sales doubled this year."
+      "ex": "Our sales doubled this year.",
+      "why": "<p>عدد أو قيمة اللي اتباع. دايمًا بالـ s في المعنى ده: Our sales doubled.</p><p>أما on sale فمعناها عليه خصم، ودي حاجة تانية خالص.</p>"
      },
      {
       "en": "deal",
       "ar": "اتفاق / صفقة",
-      "ex": "Do we have a deal?"
+      "ex": "Do we have a deal?",
+      "why": "<p>الاتفاق اللي بيخلص بسلام باليد.</p><p>في البرنامج أول ما يقولوا Deal! يبقى الموضوع خلص.</p><p>وتسمعها كتير: It's a deal، يعني «اتفقنا»، و make a deal، يعني «نعمل صفقة».</p>"
      }
     ]
    }
@@ -183,27 +191,33 @@
     "pairs": [
      [
       "pitch",
-      "عرض الفكرة (للمستثمرين)"
+      "عرض الفكرة (للمستثمرين)",
+      "<p>عرض سريع هدفه تقنع حد بفكرتك، زي ما بيحصل في Shark Tank.</p><p>بتتقال اسم وفعل: give a pitch، أو pitch an idea.</p><p>ولو قدام مستثمر في أسانسير ومعاك 30 ثانية، ده اسمه elevator pitch.</p>"
      ],
      [
       "investor",
-      "مستثمر"
+      "مستثمر",
+      "<p>حد بيحط فلوسه في مشروعك وبيستنى يكسب منه.</p><p>من الفعل invest، وبعده in: invest in a company. مش invest at ولا invest on.</p>"
      ],
      [
       "stake / equity",
-      "حصة / نسبة في الشركة"
+      "حصة / نسبة في الشركة",
+      "<p>الحتة بتاعتك من التورتة. لو معاك 10% stake، يبقى معاك عُشر الشركة.</p><p>كلمة equity نفس المعنى تقريبًا بس بتتقال كلام مال أكتر. وخد بالك: steak اللي بتتاكل بتتنطق زي stake بالظبط!</p>"
      ],
      [
       "valuation",
-      "تقييم الشركة (بكام)"
+      "تقييم الشركة (بكام)",
+      "<p>رقم بيقول الشركة كلها تسوى كام.</p><p>بتتحسب من العرض نفسه: لو 10% بـ 100 ألف، يبقى الـ 100% بمليون.</p><p>دي أكتر نقطة الـ Sharks بيتخانقوا عليها.</p>"
      ],
      [
       "revenue",
-      "الإيرادات (كل الفلوس اللي دخلت)"
+      "الإيرادات (كل الفلوس اللي دخلت)",
+      "<p>كل الفلوس اللي دخلت الدرج، قبل ما تدفع إيجار ولا مرتبات.</p><p>رقمها كبير وبيبهر، بس مش بيقول إنت كسبت ولا لأ.</p><p>الضغط على الأول: «رِڤِنيو».</p>"
      ],
      [
       "profit",
-      "الربح (بعد المصاريف)"
+      "الربح (بعد المصاريف)",
+      "<p>اللي بيفضل في جيبك بعد ما تدفع كل حاجة.</p><p>محل بيع بـ 100 ألف وصرف 95، الـ revenue بتاعه 100 والـ profit بتاعه 5 بس.</p><p>بنقول make a profit، مش do a profit.</p>"
      ]
     ]
    }
@@ -215,27 +229,27 @@
      {
       "text": "I'm ___ $200,000 for 15% of my company.",
       "answer": "asking for",
-      "why": "كلمة ask for معناها يطلب، وبعدها المبلغ. for التانية معناها مقابل."
+      "why": "<p>المؤسس واقف قدام الـ Sharks وبيطلب فلوس: ask for. كلمة ask لوحدها معناها يسأل، و for هي اللي بتخليها «يطلب».</p><p>قبل الفراغ فيه I'm، فالفعل بـ ing: asking for.</p><p>وبعدها فيه for تانية قبل 15%، ومعناها «مقابل». دي جملة الافتتاح في كل حلقة.</p>"
      },
      {
       "text": "Our ___ was $1 million, but after costs our profit was only $50,000.",
       "answer": "revenue",
-      "why": "كلمة revenue معناها الإيراد كله قبل المصاريف، والربح profit بييجي بعدها."
+      "why": "<p>الجملة بتقارن رقمين: مليون كبير، وبعد المصاريف (after costs) بقى 50 ألف بس. الرقم الأول قبل ما يتخصم منه حاجة: revenue.</p><p>كلمة profit مكتوبة بعدها فعلًا، فماينفعش تبقى هي الإجابة.</p>"
      },
      {
       "text": "The Shark offered money, and the founder said: \"You have a ___!\"",
       "answer": "deal",
-      "why": "كلمة deal معناها صفقة، و You have a deal معناها أنا موافق."
+      "why": "<p>الـ Shark عرض فلوس والمؤسس وافق. ساعتها بيقول You have a deal، يعني «اتفقنا، عرضك مقبول».</p><p>كلمة offer كانت هتبقى غريبة، لأن الـ Shark هو اللي قدم العرض أصلًا.</p>"
      },
      {
       "text": "She's an ___. She puts money into small companies.",
       "answer": "investor",
-      "why": "كلمة investor معناها مستثمر، و puts money into بتشرحها. و an لأن أولها صوت متحرك."
+      "why": "<p>بتحط فلوسها في شركات صغيرة، ده شغل المستثمر: investor.</p><p>كلمة an قبل الفراغ دليل زيادة، لأنها بتيجي قبل صوت متحرك زي i. لو كانت founder كنا هنقول a.</p>"
      },
      {
       "text": "After paying everything, we made a ___ of $20,000.",
       "answer": "profit",
-      "why": "كلمة profit معناها اللي بيفضل بعد المصاريف، و After paying everything بتشرحها."
+      "why": "<p>After paying everything، يعني بعد ما دفعنا كل حاجة، واللي فضل 20 ألف. الفلوس اللي بتفضل اسمها profit.</p><p>وكمان made a … دايمًا بتيجي مع profit. محدش بيقول made a revenue.</p>"
      }
     ]
    }
@@ -253,7 +267,7 @@
        "Revenue is only online sales"
       ],
       "answer": 1,
-      "why": "<b>revenue</b> = كل الفلوس اللي دخلت. <b>profit</b> = اللي فضل بعد ما دفعت كل المصاريف."
+      "why": "<p>تخيّل عربية فول: باعت بـ 1000 جنيه في اليوم، ده revenue. دفعت 700 في الفول والعيش والغاز، فضل 300، ده profit.</p><p>عشان كده التالت مستحيل: اللي بيفضل عمره ما هيكون أكتر من اللي دخل.</p><p>والـ Sharks دايمًا بيسألوا عن الاتنين، لأن الأول بيبهر والتاني بيقول الحقيقة.</p>"
      },
      {
       "q": "How do you say $220,000?",
@@ -264,7 +278,7 @@
        "twenty-two thousand dollars"
       ],
       "answer": 1,
-      "why": "hundred و thousand و million مابياخدوش s لما يكون قبلهم رقم."
+      "why": "<p>لما يبقى قبل hundred و thousand و million رقم، بيفضلوا من غير s: two hundred, twenty thousand.</p><p>الـ s بتروح على العملة: dollars.</p><p>بتزيد s بس لما تقول «آلاف» من غير رقم: thousands of people.</p><p>وآخر اختيار ده 22 ألف، يعني ضاع منك 198 ألف دولار في الترجمة!</p>"
      },
      {
       "q": "\"I'm asking for $50,000 for 10%\". What's the valuation?",
@@ -275,7 +289,7 @@
        "$5,000"
       ],
       "answer": 1,
-      "why": "لو 10% بـ 50 ألف، يبقى الـ 100% بـ <b>$500,000</b>. ده الـ valuation."
+      "why": "<p>لو 10% من التورتة بـ 50 ألف، والتورتة فيها عشر حتت زي دي، يبقى كلها بـ 500 ألف. ده الـ valuation.</p><p>طريقة سريعة: اقسم المبلغ على النسبة. الـ Sharks بيعملوها في ثانية ويرجعوا يبصوا لك.</p>"
      },
      {
       "q": "Our sales ___ every month since 2022.",
@@ -286,7 +300,7 @@
        "are growing"
       ],
       "answer": 2,
-      "why": "<b>since</b> + فعل بدأ في الماضي ولسه مستمر ← <b>have grown</b> (present perfect)."
+      "why": "<p>كلمة since 2022 معناها «من 2022 لحد دلوقتي»، والمبيعات لسه بتزيد. الماضي الواصل لدلوقتي بناخد له have + تصريف تالت: have grown.</p><p>grew بتقفل الحكاية في الماضي، وماتركبش مع since.</p>"
      }
     ]
    }
@@ -298,17 +312,17 @@
      {
       "en": "I'm asking for twenty thousand dollars",
       "ar": "أنا بطلب عشرين ألف دولار",
-      "why": "كلمة asking for وبعدها المبلغ. و thousand بعد رقم من غير s."
+      "why": "<p>بتبدأ بـ I'm asking for، وبعدها المبلغ على طول.</p><p>كلمة thousand من غير s لأن قبلها twenty، والـ s راحت على dollars.</p><p>قولها بثقة. اللي بيقول الرقم وهو مكسوف بيتفاصل معاه!</p>"
      },
      {
       "en": "Our sales have grown every month",
       "ar": "مبيعاتنا زادت كل شهر",
-      "why": "نتيجة لحد دلوقتي، فقلنا have grown. و every month في الآخر."
+      "why": "<p>Our sales الأول، وبعدها have grown، لأن الزيادة بدأت من زمان ولسه.</p><p>وكلمة every month مكانها آخر الجملة. وماتقولش every months، لأن بعد every دايمًا مفرد.</p>"
      },
      {
       "en": "Do we have a deal",
       "ar": "اتفقنا؟",
-      "why": "سؤال، فالمساعد Do قبل we، وبعدها الفعل have."
+      "why": "<p>بالعربي بنقول «اتفقنا؟» كلمة واحدة. بالإنجليزي سؤال كامل: Do we have a deal?</p><p>كلمة Do بتبدأ السؤال، و have هنا فعل عادي معناه «عندنا».</p>"
      }
     ]
    }
@@ -320,17 +334,17 @@
      {
       "ar": "أنا بطلب مية ألف دولار مقابل عشرة في المية من شركتي.",
       "en": "I'm asking for one hundred thousand dollars for ten percent of my company.",
-      "why": "كلمة for الأولى جزء من ask for، والتانية معناها مقابل. و hundred thousand من غير s."
+      "why": "<p>دي الجملة اللي بتفتح كل حلقة، فاستاهل تتحفظ.</p><p>فيها for مرتين: الأولى جزء من ask for، والتانية معناها «مقابل».</p><p>كلمة percent مابتاخدش s أبدًا، وبعدها of: ten percent of my company.</p>"
      },
      {
       "ar": "إيراداتنا كانت أربعمية ألف، لكن ربحنا كان ستين ألف بس.",
       "en": "Our revenue was $400,000, but our profit was only $60,000.",
-      "why": "كلمة revenue كل الفلوس اللي دخلت، و profit اللي فضل. و only قبل الرقم."
+      "why": "<p>«إيراداتنا» = revenue، و«ربحنا» = profit. لو بدلتهم هتبان إنك كسبان 400 ألف، والـ Shark هيكتشفها في دقيقة.</p><p>«ستين ألف بس»: كلمة only بتيجي <b>قبل</b> الرقم، مش بعده زي العربي.</p>"
      },
      {
       "ar": "لو عشرة في المية بمية ألف، يبقى الشركة تسوى مليون.",
       "en": "If ten percent costs a hundred thousand, the company is worth a million.",
-      "why": "كلمة costs خدت s لأن ten percent بتتعامل كمبلغ واحد. و is worth معناها تسوى."
+      "why": "<p>أرقام وحساب، فالجملة كلها مضارع: costs و is worth.</p><p>كلمة ten percent بتتعامل كمبلغ واحد، فالفعل costs بالـ s.</p><p>«تسوى» = is worth. كلمة worth محتاجة is قبلها، لأنها مش فعل.</p>"
      }
     ]
    }
@@ -340,13 +354,16 @@
    "data": {
     "items": [
      {
-      "en": "I'm asking for one hundred thousand dollars for ten percent of my company."
+      "en": "I'm asking for one hundred thousand dollars for ten percent of my company.",
+      "why": "<p>جملة طويلة، فقسّمها تلات حتت: I'm asking for، وبعدها one hundred thousand dollars، وبعدها for ten percent of my company.</p><p>خد نفس صغير بين كل حتة، واضغط على الأرقام.</p><p>كلمة thousand فيها th، ولسانك بين سنانك: «ثاوزِند».</p>"
      },
      {
-      "en": "Our revenue last year was half a million dollars."
+      "en": "Our revenue last year was half a million dollars.",
+      "why": "<p>half a بتتلزق: «هافا ميليِن». والـ l في half مابتتنطقش.</p><p>كلمة revenue ضغطها على أولها: «رِڤِنيو».</p>"
      },
      {
-      "en": "Do we have a deal?"
+      "en": "Do we have a deal?",
+      "why": "<p>Do we have بتتقال بسرعة، والضغط كله على deal.</p><p>صوتك يطلع لفوق في الآخر لأنه سؤال. ومد إيدك وإنت بتقولها، عشان تعيش الدور!</p>"
      }
     ]
    }
@@ -365,7 +382,8 @@
      "profit",
      "sales",
      "deal"
-    ]
+    ],
+    "why": "<p>بيعلك حاجة إنت فعلًا نفسك فيها، حتى لو مجنونة: كشري دليفري بالدرون مثلًا.</p><p>مثال: Hi Sharks! I'm Mona, and this is KoshariFly. We deliver koshari by drone in ten minutes. Last year, our revenue was $200,000, and our profit was $30,000.</p><p>I'm asking for $50,000 for 10%. That means the company is worth half a million dollars. Do we have a deal?</p><p>احسب الـ valuation قبل ما تكتب: المبلغ ÷ النسبة. لو الرقم مش مظبوط، الـ Sharks هيمسكوك منها.</p>"
    }
   }
  ],

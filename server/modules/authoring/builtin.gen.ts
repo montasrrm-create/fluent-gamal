@@ -17,42 +17,50 @@ export const EXAMPLE_LESSON: Record<string, unknown> = {
   [
    "give up",
    "يستسلم / يبطّل",
-   "Don't give up on your dreams."
+   "Don't give up on your dreams.",
+   "<p>كلمة give لوحدها معناها «يدّي»، بس لما ييجي بعدها up المعنى بيتغيّر خالص ويبقى «يستسلم» أو «يبطّل».</p><p>تخيّل واحد في نص خناقة رفع إيديه لفوق وقال «خلاص، كسبتوا»: ده give up بالظبط.</p><p>لو عايز تقول بطّل عادة معينة، حط الفعل بعدها بـ ing. مثال: He gave up smoking يعني بطّل تدخين.</p>"
   ],
   [
    "stand up for",
    "يدافع عن (حد أو حاجة)",
-   "Always stand up for your friends."
+   "Always stand up for your friends.",
+   "<p>ركّز على آخر كلمة: for معناها «عشان» أو «لصالح». يعني إنت قمت وقفت عشان حد.</p><p>الصورة في دماغك: الناس بتضحك على ولد، وإنت قمت من مكانك وقلت «سيبوه في حاله». إنت في صفه، فده stand up for.</p><p>وينفع مع فكرة كمان: stand up for your rights يعني دافع عن حقك.</p>"
   ],
   [
    "stand up to",
    "يقف قصاد حد ويواجهه",
-   "He stood up to the bigger boys."
+   "He stood up to the bigger boys.",
+   "<p>نفس الكلمة اللي فاتت، بس آخرها to بدل for، وده بيقلب الموقف.</p><p>كلمة to بتدل على اتجاه، يعني إنت واقف ووشّك في وش الشخص اللي بيضايقك. إنت ضده، مش في صفه.</p><p>بتتقال لما يكون اللي قدامك أقوى منك أو بيخوّف: مدير بيزعّق، أو ولد أكبر منك بيتنمّر عليك.</p>"
   ],
   [
    "find out",
    "يكتشف / يعرف معلومة جديدة",
-   "I found out the truth last night."
+   "I found out the truth last night.",
+   "<p>كلمة find معناها «يلاقي حاجة ضايعة»، زي المفاتيح. ولما تزوّد out بتبقى «يعرف معلومة ماكانش عارفها».</p><p>كأن المعلومة كانت مستخبية جوه وطلعت بره (out).</p><p>الفرق بسيط: I found my keys يعني لقيت المفاتيح، و I found out the truth يعني عرفت الحقيقة.</p>"
   ],
   [
    "look up to",
    "يعتبره قدوة",
-   "I look up to my father."
+   "I look up to my father.",
+   "<p>كلمة up معناها «لفوق». يعني حرفيًا إنت بتبص لفوق على حد، كأنه واقف على مكان عالي وإنت نفسك توصل له.</p><p>عشان كده بقى معناها «شايفه قدوة».</p><p>وعكسها look down on، يعني تبص لحد من فوق وتستقلّ بيه.</p>"
   ],
   [
    "turn out",
    "يطلع في الآخر / يتضح إن",
-   "The test turned out to be easy."
+   "The test turned out to be easy.",
+   "<p>كلمة turn معناها «يلف». تخيّل كارت مقلوب على الترابيزة، ولما لفّيته ظهر اللي عليه: ده turn out.</p><p>بتستخدمها لما الحقيقة تطلع غير اللي كنت متوقعه. مثال: كنت خايف من الامتحان وطلع سهل، فتقول It turned out to be easy.</p>"
   ],
   [
    "clumsy",
    "أخرق / إيده تقيلة",
-   "I'm so clumsy — I broke another glass."
+   "I'm so clumsy — I broke another glass.",
+   "<p>دي الكلمة اللي بتوصف واحد كل ما يمسك حاجة تقع منه، ويخبط في الكراسي وهو ماشي.</p><p>مش شتيمة جامدة، والناس بتقولها على نفسها وهي بتضحك: Sorry, I'm so clumsy.</p><p>بتتنطق «كلَمزي»: حرف الـ u زي الفتحة الخفيفة، والـ s بتتقلب z.</p>"
   ],
   [
    "brave",
    "شجاع",
-   "You were really brave today."
+   "You were really brave today.",
+   "<p>الكلمة دي مش معناها إن الواحد مابيخافش. معناها إنه خايف وبرضه عمل الحاجة، وده بالظبط اللي حصل مع Neville.</p><p>الاسم منها bravery، يعني «الشجاعة». فتقول He is brave، أو Everyone talked about his bravery.</p>"
   ]
  ],
  "gloss": [
@@ -96,32 +104,32 @@ export const EXAMPLE_LESSON: Record<string, unknown> = {
   [
    "Hermione never ___ when a spell was difficult. She tried again and again until she got it right.",
    "gave up",
-   "كلمة give up معناها يستسلم، و tried again and again عكسها، فمعنى never gave up إنها كمّلت."
+   "<p>الجملة التانية هي اللي بتحل السؤال: She tried again and again، يعني جرّبت مرة ورا مرة لحد ما ظبطت معاها.</p><p>واحدة بتعمل كده ماستسلمتش. وفي الجملة never يعني «عمرها ما»، فمحتاجين بعدها كلمة «استسلمت»، وهي gave up.</p><p>خد بالك: كلمة never لوحدها فيها النفي، فلو حطيت بعدها فعل معناه إيجابي زي found out المعنى هيبقى إنها عمرها ما عرفت، وده عكس الجملة.</p><p>وقلنا gave مش give عشان الحكاية كلها في الماضي: was difficult و tried.</p>"
   ],
   [
    "In the end, Harry ___ that Snape had been protecting him all along.",
    "found out",
-   "كلمة find out معناها يكتشف معلومة، وماضيها found out."
+   "<p>هاري طول القصة فاكر إن Snape بيكرهه، وفي الآخر عرف إنه كان بيحميه طول الوقت. دي معلومة كانت مستخبية وظهرت.</p><p>لما تعرف معلومة جديدة بتقول find out، والماضي منها found out.</p><p>ممكن turned out تلخبطك لأنها برضه فيها مفاجأة. الفرق إن found out فاعلها الشخص اللي عرف (Harry)، لكن turned out فاعلها الحاجة اللي طلعت غير المتوقع: Snape turned out to be good.</p>"
   ],
   [
    "Ron ___ his older brothers, especially Bill and Charlie.",
    "looked up to",
-   "كلمة look up to معناها يعتبره قدوة، وده بيبقى مع حد أكبر أو أنجح."
+   "<p>الكلام عن ولد صغير وإخواته الكبار، وكلمة especially بتقول إن فيه اتنين منهم معجب بيهم أكتر.</p><p>الإحساس ده اسمه look up to: شايفهم قدوة ونفسه يبقى زيهم. و up معناها «لفوق»، كأنك بتبص على حد أعلى منك.</p><p>لو قلت stood up to هيبقى المعنى إنه واجه إخواته واتخانق معاهم، ومفيش في الجملة أي خناقة.</p>"
   ],
   [
    "Harry ___ Draco when Draco was laughing at Neville.",
    "stood up to",
-   "كلمة stand up to معناها يقف قصاد حد، و Draco هو اللي كان بيضايق."
+   "<p>دراكو كان بيضحك على نيفيل، وهاري وقف في وش دراكو. الشخص اللي بعد الفراغ هو اللي بيضايق، يعني هاري ضده.</p><p>لما تكون ضد الشخص اللي بتواجهه بتقول stand up to.</p><p>لو كان الشخص اللي بعد الفراغ هو نيفيل، كنا هنقول stood up for Neville، لأن هاري في صف نيفيل وبيدافع عنه. يبقى اسأل نفسك دايمًا: اللي بعد الفراغ ده أنا معاه ولا ضده؟</p>"
   ],
   [
    "Hermione always ___ the younger students when people laughed at them.",
    "stood up for",
-   "كلمة stand up for معناها يدافع عن حد، والطلبة الصغيرين هم اللي محتاجين دفاع."
+   "<p>بص على اللي بعد الفراغ: الطلبة الصغيرين، ودول اللي الناس بتضحك عليهم. هيرميون أكيد في صفهم.</p><p>لما تقف في صف حد وتدافع عنه بتقول stand up for.</p><p>لو قلت stood up to، يبقى هيرميون بتواجه الطلبة الصغيرين نفسهم، والمعنى اتقلب.</p>"
   ],
   [
    "Their kind new teacher ___ to be a wolf at night!",
    "turned out",
-   "كلمة turn out معناها يطلع في الآخر عكس المتوقع: مدرس طيب طلع ديب."
+   "<p>المدرس الجديد طيب (kind)، وفجأة عرفنا إنه بيتحوّل ديب بالليل. الحقيقة طلعت عكس اللي كنا فاكرينه.</p><p>التعبير ده اسمه turn out to be، يعني «طلع في الآخر». وكلمة to be اللي بعد الفراغ دليل قوي، لأن باقي الاختيارات مابييجيش وراها to be.</p><p>وماينفعش found out هنا، لأن المدرس ماكتشفش حاجة. إحنا اللي اكتشفنا، وهو اللي «طلع» ديب.</p>"
   ]
  ],
  "quiz": [
@@ -134,7 +142,7 @@ export const EXAMPLE_LESSON: Record<string, unknown> = {
     "gave up"
    ],
    1,
-   "<b>stand up to</b> = تواجه حد أقوى منك. أما <b>stand up for</b> فمعناها تدافع عن حد تاني أو عن فكرة."
+   "<p>المدير هو اللي بيزعّق، وكلمة but بتقول إن سارة عملت عكس الباقيين. والجملة اللي بعدها بتوضّح: قالت له إنه غلطان.</p><p>يعني وقفت قصاده وواجهته، وده stood up to.</p><p>الاختيار اللي بيلخبط هو stood up for، والفرق كله في آخر كلمة:</p><ul><li>كلمة to بعدها الشخص اللي إنت <b>ضده</b>: She stood up to her boss.</li><li>كلمة for بعدها الشخص اللي إنت <b>معاه</b>: She stood up for her friend.</li></ul><p>لو سارة stood up for him، يبقى دافعت عن المدير اللي بيزعّق.</p>"
   ],
   [
    "\"I look up to my brother\" means…",
@@ -145,7 +153,7 @@ export const EXAMPLE_LESSON: Record<string, unknown> = {
     "I help my brother"
    ],
    1,
-   "<b>look up to</b> = تعتبره قدوة. عكسها <b>look down on</b> = تبص له من فوق وتحتقره."
+   "<p>لو ترجمت كلمة كلمة هتطلع «ببص لفوق على أخويا»، وعشان كده فيه اختيارين بيوقّعوك: إنه أطول، أو إنك بتبص عليه.</p><p>بس look up to تعبير كامل معناه إنك بتحترم حد ونفسك تبقى زيه. الـ up هنا مقام، مش طول.</p><p>العكس look down on: تبص لحد من فوق لتحت وتحس إنك أحسن منه.</p>"
   ],
   [
    "The party ___ to be really boring.",
@@ -156,7 +164,7 @@ export const EXAMPLE_LESSON: Record<string, unknown> = {
     "stood up"
    ],
    2,
-   "<b>turn out to be</b> = يطلع في الآخر. مثال: The new guy turned out to be funny."
+   "<p>بعد الفراغ فيه to be really boring، يعني الحفلة «طلعت» مملة، والواضح إنك كنت متوقع العكس.</p><p>التعبير اللي بيركب قبل to be هو turned out.</p><p>الاختيار found out بيلخبط، بس هو محتاج شخص يعرف حاجة. الحفلة مابتعرفش! تقول I found out the party was boring، أو The party turned out to be boring.</p>"
   ],
   [
    "How did you ___ about the surprise party?",
@@ -167,51 +175,61 @@ export const EXAMPLE_LESSON: Record<string, unknown> = {
     "look up"
    ],
    0,
-   "كلمة find out about معناها تعرف بخبر كان مستخبي. أما turn out فمعناها يطلع في الآخر، و look up يدوّر على معلومة."
+   "<p>السؤال معناه «عرفت إزاي بموضوع الحفلة المفاجأة؟». الحفلة كانت سر، والسر لما يتعرف اسمه find out، وبعدها about والموضوع.</p><p>كلمة look up شكلها قريب، بس معناها تدوّر على معلومة بنفسك في قاموس أو على Google. هنا الشخص ماكانش بيدوّر، هو عرف سر.</p><p>وليه find مش found؟ لأن did موجودة في السؤال وهي شايلة الماضي، فالفعل بعدها بيرجع لأصله.</p>"
   ]
  ],
  "order": [
   {
    "en": "I will never give up",
    "ar": "عمري ما هستسلم",
-   "why": "كلمة never بتيجي بين will والفعل: will never give up."
+   "why": "<p>بالعربي بنبدأ بـ «عمري ما»، لكن الإنجليزي لازم يبدأ بالشخص: I.</p><p>بعده will عشان المستقبل، وبعدها never، وبعدها give up. كلمة never بتقف دايمًا بين الفعل المساعد والفعل الأساسي، زي I have never seen it.</p><p>وماتزوّدش not معاها، لأن never فيها النفي جاهز:</p><p>❌ I will not never give up.</p><p>✅ I will never give up.</p>"
   },
   {
    "en": "She found out the truth",
    "ar": "هي عرفت الحقيقة",
-   "why": "الفعل found out ماييجيش بينه وبين الحرف حاجة هنا، وبعده the truth."
+   "why": "<p>الترتيب هو: مين (She)، عمل إيه (found out)، إيه الحاجة (the truth).</p><p>الكلمتين found out بيتعاملوا كأنهم فعل واحد، فخليهم جنب بعض وبعدين حط المعلومة.</p><p>وكلمة the قبل truth لأن الكلام عن حقيقة معينة، الحقيقة بتاعة الحكاية دي.</p>"
   },
   {
    "en": "He turned out to be a hero",
    "ar": "طلع في الآخر بطل",
-   "why": "كلمة turned out بعدها to be + الوصف: طلع بطل."
+   "why": "<p>كلمة turned out معناها «طلع»، والإنجليزي بيحتاج بعدها to be قبل ما تقول طلع إيه.</p><p>بالعربي بنقول «طلع بطل» على طول، فسهل تنسى to be، وتنسى كمان a قبل hero. أي وظيفة أو صفة لشخص واحد بتاخد a: a hero أو a doctor.</p>"
   }
  ],
  "translate": [
   {
    "ar": "نيفيل كان خايف، بس عمره ما استسلم.",
    "en": "Neville was scared, but he never gave up.",
-   "why": "كلمة never معاها الفعل مثبت gave up. مانقولش didn't never لأن النفي مرة واحدة."
+   "why": "<p>الجملة نصين متعاكسين: كان خايف، بس كمّل. عشان كده فيه but في النص.</p><p>الجزء المهم «عمره ما استسلم»: كلمة never بتعمل النفي كله لوحدها، فالفعل بعدها بيفضل مثبت وفي الماضي: he never gave up.</p><p>الغلطة المشهورة بتيجي من العربي، لأننا بنقول «عمره ما» فبنحس إننا محتاجين نفيين:</p><p>❌ He didn't never give up.</p>"
   },
   {
    "ar": "طلع في الآخر من أشجع الأبطال في القصة.",
    "en": "In the end, he turned out to be one of the bravest heroes.",
-   "why": "تعبير one of the بعده صفة عليا واسم جمع: one of the bravest heroes."
+   "why": "<p>بنبدأ بـ In the end يعني «في الآخر»، وبعدها he turned out to be يعني «طلع».</p><p>كلمة «من أشجع الأبطال» بتتقال one of the bravest heroes. فيها حاجتين بيتنسوا:</p><ul><li>كلمة brave لما تبقى «الأشجع» بتاخد est وقبلها the.</li><li>كلمة heroes لازم جمع، لأنك بتختار واحد من مجموعة.</li></ul>"
   },
   {
    "ar": "أنا معتبر أهلي قدوة عشان عمرهم ما استسلموا.",
    "en": "I look up to my parents because they never gave up.",
-   "why": "كلمة look up to مضارع لأنها حقيقة مستمرة. و never gave up ماضي، ومثبت بعد never."
+   "why": "<p>فيه زمنين في الجملة. إنت <b>لسه</b> معتبرهم قدوة، فقلنا I look up to بالمضارع. وهم <b>زمان</b> ماستسلموش، فقلنا gave up بالماضي.</p><p>«معتبرهم قدوة» مالهاش ترجمة كلمة بكلمة. الإنجليزي بيقول إنك «باصص لهم لفوق»: look up to.</p><p>وماتنساش to، لأن look up لوحدها معناها تدوّر على معلومة.</p>"
   }
  ],
  "shadow": [
-  "Don't give up.",
-  "I look up to my parents.",
-  "He turned out to be really brave."
+  {
+   "en": "Don't give up.",
+   "why": "<p>الجملة مكتوبة 3 كلمات، بس بتتقال كأنها كلمة واحدة.</p><p>حرف الـ t في Don't تقريبًا بيختفي، وآخر give بيلزق في up فبتسمعها «دون جي-ڤَب».</p><p>علّي صوتك على up، لأنها هي اللي شايلة المعنى.</p>"
+  },
+  {
+   "en": "I look up to my parents.",
+   "why": "<p>الكلمات التلاتة look up to بتتقال مرة واحدة، والصوت العالي على up: «لوكَب تو».</p><p>آخر حرف في look بيلزق في أول up، فماتقفش بينهم.</p><p>وكلمة my بتعدي بسرعة، والضغط التاني بيبقى على أول parents.</p>"
+  },
+  {
+   "en": "He turned out to be really brave.",
+   "why": "<p>الجزء turned out to be بيتقال ملزوق: «تِرند-آوت-تو-بي»، وحرف الـ d بيلزق في out.</p><p>كلمة really هي اللي فيها الإحساس، فطوّل فيها شوية: كأنك بتقول «شجاع بجد».</p><p>وماتقولش turned بمقطعين «تِرنِد». هي مقطع واحد، والـ e مابتتنطقش.</p>"
+  }
  ],
  "mission": [
   "Pick a character you love (book, film, series or game). Answer the 3 questions: What do they want? What are they afraid of? How did they change? Write 4–6 sentences with 2 of the new words from this lesson (stand up to, find out…).",
-  "اختار شخصية بتحبها وجاوب على الـ 3 أسئلة. مثلًا: At first, he was… but he turned out to be… He never gave up because…"
+  "اختار شخصية بتحبها وجاوب على الـ 3 أسئلة. مثلًا: At first, he was… but he turned out to be… He never gave up because…",
+  "<p>المهمة دي مفيهاش إجابة واحدة صح. المهم إن اللي يقراك يشوف الشخصية وهي بتتغيّر.</p><p>قسّمها زي الفيلم: كان عامل إزاي في الأول، وإيه اللي خوّفه، وإيه اللي قلب حاله، وطلع إيه في الآخر.</p><p>كلمات الدرس ليها أماكن طبيعية: stood up to للحظة المواجهة، و found out للحظة ما عرف حاجة غيّرته، و turned out to be للنهاية.</p><p>مثال: At first, Simba ran away from his problems. Then he found out the truth and stood up to Scar. In the end, he turned out to be a great king.</p>"
  ]
 };
 export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
@@ -237,7 +255,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "gave off"
    ],
    "نيفيل عمره ما استسلم.",
-   "كلمة give up معناها يستسلم، والماضي منها gave up. أما give out فمعناها يوزّع، و give in to يعني يرضخ لحاجة."
+   "<p>كلمة never معناها «عمره ما»، واللي بيكمّل حكاية نيفيل إنه عمره ما <b>استسلم</b>. يستسلم هي give up، والماضي منها gave up.</p><p>الحرف الصغير هو اللي بيعمل المعنى، فلو غيّرته الجملة كلها بتتغيّر:</p><ul><li>gave out معناها وزّع، زي مدرس بيوزّع ورق الامتحان.</li><li>gave in to قريبة، بس معناها إنك قاومت شوية وبعدين رضخت لحد أو لإغراء، وبتحتاج بعدها الحاجة اللي رضخت لها: He gave in to the pressure.</li></ul><p>الجملة خلصت من غير حاجة بعد الفراغ، فمحتاجين gave up اللي بتقف لوحدها.</p>"
   ],
   [
    "Harry {found out} the truth about Sirius.",
@@ -247,7 +265,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "founded out"
    ],
    "هاري اكتشف الحقيقة عن سيريوس.",
-   "كلمة find out معناها يكتشف معلومة، وماضي find هو found. كلمة founded معناها أسّس."
+   "<p>الحقيقة عن سيريوس كانت سر، وهاري عرفها. لما تعرف معلومة كانت مستخبية بتقول find out، كأنها طلعت لبرّه (out).</p><p>الماضي من find هو found، وكلمة out مابتتغيّرش.</p><p>الفخ في founded out: كلمة founded موجودة فعلًا، بس معناها «أسّس»، زي He founded a company. مالهاش علاقة بـ find.</p>"
   ],
   [
    "It {turned out} that Snape was protecting Harry.",
@@ -257,7 +275,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "turned in"
    ],
    "طلع في الآخر إن سناب كان بيحمي هاري.",
-   "كلمة turn out معناها «يطلع في الآخر إن». أما turn up فيظهر أو يعلّي الصوت، و turn off يطفي."
+   "<p>طول القصة كلنا فاكرين سناب شرير، وفي الآخر الحقيقة طلعت العكس. الإحساس ده اسمه It turned out that، يعني «طلع في الآخر إن».</p><p>تخيّل كارت مقلوب، ولفّيته (turn) فظهر اللي عليه.</p><p>الاختيار turned up شبهه جدًا، بس معناه حد ظهر أو وصل: He turned up late. و turned off معناها طفّى.</p>"
   ],
   [
    "Fred and George {came up with} a crazy plan.",
@@ -267,7 +285,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "came across with"
    ],
    "فريد وجورج طلعوا بخطة مجنونة.",
-   "كلمة come up with معناها يطلع بفكرة، والتلات كلمات لازم ييجوا بنفس الترتيب."
+   "<p>بعد الفراغ فيه a crazy plan، والخطة حد بيطلّعها من دماغه: come up with.</p><p>التلات كلمات ترتيبهم ثابت زي رقم التليفون: come ثم up ثم with. لو بدّلت اتنين زي came with up، محدش هيفهم.</p><p>أما came up to فمعناها قرّب من حد ووقف قدامه، والخطة مش شخص عشان تقرّب منه.</p>"
   ],
   [
    "Ron {ran out of} Bertie Bott's beans.",
@@ -277,7 +295,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "ran out"
    ],
    "رون خلصت منه الحلويات.",
-   "كلمة run out of معناها الحاجة تخلص من عندك. لو بعدها الحاجة نفسها، لازم of."
+   "<p>رون فتح العلبة ولقاها فاضية: الحلويات خلصت منه. ده ran out of.</p><p>كلمة of هي اللي بتوصّل بين «خلص» و«إيه اللي خلص». من غير حاجة بعدها ينفع تقف عند out: The beans ran out. لكن هنا فيه حاجة بعد الفراغ، فلازم of.</p><p>وخد بالك مين الفاعل: بالعربي الحلويات هي اللي خلصت، وبالإنجليزي رون هو اللي ran out of الحلويات.</p>"
   ],
   [
    "Harry {looks up to} Dumbledore.",
@@ -287,7 +305,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "looks up"
    ],
    "هاري بيقتدي بدمبلدور.",
-   "كلمة look up to معناها يعتبره قدوة. أما look after فياخد باله من، و look for يدوّر على."
+   "<p>هاري شايف دمبلدور قدوة. الصورة إنك باصص <b>لفوق</b> على حد مقامه أعلى: look up to.</p><p>الفعل look واحد، والحرف بيوديك لأربع حتت مختلفة:</p><ul><li>looks after: ياخد باله من حد، زي أم وابنها.</li><li>looks for: يدوّر على حاجة ضايعة.</li><li>looks up من غير to: يدوّر على معلومة في كتاب أو على الإنترنت.</li></ul>"
   ],
   [
    "Stop {putting off} your homework, Ron!",
@@ -297,7 +315,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "putting up"
    ],
    "بطّل تأجيل الواجب يا رون!",
-   "كلمة put off معناها يأجّل، وبعد Stop بنحط ing. أما putting on فمعناها بيلبس."
+   "<p>رون كل يوم يقول «هعمل الواجب بكرة». ده put off، كأنه بيزق الواجب بعيد عنه.</p><p>وبعد Stop لما تكون عايز حد يبطّل حاجة، الفعل بياخد ing: Stop putting off. وحرف الـ t بيتكرر في الكتابة.</p><p>الاختيار putting on معناه بيلبس، فالجملة كانت هتبقى «بطّل تلبس الواجب يا رون».</p>"
   ],
   [
    "I'm really {looking forward to} the Yule Ball.",
@@ -307,7 +325,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "looking forward"
    ],
    "أنا مستني حفلة الكريسماس بحماس.",
-   "كلمة look forward to معناها مستني بحماس، وماينفعش نشيل to."
+   "<p>لما تكون مستني حاجة وإنت متحمس لها، بتقول look forward to. كلمة forward يعني «لقدّام»، كأنك باصص على اليوم ده من بعيد.</p><p>كلمة to جزء من التعبير وماينفعش تتساب، وعشان كده looking forward لوحدها غلط لما ييجي بعدها حاجة.</p><p>ولو بعدها فعل حطه بـ ing: I'm looking forward to seeing you.</p>"
   ],
   [
    "Hermione {stood up for} Neville.",
@@ -317,7 +335,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "stood out for"
    ],
    "هيرميون دافعت عن نيفيل.",
-   "كلمة stand up for معناها يدافع عن حد. لو قلنا to هيبقى وقف قصاده."
+   "<p>هيرميون في صف نيفيل وبتدافع عنه. كلمة for معناها «عشانه»، فالتعبير stood up for.</p><p>لو كتبت stood up to، هتبقى هيرميون بتواجه نيفيل نفسه وبتتخانق معاه.</p><p>الاختيارين التانيين مش موجودين أصلًا، لأن up لازم تيجي بعد stood على طول.</p>"
   ],
   [
    "Neville {stood up to} his friends.",
@@ -327,7 +345,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "stood out"
    ],
    "نيفيل وقف قصاد صحابه.",
-   "كلمة stand up to معناها يقف قصاد حد. الفرق كله في الحرف: to = قصاده، و for = في صفه."
+   "<p>دي من أحلى لحظات أول جزء: نيفيل وقف في وش صحابه عشان يمنعهم يخرجوا بالليل. هو هنا <b>ضدهم</b>، فنقول stood up to.</p><p>لو قلت stood up for his friends يبقى دافع عنهم، وده عكس اللي حصل.</p><p>السؤال اللي بيحلها كل مرة: الشخص اللي بعد التعبير، أنا ضده ولا معاه؟ ضده يبقى to، ومعاه يبقى for.</p>"
   ],
   [
    "It took Harry years to {get over} Sirius's death.",
@@ -337,7 +355,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "get on"
    ],
    "هاري أخد سنين عشان يتخطى موت سيريوس.",
-   "كلمة get over معناها يتخطى حزن أو مرض. أما get on فيركب أو يتفاهم مع حد."
+   "<p>الحزن شبه سور عالي، و over معناها «من فوق». لما تتخطى الحزن كأنك عدّيت من فوق السور: get over.</p><p>بتتقال على موت حد، أو انفصال، أو حتى دور برد: I got over the flu.</p><p>أما get off فمعناها تنزل من الأتوبيس، و get on تركبه، أو تتفاهم مع حد.</p>"
   ],
   [
    "Can you {look after} my owl this weekend?",
@@ -347,7 +365,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "look at after"
    ],
    "ممكن تاخد بالك من البومة بتاعتي الويك إند ده؟",
-   "كلمة look after معناها ياخد باله من. أما look for فيدوّر على، و look up يدوّر على معلومة."
+   "<p>البومة محتاجة حد يأكّلها وياخد باله منها طول الويك إند: look after.</p><p>كلمة after معناها «ورا»، فتخيّل إن عينك ماشية وراها طول الوقت.</p><p>لو قلت look for my owl، يبقى البومة ضاعت وإنت بتطلب منه يدوّر عليها. موقف مختلف خالص!</p>"
   ],
   [
    "Harry {set off} for Hogwarts early in the morning.",
@@ -357,7 +375,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "set on"
    ],
    "هاري انطلق لهوجورتس بدري الصبح.",
-   "كلمة set off معناها ينطلق في رحلة. أما set up فيأسّس أو يجهّز."
+   "<p>هاري بدأ رحلته، والدليل for Hogwarts، يعني «في اتجاه هوجورتس». لما تبدأ رحلة بتقول set off، و off هنا فيها معنى إنك سبت المكان وبعدت.</p><p>الماضي من set هو set نفسها، فماتدوّرش على ed.</p><p>أما set up فمعناها يجهّز أو يأسّس، زي set up a business.</p>"
   ],
   [
    "Professor McGonagall {told off} the twins.",
@@ -367,7 +385,7 @@ export const EXAMPLE_GRAMMAR: Record<string, unknown> = {
     "told over"
    ],
    "ماكجونجال زعقت للتوأم.",
-   "كلمة tell off معناها يزعق لحد عشان غلط. أما tell on فمعناها يفتن عليه."
+   "<p>التوأم عملوا مصيبة كالعادة، والمدرسة زعقت لهم. يزعق لحد عشان غلط هي tell off، والماضي told off.</p><p>وبتتفصل كمان: She told them off.</p><p>الاختيار told on موجود بس معناه «فتن على»، زي طالب بيروح يقول للمدرس على زميله. ماكجونجال مابتفتنش، هي اللي بتعاقب.</p>"
   ]
  ]
 };

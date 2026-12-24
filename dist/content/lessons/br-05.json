@@ -157,42 +157,50 @@
      {
       "en": "punchline",
       "ar": "الجملة اللي بتضرب في الآخر",
-      "ex": "The punchline made the crowd scream."
+      "ex": "The punchline made the crowd scream.",
+      "why": "<p>بوكس الكلام، ومكانه آخر السطر. النكتة برضه ليها punchline.</p>"
      },
      {
       "en": "wordplay",
       "ar": "لعب بالكلمات",
-      "ex": "His wordplay is next level."
+      "ex": "His wordplay is next level.",
+      "why": "<p>لعب بمعاني الكلمات وأصواتها. المصريين أساتذة فيه، بنسميه قلش.</p>"
      },
      {
       "en": "double meaning",
       "ar": "معنى مزدوج",
-      "ex": "That line has a double meaning."
+      "ex": "That line has a double meaning.",
+      "why": "<p>سطر واحد بيتفهم بطريقتين. واللي بيفهم التانية متأخر بيضحك لوحده.</p>"
      },
      {
       "en": "homophone",
       "ar": "كلمتين نفس النطق ومعنى مختلف",
-      "ex": "'Right' and 'write' are homophones."
+      "ex": "'Right' and 'write' are homophones.",
+      "why": "<p>homo نفس، و phone صوت: نفس الصوت. زي sea و see.</p>"
      },
      {
       "en": "simile",
       "ar": "تشبيه بـ like / as",
-      "ex": "'Cold like ice' is a simile."
+      "ex": "'Cold like ice' is a simile.",
+      "why": "<p>تشبيه ومعاه أداة: like أو as. النطق «سِمِلي»، مش «سمايل».</p>"
      },
      {
       "en": "metaphor",
       "ar": "استعارة (من غير like)",
-      "ex": "'I'm a lion' is a metaphor."
+      "ex": "'I'm a lion' is a metaphor.",
+      "why": "<p>بتقول إن الحاجة <b>هي</b> الحاجة، من غير «زي». فلان بحر، مش فلان زي البحر.</p>"
      },
      {
       "en": "flow",
       "ar": "طريقة ركوب الكلام على البيت",
-      "ex": "Her flow is so smooth."
+      "ex": "Her flow is so smooth.",
+      "why": "<p>الكلام راكب على المزيكا ومفيش مطبات.</p>"
      },
      {
       "en": "bars",
       "ar": "سطور الراب / الأبيات",
-      "ex": "He wrote new bars last night."
+      "ex": "He wrote new bars last night.",
+      "why": "<p>سطور الراب. وليها معاني كتير، فبتتلعب عليها على طول.</p>"
      }
     ]
    }
@@ -203,27 +211,33 @@
     "pairs": [
      [
       "punchline",
-      "الجملة اللي بتضرب في الآخر"
+      "الجملة اللي بتضرب في الآخر",
+      "<p>بوكس الكلام، ومكانه آخر السطر. النكتة برضه ليها punchline.</p>"
      ],
      [
       "wordplay",
-      "لعب بالكلمات"
+      "لعب بالكلمات",
+      "<p>لعب بمعاني الكلمات وأصواتها. المصريين أساتذة فيه، بنسميه قلش.</p>"
      ],
      [
       "double meaning",
-      "معنى مزدوج"
+      "معنى مزدوج",
+      "<p>سطر واحد بيتفهم بطريقتين. واللي بيفهم التانية متأخر بيضحك لوحده.</p>"
      ],
      [
       "homophone",
-      "كلمتين نفس النطق ومعنى مختلف"
+      "كلمتين نفس النطق ومعنى مختلف",
+      "<p>homo نفس، و phone صوت: نفس الصوت. زي sea و see.</p>"
      ],
      [
       "simile",
-      "تشبيه بـ like / as"
+      "تشبيه بـ like / as",
+      "<p>تشبيه ومعاه أداة: like أو as. النطق «سِمِلي»، مش «سمايل».</p>"
      ],
      [
       "metaphor",
-      "استعارة (من غير like)"
+      "استعارة (من غير like)",
+      "<p>بتقول إن الحاجة <b>هي</b> الحاجة، من غير «زي». فلان بحر، مش فلان زي البحر.</p>"
      ]
     ]
    }
@@ -235,27 +249,27 @@
      {
       "text": "'Right' and 'write' sound the same. They're a ___ pair.",
       "answer": "homophone",
-      "why": "كلمة homophone معناها كلمتين نفس الصوت ومعنى مختلف، و sound the same بتشرحها."
+      "why": "<p>sound the same، نفس الصوت: homophone.</p><p>double meaning كلمة <b>واحدة</b> بمعنيين. وهنا كلمتين.</p>"
      },
      {
       "text": "'Cold as ice' uses 'as', so it's a ___.",
       "answer": "simile",
-      "why": "كلمة simile معناها تشبيه بـ as أو like. لو من غيرهم تبقى metaphor."
+      "why": "<p>فيها as، يبقى simile. شيل as وقول «إنت تلاجة»، تبقى metaphor.</p>"
      },
      {
       "text": "The last line that makes everyone scream is the ___.",
       "answer": "punchline",
-      "why": "كلمة punchline هي السطر الأخير اللي بيضرب، و last line بتشرحها."
+      "why": "<p>آخر سطر وبيخلي الكل يصرخ: punchline.</p>"
      },
      {
       "text": "Her rhythm is perfect. She has great ___.",
       "answer": "flow",
-      "why": "كلمة flow معناها ركوب الكلام على الإيقاع، و rhythm بتوضح ده."
+      "why": "<p>rhythm مظبوط، يعني راكبة المزيكا صح: flow.</p><p>wordplay عن المعنى، و flow عن الإيقاع.</p>"
      },
      {
       "text": "That line has a ___: it means two things at once.",
       "answer": "double meaning",
-      "why": "كلمة double meaning معناها معنيين في نفس السطر، و two things at once بتشرحها."
+      "why": "<p>two things at once، حاجتين في نفس الوقت: double meaning.</p><p>وقبلها a، فالكلمة مفرد.</p>"
      }
     ]
    }
@@ -273,7 +287,7 @@
        "question"
       ],
       "answer": 1,
-      "why": "قال I'm the power cut على طول من غير like أو as، يبقى metaphor. لو قال I'm like a power cut تبقى simile."
+      "why": "<p>قال I'm the power cut على طول، من غير like: metaphor.</p><p>حط like قبلها وهتبقى simile. حرف جر واحد بيغيّر الاسم.</p>"
      },
      {
       "q": "Which pair are homophones?",
@@ -284,7 +298,7 @@
        "bar / beat"
       ],
       "answer": 1,
-      "why": "كلمة right و write كتابتهم ومعناهم مختلفين، بس نطقهم واحد. أما fast و quick فنفس المعنى، ونطقهم مختلف."
+      "why": "<p>right و write بيتقالوا زي بعض: «رايت».</p><p>fast و quick نفس المعنى، بس الصوت مختلف. وده عكس اللي بندوّر عليه.</p>"
      },
      {
       "q": "Why does a punchline usually come at the END of the line?",
@@ -295,7 +309,7 @@
        "Because of the beat only"
       ],
       "answer": 1,
-      "why": "التمهيد بيخلي الجمهور يتوقع حاجة، والمفاجأة في آخر كلمة بتكسر التوقع. لو المفاجأة جت بدري، باقي السطر بيقع."
+      "why": "<p>المخ بيبني توقع طول السطر، والمفاجأة في الآخر بتهدّه. لو بدأت بيها، باقي السطر فاضي.</p><p>نفس سبب إن محدش بيقول النكتة من آخرها، إلا عمك.</p>"
      },
      {
       "q": "Pick the line YOU like most:",
@@ -306,7 +320,7 @@
        "I'm the power cut in your summer."
       ],
       "answer": null,
-      "why": "كلهم شغالين! الأول homophone (right / write)، والتاني fan بمعنيين، والتالت تشبيه، والرابع استعارة وcallback للمروحة. جرّب تكتب واحدة زيهم في المهمة."
+      "why": "<p>كلهم شغالين وكل واحد بحيلة: صوت، ومعنيين، وتشبيه، واستعارة.</p><p>اللي ضحّكك هو أسلوبك. ابدأ بيه وإنت بتكتب سطورك.</p>"
      }
     ]
    }
@@ -318,17 +332,17 @@
      {
       "en": "You're not my rival, you're my fan",
       "ar": "إنت مش منافسي، إنت معجب بيّا",
-      "why": "نفي الأول You're not my rival، وبعده التصحيح you're my fan."
+      "why": "<p>You're not my rival، وبعدها you're my fan.</p><p>الضربة كلها في fan: معجب، ومروحة. وعشان كده لازم تبقى آخر كلمة.</p>"
      },
      {
       "en": "Your verse is longer than the line at the bank",
       "ar": "الكوبليه بتاعك أطول من طابور البنك",
-      "why": "كلمة longer مقارنة، وبعدها than، وبعدها الحاجة اللي بتقارن بيها."
+      "why": "<p>Your verse is، وبعدها longer than، وبعدها the line at the bank.</p><p>line هنا طابور، وفي نفس الوقت سطر راب. لعبة جوه لعبة.</p>"
      },
      {
       "en": "I'm the power cut in your summer",
       "ar": "أنا انقطاع الكهربا في صيفك",
-      "why": "استعارة، فبنقول I'm + الحاجة على طول، من غير like أو as."
+      "why": "<p>I'm the power cut، وبعدها in your summer.</p><p>من غير like، يبقى metaphor.</p>"
      }
     ]
    }
@@ -340,17 +354,17 @@
      {
       "ar": "التمهيد الأول، والمفاجأة في آخر كلمة.",
       "en": "The setup comes first, and the surprise comes at the last word.",
-      "why": "حقيقة عامة، فالمضارع بسيط: comes. و at the last word نقطة محددة، فخدت at."
+      "why": "<p>«الأول» = first، والتاني comes at the last word.</p><p>حقيقة، فالمضارع بالـ s.</p>"
      },
      {
       "ar": "الـ punchline المتأخر زي النكتة المتأخرة: محدش بيضحك.",
       "en": "A late punchline is like a late joke: nobody laughs.",
-      "why": "كلمة like للتشبيه باسم. و nobody فيها النفي جاهز، فالفعل مثبت laughs."
+      "why": "<p>«زي النكتة» = like a late joke. و«محدش بيضحك» = nobody laughs، من غير doesn't.</p>"
      },
      {
       "ar": "الاستعارة بتضرب أقوى من التشبيه عشان أقصر وأكتر مباشرة.",
       "en": "A metaphor hits harder than a simile because it's shorter and more direct.",
-      "why": "كلمة hit هنا فعل، فقلنا harder. و direct كلمة أطول، فخدت more."
+      "why": "<p>«أقوى» هنا للفعل hits، فـ harder. و hard مابتاخدش ly، لأن hardly معناها «يا دوب».</p><p>shorter قصيرة، و more direct طويلة.</p>"
      }
     ]
    }
@@ -360,13 +374,16 @@
    "data": {
     "items": [
      {
-      "en": "You have the right to stay silent."
+      "en": "You have the right to stay silent.",
+      "why": "<p>right to stay: قولها رسمي، كأنك ظابط في فيلم.</p><p>silent: «سايلِنت»، والـ t خفيفة.</p>"
      },
      {
-      "en": "You're not my rival, you're my fan."
+      "en": "You're not my rival, you're my fan.",
+      "why": "<p>rival: «رايڤَل»، مش «ريفال».</p><p>سكتة قبل my fan، خلي الجمهور يستنى.</p>"
      },
      {
-      "en": "A late punchline is like a late joke."
+      "en": "A late punchline is like a late joke.",
+      "why": "<p>late مرتين، واضغط عليها في الاتنين: التكرار هو الإيقاع.</p><p>و punchline is a: «پانشلاينِزَ».</p>"
      }
     ]
    }
@@ -385,7 +402,8 @@
      "metaphor",
      "flow",
      "bars"
-    ]
+    ],
+    "why": "<p>ابدأ من <b>آخر</b> كلمة. لقيت كلمة بمعنيين؟ ابني التلات سطور اللي قبلها عشانها.</p><p>مثال: You say you're on fire, you say that you're hot, / You talk about winning, but winning you're not.</p><p>Your phone's at one percent, your ego is large: / Before you come for me, go home and recharge.</p><p>Recharge: موبايله، وهو نفسه. والتمهيد كان على one percent من السطر اللي قبله.</p>"
    }
   }
  ],

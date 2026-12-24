@@ -11,7 +11,8 @@ export interface CheckOptions { why?: boolean }
 /** CEFR level of every item (required): content is ordered by level, easiest first */
 export const LEVELS = ["A1", "A2", "B1", "B2"];
 export const GRAMMAR_ID = /^g-p-[a-z0-9]+(-[a-z0-9]+)*$/;
-const MAX_JSON = 200 * 1024;
+/** what one database row can hold, not a writing limit */
+const MAX_JSON = 800 * 1024;
 export const NEW_TRACK_HINT = "a lesson needs an existing track: if this is a NEW subject, call create_track first (never reuse a track of a different subject). No create_track tool in your list? Create the track inside this same upload: add new_track:{\"id\":\"xx\",\"name\":\"...\",\"desc\":\"...\"} to the object and use that id";
 
 export function checkLevel(level: unknown, report: Report): void {

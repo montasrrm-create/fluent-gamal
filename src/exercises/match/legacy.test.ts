@@ -16,7 +16,7 @@ test("every old lesson with words converts to a valid board", () => {
 
 test("hp-01: the first pair is the first word with its meaning (example dropped)", () => {
   const L = builtinLessons().find(l => l.id === "hp-01")!;
-  expect(fromLegacy(L)!.pairs[0]).toEqual(["give up", "يستسلم / يبطّل"]);
+  expect(fromLegacy(L)!.pairs[0]!.slice(0, 2)).toEqual(["give up", "يستسلم / يبطّل"]);
 });
 
 test("no words, too few usable pairs, or junk → undefined; repeats and malformed pairs skipped", () => {

@@ -8,42 +8,50 @@
   [
    "build",
    "يبني",
-   "I built this app with React."
+   "I built this app with React.",
+   "<p>الماضي والتصريف التالت الاتنين built، مش builded.</p><p>بتتقال على بيت، أو تطبيق، أو عضلات.</p>"
   ],
   [
    "feature",
    "ميزة / خاصية",
-   "The app has a dark mode feature."
+   "The app has a dark mode feature.",
+   "<p>حاجة البرنامج بيعرف يعملها: دارك مود، أو بحث، أو دفع.</p><p>وفي النكتة المشهورة: It's not a bug, it's a feature!</p>"
   ],
   [
    "bug",
    "خطأ في الكود",
-   "I fixed a bug."
+   "I fixed a bug.",
+   "<p>حشرة بالحرف. زمان لقوا فراشة حقيقية جوه كمبيوتر ووقفته، والاسم اتشهر أكتر.</p><p>وتصليح الأخطاء اسمه debugging.</p>"
   ],
   [
    "fix",
    "يصلّح",
-   "Can you fix this?"
+   "Can you fix this?",
+   "<p>تصلّح حاجة بايظة: كود، أو كرسي، أو حنفية.</p><p>الحاجة على طول بعدها، من غير حرف.</p>"
   ],
   [
    "user",
    "المستخدم",
-   "Users love the new design."
+   "Users love the new design.",
+   "<p>أي حد بيستخدم التطبيق. اللي بيشتري اسمه customer، ومش كل user بيدفع.</p>"
   ],
   [
    "handle",
    "يتعامل مع / يدير",
-   "The server handles 1,000 requests."
+   "The server handles 1,000 requests.",
+   "<p>من hand، إيد. الحاجة «في إيده» ومسيطر عليها.</p><p>بتتقال على الناس كمان: She can handle difficult customers.</p>"
   ],
   [
    "improve",
    "يحسّن",
-   "We improved the speed by 50%."
+   "We improved the speed by 50%.",
+   "<p>تخلّي الحاجة أحسن. والفرق بيتقال بـ by: improved <b>by</b> 50%.</p><p>النطق «إمپروڤ»، والآخر مش «أوف».</p>"
   ],
   [
    "challenge",
    "تحدّي",
-   "The biggest challenge was speed."
+   "The biggest challenge was speed.",
+   "<p>حاجة صعبة بس بتشدّك تحلها. ألطف من problem، وعشان كده الناس بتستخدمها في الإنترفيو.</p>"
   ]
  ],
  "note": {
@@ -89,27 +97,27 @@
   [
    "I ___ this website with HTML and JavaScript.",
    "built",
-   "كلمة built هي ماضي build. الموقع اتعمل وخلص، فبنستخدم الماضي."
+   "<p>الموقع اتعمل وخلص، يبقى ماضي: built.</p><p>مش builded، والغلطة دي بيقع فيها ناس كتير لأنهم بيزوّدوا ed لكل حاجة.</p>"
   ],
   [
    "The new ___ lets users pay with their phones.",
    "feature",
-   "كلمة feature معناها خاصية في برنامج. الجملة بتوصف حاجة بتخلي الناس تدفع بالموبايل."
+   "<p>حاجة جديدة في التطبيق بتخلي الناس <b>تعرف تعمل</b> حاجة: feature.</p><p>bug مابتخلّيش حد يدفع، إلا لو كانت بتدفعهم مرتين!</p>"
   ],
   [
    "I spent all night trying to fix a ___.",
    "bug",
-   "كلمة bug معناها غلطة في الكود، و fix a bug هو التعبير المعتاد."
+   "<p>fix دايمًا معاها حاجة بايظة، وطول الليل: a bug.</p><p>كل مبرمج عاش الجملة دي بالحرف.</p>"
   ],
   [
    "We ___ the speed of the app by 40%.",
    "improved",
-   "كلمة improved معناها حسّنّا. و by 40% بتقول التحسين كان قد إيه."
+   "<p>by 40% بتقول «بنسبة»، يعني حاجة زادت حلاوة: improved.</p><p>fixed بتصلّح حاجة بايظة، والسرعة كانت شغالة بس بطيئة.</p>"
   ],
   [
    "The biggest ___ was finding good data.",
    "challenge",
-   "كلمة challenge معناها تحدي. الجملة بتقول أصعب حاجة كانت إيه."
+   "<p>أصعب حاجة كانت الداتا الكويسة: challenge.</p><p>والوصف biggest قبلها بيروح مع حاجات زي problem و challenge.</p>"
   ]
  ],
  "quiz": [
@@ -122,7 +130,7 @@
     "Project is app."
    ],
    1,
-   "الجملة فيها فعل is، وفيها أداة an، وبعدها that بتقول التطبيق بيعمل إيه. باقي الاختيارات ناقصها الفعل أو الأداة."
+   "<p>الأولى ناقصها is، والتالتة ناقصها a، والرابعة الاتنين. وإحنا بالعربي بنقول «مشروعي حلو» من غير فعل، فطبيعي ننسى.</p><p>التانية فيها وصفة تتحفظ: It's a + حاجة + that helps + ناس.</p>"
   ],
   [
    "The app ___ with Python.",
@@ -133,7 +141,7 @@
     "has built"
    ],
    1,
-   "التطبيق اتبنى، مش هو اللي بنى، فبنقول was + التصريف التالت built. من غير was المعنى بيبقى إن التطبيق هو اللي بنى."
+   "<p>حد بنى التطبيق، فهو اتعمل فيه الفعل: was built.</p><p>The app built معناها التطبيق شمّر وبنى حاجة. لسه الـ AI ماوصلش لكده. أو يمكن وصل.</p>"
   ],
   [
    "\"The server handles 1,000 requests\" means…",
@@ -144,7 +152,7 @@
     "It holds them in hand"
    ],
    1,
-   "كلمة handle معناها يتعامل مع حاجة ويستحملها. جت من hand، بس مش معناها يمسك بإيده هنا."
+   "<p>handle = يتعامل معاها وهو مسيطر. الأخير بيترجم الأصل hand بالحرف.</p><p>ولو السيرفر refuses، يبقى الموقع واقع.</p>"
   ],
   [
    "I ___ the bug yesterday.",
@@ -155,45 +163,55 @@
     "fixing"
    ],
    1,
-   "كلمة yesterday وقت محدد خلص، فبنستخدم ماضي بسيط fixed. و have fixed ماتجيش مع yesterday."
+   "<p>yesterday وقت خلص، فالفعل ماضي: fixed.</p><p>و have fixed حلوة من غير وقت: I have fixed the bug، والمهم إنه اتصلح.</p>"
   ]
  ],
  "order": [
   {
    "en": "It's an app that helps users learn",
    "ar": "ده تطبيق بيساعد المستخدمين يتعلموا",
-   "why": "كلمة that بتربط an app بوصفه. الفعل help بعده شخص، وبعده الفعل على أصله: helps users learn."
+   "why": "<p>It's an app، وبعدها that، وبعدها helps users learn.</p><p>بعد help والشخص، الفعل على أصله من غير to.</p>"
   },
   {
    "en": "It was built with JavaScript",
    "ar": "اتعمل بـ JavaScript",
-   "why": "الموقع اتعمل، فبنقول was built. وبعدها with + الأداة المستخدمة."
+   "why": "<p>It was built، وبعدها with، وبعدها الأداة.</p><p>with للأداة، و by للشخص: built by Sami with JavaScript.</p>"
   }
  ],
  "translate": [
   {
    "ar": "ده تطبيق ويب بيساعد المحلات الصغيرة تنظّم طلباتها.",
    "en": "It's a web app that helps small shops manage their orders.",
-   "why": "كلمة that = اللي، وبعدها helps بالـ s لأن app مفرد. و help + حد + فعل من غير to."
+   "why": "<p>«بيساعد المحلات تنظّم» = helps shops manage. من غير to بين الاتنين.</p><p>that هنا «اللي»، وبعدها الفعل بالـ s لأن app مفرد.</p>"
   },
   {
    "ar": "أكبر تحدي كان السرعة، فغيّرت طريقة تحميل الداتا.",
    "en": "The biggest challenge was speed, so I changed how the data loads.",
-   "why": "كلمة so معناها «فـ» وبتقول النتيجة. وفي how the data loads الترتيب عادي لأنه مش سؤال."
+   "why": "<p>«أكبر تحدي» = the biggest challenge.</p><p>«طريقة تحميل الداتا» = how the data loads. ترتيب عادي، لأنه مش سؤال، فمفيش does.</p>"
   },
   {
    "ar": "التطبيق اتعمل بـ JavaScript، وبيتعامل مع ألفين طلب في اليوم.",
    "en": "The app was built with JavaScript, and it handles two thousand orders a day.",
-   "why": "كلمة was built لأن التطبيق اتعمل في الماضي. و handles مضارع لأنه بيحصل كل يوم. و thousand بعد رقم من غير s."
+   "why": "<p>«اتعمل» مرة وخلص: was built. و«بيتعامل» كل يوم: handles.</p><p>«ألفين» = two thousand، من غير s.</p>"
   }
  ],
  "shadow": [
-  "It's a web app that helps small businesses.",
-  "It was built with JavaScript and Firebase.",
-  "The biggest challenge was speed."
+  {
+   "en": "It's a web app that helps small businesses.",
+   "why": "<p>web app بتتلزق: «وِبآپ». والـ p في آخرها بتتقفل من غير نفَس.</p><p>businesses تلات مقاطع: «بِزنِسِز».</p>"
+  },
+  {
+   "en": "It was built with JavaScript and Firebase.",
+   "why": "<p>built with: «بِلْت وِذ»، والـ u مابتتنطقش.</p><p>قولها بفخر، دي شغلك.</p>"
+  },
+  {
+   "en": "The biggest challenge was speed.",
+   "why": "<p>biggest الضغط على أولها: «بِجِست». و challenge «تشالِنچ».</p><p>خد نفس قبل speed، كأنك بتكشف السر.</p>"
+  }
  ],
  "mission": [
   "Answer the interview question 'Tell me about a project you're proud of' in 4–6 sentences using STAR: the situation, your task, what YOU did, and the result with a number. Any project works: an app, a school project or an event you organised.",
-  "الترتيب: Situation ثم Task ثم Action ثم Result. استخدم It's a… that helps…، و was built with، وخلّي النتيجة رقم (by 30%، 500 users)."
+  "الترتيب: Situation ثم Task ثم Action ثم Result. استخدم It's a… that helps…، و was built with، وخلّي النتيجة رقم (by 30%، 500 users).",
+  "<p>سامي اتقبل بإجابة من 5 جمل، لأنها فيها حكاية ورقم.</p><p>مثال: Last year, our school party had no music, because nobody had time to organise it. My task was to find a band for free.</p><p>I called ten bands and offered them pizza. One of them said yes!</p><p>More than 200 students came, and it was the biggest party in five years. The biggest challenge was the pizza bill.</p><p>الترتيب: الموقف، ومهمتك، واللي <b>إنت</b> عملته، والنتيجة برقم.</p>"
  ]
 }

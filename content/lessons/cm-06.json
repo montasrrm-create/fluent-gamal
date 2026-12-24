@@ -10,42 +10,50 @@
   [
    "I see your point, but…",
    "فاهم وجهة نظرك، بس…",
-   "I see your point, but I don't agree."
+   "I see your point, but I don't agree.",
+   "<p>بتعترف إنك فاهم قبل ما تعترض. اللي قدامك بيرخي دفاعه أول ما يسمعها.</p><p>see هنا يعني فاهم.</p>"
   ],
   [
    "with all due respect",
    "مع كامل احترامي",
-   "With all due respect, that's not true."
+   "With all due respect, that's not true.",
+   "<p>أدب رسمي جدًا، وبعده غالبًا كلام تقيل. عشان كده الناس بتقلق أول ما تسمعها!</p><p>due يعني «مستحق».</p>"
   ],
   [
    "that's a fair point",
    "دي نقطة منطقية",
-   "OK, that's a fair point."
+   "OK, that's a fair point.",
+   "<p>«دي نقطة في محلها». مش معناها إنك غيّرت رأيك، معناها إنك عادل.</p>"
   ],
   [
    "I'd argue that…",
    "أنا شايف إن… (رأي قوي بأدب)",
-   "I'd argue that AI creates more jobs."
+   "I'd argue that AI creates more jobs.",
+   "<p>argue هنا مش خناق. معناها «أنا رأيي، وعندي دليل».</p><p>I'd = I would، وهي اللي بتخليها مؤدبة.</p>"
   ],
   [
    "play devil's advocate",
    "تدافع عن الرأي التاني عشان النقاش",
-   "Let me play devil's advocate."
+   "Let me play devil's advocate.",
+   "<p>زمان في الكنيسة كان فيه شخص وظيفته يعترض على ترشيح القديسين، واسمه محامي الشيطان.</p><p>دلوقتي هو صاحبك اللي بيقول «طب افترض إن…» في كل قعدة.</p>"
   ],
   [
    "agree to disagree",
    "نتفق إننا مختلفين",
-   "Let's agree to disagree."
+   "Let's agree to disagree.",
+   "<p>اتفقنا على حاجة واحدة بس: إننا مختلفين. وبعدها نشرب الشاي.</p><p>disagree هنا فعل بعد to.</p>"
   ],
   [
    "it depends on",
    "يعتمد على",
-   "It depends on the situation."
+   "It depends on the situation.",
+   "<p>«على حسب». بتهرب بيها من آه ولأ لما الحقيقة في النص.</p><p>الفعل بالـ s، وبعده on.</p>"
   ],
   [
    "to be fair",
    "للأمانة / عشان نكون منصفين",
-   "To be fair, he worked hard."
+   "To be fair, he worked hard.",
+   "<p>«للأمانة». بتقول حاجة لصالح الطرف التاني حتى لو ضد رأيك.</p><p>وده بيخلي الناس تصدّق باقي كلامك.</p>"
   ]
  ],
  "story": {
@@ -88,27 +96,27 @@
   [
    "OK, you're right about that. That's a ___ point.",
    "fair",
-   "تعبير fair point معناه ملاحظة في محلها، و you're right بتأكد إنه موافق."
+   "<p>you're right about that، يعني موافق على النقطة دي: a fair point.</p><p>fair هنا «منطقي».</p>"
   ],
   [
    "We can't agree, so let's agree to ___.",
    "disagree",
-   "تعبير agree to disagree ثابت، ومعناه نتفق إننا مختلفين ونقفل النقاش."
+   "<p>مش عارفين نتفق، فنتفق إننا <b>نختلف</b>: agree to disagree.</p><p>النكتة في التعبير نفسه، إن الكلمتين عكس بعض.</p>"
   ],
   [
    "With all due ___, that's not true.",
    "respect",
-   "تعبير With all due respect معناه مع كامل احترامي، وبيمهّد لاعتراض."
+   "<p>With all due respect، تعبير بيتحفظ حتة واحدة. وبعده اعتراض: that's not true.</p>"
   ],
   [
    "I don't really believe it, but let me play devil's ___.",
    "advocate",
-   "تعبير play devil's advocate معناه أقول الرأي العكس للنقاش، و don't really believe it بتشرحه."
+   "<p>I don't really believe it، يعني بيقول رأي مش رأيه، عشان النقاش بس: play devil's advocate.</p><p>وال 's بعد devil، يعني محامي <b>بتاع</b> الشيطان.</p>"
   ],
   [
    "Is it good or bad? It ___ on the situation.",
    "depends",
-   "كلمة depend معاها on. والفاعل It، فقلنا depends بالـ s."
+   "<p>سؤال وإجابته «على حسب الموقف»: depends on.</p><p>الـ s عشان It، و on جاهزة بعد الفراغ.</p>"
   ]
  ],
  "quiz": [
@@ -121,7 +129,7 @@
     "That's stupid."
    ],
    2,
-   "بتبدأ بإنك فاهم وجهة نظره، وبعدها تعترض على الرأي مش على الشخص. باقي الاختيارات هجوم وبتقفل النقاش."
+   "<p>الاختيار التالت قال «فاهمك» وبعدها «مش موافق». اعترض على الفكرة بس.</p><p>You're wrong بتحط <b>الشخص</b> في الجملة، فالرد الطبيعي عليها خناقة.</p>"
   ],
   [
    "\"AI will take our jobs.\" → She said AI ___ take our jobs.",
@@ -132,7 +140,7 @@
     "had"
    ],
    1,
-   "وإحنا بننقل الكلام، will بترجع خطوة وتبقى would، والفعل بعدها take على أصله."
+   "<p>الكلام اتنقل، فالزمن رجع خطوة: will بقت would.</p><p>will تنفع أحيانًا لو الكلام لسه صحيح دلوقتي، بس القاعدة الأساسية would، وهي المطلوبة في أي امتحان.</p>"
   ],
   [
    "'To play devil's advocate' means…",
@@ -143,7 +151,7 @@
     "to stop talking"
    ],
    1,
-   "التعبير معناه تدافع عن الرأي العكس حتى لو مش مقتنع، عشان النقاش يتعمّق. مالوش علاقة بالشر رغم كلمة devil."
+   "<p>تدافع عن الناحية التانية عشان النقاش يتعمق، حتى لو مش مقتنع.</p><p>مفيش شر ولا قرون، رغم كلمة devil.</p>"
   ],
   [
    "Before giving his opinion, what did Omar do with Rana's argument?",
@@ -154,7 +162,7 @@
     "He changed the topic"
    ],
    2,
-   "اعترف بالجزء الصح الأول (<span class='en'>That's a fair point</span>)، فكلامه بعدها بقى مصدّق أكتر."
+   "<p>عمر قال That's a fair point <b>قبل</b> ما يرد. اللي بيعترف بنقطة صح بيبان واثق، مش مهزوم.</p><p>وبعدها جت To be fair، وزوّد عليها رأيه.</p>"
   ],
   [
    "Will AI take most jobs? YOUR opinion:",
@@ -165,50 +173,60 @@
     "It depends on how fast people learn"
    ],
    -1,
-   "ده رأيك إنت، فمفيش غلط. المهم تقوله بأدب ومعاه سبب: <span class=\"en\">I'd argue that… / To be fair, …</span>"
+   "<p>ده رأيك، ومفيش غلط. الحلو إنك تقوله بأداة من الدرس:</p><p>I'd argue that some jobs will change, not disappear. My barber is safe, for example!</p>"
   ]
  ],
  "order": [
   {
    "en": "I see your point but I don't agree",
    "ar": "فاهم وجهة نظرك، بس مش موافق",
-   "why": "نبدأ بإنك فاهمه I see your point، وبعدها but والاعتراض don't agree."
+   "why": "<p>الاعتراف، وبعده but، وبعده الاعتراض: I don't agree.</p><p>agree فعل، فالنفي don't مش I'm not.</p>"
   },
   {
    "en": "With all due respect that's not true",
    "ar": "مع كامل احترامي، ده مش صح",
-   "why": "تعبير With all due respect في الأول، وبعده الاعتراض that's not true."
+   "why": "<p>التعبير الطويل كله في الأول With all due respect، وبعده that's not true.</p><p>ماتقفش عند respect كتير، اللي قدامك مستني الضربة.</p>"
   },
   {
    "en": "Let's agree to disagree",
    "ar": "خلّينا نتفق إننا مختلفين",
-   "why": "كلمة Let's بعدها فعل على أصله agree، وبعده to disagree."
+   "why": "<p>Let's، وبعدها agree على أصلها، وبعدها to disagree.</p><p>أحسن قفلة لأي نقاش كورة.</p>"
   }
  ],
  "translate": [
   {
    "ar": "للأمانة، بعض الشغلانات هتختفي، بس هيظهر شغل جديد.",
    "en": "To be fair, some jobs will disappear, but new ones will appear.",
-   "why": "كلمة will للتوقع. و ones بدل jobs عشان مانكررش الكلمة."
+   "why": "<p>«للأمانة» = To be fair في الأول وبعدها فاصلة.</p><p>«شغل جديد» = new ones. كلمة ones بدل jobs عشان مانكررش.</p>"
   },
   {
    "ar": "مع كامل احترامي، أنا شايف إن المرة دي مختلفة.",
    "en": "With all due respect, I'd argue that this time is different.",
-   "why": "تعبير I'd argue that معناه «أنا شايف إن»، وأهدى من I think you're wrong."
+   "why": "<p>جملتين أدب ورا بعض: With all due respect، وبعدها I'd argue that.</p><p>«المرة دي» = this time من غير حرف جر.</p>"
   },
   {
    "ar": "هي قالت إنها لسه مقتنعة إن شغلانات كتير في خطر.",
    "en": "She said she still believed many jobs were in danger.",
-   "why": "كلام منقول: believe بقت believed، و are بقت were. و still قبل الفعل."
+   "why": "<p>كلام منقول، فالأزمنة رجعت خطوة: believed و were.</p><p>«لسه مقتنعة» = still believed، و still قبل الفعل.</p><p>و«في خطر» = in danger، من غير the.</p>"
   }
  ],
  "shadow": [
-  "I see your point, but I'd argue that new technology creates new jobs.",
-  "With all due respect, this time is different.",
-  "To be fair, it depends on how fast people learn."
+  {
+   "en": "I see your point, but I'd argue that new technology creates new jobs.",
+   "why": "<p>see your بتتلزق: «سيور». وخد سكتة عند but.</p><p>I'd خفيفة، والضغط على argue: «آرجيو».</p>"
+  },
+  {
+   "en": "With all due respect, this time is different.",
+   "why": "<p>respect الضغط على آخرها، وبعدها سكتة.</p><p>واضغط على this، لأن المعنى «المرة <b>دي</b> بالذات».</p>"
+  },
+  {
+   "en": "To be fair, it depends on how fast people learn.",
+   "why": "<p>depends on بتتلزق. واضغط على fast، دي الكلمة اللي بتحسم الجملة.</p>"
+  }
  ],
  "mission": [
   "Topic: \"Should students use AI to do their homework?\" Write 5–6 sentences: give your opinion with evidence, explain the other side's opinion fairly, admit one good point, then end politely. Use 4 phrases from this lesson.",
-  "اكتب رأيك بدليل (I'd argue that…)، ولخّص رأي الطرف التاني بأمانة، واعترف بنقطة صح فيه (To be fair أو That's a fair point)، واقفل بأدب (Let's agree to disagree)."
+  "اكتب رأيك بدليل (I'd argue that…)، ولخّص رأي الطرف التاني بأمانة، واعترف بنقطة صح فيه (To be fair أو That's a fair point)، واقفل بأدب (Let's agree to disagree).",
+  "<p>تخيّل إنك في البودكاست، وفيه ناس مش موافقة وعايز تكسب احترامهم.</p><p>مثال: I'd argue that students should use AI, but only after they try alone. When I write first and check later, I remember more.</p><p>I see the other side's point: some students just copy. To be fair, I did that once, and my teacher knew immediately.</p><p>It depends on how you use it. If you still think AI is dangerous, let's agree to disagree.</p><p>الاعتراف بنقطة ضدك مع موقف حقيقي أقوى من عشر أدلة.</p>"
  ]
 }

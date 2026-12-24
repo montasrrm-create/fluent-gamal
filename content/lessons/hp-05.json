@@ -10,42 +10,50 @@
   [
    "suspect",
    "مشتبه فيه",
-   "There are three suspects."
+   "There are three suspects.",
+   "<p>الناس اللي المحقق شاكك فيهم. لسه مفيش حد مذنب، مجرد شك.</p><p>النطق بيفرق هنا: كاسم الضغط على الأول «سَسپِكت»، وكفعل معناه «يشك» الضغط على الآخر «سَسپِكت».</p><p>في اللغز بتاعنا تلات suspects: شبح مشاغب، وولد متعجرف، وطالب جديد محدش يعرفه.</p>"
   ],
   [
    "evidence",
    "دليل / أدلة",
-   "We don't have enough evidence."
+   "We don't have enough evidence.",
+   "<p>كل حاجة بتثبت اللي حصل: صور، بصمات، شهود.</p><p>الكلمة دي <b>مابتتعدّش</b> في الإنجليزي، فمفيش evidences ولا an evidence. لو عايز دليل واحد قول a piece of evidence.</p>"
   ],
   [
    "clue",
    "طرف خيط / دليل صغير",
-   "The mud on his shoes was the first clue."
+   "The mud on his shoes was the first clue.",
+   "<p>حاجة صغيرة بتشاور على الحل بس مابتثبتوش لوحدها. الطين على الأرض clue، والكاميرا اللي صورت الحرامي evidence.</p><p>وفي الكلام اليومي: I have no clue يعني «ماعنديش أي فكرة».</p>"
   ],
   [
    "alibi",
    "حجة غياب (كنت فين وقتها)",
-   "She has a strong alibi."
+   "She has a strong alibi.",
+   "<p>لما المحقق يسألك «كنت فين الساعة 9؟» وتقدر تثبت إنك كنت في مكان تاني، يبقى معاك alibi.</p><p>النطق مفاجأة: «أَلِباي»، آخرها زي كلمة eye.</p>"
   ],
   [
    "motive",
    "دافع",
-   "What was his motive?"
+   "What was his motive?",
+   "<p>السبب اللي يخلي حد يعمل الجريمة: فلوس، أو انتقام، أو غيرة.</p><p>وجود motive مش معناه إن الشخص عملها. نص المدرسة ممكن يكون عندها سبب تزعّل مدرس!</p>"
   ],
   [
    "guilty",
    "مذنب",
-   "He looked guilty."
+   "He looked guilty.",
+   "<p>ليها معنيين جنب بعض: مذنب فعلًا، أو <b>حاسس بالذنب</b>.</p><p>لو أكلت آخر حتة كيكة وأخوك بيدوّر عليها، إنت الاتنين: You are guilty, and you feel guilty.</p><p>حرف الـ u مابيتنطقش: «جِلتي».</p>"
   ],
   [
    "innocent",
    "بريء",
-   "She's innocent — she was in class."
+   "She's innocent — she was in class.",
+   "<p>عكس guilty. وبتتقال كمان على حد بريء وطيب زي الأطفال.</p><p>الضغط على أول مقطع: «إِنَسِنت».</p>"
   ],
   [
    "accuse (someone of)",
    "يتهم (حد بـ)",
-   "Don't accuse me of lying!"
+   "Don't accuse me of lying!",
+   "<p>بعدها الشخص، وبعده of، وبعدها التهمة: accuse Tom of stealing.</p><p>لو التهمة فعل، حطه بـ ing لأنه جاي بعد of.</p><p>الغلطة المشهورة accuse him with، لأننا بنفكر في «بـ» بالعربي.</p>"
   ]
  ],
  "gloss": [
@@ -98,27 +106,27 @@
   [
    "Draco had an ___: fifty people saw him at breakfast.",
    "alibi",
-   "كلمة alibi معناها دليل إنك كنت في مكان تاني، و fifty people شهود على ده."
+   "<p>خمسين واحد شافوه بيفطر وقت السرقة، يعني عنده إثبات إنه كان في مكان تاني: alibi.</p><p>كلمة motive كانت هتبقى السبب اللي يخليه يسرق، وده موجود عنده فعلًا، لأن المدرس إدّاله درجة وحشة. بس الجملة بتتكلم عن <b>مكانه</b>، مش عن السبب.</p><p>وخد بالك من an قبل الفراغ: الكلمة لازم تبدأ بصوت متحرك.</p>"
   ],
   [
    "The mud on his boots was an important ___.",
    "clue",
-   "كلمة clue معناها علامة بتساعد في الحل، زي الطين على الجزمة."
+   "<p>الطين مش بيقول «توم سرق»، هو بيشاور ناحيته بس. أي حاجة صغيرة تفتح لك طريق الحل اسمها clue.</p><p>كلمة evidence قريبة في المعنى، بس مابتجيش بعد an، لأنها مابتتعدّش.</p>"
   ],
   [
    "Peeves loves chaos, so he had a ___.",
    "motive",
-   "كلمة motive معناها الدافع. حبه للفوضى هو السبب اللي يخليه يعملها."
+   "<p>بيحب الفوضى، وده <b>السبب</b> اللي يخليه يعملها: motive.</p><p>خلي الأربع أسئلة دول في دماغك زي أي محقق:</p><ul><li>ليه يعملها؟ motive</li><li>كان فين؟ alibi</li><li>إيه اللي بيشاور عليه؟ clue</li><li>إيه اللي بيثبت؟ evidence</li></ul>"
   ],
   [
    "We can't arrest him. We need more ___.",
    "evidence",
-   "كلمة evidence معناها أدلة، ومابتتعدّش، فمن غير s بعد more."
+   "<p>عشان تقبض على حد محتاج إثبات قوي، مش إحساس: evidence.</p><p>كلمة more ممكن ييجي بعدها جمع زي more clues، أو كلمة مابتتعدّش زي more evidence. ولو اخترت clue كان لازم s.</p>"
   ],
   [
    "She was in class all morning, so she's ___.",
    "innocent",
-   "كلمة innocent معناها بريء، ووجودها في الفصل بيثبت ده."
+   "<p>كانت في الفصل طول الصبح، يبقى مستحيل تكون هي: innocent.</p><p>كلمة so معناها «فـ»، يعني اللي بعدها نتيجة. والنتيجة الطبيعية لحد عنده حجة غياب إنه بريء، مش guilty.</p>"
   ]
  ],
  "quiz": [
@@ -131,7 +139,7 @@
     "He has no motive"
    ],
    1,
-   "Peeves بيوقّع الحاجات بعد ثواني، يبقى <b class='en'>he can't have carried it</b>."
+   "<p>الشبح بيوقّع أي حاجة بعد ثواني، والعصاية لازم حد يشيلها ويمشي بيها لبرّه القلعة. مستحيل!</p><p>لاحظ إن <b>عنده</b> motive، لأنه بيحب الفوضى، فآخر اختيار عكس القصة.</p><p>واللي كان في الفطار هو دراكو، مش هو.</p>"
   ],
   [
    "\"He must have come from the greenhouses.\" How sure is Hermione?",
@@ -142,7 +150,7 @@
     "She's joking"
    ],
    2,
-   "كلمة must have معناها استنتاج قوي من دليل، يعني شبه متأكدة. لو مش متأكدة كانت هتقول might have."
+   "<p>هيرميون شافت الطين واستنتجت. لما الدليل يخليك شبه متأكد بتقول must have.</p><p>تخيّل سلّم الثقة وإنت بتحقق:</p><ul><li>must have: أكيد حصل</li><li>might have: يمكن حصل</li><li>can't have: مستحيل يكون حصل</li></ul><p>هي مش 100% لأنها ماشافتوش بعينيها، ورون فعلًا اعترض عليها.</p>"
   ],
   [
    "Which sentence means 'it was a mistake not to ask'?",
@@ -153,7 +161,7 @@
     "I might have asked."
    ],
    1,
-   "كلمة should have asked معناها كان المفروض أسأل وماسألتش، وده ندم. أما must have asked فمعناها أكيد سألت."
+   "<p>توم ندمان: كان المفروض يستأذن وماستأذنش. ده بالظبط معنى should have asked.</p><p>الحاجة <b>ماحصلتش</b>، وإنت بتقول إنها كانت الصح.</p><p>الاختيار must have asked شكله قريب، بس معناه العكس تقريبًا: «أكيد سألت». و might have asked معناها «يمكن أكون سألت».</p>"
   ],
   [
    "You're the detective. What would YOU do with Tom?",
@@ -164,50 +172,60 @@
     "Ask for more evidence first"
    ],
    -1,
-   "في القصة، Flitwick سامحه، بس خلاه ينضّف الفصل أسبوع. جرّب تقول رأيك بالإنجليزي: <span class='en'>I would… because…</span>"
+   "<p>هنا مفيش صح وغلط، إنت القاضي. المهم تقول رأيك وسببه.</p><p>ابدأ بـ I would، لأنك بتتخيل نفسك مكانهم: I would give him a second chance, because he only wanted to borrow it.</p><p>أو لو قلبك جامد: I would make him say sorry in public, because he must learn.</p>"
   ]
  ],
  "order": [
   {
    "en": "He must have taken the wand",
    "ar": "أكيد هو اللي خد العصاية",
-   "why": "كلمة must have وبعدها التصريف التالت taken، والمعنى أكيد خدها."
+   "why": "<p>ابدأ بالشخص He، وبعده الاستنتاج must have، وبعده التصريف التالت taken.</p><p>الجزء ده ثابت مع أي استنتاج عن الماضي: must have gone, must have seen, must have forgotten.</p><p>في النطق have بتبقى خفيفة خالص: «ماستَڤ».</p>"
   },
   {
    "en": "She can't have done it",
    "ar": "مستحيل تكون هي اللي عملتها",
-   "why": "كلمة can't have وبعدها done، والمعنى مستحيل تكون عملتها."
+   "why": "<p>عكس must have مش mustn't have، العكس هو <b>can't have</b>. يعني مستحيل يكون حصل.</p><p>الترتيب: She، وبعدها can't have، وبعدها التصريف التالت done، وبعدين it.</p>"
   },
   {
    "en": "I should have asked first",
    "ar": "كان المفروض أستأذن الأول",
-   "why": "كلمة should have وبعدها asked، والمعنى كان المفروض أسأل."
+   "why": "<p>كلمة should have معاها إحساس «ياريتني». الترتيب: I should have، وبعدها asked، وكلمة first في الآخر.</p><p>حتى لو الموضوع بسيط بتنفع كل يوم: I should have slept early.</p>"
   }
  ],
  "translate": [
   {
    "ar": "دراكو مستحيل يكون عملها، عشان كان في الفطار.",
    "en": "Draco can't have done it because he was at breakfast.",
-   "why": "عنده حجة غياب، فالاستنتاج can't have done. و because بعدها جملة."
+   "why": "<p>«مستحيل يكون عملها» كلها بتتلخص في can't have done it. ماتترجمش كلمة «مستحيل» لوحدها.</p><p>و because بعدها جملة كاملة فيها فعل: he was at breakfast.</p><p>ومن غير the قبل breakfast، لأن الوجبات مابتاخدش the.</p>"
   },
   {
    "ar": "ماتتهمش حد إنه سرق من غير أي دليل.",
    "en": "Don't accuse someone of stealing without any evidence.",
-   "why": "كلمة accuse معاها of، وبعد of الفعل بياخد ing. و without any = من غير أي."
+   "why": "<p>ده نهي، فابدأ بـ Don't.</p><p>بعدين التركيبة: accuse + الشخص + of + فعل بـ ing. الشخص هنا someone، والفعل stealing.</p><p>«من غير أي» = without any، وبعدها evidence من غير s.</p>"
   },
   {
    "ar": "أكيد راح الصوبة الأول، فيه طين على جزمته.",
    "en": "He must have gone to the greenhouses first; there's mud on his boots.",
-   "why": "الطين دليل قوي، فقلنا must have gone. التصريف التالت من go هو gone مش went."
+   "why": "<p>عندك دليل قدام عينك (الطين)، فالاستنتاج قوي: must have.</p><p>وبعدها التصريف التالت من go، وهو gone. كلمة went ماضي بس، وماتجيش بعد have أبدًا.</p><p>و boots جمع، لأن محدش بيمشي بفردة واحدة.</p>"
   }
  ],
  "shadow": [
-  "He must have come from the greenhouses.",
-  "She can't have done it. She has an alibi.",
-  "I should have asked first."
+  {
+   "en": "He must have come from the greenhouses.",
+   "why": "<p>كلمة must have بتتلزق: «ماستَڤ»، وحرف الـ h بيختفي.</p><p>الضغط على must وعلى green في greenhouses. قولها بصوت محقق واثق من نفسه.</p>"
+  },
+  {
+   "en": "She can't have done it. She has an alibi.",
+   "why": "<p>الضغط على can't، لأن الجملة كلها مبنية على النفي. لو قلتها ضعيفة هتتسمع can والمعنى يتقلب.</p><p>وكلمة alibi آخرها زي eye: «أَلِباي».</p>"
+  },
+  {
+   "en": "I should have asked first.",
+   "why": "<p>should have بتتقال «شودَڤ». و asked حرف الـ k فيها بيختفي تقريبًا: «آست».</p><p>الضغط على should، عشان إحساس الندم يبان.</p>"
+  }
  ],
  "mission": [
   "Be the detective: something went missing or wrong at home, school or work. In 4–6 sentences say who had a motive, who had the chance, what evidence you have, and your conclusion. Use must have / can't have / might have.",
-  "مثال: My brother had a motive, but he can't have done it because… It must have been… because there was…"
+  "مثال: My brother had a motive, but he can't have done it because… It must have been… because there was…",
+  "<p>أحلى قضية هي اللي من بيتك: مين أكل الشوكولاتة؟ فين ريموت التليفزيون؟</p><p>امشي زي المحقق: مشتبه فيه، وسبب، وحجة غياب، وبعدين الدليل والحكم.</p><p>مثال: Someone ate my cake last night. My brother had a motive, but he can't have done it because he was asleep. My sister might have seen it in the fridge. Then I found chocolate on my dad's shirt. It must have been him!</p><p>راجع حاجة واحدة قبل ما تبعت: بعد have لازم تصريف تالت، زي eaten و done و seen.</p>"
  ]
 }

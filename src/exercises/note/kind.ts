@@ -8,7 +8,7 @@ export const NoteData = z.object({
   /** Arabic, may hold English words: "make ولا do ولا take؟" */
   title: arabic(60),
   /** the explanation: whitelisted HTML, English pieces in class="en" */
-  html: rich(1000),
+  html: rich(),
   /** English example sentences, each with a speak button */
   examples: z.array(english(140)).min(1).max(6).optional(),
 }).strict();

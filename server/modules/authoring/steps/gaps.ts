@@ -2,11 +2,12 @@
 import { columns, WHY } from "../objectRows.ts";
 import { example, listSchema, type LessonStep } from "../step.ts";
 
-const shape = [["She never ___.", "gives up", "كلمة She مفرد، فالفعل بياخد s: gives up. أما give up فمع I و they."]];
+const shape = [["She tries again and again. She never ___.", "gives up",
+  "<p>الجملة بتقول إنها حاولت تاني وتالت، يعني كمّلت ومابطّلتش.</p><p>الفعل اللي معناه «يستسلم» هو give up، ومع never المعنى بيتقلب: never gives up يعني عمرها ما بتستسلم.</p><p>وليه gives بالـ s؟ لأن She مفرد، والمضارع مع he و she و it بياخد s. لو الكلام عن they كنا هنقول They never give up.</p>"]];
 
 export const gaps: LessonStep = {
   key: "gaps", required: true, shape,
-  schema: listSchema(`3-10, ["sentence with ___", "answer", "why it is right, in Arabic (required)"]: ${example(shape)}`),
+  schema: listSchema(`3-10, ["sentence with ___", "answer", "why (required): the full reason in Arabic, as you would explain it to someone who got it wrong"]: ${example(shape)}`),
   guide: `- gaps (required, 3–10): ["sentence with ___ (exactly three underscores, once)", "answer", "why (rich Arabic, REQUIRED)"]. All answers of the lesson are offered as the choices for every gap, so use at least 2 different answers.`,
   fromObject: columns(["sentence", "text", "question"], ["answer"], WHY),
   check(value, report) {

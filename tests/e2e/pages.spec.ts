@@ -44,6 +44,14 @@ for (const type of ["story", "words", "gaps", "quiz", "order", "translate", "sha
   });
 }
 
+test("practice shadow: saying the sentence explains how it sounds", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, "MediaRecorder", { value: undefined }));   // no mic: «قلتها»
+  const errors = await openAs(page, LEARNER, "/practice.html?type=shadow");
+  await button(page, /قلتها/).click();
+  await expect(page.locator("[data-src='ui/Why/Why.tsx']")).toBeVisible();
+  await looksRight(page, "practice-shadow-why", errors);
+});
+
 test("review: mistakes of every form explain the answer; the hub counts go down only when right", async ({ page }) => {
   const errors = await openAs(page, LEARNER, "/review.html");
   await button(page, "راجع غلطاتك").click();
@@ -58,7 +66,12 @@ test("review: mistakes of every form explain the answer; the hub counts go down 
   await button(page, "رجوع للمراجعة").click();
   await button(page, "راجع الكلمات").click();
   await looksRight(page, "review-word", errors);
-  for (let i = 0; i < 2; i++) { await button(page, "اقلب الكارت").click(); await button(page, "عرفتها").click(); }
+  for (let i = 0; i < 2; i++) {
+    await button(page, "اقلب الكارت").click();
+    await expect(page.locator("[data-src='ui/Why/Why.tsx']")).toBeVisible();   // the word's own explanation
+    await looksRight(page, `review-word-why-${i}`, errors);
+    await button(page, "عرفتها").click();
+  }
   await expect(page.getByText("خلّصت الكلمات")).toBeVisible();
 });
 

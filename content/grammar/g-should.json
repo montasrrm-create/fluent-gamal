@@ -21,7 +21,7 @@
     "must have told"
    ],
    "هاري كان المفروض يقول لدمبلدور على الصوت.",
-   "Harry ماقالش، وده لوم على الماضي، فبنستخدم should have + التصريف التالت told. أما must have told فمعناها إنه أكيد قال."
+   "<p>هاري سمع صوت في الحيطان وسكت! كان المفروض يقول: should have told.</p><p>must have told معناها إنه أكيد قال، والمشكلة كلها إنه ماقالش.</p>"
   ],
   [
    "The door is open. Someone {must have opened} it.",
@@ -31,7 +31,7 @@
     "must opened"
    ],
    "الباب مفتوح. أكيد حد فتحه.",
-   "الباب المفتوح دليل قوي، فبنستنتج إن حد أكيد فتحه: must have opened. وماينفعش نشيل have."
+   "<p>الباب مفتوح، والبيبان مابتفتحش نفسها (إلا في هوجورتس). استنتاج قوي: must have opened.</p><p>should have هتلوم حد على إنه مافتحوش.</p>"
   ],
   [
    "It {can't have been} Hagrid — he was with us all night.",
@@ -41,7 +41,7 @@
     "can't be been"
    ],
    "مستحيل يكون هاجريد، ده كان معانا طول الليل.",
-   "فيه دليل ينفي التهمة (كان معانا طول الليل)، فبنقول can't have been = مستحيل يكون هو."
+   "<p>كان معانا طول الليل، شهود كتير: can't have been.</p><p>مستحيل عن الماضي = can't have + تصريف تالت.</p>"
   ],
   [
    "Ron isn't answering. He {might have fallen} asleep.",
@@ -51,7 +51,7 @@
     "must fall"
    ],
    "رون مش بيرد. يمكن نام.",
-   "إحنا مش متأكدين، النوم مجرد احتمال، فبنستخدم might have. وبعد have التصريف التالت fallen."
+   "<p>مش بيرد، ويمكن نايم ويمكن بياكل. ده رون. احتمال: might have fallen.</p><p>fallen التصريف التالت، و have إجبارية.</p>"
   ],
   [
    "You {shouldn't have said} that to Hermione.",
@@ -61,7 +61,7 @@
     "shouldn't have say"
    ],
    "ماكانش المفروض تقول كده لهيرميون.",
-   "هو قال فعلًا وده كان غلط، فاللوم بيبقى shouldn't have + التصريف التالت said."
+   "<p>الكلام خرج خلاص، ومش هيرجع: shouldn't have said.</p><p>لوم على حاجة <b>حصلت</b>. لو لسه هيقولها كنا نقول shouldn't say.</p>"
   ],
   [
    "Malfoy looks happy. He {must have won} something.",
@@ -71,7 +71,7 @@
     "must won"
    ],
    "مالفوي باين عليه مبسوط. أكيد كسب حاجة.",
-   "فرحته دليل، فبنستنتج إنه أكيد كسب: must have won. كلمة can't have بتعكس المعنى."
+   "<p>مالفوي مبسوط، ودي مش عادته. أكيد فيه سبب: must have won.</p>"
   ],
   [
    "I {should have studied} harder for the exam.",
@@ -81,7 +81,7 @@
     "should have study"
    ],
    "كان المفروض أذاكر أكتر للامتحان.",
-   "ده ندم على حاجة ماعملتهاش، فبنقول should have studied. أما must have studied فاستنتاج إنك أكيد ذاكرت."
+   "<p>ندمان بعد ما النتيجة طلعت: should have studied.</p><p>must have studied استنتاج، كأنك نسيت إذا كنت ذاكرت ولا لأ!</p>"
   ],
   [
    "She {can't have seen} us — it was too dark.",
@@ -91,7 +91,7 @@
     "can't saw"
    ],
    "مستحيل تكون شافتنا، الدنيا كانت ضلمة جدًا.",
-   "الضلمة دليل إنها ماشافتناش، فبنقول can't have seen. الاستنتاج المنفي بـ can't مش mustn't."
+   "<p>ضلمة، فمستحيل: can't have seen.</p><p>عكس must have هو can't have. و mustn't مالهاش مكان في الاستنتاج.</p>"
   ],
   [
    "The founder {should have checked} the numbers before the pitch.",
@@ -101,7 +101,7 @@
     "can't have checked"
    ],
    "صاحب الشركة كان المفروض يراجع الأرقام قبل العرض.",
-   "هو ماراجعش الأرقام، وده لوم، فبنقول should have checked. ماينفعش should have check لأن بعد have تصريف تالت."
+   "<p>دخل قدام الـ Sharks من غير ما يراجع أرقامه: should have checked.</p><p>بعد have لازم checked. والـ Sharks شمّوا الدم.</p>"
   ],
   [
    "The cake is gone. The twins {must have eaten} it!",
@@ -111,7 +111,7 @@
     "must ate"
    ],
    "التورتة اختفت. أكيد التوأم أكلوها!",
-   "التورتة اختفت، وده دليل قوي على التوأم، فبنقول must have eaten."
+   "<p>التورتة اختفت والتوأم في المكان. قضية مقفولة: must have eaten.</p><p>eat ← ate ← eaten، والتالت هو المطلوب.</p>"
   ],
   [
    "\"Where's my wand?\" \"You {might have left} it in class.\"",
@@ -121,7 +121,7 @@
     "might left"
    ],
    "«العصاية بتاعتي فين؟» «يمكن سبتها في الفصل».",
-   "هو بيقترح احتمال ومش متأكد، فبنستخدم might have + التصريف التالت left."
+   "<p>«يمكن»: might have left.</p><p>leave ← left، والماضي والتالت زي بعض.</p>"
   ],
   [
    "They lost. They {should have practised} more.",
@@ -131,7 +131,7 @@
     "should have practise"
    ],
    "خسروا. كان المفروض يتمرنوا أكتر.",
-   "خسروا لأنهم ماتمرنوش كفاية، وده لوم على الماضي: should have practised."
+   "<p>خسروا، والتمرين هو اللي كان ناقص: should have practised.</p><p>have وبعدها ed. الاختيارات التانية كل واحد نسي حتة.</p>"
   ]
  ]
 }

@@ -20,7 +20,7 @@
     "must being"
    ],
    "ar": "بيتاوب طول اليوم. أكيد تعبان.",
-   "why": "التاوب طول اليوم دليل قوي على التعب، فبنقول must be. كلمة mustn't be معناها ممنوع يبقى تعبان."
+   "why": "<p>بيتاوب طول اليوم، إيه تاني ممكن يكون؟ الدليل قوي، فـ must be.</p><p>mustn't be معناها «ممنوع يكون تعبان»، كأن فيه لافتة على الحيطة.</p>"
   },
   {
    "sentence": "He just ate a huge meal. He {can't be} hungry.",
@@ -30,7 +30,7 @@
     "can't being"
    ],
    "ar": "لسه واكل وجبة كبيرة. مستحيل يكون جعان.",
-   "why": "لسه واكل وجبة كبيرة، والدليل بينفي الجوع، فبنقول can't be. ومانقولش mustn't في الاستنتاج."
+   "why": "<p>لسه قايم من على السفرة. جعان إزاي؟ مستحيل: can't be.</p><p>عكس must be هو can't be، احفظهم كزوج. إلا لو أمك هي اللي بتسأل، ساعتها إنت دايمًا جعان.</p>"
   },
   {
    "sentence": "She isn't replying. She {might be} busy.",
@@ -40,7 +40,7 @@
     "might being"
    ],
    "ar": "مش بترد. يمكن مشغولة.",
-   "why": "عدم الرد ممكن يكون ليه أسباب كتير، يعني احتمال، فبنقول might be من غير to."
+   "why": "<p>مش بترد، والأسباب كتير: نايمة، في اجتماع، أو شايفة الرسالة وساكتة. طالما احتمال، might be.</p><p>وبعد might مفيش to: might be على طول.</p>"
   },
   {
    "sentence": "They drive a Ferrari. They {must be} rich.",
@@ -50,7 +50,7 @@
     "must are"
    ],
    "ar": "سايقين فيراري. أكيد أغنيا.",
-   "why": "الفيراري دليل قوي على الغنى، فبنقول must be. بعد must بتيجي be على أصلها، مش are."
+   "why": "<p>فيراري! دليل بصوت عالي: must be rich.</p><p>بعد must الفعل على أصله be، حتى مع They. must are مش موجودة.</p>"
   },
   {
    "sentence": "That {can't be} Sara — she's in London this week.",
@@ -60,7 +60,7 @@
     "isn't must"
    ],
    "ar": "دي مستحيل تكون سارة، هي في لندن الأسبوع ده.",
-   "why": "هي في لندن، فمستحيل تكون اللي قدامنا: can't be. كلمة must be كانت هتقول أكيد هي."
+   "why": "<p>سارة في لندن، ودي قدامنا في القاهرة. فمستحيل تكون هي: can't be.</p><p>وده بالظبط الاستخدام: عينك بتقول حاجة، والدليل بيقولك لأ.</p>"
   },
   {
    "sentence": "He keeps checking his phone. He {could be} waiting for a call.",
@@ -70,7 +70,7 @@
     "could waiting"
    ],
    "ar": "عمّال يبص في تليفونه. يمكن مستني مكالمة.",
-   "why": "إحنا بنخمّن سبب من أسباب كتير، فبنقول could be waiting. وماينفعش نشيل be."
+   "why": "<p>بيبص في موبايله كل شوية. ممكن مستني مكالمة، وممكن زهقان بس. احتمال: could be.</p><p>وبعدها waiting لأن الانتظار شغال دلوقتي، و be ماتتشالش.</p>"
   },
   {
    "sentence": "You've been working for 12 hours. You {must be} exhausted!",
@@ -80,7 +80,7 @@
     "must been"
    ],
    "ar": "بقالك 12 ساعة شغال. أكيد مهدود!",
-   "why": "12 ساعة شغل دليل قوي على التعب، فبنقول must be."
+   "why": "<p>12 ساعة! أي حد هيبقى مهدود: must be exhausted.</p><p>وexhausted أقوى من tired، يعني البطارية 1%.</p>"
   },
   {
    "sentence": "Someone's knocking. It {might be} the delivery guy.",
@@ -90,7 +90,7 @@
     "might is"
    ],
    "ar": "حد بيخبط. يمكن الدليفري.",
-   "why": "مش عارفين مين اللي بيخبط، والدليفري احتمال، فبنقول might be."
+   "why": "<p>حد بيخبط ومحدش شايفه. الدليفري احتمال، وممكن تبقى الجارة عايزة بصل: might be.</p><p>لو كنت طالب بيتزا من نص ساعة، كنت هتقول must be.</p>"
   },
   {
    "sentence": "She speaks five languages. She {must be} very smart.",
@@ -100,7 +100,7 @@
     "might being"
    ],
    "ar": "بتتكلم 5 لغات. أكيد ذكية جدًا.",
-   "why": "خمس لغات دليل قوي، فبنستنتج بـ must be. كلمة mustn't هنا معناها ممنوع وناقصها be."
+   "why": "<p>خمس لغات! must be very smart، استنتاج منطقي.</p><p>mustn't هنا معناها ممنوع تكون ذكية، وكمان ناقصها be.</p>"
   },
   {
    "sentence": "This video has 2 views. It {can't be} viral.",
@@ -110,7 +110,7 @@
     "can't been"
    ],
    "ar": "الفيديو ده عليه مشاهدتين. مستحيل يكون viral.",
-   "why": "مشاهدتين بس دليل إنه مش منتشر، فبنقول can't be."
+   "why": "<p>مشاهدتين. واحدة منه، والتانية من مامته. مستحيل يكون viral: can't be.</p>"
   },
   {
    "sentence": "He's smiling at his phone. He {must be} texting someone special.",
@@ -120,7 +120,7 @@
     "might texting"
    ],
    "ar": "بيبتسم لتليفونه. أكيد بيكلم حد مميز.",
-   "why": "الابتسامة دليل، والفعل شغال دلوقتي، فبنقول must be + texting. من غير be التركيب ناقص."
+   "why": "<p>بيبتسم لتليفونه، فأكيد بيكلم حد: must be texting.</p><p>لما الفعل شغال دلوقتي، الترتيب must + be + ing. شيل be والجملة تقع.</p>"
   },
   {
    "sentence": "I'm not sure where Omar is. He {may be} at the gym.",
@@ -130,7 +130,7 @@
     "may being"
    ],
    "ar": "مش متأكد عمر فين. يمكن في الجيم.",
-   "why": "جملة I'm not sure معناها إنه احتمال، فبنقول may be. وخد بالك إنها كلمتين، لأن maybe كلمة واحدة معناها «يمكن»."
+   "why": "<p>I'm not sure، فإحنا في منطقة «يمكن»: may be.</p><p>وخد بالك من المسافة: may be كلمتين (فعل)، و maybe كلمة واحدة بتيجي في أول الجملة: Maybe he's at the gym.</p>"
   }
  ]
 }

@@ -21,7 +21,7 @@
     "more colder"
    ],
    "أنا أبرد من ديسمبر.",
-   "كلمة than معناها مقارنة بين اتنين، و cold قصيرة فبتاخد er. و more colder فيها علامتين مقارنة."
+   "<p>than بتقول إننا بنقارن اتنين: أنا وديسمبر. cold قصيرة، فبنزوّد er: colder.</p><p>more colder فيها علامتين مقارنة، زي ما تلبس جاكيتين. واحد بيدفّي كفاية.</p>"
   ],
   [
    "My flow is {better} than yours.",
@@ -31,7 +31,7 @@
     "best"
    ],
    "الفلو بتاعي أحسن من بتاعك.",
-   "كلمة good شاذة: المقارنة منها better. ومانحطش more قبلها لأنها مقارنة جاهزة."
+   "<p>good متمردة: مش بتاخد er، بتتغيّر كلها وتبقى better.</p><p>و better جواها معنى «أكتر» جاهز، فمش محتاجة more.</p>"
   ],
   [
    "He's the {most dangerous} MC in the city.",
@@ -41,7 +41,7 @@
     "most dangerousest"
    ],
    "هو أخطر MC في المدينة.",
-   "كلمة the و in the city معناهم الأول على الكل. وكلمة dangerous طويلة، فبنستخدم most من غير est."
+   "<p>في المدينة كلها، يبقى الأول على الكل: the most dangerous.</p><p>dangerous كلمة طويلة، فمابنلزقش فيها est. بنحط most قدامها وهي زي ما هي.</p>"
   ],
   [
    "Your bars are {worse} than last time.",
@@ -51,7 +51,7 @@
     "worst"
    ],
    "الـ bars بتاعتك أوحش من المرة اللي فاتت.",
-   "كلمة bad شاذة: المقارنة منها worse. كلمة worst معناها الأوحش على الكل، و than محتاجة مقارنة."
+   "<p>bad كمان متمردة: bad ← worse ← worst.</p><p>than محتاجة مقارنة بين مرتين، يبقى worse. لو worst، يبقى الأوحش في التاريخ كله، وده كلام كبير.</p>"
   ],
   [
    "This is the {best} battle of the year!",
@@ -61,7 +61,7 @@
     "goodest"
    ],
    "دي أحسن باتل في السنة!",
-   "كلمة of the year معناها الأول على كل الباتلات، والأعلى من good هو best."
+   "<p>of the year يعني كل باتلات السنة، والأولى عليهم: the best.</p><p>better بتقارن اتنين بس، زي better than last week.</p>"
   ],
   [
    "She's {faster} than any rapper I know.",
@@ -71,7 +71,7 @@
     "more faster"
    ],
    "هي أسرع من أي رابر أعرفه.",
-   "كلمة than معناها مقارنة، و fast قصيرة فبتاخد er. أما fastest فللأول على الكل."
+   "<p>fast قصيرة، وبعدها than: faster.</p><p>fastest محتاجة the قبلها ومابتجيش مع than.</p>"
   ],
   [
    "That was the {funniest} punchline tonight.",
@@ -81,7 +81,7 @@
     "funnyest"
    ],
    "دي كانت أضحك punchline الليلة.",
-   "كلمة the و tonight معناهم الأول الليلة دي. كلمة funny آخرها y، فبتتقلب i وبنزوّد est."
+   "<p>tonight يعني من بين كل اللي اتقال الليلة، والأضحك: the funniest.</p><p>funny آخرها y، فبتتقلب i وبعدها est. وفي الكتابة funnyest غلطة إملا مشهورة.</p>"
   ],
   [
    "Your rhymes are {more predictable} than a weather app.",
@@ -91,7 +91,7 @@
     "more predictabler"
    ],
    "قوافيك متوقعة أكتر من أبلكيشن الطقس.",
-   "كلمة predictable طويلة، فالمقارنة بـ more قبلها، ومن غير er في آخرها."
+   "<p>جرّب تنطق predictabler. صعبة، صح؟ عشان كده الكلمات الطويلة بتاخد more قدامها: more predictable.</p><p>والتشبيه جامد: حتى أبلكيشن الطقس بيفاجئنا أحيانًا.</p>"
   ],
   [
    "I'm not as loud {as} him, but I'm smarter.",
@@ -101,7 +101,7 @@
     "so"
    ],
    "أنا مش عالي زيه، بس أذكى.",
-   "تركيب not as + صفة + as معناه «مش زي». كلمة than بتيجي مع er أو more بس."
+   "<p>as loud وبعدها لازم as تانية تقفل المقارنة. مع not معناها «مش زيه في الدرجة دي».</p><p>than مكانها مع louder. وهنا loud من غير er.</p>"
   ],
   [
    "He is {the hungriest} rapper in the league.",
@@ -111,7 +111,7 @@
     "the hungrier"
    ],
    "هو أجوع رابر في الدوري.",
-   "كلمة in the league معناها الأول على الكل، والأعلى محتاج the. hungry آخرها y، فبتبقى hungriest."
+   "<p>in the league يعني من بين كل اللي في الدوري، فمحتاجين the ومعاها est: the hungriest.</p><p>والـ y اتقلبت i. و hungry هنا يعني عايز يكسب، مش عايز كشري.</p>"
   ],
   [
    "Your career is {shorter} than your bars.",
@@ -121,7 +121,7 @@
     "more shorter"
    ],
    "مشوارك أقصر من الـ bars بتاعتك.",
-   "كلمة than معناها مقارنة، و short قصيرة فبتاخد er بس من غير more."
+   "<p>short قصيرة، زي معناها. فـ shorter than.</p><p>more short بتتفهم، بس ودن اللي بيتكلم إنجليزي هتوجعه.</p>"
   ],
   [
    "This beat is much {heavier} than the last one.",
@@ -131,7 +131,7 @@
     "heaviest"
    ],
    "البيت ده أتقل بكتير من اللي قبله.",
-   "كلمة much بتقوّي المقارنة، وبعدها heavier. الـ y في heavy بتتقلب i قبل er."
+   "<p>much قبل المقارنة معناها «بكتير»: much heavier.</p><p>لازم بعدها مقارنة، مش الأعلى. والـ y في heavy اتقلبت i.</p>"
   ],
   [
    "Who's the {greatest} of all time?",
@@ -141,7 +141,7 @@
     "greatiest"
    ],
    "مين أعظم واحد في التاريخ؟",
-   "كلمة of all time معناها الأعظم على الكل، و great قصيرة فبتاخد est."
+   "<p>of all time، من أول ما الناس اتخلقت: the greatest.</p><p>منها اختصار GOAT، يعني Greatest Of All Time. فلو حد قالك إنك goat، اشكره، مش قصده معزة.</p>"
   ]
  ]
 }

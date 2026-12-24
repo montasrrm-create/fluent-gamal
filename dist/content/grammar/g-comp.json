@@ -20,7 +20,7 @@
     "more colder"
    ],
    "ar": "أنا أبرد من ديسمبر.",
-   "why": "كلمة than معناها مقارنة بين اتنين، و cold قصيرة فبتاخد er. و more colder فيها علامتين مقارنة."
+   "why": "<p>than بتقول إننا بنقارن اتنين: أنا وديسمبر. cold قصيرة، فبنزوّد er: colder.</p><p>more colder فيها علامتين مقارنة، زي ما تلبس جاكيتين. واحد بيدفّي كفاية.</p>"
   },
   {
    "sentence": "My flow is {better} than yours.",
@@ -30,7 +30,7 @@
     "best"
    ],
    "ar": "الفلو بتاعي أحسن من بتاعك.",
-   "why": "كلمة good شاذة: المقارنة منها better. ومانحطش more قبلها لأنها مقارنة جاهزة."
+   "why": "<p>good متمردة: مش بتاخد er، بتتغيّر كلها وتبقى better.</p><p>و better جواها معنى «أكتر» جاهز، فمش محتاجة more.</p>"
   },
   {
    "sentence": "He's the {most dangerous} MC in the city.",
@@ -40,7 +40,7 @@
     "most dangerousest"
    ],
    "ar": "هو أخطر MC في المدينة.",
-   "why": "كلمة the و in the city معناهم الأول على الكل. وكلمة dangerous طويلة، فبنستخدم most من غير est."
+   "why": "<p>في المدينة كلها، يبقى الأول على الكل: the most dangerous.</p><p>dangerous كلمة طويلة، فمابنلزقش فيها est. بنحط most قدامها وهي زي ما هي.</p>"
   },
   {
    "sentence": "Your bars are {worse} than last time.",
@@ -50,7 +50,7 @@
     "worst"
    ],
    "ar": "الـ bars بتاعتك أوحش من المرة اللي فاتت.",
-   "why": "كلمة bad شاذة: المقارنة منها worse. كلمة worst معناها الأوحش على الكل، و than محتاجة مقارنة."
+   "why": "<p>bad كمان متمردة: bad ← worse ← worst.</p><p>than محتاجة مقارنة بين مرتين، يبقى worse. لو worst، يبقى الأوحش في التاريخ كله، وده كلام كبير.</p>"
   },
   {
    "sentence": "This is the {best} battle of the year!",
@@ -60,7 +60,7 @@
     "goodest"
    ],
    "ar": "دي أحسن باتل في السنة!",
-   "why": "كلمة of the year معناها الأول على كل الباتلات، والأعلى من good هو best."
+   "why": "<p>of the year يعني كل باتلات السنة، والأولى عليهم: the best.</p><p>better بتقارن اتنين بس، زي better than last week.</p>"
   },
   {
    "sentence": "She's {faster} than any rapper I know.",
@@ -70,7 +70,7 @@
     "more faster"
    ],
    "ar": "هي أسرع من أي رابر أعرفه.",
-   "why": "كلمة than معناها مقارنة، و fast قصيرة فبتاخد er. أما fastest فللأول على الكل."
+   "why": "<p>fast قصيرة، وبعدها than: faster.</p><p>fastest محتاجة the قبلها ومابتجيش مع than.</p>"
   },
   {
    "sentence": "That was the {funniest} punchline tonight.",
@@ -80,7 +80,7 @@
     "funnyest"
    ],
    "ar": "دي كانت أضحك punchline الليلة.",
-   "why": "كلمة the و tonight معناهم الأول الليلة دي. كلمة funny آخرها y، فبتتقلب i وبنزوّد est."
+   "why": "<p>tonight يعني من بين كل اللي اتقال الليلة، والأضحك: the funniest.</p><p>funny آخرها y، فبتتقلب i وبعدها est. وفي الكتابة funnyest غلطة إملا مشهورة.</p>"
   },
   {
    "sentence": "Your rhymes are {more predictable} than a weather app.",
@@ -90,7 +90,7 @@
     "more predictabler"
    ],
    "ar": "قوافيك متوقعة أكتر من أبلكيشن الطقس.",
-   "why": "كلمة predictable طويلة، فالمقارنة بـ more قبلها، ومن غير er في آخرها."
+   "why": "<p>جرّب تنطق predictabler. صعبة، صح؟ عشان كده الكلمات الطويلة بتاخد more قدامها: more predictable.</p><p>والتشبيه جامد: حتى أبلكيشن الطقس بيفاجئنا أحيانًا.</p>"
   },
   {
    "sentence": "I'm not as loud {as} him, but I'm smarter.",
@@ -100,7 +100,7 @@
     "so"
    ],
    "ar": "أنا مش عالي زيه، بس أذكى.",
-   "why": "تركيب not as + صفة + as معناه «مش زي». كلمة than بتيجي مع er أو more بس."
+   "why": "<p>as loud وبعدها لازم as تانية تقفل المقارنة. مع not معناها «مش زيه في الدرجة دي».</p><p>than مكانها مع louder. وهنا loud من غير er.</p>"
   },
   {
    "sentence": "He is {the hungriest} rapper in the league.",
@@ -110,7 +110,7 @@
     "the hungrier"
    ],
    "ar": "هو أجوع رابر في الدوري.",
-   "why": "كلمة in the league معناها الأول على الكل، والأعلى محتاج the. hungry آخرها y، فبتبقى hungriest."
+   "why": "<p>in the league يعني من بين كل اللي في الدوري، فمحتاجين the ومعاها est: the hungriest.</p><p>والـ y اتقلبت i. و hungry هنا يعني عايز يكسب، مش عايز كشري.</p>"
   },
   {
    "sentence": "Your career is {shorter} than your bars.",
@@ -120,7 +120,7 @@
     "more shorter"
    ],
    "ar": "مشوارك أقصر من الـ bars بتاعتك.",
-   "why": "كلمة than معناها مقارنة، و short قصيرة فبتاخد er بس من غير more."
+   "why": "<p>short قصيرة، زي معناها. فـ shorter than.</p><p>more short بتتفهم، بس ودن اللي بيتكلم إنجليزي هتوجعه.</p>"
   },
   {
    "sentence": "This beat is much {heavier} than the last one.",
@@ -130,7 +130,7 @@
     "heaviest"
    ],
    "ar": "البيت ده أتقل بكتير من اللي قبله.",
-   "why": "كلمة much بتقوّي المقارنة، وبعدها heavier. الـ y في heavy بتتقلب i قبل er."
+   "why": "<p>much قبل المقارنة معناها «بكتير»: much heavier.</p><p>لازم بعدها مقارنة، مش الأعلى. والـ y في heavy اتقلبت i.</p>"
   },
   {
    "sentence": "Who's the {greatest} of all time?",
@@ -140,7 +140,7 @@
     "greatiest"
    ],
    "ar": "مين أعظم واحد في التاريخ؟",
-   "why": "كلمة of all time معناها الأعظم على الكل، و great قصيرة فبتاخد est."
+   "why": "<p>of all time، من أول ما الناس اتخلقت: the greatest.</p><p>منها اختصار GOAT، يعني Greatest Of All Time. فلو حد قالك إنك goat، اشكره، مش قصده معزة.</p>"
   }
  ]
 }

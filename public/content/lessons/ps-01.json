@@ -130,47 +130,56 @@
      {
       "en": "confident",
       "ar": "واثق من نفسه",
-      "ex": "She's confident when she speaks."
+      "ex": "She's confident when she speaks.",
+      "why": "<p>مصدّق في نفسه ومش محتاج يثبت حاجة لحد. الاسم منها confidence.</p><p>وبعدها in أو about: confident in myself.</p><p>الـ confident بيدخل المكان ومش بيبص مين بيبص عليه.</p>"
      },
      {
       "en": "arrogant",
       "ar": "مغرور / متكبر",
-      "ex": "He's so arrogant — he never listens."
+      "ex": "He's so arrogant — he never listens.",
+      "why": "<p>ثقة زيادة ومعاها احتقار للناس.</p><p>الفرق في سؤال واحد: لما تصحّحله معلومة، يشكرك ولا يزعل؟ لو زعل، arrogant.</p>"
      },
      {
       "en": "stubborn",
       "ar": "عنيد",
-      "ex": "My dad is really stubborn."
+      "ex": "My dad is really stubborn.",
+      "why": "<p>دماغه ناشفة ومابيغيّرش رأيه. بتتقال على الأب، والحمار، والبرطمان اللي مش راضي يفتح.</p><p>النطق «ستَبِرن».</p>"
      },
      {
       "en": "ambitious",
       "ar": "طموح",
-      "ex": "She's very ambitious."
+      "ex": "She's very ambitious.",
+      "why": "<p>عنده هدف كبير وبيجري وراه. وبعدها for أو to: ambitious to succeed.</p>"
      },
      {
       "en": "introverted / an introvert",
       "ar": "انطوائي",
-      "ex": "Introverts need time alone."
+      "ex": "Introverts need time alone.",
+      "why": "<p>بيشحن طاقته لوحده. مش معناها مكسوف: ممكن يكون بيتكلم حلو جدًا، بس بعد الحفلة محتاج يومين في السرير.</p><p>كلمة introvert اسم فبتاخد an، و introverted صفة فمابتاخدش.</p>"
      },
      {
       "en": "outgoing",
       "ar": "اجتماعي / منفتح",
-      "ex": "He's outgoing and makes friends fast."
+      "ex": "He's outgoing and makes friends fast.",
+      "why": "<p>going out، يعني خارج للناس. بيكلم أي حد في أي طابور.</p><p>وعكسه introverted. والكلمة بتتكتب حتة واحدة.</p>"
      },
      {
       "en": "reliable",
       "ar": "يُعتمد عليه",
-      "ex": "He's reliable — he's never late."
+      "ex": "He's reliable — he's never late.",
+      "why": "<p>من rely on، يعني تعتمد على. قال هييجي الساعة 5، هتلاقيه 5 إلا خمسة.</p><p>وبتتقال على عربية كمان: a reliable car مابتسيبكش في نص الطريق.</p>"
      },
      {
       "en": "insecure",
       "ar": "مش واثق من نفسه / عنده عدم أمان",
-      "ex": "She feels insecure about her looks."
+      "ex": "She feels insecure about her looks.",
+      "why": "<p>in معناها «مش»، و secure «في أمان». يعني من جواه مش مطمّن لنفسه.</p><p>بيسأل كتير «شكلي حلو؟ زعلان مني؟». ومش عيب، كلنا insecure في حاجة.</p>"
      },
      {
       "en": "empathetic",
       "ar": "بيحس بالناس",
-      "ex": "A good doctor is empathetic."
+      "ex": "A good doctor is empathetic.",
+      "why": "<p>بيحط نفسه مكانك وبيحس باللي حاسس بيه.</p><p>فرّق بينها وبين sympathetic: دي معناها بيشفق عليك من برّه.</p>"
      }
     ]
    }
@@ -181,27 +190,33 @@
     "pairs": [
      [
       "confident",
-      "واثق من نفسه"
+      "واثق من نفسه",
+      "<p>مصدّق في نفسه ومش محتاج يثبت حاجة لحد. الاسم منها confidence.</p><p>وبعدها in أو about: confident in myself.</p><p>الـ confident بيدخل المكان ومش بيبص مين بيبص عليه.</p>"
      ],
      [
       "arrogant",
-      "مغرور / متكبر"
+      "مغرور / متكبر",
+      "<p>ثقة زيادة ومعاها احتقار للناس.</p><p>الفرق في سؤال واحد: لما تصحّحله معلومة، يشكرك ولا يزعل؟ لو زعل، arrogant.</p>"
      ],
      [
       "stubborn",
-      "عنيد"
+      "عنيد",
+      "<p>دماغه ناشفة ومابيغيّرش رأيه. بتتقال على الأب، والحمار، والبرطمان اللي مش راضي يفتح.</p><p>النطق «ستَبِرن».</p>"
      ],
      [
       "ambitious",
-      "طموح"
+      "طموح",
+      "<p>عنده هدف كبير وبيجري وراه. وبعدها for أو to: ambitious to succeed.</p>"
      ],
      [
       "introverted / an introvert",
-      "انطوائي"
+      "انطوائي",
+      "<p>بيشحن طاقته لوحده. مش معناها مكسوف: ممكن يكون بيتكلم حلو جدًا، بس بعد الحفلة محتاج يومين في السرير.</p><p>كلمة introvert اسم فبتاخد an، و introverted صفة فمابتاخدش.</p>"
      ],
      [
       "outgoing",
-      "اجتماعي / منفتح"
+      "اجتماعي / منفتح",
+      "<p>going out، يعني خارج للناس. بيكلم أي حد في أي طابور.</p><p>وعكسه introverted. والكلمة بتتكتب حتة واحدة.</p>"
      ]
     ]
    }
@@ -213,27 +228,27 @@
      {
       "text": "He never changes his mind, even when he's wrong. He's so ___.",
       "answer": "stubborn",
-      "why": "كلمة stubborn معناها عنيد، ومعناها موجود في الجملة: مابيغيّرش رأيه حتى لو غلطان."
+      "why": "<p>غلطان وعارف، ومابيغيّرش رأيه برضه. ده تعريف stubborn بالحرف.</p><p>arrogant ممكن تكون سبب، بس الجملة بتوصف <b>العِند</b> نفسه.</p>"
      },
      {
       "text": "She talks to everyone at parties. She's very ___.",
       "answer": "outgoing",
-      "why": "كلمة outgoing معناها اجتماعي، والدليل إنها بتكلم الناس كلها."
+      "why": "<p>بتكلم كل الناس في الحفلات. لو كانت introverted كنت هتلاقيها في المطبخ بتلعب مع القطة. يبقى outgoing.</p>"
      },
      {
       "text": "You can always trust him. He's really ___.",
       "answer": "reliable",
-      "why": "كلمة reliable معناها يُعتمد عليه، و always trust him بتشرحها."
+      "why": "<p>always trust him، تقدر تعتمد عليه دايمًا: reliable.</p><p>كلمة confident عن ثقته في <b>نفسه</b>، والجملة عن ثقتك <b>إنت</b> فيه. دي النقطة اللي بتلخبط بالعربي، لأن كلمة «ثقة» واحدة.</p>"
      },
      {
       "text": "He thinks he's better than everyone. He's ___.",
       "answer": "arrogant",
-      "why": "كلمة arrogant معناها مغرور، يعني شايف نفسه أحسن من الكل. confident بس معناها واثق."
+      "why": "<p>better than everyone، شايف نفسه فوق الناس: arrogant.</p><p>لو الجملة وقفت عند He believes in himself كانت هتبقى confident.</p>"
      },
      {
       "text": "She wants to be the CEO in five years. She's very ___.",
       "answer": "ambitious",
-      "why": "كلمة ambitious معناها طموح، والدليل إن عندها هدف كبير."
+      "why": "<p>مديرة في خمس سنين. هدف كبير بميعاد، يبقى ambitious.</p><p>كلمة confident ممكن تكون صح عنها برضه، بس دليل الجملة هو <b>الهدف</b>.</p>"
      }
     ]
    }
@@ -251,7 +266,7 @@
        "Confident is negative"
       ],
       "answer": 1,
-      "why": "<b>confident</b> صفة حلوة. <b>arrogant</b> وحشة: الشخص ده شايف نفسه أحسن من الكل."
+      "why": "<p>الاتنين واقفين رافعين راسهم، بس الـ confident بيقول «أنا كويس»، والـ arrogant بيقول «أنا أحسن منكم».</p><p>عشان كده واحدة مدح والتانية ذم، وآخر اختيارين عكسوهم.</p><p>وآدم في القصة عنده الاتنين، وده بيحصل كتير.</p>"
      },
      {
       "q": "Someone who understands how others feel is…",
@@ -262,7 +277,7 @@
        "arrogant"
       ],
       "answer": 0,
-      "why": "كلمة empathetic معناها بيحس باللي قدامه، وجاية من empathy. أما insecure فمعناها مش واثق في نفسه."
+      "why": "<p>بيفهم الناس حاسة بإيه: empathetic. الكلمة جواها path، من أصل يوناني معناه الإحساس، وهي نفسها اللي في sympathy.</p><p>الـ stubborn مابيسمعش، والـ arrogant مايهموش، والـ insecure مشغول بإحساسه هو.</p>"
      },
      {
       "q": "\"She's insecure\" means…",
@@ -273,7 +288,7 @@
        "She's dangerous"
       ],
       "answer": 1,
-      "why": "كلمة insecure عن الشخص معناها مش واثق في نفسه. أما «مش في أمان» فبنقول عنها not safe."
+      "why": "<p>أول اختيار فخ: secure فعلًا فيها معنى الأمان، بس لما نقول على <b>شخص</b> insecure يبقى الكلام عن ثقته في نفسه.</p><p>لو عايز «مش في أمان» قول She's not safe.</p>"
      },
      {
       "q": "The opposite of introverted:",
@@ -284,7 +299,7 @@
        "stubborn"
       ],
       "answer": 2,
-      "why": "كلمة introverted معناها انطوائي، وعكسها outgoing أو extroverted، يعني اجتماعي. أما shy و quiet فقريبين منها مش عكسها."
+      "why": "<p>الانطوائي طاقته لجوه، والـ outgoing طاقته لبرّه. حتى الكلمة فيها out.</p><p>shy و quiet شبه introverted، مش عكسها. ومش كل انطوائي مكسوف على فكرة.</p>"
      }
     ]
    }
@@ -296,12 +311,12 @@
      {
       "en": "He is confident but a bit arrogant",
       "ar": "هو واثق من نفسه، بس مغرور شوية",
-      "why": "كلمة is مرة واحدة بتشيل الصفتين. و a bit معناها شوية وبتيجي قبل الصفة."
+      "why": "<p>الشخص، وبعده is، وبعدها الصفة الحلوة، وبعد but اللي مش حلوة.</p><p>كلمة a bit معناها «شوية»، وبتلطّف الكلام، خصوصًا لو هو واقف جنبك.</p>"
      },
      {
       "en": "She is shy but very reliable",
       "ar": "هي خجولة، بس تقدر تعتمد عليها جدًا",
-      "why": "كلمة but بين صفتين عكس بعض، و very قبل الصفة reliable."
+      "why": "<p>نفس فكرة اللي قبلها بس بالعكس: الأضعف الأول shy، وبعد but الحلو very reliable.</p><p>في الإنجليزي اللي بعد but هو اللي بيفضل في الدماغ، فخلي الحلو في الآخر لو بتمدح.</p>"
      }
     ]
    }
@@ -313,17 +328,17 @@
      {
       "ar": "آدم واثق من نفسه، بس ساعات بيبقى مغرور وعنيد.",
       "en": "Adam is confident, but sometimes he can be arrogant and stubborn.",
-      "why": "كلمة can be معناها ساعات بيبقى. و sometimes جت في أول الجزء التاني."
+      "why": "<p>«ساعات بيبقى» = can be. مش معناها «يقدر»، معناها إن ده بيحصل أحيانًا.</p><p>وعشان كده مش محتاج تقول he is arrogant، اللي بتخليها صفة ثابتة فيه.</p>"
      },
      {
       "ar": "يوسف انطوائي، بس الفريق كله بيعتمد عليه.",
       "en": "Youssef is an introvert, but the whole team relies on him.",
-      "why": "كلمة rely معاها on. و team هنا مفرد، فقلنا relies بالـ s."
+      "why": "<p>«بيعتمد عليه» = relies on him. كلمة on هنا هي «على»، مريحة.</p><p>the whole team مفرد في الشكل، فالفعل relies بالـ s.</p><p>وكلمة introvert هنا اسم، فقبلها an.</p>"
      },
      {
       "ar": "الفريق الناجح فيه ناس شخصياتهم بتكمّل بعض.",
       "en": "A successful team has people whose personalities complete each other.",
-      "why": "كلمة whose معناها «اللي … بتاعتهم»، وبعدها الاسم على طول: whose personalities."
+      "why": "<p>«ناس شخصياتهم» = people whose personalities. كلمة whose هي اللي بتشيل معنى «بتاعتهم».</p><p>ماتقولش people that their personalities، دي ترجمة حرفية من العربي.</p><p>و each other = بعض.</p>"
      }
     ]
    }
@@ -333,13 +348,16 @@
    "data": {
     "items": [
      {
-      "en": "He's confident, but sometimes a bit arrogant."
+      "en": "He's confident, but sometimes a bit arrogant.",
+      "why": "<p>confident ضغطها على أولها: «كونفِدِنت».</p><p>خد سكتة بعدها، وبعدين sometimes a bit arrogant بصوت أوطى شوية، كأنك بتقول سر.</p>"
      },
      {
-      "en": "She's an introvert, but she's very reliable."
+      "en": "She's an introvert, but she's very reliable.",
+      "why": "<p>She's an introvert: الـ s بتلزق في an: «شيزَن».</p><p>كلمة introvert ضغطها على أولها، و reliable على لاي: «رِلايَبِل».</p>"
      },
      {
-      "en": "I can be really stubborn."
+      "en": "I can be really stubborn.",
+      "why": "<p>really معناها «بجد»، واضغط عليها.</p><p>can هنا خفيفة: «كِن». لو ضغطت عليها هتتسمع can't.</p>"
      }
     ]
    }
@@ -359,7 +377,8 @@
      "reliable",
      "insecure",
      "empathetic"
-    ]
+    ],
+    "why": "<p>اختار حد بتحبه فعلًا، والعيب يبقى من النوع اللي بيضحّك: أبوك اللي مابيسألش حد على الطريق.</p><p>الصفة لوحدها فاضية، والموقف هو اللي بيرسمها.</p><p>مثال: My dad is reliable. When my car broke down at midnight, he came in his pyjamas.</p><p>He's also outgoing: he knows every shop owner in our street. But he's extremely stubborn.</p><p>Last summer he drove for two hours in the wrong direction, because he didn't want to use the map.</p>"
    }
   }
  ],

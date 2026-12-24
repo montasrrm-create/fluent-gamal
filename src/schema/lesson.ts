@@ -19,7 +19,7 @@ export const Lesson = z.object({
   title: arabic(120),
   titleEn: english(120).optional(),
   minutes: z.number().int().min(1).max(60),
-  intro: rich(800).optional(),
+  intro: rich().optional(),
   words: z.array(Word).min(4).max(14),
   gloss: z.array(pair(60, 120)).max(40).optional(),
   /** the grammar unit practised in the middle of the lesson (a short round after the quiz) */

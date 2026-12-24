@@ -141,42 +141,50 @@
      {
       "en": "overvalued",
       "ar": "متقيّم بأكتر من حقه",
-      "ex": "The company is overvalued."
+      "ex": "The company is overvalued.",
+      "why": "<p>over يعني «زيادة»، و valued «متقيّم». يعني حد حاطط عليها سعر أكبر من حقها.</p><p>شقة بـ 10 مليون في شارع بيبيع بـ 3؟ دي overvalued.</p>"
      },
      {
       "en": "saturated market",
       "ar": "سوق مليان منافسين",
-      "ex": "Phone cases are a saturated market."
+      "ex": "Phone cases are a saturated market.",
+      "why": "<p>saturated زي سفنجة شربت ميه لحد ما مابقتش تاخد نقطة زيادة. السوق مليان ومفيش مكان لحد جديد.</p><p>لو عايز تدخله، لازم معاك حاجة مختلفة بجد.</p>"
      },
      {
       "en": "customer acquisition cost",
       "ar": "تكلفة جذب العميل الواحد",
-      "ex": "Their customer acquisition cost is too high."
+      "ex": "Their customer acquisition cost is too high.",
+      "why": "<p>بتصرف كام إعلانات وعروض عشان تجيب <b>زبون واحد</b>.</p><p>لو صرفت 1000 جنيه إعلانات وجالك 10 زباين، يبقى الواحد كلّفك 100. واختصارها CAC.</p>"
      },
      {
       "en": "patent",
       "ar": "براءة اختراع",
-      "ex": "Do you have a patent?"
+      "ex": "Do you have a patent?",
+      "why": "<p>ورقة رسمية بتقول إن الاختراع ده بتاعك ومحدش يقلده.</p><p>فرّق بينها وبين brand: الـ patent للفكرة، والـ brand للاسم.</p>"
      },
      {
       "en": "competitive advantage",
       "ar": "ميزة تنافسية",
-      "ex": "What's your competitive advantage?"
+      "ex": "What's your competitive advantage?",
+      "why": "<p>الحاجة اللي عندك ومش عند المنافسين، وصعب يقلدوها.</p><p>«منتجنا حلو أوي» مش ميزة. كله بيقول كده، وكريم اتقفش فيها.</p>"
      },
      {
       "en": "red flag",
       "ar": "علامة خطر",
-      "ex": "Not knowing your numbers is a red flag."
+      "ex": "Not knowing your numbers is a red flag.",
+      "why": "<p>الراية الحمرا على البحر معناها ماتنزلش. وفي الشغل والعلاقات، هي علامة بتقولك فيه مشكلة جاية.</p><p>بيحكي وحش عن كل صحابه القدام؟ Red flag!</p>"
      },
      {
       "en": "cash flow",
       "ar": "حركة الفلوس الداخلة والخارجة",
-      "ex": "They have a cash flow problem."
+      "ex": "They have a cash flow problem.",
+      "why": "<p>الفلوس اللي داخلة وطالعة من الشركة يوم بيوم.</p><p>ممكن تكون كسبان على الورق، ومش لاقي تدفع المرتبات آخر الشهر، لأن الزباين لسه مادفعوش. دي مشكلة cash flow.</p>"
      },
      {
       "en": "break even",
       "ar": "توصل لنقطة لا مكسب ولا خسارة",
-      "ex": "We'll break even next year."
+      "ex": "We'll break even next year.",
+      "why": "<p>الدخل قد المصروف بالظبط. لا كسبت ولا خسرت، واقف على الصفر.</p><p>لأي مشروع جديد ده يوم عيد، لأن اللي بعده مكسب.</p>"
      }
     ]
    }
@@ -187,27 +195,33 @@
     "pairs": [
      [
       "overvalued",
-      "متقيّم بأكتر من حقه"
+      "متقيّم بأكتر من حقه",
+      "<p>over يعني «زيادة»، و valued «متقيّم». يعني حد حاطط عليها سعر أكبر من حقها.</p><p>شقة بـ 10 مليون في شارع بيبيع بـ 3؟ دي overvalued.</p>"
      ],
      [
       "saturated market",
-      "سوق مليان منافسين"
+      "سوق مليان منافسين",
+      "<p>saturated زي سفنجة شربت ميه لحد ما مابقتش تاخد نقطة زيادة. السوق مليان ومفيش مكان لحد جديد.</p><p>لو عايز تدخله، لازم معاك حاجة مختلفة بجد.</p>"
      ],
      [
       "customer acquisition cost",
-      "تكلفة جذب العميل الواحد"
+      "تكلفة جذب العميل الواحد",
+      "<p>بتصرف كام إعلانات وعروض عشان تجيب <b>زبون واحد</b>.</p><p>لو صرفت 1000 جنيه إعلانات وجالك 10 زباين، يبقى الواحد كلّفك 100. واختصارها CAC.</p>"
      ],
      [
       "patent",
-      "براءة اختراع"
+      "براءة اختراع",
+      "<p>ورقة رسمية بتقول إن الاختراع ده بتاعك ومحدش يقلده.</p><p>فرّق بينها وبين brand: الـ patent للفكرة، والـ brand للاسم.</p>"
      ],
      [
       "competitive advantage",
-      "ميزة تنافسية"
+      "ميزة تنافسية",
+      "<p>الحاجة اللي عندك ومش عند المنافسين، وصعب يقلدوها.</p><p>«منتجنا حلو أوي» مش ميزة. كله بيقول كده، وكريم اتقفش فيها.</p>"
      ],
      [
       "red flag",
-      "علامة خطر"
+      "علامة خطر",
+      "<p>الراية الحمرا على البحر معناها ماتنزلش. وفي الشغل والعلاقات، هي علامة بتقولك فيه مشكلة جاية.</p><p>بيحكي وحش عن كل صحابه القدام؟ Red flag!</p>"
      ]
     ]
    }
@@ -219,27 +233,27 @@
      {
       "text": "$4 million for a company with $150k sales? It's ___.",
       "answer": "overvalued",
-      "why": "كلمة overvalued معناها متقيّمة بأكتر من حقها: 4 مليون على مبيعات قليلة."
+      "why": "<p>أربعة مليون لشركة بتبيع بـ 150 ألف! علامة الاستفهام نفسها مصدومة. السعر أكبر من الحقيقة: overvalued.</p><p>كلمة over جوه الكلمة هي اللي بتقول «زيادة عن اللزوم».</p>"
      },
      {
       "text": "Without a ___, anyone can copy your product.",
       "answer": "patent",
-      "why": "كلمة patent معناها براءة اختراع، وهي اللي بتمنع التقليد."
+      "why": "<p>من غير حاجة تحميك، أي حد يقلدك بكرة الصبح. الحماية دي اسمها patent.</p><p>a brand مابتمنعش التقليد. وأي حد نزل أي سوق شاف شنط بماركات مكتوبة غلط بحرف واحد!</p>"
      },
      {
       "text": "There are a million brands. It's a ___.",
       "answer": "saturated market",
-      "why": "كلمة saturated market معناها سوق مليان منافسين، و a million brands بتشرحها."
+      "why": "<p>مليون ماركة بيبيعوا نفس الحاجة. السوق شبع خلاص: saturated market.</p><p>ده مش معناه إن المنتج وحش، معناه إن المكان زحمة.</p>"
      },
      {
       "text": "Not knowing your own numbers is a big ___.",
       "answer": "red flag",
-      "why": "كلمة red flag معناها علامة خطر، ومعرفة الأرقام أساسية لأي صاحب شركة."
+      "why": "<p>صاحب شركة ومش عارف أرقامه، زي سواق مش عارف العربية فيها بنزين ولا لأ. علامة خطر: red flag.</p><p>وكلمة big قبلها بتأكد إنها حاجة وحشة.</p>"
      },
      {
       "text": "We spend as much as we earn. We just ___.",
       "answer": "break even",
-      "why": "كلمة break even معناها لا مكسب ولا خسارة: المصروف قد الدخل."
+      "why": "<p>as much as معناها «قد». المصروف قد الدخل، يعني على الصفر: break even.</p><p>كلمة just هنا معناها «يا دوب».</p>"
      }
     ]
    }
@@ -257,7 +271,7 @@
        "$10 million"
       ],
       "answer": 2,
-      "why": "لو 5% بـ 200,000 دولار، يبقى الشركة كلها (100%) 20 ضعف المبلغ: 200,000 × 20 = 4 مليون. اقسم المبلغ على النسبة دايمًا."
+      "why": "<p>5% بـ 200 ألف. الشركة كلها فيها عشرين حتة زي دي (20 × 5% = 100%)، يبقى 20 × 200 ألف = 4 مليون.</p><p>طريقة أسرع: 200,000 ÷ 0.05.</p><p>ونادية عملتها في دماغها، وعشان كده قالت overvalued.</p>"
      },
      {
       "q": "\"Do you have a patent?\" → He asked…",
@@ -268,7 +282,7 @@
        "that Karim had a patent?"
       ],
       "answer": 1,
-      "why": "سؤال إجابته آه أو لأ بيتنقل بـ if، والزمن بيرجع خطوة: have بقت had. ومفيش does لأنه مابقاش سؤال مباشر."
+      "why": "<p>لما تنقل سؤال، بيبطل يبقى سؤال ويبقى حكاية: «سأله إذا كان عنده».</p><p>بيحصل فيه تلات حاجات:</p><ul><li>بييجي if، لأن السؤال إجابته آه أو لأ</li><li>كلمة do بتختفي</li><li>have بترجع خطوة وتبقى had</li></ul><p>الأول نسي يرجّع الزمن، والتالت سابه بشكل السؤال.</p>"
      },
      {
       "q": "Why was the customer acquisition cost a disaster?",
@@ -279,7 +293,7 @@
        "The market was empty"
       ],
       "answer": 1,
-      "why": "بيصرف 40 دولار عشان يجيب زبون بيشتري حاجة بـ 25. يعني كل بيعة خسارة، ولو باع أكتر هيخسر أكتر."
+      "why": "<p>بيدفع 40 عشان يجيب زبون هيدفع 25، فبيخسر 15 مع كل واحد.</p><p>والمصيبة إنه كل ما ينجح أكتر، يخسر أكتر! كأنه بيبيع ورق فلوس الـ 40 بـ 25.</p>"
      },
      {
       "q": "You're a Shark. Would you invest in Karim if he fixed ONE thing first?",
@@ -290,7 +304,7 @@
        "No — I'd never invest"
       ],
       "answer": null,
-      "why": "معظم الـ Sharks كانوا شايفين إن تكلفة جذب العميل هي المشكلة الأكبر. قول رأيك: <span class='en'>I'd invest if he…</span>"
+      "why": "<p>إنت الـ Shark دلوقتي، وأي إجابة ليها سبب مقبولة.</p><p>أغلبهم هيختاروا تكلفة الزبون، لأنها الحاجة الوحيدة اللي بتخسّره مع كل بيعة.</p><p>الجملة بتاعتك خيال، فقول would مع ماضي: I'd invest if he lowered the acquisition cost.</p>"
      }
     ]
    }
@@ -302,17 +316,17 @@
      {
       "en": "She said the company was overvalued",
       "ar": "قالت إن الشركة متقيّمة بأكتر من حقها",
-      "why": "كلام منقول، فـ is بقت was. و said من غير شخص بعدها."
+      "why": "<p>She said، وبعدها الكلام اللي قالته بس الزمن راجع خطوة: is بقت was.</p><p>كلمة said مابياخدش بعدها شخص. لو عايز تقول لمين، استخدم told him.</p>"
      },
      {
       "en": "He asked if he had a patent",
       "ar": "سأله إذا كان عنده براءة اختراع",
-      "why": "سؤال آه أو لأ بيتنقل بـ if، والترتيب عادي he had من غير did."
+      "why": "<p>«إذا كان» = if. وبعدها الترتيب عادي زي أي جملة: he had.</p><p>مفيش did ومفيش علامة استفهام، لأننا بنحكي مش بنسأل.</p>"
      },
      {
       "en": "Come back when you know your numbers",
       "ar": "ارجع لما تكون فاهم أرقامك كويس",
-      "why": "أمر بيبدأ بالفعل Come back. وبعد when مضارع you know، مش will."
+      "why": "<p>طلب أو نصيحة، فبتبدأ بالفعل Come back.</p><p>وبعد when بنقول know، مش will know، حتى لو الكلام عن المستقبل.</p>"
      }
     ]
    }
@@ -324,17 +338,17 @@
      {
       "ar": "قالت إن الشركة متقيّمة بأكتر من حقها.",
       "en": "She said that the company was overvalued.",
-      "why": "كلام منقول: is رجعت خطوة وبقت was. و that ممكن تتشال من غير ما المعنى يتغير."
+      "why": "<p>«قالت إن» = She said that، وممكن تشيل that.</p><p>الكلام الأصلي كان The company <b>is</b> overvalued، ولما اتنقل بقى <b>was</b>.</p>"
      },
      {
       "ar": "سأله إذا كان عنده براءة اختراع، وهو ماكانش عنده.",
       "en": "He asked if he had a patent, and he didn't.",
-      "why": "السؤال المنقول بـ if وترتيب عادي. و he didn't اختصار لـ he didn't have one."
+      "why": "<p>«سأله إذا كان» = He asked if. وبعدها he had بترتيب عادي.</p><p>«وهو ماكانش عنده» = and he didn't. مش محتاج تعيد الجملة كلها.</p>"
      },
      {
       "ar": "قالتله إنه عمره ما هيوصل لنقطة التعادل بالأسعار دي.",
       "en": "She told him that he would never break even at these prices.",
-      "why": "كلمة told بعدها شخص him. و will رجعت خطوة وبقت would. و at للأسعار."
+      "why": "<p>«قالتله» فيها شخص، فالفعل told: She told him.</p><p>«عمره ما هيوصل» كانت will never، وبعد النقل بقت would never.</p><p>و«بالأسعار دي» = at these prices. الأسعار بتاخد at.</p>"
      }
     ]
    }
@@ -344,13 +358,16 @@
    "data": {
     "items": [
      {
-      "en": "She said the company was overvalued."
+      "en": "She said the company was overvalued.",
+      "why": "<p>said بتتنطق «سِد»، مش «سايد». دي من أشهر الكلمات اللي بتتقري غلط.</p><p>والضغط على over في overvalued: «أوڤَرڤاليود».</p>"
      },
      {
-      "en": "He asked if Karim had a patent."
+      "en": "He asked if Karim had a patent.",
+      "why": "<p>asked if بتتلزق: «آستِف»، وحرف الـ k بيختفي.</p><p>و patent بالأمريكاني «پاتِنت». والـ p محتاجة نفَس.</p>"
      },
      {
-      "en": "Your customer acquisition cost is higher than your price."
+      "en": "Your customer acquisition cost is higher than your price.",
+      "why": "<p>Acquisition «أكوِزِشِن»، الضغط على zi.</p><p>قسّم الجملة عند is: الموضوع الأول، وبعدين الصدمة. واضغط على higher.</p>"
      }
     ]
    }
@@ -369,7 +386,8 @@
      "red flag",
      "cash flow",
      "break even"
-    ]
+    ],
+    "why": "<p>احسب زي الـ Shark: 300 ألف ÷ 10% = 3 مليون، والمبيعات 60 ألف بس. ودي أول red flag.</p><p>والتانية إن الزبون بـ 50 وبيدفع 30، يعني خسارة 20 كل مرة.</p><p>مثال: I told her that the company was overvalued. I asked if she knew her acquisition cost, and she said it was $50.</p><p>I told her that losing $20 on every customer was a big red flag.</p><p>Then I said I was out, but I asked her to come back when she had better numbers.</p><p>لاحظ الأزمنة كلها راجعة خطوة، لأنك بتحكي حاجة اتقالت.</p>"
    }
   }
  ],

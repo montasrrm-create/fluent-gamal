@@ -18,37 +18,44 @@
   [
    "must be",
    "أكيد هو / أكيد",
-   "You must be tired."
+   "You must be tired.",
+   "<p>إنت ماشفتش الحقيقة بعينك، بس الدليل قوي لدرجة إنك متأكد تقريبًا.</p><p>حد بيتاوب للمرة العاشرة: He must be tired.</p><p>مش معناها «لازم» هنا، رغم إن must ليها المعنى ده في حتت تانية.</p>"
   ],
   [
    "might be",
    "ممكن يكون",
-   "He might be at home."
+   "He might be at home.",
+   "<p>نص نص. ممكن آه وممكن لأ، ومعندكش دليل كفاية.</p><p>كلمة might بعدها الفعل على أصله، من غير to: might be، مش might to be.</p>"
   ],
   [
    "can't be",
    "مستحيل يكون",
-   "That can't be right."
+   "That can't be right.",
+   "<p>عكس must be. الدليل بيقول إن ده مستحيل.</p><p>الغلطة اللي الكل بيقع فيها mustn't be. كلمة mustn't معناها «ممنوع»، مش «مستحيل».</p>"
   ],
   [
    "clue",
    "دليل / خيط",
-   "The detective found a clue."
+   "The detective found a clue.",
+   "<p>حاجة صغيرة بتشاور على الحقيقة، زي جزمة غالية بس قديمة.</p><p>وبتتقال كمان: I don't have a clue، يعني «ماعنديش فكرة خالص».</p>"
   ],
   [
    "body language",
    "لغة الجسد",
-   "His body language says he's nervous."
+   "His body language says he's nervous.",
+   "<p>اللي جسمك بيقوله وإنت ساكت: إيدك، وعينك، وقعدتك.</p><p>مابتتعدّش، فمفيش body languages.</p>"
   ],
   [
    "avoid eye contact",
    "يتجنب يبص في العين",
-   "Liars often avoid eye contact."
+   "Liars often avoid eye contact.",
+   "<p>avoid يعني يتجنّب، و eye contact يعني العين في العين. بيبص للسقف، للأرض، لأي حاجة إلا إنت.</p><p>بعد avoid لو فيه فعل، بياخد ing: avoid talking.</p>"
   ],
   [
    "nervous",
    "متوتر",
-   "I'm nervous before exams."
+   "I'm nervous before exams.",
+   "<p>متوتر أو قلقان، زي قبل الامتحان بخمس دقايق.</p><p>مش زي «نرفوز» بالعامية المصرية! عصبي بالإنجليزي angry أو short-tempered.</p>"
   ]
  ],
  "gloss": [
@@ -100,22 +107,22 @@
   [
    "You've been working for 12 hours. You ___ exhausted.",
    "must be",
-   "12 ساعة شغل دليل قوي، فبنستنتج بـ must be = أكيد."
+   "<p>اتناشر ساعة شغل! أي حد هيبقى مهدود. الدليل قوي، فبنقول must be.</p><p>might be كانت هتبقى غريبة، كأنك مش متأكد إن حد شغال من الصبح تعبان.</p>"
   ],
   [
    "I'm not sure where he is. He ___ at the gym.",
    "might be",
-   "جملة I'm not sure معناها احتمال، فبنقول might be = يمكن."
+   "<p>قالها صريحة: I'm not sure. إحنا في منطقة «يمكن»، فـ might be.</p><p>لو كنت شايف شنطة الجيم مش في مكانها، ساعتها ممكن ترفعها لـ must be.</p>"
   ],
   [
    "That ___ Ahmed! He's in London right now.",
    "can't be",
-   "هو في لندن، فمستحيل يكون هنا: can't be. ومانقولش mustn't في الاستنتاج."
+   "<p>أحمد في لندن دلوقتي، فمستحيل اللي شفته يكون هو: can't be.</p><p>mustn't be معناها ممنوع يكون أحمد، كأن فيه قانون بيمنعه!</p>"
   ],
   [
    "She keeps looking at the floor. She's probably ___.",
    "nervous",
-   "كلمة nervous معناها متوتر، والبص للأرض علامة من علاماته."
+   "<p>بتبص في الأرض طول الوقت، ودي علامة توتر: nervous.</p><p>وكلمة probably قبلها معناها «غالبًا»، لأن علامة واحدة مش كفاية للحكم.</p>"
   ]
  ],
  "quiz": [
@@ -128,7 +135,7 @@
     "isn't"
    ],
    0,
-   "خمس عربيات وبيت كبير دليل قوي، فبنستنتج بـ must be = أكيد. أما can't be فمعناها مستحيل."
+   "<p>خمس عربيات وبيت كبير، دليل يتشاف من آخر الشارع: must be.</p><p>can't be عكس الدليل تمامًا. و might not ناقصها be.</p><p>طبعًا ممكن يكون عليه ديون قد البيت، وعشان كده قلنا must be مش is.</p>"
   ],
   [
    "She didn't study at all. She ___ the top student.",
@@ -139,7 +146,7 @@
     "might being"
    ],
    1,
-   "ماذاكرتش خالص، والدليل بينفي إنها الأولى، فبنقول can't be = مستحيل تكون. و is must تركيب غلط."
+   "<p>ماذاكرتش خالص، فمستحيل تبقى الأولى: can't be.</p><p>is must و might being تركيبات مش موجودة. بعد الكلمات دي الفعل على أصله: be.</p>"
   ],
   [
    "\"He might be lying\" means…",
@@ -150,7 +157,7 @@
     "He must lie"
    ],
    1,
-   "كلمة might معناها ممكن، يعني احتمال من غير تأكيد. لو كنا متأكدين كنا هنقول must be lying."
+   "<p>might بتفتح باب الاحتمال وبس: «ممكن يكون بيكدب، وممكن لأ».</p><p>لو عايز تقول أكيد بيكدب: He must be lying.</p>"
   ],
   [
    "Which one means \"maybe\"?",
@@ -161,50 +168,60 @@
     "will"
    ],
    2,
-   "كلمة could معناها ممكن يكون، زي might و may. أما must فمعناها أكيد، و can't مستحيل."
+   "<p>عندك تلات درجات: must أكيد، و can't مستحيل، واللي في النص might و may و could.</p><p>could هنا مالهاش علاقة بالقدرة في الماضي.</p>"
   ]
  ],
  "order": [
   {
    "en": "He must be really tired",
    "ar": "أكيد هو تعبان جدًا",
-   "why": "كلمة must be وبعدها الصفة، و really قبل الصفة tired."
+   "why": "<p>He، وبعدها must be، وبعدها really tired.</p><p>كلمة really بتيجي قبل الصفة على طول.</p>"
   },
   {
    "en": "That can't be true",
    "ar": "مستحيل يكون ده صح",
-   "why": "كلمة can't be وبعدها true، والمعنى مستحيل يكون ده صح."
+   "why": "<p>That، وبعدها can't be، وبعدها true.</p><p>دي اللي بتقولها لما صاحبك يقولك إن الامتحان بكرة مش الأسبوع الجاي.</p>"
   },
   {
    "en": "She might be at home",
    "ar": "ممكن تكون في البيت",
-   "why": "كلمة might be من غير to، وبعدها at home."
+   "why": "<p>She might be، وبعدها at home.</p><p>مع البيت بنقول at home من غير the.</p>"
   }
  ],
  "translate": [
   {
    "ar": "ممكن يكون متوتر بس، مش لازم يكون بيكدب.",
    "en": "He might just be nervous; he isn't necessarily lying.",
-   "why": "كلمة might be = ممكن يكون. و isn't necessarily = مش لازم."
+   "why": "<p>«ممكن يكون متوتر بس»: كلمة just قبل be هي اللي بتقول «بس».</p><p>«مش لازم يكون» = isn't necessarily، يعني «مش بالضرورة».</p><p>ولو قلت mustn't be، هتبقى «ممنوع يكدب»، ودي حاجة تانية.</p>"
   },
   {
    "ar": "مستحيل يكون مدير بجد، ده بيتكلم زي واحد لسه مبتدئ.",
    "en": "He can't be a real manager; he talks like a beginner.",
-   "why": "كلمة can't be = مستحيل يكون. و like هنا معناها زي."
+   "why": "<p>«مستحيل يكون» = can't be. و«مدير بجد» = a real manager.</p><p>«زي» قبل اسم = like: like a beginner.</p>"
   },
   {
    "ar": "دليل واحد مش كفاية عشان تحكم على حد.",
    "en": "One clue isn't enough to judge a person fairly.",
-   "why": "كلمة enough لوحدها بعد isn't، وبعدها to + فعل. و fairly بتوصف طريقة الحكم."
+   "why": "<p>«مش كفاية» = isn't enough، وبعدها to + فعل.</p><p>«دليل واحد» = One clue، مفرد، فالفعل isn't.</p><p>وكلمة fairly معناها «بعدل»، ودي روح الدرس كله.</p>"
   }
  ],
  "shadow": [
-  "You must be joking!",
-  "That can't be true.",
-  "He might be lying."
+  {
+   "en": "You must be joking!",
+   "why": "<p>must be بتتلزق: «ماس بي»، والـ t بتختفي.</p><p>قولها وإنت بتضحك أو مصدوم. دي معناها «أكيد بتهزر!».</p>"
+  },
+  {
+   "en": "That can't be true.",
+   "why": "<p>الضغط على can't، وطوّلها شوية. لو قلتها بسرعة هتتسمع can والمعنى يتقلب.</p><p>و true آخرها «وو» طويلة.</p>"
+  },
+  {
+   "en": "He might be lying.",
+   "why": "<p>might be: الـ t خفيفة خالص، «ماي بي».</p><p>والضغط على lying: «لاينج».</p>"
+  }
  ],
  "mission": [
   "Describe a time you read someone's body language wrong (or someone read yours wrong). What did you notice? What did you think? What was the truth? Use must be, might be and can't be (4–6 sentences).",
-  "مثال: My friend avoided eye contact, so I thought he must be angry. But he might just be shy…"
+  "مثال: My friend avoided eye contact, so I thought he must be angry. But he might just be shy…",
+  "<p>كل واحد فينا فهم حد غلط مرة، وغالبًا الحكاية بتضحّك بعد كده.</p><p>اكتبها بالترتيب: شفت إيه، وافتكرت إيه، والحقيقة طلعت إيه.</p><p>مثال: My new boss never smiled at me, so I thought she must be angry with me.</p><p>My friend said, \"She might be shy.\" I said, \"She can't be shy. She's the boss!\"</p><p>A month later, she told me that she had a toothache all week.</p><p>جملة الاستنتاج هي اللي فيها must be أو might be، والحقيقة في الآخر ماضي عادي.</p>"
  ]
 }

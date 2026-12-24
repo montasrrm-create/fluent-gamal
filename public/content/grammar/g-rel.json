@@ -19,7 +19,7 @@
     "whose"
    ],
    "ar": "النرجسي شخص محتاج اهتمام طول الوقت.",
-   "why": "كلمة someone إنسان، والإنسان بياخد who. كلمة which للحاجات."
+   "why": "<p>بالعربي «اللي» واحدة للكل. الإنجليزي بيبص وراه: قبلها إنسان ولا حاجة؟ someone إنسان، يبقى who.</p><p>which للحاجات، ولو قلتها على حد ممكن يزعل.</p>"
   },
   {
    "sentence": "That's the café {where} we first met.",
@@ -29,7 +29,7 @@
     "when"
    ],
    "ar": "ده الكافيه اللي اتقابلنا فيه أول مرة.",
-   "why": "كلمة café مكان، وبعدها جملة كاملة we met، فبنستخدم where = اللي اتقابلنا فيه."
+   "why": "<p>مكان، وبعده حصلت فيه حاجة: we met. «اللي اتقابلنا <b>فيه</b>» = where.</p><p>which كانت هتحتاج in: the café which we met in.</p>"
   },
   {
    "sentence": "I hate people {who} talk behind your back.",
@@ -39,7 +39,7 @@
     "what"
    ],
    "ar": "بكره الناس اللي بتتكلم في ضهرك.",
-   "why": "كلمة people ناس، فبنستخدم who. كلمة what مابتجيش بعد اسم."
+   "why": "<p>people ناس: who.</p><p>what معناها «اللي» ساعات، بس مابتيجيش بعد اسم أبدًا.</p>"
   },
   {
    "sentence": "This is the app {which} changed my life.",
@@ -49,7 +49,7 @@
     "whose"
    ],
    "ar": "ده الأبلكيشن اللي غيّر حياتي.",
-   "why": "كلمة app حاجة مش إنسان، فبنستخدم which. وممكن كمان that."
+   "why": "<p>app حاجة: which. و that كانت هتنفع برضه.</p>"
   },
   {
    "sentence": "He's the friend {whose} advice I always follow.",
@@ -59,7 +59,7 @@
     "which"
    ],
    "ar": "ده الصاحب اللي دايمًا بسمع نصيحته.",
-   "why": "النصيحة بتاعته هو، فدي ملكية، ومحتاجة whose. كلمة who's اختصار who is ومعناها مختلف."
+   "why": "<p>النصيحة <b>بتاعته</b>، ملكية: whose.</p><p>وفخ الإملا: who's بفاصلة معناها who is، ونطقهم واحد. حط who is مكانها، ركبت؟ لأ، يبقى whose.</p>"
   },
   {
    "sentence": "The book {that} you gave me is amazing.",
@@ -69,7 +69,7 @@
     "what"
    ],
    "ar": "الكتاب اللي اديتهولي تحفة.",
-   "why": "كلمة book حاجة، فبنستخدم that. كلمة what مابتجيش بعد الاسم رغم إن ترجمتها قريبة."
+   "why": "<p>book حاجة، و that تنفع مع الحاجات والناس.</p><p>وماتزوّدش it في الآخر زي العربي «اديته<b>ولي</b>»: the book that you gave me، وخلاص.</p>"
   },
   {
    "sentence": "Introverts are people {who} recharge alone.",
@@ -79,7 +79,7 @@
     "they"
    ],
    "ar": "الانطوائيين ناس بيشحنوا طاقتهم لوحدهم.",
-   "why": "كلمة people ناس، فبنستخدم who. الضمير they مابيربطش جملتين."
+   "why": "<p>people: who. و they مابتربطش، دي هتعمل جملتين منفصلتين من غير نقطة.</p>"
   },
   {
    "sentence": "Is this the house {where} Harry grew up?",
@@ -89,7 +89,7 @@
     "who"
    ],
    "ar": "ده البيت اللي هاري اتربى فيه؟",
-   "why": "كلمة house مكان، وبعدها جملة فيها فاعل Harry grew up، فبنقول where = اللي اتربى فيه."
+   "why": "<p>house مكان، و Harry عاش فيه: where.</p><p>وبما إننا بنتكلم عن هاري، الإجابة غالبًا كانت دولاب تحت السلم.</p>"
   },
   {
    "sentence": "I need a partner {who} is honest.",
@@ -99,7 +99,7 @@
     "whom is"
    ],
    "ar": "محتاج شريك صريح.",
-   "why": "كلمة partner إنسان، و who هنا هي فاعل is honest."
+   "why": "<p>partner إنسان: who.</p><p>whom موجودة بس للمفعول، وهنا اللي بعدها is، يعني هو الفاعل.</p>"
   },
   {
    "sentence": "The video {which} went viral was only 15 seconds.",
@@ -109,7 +109,7 @@
     "what"
    ],
    "ar": "الفيديو اللي انتشر كان 15 ثانية بس.",
-   "why": "كلمة video حاجة، فبنستخدم which. كلمة where للمكان بس."
+   "why": "<p>video حاجة: which.</p><p>where للأماكن بس، حتى لو الفيديو «على» يوتيوب.</p>"
   },
   {
    "sentence": "She's the girl {whose} brother is a rapper.",
@@ -119,7 +119,7 @@
     "which"
    ],
    "ar": "دي البنت اللي أخوها رابر.",
-   "why": "الأخ بتاعها هي، يعني ملكية، فبنستخدم whose. who's معناها who is."
+   "why": "<p>أخوها <b>هي</b>: whose brother.</p><p>who's brother تترجم «مين هو أخ»، ومش هتركب.</p>"
   },
   {
    "sentence": "Everything {that} he said was a lie.",
@@ -129,7 +129,7 @@
     "where"
    ],
    "ar": "كل اللي قاله كان كدب.",
-   "why": "بعد كلمات زي everything و something بنستخدم that. كلمة what بعدها غلطة شائعة."
+   "why": "<p>everything و something و nothing بيحبوا that.</p><p>«كل <b>ما</b> قاله» بتخليك تقول what، والغلطة دي بتقع من ناس متقدمة كمان.</p>"
   }
  ]
 }

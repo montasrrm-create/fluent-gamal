@@ -18,37 +18,44 @@
   [
    "like a …",
    "زي (تشبيه)",
-   "He eats like a student before a test."
+   "He eats like a student before a test.",
+   "<p>like هنا «زي»، مش «يحب». وبعدها اسم: like a student.</p><p>He likes a student حاجة تانية خالص، وممكن تعمل مشكلة!</p>"
   ],
   [
    "as … as",
    "بنفس درجة",
-   "She's as smart as her mother."
+   "She's as smart as her mother.",
+   "<p>الصفة محشورة بين اتنين as، زي ساندوتش. ومعناها إن الاتنين متساويين.</p>"
   ],
   [
    "worse / the worst",
    "أوحش / الأوحش",
-   "This is the worst day ever."
+   "This is the worst day ever.",
+   "<p>شاذة: bad ← worse ← the worst. مفيش badder في الكلام المظبوط.</p>"
   ],
   [
    "better / the best",
    "أحسن / الأحسن",
-   "I'm getting better every day."
+   "I'm getting better every day.",
+   "<p>good ← better ← the best. برضه من غير more.</p><p>better لوحدها، مش more better.</p>"
   ],
   [
    "weak",
    "ضعيف",
-   "My phone battery is weak today."
+   "My phone battery is weak today.",
+   "<p>عكس strong. وبتتنطق زي week، أسبوع، بالظبط.</p><p>وبتتقال على حجة أو نكتة: a weak joke، محدش ضحك.</p>"
   ],
   [
    "sharp",
    "حاد / ذكي",
-   "His mind is sharp."
+   "His mind is sharp.",
+   "<p>للسكينة، وللذكاء، وللساعة بالظبط: at 8 o'clock sharp.</p>"
   ],
   [
    "fake",
    "مزيف / فيك",
-   "Stop being fake."
+   "Stop being fake.",
+   "<p>شنطة fake، ابتسامة fake، صاحب fake. الـ a «إي».</p>"
   ]
  ],
  "gloss": [
@@ -96,27 +103,27 @@
   [
    "I'm getting ___ at English every day.",
    "better",
-   "كلمة every day بتقول إن المستوى بيزيد، يعني مقارنة، والمقارنة من good هي better."
+   "<p>every day يعني بيزيد يوم عن يوم، فمقارنة بين النهارده وامبارح: better.</p><p>best محتاجة the، وماينفعش تبقى الأحسن كل يوم من جديد.</p>"
   ],
   [
    "That was the ___ movie I've ever seen. Terrible!",
    "worst",
-   "كلمة the قبلها و I've ever seen بعدها معناهم الأوحش على الكل، وكلمة Terrible بتأكد: worst."
+   "<p>I've ever seen يعني من كل اللي شفته في حياتي، و Terrible: يبقى the worst.</p><p>worse بتقارن فيلمين بس.</p>"
   ],
   [
    "Her jokes are as fresh ___ morning bread.",
    "as",
-   "تركيب التشبيه as + صفة + as، يعني زي. فبعد fresh لازم as."
+   "<p>as fresh وبعدها لازم as التانية تقفل الساندوتش.</p><p>than بتيجي مع fresher.</p>"
   ],
   [
    "He drives ___ a crazy driver.",
    "like",
-   "بعد فعل، والتشبيه باسم، بنستخدم like: زي سواق مجنون. أما as فمحتاجة صفة بين اتنين."
+   "<p>بيسوق <b>زي</b> سواق مجنون، وبعد الفراغ اسم: like.</p><p>لو قلت as a crazy driver، يبقى دي وظيفته الرسمية!</p>"
   ],
   [
    "This beat is ___ than the last one.",
    "harder",
-   "كلمة than معناها مقارنة، و hard قصيرة فبتاخد er."
+   "<p>than كشفت إنها مقارنة. hard كلمة قصيرة، فـ harder.</p>"
   ]
  ],
  "quiz": [
@@ -129,7 +136,7 @@
     "most best"
    ],
    1,
-   "المعنى الأحسن على الكل، والأعلى من good شاذ: good ← better ← the best. مانقولش most good ولا most best."
+   "<p>الأحسن في مصر كلها: the best. good عنيدة، بتتغيّر كلها بدل ما تاخد est.</p><p>the better بتقارن اتنين بس.</p>"
   ],
   [
    "Which is correct?",
@@ -140,7 +147,7 @@
     "more faster"
    ],
    2,
-   "كلمة fast قصيرة، فبتاخد er وبعدها than. و more faster فيها علامتين مقارنة، و fastest مابتجيش مع than."
+   "<p>مقارنة سرعة: faster than. علامة مقارنة واحدة بتكفي، فـ more faster زيادة.</p><p>fastest معاها the، مش than.</p>"
   ],
   [
    "This is ___ dangerous job in the world.",
@@ -151,7 +158,7 @@
     "most dangerous than"
    ],
    1,
-   "كلمة in the world معناها الأول على الكل. و dangerous طويلة، فبتاخد the most قبلها من غير est."
+   "<p>dangerous طويلة (تلات مقاطع)، فبتاخد the most قدامها.</p><p>القاعدة السريعة: قصيرة est، وطويلة the most. وجرّب تنطق dangerousest وهتفهم ليه.</p>"
   ],
   [
    "My life is ___ a movie.",
@@ -162,7 +169,7 @@
     "same"
    ],
    1,
-   "بنشبّه حاجة باسم (a movie)، فبنستخدم like. أما as فمحتاجة صفة بين اتنين: as good as."
+   "<p>حياتي <b>زي</b> فيلم، وبعدها اسم: like a movie.</p><p>as لوحدها محتاجة صفة وكمان as: as crazy as a movie.</p>"
   ],
   [
    "Which comparison is the freshest?",
@@ -173,50 +180,60 @@
     "as strong as a lion"
    ],
    2,
-   "التلاتة التانيين مستهلكين. <b>as fake as a filter</b> صورة جديدة وفيها معنى: الفلتر بيخبّي الحقيقة."
+   "<p>التلج والسلحفة والأسد شبعوا شغل من ميت سنة. الفلتر جديد، وفيه فكرة: من برّه حلو وتحته حاجة تانية.</p><p>الجمهور بيصرخ لما يشوف صورة ماشافهاش قبل كده.</p>"
   ]
  ],
  "order": [
   {
    "en": "I'm better than I was yesterday",
    "ar": "أنا أحسن من امبارح",
-   "why": "كلمة better than معناها أحسن من، وبعدها جملة I was. و yesterday في الآخر."
+   "why": "<p>I'm better، وبعدها than، وبعدها I was yesterday.</p><p>بتقارن نفسك بنفسك، ودي أنضف منافسة.</p>"
   },
   {
    "en": "I'm not the best yet but I'm better",
    "ar": "أنا لسه مش الأحسن، بس بقيت أحسن",
-   "why": "كلمة yet معناها «لسه»، وبتيجي في آخر جزء النفي، وبعدها but."
+   "why": "<p>I'm not the best yet، وبعدها but I'm better.</p><p>yet فيها وعد: «لسه، بس جاي».</p>"
   },
   {
    "en": "You're as fake as a filter",
    "ar": "إنت مزيف زي فلتر الصور",
-   "why": "التشبيه as + صفة + as: as fake as، وبعدها اللي بتشبّه بيه."
+   "why": "<p>You're، وبعدها الساندوتش as fake as، وبعدها a filter.</p>"
   }
  ],
  "translate": [
   {
    "ar": "إنت أبطأ من زحمة القاهرة الساعة خمسة.",
    "en": "You're slower than Cairo traffic at five o'clock.",
-   "why": "كلمة slow قصيرة، فالمقارنة slower than. والساعة قبلها at."
+   "why": "<p>«أبطأ من» = slower than. و Cairo traffic من غير the.</p><p>والساعة بـ at. صورة أي حد في القاهرة هيحس بيها في عضمه.</p>"
   },
   {
    "ar": "التشبيه الجامد قصير وواضح وفيه هزار خفيف.",
    "en": "A great comparison is short, clear and a little bit funny.",
-   "why": "ثلاث صفات بعد is، وبنحط and قبل آخر واحدة بس. و a little bit معناها شوية."
+   "why": "<p>تلات صفات بفواصل، و and قبل الأخيرة بس.</p><p>«خفيف» هنا = a little bit.</p>"
   },
   {
    "ar": "أنا أحسن من امبارح، وده سبب إني بطلع لفوق.",
    "en": "I'm better than yesterday, and that's why I rise.",
-   "why": "كلمة better من غير more لأنها مقارنة جاهزة. و that's why معناها «عشان كده»."
+   "why": "<p>better من غير more. و«وده سبب» = and that's why.</p>"
   }
  ],
  "shadow": [
-  "I'm better than I was yesterday.",
-  "I'm not the best yet. I'm better than yesterday.",
-  "You're as fake as a filter."
+  {
+   "en": "I'm better than I was yesterday.",
+   "why": "<p>better بالأمريكاني «بِدَر»، والـ t خفيفة.</p><p>than I was: «ذَناي ووز»، ملزوقة.</p>"
+  },
+  {
+   "en": "I'm not the best yet. I'm better than yesterday.",
+   "why": "<p>جملتين، فخد سكتة عند النقطة. الأولى متواضعة والتانية فيها تحدي.</p><p>اضغط على yet وعلى yesterday.</p>"
+  },
+  {
+   "en": "You're as fake as a filter.",
+   "why": "<p>as … as خفاف: «أَز فيك أَز». والضغط على fake و filter، والاتنين بيبدأوا بـ f.</p><p>التكرار ده اسمه alliteration، وبيدّي السطر ضربة زيادة.</p>"
+  }
  ],
  "mission": [
   "Write 4 clean battle bars against an opponent you create. Lines 1 and 2 end with the same sound, and lines 3 and 4 too. Use one -er than, one the best or the worst, and one fresh comparison from everyday Egyptian life that says something true about him.",
-  "مثال: You're slower than traffic on a Thursday night… ابعد عن التشبيهات المستهلكة (lion, ice)، واختار صورة من حياتنا، وخلي القافية AABB زي درس القافية."
+  "مثال: You're slower than traffic on a Thursday night… ابعد عن التشبيهات المستهلكة (lion, ice)، واختار صورة من حياتنا، وخلي القافية AABB زي درس القافية.",
+  "<p>عيّن خصم خيالي وفيه عيب واحد واضح، وابني عليه كله.</p><p>مثال: You're slower than traffic on a Thursday night, / Your rhymes are old bread, and they've lost the fight.</p><p>You're the worst alarm clock: you're loud, then you're gone, / You wake up the crowd, and we sleep until dawn.</p><p>night / fight و gone / dawn. والمنبّه صورة من حياتنا كلنا، وبتقول حاجة: صوت عالي من غير فايدة.</p>"
  ]
 }

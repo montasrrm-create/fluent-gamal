@@ -20,7 +20,7 @@ function Review({ path }: { path: PathInput }) {
   useCelebrateOnOpen(session === null);
   const close = () => { app.audio.stop(); setSession(null); };
   if (session === "words" || session === "all-words") {
-    return <WordsRound words={session === "words" ? dueWords(s, progress.today()) : savedWords(s)} progress={progress} onEnd={app.celebrate} onClose={close} />;
+    return <WordsRound words={session === "words" ? dueWords(s, progress.today()) : savedWords(s)} progress={progress} content={content} onEnd={app.celebrate} onClose={close} />;
   }
   if (session) {
     const later = session === "later";

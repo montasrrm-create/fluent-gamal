@@ -11,7 +11,7 @@ const Clip = z.object({
   yt: z.string().regex(/^[A-Za-z0-9_-]{6,20}$/, "must be a YouTube video id"),
   start: second,
   end: second,
-  html: rich(6000),
+  html: rich(),
   terms: z.array(pair(60, 120)).max(8).optional(),
 }).strict().refine(c => c.end > c.start, "end must be after start");
 export type Clip = z.infer<typeof Clip>;

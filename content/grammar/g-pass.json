@@ -21,7 +21,7 @@
     "is training"
    ],
    "الموديل اتدرّب على مليارات الكلمات.",
-   "الموديل مادرّبش نفسه، ده اتدرّب، فبنحتاج was + التصريف التالت trained. من غير was المعنى بيتقلب."
+   "<p>مين درّب مين؟ المهندسين درّبوا الموديل، فهو اتدرّب: was trained.</p><p>The model trained من غير was هتخليه لابس ترنج وبيتمرن.</p>"
   ],
   [
    "Your password {is stored} in an encrypted form.",
@@ -31,7 +31,7 @@
     "stored is"
    ],
    "الباسورد بتاعك متخزّن بشكل مشفّر.",
-   "الباسورد بيتخزّن، مش هو اللي بيخزّن، فبنقول is + stored. is store ناقصها التصريف التالت."
+   "<p>الباسورد مابيخزّنش حاجة، هو اللي بيتخزّن: is stored.</p><p>مضارع لأنه نظام شغال على طول. وبعد is لازم stored، مش store.</p>"
   ],
   [
    "This feature {will be released} next month.",
@@ -41,7 +41,7 @@
     "is releasing"
    ],
    "الميزة دي هتنزل الشهر الجاي.",
-   "الميزة هتتنزّل في المستقبل، فبنقول will be + التصريف التالت released."
+   "<p>الميزة هتتنزّل، والشركة هي اللي هتنزّلها: will be released.</p><p>تلات قطع: will للمستقبل، و be للمجهول، و released.</p>"
   ],
   [
    "The bug {has been fixed} in version 2.1.",
@@ -51,7 +51,7 @@
     "is fixing"
    ],
    "الـ bug اتصلّح في نسخة 2.1.",
-   "الـ bug اتصلّح ونتيجته موجودة دلوقتي، فبنقول has been + fixed. من غير been هيبقى الـ bug هو اللي صلّح."
+   "<p>الـ bug اتصلّح، والنتيجة قدامنا في نسخة 2.1: has been fixed.</p><p>has fixed من غير been هتخلي الـ bug هو اللي صلّح. يا ريت!</p>"
   ],
   [
    "Python {is used} by millions of developers.",
@@ -61,7 +61,7 @@
     "used by is"
    ],
    "بايثون بيستخدمها ملايين المبرمجين.",
-   "بايثون بتُستخدم، مش هي اللي بتستخدم، فبنقول is used. وكلمة by بعدها بتقول مين اللي بيستخدمها."
+   "<p>الناس بتستخدم Python، فهي بتُستخدم: is used.</p><p>وكلمة by بعدها بتدلّك، لأنها بتقدّم اللي بيعمل الفعل.</p>"
   ],
   [
    "The app was built {by} two students.",
@@ -71,7 +71,7 @@
     "of"
    ],
    "الأبلكيشن اتعمل على إيد طالبين.",
-   "اللي عمل الحاجة في المبني للمجهول بييجي بعد by. كلمة from و with مابيقولوش مين اللي عمل."
+   "<p>«على إيد مين؟» = by.</p><p>with للأداة: built with React، و from للمادة أو المصدر.</p>"
   ],
   [
    "Mistakes {can be corrected} easily.",
@@ -81,7 +81,7 @@
     "can correct"
    ],
    "الأخطاء ممكن تتصلّح بسهولة.",
-   "بعد can بنحط be وبعدها التصريف التالت: can be corrected. الأخطاء بتتصلّح، مش بتصلّح."
+   "<p>الأخطاء مابتصلّحش، حد بيصلّحها. بعد can بنحط be وبعدها corrected.</p><p>can corrected ناقصها be، ودي أكتر حتة بتقع مننا.</p>"
   ],
   [
    "The API key {must be kept} secret.",
@@ -91,7 +91,7 @@
     "must kept"
    ],
    "الـ API key لازم يفضل سري.",
-   "المفتاح بيتحفظ سري، فبعد must بنحط be + التصريف التالت kept."
+   "<p>المفتاح لازم <b>يتحفظ</b> سري: must be kept.</p><p>keep ← kept في الماضي والتالت. وبجد، ماتحطهوش على GitHub.</p>"
   ],
   [
    "ChatGPT {was released} in November 2022.",
@@ -101,7 +101,7 @@
     "has released in"
    ],
    "ChatGPT نزل في نوفمبر 2022.",
-   "في نوفمبر 2022 وقت محدد خلص، والبرنامج اتنزّل، فبنقول was released."
+   "<p>نوفمبر 2022 معاد خلص، والبرنامج اتنزّل: was released.</p><p>has released فيها مشكلتين: الوقت المحدد، وإن ChatGPT هو اللي بينزّل نفسه.</p>"
   ],
   [
    "Thousands of images {are generated} every second.",
@@ -111,7 +111,7 @@
     "is generated"
    ],
    "آلاف الصور بتتعمل كل ثانية.",
-   "الصور بتتعمل كل ثانية، وكلمة images جمع، فبنقول are + generated."
+   "<p>الصور بتتعمل، وجمع، وكل ثانية: are generated.</p><p>is مع المفرد. و generate لوحدها هتخلي الصور بترسم صور.</p>"
   ],
   [
    "The data {is being processed} right now.",
@@ -121,7 +121,7 @@
     "being processed is"
    ],
    "الداتا بتتعالج دلوقتي.",
-   "كلمة right now معناها إن المعالجة شغالة حالًا. المجهول المستمر بيتكوّن من is being + التصريف التالت."
+   "<p>right now، شغالة وإحنا بنتكلم: is being processed.</p><p>being هي اللي بتقول «دلوقتي حالًا» في المجهول. is processing هتخلي الداتا هي اللي بتعالج.</p>"
   ],
   [
    "Your account {has been deleted}.",
@@ -131,7 +131,7 @@
     "is delete"
    ],
    "حسابك اتمسح.",
-   "الحساب اتمسح ونتيجته باينة دلوقتي، فبنقول has been deleted. has deleted معناها إن الحساب هو اللي مسح."
+   "<p>الحساب اتمسح والنتيجة إنك مش عارف تدخل: has been deleted.</p><p>has deleted معناها إن حسابك مسح حاجة، وده فيلم رعب تاني.</p>"
   ],
   [
    "This video {was watched} ten million times.",
@@ -141,7 +141,7 @@
     "has watched"
    ],
    "الفيديو ده اتشاف 10 مليون مرة.",
-   "الفيديو اتشاف، ومابيشوفش، فبنقول was + watched."
+   "<p>الفيديو اتشاف، ماشافش: was watched.</p><p>لو قلت The video watched، يبقى الفيديو هو اللي بيراقبك.</p>"
   ]
  ]
 }

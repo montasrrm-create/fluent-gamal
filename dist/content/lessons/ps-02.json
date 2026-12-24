@@ -129,42 +129,50 @@
      {
       "en": "get along (with)",
       "ar": "يتفاهم / علاقته كويسة بحد",
-      "ex": "I get along with my boss."
+      "ex": "I get along with my boss.",
+      "why": "<p>علاقتكم ماشية وسلسة. بتتقال على مديرك، حماتك، أو الجار.</p><p>لو قلت الشخص، حط with: I get along with him. ولو الاتنين فاعل، من غيرها: We get along.</p>"
      },
      {
       "en": "fall out (with)",
       "ar": "يتخانق ويبعد عن حد",
-      "ex": "They fell out over money."
+      "ex": "They fell out over money.",
+      "why": "<p>اتخانقتوا والعلاقة اتقطعت. مش معناها وقع على الأرض.</p><p>over بتقول السبب: They fell out over money.</p>"
      },
      {
       "en": "break up",
       "ar": "ينفصلوا (علاقة)",
-      "ex": "We broke up last year."
+      "ex": "We broke up last year.",
+      "why": "<p>break يعني يتكسر، والعلاقة اتكسرت. بتتقال على حبيبين أو مخطوبين.</p><p>لو الاتنين متجوزين واتطلقوا، get divorced.</p><p>وبعدها with: She broke up with him.</p>"
      },
      {
       "en": "get back together",
       "ar": "يرجعوا لبعض",
-      "ex": "They got back together."
+      "ex": "They got back together.",
+      "why": "<p>back فيها معنى «تاني زي الأول»، و together «مع بعض». الاتنين اللي سابوا بعض رجعوا.</p><p>وصحابهم بيقولوا «قلنالكم».</p>"
      },
      {
       "en": "make up",
       "ar": "يتصالحوا",
-      "ex": "They argued, then made up."
+      "ex": "They argued, then made up.",
+      "why": "<p>يتصالحوا بعد خناقة. وخد بالك، make up ليها معاني كتير: مكياج، وكمان تألّف حكاية من دماغك.</p><p>السياق هو اللي بيقول: argued قبلها، يبقى صلح.</p>"
      },
      {
       "en": "open up (to)",
       "ar": "يفتح قلبه / يحكي اللي جواه",
-      "ex": "It's hard for me to open up."
+      "ex": "It's hard for me to open up.",
+      "why": "<p>تخيّل باب قلبك كان مقفول وفتحته. بتحكي حاجة شخصية مابتقولهاش لأي حد.</p><p>اللي بتحكيله بعد to، واللي بتحكيه بعد about.</p>"
      },
      {
       "en": "drift apart",
       "ar": "يبعدوا عن بعض بالتدريج",
-      "ex": "We drifted apart after college."
+      "ex": "We drifted apart after college.",
+      "why": "<p>drift يعني تتاخد مع التيار براحة، زي مركبين كانوا جنب بعض وكل واحد راح في حتة.</p><p>مفيش خناقة ولا سبب، بس الرسايل قلّت لحد ما وقفت.</p>"
      },
      {
       "en": "mindset",
       "ar": "طريقة التفكير",
-      "ex": "We have different mindsets."
+      "ex": "We have different mindsets.",
+      "why": "<p>النضارة اللي بتشوف بيها الدنيا. اتنين يشوفوا نفس المشكلة، واحد يقول «كارثة» والتاني يقول «فرصة».</p><p>growth mindset يعني مصدّق إنك تقدر تتعلم أي حاجة.</p>"
      }
     ]
    }
@@ -175,27 +183,33 @@
     "pairs": [
      [
       "get along (with)",
-      "يتفاهم / علاقته كويسة بحد"
+      "يتفاهم / علاقته كويسة بحد",
+      "<p>علاقتكم ماشية وسلسة. بتتقال على مديرك، حماتك، أو الجار.</p><p>لو قلت الشخص، حط with: I get along with him. ولو الاتنين فاعل، من غيرها: We get along.</p>"
      ],
      [
       "fall out (with)",
-      "يتخانق ويبعد عن حد"
+      "يتخانق ويبعد عن حد",
+      "<p>اتخانقتوا والعلاقة اتقطعت. مش معناها وقع على الأرض.</p><p>over بتقول السبب: They fell out over money.</p>"
      ],
      [
       "break up",
-      "ينفصلوا (علاقة)"
+      "ينفصلوا (علاقة)",
+      "<p>break يعني يتكسر، والعلاقة اتكسرت. بتتقال على حبيبين أو مخطوبين.</p><p>لو الاتنين متجوزين واتطلقوا، get divorced.</p><p>وبعدها with: She broke up with him.</p>"
      ],
      [
       "get back together",
-      "يرجعوا لبعض"
+      "يرجعوا لبعض",
+      "<p>back فيها معنى «تاني زي الأول»، و together «مع بعض». الاتنين اللي سابوا بعض رجعوا.</p><p>وصحابهم بيقولوا «قلنالكم».</p>"
      ],
      [
       "make up",
-      "يتصالحوا"
+      "يتصالحوا",
+      "<p>يتصالحوا بعد خناقة. وخد بالك، make up ليها معاني كتير: مكياج، وكمان تألّف حكاية من دماغك.</p><p>السياق هو اللي بيقول: argued قبلها، يبقى صلح.</p>"
      ],
      [
       "open up (to)",
-      "يفتح قلبه / يحكي اللي جواه"
+      "يفتح قلبه / يحكي اللي جواه",
+      "<p>تخيّل باب قلبك كان مقفول وفتحته. بتحكي حاجة شخصية مابتقولهاش لأي حد.</p><p>اللي بتحكيله بعد to، واللي بتحكيه بعد about.</p>"
      ]
     ]
    }
@@ -207,27 +221,27 @@
      {
       "text": "I ___ with the people at work — we're like a family.",
       "answer": "get along",
-      "why": "كلمة get along معناها متفاهمين، و like a family بتأكد العلاقة الحلوة."
+      "why": "<p>like a family بتقول إن العلاقة حلوة: get along.</p><p>وبعد الفراغ with جاهزة، ودي مكانها مع get along بالظبط.</p>"
      },
      {
       "text": "They ___ after five years together. It was sad.",
       "answer": "broke up",
-      "why": "كلمة break up معناها ينفصلوا، و It was sad بتوضح. الماضي broke up."
+      "why": "<p>خمس سنين سوا وبعدين It was sad. انفصلوا: broke up.</p><p>كلمة made up كانت هتبقى خبر حلو، ومش هتلاقي sad بعدها.</p><p>الماضي من break هو broke.</p>"
      },
      {
       "text": "We argued yesterday, but we ___ this morning.",
       "answer": "made up",
-      "why": "كلمة make up هنا معناها يتصالحوا، وده عكس argued اللي قبلها. الماضي made up."
+      "why": "<p>اتخانقنا امبارح، <b>بس</b> النهارده الصبح... كلمة but بتقلب الاتجاه، يبقى اتصالحنا: made up.</p><p>broke up كانت هتكمّل الزعل، وساعتها كنا هنقول and.</p>"
      },
      {
       "text": "He finds it hard to ___ about his feelings.",
       "answer": "open up",
-      "why": "كلمة open up معناها يفضفض ويتكلم عن مشاعره، وبعدها about."
+      "why": "<p>صعب عليه يحكي عن مشاعره: open up.</p><p>وبعدها about جاهزة، وهي اللي بتيجي قبل الموضوع اللي بتفضفض فيه.</p>"
      },
      {
       "text": "We were best friends in school, but we ___ over time.",
       "answer": "drifted apart",
-      "why": "كلمة drift apart معناها يبعدوا واحدة واحدة من غير خناقة، و over time بتأكد."
+      "why": "<p>كلمة over time، يعني مع الوقت. بعدتوا بالراحة من غير خناقة: drifted apart.</p><p>fell out محتاجة مشكلة حصلت في يوم معين. وهنا مفيش يوم، فيه رسايل بتقل.</p>"
      }
     ]
    }
@@ -245,7 +259,7 @@
        "We went home."
       ],
       "answer": 2,
-      "why": "تعبير get back together معناه الاتنين اللي سابوا بعض رجعوا. أما met again فمعناها اتقابلوا تاني بس."
+      "why": "<p>الاتنين كانوا سوا، وسابوا بعض، ورجعوا: got back together.</p><p>met again بتقول شافوا بعض تاني بس، ممكن صدفة في السوبر ماركت.</p><p>و returned together معناها رجعوا من مكان مع بعض، زي ما ترجعوا من السفر في نفس الطيارة.</p>"
      },
      {
       "q": "\"They fell out\" means…",
@@ -256,7 +270,7 @@
        "They fell in love"
       ],
       "answer": 1,
-      "why": "كلمة fall out معناها يتخانقوا ومايبقوش زي الأول. مش معناها وقعوا، لأن معنى الـ phrasal verb غير معنى الفعل."
+      "why": "<p>كلمة fell لوحدها وقع، بس fell out معناها اتخانقوا والعلاقة باظت.</p><p>الأول ترجمة حرفية، والأخير فخ لذيذ: fell in love فيها fell برضه، والمعنى عكسه تمامًا!</p>"
      },
      {
       "q": "Which is correct?",
@@ -267,7 +281,7 @@
        "We broke because differences."
       ],
       "answer": 1,
-      "why": "كلمة because of بعدها اسم زي differences. أما because لوحدها فبعدها جملة كاملة فيها فاعل وفعل."
+      "why": "<p>السبب هنا كلمة واحدة: differences، اسم. وقبل الاسم بنستخدم because of.</p><p>لو السبب جملة فيها فعل، تشيل of: because we were different.</p><p>و for differences ترجمة حرفية من «لاختلافات».</p>"
      },
      {
       "q": "Opposite of \"get along with\":",
@@ -278,7 +292,7 @@
        "get back together with"
       ],
       "answer": 1,
-      "why": "كلمة get along with معناها متفاهم مع، وعكسها fall out with يتخانق مع. أما make up فمعناها يتصالح."
+      "why": "<p>get along: علاقة حلوة. وعكسها الخناق والقطيعة: fall out with.</p><p>الباقي كله حاجات حلوة: يتصالح، ويفضفض، ويرجع له.</p>"
      }
     ]
    }
@@ -290,17 +304,17 @@
      {
       "en": "We broke up because of our different mindsets",
       "ar": "انفصلنا بسبب اختلاف طريقة تفكيرنا",
-      "why": "كلمة because of بعدها اسم، وهنا our different mindsets. أما because لوحدها فبعدها جملة."
+      "why": "<p>We broke up، وبعدها because of، وبعدها السبب كاسم: our different mindsets.</p><p>كلمة different قبل mindsets، لأن الصفة في الإنجليزي بتيجي قبل الاسم.</p>"
      },
      {
       "en": "We got back together today",
       "ar": "رجعنا لبعض النهارده",
-      "why": "كلمة get back together معناها يرجعوا لبعض، والوقت today في الآخر."
+      "why": "<p>got back together بتفضل حتة واحدة، والوقت today في الآخر.</p><p>لو قلت We got together من غير back، المعنى يبقى إنكم بدأتوا علاقة لأول مرة.</p>"
      },
      {
       "en": "I don't know how but that's what happened",
       "ar": "مش عارف إزاي، بس ده اللي حصل",
-      "why": "بعد I don't know how بنكمل بـ but، وبعدها that's what happened، يعني ده اللي حصل."
+      "why": "<p>I don't know how، وبعدها but، وبعدها that's what happened.</p><p>جملة بتنفع في أي مصيبة: كسرت الفازة؟ I don't know how, but that's what happened.</p>"
      }
     ]
    }
@@ -312,17 +326,17 @@
      {
       "ar": "اتخانقنا امبارح، بس اتصالحنا الصبح.",
       "en": "We argued yesterday, but we made up this morning.",
-      "why": "حدثين في أوقات خلصت: yesterday و this morning، فالاتنين ماضي بسيط."
+      "why": "<p>اتنين ماضي وكل واحد معاه وقته: yesterday و this morning.</p><p>«اتصالحنا» = made up، ومفيش بعدها each other.</p>"
      },
      {
       "ar": "بدل ما تقوله إنت أناني، قوله أنا حسيت إني لوحدي.",
       "en": "Instead of saying 'you're selfish', say 'I felt alone'.",
-      "why": "كلمة Instead of بعدها saying بـ ing لأن of حرف جر. و felt ماضي feel."
+      "why": "<p>«بدل ما» = Instead of، وبعدها ing لأن of حرف جر: saying.</p><p>والنصيحة نفسها ذكية: you're selfish هجوم، واللي قدامك هيدافع. I felt alone إحساس، ومحدش يقدر يقولك إنت غلطان في إحساسك.</p>"
      },
      {
       "ar": "بعدنا عن بعض عشان ماحدش فينا فتح قلبه.",
       "en": "We drifted apart because neither of us opened up.",
-      "why": "كلمة neither of us معناها ولا واحد فينا، وفيها النفي جاهز، فالفعل مثبت opened up."
+      "why": "<p>«ماحدش فينا» = neither of us. فيها النفي جواها، فالفعل بعدها مثبت: opened up.</p><p>لو قلت neither of us didn't هتبقى نفيت مرتين.</p>"
      }
     ]
    }
@@ -332,13 +346,16 @@
    "data": {
     "items": [
      {
-      "en": "We broke up because we had different mindsets."
+      "en": "We broke up because we had different mindsets.",
+      "why": "<p>broke up بتتلزق: «بروكَپ». و because بتبقى «بيكَز».</p><p>الضغط على broke up وعلى different.</p>"
      },
      {
-      "en": "We made up and got back together."
+      "en": "We made up and got back together.",
+      "why": "<p>made up «ميدَپ»، و got back together اضغط فيها على back.</p><p>الـ th في together ناعمة، ولسانك يلمس سنانك: مش «توجيزر».</p>"
      },
      {
-      "en": "It's hard for me to open up."
+      "en": "It's hard for me to open up.",
+      "why": "<p>hard for me to بتتقال بسرعة، والضغط على hard وعلى up.</p><p>open up بتتلزق: «أوپِنَپ».</p>"
      }
     ]
    }
@@ -357,7 +374,8 @@
      "open up (to)",
      "drift apart",
      "mindset"
-    ]
+    ],
+    "why": "<p>سارة رجّعت علي برسالة واحدة. اللي نجّحها إنها اتكلمت عن إحساسها، وما قالتش You never.</p><p>اكتبها لحد حقيقي حتى لو مش هتبعتها. وجرّب تبعتها، مين عارف!</p><p>مثال: Hi Karim, I know we haven't talked for two years. I felt sad when we drifted apart.</p><p>I miss our long walks and your terrible jokes. I should have called you.</p><p>Can we have coffee this Friday and make up for lost time?</p><p>كل جملة بدأت بـ I بدل You، وده بيخلي اللي بيقراها يفتح قلبه بدل ما يدافع.</p>"
    }
   }
  ],

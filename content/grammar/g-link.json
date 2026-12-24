@@ -21,7 +21,7 @@
     "In spite"
    ],
    "رغم إنه ناجح، مش مبسوط.",
-   "بعدها جملة كاملة he's successful، فبنستخدم Although. كلمة Despite بعدها اسم أو ing."
+   "<p>بص على اللي بعد الفراغ: he's successful، فاعل وفعل، جملة كاملة. دي بتاعة Although.</p><p>Despite بتحب كلمة أو ing بس، والجملة الكاملة تقيلة عليها.</p>"
   ],
   [
    "{Despite} being famous, she's very humble.",
@@ -31,7 +31,7 @@
     "However"
    ],
    "رغم إنها مشهورة، متواضعة جدًا.",
-   "بعدها being، يعني ing من غير فاعل، فبنستخدم Despite."
+   "<p>being famous فعل بـ ing ومن غير فاعل: Despite.</p><p>Although كانت محتاجة she is famous.</p>"
   ],
   [
    "The idea is great. {However}, the price is too high.",
@@ -41,7 +41,7 @@
     "Even"
    ],
    "الفكرة حلوة. ومع ذلك، السعر عالي أوي.",
-   "فيه نقطة قبلها وفاصلة بعدها، يعني بتربط جملتين منفصلتين، وده مكان However."
+   "<p>نقطة قبلها وفاصلة بعدها، زي واحدة قاعدة لوحدها على ترابيزة. ده مكان However.</p><p>Although بتربط نصين في جملة واحدة، مش بين جملتين.</p>"
   ],
   [
    "{Even though} I was tired, I finished the lesson.",
@@ -51,7 +51,7 @@
     "However"
    ],
    "رغم إني كنت تعبان، خلّصت الدرس.",
-   "بعدها فاعل وفعل I was tired، فبنستخدم Even though. كلمة Despite مابياخدش بعدها جملة."
+   "<p>I was tired جملة كاملة، يبقى Even though، وهي Although بس بصوت أعلى.</p><p>خلّصت الدرس وإنت تعبان؟ تستاهل التأكيد ده.</p>"
   ],
   [
    "They stayed together {despite} all the problems.",
@@ -61,7 +61,7 @@
     "however"
    ],
    "فضلوا مع بعض رغم كل المشاكل.",
-   "بعدها اسم بس all the problems، فبنستخدم despite."
+   "<p>all the problems اسم من غير فعل، يبقى despite.</p><p>لو كملت وقلت there were problems، هتقلب although.</p>"
   ],
   [
    "He smiled {although} he was angry inside.",
@@ -71,7 +71,7 @@
     "however"
    ],
    "ابتسم رغم إنه كان متضايق من جوّه.",
-   "بعدها جملة كاملة he was angry، فبنستخدم although. كلمة however محتاجة نقطة قبلها."
+   "<p>he was angry جملة، فـ although.</p><p>however في نص الجملة كده من غير نقطة قبلها مابتركبش.</p>"
   ],
   [
    "In spite {of} the rain, the concert continued.",
@@ -81,7 +81,7 @@
     "for"
    ],
    "رغم المطر، الحفلة كمّلت.",
-   "التعبير الكامل in spite of، والـ of جزء ثابت منه."
+   "<p>in spite of تلات كلمات مايتفرقوش. و of موجودة هنا، وعشان كده بننقلها غلط لـ despite.</p><p>احفظها كده: واحدة معاها of، والتانية لأ.</p>"
   ],
   [
    "She's confident. {However}, she hates public speaking.",
@@ -91,7 +91,7 @@
     "Even though"
    ],
    "هي واثقة في نفسها. ومع ذلك بتكره الكلام قدام الناس.",
-   "جملة جديدة بعد نقطة، وبعد الكلمة فاصلة، يبقى However."
+   "<p>جملة كاملة خلصت بنقطة، وبدأت جملة جديدة عكسها بعد فاصلة: However.</p>"
   ],
   [
    "{Despite} the high valuation, two Sharks made offers.",
@@ -101,7 +101,7 @@
     "Even though"
    ],
    "رغم التقييم العالي، اتنين Sharks عملوا عروض.",
-   "بعدها اسم the high valuation من غير فعل، فبنستخدم Despite."
+   "<p>the high valuation اسم وصفة، ومفيش فعل: Despite.</p><p>خدعة: عدّ الأفعال بين الفراغ والفاصلة. لو صفر، Despite.</p>"
   ],
   [
    "Although the video was short, {—} it got millions of views.",
@@ -111,7 +111,7 @@
     "so"
    ],
    "رغم إن الفيديو قصير، جاب ملايين المشاهدات.",
-   "كلمة Although عملت التناقض خلاص، فمانحطش but. العربي بيقول «رغم… إلا إن»، والإنجليزي بيكتفي بواحدة."
+   "<p>Although قالت «رغم إن» وخلصت الشغلانة. but بعدها زي ما تسلّم على نفس الشخص مرتين.</p><p>بالعربي «رغم إن… <b>إلا إن</b>»، فالغلطة دي مننا طبيعية.</p>"
   ],
   [
    "He's toxic, {even though} he says he cares.",
@@ -121,7 +121,7 @@
     "however"
    ],
    "هو toxic، رغم إنه بيقول إنه بيهتم.",
-   "بعدها جملة he says، فبنستخدم even though. و in spite ناقصها of وبعدها اسم."
+   "<p>he says، فاعل وفعل، يبقى even though.</p><p>in spite كمان ناقصها of، فمرفوضة مرتين.</p>"
   ],
   [
    "{Despite} not having a degree, she became a senior developer.",
@@ -131,7 +131,7 @@
     "However"
    ],
    "رغم إنها مامعاهاش شهادة، بقت senior developer.",
-   "بعدها not having، يعني ing، فبنستخدم Despite. والنفي بيتحط قبل الـ ing."
+   "<p>not having، ing من غير فاعل: Despite.</p><p>والنفي بيقف قبل الـ ing: not having، مش having not.</p>"
   ]
  ]
 }

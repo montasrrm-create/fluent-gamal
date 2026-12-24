@@ -20,7 +20,7 @@
     "during"
    ],
    "بقالي 3 سنين شغال على الفكرة دي.",
-   "كلمة three years مدة بتتعدّ، والمدة بتاخد for. أما since فمحتاجة نقطة بداية زي 2021."
+   "<p>3 سنين، تقدر تعدّهم: for.</p><p>since محتاجة لحظة البداية: since 2023.</p>"
   ],
   [
    "We've been selling online {since} 2021.",
@@ -30,7 +30,7 @@
     "ago"
    ],
    "بنبيع أونلاين من 2021.",
-   "سنة 2021 هي نقطة البداية، فبنستخدم since. لو كنا بنقول عدد السنين كنا هنستخدم for."
+   "<p>2021 هي يوم الافتتاح، نقطة: since.</p><p>اسأل: «من إمتى؟» since، «قد إيه؟» for.</p>"
   ],
   [
    "I {have been working} here since March.",
@@ -40,7 +40,7 @@
     "was working"
    ],
    "أنا شغال هنا من مارس.",
-   "الشغل بدأ في مارس ولسه مستمر، فبنقول have been working. المضارع am working مابيجيش مع since رغم إننا بنقولها كده بالعربي."
+   "<p>بالعربي «أنا شغال هنا <b>من</b> مارس» مضارع، فإيدك هتروح لـ am working. الإنجليزي شايف إنها بدأت زمان ولسه، فـ have been working.</p>"
   ],
   [
    "How long {have you been running} this company?",
@@ -50,7 +50,7 @@
     "you have been running"
    ],
    "بقالك قد إيه ماسك الشركة دي؟",
-   "كلمة How long بتسأل عن مدة لسه شغالة، فبنستخدم have been + ing. وفي السؤال have بتيجي قبل you."
+   "<p>How long عن مدة لسه شغالة: have you been running. و have قبل you.</p><p>are you running هيفتكر إنك بتسأله عن الجري.</p>"
   ],
   [
    "She has been a Shark {since} the first season.",
@@ -60,7 +60,7 @@
     "in"
    ],
    "هي Shark من أول موسم.",
-   "الموسم الأول هو نقطة البداية، مش مدة، فبنستخدم since."
+   "<p>the first season نقطة بداية، مش مدة: since.</p>"
   ],
   [
    "They've been waiting {for} two hours!",
@@ -70,7 +70,7 @@
     "until"
    ],
    "بقالهم ساعتين مستنيين!",
-   "كلمة two hours مدة، فبناخد for. كلمة until معناها «لحد»، فمعناها مختلف."
+   "<p>ساعتين، مدة: for. زي أي حد في مصلحة حكومية.</p><p>until معناها «لحد»، ودي بتبص للنهاية.</p>"
   ],
   [
    "I {have known} my co-founder since school.",
@@ -80,7 +80,7 @@
     "have been knowing"
    ],
    "أعرف شريكي من أيام المدرسة.",
-   "المعرفة بدأت من أيام المدرسة ولسه، فبنحتاج have. والفعل know مابياخدش ing، فبنقول have known مش have been knowing."
+   "<p>المعرفة بدأت في المدرسة ولسه: have known. و know مالهاش ing، فمفيش been knowing.</p><p>الترجمة الحرفية I know since هي الفخ.</p>"
   ],
   [
    "We have been growing {since} we joined Amazon.",
@@ -90,7 +90,7 @@
     "after"
    ],
    "بنكبر من ساعة ما دخلنا أمازون.",
-   "جملة we joined Amazon هي لحظة البداية، وكلمة since ممكن ييجي بعدها جملة كاملة."
+   "<p>we joined Amazon جملة كاملة، وهي لحظة البداية: since.</p><p>يعني since تقبل سنة، أو شهر، أو جملة.</p>"
   ],
   [
    "He's been talking {for} ten minutes and still no numbers!",
@@ -100,7 +100,7 @@
     "during"
    ],
    "بقاله 10 دقايق بيتكلم ولسه مافيش أرقام!",
-   "كلمة ten minutes مدة، فبناخد for. ولاحظ إن during بعدها اسم حدث زي the meeting، مش عدد دقايق."
+   "<p>10 دقايق، مدة: for. والـ Sharks بدأوا يبصوا في الساعة.</p><p>during بعدها حدث زي the pitch، مش رقم.</p>"
   ],
   [
    "{How long} have you been working on it?",
@@ -110,7 +110,7 @@
     "Since when time"
    ],
    "بقالك قد إيه شغال عليها؟",
-   "السؤال عن المدة، وده دور How long. كلمة How much للكمية، و How many للعدد."
+   "<p>«بقالك قد إيه» = How long. long هنا للوقت مش للطول.</p><p>How much للكمية، و How many للعدد.</p>"
   ],
   [
    "I {have had} this car for five years.",
@@ -120,7 +120,7 @@
     "had since"
    ],
    "العربية دي معايا من 5 سنين.",
-   "العربية معاه من 5 سنين ولسه، فبنستخدم have had. كلمة have هنا معناها «يمتلك»، وبالمعنى ده مابتاخدش ing."
+   "<p>لسه معاه من 5 سنين: have had. الأولى مساعد والتانية «يمتلك».</p><p>شكلها غريب، بس صح ميه في الميه.</p>"
   ],
   [
    "Our app has been live {for} six months.",
@@ -130,7 +130,7 @@
     "ago"
    ],
    "الأبلكيشن شغال بقاله 6 شهور.",
-   "كلمة six months مدة، فبناخد for. كلمة ago بتيجي بعد المدة وللحاجة اللي خلصت."
+   "<p>6 شهور، مدة: for.</p><p>ago كانت هتبقى للحظة الإطلاق: We launched six months ago.</p>"
   ],
   [
    "We {have been testing} the product since last summer.",
@@ -140,7 +140,7 @@
     "tested since"
    ],
    "بنجرّب المنتج من الصيف اللي فات.",
-   "التجربة بدأت الصيف اللي فات ولسه شغالة، فبنقول have been testing. المضارع are testing مابيجيش مع since."
+   "<p>من الصيف اللي فات ولسه بيجرّبوا: have been testing.</p><p>since مابتقعدش مع المضارع العادي في الجملة دي.</p>"
   ]
  ]
 }

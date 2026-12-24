@@ -19,7 +19,7 @@
     "during"
    ],
    "ar": "بقالي 3 سنين شغال على الفكرة دي.",
-   "why": "كلمة three years مدة بتتعدّ، والمدة بتاخد for. أما since فمحتاجة نقطة بداية زي 2021."
+   "why": "<p>3 سنين، تقدر تعدّهم: for.</p><p>since محتاجة لحظة البداية: since 2023.</p>"
   },
   {
    "sentence": "We've been selling online {since} 2021.",
@@ -29,7 +29,7 @@
     "ago"
    ],
    "ar": "بنبيع أونلاين من 2021.",
-   "why": "سنة 2021 هي نقطة البداية، فبنستخدم since. لو كنا بنقول عدد السنين كنا هنستخدم for."
+   "why": "<p>2021 هي يوم الافتتاح، نقطة: since.</p><p>اسأل: «من إمتى؟» since، «قد إيه؟» for.</p>"
   },
   {
    "sentence": "I {have been working} here since March.",
@@ -39,7 +39,7 @@
     "was working"
    ],
    "ar": "أنا شغال هنا من مارس.",
-   "why": "الشغل بدأ في مارس ولسه مستمر، فبنقول have been working. المضارع am working مابيجيش مع since رغم إننا بنقولها كده بالعربي."
+   "why": "<p>بالعربي «أنا شغال هنا <b>من</b> مارس» مضارع، فإيدك هتروح لـ am working. الإنجليزي شايف إنها بدأت زمان ولسه، فـ have been working.</p>"
   },
   {
    "sentence": "How long {have you been running} this company?",
@@ -49,7 +49,7 @@
     "you have been running"
    ],
    "ar": "بقالك قد إيه ماسك الشركة دي؟",
-   "why": "كلمة How long بتسأل عن مدة لسه شغالة، فبنستخدم have been + ing. وفي السؤال have بتيجي قبل you."
+   "why": "<p>How long عن مدة لسه شغالة: have you been running. و have قبل you.</p><p>are you running هيفتكر إنك بتسأله عن الجري.</p>"
   },
   {
    "sentence": "She has been a Shark {since} the first season.",
@@ -59,7 +59,7 @@
     "in"
    ],
    "ar": "هي Shark من أول موسم.",
-   "why": "الموسم الأول هو نقطة البداية، مش مدة، فبنستخدم since."
+   "why": "<p>the first season نقطة بداية، مش مدة: since.</p>"
   },
   {
    "sentence": "They've been waiting {for} two hours!",
@@ -69,7 +69,7 @@
     "until"
    ],
    "ar": "بقالهم ساعتين مستنيين!",
-   "why": "كلمة two hours مدة، فبناخد for. كلمة until معناها «لحد»، فمعناها مختلف."
+   "why": "<p>ساعتين، مدة: for. زي أي حد في مصلحة حكومية.</p><p>until معناها «لحد»، ودي بتبص للنهاية.</p>"
   },
   {
    "sentence": "I {have known} my co-founder since school.",
@@ -79,7 +79,7 @@
     "have been knowing"
    ],
    "ar": "أعرف شريكي من أيام المدرسة.",
-   "why": "المعرفة بدأت من أيام المدرسة ولسه، فبنحتاج have. والفعل know مابياخدش ing، فبنقول have known مش have been knowing."
+   "why": "<p>المعرفة بدأت في المدرسة ولسه: have known. و know مالهاش ing، فمفيش been knowing.</p><p>الترجمة الحرفية I know since هي الفخ.</p>"
   },
   {
    "sentence": "We have been growing {since} we joined Amazon.",
@@ -89,7 +89,7 @@
     "after"
    ],
    "ar": "بنكبر من ساعة ما دخلنا أمازون.",
-   "why": "جملة we joined Amazon هي لحظة البداية، وكلمة since ممكن ييجي بعدها جملة كاملة."
+   "why": "<p>we joined Amazon جملة كاملة، وهي لحظة البداية: since.</p><p>يعني since تقبل سنة، أو شهر، أو جملة.</p>"
   },
   {
    "sentence": "He's been talking {for} ten minutes and still no numbers!",
@@ -99,7 +99,7 @@
     "during"
    ],
    "ar": "بقاله 10 دقايق بيتكلم ولسه مافيش أرقام!",
-   "why": "كلمة ten minutes مدة، فبناخد for. ولاحظ إن during بعدها اسم حدث زي the meeting، مش عدد دقايق."
+   "why": "<p>10 دقايق، مدة: for. والـ Sharks بدأوا يبصوا في الساعة.</p><p>during بعدها حدث زي the pitch، مش رقم.</p>"
   },
   {
    "sentence": "{How long} have you been working on it?",
@@ -109,7 +109,7 @@
     "Since when time"
    ],
    "ar": "بقالك قد إيه شغال عليها؟",
-   "why": "السؤال عن المدة، وده دور How long. كلمة How much للكمية، و How many للعدد."
+   "why": "<p>«بقالك قد إيه» = How long. long هنا للوقت مش للطول.</p><p>How much للكمية، و How many للعدد.</p>"
   },
   {
    "sentence": "I {have had} this car for five years.",
@@ -119,7 +119,7 @@
     "had since"
    ],
    "ar": "العربية دي معايا من 5 سنين.",
-   "why": "العربية معاه من 5 سنين ولسه، فبنستخدم have had. كلمة have هنا معناها «يمتلك»، وبالمعنى ده مابتاخدش ing."
+   "why": "<p>لسه معاه من 5 سنين: have had. الأولى مساعد والتانية «يمتلك».</p><p>شكلها غريب، بس صح ميه في الميه.</p>"
   },
   {
    "sentence": "Our app has been live {for} six months.",
@@ -129,7 +129,7 @@
     "ago"
    ],
    "ar": "الأبلكيشن شغال بقاله 6 شهور.",
-   "why": "كلمة six months مدة، فبناخد for. كلمة ago بتيجي بعد المدة وللحاجة اللي خلصت."
+   "why": "<p>6 شهور، مدة: for.</p><p>ago كانت هتبقى للحظة الإطلاق: We launched six months ago.</p>"
   },
   {
    "sentence": "We {have been testing} the product since last summer.",
@@ -139,7 +139,7 @@
     "tested since"
    ],
    "ar": "بنجرّب المنتج من الصيف اللي فات.",
-   "why": "التجربة بدأت الصيف اللي فات ولسه شغالة، فبنقول have been testing. المضارع are testing مابيجيش مع since."
+   "why": "<p>من الصيف اللي فات ولسه بيجرّبوا: have been testing.</p><p>since مابتقعدش مع المضارع العادي في الجملة دي.</p>"
   }
  ]
 }

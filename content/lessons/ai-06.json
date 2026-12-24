@@ -10,42 +10,50 @@
   [
    "reproduce",
    "تكرر الـ bug بنفسك",
-   "I can't reproduce the bug."
+   "I can't reproduce the bug.",
+   "<p>تخلّي الـ bug يحصل قدامك عن قصد. لو مش عارف تكرره، مش هتعرف تصلحه.</p><p>زي صوت العربية الغريب اللي بيختفي أول ما توصل للميكانيكي.</p>"
   ],
   [
    "root cause",
    "السبب الحقيقي",
-   "We finally found the root cause."
+   "We finally found the root cause.",
+   "<p>root يعني جذر. مش العرض اللي ظاهر، ده السبب اللي تحت الأرض.</p><p>تقصّ الحشيشة من فوق، هترجع. شيل الجذر.</p>"
   ],
   [
    "workaround",
    "حل مؤقت يمشّي الحال",
-   "Here's a workaround until the fix."
+   "Here's a workaround until the fix.",
+   "<p>بتلف <b>حوالين</b> المشكلة: work + around. زي كرتونة تحت رجل الترابيزة العرجة.</p><p>مؤقت، على الورق. في الحقيقة بيعيش سنين.</p>"
   ],
   [
    "deprecated",
    "قديم ومش مستحسن تستخدمه",
-   "This function is deprecated."
+   "This function is deprecated.",
+   "<p>لسه شغالة، بس اللي عاملها بيقولك «ماتعتمدش عليها، هتتشال».</p><p>النطق «دِپرِكيتِد».</p>"
   ],
   [
    "regression",
    "حاجة كانت شغالة واتكسرت بعد تحديث",
-   "The update caused a regression."
+   "The update caused a regression.",
+   "<p>رجوع لورا. الحاجة كانت شغالة، والتحديث كسرها.</p><p>أكتر bug بيغيظ، لأنك إنت اللي عملته.</p>"
   ],
   [
    "roll back",
    "ترجع لنسخة قديمة",
-   "We rolled back the release."
+   "We rolled back the release.",
+   "<p>ترجع للنسخة القديمة اللي كانت شغالة. زي Ctrl+Z بس لشركة كاملة.</p>"
   ],
   [
    "stack trace",
    "تفاصيل الخطأ وفين حصل",
-   "Send me the stack trace."
+   "Send me the stack trace.",
+   "<p>stack يعني كومة، و trace أثر. قايمة الخطوات اللي الكود مشيها لحد ما وقع.</p><p>بتبص فيها زي ما المحقق بيبص على آثار الجزمة.</p>"
   ],
   [
    "refactor",
    "تعيد كتابة الكود أنضف من غير ما تغير وظيفته",
-   "Let's refactor this mess."
+   "Let's refactor this mess.",
+   "<p>تنضّف الكود من جوه، ومحدش من برّه يحس بفرق.</p><p>زي ترتيب الدولاب: نفس الهدوم، بس بقيت تلاقي الشراب.</p>"
   ]
  ],
  "gloss": [
@@ -98,27 +106,27 @@
   [
    "It worked yesterday but broke after the update. It's a ___.",
    "regression",
-   "كلمة regression معناها حاجة كانت شغالة وباظت بعد تحديث، والجملة بتشرحها."
+   "<p>كان شغال امبارح، والتحديث كسره: regression.</p><p>deprecated معناها قديم، مش مكسور.</p>"
   ],
   [
    "I can't ___ the bug. It works on my machine!",
    "reproduce",
-   "كلمة reproduce معناها تخلّي المشكلة تحصل تاني قدامك، وهو مش عارف لأنها شغالة عنده."
+   "<p>It works on my machine! أشهر جملة في تاريخ البرمجة. المشكلة مش راضية تحصل عنده: can't reproduce.</p>"
   ],
   [
    "We need the real reason — the ___.",
    "root cause",
-   "كلمة root cause معناها السبب الأصلي، و real reason بتشرحها."
+   "<p>real reason، والسبب الحقيقي = root cause.</p><p>stack trace بيساعدك توصل له، بس مش هو السبب.</p>"
   ],
   [
    "This function is old and not recommended. It's ___.",
    "deprecated",
-   "كلمة deprecated معناها قديم ومش منصوح بيه، والجملة الأولى بتشرحها."
+   "<p>قديمة ومش منصوح بيها: deprecated.</p><p>لسه بتشتغل، وده الفرق عن removed.</p>"
   ],
   [
    "Payments are failing! ___ the release now!",
    "Roll back",
-   "كلمة Roll back معناها ارجع للنسخة القديمة، وده الحل السريع لما حاجة تبوظ."
+   "<p>الفلوس بتضيع كل دقيقة! مش وقت بحث، ارجع للنسخة السليمة: Roll back.</p><p>Refactor دلوقتي زي إنك ترتّب المطبخ وهو بيولع.</p>"
   ]
  ],
  "quiz": [
@@ -131,7 +139,7 @@
     "in the future"
    ],
    1,
-   "كلمة had + التصريف التالت معناها حاجة حصلت قبل حدث تاني في الماضي. يعني التحديث الأول، وبعده ظهر العطل."
+   "<p>had + تصريف تالت بتقول «ده حصل الأول». المكتبة اتحدّثت، وبعدين الصفحة وقعت.</p><p>الترتيب ده هو اللي بيخليك تلاقي السبب.</p>"
   ],
   [
    "Which tense describes the background?",
@@ -142,7 +150,7 @@
     "He will fix it."
    ],
    1,
-   "كلمة were trying معناها حاجة كانت شغالة، ودي الخلفية. أما opened فحدث قصير، و had read حصل قبله."
+   "<p>were trying يعني شغالين في المحاولة، ده الجو اللي ورا الحدث.</p><p>opened حركة واحدة، و had read أقدم، و will fix لسه.</p>"
   ],
   [
    "A workaround is…",
@@ -153,7 +161,7 @@
     "a type of test"
    ],
    1,
-   "كلمة workaround معناها تلف حوالين المشكلة: حل مؤقت لحد ما الحل الحقيقي يجهز. الحل النهائي اسمه fix."
+   "<p>حل مؤقت يمشّي الحال: a temporary solution.</p><p>الأول عكسه، ده اسمه fix. والـ workaround اللي بقاله سنتين اسمه... برضه workaround.</p>"
   ],
   [
    "It's 3 a.m. and payments are failing. What do YOU do first?",
@@ -164,50 +172,60 @@
     "Post a message to customers"
    ],
    -1,
-   "معظم الفرق بتعمل roll back الأول عشان توقف الخسارة، وبعدين تدوّر على السبب."
+   "<p>أغلب الفرق بترجّع النسخة الأول، زي سامي: وقّف النزيف، وبعدين دوّر على السكينة.</p><p>رأيك مقبول لو معاه سبب: I'd roll back first, because we're losing money every minute.</p>"
   ]
  ],
  "order": [
   {
    "en": "We rolled back the release",
    "ar": "رجّعنا النسخة اللي قبلها",
-   "why": "كلمة rolled back وبعدها الحاجة اللي رجعت فيها: the release."
+   "why": "<p>We، وبعدها rolled back، وبعدها the release.</p><p>مع الضمير it بيدخل في النص: rolled it back.</p>"
   },
   {
    "en": "Somebody had updated the library",
    "ar": "حد كان حدّث المكتبة قبلها",
-   "why": "التحديث حصل قبل المشكلة، والحدث الأقدم بياخد had + التصريف التالت updated."
+   "why": "<p>Somebody، وبعدها had updated، وبعدها the library.</p><p>had لأن التحديث حصل قبل المشكلة اللي بنحكيها.</p>"
   },
   {
    "en": "We should have run the tests",
    "ar": "كان المفروض نشغّل الاختبارات",
-   "why": "لوم على الماضي: should have + run. التصريف التالت من run هو run زي ما هو."
+   "why": "<p>We should have run، وبعدها the tests.</p><p>run هي نفسها التصريف التالت. و ran هنا غلط، رغم إنها بتغري.</p>"
   }
  ],
  "translate": [
   {
    "ar": "العملا كانوا بيحاولوا يدفعوا لما الصفحة وقعت.",
    "en": "Customers were trying to pay when the page stopped working.",
-   "why": "المحاولة كانت شغالة: were trying. ووقعة الصفحة قطعتها: stopped. و stop working معناها بطّلت تشتغل."
+   "why": "<p>«كانوا بيحاولوا» = were trying، و«وقعت» = stopped working.</p><p>stop + ing يعني بطّلت. حاجة شغالة، وحاجة قطعتها.</p>"
   },
   {
    "ar": "حد كان حدّث المكتبة من غير ما يقرا الـ changelog.",
    "en": "Somebody had updated the library without reading the changelog.",
-   "why": "التحديث حصل قبل العطل، فقلنا had updated. و without بعدها reading بـ ing."
+   "why": "<p>«كان حدّث» = had updated، لأنه أقدم.</p><p>«من غير ما يقرا» = without reading، بـ ing بعد حرف الجر.</p>"
   },
   {
    "ar": "كان المفروض نشغّل اختبارات الدفع قبل ما ننزّل النسخة.",
    "en": "We should have run the payment tests before releasing the update.",
-   "why": "لوم على حاجة ماحصلتش: should have run. و before بعدها releasing بـ ing."
+   "why": "<p>«كان المفروض» = should have run، ندم على حاجة ماحصلتش.</p><p>«قبل ما ننزّل» = before releasing.</p>"
   }
  ],
  "shadow": [
-  "The update caused a regression.",
-  "While he was searching for the root cause, customers were still losing money.",
-  "We should have run the payment tests before releasing."
+  {
+   "en": "The update caused a regression.",
+   "why": "<p>regression: «رِجرِشِن»، والضغط على gre.</p><p>caused a بتتلزق: «كوزدَ».</p>"
+  },
+  {
+   "en": "While he was searching for the root cause, customers were still losing money.",
+   "why": "<p>جملة طويلة، فاقف عند الفاصلة.</p><p>root cause الاتنين عليهم ضغط. و losing بـ s واحدة، وبتتنطق z: «لوزِنج».</p>"
+  },
+  {
+   "en": "We should have run the payment tests before releasing.",
+   "why": "<p>should have run: «شودَڤ رَن»، بسرعة.</p><p>واضغط على before، لأن المشكلة كلها في الكلمة دي.</p>"
+  }
  ],
  "mission": [
   "Write a mini postmortem (4–6 sentences) about a problem you faced, in tech or in life. Say what was happening (past continuous), what you did first to stop the damage (past simple), what had happened before (had + V3), the root cause, and what you should have done.",
-  "زي سامي: الخلفية بـ was/were + ing، والأحداث بالماضي البسيط، والسبب بـ had + V3، وآخر جملة: I should have…"
+  "زي سامي: الخلفية بـ was/were + ing، والأحداث بالماضي البسيط، والسبب بـ had + V3، وآخر جملة: I should have…",
+  "<p>مش لازم bug في كود. ممكن bug في حياتك: زي يوم ما نسيت المنبه.</p><p>مثال: At 7 a.m., I was sleeping, and my boss was waiting for me. I ran out of the house without breakfast.</p><p>Before that night, I had updated my phone, and it had deleted all my alarms. That was the root cause!</p><p>My workaround was my mum. I should have checked the alarm before sleeping.</p><p>الترتيب بيفرق: الخلفية was + ing، والأقدم had + تصريف تالت، والندم should have.</p>"
  ]
 }

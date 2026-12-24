@@ -20,7 +20,7 @@
     "watched"
    ],
    "ar": "بستمتع بمشاهدة الباتل راب.",
-   "why": "الفعل enjoy بييجي بعده ing دايمًا، فبنقول enjoy watching."
+   "why": "<p>enjoy بتحب بعدها ing: enjoy watching. بتستمتع بحاجة وهي بتحصل، مش بحاجة لسه جاية.</p><p>to watch هي اللي بتطلع تلقائي، عشان بنفكر «بستمتع إني أتفرج».</p>"
   },
   {
    "sentence": "I want {to improve} my English.",
@@ -30,7 +30,7 @@
     "to improving"
    ],
    "ar": "عايز أحسّن إنجليزيتي.",
-   "why": "الفعل want عن حاجة لسه جاية، فبعده to + الفعل على أصله. to improving فيها العلامتين مع بعض."
+   "why": "<p>want عينها على حاجة لسه ماحصلتش، والمستقبل بياخد to: want to improve.</p><p>to improving دمج الاتنين، زي اللي بيلبس فردة شبشب وفردة جزمة.</p>"
   },
   {
    "sentence": "He finally stopped {smoking}.",
@@ -40,7 +40,7 @@
     "smoked"
    ],
    "ar": "أخيرًا بطّل تدخين.",
-   "why": "المعنى إنه بطّل العادة، فبعد stop بييجي ing. لو قلنا stopped to smoke هيبقى وقف عشان يدخّن."
+   "why": "<p>هنا to و ing الاتنين موجودين، بس بمعنيين:</p><ul><li>stopped smoking: بطّل العادة</li><li>stopped to smoke: وقف مشي <b>عشان</b> يدخن</li></ul><p>كلمة finally معناها إننا فرحانين ليه، يبقى الأولى.</p>"
   },
   {
    "sentence": "I'm good at {making} people laugh.",
@@ -50,7 +50,7 @@
     "made"
    ],
    "ar": "أنا شاطر في إني أضحّك الناس.",
-   "why": "كلمة at حرف جر، وبعد حرف الجر الفعل بياخد ing: good at making."
+   "why": "<p>at حرف جر، وحروف الجر كلها بتاخد ing بعدها، من غير استثناء هنا.</p><p>good at making people laugh، موهبة أحلى من ناس كتير.</p>"
   },
   {
    "sentence": "She decided {to quit} her job.",
@@ -60,7 +60,7 @@
     "to quitting"
    ],
    "ar": "قررت تسيب شغلها.",
-   "why": "الفعل decide عن قرار جاي، فبعده to + فعل: decided to quit."
+   "why": "<p>القرار عن حاجة جاية، فـ to: decided to quit.</p><p>decide من عيلة want و hope و plan، كلهم عينهم لقدام.</p>"
   },
   {
    "sentence": "Do you mind {waiting} a minute?",
@@ -70,7 +70,7 @@
     "waited"
    ],
    "ar": "تمانع تستنى دقيقة؟",
-   "why": "الفعل mind معناه «تمانع»، وبعده ing دايمًا: Do you mind waiting?"
+   "why": "<p>Do you mind معناها «يضايقك لو»، وبعدها ing: waiting.</p><p>وخد بالك من الرد! No معناها «لأ مايضايقنيش»، يعني موافق.</p>"
   },
   {
    "sentence": "We need {to talk}.",
@@ -80,7 +80,7 @@
     "to talking"
    ],
    "ar": "لازم نتكلم.",
-   "why": "الفعل need بعده to + الفعل على أصله: need to talk."
+   "why": "<p>We need to talk. أكتر أربع كلمات بتوقّف القلب في الإنجليزي.</p><p>need + to + الفعل على أصله.</p>"
   },
   {
    "sentence": "Keep {practising} — it gets easier!",
@@ -90,7 +90,7 @@
     "practised"
    ],
    "ar": "كمّل تمرين، هتسهل!",
-   "why": "الفعل keep معناه «كمّل»، وبعده ing دايمًا: keep practising."
+   "why": "<p>keep يعني «كمّل وماتوقفش»، وبعدها ing: keep practising.</p><p>دي حاجة شغالة أصلًا وإنت مكمّل فيها، عشان كده ing.</p>"
   },
   {
    "sentence": "I'm thinking about {starting} a YouTube channel.",
@@ -100,7 +100,7 @@
     "started"
    ],
    "ar": "بفكر أبدأ قناة يوتيوب.",
-   "why": "كلمة about حرف جر، فبعدها ing: thinking about starting."
+   "why": "<p>about حرف جر، يبقى starting.</p><p>زي at و without و of. أول ما تشوف حرف جر، اطلب ing.</p>"
   },
   {
    "sentence": "He refused {to answer} the question.",
@@ -110,7 +110,7 @@
     "to answering"
    ],
    "ar": "رفض يجاوب على السؤال.",
-   "why": "الفعل refuse بعده to + فعل: refused to answer."
+   "why": "<p>refuse بيرفض حاجة اتطلبت منه ولسه ماعملهاش: refused to answer.</p><p>answering ممكن تيجي في دماغك من avoid answering، ودي معناها قريب، بس صاحبتها ing.</p>"
   },
   {
    "sentence": "Avoid {making} promises you can't keep.",
@@ -120,7 +120,7 @@
     "made"
    ],
    "ar": "ابعد عن إنك توعد بحاجات مش هتقدر عليها.",
-   "why": "الفعل avoid بعده ing دايمًا: avoid making."
+   "why": "<p>avoid دايمًا ing: Avoid making promises.</p><p>بالعربي «ابعد عن <b>إنك</b>…»، وده بيخليك تفكر في to.</p>"
   },
   {
    "sentence": "I hope {to see} you soon.",
@@ -130,7 +130,7 @@
     "to seeing"
    ],
    "ar": "أتمنى أشوفك قريب.",
-   "why": "الأمل عن حاجة جاية، فالفعل hope بعده to + فعل: hope to see."
+   "why": "<p>الأمل دايمًا على بكرة: hope to see.</p><p>seeing بتيجي مع look forward to: I look forward to seeing you. الاتنين معناهم قريب وشكلهم مختلف.</p>"
   },
   {
    "sentence": "She left without {saying} goodbye.",
@@ -140,7 +140,7 @@
     "said"
    ],
    "ar": "مشيت من غير ما تقول باي.",
-   "why": "كلمة without حرف جر، فبعدها ing. بالعربي بنقول «من غير ما تقول»، وبالإنجليزي without saying."
+   "why": "<p>without حرف جر، فـ saying.</p><p>العربي «من غير ما <b>تقول</b>» فيه فعل عادي، وعشان كده بنقول without say، ودي غلط.</p>"
   },
   {
    "sentence": "They plan {to launch} in March.",
@@ -150,7 +150,7 @@
     "to launching"
    ],
    "ar": "مخططين يطلقوا في مارس.",
-   "why": "الفعل plan عن خطة جاية، فبعده to + فعل: plan to launch."
+   "why": "<p>الخطة لقدام: plan to launch.</p><p>لو قلت plan on هتبقى حرف جر، وساعتها launching: plan on launching.</p>"
   }
  ]
 }

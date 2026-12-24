@@ -20,7 +20,7 @@
     "is training"
    ],
    "ar": "الموديل اتدرّب على مليارات الكلمات.",
-   "why": "الموديل مادرّبش نفسه، ده اتدرّب، فبنحتاج was + التصريف التالت trained. من غير was المعنى بيتقلب."
+   "why": "<p>مين درّب مين؟ المهندسين درّبوا الموديل، فهو اتدرّب: was trained.</p><p>The model trained من غير was هتخليه لابس ترنج وبيتمرن.</p>"
   },
   {
    "sentence": "Your password {is stored} in an encrypted form.",
@@ -30,7 +30,7 @@
     "stored is"
    ],
    "ar": "الباسورد بتاعك متخزّن بشكل مشفّر.",
-   "why": "الباسورد بيتخزّن، مش هو اللي بيخزّن، فبنقول is + stored. is store ناقصها التصريف التالت."
+   "why": "<p>الباسورد مابيخزّنش حاجة، هو اللي بيتخزّن: is stored.</p><p>مضارع لأنه نظام شغال على طول. وبعد is لازم stored، مش store.</p>"
   },
   {
    "sentence": "This feature {will be released} next month.",
@@ -40,7 +40,7 @@
     "is releasing"
    ],
    "ar": "الميزة دي هتنزل الشهر الجاي.",
-   "why": "الميزة هتتنزّل في المستقبل، فبنقول will be + التصريف التالت released."
+   "why": "<p>الميزة هتتنزّل، والشركة هي اللي هتنزّلها: will be released.</p><p>تلات قطع: will للمستقبل، و be للمجهول، و released.</p>"
   },
   {
    "sentence": "The bug {has been fixed} in version 2.1.",
@@ -50,7 +50,7 @@
     "is fixing"
    ],
    "ar": "الـ bug اتصلّح في نسخة 2.1.",
-   "why": "الـ bug اتصلّح ونتيجته موجودة دلوقتي، فبنقول has been + fixed. من غير been هيبقى الـ bug هو اللي صلّح."
+   "why": "<p>الـ bug اتصلّح، والنتيجة قدامنا في نسخة 2.1: has been fixed.</p><p>has fixed من غير been هتخلي الـ bug هو اللي صلّح. يا ريت!</p>"
   },
   {
    "sentence": "Python {is used} by millions of developers.",
@@ -60,7 +60,7 @@
     "used by is"
    ],
    "ar": "بايثون بيستخدمها ملايين المبرمجين.",
-   "why": "بايثون بتُستخدم، مش هي اللي بتستخدم، فبنقول is used. وكلمة by بعدها بتقول مين اللي بيستخدمها."
+   "why": "<p>الناس بتستخدم Python، فهي بتُستخدم: is used.</p><p>وكلمة by بعدها بتدلّك، لأنها بتقدّم اللي بيعمل الفعل.</p>"
   },
   {
    "sentence": "The app was built {by} two students.",
@@ -70,7 +70,7 @@
     "of"
    ],
    "ar": "الأبلكيشن اتعمل على إيد طالبين.",
-   "why": "اللي عمل الحاجة في المبني للمجهول بييجي بعد by. كلمة from و with مابيقولوش مين اللي عمل."
+   "why": "<p>«على إيد مين؟» = by.</p><p>with للأداة: built with React، و from للمادة أو المصدر.</p>"
   },
   {
    "sentence": "Mistakes {can be corrected} easily.",
@@ -80,7 +80,7 @@
     "can correct"
    ],
    "ar": "الأخطاء ممكن تتصلّح بسهولة.",
-   "why": "بعد can بنحط be وبعدها التصريف التالت: can be corrected. الأخطاء بتتصلّح، مش بتصلّح."
+   "why": "<p>الأخطاء مابتصلّحش، حد بيصلّحها. بعد can بنحط be وبعدها corrected.</p><p>can corrected ناقصها be، ودي أكتر حتة بتقع مننا.</p>"
   },
   {
    "sentence": "The API key {must be kept} secret.",
@@ -90,7 +90,7 @@
     "must kept"
    ],
    "ar": "الـ API key لازم يفضل سري.",
-   "why": "المفتاح بيتحفظ سري، فبعد must بنحط be + التصريف التالت kept."
+   "why": "<p>المفتاح لازم <b>يتحفظ</b> سري: must be kept.</p><p>keep ← kept في الماضي والتالت. وبجد، ماتحطهوش على GitHub.</p>"
   },
   {
    "sentence": "ChatGPT {was released} in November 2022.",
@@ -100,7 +100,7 @@
     "has released in"
    ],
    "ar": "ChatGPT نزل في نوفمبر 2022.",
-   "why": "في نوفمبر 2022 وقت محدد خلص، والبرنامج اتنزّل، فبنقول was released."
+   "why": "<p>نوفمبر 2022 معاد خلص، والبرنامج اتنزّل: was released.</p><p>has released فيها مشكلتين: الوقت المحدد، وإن ChatGPT هو اللي بينزّل نفسه.</p>"
   },
   {
    "sentence": "Thousands of images {are generated} every second.",
@@ -110,7 +110,7 @@
     "is generated"
    ],
    "ar": "آلاف الصور بتتعمل كل ثانية.",
-   "why": "الصور بتتعمل كل ثانية، وكلمة images جمع، فبنقول are + generated."
+   "why": "<p>الصور بتتعمل، وجمع، وكل ثانية: are generated.</p><p>is مع المفرد. و generate لوحدها هتخلي الصور بترسم صور.</p>"
   },
   {
    "sentence": "The data {is being processed} right now.",
@@ -120,7 +120,7 @@
     "being processed is"
    ],
    "ar": "الداتا بتتعالج دلوقتي.",
-   "why": "كلمة right now معناها إن المعالجة شغالة حالًا. المجهول المستمر بيتكوّن من is being + التصريف التالت."
+   "why": "<p>right now، شغالة وإحنا بنتكلم: is being processed.</p><p>being هي اللي بتقول «دلوقتي حالًا» في المجهول. is processing هتخلي الداتا هي اللي بتعالج.</p>"
   },
   {
    "sentence": "Your account {has been deleted}.",
@@ -130,7 +130,7 @@
     "is delete"
    ],
    "ar": "حسابك اتمسح.",
-   "why": "الحساب اتمسح ونتيجته باينة دلوقتي، فبنقول has been deleted. has deleted معناها إن الحساب هو اللي مسح."
+   "why": "<p>الحساب اتمسح والنتيجة إنك مش عارف تدخل: has been deleted.</p><p>has deleted معناها إن حسابك مسح حاجة، وده فيلم رعب تاني.</p>"
   },
   {
    "sentence": "This video {was watched} ten million times.",
@@ -140,7 +140,7 @@
     "has watched"
    ],
    "ar": "الفيديو ده اتشاف 10 مليون مرة.",
-   "why": "الفيديو اتشاف، ومابيشوفش، فبنقول was + watched."
+   "why": "<p>الفيديو اتشاف، ماشافش: was watched.</p><p>لو قلت The video watched، يبقى الفيديو هو اللي بيراقبك.</p>"
   }
  ]
 }

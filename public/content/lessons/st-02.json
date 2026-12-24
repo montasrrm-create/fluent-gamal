@@ -124,37 +124,44 @@
      {
       "en": "offer",
       "ar": "عرض / يعرض",
-      "ex": "I'll make you an offer."
+      "ex": "I'll make you an offer.",
+      "why": "<p>عرض من حد ليك: فلوس، أو شغل، أو حتى كوباية شاي.</p><p>الفعل اللي معاها make: make an offer. وبتيجي فعل كمان: He offered me a job.</p>"
      },
      {
       "en": "counter-offer",
       "ar": "عرض مضاد",
-      "ex": "He made a counter-offer of 25%."
+      "ex": "He made a counter-offer of 25%.",
+      "why": "<p>كلمة counter يعني «قصاد». هو قال 20%، وإنت رديت بـ 12%، يبقى ده counter-offer.</p><p>مش رفض ومش قبول. ده معناه «تعالى نكمّل كلام».</p>"
      },
      {
       "en": "I'm out",
       "ar": "أنا مش داخل / انسحبت",
-      "ex": "Sorry, it's too risky. I'm out."
+      "ex": "Sorry, it's too risky. I'm out.",
+      "why": "<p>أشهر جملة في البرنامج. حرفيًا «أنا برّه»، يعني مش هدخل الصفقة دي.</p><p>وبتنفع في حياتك العادية: صحابك رايحين يجروا 6 الصبح؟ I'm out.</p><p>وعكسها I'm in، يعني «أنا معاكم».</p>"
      },
      {
       "en": "risky",
       "ar": "فيه مخاطرة",
-      "ex": "Starting a new business is risky."
+      "ex": "Starting a new business is risky.",
+      "why": "<p>من risk، يعني خطر أو مخاطرة. الحاجة risky، مش الشخص.</p><p>الشخص اللي بيخاطر من غير تفكير reckless.</p>"
      },
      {
       "en": "accept",
       "ar": "يقبل",
-      "ex": "I accept your offer."
+      "ex": "I accept your offer.",
+      "why": "<p>تقول آه لعرض أو دعوة. وفيه كلمة شبهها في النطق: except، ومعناها «ما عدا». خد بالك وإنت بتكتب.</p><p>وبعدها الحاجة على طول، من غير on ولا with.</p>"
      },
      {
       "en": "reject / turn down",
       "ar": "يرفض",
-      "ex": "She turned down the offer."
+      "ex": "She turned down the offer.",
+      "why": "<p>الاتنين معناهم يرفض. كلمة reject رسمية وناشفة شوية، و turn down هي اللي بتتقال في الكلام.</p><p>تخيّل ورقة العرض اتقلبت على وشها لتحت.</p>"
      },
      {
       "en": "take a risk",
       "ar": "يخاطر",
-      "ex": "You have to take risks to succeed."
+      "ex": "You have to take risks to succeed.",
+      "why": "<p>الفعل هنا take، مش do ولا make: take a risk.</p><p>ومن غير مخاطرة خالص مفيش مشروع، بس الشاطر بيحسبها الأول.</p>"
      }
     ]
    }
@@ -165,27 +172,33 @@
     "pairs": [
      [
       "offer",
-      "عرض / يعرض"
+      "عرض / يعرض",
+      "<p>عرض من حد ليك: فلوس، أو شغل، أو حتى كوباية شاي.</p><p>الفعل اللي معاها make: make an offer. وبتيجي فعل كمان: He offered me a job.</p>"
      ],
      [
       "counter-offer",
-      "عرض مضاد"
+      "عرض مضاد",
+      "<p>كلمة counter يعني «قصاد». هو قال 20%، وإنت رديت بـ 12%، يبقى ده counter-offer.</p><p>مش رفض ومش قبول. ده معناه «تعالى نكمّل كلام».</p>"
      ],
      [
       "I'm out",
-      "أنا مش داخل / انسحبت"
+      "أنا مش داخل / انسحبت",
+      "<p>أشهر جملة في البرنامج. حرفيًا «أنا برّه»، يعني مش هدخل الصفقة دي.</p><p>وبتنفع في حياتك العادية: صحابك رايحين يجروا 6 الصبح؟ I'm out.</p><p>وعكسها I'm in، يعني «أنا معاكم».</p>"
      ],
      [
       "risky",
-      "فيه مخاطرة"
+      "فيه مخاطرة",
+      "<p>من risk، يعني خطر أو مخاطرة. الحاجة risky، مش الشخص.</p><p>الشخص اللي بيخاطر من غير تفكير reckless.</p>"
      ],
      [
       "accept",
-      "يقبل"
+      "يقبل",
+      "<p>تقول آه لعرض أو دعوة. وفيه كلمة شبهها في النطق: except، ومعناها «ما عدا». خد بالك وإنت بتكتب.</p><p>وبعدها الحاجة على طول، من غير on ولا with.</p>"
      ],
      [
       "reject / turn down",
-      "يرفض"
+      "يرفض",
+      "<p>الاتنين معناهم يرفض. كلمة reject رسمية وناشفة شوية، و turn down هي اللي بتتقال في الكلام.</p><p>تخيّل ورقة العرض اتقلبت على وشها لتحت.</p>"
      ]
     ]
    }
@@ -197,27 +210,27 @@
      {
       "text": "If you lower the price, I ___ two of them.",
       "answer": "will buy",
-      "why": "نص الشرط مضارع lower، يعني ممكن يحصل، فالنتيجة will + فعل."
+      "why": "<p>فيه If، وبعدها lower في المضارع. يعني الموضوع ممكن يحصل بجد: هتنزّل السعر، هشتري.</p><p>القاعدة هنا: If + مضارع، والنتيجة will + فعل.</p><p>لو كانت lowered كنا هنروح للخيال ونقول would buy.</p>"
      },
      {
       "text": "If I ___ you, I would accept the offer.",
       "answer": "were",
-      "why": "نصيحة خيالية (أنا مش إنت)، وفي الشرط ده were بتيجي حتى مع I."
+      "why": "<p>أنا عمري ما هبقى إنت، فالكلام خيال. والإنجليزي بيعلّم الخيال بماضي، وفي التعبير ده بيستخدم were حتى مع I.</p><p>هتسمع ناس بتقول If I was you في الكلام، بس If I were you هي الصح في أي امتحان أو إيميل.</p>"
      },
      {
       "text": "I'm sorry, it's too risky for me. I'm ___.",
       "answer": "out",
-      "why": "تعبير I'm out معناه مش داخل الصفقة، و too risky هو السبب."
+      "why": "<p>قال آسف، وقال إن فيها مخاطرة كبيرة عليه. الخطوة اللي بعدها إنه ينسحب: I'm out.</p><p>لو كتبت in، يبقى بيقول «ده خطر جدًا... أنا داخل!». جريء، بس مش منطقي مع I'm sorry.</p>"
      },
      {
       "text": "She ___ the job offer because the salary was too low.",
       "answer": "turned down",
-      "why": "كلمة turn down معناها يرفض عرض، والسبب إن المرتب قليل. الماضي turned down."
+      "why": "<p>المرتب قليل، فرفضت: turned down. والحكاية خلصت (was too low)، فالفعل ماضي.</p><p>كلمة accepted كانت هتنفع لو الجملة فيها although بدل because.</p>"
      },
      {
       "text": "If I had more money, I ___ in your company.",
       "answer": "would invest",
-      "why": "نص الشرط ماضي had، يعني خيال، فالنتيجة would + فعل."
+      "why": "<p>كلمة had هنا مش بتتكلم عن زمان. هي بتقول «لو <b>كان</b> معايا»، يعني مامعيش.</p><p>الخيال نصه الأول ماضي ونصه التاني would: would invest.</p><p>قارنها بأول سؤال: If you lower ممكن يحصل، فكانت will.</p>"
      }
     ]
    }
@@ -235,7 +248,7 @@
        "If I would be you, I refuse."
       ],
       "answer": 1,
-      "why": "العبارة الثابتة: <b>If I were you, I would…</b> (بنستخدم were حتى مع I)."
+      "why": "<p>«لو أنا مكانك» جملة ثابتة: If I were you. وبعدها would، لأن كله تخيّل.</p><p>آخر اختيار فيه would بعد If على طول، ودي غلطة مشهورة. كلمة would بتيجي في نص النتيجة بس.</p>"
      },
      {
       "q": "Best way to ask for a better deal:",
@@ -246,7 +259,7 @@
        "10% or nothing, stupid."
       ],
       "answer": 1,
-      "why": "السؤال بـ Would you consider مؤدب، وبيسيب للطرف التاني مساحة يفكر. الأمر والتهديد بيخلوه يرفض حتى لو الرقم مناسب."
+      "why": "<p>في التفاوض، اللي بيسأل بيكسب أكتر من اللي بيهدد. Would you consider معناها «ممكن تفكر في»، فبتسيب للي قدامك مساحة يوافق من غير ما يحس إنه خسر.</p><p>كلمة must أمر، والـ Shark مش بياخد أوامر.</p><p>أما آخر اختيار، فده مضمون... مضمون إنك تروّح من غير فلوس.</p>"
      },
      {
       "q": "If it rains tomorrow, we ___ the meeting online.",
@@ -257,7 +270,7 @@
        "have had"
       ],
       "answer": 1,
-      "why": "ممكن تمطر فعلًا بكرة، فده شرط حقيقي: بعد If مضارع rains، والنتيجة will. أما would فللخيال."
+      "why": "<p>المطر بكرة ممكن ييجي فعلًا، فإحنا في الواقع مش في الخيال. If + مضارع rains، والنتيجة will have.</p><p>لو كانت If it rained كنا هنختار would have.</p><p>وماتقولش If it will rain، حتى لو بنتكلم عن بكرة.</p>"
      },
      {
       "q": "\"He made a counter-offer\" means…",
@@ -268,7 +281,7 @@
        "He counted the money"
       ],
       "answer": 1,
-      "why": "كلمة counter معناها قصاد، يعني عرض قصاد عرض. هو لا قبل ولا مشي، هو اقترح أرقام تانية."
+      "why": "<p>كلمة counter يعني قصاد: عرض في وش عرض.</p><p>هو ماقبلش (الاختيار الأول)، وماسابش الأوضة (التالت). هو قال «طب إيه رأيك في كذا؟».</p><p>والأخير بيلعب على كلمة count، يعني يعدّ. شبه في الشكل بس.</p>"
      }
     ]
    }
@@ -280,17 +293,17 @@
      {
       "en": "If I were you I would accept",
       "ar": "لو أنا مكانك، كنت وافقت",
-      "why": "نص الشرط If I were you، وبعده النتيجة I would accept."
+      "why": "<p>النص الخيالي الأول If I were you، وبعده النتيجة I would accept.</p><p>ممكن تقلبهم: I would accept if I were you. نفس المعنى.</p>"
      },
      {
       "en": "Would you consider ten percent",
       "ar": "ممكن توافق على عشرة في المية؟",
-      "why": "كلمة Would بتبدأ السؤال، وبعدها you والفعل على أصله consider. ده عرض مؤدب."
+      "why": "<p>السؤال بيبدأ بـ Would، وبعدها you، وبعدها الفعل على أصله consider.</p><p>من غير to بعدها: consider ten percent، مش consider to ten percent.</p>"
      },
      {
       "en": "I'm sorry but I'm out",
       "ar": "آسف، بس أنا مش داخل",
-      "why": "كلمة I'm sorry الأول، وبعدها but والرفض I'm out."
+      "why": "<p>اعتذار، وبعده الحقيقة. بتبدأ بـ I'm sorry، وبعدها but، وبعدها I'm out.</p><p>كلمة but بتقلب الجو: كل اللي قبلها لطافة، والمهم اللي بعدها.</p>"
      }
     ]
    }
@@ -302,17 +315,17 @@
      {
       "ar": "لو إديتني خمستاشر في المية، هعمل الصفقة دلوقتي.",
       "en": "If you give me fifteen percent, I'll do the deal right now.",
-      "why": "عرض حقيقي: بعد If مضارع give، والنتيجة I'll do. مانقولش If you will give."
+      "why": "<p>ده عرض حقيقي على الترابيزة، مش خيال. فبعد If مضارع عادي: give me.</p><p>والنتيجة I'll do the deal. «دلوقتي حالًا» = right now.</p><p>إحنا بالعربي بنقول «لو إديتني» بالماضي، فاوعى تترجمها gave.</p>"
      },
      {
       "ar": "لو أنا مكانك، كنت قبلت العرض ده.",
       "en": "If I were you, I would accept this offer.",
-      "why": "نصيحة: If I were you، والنتيجة would accept. مانقولش was هنا."
+      "why": "<p>نصيحة من واحد حاطط نفسه مكانك: If I were you، والنتيجة I would accept.</p><p>الفعل بعد would على أصله، من غير ed ومن غير to.</p>"
      },
      {
       "ar": "ده فيه مخاطرة كبيرة بالنسبة لي، فأنا مش داخل.",
       "en": "It's too risky for me, so I'm out.",
-      "why": "كلمة too معناها زيادة عن اللزوم، و so بتقول النتيجة."
+      "why": "<p>كلمة too معناها «زيادة عن اللزوم»، ودايمًا وراها مشكلة. كلمة very معناها «جدًا» بس، من غير ما تقول إنك هترفض.</p><p>وبعدها so للنتيجة، و I'm out هي الترجمة الطبيعية لـ«مش داخل».</p>"
      }
     ]
    }
@@ -322,13 +335,16 @@
    "data": {
     "items": [
      {
-      "en": "Would you consider fifteen percent?"
+      "en": "Would you consider fifteen percent?",
+      "why": "<p>Would you بتتلزق وبتطلع «وودچو».</p><p>الضغط على sid في consider، وعلى fif في fifteen. خلّي بالك fifteen الضغط آخرها، و fifty الضغط أولها، والفرق بينهم 35%!</p>"
      },
      {
-      "en": "If I were you, I'd take the deal."
+      "en": "If I were you, I'd take the deal.",
+      "why": "<p>If I were بتتلزق كأنها «إفايوير». وكلمة I'd خفيفة، مجرد d صغيرة بعد I.</p><p>الضغط على you وعلى take.</p>"
      },
      {
-      "en": "It's too risky for me. I'm out."
+      "en": "It's too risky for me. I'm out.",
+      "why": "<p>اضغط على too وطوّلها شوية: toooo risky.</p><p>وبعدين سكتة، وبعدها I'm out بهدوء. الـ Sharks الكبار مابيزعقوش.</p>"
      }
     ]
    }
@@ -346,7 +362,8 @@
      "accept",
      "reject / turn down",
      "take a risk"
-    ]
+    ],
+    "why": "<p>قبل ما ترد، حدد رقمك اللي مش هتنزل عنه، زي ما بتعمل وإنت بتفاصل في السوق.</p><p>امشي كده: شكر، وعرض مضاد، ومقايضة، وآخر كلام.</p><p>مثال: Thank you for your offer. I like it, but 40% is too much for me. Would you consider 20%? If you introduce us to two big stores, I'll give you 25%. That's the lowest offer I can accept. If not, I'm afraid I'm out.</p><p>القوة هنا في if you … I'll: مابتديش حاجة من غير ما تاخد قصادها.</p>"
    }
   }
  ],

@@ -20,31 +20,31 @@ export class Report {
     for (const problem of plainProblems(v, max)) this.add(`${path}: ${problem}`);
     return true;
   }
-  /** rich HTML: a small whitelist of tags, only class="en" / "formula" */
-  rich(path: string, v: unknown, { max = 1500, optional = false }: Size = {}): v is string {
+  /** rich HTML: a small whitelist of tags, only class="en" / "formula". No length limit, on purpose: a limit teaches authors to
+   *  squeeze an explanation until nobody understands it */
+  rich(path: string, v: unknown, { optional = false }: Size = {}): v is string {
     if (v === undefined && optional) return false;
     if (typeof v !== "string" || !v.trim()) { this.add(`${path}: must be a non-empty string`); return false; }
-    if (v.length > max) this.add(`${path}: too long (${v.length} > ${max} characters)`);
     if (EMOJI.test(v.replace(RICH_MARKERS, ""))) this.add(`${path}: no emoji allowed (only the markers ❌ ✅ ⚠️ 💡, which become icons)`);
     for (const problem of richProblems(v)) this.add(`${path}: ${problem}`);
     return true;
   }
   /** rich HTML that explains something long: also laid out, never a wall of sentences */
-  explanation(path: string, v: unknown, max: number): void {
-    if (this.rich(path, v, { max })) this.layout(path, v);
+  explanation(path: string, v: unknown): void {
+    if (this.rich(path, v)) this.layout(path, v);
   }
   private layout(path: string, v: string): void {
-    if (this.strict) for (const w of wallOfText(v)) this.add(`${path}: ${w.sentences} sentences run on in one paragraph (near "${w.near}…"). Lay it out: one idea per <p>, points as <ul><li>, the formula in <div class="formula">`);
+    if (this.strict) for (const w of wallOfText(v)) this.add(`${path}: ${w.sentences} sentences run on in one paragraph (near "${w.near}…"). Keep every word and only split it: one idea per <p>, points as <ul><li>, the formula in <div class="formula">. Do not shorten it`);
   }
   /** the explanation shown after EVERY answer, right or wrong */
   why(path: string, v: unknown): void {
     if (v === undefined || v === null || v === "") {
-      if (this.strict) this.add(`${path}: missing explanation. Every question needs one: in Egyptian Arabic, why this answer is right (the rule or the clue in the sentence) and why the tempting wrong choice fails`);
+      if (this.strict) this.add(`${path}: missing explanation. Every question needs one, in Egyptian Arabic: explain to a learner who got it wrong why this is the answer, as fully as the point needs`);
       return;
     }
-    if (!this.rich(path, v, { max: 800 }) || !this.strict) return;
+    if (!this.rich(path, v) || !this.strict) return;
     const text = v.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-    if (text.length < 20 || !ARABIC.test(text)) this.add(`${path}: too thin to teach anything (${text.length} characters). Write the reason in Arabic: the rule or the clue in the sentence, not just "صح" or the translation`);
+    if (text.length < 20 || !ARABIC.test(text)) this.add(`${path}: too thin to teach anything (${text.length} characters). Explain it in Arabic the way a teacher answers "ليه؟": what decides the answer, how it works, and what goes wrong with the other choice`);
     this.layout(path, v);
   }
   list(path: string, v: unknown, { min = 1, max = 50, optional = false }: Size = {}): v is unknown[] {

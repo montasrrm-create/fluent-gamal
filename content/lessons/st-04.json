@@ -18,42 +18,50 @@
   [
    "make a decision",
    "ياخد قرار",
-   "I made a big decision."
+   "I made a big decision.",
+   "<p>بالعربي «ناخد» قرار، وبالإنجليزي بـ<b>نعمله</b>: make a decision. الترجمة الحرفية take بتتقال أحيانًا في البريطاني، بس make هي المضمونة.</p><p>فكّر فيها كده: القرار حاجة بتطلع من دماغك إنت، فإنت اللي صنعته.</p>"
   ],
   [
    "make progress",
    "يتقدّم / يحقق تقدم",
-   "You're making great progress!"
+   "You're making great progress!",
+   "<p>كلمة progress مابتتعدّش، فمفيش a progress ولا progresses.</p><p>كل يوم بتفتح فيه الـ app وتحل درس، You're making progress.</p>"
   ],
   [
    "do business",
    "يتعامل تجاريًا",
-   "We do business online."
+   "We do business online.",
+   "<p>معناها تشتغل مع حد وتتعامل معاه تجاريًا. الفعل هنا do، على عكس أغلب أخواتها اللي بتاخد make.</p><p>والتعبير المشهور: It was nice doing business with you.</p>"
   ],
   [
    "take responsibility",
    "يتحمل المسؤولية",
-   "A leader takes responsibility."
+   "A leader takes responsibility.",
+   "<p>المسؤولية تقيلة، فبتشيلها: take. قريبة من العربي «يتحمّل».</p><p>وبعدها for: take responsibility for my mistakes.</p>"
   ],
   [
    "run a business",
    "يدير بيزنس",
-   "He runs a small business."
+   "He runs a small business.",
+   "<p>كلمة run هنا مالهاش دعوة بالجري. معناها إنك إنت اللي مشغّل المكان وماسك كل حاجة.</p><p>رغم إن أي حد عنده مطعم هيقولك إنه بيجري فعلًا طول اليوم!</p>"
   ],
   [
    "raise money",
    "يجمع فلوس / تمويل",
-   "The startup raised $2 million."
+   "The startup raised $2 million.",
+   "<p>raise أصلها «يرفع»، فتخيّل كومة فلوس بتعلى مع كل مستثمر بيحط.</p><p>بتتقال على تمويل شركة، وعلى جمع تبرعات كمان: raise money for charity.</p>"
   ],
   [
    "take a break",
    "ياخد بريك / راحة",
-   "Let's take a break."
+   "Let's take a break.",
+   "<p>الراحة بتاخدها، زي العربي: take a break.</p><p>وفيه have a break برضه، صح في البريطاني. بس مش make a break.</p>"
   ],
   [
    "make a mistake",
    "يغلط",
-   "Everyone makes mistakes."
+   "Everyone makes mistakes.",
+   "<p>دي أكتر واحدة الناس بتغلط فيها، لأننا بنترجم «عملت غلطة» بـ do. الصح make a mistake.</p><p>وطريف إن أشهر غلطة إنجليزي عند العرب هي في كلمة «غلطة» نفسها!</p>"
   ]
  ],
  "story": {
@@ -83,27 +91,27 @@
   [
    "She's ___ great progress with her English.",
    "making",
-   "تعبير make progress ثابت، يعني بيتقدم. مانقولش do progress."
+   "<p>التقدم في الإنجليزي بيتعمل بـ make: make progress. قبل الفراغ فيه She's، فالفعل بـ ing: making.</p><p>كلمة doing ممكن تيجي في بالك من She's doing great، ودي جملة صح، بس من غير progress.</p>"
   ],
   [
    "You need to ___ a risk if you want to grow.",
    "take",
-   "تعبير take a risk ثابت، يعني يخاطر. وبعد need to الفعل على أصله."
+   "<p>المخاطرة بتاخدها على نفسك: take a risk.</p><p>وقبل الفراغ need to، فالفعل بيفضل على أصله، من غير s ومن غير ing.</p>"
   ],
   [
    "We ___ business with companies in the Gulf.",
    "do",
-   "تعبير do business ثابت، يعني نتعامل تجاريًا. مانقولش make business."
+   "<p>مع business الفعل do، ومعناها نتعامل ونبيع ونشتري مع حد.</p><p>لو قلت make business هتتفهم، بس هيبان على طول إنها مترجمة.</p>"
   ],
   [
    "The startup ___ $5 million from investors.",
    "raised",
-   "تعبير raise money معناه يجمع تمويل، و from investors بتأكد. الماضي raised."
+   "<p>خمسة مليون من مستثمرين، يعني جمعوا تمويل: raise money. الحكاية حصلت، فالماضي raised.</p><p>ومش made، لأن make money معناها <b>كسب</b> فلوس من البيع. الفلوس دي جاية من مستثمرين مش من زباين.</p>"
   ],
   [
    "He ___ a small restaurant in Alexandria.",
    "runs",
-   "تعبير run a restaurant معناه بيديره. الفاعل He، فقلنا runs."
+   "<p>بيدير مطعم: run a restaurant. والفاعل He، فالفعل بيزيد s: runs.</p><p>كلمة makes a restaurant كانت هتبقى كأنه بيبنيه بالطوب.</p>"
   ]
  ],
  "quiz": [
@@ -116,7 +124,7 @@
     "got"
    ],
    1,
-   "تعبير make progress ثابت، والتصريف التالت من make هو made. مانقولش do progress رغم إن معناهم قريب."
+   "<p>التقدم بيمشي مع make، والتصريف التالت بتاعه made: has made progress.</p><p>did أصلًا ماضي مش تصريف تالت، فمرفوضة مرتين.</p>"
   ],
   [
    "I'm tired. Let's ___ a break.",
@@ -127,7 +135,7 @@
     "have done"
    ],
    2,
-   "تعبير take a break ثابت، يعني ناخد استراحة. و Let's بعدها الفعل على أصله."
+   "<p>تعبان؟ خد راحة: take a break. زي العربي بالظبط، فدي هدية.</p><p>بعد Let's الفعل على أصله، وعشان كده have done مستحيلة هنا.</p>"
   ],
   [
    "Which is correct?",
@@ -138,7 +146,7 @@
     "have a mistake"
    ],
    1,
-   "تعبير make a mistake ثابت. الغلطة الشائعة do a mistake جاية من ترجمة «يعمل غلطة» بالحرف."
+   "<p>Make a mistake. احفظها مع فكرة: الغلطة <b>بتطلع منك</b> زي القرار، والاتنين بيتعملوا بـ make.</p><p>أما do فللشغل والمهام: do homework, do the dishes.</p>"
   ],
   [
    "A good leader ___ responsibility for the team's failure.",
@@ -149,50 +157,60 @@
     "gives"
    ],
    2,
-   "تعبير take responsibility ثابت، زي العربي «يتحمّل المسؤولية». والفاعل leader مفرد، فقلنا takes."
+   "<p>«بيتحمّل» المسؤولية: takes responsibility. القائد الشاطر بيقول «أنا السبب»، مش زي كريم في الأول لما لام السوق.</p><p>الفاعل leader مفرد، فالفعل بالـ s.</p><p>وكلمة gives responsibility معناها بيدّي المسؤولية لغيره، يعني بيرميها على حد تاني!</p>"
   ]
  ],
  "order": [
   {
    "en": "We need to make a decision",
    "ar": "محتاجين ناخد قرار",
-   "why": "تعبير make a decision ثابت، مش take. وقبله need to."
+   "why": "<p>We need to، وبعدها التعبير حتة واحدة make a decision.</p><p>كلمة need بيجي بعدها to لما يكون فيه فعل.</p>"
   },
   {
    "en": "You have to take risks",
    "ar": "لازم تخاطر",
-   "why": "كلمة have to وبعدها take. و take risks بالجمع معناها تخاطر عمومًا."
+   "why": "<p>«لازم» = have to، وبعدها take risks.</p><p>كلمة risks جمع ومن غير a، لأن الكلام عن المخاطرة عمومًا مش مرة واحدة.</p>"
   },
   {
    "en": "She runs her own business",
    "ar": "هي بتدير البيزنس بتاعها",
-   "why": "كلمة runs بالـ s مع She. و own بتيجي بين her والاسم: her own business."
+   "why": "<p>الترتيب: She، وبعدها runs، وبعدها her own business.</p><p>كلمة own معناها «بتاعها هي بالذات»، ولازم قبلها her أو my أو his. مفيش an own business.</p>"
   }
  ],
  "translate": [
   {
    "ar": "لازم ناخد قرار النهارده، ماينفعش نستنى أكتر من كده.",
    "en": "We need to make a decision today. We can't wait any longer.",
-   "why": "بنقول make a decision، مش take زي العربي «ناخد قرار». و any longer معناها أكتر من كده."
+   "why": "<p>«ناخد قرار» = make a decision. ده الفخ الأساسي في الجملة.</p><p>«ماينفعش نستنى أكتر من كده» = We can't wait any longer. كلمة longer هنا عن الوقت، مش الطول.</p>"
   },
   {
    "ar": "هو ماتحمّلش المسؤولية، ولام السوق.",
    "en": "He didn't take responsibility, and he blamed the market.",
-   "why": "تعبير take responsibility ثابت. وبعد didn't الفعل على أصله. و blame بعدها الشخص على طول."
+   "why": "<p>الاتنين ماضي، بس الأول منفي: didn't take. بعد didn't الفعل بيرجع لأصله.</p><p>والتاني مثبت: blamed.</p><p>وكلمة blame بعدها اللي بتلومه على طول، من غير on: blamed the market.</p>"
   },
   {
    "ar": "الشركة كانت بتصرف كل شهر أكتر من اللي بتكسبه.",
    "en": "The company was spending more than it was making every month.",
-   "why": "كلمة was spending كانت مستمرة وقتها. و more than مقارنة، و make هنا معناها تكسب."
+   "why": "<p>«كانت بتصرف» = was spending، لأنها حاجة مستمرة شهر ورا شهر.</p><p>«أكتر من اللي بتكسبه» = more than it was making. كلمة make هنا يعني تكسب فلوس.</p><p>ودي بالظبط الجملة اللي بتقفل الشركات.</p>"
   }
  ],
  "shadow": [
-  "We need to make a decision today.",
-  "Everyone makes mistakes.",
-  "I'm making progress every day."
+  {
+   "en": "We need to make a decision today.",
+   "why": "<p>need to بتتلزق: «نيتّو». و make a decision كمان: «ميكَدِسيچِن».</p><p>الضغط على decision وعلى today.</p>"
+  },
+  {
+   "en": "Everyone makes mistakes.",
+   "why": "<p>كلمة Everyone بعدها makes بالـ s، والـ s لازم تتسمع.</p><p>وكلمة mistakes ضغطها على آخرها: «مِستيكس».</p>"
+  },
+  {
+   "en": "I'm making progress every day.",
+   "why": "<p>كلمة progress كاسم ضغطها على أولها: «بروجرِس».</p><p>والـ P فيها محتاجة نفَس، مش B. قولها وإنت مقتنع، لأنها حقيقية عليك!</p>"
+  }
  ],
  "mission": [
   "Your startup has $300,000 and spends $25,000 a month. Write 4–6 sentences to your team: say how many months your money will last, one mistake you made, and one decision you will make now. Use at least three word pairs from this lesson (make, take, do, run, raise).",
-  "الـ runway = 300,000 ÷ 25,000 = 12 شهر. استخدم make a decision و take responsibility وأي collocation تانية من الدرس."
+  "الـ runway = 300,000 ÷ 25,000 = 12 شهر. استخدم make a decision و take responsibility وأي collocation تانية من الدرس.",
+  "<p>احسب الأول: 300 ÷ 25 = 12 شهر. ده اسمه runway، زي مدرج الطيارة: يا تطير قبل ما يخلص، يا...</p><p>الرسالة الحلوة لفريقك صريحة من غير ما ترعبهم.</p><p>مثال: Team, we have $300,000, so our money will last for twelve months.</p><p>I made a mistake: I hired too many people too fast, and I take full responsibility. Now we need to make a decision.</p><p>We will spend less on ads, and we will raise more money before summer.</p><p>راجع كل فعل مع صاحبه: make a mistake و take responsibility و raise money.</p>"
  ]
 }

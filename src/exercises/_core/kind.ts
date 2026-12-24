@@ -33,8 +33,9 @@ export interface StepKind<D = unknown, I = unknown> {
   reveal?(item: I): string | null;
   /** the View itself shows the answer when `revealed` is true, so the player adds no answer box under it */
   revealInPlace?: boolean;
-  /** «ليه؟»: why this is the answer (rich Arabic). Shown by the player after EVERY answer, right or wrong. */
-  why?(item: I): string | undefined;
+  /** «ليه؟»: why this is the answer (rich Arabic). Shown by the player after EVERY answer, right or wrong.
+   *  `missed` = the parts reported wrong on the way (ItemResult.missed). */
+  why?(item: I, missed?: readonly string[]): string | undefined;
   /** what review needs to ask this item again; `missed` = the parts reported wrong (ItemResult.missed).
    *  Omit = the item never comes back (opinions, open tasks). */
   mistakes?(item: I, key: string, missed: readonly string[]): SavedMistake[];

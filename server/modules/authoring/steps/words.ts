@@ -1,9 +1,11 @@
 import { isObject, type JsonObject } from "../../../core/http/request.ts";
-import { AR, columns, EN, EXAMPLE } from "../objectRows.ts";
+import { AR, columns, EN, EXAMPLE, WHY } from "../objectRows.ts";
 import type { Report } from "../report.ts";
 import { example, listSchema, type LessonStep } from "../step.ts";
 
-const shape = [["give up", "يستسلم", "Don't give up."], ["turn on", "يشغّل"]];
+const shape = [["give up", "يستسلم / يبطّل", "Don't give up.",
+  "<p>كلمة give لوحدها معناها «يدّي»، بس لما ييجي بعدها up المعنى بيتغيّر خالص ويبقى «يستسلم» أو «يبطّل».</p><p>تخيّل واحد بيلعب ورفع إيديه لفوق وقال «خلاص»: ده give up.</p><p>لو هتقول بطّل إيه، حط الفعل بعدها بـ ing: He gave up smoking يعني بطّل تدخين.</p>"]];
+const readRow = columns(EN, AR, EXAMPLE, WHY);
 
 /** the English side of a [english, arabic] list, lowercase; what the story may link to */
 export const englishKeys = (list: unknown): Set<string> =>
@@ -27,17 +29,23 @@ export function pairs(report: Report, path: string, list: unknown, size: { min: 
 
 export const words: LessonStep = {
   key: "words", required: true, shape,
-  schema: listSchema(`4-14 words: ["english", "arabic", "example (optional)"], ${example(shape)}`),
-  guide: "- words (required, 4–14): [english, arabic meaning, example sentence (optional)]. english unique, ≤40 chars.",
-  fromObject: columns(EN, AR, EXAMPLE),
+  schema: listSchema(`4-14 words: ["english", "arabic", "example sentence, or """, "why (required): what the word really says, how to remember it, what it is confused with"], ${example(shape)}`),
+  guide: `- words (required, 4–14): [english, arabic meaning, example sentence (or ""), "why (rich Arabic, REQUIRED)"]. english unique, ≤40 chars. The meaning is a label
+  on a button in the matching game (≤80 chars); everything else about the word belongs in its why, which the learner reads after the word card and after matching:
+  the picture behind the word, how its parts make the meaning, when people really say it, and the word it gets confused with.`,
+  fromObject(row) {
+    const [en, ar, ex = "", why] = readRow(row) ?? [];
+    return en === undefined ? null : [en, ar, ex, why];
+  },
   check(value, report) {
     const seen = new Set<string>();
     if (report.list("words", value, { min: 4, max: 14 })) value.forEach((w, i) => {
       const p = `words[${i}]`;
-      if (!Array.isArray(w) || w.length < 2 || w.length > 3) { report.add(`${p}: must be ["english", "arabic meaning"] or ["english", "arabic meaning", "example sentence"]`); return; }
+      if (!Array.isArray(w) || w.length < 2 || w.length > 4) { report.add(`${p}: must be ["english", "arabic meaning", "example sentence" or "", "why (Arabic)"]`); return; }
       uniqueWord(report, `${p}[0]`, w[0], seen);
       report.plain(`${p}[1]`, w[1], { max: 80 });
-      if (w.length === 3) report.sentence(`${p}[2]`, w[2], 160);
+      if (w[2] !== undefined && w[2] !== "") report.sentence(`${p}[2]`, w[2], 160);
+      report.why(`${p}[3]`, w[3]);
     });
   },
 };
@@ -72,7 +80,7 @@ export const gloss: LessonStep = {
 export const clips: LessonStep = {
   key: "clips", shape: undefined, schema: listSchema("Optional YouTube moments, see get_authoring_guide."),
   guide: `- clips (optional, 1–8): [{"yt": "11-char YouTube id of the OFFICIAL upload", "start": seconds, "end": seconds (≤90 s after start),
-  "title": "plain Arabic", "html": "rich Arabic ≤3000: what happens, the angle/wordplay and why it lands — in our words, never
+  "title": "plain Arabic", "html": "rich Arabic: what happens, the angle/wordplay and why it lands — in our words, never
   the lyrics or lines written out", "terms": [["english word or short phrase", "arabic"]] (optional, ≤10)}]. Played inside the
   lesson right after the story, so the learner hears the real moment.`,
   check(value, report) {
@@ -87,6 +95,6 @@ function checkClip(c: unknown, p: string, report: Report): void {
   const start = Number(c.start), end = Number(c.end);
   if (!(Number.isInteger(c.end) && end > start && end - start <= 90)) report.add(`${p}.end: seconds, after start, at most 90 s later`);
   report.plain(`${p}.title`, c.title, { max: 100 });
-  report.explanation(`${p}.html`, c.html, 3000);
+  report.explanation(`${p}.html`, c.html);
   pairs(report, `${p}.terms`, c.terms, { min: 1, max: 10, en: 40, ar: 80, expected: `["english", "arabic meaning"]` });
 }

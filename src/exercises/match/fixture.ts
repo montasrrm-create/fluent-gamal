@@ -4,7 +4,7 @@ import type { MatchData } from "./kind";
 
 export const fixture: MatchData = {
   pairs: [
-    ["give up", "يستسلم / يبطّل"],
+    ["give up", "يستسلم / يبطّل", "<p>كلمة give لوحدها معناها «يدّي»، بس مع up المعنى بيتغيّر خالص ويبقى «يستسلم».</p><p>تخيّل واحد بيلعب ورفع إيديه لفوق وقال «خلاص»: ده give up.</p>"],
     ["find out", "يعرف / يكتشف"],
     ["brave", "شجاع"],
     ["look forward to", "يستنّى حاجة وهو مبسوط ومتحمّس إنها تحصل قريب"],

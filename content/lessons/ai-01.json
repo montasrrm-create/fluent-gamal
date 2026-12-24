@@ -8,42 +8,50 @@
   [
    "prompt",
    "الأمر / السؤال اللي بتكتبه للـ AI",
-   "Write a clear prompt."
+   "Write a clear prompt.",
+   "<p>الكلام اللي بتكتبه للـ AI عشان ينفّذه. زي طلبك من الجرسون: لو قلت «هات أكل»، ماتزعلش من اللي هييجي.</p><p>الـ p اللي في آخرها بتتسمع: «پرومپت».</p>"
   ],
   [
    "model",
    "النموذج",
-   "ChatGPT is a large language model."
+   "ChatGPT is a large language model.",
+   "<p>مش عارضة أزياء هنا! ده البرنامج نفسه اللي اتعلّم من الداتا.</p><p>التطبيق اللي بتفتحه هو الواجهة، والـ model هو المخ اللي وراها.</p>"
   ],
   [
    "train",
    "يدرّب",
-   "The model was trained on text."
+   "The model was trained on text.",
+   "<p>زي تدريب لعيب أو كلب: تكرار كتير لحد ما يتعلم. مالهاش علاقة بالقطر، رغم إن الكلمة واحدة.</p><p>بعدها on: trained <b>on</b> text.</p>"
   ],
   [
    "dataset",
    "مجموعة البيانات",
-   "They used a huge dataset."
+   "They used a huge dataset.",
+   "<p>data بيانات، و set مجموعة. تخيّل مكتبة كاملة الموديل قراها عشان يتعلم.</p>"
   ],
   [
    "accurate",
    "دقيق",
-   "The answer wasn't accurate."
+   "The answer wasn't accurate.",
+   "<p>مظبوطة ومطابقة للحقيقة. الساعة اللي بتقدّم خمس دقايق مش accurate.</p><p>النطق «أكيورِت»، والآخر مش «ريت».</p>"
   ],
   [
    "hallucinate",
    "يألّف معلومة غلط (الـ AI)",
-   "AI models sometimes hallucinate."
+   "AI models sometimes hallucinate.",
+   "<p>في الطب معناها يشوف حاجات مش موجودة. وفي الـ AI معناها يألّف معلومة ويقولها بكل ثقة.</p><p>كلنا عندنا قريب بيعمل كده في العزومات.</p>"
   ],
   [
    "replace",
    "يحل محل / يستبدل",
-   "Will AI replace teachers?"
+   "Will AI replace teachers?",
+   "<p>حاجة تاخد مكان حاجة. re يعني تاني، و place مكان.</p><p>وبعدها with: replace coffee <b>with</b> tea.</p>"
   ],
   [
    "tool",
    "أداة",
-   "AI is a powerful tool."
+   "AI is a powerful tool.",
+   "<p>حاجة بتساعدك تعمل شغل: شاكوش، أو Excel، أو AI.</p><p>والشاكوش مابيبنيش بيت لوحده، ودي فكرة الدرس.</p>"
   ]
  ],
  "gloss": [
@@ -83,27 +91,27 @@
   [
    "If your ___ is clear, the AI gives better answers.",
    "prompt",
-   "كلمة prompt هي الطلب اللي بتكتبه للـ AI. الجملة بتقول «لو طلبك واضح، الإجابة أحسن»."
+   "<p>الجملة بتتكلم عن حاجة <b>إنت</b> بتكتبها، ولو وضّحتها الإجابة تتحسن: prompt.</p><p>كلمة dataset بيشتغل عليها اللي عملوا الموديل، مش إنت.</p>"
   ],
   [
    "The model was ___ on millions of documents.",
    "trained",
-   "كلمة trained معناها اتدرّب. قبلها was لأن الموديل مادرّبش نفسه، الناس هي اللي درّبته."
+   "<p>الموديل اتدرّب، ناس تانية هي اللي درّبته، وعشان كده فيه was قبل الفراغ.</p><p>وبعده on: trained on millions of documents.</p>"
   ],
   [
    "Be careful — AI can ___ and invent fake facts.",
    "hallucinate",
-   "كلمة hallucinate معناها يألّف معلومات، و invent fake facts بتأكد المعنى. بعد can الفعل بييجي على أصله من غير s."
+   "<p>and invent fake facts هي شرح الكلمة نفسها: بيألّف. يبقى hallucinate.</p><p>بعد can الفعل على أصله، من غير s.</p>"
   ],
   [
    "This information isn't ___. Check another source.",
    "accurate",
-   "كلمة accurate معناها دقيق. جملة Check another source بتقول إن المعلومة مش مضمونة."
+   "<p>قالك دوّر على مصدر تاني، يبقى المعلومة دي ماينفعش تثق فيها: مش accurate.</p><p>فيه isn't قبل الفراغ، فالكلمة لازم تكون الصفة الحلوة اللي اتنفت.</p>"
   ],
   [
    "Many people are afraid AI will ___ their jobs.",
    "replace",
-   "كلمة replace معناها ياخد مكان. بعد will الفعل بييجي على أصله."
+   "<p>الخوف المشهور: الـ AI ياخد مكان الناس، replace.</p><p>وبعد will الفعل على أصله.</p>"
   ]
  ],
  "quiz": [
@@ -116,7 +124,7 @@
     "It became smarter"
    ],
    1,
-   "كلمة hallucinate في الـ AI معناها يطلّع معلومة غلط وكأنها حقيقة. مش معناها إنه وقف أو اتعطل، هو بيجاوب عادي، بس الكلام متألّف."
+   "<p>الموديل جاوب عادي خالص، بس الكلام متألّف. دي المشكلة إنها مابتبانش: مفيش صوت بيرتعش ولا عين بتهرب.</p><p>الأول ترجمة الكلمة في أفلام الرعب، والتالت عن عُطل، وهنا هو شغال تمام.</p>"
   ],
   [
    "The model ___ on a huge dataset.",
@@ -127,7 +135,7 @@
     "is train"
    ],
    1,
-   "passive ← <b>was trained</b>، لأن الموديل هو اللي اتدرّب، مش هو اللي درّب."
+   "<p>مين اللي درّب مين؟ الناس درّبت الموديل. الموديل اتعمل فيه الفعل، فمحتاج was + trained.</p><p>لو قلت The model trained من غير was، يبقى كأنه راح الجيم يتمرن.</p>"
   ],
   [
    "A \"dataset\" is…",
@@ -138,7 +146,7 @@
     "a password"
    ],
    1,
-   "كلمة dataset معناها مجموعة بيانات: data يعني بيانات، و set يعني مجموعة. أما date فمعناها تاريخ، وشكلها قريب بس."
+   "<p>data + set، مجموعة بيانات. date معناها تاريخ أو معاد غرامي، وحرف واحد فرّق بينهم.</p><p>لو قلت لزميلتك I have a big date بدل dataset، الموقف هيختلف شوية.</p>"
   ],
   [
    "People who use AI well will ___ people who don't.",
@@ -149,45 +157,55 @@
     "return"
    ],
    0,
-   "كلمة replace معناها ياخد مكان حد. أما place فمعناها يحط أو مكان، و return معناها يرجع. وبعد will الفعل على أصله."
+   "<p>«ياخد مكان» = replace. جواها place، بس place لوحدها «يحط»، و repeat «يكرر».</p><p>الفكرة نفسها مهمة: المنافس مش الـ AI، المنافس اللي بيعرف يستخدمه.</p>"
   ]
  ],
  "order": [
   {
    "en": "The model was trained on a huge dataset",
    "ar": "الموديل اتدرّب على كمية بيانات ضخمة",
-   "why": "الترتيب: الفاعل The model، وبعده was trained (اتدرّب)، وبعدهم on + اللي اتدرّب عليه."
+   "why": "<p>The model، وبعدها was trained، وبعدها on، وبعدها الداتا.</p><p>الصفة huge قبل dataset، ومعاها a.</p>"
   },
   {
    "en": "AI is a powerful tool",
    "ar": "الذكاء الاصطناعي أداة قوية",
-   "why": "الترتيب: AI + is + الوصف. الصفة powerful بتيجي قبل الاسم tool، عكس العربي."
+   "why": "<p>بالعربي «أداة قوية»، وبالإنجليزي مقلوبة: a powerful tool. الصفة قبل الاسم.</p><p>وماتنساش a.</p>"
   }
  ],
  "translate": [
   {
    "ar": "الموديل اتدرّب على ملايين الكتب والمواقع.",
    "en": "The model was trained on millions of books and websites.",
-   "why": "الموديل «اتدرّب»، فاستخدمنا was trained. وبنقول trained on، يعني اتدرّب على."
+   "why": "<p>«اتدرّب على» = was trained on. حرف on هنا هو «على» بالظبط.</p><p>millions <b>of</b> books بالـ s والـ of، لأن مفيش رقم محدد قبلها.</p>"
   },
   {
    "ar": "ساعات الـ AI بيألّف معلومات مش حقيقية وبيقولها بثقة.",
    "en": "Sometimes AI hallucinates and confidently invents facts that aren't true.",
-   "why": "كلمة AI بتتعامل كمفرد، فالفعلين خدوا s: hallucinates و invents. وكلمة that ربطت facts بوصفها aren't true."
+   "why": "<p>«بيألّف» = hallucinates، و AI مفرد فالفعل بالـ s.</p><p>«مش حقيقية» = that aren't true. و confidently قبل الفعل، يعني «بثقة».</p>"
   },
   {
    "ar": "الناس اللي بتستخدم الـ AI كويس هتاخد مكان اللي مابيستخدموهوش.",
    "en": "People who use AI well will replace people who don't.",
-   "why": "كلمة who هنا معناها «اللي» للناس. و don't في الآخر اختصار لـ don't use it، عشان مانكررش الفعل."
+   "why": "<p>who للناس، ومعناها «اللي». جت مرتين: اللي بيستخدموه، واللي لأ.</p><p>وآخر الجملة don't لوحدها كفاية، مش لازم تكرر use AI well.</p>"
   }
  ],
  "shadow": [
-  "Write a clear and specific prompt.",
-  "The model was trained on a huge dataset.",
-  "Sometimes AI models hallucinate."
+  {
+   "en": "Write a clear and specific prompt.",
+   "why": "<p>clear and بتتلزق: «كليرَند». و specific الضغط على سي: «سپِسيفِك».</p><p>كل كلمة فيها p عايزة نفَس، زي prompt.</p>"
+  },
+  {
+   "en": "The model was trained on a huge dataset.",
+   "why": "<p>trained on بتتلزق: «ترينْدون». و huge أولها h بتتسمع: «هيوچ».</p>"
+  },
+  {
+   "en": "Sometimes AI models hallucinate.",
+   "why": "<p>hallucinate: «هَلوسِنيت»، قريبة من «هلوسة»، والأصل واحد في المعنى.</p><p>AI بتتنطق حرفين: «إي آي».</p>"
+  }
  ],
  "mission": [
   "Explain to a friend in 4–6 sentences how an AI chatbot works. Use 'was trained on', 'dataset' and 'hallucinate'. Then give one task where you trust AI and one where you always check its answer, and say why.",
-  "اشرح زي ما نور شرحت لسامي: اتدرّب على إيه، وبيغلط ليه، وإمتى تصدّقه وإمتى تراجعه."
+  "اشرح زي ما نور شرحت لسامي: اتدرّب على إيه، وبيغلط ليه، وإمتى تصدّقه وإمتى تراجعه.",
+  "<p>اشرحها لحد مالوش في الكمبيوتر، زي تيتة. لو فهمت، يبقى إنت فاهم.</p><p>مثال: An AI chatbot was trained on a huge dataset of books and websites, so it learned how words go together.</p><p>It doesn't know things like you and me, Grandma. Sometimes it hallucinates and invents facts.</p><p>I trust it to write my emails. But I always check medical advice, because a wrong answer can hurt you.</p><p>الفرق بين اللي تصدّقه واللي تراجعه: لو غلط، إيه أسوأ حاجة هتحصل؟</p>"
  ]
 }

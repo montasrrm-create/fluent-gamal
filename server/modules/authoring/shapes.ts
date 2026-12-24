@@ -10,14 +10,14 @@ export const TRACK_SHAPE = { id: "pv", name: "Phrasal Verbs", desc: "وصف قص
 const LESSON_HEADER = {
   id: "\"<track id>-p01\", e.g. \"cm-p12\". The part before the dash must be an existing track, or the id in new_track",
   ar: "\"عنوان الدرس بالعربي\" (this is the lesson title; there is no \"title\" field)",
-  lvl: LEVEL, min: "10 (a number, not a string)", intro: "\"سطر عربي قصير\"",
+  lvl: LEVEL, min: "10 (a number, not a string)", intro: "\"كلام عربي يشد المتعلم للقصة\"",
 };
 const DRILL = "\"g-phr\" or an uploaded \"g-p-...\" unit";
 const GRAMMAR = {
   id: "\"g-p-<slug>\", e.g. \"g-p-mixed-cond\"", t: "\"<track id>\", an existing track, or the id in new_track", lvl: LEVEL,
-  en: "\"English name of the rule\"", ar: "\"عنوان عربي\"", hook: "\"ليه القاعدة دي مهمة\"",
+  en: "\"English name of the rule\"", ar: "\"عنوان عربي\"", hook: "\"موقف أو سؤال يخلي المتعلم عايز يعرف القاعدة\"",
   rule: "\"<div class=\\\"formula\\\">have + pp</div><p><b>إمتى نستخدمه:</b></p><ul><li>نقطة</li><li>نقطة</li></ul><p>⚠️ غلطة شائعة</p>\"",
-  ex: ["English example."], items: [["She {has lived} here since 2019.", ["lives", "is living", "have lived"], "هي عايشة هنا من 2019.", "كلمة since معناها إن الحاجة بدأت ولسه مستمرة، فبنقول has lived. أما lives فمابتجيش مع since."]],
+  ex: ["English example."], items: [["She {has lived} here since 2019.", ["lives", "is living", "have lived"], "هي عايشة هنا من 2019.", "<p>كلمة since 2019 بتقولك إن السكن بدأ سنة 2019 ولسه مكمّل لحد دلوقتي.</p><p>لما الحاجة تبدأ زمان وتفضل مستمرة، الإنجليزي بيستخدم have أو has + التصريف التالت: has lived.</p><p>ليه مش lives؟ لأن المضارع البسيط بيحكي عن دلوقتي بس، ومابيقولش بدأت إمتى، فمابيركبش مع since. بالعربي بنقول «ساكنة من 2019» بالمضارع، وعشان كده الغلطة دي سهلة.</p><p>وليه has مش have؟ لأن She مفرد.</p>"]],
 };
 export const SHAPES: { lesson: JsonObject; grammar: JsonObject } = {
   lesson: { ...LESSON_HEADER, ...Object.fromEntries(LESSON_STEPS.filter(s => s.shape !== undefined).map(s => [s.key, s.shape])), drill: DRILL, new_track: TRACK_SHAPE },
@@ -36,12 +36,12 @@ export function uploadSchemas(icons: string[]): { lesson: JsonObject; grammar: J
   return {
     lesson: { type: "object", required: REQUIRED.lesson, properties: {
       id: text(LESSON_HEADER.id), ar: text("Lesson title in Arabic."), lvl: level, min: { type: "integer", description: "Minutes, 3-30." },
-      intro: text("One Arabic line above the story (optional)."), ...Object.fromEntries(LESSON_STEPS.map(s => [s.key, s.schema])),
+      intro: text("Arabic opening above the story that makes the learner want to read it (optional)."), ...Object.fromEntries(LESSON_STEPS.map(s => [s.key, s.schema])),
       drill: text("Optional grammar unit id: " + DRILL), new_track } },
     grammar: { type: "object", required: REQUIRED.grammar, properties: {
-      id: text(GRAMMAR.id), t: text(GRAMMAR.t), lvl: level, en: text("English name of the rule."), ar: text("Arabic title."), hook: text("1-2 Arabic sentences: why it matters."),
-      rule: text("The full explanation in Arabic, simple HTML, laid out: one idea per <p>, points in <ul><li>, formula in <div class=\"formula\">. Detailed is fine, filler is not."),
+      id: text(GRAMMAR.id), t: text(GRAMMAR.t), lvl: level, en: text("English name of the rule."), ar: text("Arabic title."), hook: text("Arabic opening: a situation, a funny mistake or a question that makes the learner curious. Not a speech about importance."),
+      rule: text("The full explanation in Arabic, simple HTML, laid out: one idea per <p>, points in <ul><li>, formula in <div class=\"formula\">. As long as it needs to be understood; no filler."),
       ex: list(`Optional: ${example(GRAMMAR.ex)}`),
-      items: list(`6-60, ["sentence with {answer}", [3-5 wrong options], "Arabic meaning", "why it is right, in Arabic (required)"]: ${example(GRAMMAR.items)}`), new_track } },
+      items: list(`6-60, ["sentence with {answer}", [3-5 wrong options], "Arabic meaning", "why (required): the full reason in Arabic, as you would explain it to someone who got it wrong"]: ${example(GRAMMAR.items)}`), new_track } },
   };
 }

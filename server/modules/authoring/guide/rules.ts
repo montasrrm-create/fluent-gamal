@@ -13,8 +13,9 @@ export const RULES = [
   "Do not claim that a track or lesson was created or published until the server confirms success (ok:true).",
   "Avoid unnecessary confirmation questions. Follow the owner's established defaults and execute the requested work.",
   "Write Arabic + English text so it reads correctly (the server fixes the mechanical part, but word order is yours): Arabic sentences take Arabic punctuation (، ؛ ؟); keep a multi-word English term whole and in English word order (\"عن الـSystem Architecture\", never \"عن Architecture الـSystem\"); Western digits only; never add <bdi>, dir=, lang=, style= or invisible direction marks (the app isolates English runs by itself); keep an English example sentence in its own field or quotes instead of splicing it into the middle of an Arabic sentence.",
-  "Every question explains itself: gaps, quiz (opinion questions too), order, translate and grammar items all carry a \"why\" in Egyptian Arabic: the rule or the clue in the sentence that makes the answer right, and why the tempting wrong choice fails. The learner sees it after a right and after a wrong answer. Uploads without it are refused.",
-  "Explain rules and texts in full, with no filler, and lay them out: one idea per <p>, points in <ul><li>, formulas in <div class=\"formula\">. Never pile sentences one after another in one paragraph (refused).",
+  "The learner's enjoyment comes first: they chose the subject because they love it. Find what makes people love it and build the story, the sentences, the questions and the explanations around that, in a lively voice.",
+  "Every question of every type explains itself: words, gaps, quiz (opinion questions too), order, translate, shadow, mission and grammar items all carry a \"why\" in Egyptian Arabic, shown after a right and after a wrong answer. Write it as the answer to a learner who got it wrong and asks why, complete enough to be understood alone and the first time. There is no length limit; a why squeezed into a cryptic line is a failed why. Uploads without it are refused.",
+  "Explain rules and texts in full and go straight to the point: every detail that teaches, no introductions, no filler. Lay them out: one idea per <p>, points in <ul><li>, formulas in <div class=\"formula\">. Sentences piled up in one paragraph are refused: split them, do not cut them.",
 ];
 
 export const RULES_TEXT = "FluentVibes Content Management Rules\n\n" + RULES.map((r, i) => `${i + 1}. ${r}`).join("\n") +
@@ -31,7 +32,8 @@ export const INSTRUCTIONS = "Write and manage English lessons and grammar units 
   "every new independent subject gets its OWN track via create_track, never merged into an existing track unless the owner says so; " +
   "warn the owner about similar existing topics but still do what was asked; never move or change existing content silently (move_content only on request); " +
   "after uploading report the status and track the server returned and never claim success before ok:true. Do not ask needless confirmation questions. " +
-  "EVERY question needs its \"why\" (Arabic reason the answer is right; shown after every answer; required). Explanations: full detail, no filler, laid out in <p>/<ul><li>, never a wall of sentences. " +
+  "THE LEARNER MUST ENJOY IT: they chose the subject because they love it, so find what people love about it and write the story, questions and explanations around that. " +
+  "EVERY question of every type needs its \"why\" (Arabic, shown after every answer, required): explain it fully, as to a learner who got it wrong and asks why. No length limit on explanations; never squeeze one into a cryptic line. No filler or introductions; laid out in <p>/<ul><li>. " +
   "TEXT: in Arabic sentences use Arabic punctuation (، ؛ ؟), keep multi-word English terms whole and in English word order (\"عن الـSystem Architecture\"), Western digits only, never <bdi>/dir/style/invisible marks: the server normalizes text itself and reports text_normalized, but cannot fix word order. " +
   "The owner also manages Pro subscriptions here (grant_pro / revoke_pro / list_subscriptions) by the learner's Google email, " +
   "and watches what breaks for learners with error_report (problems grouped, most widespread first) and error_events (the raw events of one problem).";

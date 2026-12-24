@@ -8,32 +8,38 @@
   [
    "I agree (with you)",
    "أنا متفق معاك",
-   "I totally agree with you."
+   "I totally agree with you.",
+   "<p>agree لوحدها معناها «أنا موافق»، فهي فعل كامل ومش محتاجة am.</p><p>مع شخص with، ومع خطة أو سعر on: We agree on the price.</p>"
   ],
   [
    "I see your point, but…",
    "فاهم قصدك، بس…",
-   "I see your point, but it's expensive."
+   "I see your point, but it's expensive.",
+   "<p>أذكى جملة في أي اجتماع. الجزء الأول بيقول «سمعتك وفهمتك»، و but بتفتح الباب لرأيك.</p><p>point هنا يعني فكرة، مش نقطة.</p>"
   ],
   [
    "I'm not so sure about that",
    "مش متأكد من ده (= مش موافق بأدب)",
-   "Hmm, I'm not so sure about that."
+   "Hmm, I'm not so sure about that.",
+   "<p>ترجمتها الحرفية «مش متأكد»، بس معناها الحقيقي غالبًا «أنا مش موافق».</p><p>لو مديرك الإنجليزي قالها، ماتقولش «تمام، لما تتأكد قولي».</p>"
   ],
   [
    "exactly",
    "بالظبط",
-   "Exactly! That's what I mean."
+   "Exactly! That's what I mean.",
+   "<p>«بالظبط!». كلمة واحدة بتبيّن إنك معاه مية في المية.</p><p>حرف الـ t بيختفي في الكلام: «إجزاكلي».</p>"
   ],
   [
    "on the other hand",
    "من ناحية تانية",
-   "On the other hand, it's expensive."
+   "On the other hand, it's expensive.",
+   "<p>تخيّل إيديك الاتنين: في واحدة ميزة، وفي التانية عيب.</p><p>مابتفتحش بيها الكلام، لازم قبلها الناحية الأولى.</p>"
   ],
   [
    "fair enough",
    "ماشي / عندك حق",
-   "Fair enough, let's try it."
+   "Fair enough, let's try it.",
+   "<p>«ماشي، كلامك معقول». بتقولها لما حد يقنعك أو يعرض حل وسط.</p><p>fair يعني عادل، و enough كفاية: كلامك فيه العدل الكافي عشان أوافق.</p>"
   ]
  ],
  "note": {
@@ -86,22 +92,22 @@
   [
    "I totally ___ with you. It's a great idea.",
    "agree",
-   "كلمة agree فعل، فمانقولش I am agree. و totally معناها تمامًا وبتيجي قبله."
+   "<p>great idea، فالكلام كله موافقة: agree.</p><p>بعد I وقبل with الفعل على أصله. لو كتبت agreeing كنت هتحتاج am، وده برضه مش صح هنا.</p>"
   ],
   [
    "I see your ___, but I think it's too expensive.",
    "point",
-   "تعبير I see your point معناه فاهم قصدك، وبعده بنقول الاعتراض بـ but."
+   "<p>«فاهم <b>قصدك</b>» = I see your point. see هنا يعني فاهم، مش شايف بعينك.</p><p>وبعدها but، والاعتراض: غالي أوي.</p>"
   ],
   [
    "It's cheap. On the other ___, the quality is bad.",
    "hand",
-   "تعبير On the other hand ثابت، ومعناه من ناحية تانية، وبيجيب الناحية العكس."
+   "<p>رخيص، بس الجودة وحشة. ناحيتين زي إيدين: On the other hand.</p><p>كلمة side ممكن تيجي في بالك من «ناحية»، بس التعبير بـ hand.</p>"
   ],
   [
    "\"Let's meet at 6 instead.\" — \"___ enough.\"",
    "Fair",
-   "تعبير Fair enough معناه ماشي، كلامك معقول، وبيتقال لما توافق على اقتراح."
+   "<p>اقترح معاد تاني، والرد «ماشي»: Fair enough.</p><p>بيتقال لوحده كرد كامل، ومش محتاج جملة بعده.</p>"
   ]
  ],
  "quiz": [
@@ -114,7 +120,7 @@
     "I am agreed you."
    ],
    1,
-   "كلمة agree فعل مش صفة، فمابتاخدش am. بالعربي بنقول «أنا موافق»، وعشان كده بنغلط ونحط am."
+   "<p>بالعربي «أنا موافق»، فمخنا بيترجمها I am agree. بس agree <b>فعل</b> زي eat، ومحدش بيقول I am eat.</p><p>يبقى I agree with you وبس.</p><p>وآخر واحد ناقصه with كمان.</p>"
   ],
   [
    "Best way to disagree with your manager:",
@@ -125,7 +131,7 @@
     "That's stupid."
    ],
    2,
-   "الأول بتبيّن إنك فاهم رأيه I see your point، وبعدين بتقول رأيك المختلف. كده بتعترض على الفكرة مش على الشخص."
+   "<p>الجملة التالتة بتعترض على الفكرة، والباقي بيعترض على المدير نفسه، ومرتبك في إيده!</p><p>السر إنك تعترف الأول إنك فاهم، وبعدين تحط فكرتك جنب فكرته، مش مكانها.</p>"
   ],
   [
    "\"Fair enough\" means…",
@@ -136,7 +142,7 @@
     "I'm angry"
    ],
    1,
-   "كلمة fair هنا معناها معقول، والتعبير كله معناه ماشي، كلامك منطقي. مالوش علاقة بـ enough لوحدها (كفاية)."
+   "<p>معناها «كلامك معقول، ماشي».</p><p>أول اختيار بيخدع لأن فيه fair، بس بيقول العكس. والتالت بيترجم enough لوحدها، والتعبيرات بتتاخد كلها على بعضها.</p>"
   ],
   [
    "Why did the meeting end well?",
@@ -147,45 +153,55 @@
     "Hassan agreed with everyone"
    ],
    2,
-   "كل واحد سمع التاني واعترف بنقطته، ووصلوا لحل وسط: أسبوعين. محدش سكت ومحدش فرض رأيه."
+   "<p>عمر قال مخاوفه، ومي سمعت وقالت خوفها هي كمان، وطلعوا بأسبوعين. ده اسمه compromise، حل وسط.</p><p>لو عمر كان سكت عشان «أنا جديد»، كان الـ app نزل مليان bugs.</p>"
   ]
  ],
  "order": [
   {
    "en": "I see your point but I disagree",
    "ar": "فاهم قصدك، بس أنا مش موافق",
-   "why": "نبدأ بإنك فاهمه I see your point، وبعدها but والاعتراض. ده أسلوب مؤدب في الرفض."
+   "why": "<p>الجزء اللطيف الأول I see your point، وبعدها but، وبعدها I disagree.</p><p>disagree فعل برضه، فمفيش am.</p>"
   },
   {
    "en": "I totally agree with you",
    "ar": "أنا موافقك تمامًا",
-   "why": "كلمة totally بتيجي بين I والفعل agree، وبعدها with + الشخص."
+   "why": "<p>I، وبعدها totally، وبعدها agree، وبعدها with you.</p><p>كلمة totally بتقف قبل الفعل اللي بتقوّيه.</p>"
   }
  ],
  "translate": [
   {
    "ar": "فاهم قصدك، بس لسه فيه bugs في الـ app.",
    "en": "I see your point, but there are still some bugs in the app.",
-   "why": "كلمة still معناها لسه. و there are لأن bugs جمع."
+   "why": "<p>«فاهم قصدك» = I see your point. و«لسه فيه» = there are still.</p><p>are عشان bugs جمع. وحرفيًا bugs يعني حشرات، والمبرمجين فعلًا بيطاردوها.</p>"
   },
   {
    "ar": "ماشي، عندك حق. إيه رأيك نستنى أسبوعين كمان؟",
    "en": "Fair enough. How about waiting two more weeks?",
-   "why": "بعد How about الفعل بياخد ing: waiting. و two more weeks معناها أسبوعين كمان."
+   "why": "<p>«ماشي، عندك حق» = Fair enough.</p><p>«إيه رأيك نستنى» = How about waiting، والفعل بـ ing.</p><p>«أسبوعين كمان» = two <b>more</b> weeks، و more في النص بين الرقم والاسم.</p>"
   },
   {
    "ar": "من ناحية تانية، لو استنينا كتير، المنافس ممكن ينزل قبلنا.",
    "en": "On the other hand, if we wait too long, our competitor might launch first.",
-   "why": "شرط ممكن يحصل: بعد if مضارع wait، والنتيجة might launch، يعني ممكن ينزل."
+   "why": "<p>«لو استنينا كتير» بالعربي ماضي، بس بالإنجليزي مضارع: if we wait too long.</p><p>و might = «ممكن»، عشان محدش عارف المنافس هيعمل إيه.</p>"
   }
  ],
  "shadow": [
-  "I totally agree with you.",
-  "I see your point, but I'm not so sure.",
-  "On the other hand, it's a big risk."
+  {
+   "en": "I totally agree with you.",
+   "why": "<p>totally: «توتَلي»، وبالأمريكاني قريبة من «تودَلي».</p><p>الضغط على to في totally، وعلى gree في agree.</p>"
+  },
+  {
+   "en": "I see your point, but I'm not so sure.",
+   "why": "<p>خد سكتة بعد point. وقول I'm not so sure بصوت هادي نازل، مش كأنك بتسأل.</p>"
+  },
+  {
+   "en": "On the other hand, it's a big risk.",
+   "why": "<p>On the other hand بتتلزق: «أوني أَذَر هاند»، والـ th زي الذال.</p><p>واضغط على big وعلى risk، لأنهم الاعتراض نفسه.</p>"
+  }
  ],
  "mission": [
   "Your friend says: \"Let's travel to Sharm next week, it's cheap now!\" You disagree. Write 4–5 sentences: show you understand, give one clear reason, and suggest a compromise. Use I see your point, but and On the other hand.",
-  "طبّق التلات خطوات: فاهمك (I see your point)، سبب واحد واضح، واقتراح حل وسط (How about…?). وخلي بالك: I agree مش I am agree."
+  "طبّق التلات خطوات: فاهمك (I see your point)، سبب واحد واضح، واقتراح حل وسط (How about…?). وخلي بالك: I agree مش I am agree.",
+  "<p>الهدف إن صاحبك يفضل صاحبك بعد الرد!</p><p>مثال: I see your point. It's really cheap now, and I want to go too.</p><p>On the other hand, I have an exam on Wednesday, and I haven't opened the book yet.</p><p>How about going after the exam? We could still get a good price.</p><p>And I promise I'll bring the snacks.</p><p>سبب واحد قوي أحسن من خمسة ضعاف، والاقتراح في الآخر بيخلي الرفض مش رفض.</p>"
  ]
 }

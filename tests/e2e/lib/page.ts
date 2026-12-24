@@ -32,7 +32,7 @@ export const NO_AUDIO = () => {
 export const LEARNER = {
   xp: 340, goal: 50, streak: { last: null, count: 0 }, daily: { date: null, xp: 0 }, missions: {}, cel: {}, lvlSeen: 2, ptsSeen: 1,
   done: { "hp-01": { date: "2026-12-01", xp: 80 }, "hp-02": { date: "2026-12-02", xp: 80 }, "st-01": { date: "2026-12-03", xp: 80 } },
-  srs: { "give up": { ar: "يستسلم / يبطّل", ex: "Never give up on your friends.", box: 1, due: "2026-12-01" }, "look for": { ar: "يدوّر على", ex: "", box: 0, due: "2026-12-01" } },
+  srs: { "give up": { ar: "يستسلم / يبطّل", ex: "Never give up on your friends.", box: 1, due: "2026-12-01" }, "find out": { ar: "يعرف / يكتشف", ex: "", box: 0, due: "2026-12-01" } },
   mist: {
     "L:hp-01:g:0": { t: "mcq", ar: "كمّل الجملة", q: "He never ___ on his friends.", opts: ["gave up", "looked for", "ran into"], a: "gave up", say: "He never gave up on his friends.", src: "أول درس", ok: 0, at: 1 },
     "L:hp-01:o:0": { t: "order", en: "He was looking for his toad.", ar: "كان بيدوّر على الضفدعة بتاعته.", src: "أول درس", ok: 0, at: 2 },

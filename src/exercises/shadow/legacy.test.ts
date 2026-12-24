@@ -3,10 +3,11 @@ import { builtinLessons } from "../_core/builtin.fixture";
 import kind from "./kind";
 import { fromLegacy } from "./legacy";
 
-test("ps-01: the old sentences become valid {en} items", () => {
+test("ps-01: the old sentences become valid items, each with its why", () => {
   const L = builtinLessons().find(l => l.id === "ps-01")!;
   const data = fromLegacy(L)!;
-  expect(data.items[0]).toEqual({ en: "He's confident, but sometimes a bit arrogant." });
+  expect(data.items[0]?.en).toBe("He's confident, but sometimes a bit arrogant.");
+  expect(data.items.every(i => i.why)).toBe(true);
   expect(data.items).toHaveLength((L.shadow as unknown[]).length);
   expect(kind.schema.safeParse(data).success).toBe(true);
 });

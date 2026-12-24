@@ -146,42 +146,50 @@
      {
       "en": "interested in",
       "ar": "مهتم بـ",
-      "ex": "I'm interested in business."
+      "ex": "I'm interested in business.",
+      "why": "<p>الحرف هنا in، كأنك <b>جوه</b> الموضوع. بالعربي «مهتم بـ»، فماتترجمش الباء.</p><p>ولو بعدها فعل حطه بـ ing: interested in learning.</p>"
      },
      {
       "en": "good at",
       "ar": "شاطر في",
-      "ex": "He's good at football."
+      "ex": "He's good at football.",
+      "why": "<p>شاطر في حاجة: good at. وعكسها bad at.</p><p>أمك بتقولك إنك good at إضاعة الوقت؟ ده wasting time، والفعل بـ ing.</p>"
      },
      {
       "en": "afraid of",
       "ar": "خايف من",
-      "ex": "I'm afraid of heights."
+      "ex": "I'm afraid of heights.",
+      "why": "<p>الخوف بييجي <b>من</b> حاجة، بس الحرف of مش from.</p><p>afraid صفة، فمحتاجة am: I'm afraid of.</p>"
      },
      {
       "en": "proud of",
       "ar": "فخور بـ",
-      "ex": "I'm proud of you."
+      "ex": "I'm proud of you.",
+      "why": "<p>proud of، سواء بنفسك أو بحد: I'm proud of you.</p><p>قولها لحد النهارده، بتفرق معاه أكتر ما تتخيل.</p>"
      },
      {
       "en": "depend on",
       "ar": "يعتمد على",
-      "ex": "It depends on you."
+      "ex": "It depends on you.",
+      "why": "<p>بيعتمد على: depend on. لحسن الحظ on هنا هي «على» فعلًا.</p><p>وأشهر رد في العالم: It depends، يعني «على حسب»، ومن غير on.</p>"
      },
      {
       "en": "wait for",
       "ar": "يستنى",
-      "ex": "I'm waiting for the bus."
+      "ex": "I'm waiting for the bus.",
+      "why": "<p>بالعربي «مستنيك» من غير حرف. بالإنجليزي for إجبارية.</p><p>وفي المصري والإنجليزي، الميكروباص دايمًا بيتأخر.</p>"
      },
      {
       "en": "apply for",
       "ar": "يقدّم على",
-      "ex": "I applied for a job."
+      "ex": "I applied for a job.",
+      "why": "<p>تقدّم على وظيفة أو منحة: apply for a job.</p><p>ولو المكان نفسه، apply to: apply to Google.</p>"
      },
      {
       "en": "listen to",
       "ar": "يسمع لـ",
-      "ex": "Listen to me!"
+      "ex": "Listen to me!",
+      "why": "<p>بتركّز وبتسمع بمزاجك: listen to. أما hear فبتوصل لودنك غصب عنك، زي خناقة الجيران.</p>"
      }
     ]
    }
@@ -192,27 +200,33 @@
     "pairs": [
      [
       "interested in",
-      "مهتم بـ"
+      "مهتم بـ",
+      "<p>الحرف هنا in، كأنك <b>جوه</b> الموضوع. بالعربي «مهتم بـ»، فماتترجمش الباء.</p><p>ولو بعدها فعل حطه بـ ing: interested in learning.</p>"
      ],
      [
       "good at",
-      "شاطر في"
+      "شاطر في",
+      "<p>شاطر في حاجة: good at. وعكسها bad at.</p><p>أمك بتقولك إنك good at إضاعة الوقت؟ ده wasting time، والفعل بـ ing.</p>"
      ],
      [
       "afraid of",
-      "خايف من"
+      "خايف من",
+      "<p>الخوف بييجي <b>من</b> حاجة، بس الحرف of مش from.</p><p>afraid صفة، فمحتاجة am: I'm afraid of.</p>"
      ],
      [
       "proud of",
-      "فخور بـ"
+      "فخور بـ",
+      "<p>proud of، سواء بنفسك أو بحد: I'm proud of you.</p><p>قولها لحد النهارده، بتفرق معاه أكتر ما تتخيل.</p>"
      ],
      [
       "depend on",
-      "يعتمد على"
+      "يعتمد على",
+      "<p>بيعتمد على: depend on. لحسن الحظ on هنا هي «على» فعلًا.</p><p>وأشهر رد في العالم: It depends، يعني «على حسب»، ومن غير on.</p>"
      ],
      [
       "wait for",
-      "يستنى"
+      "يستنى",
+      "<p>بالعربي «مستنيك» من غير حرف. بالإنجليزي for إجبارية.</p><p>وفي المصري والإنجليزي، الميكروباص دايمًا بيتأخر.</p>"
      ]
     ]
    }
@@ -224,32 +238,32 @@
      {
       "text": "I'm really interested ___ marketing.",
       "answer": "in",
-      "why": "كلمة interested دايمًا معاها in. بالعربي «مهتم بـ»، بس مابنترجمهاش by."
+      "why": "<p>interested ليها صاحب واحد: in. مابتيجيش مع about ولا by رغم «مهتم بـ».</p>"
      },
      {
       "text": "She's good ___ maths but bad at physics.",
       "answer": "at",
-      "why": "كلمة good at معناها شاطر في، والدليل bad at في نفس الجملة."
+      "why": "<p>الجملة نفسها كاشفة السر: bad <b>at</b> physics. good و bad بيمشوا على نفس الحرف.</p>"
      },
      {
       "text": "It depends ___ the weather.",
       "answer": "on",
-      "why": "كلمة depend دايمًا معاها on. بالعربي «على حسب»."
+      "why": "<p>depends on، زي «يعتمد على». إجابة تنفع لأي سؤال من أول «هتيجي؟» لحد «هتتجوز إمتى؟».</p>"
      },
      {
       "text": "I've been waiting ___ you for an hour!",
       "answer": "for",
-      "why": "كلمة wait لازم بعدها for قبل الشخص. بالعربي «مستنيك» من غير حرف، فبننساها."
+      "why": "<p>wait for you. من غير for الجملة بتقع.</p><p>لأن العربي مفيهوش حرف هنا، دي من أكتر الحروف اللي بننساها.</p>"
      },
      {
       "text": "My sister is afraid ___ dogs.",
       "answer": "of",
-      "why": "كلمة afraid دايمًا معاها of، يعني خايف من. ومانقولش from."
+      "why": "<p>afraid of. و from بتيجي في دماغك من «خايف <b>من</b>»، بس الإنجليزي هنا بيستخدم of.</p>"
      },
      {
       "text": "He's married ___ an engineer.",
       "answer": "to",
-      "why": "كلمة married معاها to، مش with، رغم إننا بنقول «متجوز من»."
+      "why": "<p>«متجوز من» و«متجوز» الاتنين بيترجموا married to.</p><p>married with معناها قريب من «متجوز وعنده»، زي married with three kids.</p>"
      }
     ]
    }
@@ -267,7 +281,7 @@
        "I interest in music."
       ],
       "answer": 1,
-      "why": "<b>interested in</b> = أنا مهتم. أما <b>interesting</b> فمعناها «ممتع». الفرق: The film is interesting / I'm interested."
+      "why": "<p>interested إحساسك إنت، و interesting الحاجة اللي بتشد. لو قلت I'm interesting يبقى بتمدح نفسك إنك شخص شيق!</p><p>والحرف in.</p>"
      },
      {
       "q": "Let's discuss ___ the plan.",
@@ -278,7 +292,7 @@
        "of"
       ],
       "answer": 2,
-      "why": "كلمة discuss معناها يناقش، وبعدها الموضوع على طول من غير about. أما talk فبتاخد about."
+      "why": "<p>discuss جواها معنى «عن» جاهز، فمش محتاجة حرف: discuss the plan.</p><p>بنزوّد about لأننا بنقول «نتناقش في» و«نتكلم عن». talk هي اللي بتاخد about.</p>"
      },
      {
       "q": "I applied ___ a job at Google.",
@@ -289,7 +303,7 @@
        "at"
       ],
       "answer": 1,
-      "why": "كلمة apply for بعدها الوظيفة (a job). أما apply to فبعدها المكان نفسه: apply to Google."
+      "why": "<p>بعد الفراغ a job، حاجة إنت عايزها: apply for.</p><p>لو الجملة بدأت بـ Google على طول كنا قلنا apply to Google.</p>"
      },
      {
       "q": "She's very proud ___ her son.",
@@ -300,7 +314,7 @@
        "with"
       ],
       "answer": 2,
-      "why": "كلمة proud دايمًا معاها of. بالعربي «فخور بـ»، بس مانترجمهاش with ولا about."
+      "why": "<p>proud of وبس. أم وابنها، وهي بتقول الجملة دي لكل اللي في الشارع.</p><p>with جاية من «فخور بيه»، والإنجليزي مش بيشوفها كده.</p>"
      }
     ]
    }
@@ -312,12 +326,12 @@
      {
       "en": "I'm interested in psychology and business",
       "ar": "أنا مهتم بعلم النفس والبيزنس",
-      "why": "كلمة interested معاها in، وبعدها الحاجتين بينهم and."
+      "why": "<p>I'm interested in مرة واحدة، وبعدها الحاجتين بينهم and.</p><p>مش محتاج تكرر in قبل business.</p>"
      },
      {
       "en": "It depends on what you do every day",
       "ar": "ده بيعتمد على اللي بتعمله كل يوم",
-      "why": "كلمة depends on وبعدها what. والترتيب بعد what عادي you do لأنه مش سؤال."
+      "why": "<p>It depends on، وبعدها what you do، وبعدها every day.</p><p>بعد what ترتيب عادي مش سؤال، فمفيش do قبل you.</p>"
      }
     ]
    }
@@ -329,17 +343,17 @@
      {
       "ar": "أنا مهتم بالبيزنس، وشاطر في تحليل الناس.",
       "en": "I'm interested in business, and I'm good at analysing people.",
-      "why": "كلمة interested معاها in، و good معاها at. وبعد at الفعل بياخد ing: analysing."
+      "why": "<p>«مهتم بـ» in، و«شاطر في» at. كل كلمة ماشية مع حرفها زي اتنين صحاب.</p><p>بعد at الفعل بـ ing: analysing people.</p>"
      },
      {
       "ar": "لسه خايف أتكلم إنجليزي قدام الناس، بس بتمرن كل يوم.",
       "en": "I'm still afraid of speaking English in front of people, but I practise every day.",
-      "why": "كلمة afraid of حرف جر، فبعدها speaking بـ ing. و still بتيجي بعد I'm."
+      "why": "<p>«خايف أتكلم» = afraid of speaking، بـ ing لأن of حرف جر.</p><p>«قدام الناس» = in front of people. و practise كفعل بتتكتب بالـ s في البريطاني.</p>"
      },
      {
       "ar": "يوم من الأيام هقدّم على شغل بره، وهبقى فخور بنفسي.",
       "en": "One day, I'll apply for a job abroad, and I'll be proud of myself.",
-      "why": "المستقبل بـ I'll. وبنقول apply for a job، و proud of، وكل كلمة بحرفها."
+      "why": "<p>«هقدّم على» = apply for، و«بره» = abroad من غير to ولا in.</p><p>«فخور بنفسي» = proud of myself.</p>"
      }
     ]
    }
@@ -349,13 +363,16 @@
    "data": {
     "items": [
      {
-      "en": "I'm interested in psychology and business."
+      "en": "I'm interested in psychology and business.",
+      "why": "<p>interested تلات مقاطع بس: «إنترِستِد».</p><p>psychology حرف الـ p مابيتنطقش: «سايكولوچي».</p>"
      },
      {
-      "en": "It depends on what you do every day."
+      "en": "It depends on what you do every day.",
+      "why": "<p>depends on بتتلزق: «دِپِندزون».</p><p>و what you do بتتقال بسرعة: «واتشو دو»، والضغط على every day.</p>"
      },
      {
-      "en": "I'm proud of how far I've come."
+      "en": "I'm proud of how far I've come.",
+      "why": "<p>proud of بتتلزق: «پراودَڤ»، والـ P بنفَس.</p><p>how far I've come: طوّل far شوية، عشان المشوار يبان.</p>"
      }
     ]
    }
@@ -374,7 +391,8 @@
      "wait for",
      "apply for",
      "listen to"
-    ]
+    ],
+    "why": "<p>الحكاية أحلى من قايمة صفات. اللي بيسألك في الإنترفيو سمع I'm hardworking مية مرة النهارده.</p><p>مثال: I'm a student, and I'm interested in design. I'm good at finding simple ideas.</p><p>Two years ago, I was afraid of showing my work. Then I designed a menu for my uncle's café, and his sales grew.</p><p>I'm really proud of that menu. One day, I'll apply for a job at a big company.</p><p>لو نسيت حرف، ارجع للكلمة كحتة واحدة: good at، proud of، apply for.</p>"
    }
   }
  ],

@@ -20,7 +20,7 @@
     "were"
    ],
    "ar": "قالت إن التقييم عالي أوي.",
-   "why": "وإحنا بننقل الكلام، is بترجع خطوة وتبقى was. كلمة valuation مفرد، فمابناخدش were."
+   "why": "<p>لما تنقل كلام حد، بترجع خطوة لورا في الزمن، لأن الكلام اتقال وخلص: is ← was.</p><p>valuation واحد، فـ was مش were.</p>"
   },
   {
    "sentence": "\"I will invest.\" → He said he {would} invest.",
@@ -30,7 +30,7 @@
     "wants"
    ],
    "ar": "قال إنه هيستثمر.",
-   "why": "في الكلام المنقول will بتبقى would، والفعل بعدها بيفضل على أصله."
+   "why": "<p>will بتتحول would في النقل. و I بقت he، لأنك مش إنت اللي هتستثمر.</p>"
   },
   {
    "sentence": "He {told} me that he was out.",
@@ -40,7 +40,7 @@
     "told to"
    ],
    "ar": "قالي إنه خارج.",
-   "why": "بعدها شخص (me)، فبنستخدم told. كلمة said مابياخدش بعدها شخص على طول."
+   "why": "<p>told لازم بعدها حد، زي تليفون لازم فيه طرف تاني: told me.</p><p>said me غلطة مشهورة، سببها «قال<b>لي</b>».</p>"
   },
   {
    "sentence": "She {said} that she loved the product.",
@@ -50,7 +50,7 @@
     "told that"
    ],
    "ar": "قالت إنها حبت المنتج.",
-   "why": "مفيش شخص بعد الفعل، فبنستخدم said. كلمة told لازم بعدها حد: told me."
+   "why": "<p>مفيش شخص بعد الفراغ، that على طول: said.</p><p>لو فيه me كنا قلنا told.</p>"
   },
   {
    "sentence": "\"Do you have a patent?\" → She asked {if} we had a patent.",
@@ -60,7 +60,7 @@
     "what if"
    ],
    "ar": "سألت لو معانا براءة اختراع.",
-   "why": "السؤال إجابته آه أو لأ، فبننقله بـ if = «لو» أو «إذا كان»."
+   "why": "<p>سؤال جوابه آه أو لأ، بيتنقل بـ if: «سألت <b>لو</b> معانا».</p><p>وكلمة Do اختفت، لأنه مابقاش سؤال.</p>"
   },
   {
    "sentence": "\"We can grow fast.\" → They said they {could} grow fast.",
@@ -70,7 +70,7 @@
     "could to"
    ],
    "ar": "قالوا إنهم يقدروا يكبروا بسرعة.",
-   "why": "في الكلام المنقول can بتبقى could، وبعدها الفعل على أصله من غير to."
+   "why": "<p>can ← could، وبعدها الفعل على أصله من غير to.</p>"
   },
   {
    "sentence": "\"We have sold 5,000 units.\" → He said they {had sold} 5,000 units.",
@@ -80,7 +80,7 @@
     "has sold"
    ],
    "ar": "قال إنهم باعوا 5,000 قطعة.",
-   "why": "كلمة have sold بترجع خطوة وتبقى had sold."
+   "why": "<p>have sold ← had sold. have بترجع خطوة زي أخواتها، والتصريف التالت ثابت مكانه.</p>"
   },
   {
    "sentence": "\"Where do you live?\" → She asked me where {I lived}.",
@@ -90,7 +90,7 @@
     "I live did"
    ],
    "ar": "سألتني ساكن فين.",
-   "why": "في السؤال المنقول الترتيب زي الجملة العادية: الفاعل وبعده الفعل، فمفيش did. و live بقت lived."
+   "why": "<p>ده خبر مش سؤال: «سألتني ساكن فين». فالترتيب عادي I lived، و did مشيت.</p><p>لو سبت did يبقى بتسأل من تاني وسط الحكاية.</p>"
   },
   {
    "sentence": "\"I'm not interested.\" → She told him she {wasn't} interested.",
@@ -100,7 +100,7 @@
     "not was"
    ],
    "ar": "قالتله إنها مش مهتمة.",
-   "why": "كلمة am not بترجع خطوة وتبقى wasn't مع she."
+   "why": "<p>I'm not ← she wasn't. حاجتين اتغيروا: مين، وإمتى.</p>"
   },
   {
    "sentence": "He asked me what {I wanted}.",
@@ -110,7 +110,7 @@
     "do I want"
    ],
    "ar": "سألني عايز إيه.",
-   "why": "كلمة what ربطت الجملتين، وبعدها ترتيب عادي: I wanted. مانستخدمش did لأن ده مش سؤال مباشر."
+   "why": "<p>what بعدها ترتيب عادي I wanted، من غير did.</p><p>وفي الآخر علامة نقطة، مش استفهام.</p>"
   },
   {
    "sentence": "\"I made a mistake.\" → She admitted she {had made} a mistake.",
@@ -120,7 +120,7 @@
     "made had"
    ],
    "ar": "اعترفت إنها غلطت.",
-   "why": "كلمة made ماضي، ولما نرجعها خطوة بتبقى had made."
+   "why": "<p>made ماضي أصلًا، فترجع خطوة أبعد: had made.</p><p>الاعتراف حصل، والغلطة حصلت <b>قبله</b>.</p>"
   },
   {
    "sentence": "\"Call me tomorrow.\" → He told me {to call} him the next day.",
@@ -130,7 +130,7 @@
     "that call"
    ],
    "ar": "قالي أكلمه تاني يوم.",
-   "why": "نقل الأمر بيبقى told + شخص + to + فعل: told me to call."
+   "why": "<p>أمر منقول: told + شخص + to + فعل: told me to call.</p><p>وكمان tomorrow بقت the next day، لأن «بكرة» ساعتها غير بكرة دلوقتي.</p>"
   }
  ]
 }

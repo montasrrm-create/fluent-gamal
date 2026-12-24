@@ -19,7 +19,7 @@
     "were walking"
    ],
    "ar": "هاري كان ماشي للفصل لما شاف بيفز.",
-   "why": "المشي كان شغال، وفجأة شاف Peeves وقطع عليه. الخلفية الشغالة بتاخد was + ing. ومع Harry بنقول was مش were."
+   "why": "<p>كان ماشي (شغال)، وفجأة شاف الشبح (لحظة). الخلفية was walking.</p><p>walked هتخلي الاتنين ورا بعض: شافه، <b>وبعدين</b> مشي.</p><p>و Harry واحد، فـ was.</p>"
   },
   {
    "sentence": "While Ron was sleeping, Scabbers {escaped}.",
@@ -29,7 +29,7 @@
     "escape"
    ],
    "ar": "وهو رون نايم، سكابرز هرب.",
-   "why": "هروب Scabbers حدث قصير حصل مرة وخلص وسط نوم Ron، فبياخد ماضي بسيط escaped."
+   "why": "<p>نوم رون هو الخلفية، وهو نوم تقيل. والهروب لحظة: escaped.</p><p>was escaping هتخلي الفار بيهرب على مهله طول الليل.</p>"
   },
   {
    "sentence": "Hermione {was reading} when the lights went out.",
@@ -39,7 +39,7 @@
     "were reading"
    ],
    "ar": "هيرميون كانت بتقرا لما النور قطع.",
-   "why": "القراية كانت شغالة لما النور قطع، يعني خلفية، فبنقول was reading. و Hermione مفرد فمابناخدش were."
+   "why": "<p>القراية شغالة، والنور قطع. was reading.</p><p>وطبعًا هيرميون كانت بتقرا، دي مش محتاجة قاعدة.</p>"
   },
   {
    "sentence": "Neville {fell} off his broom during the first lesson.",
@@ -49,7 +49,7 @@
     "felt"
    ],
    "ar": "نيفيل وقع من على المكنسة في أول حصة.",
-   "why": "الوقوع حدث لحظي حصل وخلص، فبنستخدم الماضي البسيط من fall وهو fell. خد بالك، كلمة felt ماضي feel يعني حَس."
+   "why": "<p>الوقوع بيحصل في ثانية: fell.</p><p>felt ماضي feel (حَس). هو طبعًا felt كمان بعد ما fell.</p>"
   },
   {
    "sentence": "What {were you doing} at midnight, Potter?",
@@ -59,7 +59,7 @@
     "you were doing"
    ],
    "ar": "كنت بتعمل إيه الساعة 12 بالليل يا بوتر؟",
-   "why": "السؤال عن حاجة كانت شغالة وقت معيّن (at midnight)، فبنستخدم الماضي المستمر. ومع you بنقول were، وفي السؤال were بتيجي الأول."
+   "why": "<p>at midnight، لحظة معينة، والسؤال عن اللي كان شغال فيها: were you doing.</p><p>you بتاخد were، وفي السؤال بتيجي قبلها. قولها بصوت سناب وهتثبت في دماغك.</p>"
   },
   {
    "sentence": "The students were eating dinner when the troll {appeared}.",
@@ -69,7 +69,7 @@
     "appeared it"
    ],
    "ar": "الطلبة كانوا بياكلوا لما الترول ظهر.",
-   "why": "الأكل كان شغال، وظهور الترول هو الحدث اللي قطعه، فبياخد ماضي بسيط appeared."
+   "why": "<p>الأكل شغال، والترول دخل. الدخول لحظة: appeared.</p><p>appear مابتاخدش بعدها حاجة، فـ appeared it غلط.</p>"
   },
   {
    "sentence": "I {didn't see} the Snitch.",
@@ -79,7 +79,7 @@
     "not saw"
    ],
    "ar": "أنا ماشفتش السنيتش.",
-   "why": "كلمة didn't شايلة الماضي لوحدها، فالفعل بعدها بيرجع لأصله see. عشان كده didn't saw فيها ماضي مرتين."
+   "why": "<p>didn't خدت الماضي كله لنفسها، فالفعل رجع لأصله: see.</p><p>didn't saw فيها ماضي مرتين، زي ما تدفع الحساب مرتين.</p>"
   },
   {
    "sentence": "It {was raining} hard during the Quidditch match.",
@@ -89,7 +89,7 @@
     "were raining"
    ],
    "ar": "المطر كان نازل جامد وقت الماتش.",
-   "why": "المطر كان نازل طول وقت الماتش، يعني خلفية مستمرة، فبنقول was raining. و It بتاخد was مش were."
+   "why": "<p>المطر نازل طول الماتش: was raining.</p><p>hardly فخ جميل: معناها «يا دوب»، فـ rained hardly يعني ماكادتش تمطر.</p>"
   },
   {
    "sentence": "Fred and George {were laughing} while Filch was cleaning.",
@@ -99,7 +99,7 @@
     "are laughing"
    ],
    "ar": "فريد وجورج كانوا بيضحكوا وفيلتش بينضّف.",
-   "why": "الضحك والتنضيف كانوا شغالين في نفس الوقت، والاتنين بياخدوا ماضي مستمر. Fred and George اتنين، فبنقول were."
+   "why": "<p>التوأم اتنين، فـ were. والضحك شغال في نفس وقت التنضيف: were laughing.</p><p>والسبب إنهم هم اللي وسّخوا المكان غالبًا.</p>"
   },
   {
    "sentence": "Harry {found} the Mirror of Erised last winter.",
@@ -109,7 +109,7 @@
     "founded"
    ],
    "ar": "هاري لقى مرآة إيريسيد الشتا اللي فات.",
-   "why": "كلمة last winter وقت محدد خلص، فبنستخدم ماضي بسيط. ماضي find هو found، أما founded فمعناها «أسّس»."
+   "why": "<p>last winter خلص، فماضي بسيط: found.</p><p>founded معناها «أسّس». لو هاري founded المراية، يبقى فتح مصنع مرايات.</p>"
   },
   {
    "sentence": "{When} the door opened, everyone stopped talking.",
@@ -119,7 +119,7 @@
     "Since"
    ],
    "ar": "لما الباب اتفتح، الكل سكت.",
-   "why": "فتح الباب حدث قصير، وقبله بنستخدم When. كلمة While بتيجي مع حاجة طويلة شغالة، و During بعدها اسم بس."
+   "why": "<p>الباب اتفتح في لحظة، فقبله When.</p><p>While عايزة حاجة طويلة. و During بعدها اسم: during the class.</p>"
   },
   {
    "sentence": "{While} Snape was talking, Harry was looking at the clock.",
@@ -129,7 +129,7 @@
     "Meanwhile"
    ],
    "ar": "وسناب بيتكلم، هاري كان بيبص على الساعة.",
-   "why": "كلام Snape كان شغال مدة، فبنربطه بـ While. كلمة During معناها قريب، بس بعدها اسم زي the lesson مش جملة كاملة."
+   "why": "<p>كلام سناب طويل (بيحس كأنه سنين)، فقبله While، «وهو بيتكلم».</p><p>During محتاجة اسم زي the lesson، وهنا جملة كاملة.</p>"
   },
   {
    "sentence": "Dumbledore {smiled} and left the room.",
@@ -139,7 +139,7 @@
     "smiled and was leaving"
    ],
    "ar": "دمبلدور ابتسم وخرج من الأوضة.",
-   "why": "ابتسم وبعدين خرج: حدثين ورا بعض، والأحداث المتتالية بتاخد ماضي بسيط. وبما إن left ماضي، smiled لازم تبقى زيها."
+   "why": "<p>ابتسم، وبعدين خرج. خطوتين ورا بعض، كل واحدة ماضي بسيط: smiled and left.</p><p>was smiling هتخلي الابتسامة خلفية، والجملة بتحكي خطوات.</p>"
   },
   {
    "sentence": "They {were flying} home when the car broke down.",
@@ -149,7 +149,7 @@
     "was flying"
    ],
    "ar": "كانوا طايرين للبيت لما العربية عطلت.",
-   "why": "كانوا لسه في الطريق لما العربية عطلت، فالطيران خلفية شغالة: were flying. ومع They بنقول were مش was."
+   "why": "<p>في نص الطريق للبيت، والعربية عطلت في الجو! الطيران خلفية: were flying.</p><p>They بتاخد were. و flew هتقول إنهم وصلوا خلاص.</p>"
   }
  ]
 }

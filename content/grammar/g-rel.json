@@ -20,7 +20,7 @@
     "whose"
    ],
    "النرجسي شخص محتاج اهتمام طول الوقت.",
-   "كلمة someone إنسان، والإنسان بياخد who. كلمة which للحاجات."
+   "<p>بالعربي «اللي» واحدة للكل. الإنجليزي بيبص وراه: قبلها إنسان ولا حاجة؟ someone إنسان، يبقى who.</p><p>which للحاجات، ولو قلتها على حد ممكن يزعل.</p>"
   ],
   [
    "That's the café {where} we first met.",
@@ -30,7 +30,7 @@
     "when"
    ],
    "ده الكافيه اللي اتقابلنا فيه أول مرة.",
-   "كلمة café مكان، وبعدها جملة كاملة we met، فبنستخدم where = اللي اتقابلنا فيه."
+   "<p>مكان، وبعده حصلت فيه حاجة: we met. «اللي اتقابلنا <b>فيه</b>» = where.</p><p>which كانت هتحتاج in: the café which we met in.</p>"
   ],
   [
    "I hate people {who} talk behind your back.",
@@ -40,7 +40,7 @@
     "what"
    ],
    "بكره الناس اللي بتتكلم في ضهرك.",
-   "كلمة people ناس، فبنستخدم who. كلمة what مابتجيش بعد اسم."
+   "<p>people ناس: who.</p><p>what معناها «اللي» ساعات، بس مابتيجيش بعد اسم أبدًا.</p>"
   ],
   [
    "This is the app {which} changed my life.",
@@ -50,7 +50,7 @@
     "whose"
    ],
    "ده الأبلكيشن اللي غيّر حياتي.",
-   "كلمة app حاجة مش إنسان، فبنستخدم which. وممكن كمان that."
+   "<p>app حاجة: which. و that كانت هتنفع برضه.</p>"
   ],
   [
    "He's the friend {whose} advice I always follow.",
@@ -60,7 +60,7 @@
     "which"
    ],
    "ده الصاحب اللي دايمًا بسمع نصيحته.",
-   "النصيحة بتاعته هو، فدي ملكية، ومحتاجة whose. كلمة who's اختصار who is ومعناها مختلف."
+   "<p>النصيحة <b>بتاعته</b>، ملكية: whose.</p><p>وفخ الإملا: who's بفاصلة معناها who is، ونطقهم واحد. حط who is مكانها، ركبت؟ لأ، يبقى whose.</p>"
   ],
   [
    "The book {that} you gave me is amazing.",
@@ -70,7 +70,7 @@
     "what"
    ],
    "الكتاب اللي اديتهولي تحفة.",
-   "كلمة book حاجة، فبنستخدم that. كلمة what مابتجيش بعد الاسم رغم إن ترجمتها قريبة."
+   "<p>book حاجة، و that تنفع مع الحاجات والناس.</p><p>وماتزوّدش it في الآخر زي العربي «اديته<b>ولي</b>»: the book that you gave me، وخلاص.</p>"
   ],
   [
    "Introverts are people {who} recharge alone.",
@@ -80,7 +80,7 @@
     "they"
    ],
    "الانطوائيين ناس بيشحنوا طاقتهم لوحدهم.",
-   "كلمة people ناس، فبنستخدم who. الضمير they مابيربطش جملتين."
+   "<p>people: who. و they مابتربطش، دي هتعمل جملتين منفصلتين من غير نقطة.</p>"
   ],
   [
    "Is this the house {where} Harry grew up?",
@@ -90,7 +90,7 @@
     "who"
    ],
    "ده البيت اللي هاري اتربى فيه؟",
-   "كلمة house مكان، وبعدها جملة فيها فاعل Harry grew up، فبنقول where = اللي اتربى فيه."
+   "<p>house مكان، و Harry عاش فيه: where.</p><p>وبما إننا بنتكلم عن هاري، الإجابة غالبًا كانت دولاب تحت السلم.</p>"
   ],
   [
    "I need a partner {who} is honest.",
@@ -100,7 +100,7 @@
     "whom is"
    ],
    "محتاج شريك صريح.",
-   "كلمة partner إنسان، و who هنا هي فاعل is honest."
+   "<p>partner إنسان: who.</p><p>whom موجودة بس للمفعول، وهنا اللي بعدها is، يعني هو الفاعل.</p>"
   ],
   [
    "The video {which} went viral was only 15 seconds.",
@@ -110,7 +110,7 @@
     "what"
    ],
    "الفيديو اللي انتشر كان 15 ثانية بس.",
-   "كلمة video حاجة، فبنستخدم which. كلمة where للمكان بس."
+   "<p>video حاجة: which.</p><p>where للأماكن بس، حتى لو الفيديو «على» يوتيوب.</p>"
   ],
   [
    "She's the girl {whose} brother is a rapper.",
@@ -120,7 +120,7 @@
     "which"
    ],
    "دي البنت اللي أخوها رابر.",
-   "الأخ بتاعها هي، يعني ملكية، فبنستخدم whose. who's معناها who is."
+   "<p>أخوها <b>هي</b>: whose brother.</p><p>who's brother تترجم «مين هو أخ»، ومش هتركب.</p>"
   ],
   [
    "Everything {that} he said was a lie.",
@@ -130,7 +130,7 @@
     "where"
    ],
    "كل اللي قاله كان كدب.",
-   "بعد كلمات زي everything و something بنستخدم that. كلمة what بعدها غلطة شائعة."
+   "<p>everything و something و nothing بيحبوا that.</p><p>«كل <b>ما</b> قاله» بتخليك تقول what، والغلطة دي بتقع من ناس متقدمة كمان.</p>"
   ]
  ]
 }

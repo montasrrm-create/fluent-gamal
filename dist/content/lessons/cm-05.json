@@ -145,42 +145,50 @@
      {
       "en": "all of a sudden",
       "ar": "فجأة",
-      "ex": "All of a sudden, everything went dark."
+      "ex": "All of a sudden, everything went dark.",
+      "why": "<p>أخت suddenly، بس أطول وفيها دراما أكتر. حلوة للحكي بصوتك.</p><p>الترتيب ثابت: all of a sudden، ومفيش all of the sudden.</p>"
      },
      {
       "en": "it turned out (that)",
       "ar": "طلع في الآخر إن",
-      "ex": "It turned out he was her brother."
+      "ex": "It turned out he was her brother.",
+      "why": "<p>كنت فاكر حاجة، والحقيقة طلعت غيرها. زي كارت مقلوب اتقلب.</p><p>بعدها جملة كاملة: It turned out he was right.</p>"
      },
      {
       "en": "plot twist",
       "ar": "مفاجأة بتقلب الحكاية",
-      "ex": "What a plot twist!"
+      "ex": "What a plot twist!",
+      "why": "<p>twist يعني لفة. القصة ماشية في طريق وفجأة لفّت.</p><p>زي الفيلم اللي تعرف في آخره إن الطيب هو الحرامي.</p>"
      },
      {
       "en": "to make a long story short",
       "ar": "من الآخر / باختصار",
-      "ex": "To make a long story short, we missed the flight."
+      "ex": "To make a long story short, we missed the flight.",
+      "why": "<p>«من الآخر». بتعدّي التفاصيل وتدخل على الخلاصة.</p><p>مش بتبدأ بيها حكاية، لأنك لسه ماقلتش حاجة تختصرها.</p>"
      },
      {
       "en": "out of nowhere",
       "ar": "من العدم / فجأة",
-      "ex": "A dog appeared out of nowhere."
+      "ex": "A dog appeared out of nowhere.",
+      "why": "<p>من اللا مكان: مفيش إنذار ومفيش سبب. القط اللي بينط قدام العربية.</p><p>حرفيًا out of + nowhere.</p>"
      },
      {
       "en": "at first",
       "ar": "في الأول",
-      "ex": "At first, I didn't believe him."
+      "ex": "At first, I didn't believe him.",
+      "why": "<p>«في الأول»، وبتوعد إن الوضع هيتغيّر بعدها. لو مفيش تغيير، قول first.</p>"
      },
      {
       "en": "in the end",
       "ar": "في الآخر",
-      "ex": "In the end, everything was fine."
+      "ex": "In the end, everything was fine.",
+      "why": "<p>«في الآخر» بعد كل اللي حصل.</p><p>فرّق بينها وبين at the end، دي محتاجة of: at the end of the street.</p>"
      },
      {
       "en": "you won't believe",
       "ar": "مش هتصدّق",
-      "ex": "You won't believe what happened."
+      "ex": "You won't believe what happened.",
+      "why": "<p>بتفتح بيها الحكاية عشان اللي قدامك يسيب الموبايل.</p><p>بعدها ترتيب عادي من غير did: what happened.</p>"
      }
     ]
    }
@@ -191,27 +199,33 @@
     "pairs": [
      [
       "all of a sudden",
-      "فجأة"
+      "فجأة",
+      "<p>أخت suddenly، بس أطول وفيها دراما أكتر. حلوة للحكي بصوتك.</p><p>الترتيب ثابت: all of a sudden، ومفيش all of the sudden.</p>"
      ],
      [
       "it turned out (that)",
-      "طلع في الآخر إن"
+      "طلع في الآخر إن",
+      "<p>كنت فاكر حاجة، والحقيقة طلعت غيرها. زي كارت مقلوب اتقلب.</p><p>بعدها جملة كاملة: It turned out he was right.</p>"
      ],
      [
       "plot twist",
-      "مفاجأة بتقلب الحكاية"
+      "مفاجأة بتقلب الحكاية",
+      "<p>twist يعني لفة. القصة ماشية في طريق وفجأة لفّت.</p><p>زي الفيلم اللي تعرف في آخره إن الطيب هو الحرامي.</p>"
      ],
      [
       "to make a long story short",
-      "من الآخر / باختصار"
+      "من الآخر / باختصار",
+      "<p>«من الآخر». بتعدّي التفاصيل وتدخل على الخلاصة.</p><p>مش بتبدأ بيها حكاية، لأنك لسه ماقلتش حاجة تختصرها.</p>"
      ],
      [
       "out of nowhere",
-      "من العدم / فجأة"
+      "من العدم / فجأة",
+      "<p>من اللا مكان: مفيش إنذار ومفيش سبب. القط اللي بينط قدام العربية.</p><p>حرفيًا out of + nowhere.</p>"
      ],
      [
       "at first",
-      "في الأول"
+      "في الأول",
+      "<p>«في الأول»، وبتوعد إن الوضع هيتغيّر بعدها. لو مفيش تغيير، قول first.</p>"
      ]
     ]
    }
@@ -223,27 +237,27 @@
      {
       "text": "___ , everything went dark and everyone screamed.",
       "answer": "All of a sudden",
-      "why": "تعبير All of a sudden معناه فجأة، والضلمة والصريخ بيأكدوا المفاجأة."
+      "why": "<p>ضلمة وصريخ، لحظة خضّة: All of a sudden.</p><p>At first هدوء البداية، مش صريخ.</p>"
      },
      {
       "text": "We thought he was a stranger, but it ___ he was her cousin.",
       "answer": "turned out",
-      "why": "كلمة turned out معناها طلع في الآخر، عكس اللي كنا فاكرينه."
+      "why": "<p>كنا فاكرينه غريب، والحقيقة إنه ابن عمها: turned out.</p><p>كلمة but قبلها هي اللي بتقول إن فيه مفاجأة.</p>"
      },
      {
       "text": "What a ___! I didn't see that coming.",
       "answer": "plot twist",
-      "why": "كلمة plot twist معناها مفاجأة قلبت القصة، و didn't see that coming بتشرحها."
+      "why": "<p>I didn't see that coming يعني «ماكنتش متوقعها خالص». دي اللي بنقولها عند الـ plot twist.</p><p>وقبلها What a، زي «يا لها من…».</p>"
      },
      {
       "text": "___ , I didn't like him, but now he's my best friend.",
       "answer": "At first",
-      "why": "تعبير At first معناه في الأول، و but now بتوضح إن الوضع اتغيّر."
+      "why": "<p>ماكنتش بحبه، <b>دلوقتي</b> أعز صاحب. الوضع اتغيّر: At first.</p><p>All of a sudden هتخلي الكره يحصل فجأة، والجملة عن البداية.</p>"
      },
      {
       "text": "___ , everything was fine and we laughed about it.",
       "answer": "In the end",
-      "why": "تعبير In the end معناه في الآخر، وهو نهاية الحكاية هنا."
+      "why": "<p>خلصت على خير وضحكنا: In the end.</p><p>دي قفلة الحكاية، زي «وعاشوا في تبات ونبات».</p>"
      }
     ]
    }
@@ -261,7 +275,7 @@
        "At first,"
       ],
       "answer": 1,
-      "why": "الجملة دي بتوعد بحاجة غريبة، فاللي قدامك بيعوز يعرف. أما In the end فبتيجي في النهاية، و At first بداية عادية."
+      "why": "<p>الجملة بتوعدك بحاجة غريبة، ومخك مابيقدرش يسيب وعد مفتوح.</p><p>In the end و To make a long story short بتوع القفلة، و At first هادية ومفيهاش وعد.</p>"
      },
      {
       "q": "\"It turned out the real Mr. Hassan ___ the same car.\"",
@@ -272,7 +286,7 @@
        "was order"
       ],
       "answer": 1,
-      "why": "طلب العربية حصل قبل اللحظة اللي بنحكي عنها، والأقدم بياخد had + التصريف التالت ordered."
+      "why": "<p>الأحداث في الماضي، والطلب حصل <b>قبلها</b>. الأقدم من الماضي بياخد had + تصريف تالت: had ordered.</p><p>has بتربط بدلوقتي. و was order مش موجودة.</p>"
      },
      {
       "q": "'To make a long story short' is used to…",
@@ -283,7 +297,7 @@
        "say sorry"
       ],
       "answer": 1,
-      "why": "التعبير معناه عشان أختصر، فبتعدّي التفاصيل وتقفز لآخر الحكاية. بداية الحكاية ليها عبارات تانية زي At first."
+      "why": "<p>long story short، يعني قصّر القصة الطويلة، وانقل على الآخر.</p><p>الكل بيشكرك لما تقولها، خصوصًا على الغدا.</p>"
      },
      {
       "q": "Which ending would YOU choose for this story?",
@@ -294,7 +308,7 @@
        "It was all a joke for a TV show"
       ],
       "answer": null,
-      "why": "مفيش غلط، كل نهاية بتعمل حكاية مختلفة. جرّب تحكي نهايتك وابدأها بـ <span class=\"en\">In the end, …</span>"
+      "why": "<p>كل نهاية بتقلب الحكاية لنوع تاني: لطيفة، أو مأساة، أو نجوم، أو مقلب.</p><p>قول نهايتك: In the end, the driver was a famous actor, and he asked ME for a photo.</p>"
      }
     ]
    }
@@ -306,17 +320,17 @@
      {
       "en": "You won't believe what happened",
       "ar": "مش هتصدّق اللي حصل",
-      "why": "كلمة won't believe وبعدها what happened، والترتيب عادي لأنه مش سؤال."
+      "why": "<p>You won't believe، وبعدها what happened.</p><p>what هنا هي الفاعل، فمفيش did.</p>"
      },
      {
       "en": "All of a sudden everything went dark",
       "ar": "فجأة الدنيا ضلمت",
-      "why": "تعبير All of a sudden في الأول، وبعده everything went dark."
+      "why": "<p>All of a sudden، وبعدها everything، وبعدها went dark.</p><p>go + صفة معناها «يبقى»: go dark, go bad, go crazy.</p>"
      },
      {
       "en": "It turned out he was her brother",
       "ar": "طلع في الآخر إنه أخوها",
-      "why": "كلمة It turned out وبعدها جملة كاملة: he was her brother."
+      "why": "<p>It turned out، وبعدها جملة كاملة he was her brother.</p><p>it هنا فاضية، زي «طلع» بالعربي من غير فاعل واضح.</p>"
      }
     ]
    }
@@ -328,17 +342,17 @@
      {
       "ar": "مش هتصدّق اللي حصلي في التاكسي امبارح.",
       "en": "You won't believe what happened to me in the taxi yesterday.",
-      "why": "كلمة what هي الفاعل، فقلنا what happened من غير did. و happen معاها to."
+      "why": "<p>«مش هتصدّق» = You won't believe. و«اللي حصلي» = what happened to me، و to مهمة.</p><p>في التاكسي: in the taxi. وفي الأتوبيس بنقول on.</p>"
      },
      {
       "ar": "في الأول كل حاجة كانت عادية، وفجأة العربية وقفت.",
       "en": "At first, everything was normal, but all of a sudden the car stopped.",
-      "why": "تعبير At first للبداية، و all of a sudden للمفاجأة. و stopped حدث قصير ماضي."
+      "why": "<p>هدوء وبعدين خضّة: At first … but all of a sudden.</p><p>stopped بحرفين p، لأنها كلمة قصيرة.</p>"
      },
      {
       "ar": "طلع في الآخر إن السواق كان مستني راكب تاني.",
       "en": "It turned out that the driver was waiting for another passenger.",
-      "why": "كلمة wait معاها for. و was waiting لأن الانتظار كان شغال وقتها."
+      "why": "<p>«كان مستني» = was waiting for، والـ for إجبارية.</p><p>«راكب تاني» = another passenger، و another كلمة واحدة.</p>"
      }
     ]
    }
@@ -348,13 +362,16 @@
    "data": {
     "items": [
      {
-      "en": "You won't believe what happened to me last week."
+      "en": "You won't believe what happened to me last week.",
+      "why": "<p>won't believe: الـ t بتختفي «وون بيليڤ».</p><p>ارفع حواجبك وإنت بتقولها. نص الـ hook في الوش.</p>"
      },
      {
-      "en": "All of a sudden, a white car stopped in front of me."
+      "en": "All of a sudden, a white car stopped in front of me.",
+      "why": "<p>All of a sudden بتتلزق: «أولَڤَ سَدِن».</p><p>سكتة، وبعدها stopped بقوة.</p>"
      },
      {
-      "en": "To make a long story short, we became friends."
+      "en": "To make a long story short, we became friends.",
+      "why": "<p>long story short: كل كلمة عليها ضغط، زي دقّات.</p><p>وبعدها became friends بصوت مبتسم.</p>"
      }
     ]
    }
@@ -373,7 +390,8 @@
      "at first",
      "in the end",
      "you won't believe"
-    ]
+    ],
+    "why": "<p>خبّي أهم معلومة لحد الآخر. لو قلت من الأول إن الراجل أبوك، مفيش حكاية.</p><p>مثال: You won't believe what happened to me at a wedding. At first, everything was normal. I was dancing and eating cake.</p><p>All of a sudden, an old man asked me, \"Are you the bride's friend or the groom's?\" I said, \"The groom's. Ahmed is my best friend!\"</p><p>It turned out that the groom's name was Mahmoud. I was at the wrong wedding!</p><p>In the end, they gave me more cake.</p><p>لاحظ إن السطر بتاع التويست هو أقصر سطر.</p>"
    }
   }
  ],

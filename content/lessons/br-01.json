@@ -17,37 +17,44 @@
   [
    "flow",
    "طريقة إلقاء الراب / التدفق",
-   "His flow is crazy."
+   "His flow is crazy.",
+   "<p>الكلام لما يمشي مع المزيكا كأنه مايه. flow أصلها جريان النهر.</p><p>واحد عنده كلام جامد ومفيش flow، زي عربية فخمة بعجلة نايمة.</p>"
   ],
   [
    "beat",
    "البيت (الإيقاع)",
-   "This beat is fire."
+   "This beat is fire.",
+   "<p>الدقة اللي الراب ماشي عليها. حطها جنب heartbeat، دقة القلب، وهتفتكرها.</p><p>وكفعل معناها يغلب أو يضرب، فالكلمة نفسها بتتخانق.</p>"
   ],
   [
    "rhyme",
    "قافية / يقفّي",
-   "Night rhymes with light."
+   "Night rhymes with light.",
+   "<p>آخر كلمتين صوتهم واحد: night و light. المهم الصوت، مش الحروف.</p><p>الـ h ساكتة: «رايم». وبعدها with.</p>"
   ],
   [
    "bars",
    "سطور الراب",
-   "He dropped some hard bars."
+   "He dropped some hard bars.",
+   "<p>سطور الراب. وهي نفسها قضبان السجن، والمحلات، وألواح الشوكولاتة. الرابرز بيلعبوا على ده كتير.</p>"
   ],
   [
    "crowd",
    "الجمهور",
-   "The crowd went wild."
+   "The crowd went wild.",
+   "<p>الناس الكتير المتجمعة. مفرد في الشكل: The crowd <b>was</b> loud.</p><p>وبتيجي كفعل: مكان crowded يعني زحمة، زي المترو الساعة 5.</p>"
   ],
   [
    "opponent",
    "الخصم / المنافس",
-   "He destroyed his opponent."
+   "He destroyed his opponent.",
+   "<p>اللي قصادك في لعبة أو باتل أو انتخابات. مش لازم يبقى عدوك.</p><p>الضغط على po: «أُپونِنت».</p>"
   ],
   [
    "punchline",
    "السطر اللي فيه الضربة / الإفيه",
-   "That punchline was so smart."
+   "That punchline was so smart.",
+   "<p>punch يعني بوكس، فده السطر اللي بيضرب. وفي النكتة، هي الجملة اللي الكل بيضحك عندها.</p>"
   ]
  ],
  "gloss": [
@@ -95,22 +102,22 @@
   [
    "Night ___ with light.",
    "rhymes",
-   "كلمة rhyme معناها على نفس القافية: night و light. الفاعل مفرد فالفعل خد s، وبعدها with."
+   "<p>night و light آخرهم نفس الصوت، يبقى بيقفّوا مع بعض: rhymes.</p><p>كلمة Night هنا مفرد (كلمة واحدة)، فالفعل بالـ s، وبعده with.</p>"
   ],
   [
    "The ___ went crazy when he finished.",
    "crowd",
-   "كلمة crowd معناها الجمهور، وهو اللي went crazy، يعني اتجنن من الحماس."
+   "<p>مين اللي ممكن يتجنن بعد ما الرابر يخلص؟ الناس اللي بتتفرج: crowd.</p><p>الخصم opponent مش هيفرح أوي في اللحظة دي.</p>"
   ],
   [
    "His last ___ destroyed his opponent.",
    "punchline",
-   "كلمة punchline هي آخر سطر جامد بيضرب الخصم، وعشان كده دمّرته."
+   "<p>آخر حاجة قالها هي اللي دمّرت الخصم: punchline.</p><p>كلمة beat شغالة طول الأغنية، فمفيش «آخر beat».</p>"
   ],
   [
    "I love this ___. Turn the music up!",
    "beat",
-   "كلمة beat هي مزيكا الراب، و Turn the music up بتوضح إن الكلام عن المزيكا."
+   "<p>عايز يعلّي المزيكا، يبقى بيتكلم عن الإيقاع: beat.</p>"
   ]
  ],
  "quiz": [
@@ -123,7 +130,7 @@
     "now"
    ],
    3,
-   "كلمة now آخرها بيتنطق «آو». الباقي آخرهم صوت «أو» زي go، حتى لو كتابتهم مختلفة. القافية بالصوت مش بالحروف."
+   "<p>اقراهم بصوت عالي: know، flow، though، كلهم آخرهم «أو» زي go. و now آخرها «آو» زي cow.</p><p>الكتابة هنا بتنصب عليك، لأن know و now فرقهم حرف واحد. صدّق ودنك.</p>"
   ],
   [
    "In \"know\", which letter is silent?",
@@ -134,7 +141,7 @@
     "w"
    ],
    1,
-   "حرف k قبل n في أول الكلمة مابيتنطقش: know و knife و knee. عشان كده know و no نفس النطق."
+   "<p>زمان الإنجليز كانوا بينطقوا الـ k فعلًا، وبطّلوا، بس الكتابة فضلت.</p><p>أي كلمة أولها kn نفس الحكاية: knife، knee، knock.</p>"
   ],
   [
    "In \"listen\", which letter is silent?",
@@ -145,7 +152,7 @@
     "n"
    ],
    2,
-   "كلمة listen بتتنطق «ليسن»، وحرف t ساكت. نفس الحكاية في often و castle."
+   "<p>قولها: «لِسِن». الـ t نايمة. ومعاها castle و often عند ناس كتير.</p><p>وعشان كده بتدوّر عليها في السمع ومش بتلاقيها.</p>"
   ],
   [
    "Which pair rhymes?",
@@ -156,7 +163,7 @@
     "love / move"
    ],
    1,
-   "<b>bite</b> و <b>write</b> الاتنين «-آيت». أما eight فبتتنطق «إيت» (زي great)، فمش قافية مع fight."
+   "<p>bite و write: «بايت» و«رايت»، نفس الذيل.</p><p>meat و great آخرهم eat بالكتابة، بس واحدة «ميت» والتانية «جريت». و love و move نفس الفخ: «لَڤ» و«مووڤ».</p>"
   ],
   [
    "Ziko's lines end with sound / true / found / do. What's the rhyme scheme?",
@@ -167,45 +174,55 @@
     "No rhyme"
    ],
    1,
-   "السطر 1 مع 3 (<b>sound / found</b>) والسطر 2 مع 4 (<b>true / do</b>) = <b>ABAB</b>."
+   "<p>ادّي لكل صوت حرف: sound = A، و true = B، و found رجعت لـ A، و do رجعت لـ B. يبقى ABAB، زي خطوة رجل وخطوة رجل.</p><p>AABB يعني كل سطرين ورا بعض زي بعض، ودي كانت طريقة Blaze.</p>"
   ]
  ],
  "order": [
   {
    "en": "I am the silent letter in know",
    "ar": "أنا الحرف الساكت في know",
-   "why": "الترتيب: I am + الوصف. الصفة silent قبل letter، وبعدها in know، يعني الحرف الساكت في الكلمة دي."
+   "why": "<p>I am، وبعدها the silent letter، وبعدها in know.</p><p>silent قبل letter، لأن الصفة بتيجي قبل الاسم.</p>"
   },
   {
    "en": "You can't hear me but I'm always around",
    "ar": "مش سامعني، بس أنا موجود دايمًا",
-   "why": "كلمة but بتربط جملتين عكس بعض. و always بتيجي بعد I'm وقبل around."
+   "why": "<p>نفي الأول You can't hear me، وبعد but المفاجأة: I'm always around.</p><p>always بتقف بعد am.</p>"
   }
  ],
  "translate": [
   {
    "ar": "القافية بالصوت مش بالكتابة، فاسمع الكلمة الأول.",
    "en": "Rhyme is about sound, not spelling, so listen to the word first.",
-   "why": "بنقول about sound, not spelling عشان نوضح الفرق. و listen دايمًا معاها to."
+   "why": "<p>«بالصوت مش بالكتابة» = about sound, not spelling.</p><p>«اسمع الكلمة» = listen <b>to</b> the word، والـ to إجبارية.</p>"
   },
   {
    "ar": "الجمهور سكت ثانية، وبعدين انفجر بعد الـ punchline.",
    "en": "The crowd went silent for a second, then exploded after the punchline.",
-   "why": "حدثين ورا بعض في الماضي: went و exploded. و go silent معناها يسكت."
+   "why": "<p>اتنين ماضي ورا بعض: went silent وبعدها exploded.</p><p>«لثانية» = for a second، حتى لو كانت خمسة.</p>"
   },
   {
    "ar": "خصمه ابتسم وقال سطور بسيطة بس فيها فكرة.",
    "en": "His opponent smiled and said simple bars with a real idea.",
-   "why": "الأحداث المتتالية بتاخد ماضي بسيط: smiled و said. و with هنا معناها «فيها»."
+   "why": "<p>said و smiled ماضي. said بتتنطق «سِد».</p><p>«فيها فكرة» = with a real idea. مش محتاج that have.</p>"
   }
  ],
  "shadow": [
-  "I'm the K in know: you can't hear me, it's true.",
-  "Know turns into now.",
-  "Word rhymes with heard."
+  {
+   "en": "I'm the K in know: you can't hear me, it's true.",
+   "why": "<p>الـ K هنا اسم الحرف: «كيه». و know من غيرها: «نو».</p><p>سكتة بعد know، عشان المستمع يلحق يفهم اللعبة.</p>"
+  },
+  {
+   "en": "Know turns into now.",
+   "why": "<p>know «نو»، و now «ناو». لو نطقتهم زي بعض السطر كله بيضيع!</p><p>turns into بتتلزق: «تيرنزِنتو».</p>"
+  },
+  {
+   "en": "Word rhymes with heard.",
+   "why": "<p>Word «وِرد»، و heard «هِرد». الـ ea هنا مش «إي».</p><p>حسّ بالقافية وإنت بتقولهم، نفس الذيل بالظبط.</p>"
+  }
  ],
  "mission": [
   "Write 4 bars about your day (or about learning English) with an ABAB rhyme scheme: lines 1 and 3 rhyme, and lines 2 and 4 rhyme. Build it on one idea about yourself, and put your strongest word at the end of line 4.",
-  "خد صفة فيك وخليها صورة، زي Ziko: هادي ← الحرف الساكت. كلمات بتقفّي بالصوت: day / way و night / light. وخلي آخر كلمة في السطر الرابع هي الأقوى."
+  "خد صفة فيك وخليها صورة، زي Ziko: هادي ← الحرف الساكت. كلمات بتقفّي بالصوت: day / way و night / light. وخلي آخر كلمة في السطر الرابع هي الأقوى.",
+  "<p>اختار حاجة صغيرة فيك، والعب بيها زي Ziko لما خلّى الهدوء قوة.</p><p>مثال: I open my book at the end of the day, / My English is small, but it's starting to grow.</p><p>The words that I fear never go away, / So I say them out loud till they're words that I know.</p><p>day / away صوت، و grow / know صوت: ABAB. واقراها بصوت عالي، ودنك هتقولك لو القافية وقعت.</p>"
  ]
 }

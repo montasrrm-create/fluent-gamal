@@ -10,7 +10,7 @@ export const SkillData = z.object({
   /** the step's headline */
   title: arabic(90),
   /** the explanation: whitelisted HTML, English pieces in class="en" */
-  html: rich(1600),
+  html: rich(),
   /** [English term, Arabic meaning], shown as a glossary; tapping a term reads it */
   terms: z.array(pair(50, 80)).min(1).max(8).optional(),
 }).strict();

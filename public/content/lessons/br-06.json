@@ -137,42 +137,50 @@
      {
       "en": "all bark and no bite",
       "ar": "كلام كتير ومافيش فعل",
-      "ex": "He's all bark and no bite."
+      "ex": "He's all bark and no bite.",
+      "why": "<p>الكلب اللي بينبح طول الليل، وأول ما تقرب يجري. bark نباح، و bite عضّة.</p>"
      },
      {
       "en": "out of your league",
       "ar": "أعلى من مستواك",
-      "ex": "This battle is out of your league."
+      "ex": "This battle is out of your league.",
+      "why": "<p>league يعني دوري، زي دوري أبطال أوروبا. إنت في دوري الشارع وهو في دوري تاني.</p><p>وبتتقال كتير على الحب: She's out of my league.</p>"
      },
      {
       "en": "step up",
       "ar": "ترفع مستواك / تتقدّم للتحدي",
-      "ex": "It's time to step up."
+      "ex": "It's time to step up.",
+      "why": "<p>خطوة لفوق. اللحظة اللي الكل مستني حد يعمل حاجة، وإنت بتقوم.</p>"
      },
      {
       "en": "fall off",
       "ar": "يقع / مستواه ينزل",
-      "ex": "He used to be great, but he fell off."
+      "ex": "He used to be great, but he fell off.",
+      "why": "<p>كان فوق ووقع. نجم وبقى محدش فاكره.</p><p>الماضي fell off، والتصريف التالت fallen off.</p>"
      },
      {
       "en": "talk trash",
       "ar": "يحفّل / يتكلم بثقة على الخصم",
-      "ex": "Stop talking trash and rap."
+      "ex": "Stop talking trash and rap.",
+      "why": "<p>trash زبالة. كلام استفزازي قبل الماتش عشان تهز الخصم.</p>"
      },
      {
       "en": "hype",
       "ar": "حماس مبالغ فيه / دوشة",
-      "ex": "Too much hype, too little skill."
+      "ex": "Too much hype, too little skill.",
+      "why": "<p>الكل بيتكلم على الحاجة قبل ما يجربها. زي فيلم نازل بكرة، وبعدين يطلع عادي.</p>"
      },
      {
       "en": "comeback",
       "ar": "رد قوي / رجوع بعد غياب",
-      "ex": "What a comeback!"
+      "ex": "What a comeback!",
+      "why": "<p>رجع بعد ما الكل قال خلص. وليها معنى تاني: رد سريع ذكي. Ziko عمل الاتنين.</p>"
      },
      {
       "en": "hold your own",
       "ar": "تثبت وتقف قصاد الأقوى",
-      "ex": "She held her own against a legend."
+      "ex": "She held her own against a legend.",
+      "why": "<p>وقفت قصاد حد أكبر منك وماتهزتش. مش شرط تكسب.</p>"
      }
     ]
    }
@@ -183,27 +191,33 @@
     "pairs": [
      [
       "all bark and no bite",
-      "كلام كتير ومافيش فعل"
+      "كلام كتير ومافيش فعل",
+      "<p>الكلب اللي بينبح طول الليل، وأول ما تقرب يجري. bark نباح، و bite عضّة.</p>"
      ],
      [
       "out of your league",
-      "أعلى من مستواك"
+      "أعلى من مستواك",
+      "<p>league يعني دوري، زي دوري أبطال أوروبا. إنت في دوري الشارع وهو في دوري تاني.</p><p>وبتتقال كتير على الحب: She's out of my league.</p>"
      ],
      [
       "step up",
-      "ترفع مستواك / تتقدّم للتحدي"
+      "ترفع مستواك / تتقدّم للتحدي",
+      "<p>خطوة لفوق. اللحظة اللي الكل مستني حد يعمل حاجة، وإنت بتقوم.</p>"
      ],
      [
       "fall off",
-      "يقع / مستواه ينزل"
+      "يقع / مستواه ينزل",
+      "<p>كان فوق ووقع. نجم وبقى محدش فاكره.</p><p>الماضي fell off، والتصريف التالت fallen off.</p>"
      ],
      [
       "talk trash",
-      "يحفّل / يتكلم بثقة على الخصم"
+      "يحفّل / يتكلم بثقة على الخصم",
+      "<p>trash زبالة. كلام استفزازي قبل الماتش عشان تهز الخصم.</p>"
      ],
      [
       "hype",
-      "حماس مبالغ فيه / دوشة"
+      "حماس مبالغ فيه / دوشة",
+      "<p>الكل بيتكلم على الحاجة قبل ما يجربها. زي فيلم نازل بكرة، وبعدين يطلع عادي.</p>"
      ]
     ]
    }
@@ -215,27 +229,27 @@
      {
       "text": "He talks a lot but never does anything. He's all bark and no ___.",
       "answer": "bite",
-      "why": "تعبير all bark and no bite معناه كلام كتير من غير فعل، زي كلب بينبح ومابيعضّش."
+      "why": "<p>كلام من غير فعل: all bark and no bite. نباح ومفيش عضّة.</p><p>الكلمتين بيبدأوا بـ b، وده اللي مخلّيها سهلة تتحفظ.</p>"
      },
      {
       "text": "He was the best, but in the last two years he ___.",
       "answer": "fell off",
-      "why": "كلمة fell off معناها مستواه وقع، والدليل إنه كان الأحسن قبل كده."
+      "why": "<p>كان الأحسن، وبعدين مستواه نزل: fell off.</p><p>stepped up عكسها، وكلمة but بتقول إن فيه نزول.</p>"
      },
      {
       "text": "This level is too high for you. It's out of your ___.",
       "answer": "league",
-      "why": "تعبير out of your league معناه أعلى من مستواك، و too high بتشرحه."
+      "why": "<p>too high for you، أعلى منك: out of your league.</p>"
      },
      {
       "text": "Everyone was talking about him. Too much ___.",
       "answer": "hype",
-      "why": "كلمة hype معناها دوشة وكلام كتير على حد، و everyone was talking بتوضح."
+      "why": "<p>الكل بيتكلم، وكلمة Too much فيها نقد: hype.</p><p>hype مابتتعدّش، وعشان كده much مش many.</p>"
      },
      {
       "text": "Nobody believed in him, but he won. What a ___!",
       "answer": "comeback",
-      "why": "كلمة comeback معناها رجعة قوية: محدش صدّقه وكسب."
+      "why": "<p>محدش آمن بيه، وكسب: What a comeback!</p><p>دي الأفلام اللي بنعيط في آخرها.</p>"
      }
     ]
    }
@@ -253,7 +267,7 @@
        "She fell off"
       ],
       "answer": 1,
-      "why": "تعبير hold your own معناه ثبت قدام حد أقوى منه. ممكن ماتكسبش، بس ماتهزّتش ومابانش عليها ضعف."
+      "why": "<p>held her own = ثبتت. ممكن تخسر بفرق صغير وتخرج راسها مرفوعة.</p><p>fell off عكسها، دي اللي بتقع.</p>"
      },
      {
       "q": "Which is correct?",
@@ -264,7 +278,7 @@
        "You're good not enough."
       ],
       "answer": 1,
-      "why": "كلمة enough بتيجي بعد الصفة: good enough. وكلمة not بتيجي بعد are على طول."
+      "why": "<p>enough بتيجي <b>بعد</b> الصفة: good enough. وقبل الاسم: enough money.</p><p>بالعربي «كفاية» مكانها حر، فعشان كده بنتوه.</p>"
      },
      {
       "q": "\"It was ___ a strong round.\"",
@@ -275,7 +289,7 @@
        "enough"
       ],
       "answer": 1,
-      "why": "بعدها a + صفة + اسم (a strong round)، فبنستخدم such. أما so فبعدها صفة لوحدها: so strong."
+      "why": "<p>بعد الفراغ فيه a واسم round، يبقى such: such a strong round.</p><p>so مابتحبش الأسماء: so strong وبس.</p>"
      },
      {
       "q": "Venom called Ziko old. What did Ziko do with that word?",
@@ -286,7 +300,7 @@
        "He shouted louder"
       ],
       "answer": 2,
-      "why": "دي حركة الـ flip: خد كلمة الخصم old ولقاها جوه gold، فالشتيمة بقت مدح. الرد بالكلمة نفسها أقوى من الصوت العالي."
+      "why": "<p>old جوه g<b>old</b>. خد الشتيمة ولقى فيها دهب، بالمعنى الحرفي.</p><p>الحركة دي اسمها flip، وأقوى من أي صوت عالي، لأن الخصم هو اللي إداك السلاح.</p>"
      },
      {
       "q": "If someone talks trash to you, what's YOUR style?",
@@ -297,7 +311,7 @@
        "Make a joke"
       ],
       "answer": null,
-      "why": "مفيش إجابة غلط هنا. زيكو كسب بالهدوء، لأن اللي بيتعصب بيبيّن إن الكلام وجعه. قول أسلوبك: <span class=\"en\">I usually… because…</span>"
+      "why": "<p>قول طبيعتك وسببها: I usually make a joke, because it's hard to be angry when you're laughing.</p><p>المهم تعرف إن اللي بيتعصب بيبيّن إن الكلام لمسه.</p>"
      }
     ]
    }
@@ -309,17 +323,17 @@
      {
       "en": "You are all bark and no bite",
       "ar": "إنت كلام كتير ومفيش فعل",
-      "why": "كلمة all هنا معناها «كله على بعضه»، والتعبير ثابت: bark قبل bite."
+      "why": "<p>You are، وبعدها all bark، وبعدها and no bite.</p><p>bark الأول دايمًا، زي ما الكلب بينبح قبل ما يعض. أو مايعضّش.</p>"
      },
      {
       "en": "This stage is out of your league",
       "ar": "المسرح ده أعلى من مستواك",
-      "why": "تعبير out of + your league ثابت، وقبله is."
+      "why": "<p>This stage is، وبعدها out of your league.</p>"
      },
      {
       "en": "You talk so much but say nothing",
       "ar": "بتتكلم كتير أوي بس مابتقولش حاجة",
-      "why": "كلمة so much بتيجي بعد الفعل talk. و nothing فيها النفي جاهز، فقلنا say من غير don't."
+      "why": "<p>You talk so much، وبعدها but say nothing.</p><p>nothing نفي جاهز، فمن غير don't.</p>"
      }
     ]
    }
@@ -331,17 +345,17 @@
      {
       "ar": "إنت بتتكلم كتير أوي، بس سطورك مش حادة كفاية.",
       "en": "You talk so much, but your bars aren't sharp enough.",
-      "why": "كلمة enough بتيجي بعد الصفة: sharp enough. و bars جمع، فقلنا aren't."
+      "why": "<p>«حادة كفاية» = sharp enough، بالترتيب ده.</p><p>«كتير أوي» مع فعل = so much.</p>"
      },
      {
       "ar": "ماتردش بشتيمة: خد كلمته واقلبها عليه.",
       "en": "Don't answer with an insult: take his word and flip it.",
-      "why": "النهي بـ Don't + فعل. و flip it معناها اقلبها، و it في النص أو بعد الفعل على طول."
+      "why": "<p>نهي Don't answer، وبعده أمرين take و flip.</p><p>النصيحة دي تنفع مع التعليقات، ومع حماتك كمان، بس بحذر.</p>"
      },
      {
       "ar": "كانت رجعة قوية لدرجة إن القاعة كلها انفجرت.",
       "en": "It was such a strong comeback that the whole room exploded.",
-      "why": "كلمة comeback اسم، فقلنا such a strong comeback. و that معناها لدرجة إن."
+      "why": "<p>such + a + صفة + اسم، وبعدها that: «لدرجة إن».</p><p>لو من غير اسم: It was so strong that.</p>"
      }
     ]
    }
@@ -351,13 +365,16 @@
    "data": {
     "items": [
      {
-      "en": "You're all bark and no bite."
+      "en": "You're all bark and no bite.",
+      "why": "<p>all bark and no bite: اضغط على bark و bite، والباقي يعدّي بسرعة.</p><p>الـ B فيهم بتفرقع.</p>"
      },
      {
-      "en": "A snake that only barks is a dog in a costume."
+      "en": "A snake that only barks is a dog in a costume.",
+      "why": "<p>سطر طويل لحد dog، وبعدها in a costume أبطأ.</p><p>snake: «سنيك»، من غير «إ» قبل الـ s.</p>"
      },
      {
-      "en": "It wasn't just a win. It was a comeback."
+      "en": "It wasn't just a win. It was a comeback.",
+      "why": "<p>wasn't just: «ووزِن جَست». سكتة عند النقطة.</p><p>واضغط على back في comeback؟ لأ، على <b>come</b>: «كامباك».</p>"
      }
     ]
    }
@@ -376,7 +393,8 @@
      "hype",
      "comeback",
      "hold your own"
-    ]
+    ],
+    "why": "<p>Ziko مارفعش صوته ولا مرة. اللي وجع الخصم إن كلمته رجعتله.</p><p>مثال: Weak? Okay, I hear you.</p><p>My English was so weak that I had to train it every single day.</p><p>Now it's strong enough to answer you, and calm enough to smile.</p><p>You saw a weak word. I saw a week of work.</p><p>آخر سطر فيه weak و week، نفس الصوت. خد الكلمة اللي قالها ودوّر على صاحبتها.</p>"
    }
   }
  ],

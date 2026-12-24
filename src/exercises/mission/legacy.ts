@@ -1,6 +1,7 @@
-// Old-format lesson → this step's data. Old fields: `mission: [task (English), example/hint (Arabic or English)]`
+// Old-format lesson → this step's data. Old fields: `mission: [task (English), example/hint (Arabic or English), why?]`
 // and `words: [english, arabic, example][]` (only the English is kept, as the words to try using).
 // Pure; undefined when there is nothing to convert.
+import { whyIn } from "../_core/legacyWhy";
 import type { MissionData } from "./kind";
 
 const text = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
@@ -17,5 +18,5 @@ export function fromLegacy(L: Record<string, unknown>): MissionData | undefined 
   if (!task) return undefined;
   const example = text(L.mission[1]);
   const words = lessonWords(L.words);
-  return { task, ...(example ? { example } : {}), ...(words.length ? { words } : {}) };
+  return { task, ...(example ? { example } : {}), ...(words.length ? { words } : {}), ...whyIn(L.mission) };
 }

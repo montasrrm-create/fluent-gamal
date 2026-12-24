@@ -21,7 +21,7 @@
     "lot"
    ],
    "عندك كام عميل؟",
-   "كلمة customers بتتعدّ، فالسؤال بـ How many. أما much و a little فللي مابيتعدّش."
+   "<p>تقدر تعدّهم: عميل، اتنين، تلاتة. يبقى many.</p><p>much للحاجات اللي بتتكال أو بتتقاس، زي الوقت والمايه.</p>"
   ],
   [
    "We don't have {much} money left.",
@@ -31,7 +31,7 @@
     "few of"
    ],
    "مافاضلش معانا فلوس كتير.",
-   "كلمة money مابتتعدّش في الإنجليزي، فبناخد much. كلمة many محتاجة جمع."
+   "<p>غريبة، صح؟ الفلوس بتتعدّ على إيدك، بس كلمة money في الإنجليزي كتلة واحدة: much money.</p><p>اللي بتتعدّ dollars و pounds.</p>"
   ],
   [
    "I need {a little} advice.",
@@ -41,7 +41,7 @@
     "an"
    ],
    "محتاج شوية نصيحة.",
-   "كلمة advice مابتتعدّش، فبنقول a little. مانقولش an advice ولا a few."
+   "<p>advice نصيحة، ومع ذلك مفيش advices ولا an advice. يبقى a little، «شوية».</p><p>وعند أي عيلة مصرية، عمرها ما بتبقى little.</p>"
   ],
   [
    "We got {a few} orders yesterday.",
@@ -51,7 +51,7 @@
     "little of"
    ],
    "جالنا كام أوردر امبارح.",
-   "كلمة orders جمع وبتتعدّ، فبنقول a few = كام واحد."
+   "<p>orders جمع وبيتعدّ: a few، يعني «كام واحد».</p><p>a little للكتلة، زي a little sugar.</p>"
   ],
   [
    "How {much} time do you need?",
@@ -61,7 +61,7 @@
     "lot"
    ],
    "محتاج وقت قد إيه؟",
-   "كلمة time هنا معناها وقت، ومابتتعدّش، فالسؤال بـ How much."
+   "<p>الوقت مابتقولش عليه وقت، وقتين: How much time.</p><p>times بالـ s موجودة، بس معناها «مرات».</p>"
   ],
   [
    "There aren't {many} investors in this niche.",
@@ -71,7 +71,7 @@
     "little"
    ],
    "مافيش مستثمرين كتير في المجال ده.",
-   "كلمة investors بتتعدّ، والجملة منفية، فبنقول many."
+   "<p>investors ناس وبتتعدّ: many. ومع النفي معناها «مفيش كتير».</p>"
   ],
   [
    "She has {a lot of} experience in marketing.",
@@ -81,7 +81,7 @@
     "much of"
    ],
    "عندها خبرة كبيرة في التسويق.",
-   "كلمة experience بمعنى خبرة مابتتعدّش، والجملة مثبتة، فبنقول a lot of."
+   "<p>experience هنا «خبرة»، كتلة، والجملة مثبتة: a lot of.</p><p>experiences بالجمع معناها «تجارب»، زي السفر والحب والفشل.</p>"
   ],
   [
    "How {much} does it cost?",
@@ -91,7 +91,7 @@
     "few"
    ],
    "بكام؟",
-   "السؤال عن السعر دايمًا How much."
+   "<p>السعر فلوس، والفلوس بتاخد much: How much.</p>"
   ],
   [
    "I have {a few} questions about the deal.",
@@ -101,7 +101,7 @@
     "little"
    ],
    "عندي كام سؤال عن الصفقة.",
-   "كلمة questions جمع وبتتعدّ، فبنقول a few. أما a little فللي مابيتعدّش."
+   "<p>questions بتتعدّ: a few. واللي بيقول I have a few questions في آخر المحاضرة، كلنا بنبص له.</p>"
   ],
   [
    "Too {many} cooks spoil the broth.",
@@ -111,7 +111,7 @@
     "lot"
    ],
    "الطباخين الكتير بيبوّظوا الأكلة.",
-   "كلمة cooks (طباخين) بتتعدّ، فبنقول too many. ده مثل معناه إن كترة الناس بتبوّظ الشغل."
+   "<p>طباخين كتير، كل واحد حط ملح. cooks بتتعدّ، فـ Too many.</p><p>مثل إنجليزي معناه إن لو الكل اتدخل، الشغل بيبوظ.</p>"
   ],
   [
    "We got {a lot of} feedback from users.",
@@ -121,7 +121,7 @@
     "a feedbacks"
    ],
    "جالنا feedback كتير من المستخدمين.",
-   "كلمة feedback مابتتعدّش، فمابتاخدش many ولا a few ولا s. كلمة a lot of تنفع معاها."
+   "<p>feedback زي information، مابتتعدّش ولا بتاخد s. فـ a lot of، اللي بتنفع مع كله.</p><p>لو محتار بين much و many، a lot of بتنقذك.</p>"
   ],
   [
    "Can I have {some} information about the product?",
@@ -131,7 +131,7 @@
     "a few"
    ],
    "ممكن معلومات عن المنتج؟",
-   "كلمة information مابتتعدّش، فمانقولش an ولا many. كلمة some تنفع مع اللي مايتعدّش."
+   "<p>information كتلة، ومفيش an information. some للطلب المؤدب: Can I have some…</p>"
   ]
  ]
 }

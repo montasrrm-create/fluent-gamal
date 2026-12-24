@@ -47,8 +47,8 @@ export function validateGrammar(unit: unknown, trackIds: string[] = TRACK_IDS, {
   checkLevel(unit.lvl, report);
   report.plain("en", unit.en, { max: 100 });
   report.plain("ar", unit.ar, { min: 3, max: 120 });
-  report.rich("hook", unit.hook, { max: 600 });
-  report.explanation("rule", unit.rule, 8000);
+  report.rich("hook", unit.hook);
+  report.explanation("rule", unit.rule);
   if (report.list("ex", unit.ex, { min: 1, max: 6, optional: true })) unit.ex.forEach((s, i) => { report.sentence(`ex[${i}]`, s, 160); });
   checkItems(unit.items, report);
   checkMixedText(unit, report);

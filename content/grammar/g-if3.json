@@ -20,7 +20,7 @@
     "wouldn't find"
    ],
    "لو هاري مالقاش الحجر، فولدمورت كان رجع.",
-   "الحكاية خلصت، و Harry لقى الحجر فعلًا، فبنتخيل العكس. نص الشرط في الماضي بياخد had + التصريف التالت، والنفي hadn't found."
+   "<p>هاري لقى الحجر وخلصت الحكاية. دلوقتي بنرجع بالزمن ونقول «افرض ماكانش». تخيّل الماضي محتاج had + تصريف تالت: hadn't found.</p><p>didn't find بتتخيل دلوقتي، مش زمان.</p><p>خد القاعدة دي: الجملة دايمًا <b>عكس</b> اللي حصل.</p>"
   ],
   [
    "If Neville hadn't stood up to them, Gryffindor {wouldn't have won}.",
@@ -30,7 +30,7 @@
     "won't have won"
    ],
    "لو نيفيل ماوقفش قصادهم، جريفندور ماكانتش كسبت.",
-   "ده نص النتيجة عن ماضي خلص، فبياخد would have + التصريف التالت، والنفي wouldn't have won. أما wouldn't win فعن دلوقتي."
+   "<p>دي النتيجة اللي كانت هتحصل في عالم تاني: wouldn't have won.</p><p>wouldn't win من غير have معناها دلوقتي أو بعدين، وكأس البيت اتوزع خلاص.</p>"
   ],
   [
    "If I {had known}, I would have helped you.",
@@ -40,7 +40,7 @@
     "have known"
    ],
    "لو كنت أعرف، كنت ساعدتك.",
-   "هو ماكانش يعرف وقتها، والموضوع خلص، فنص الشرط بياخد had known. كلمة would مابتجيش بعد If."
+   "<p>ماكنتش أعرف، والموضوع فات: If I had known.</p><p>would مابتجيش بعد if أبدًا، مهما الجملة طولت.</p><p>وهي أشهر حجة في التاريخ لما حد يقولك «ليه ماساعدتنيش؟».</p>"
   ],
   [
    "Ron would have passed if he {had studied}.",
@@ -50,7 +50,7 @@
     "has studied"
    ],
    "رون كان نجح لو كان ذاكر.",
-   "Ron ماذاكرش ومانجحش، وبنتخيل العكس. الكلام بعد if عن الماضي، فبياخد had studied."
+   "<p>رون ماذاكرش، وسقط، والامتحان خلص. تخيّل العكس: had studied.</p><p>studied لوحدها كانت هتنفع لو الامتحان لسه جاي.</p>"
   ],
   [
    "If Hermione hadn't been there, they {would have died}.",
@@ -60,7 +60,7 @@
     "had died"
    ],
    "لو هيرميون ماكانتش موجودة، كانوا ماتوا.",
-   "نتيجة خيالية في الماضي بتاخد would have + التصريف التالت died. أما would die فمعناها دلوقتي أو بعدين."
+   "<p>من غير هيرميون كانوا راحوا في داهية من أول جزء: would have died.</p><p>would + have + تصريف تالت، التلاتة مع بعض، دي نتيجة الماضي.</p>"
   ],
   [
    "What {would you have done} in Harry's place?",
@@ -70,7 +70,7 @@
     "had you done"
    ],
    "كنت هتعمل إيه مكان هاري؟",
-   "السؤال عن موقف فات، فبنستخدم would + you + have + التصريف التالت done."
+   "<p>موقف فات ومش بتاعك: would you have done. الترتيب: would ثم you ثم have ثم done.</p><p>لو قلت What would you do، يبقى بتسأله عن دلوقتي.</p>"
   ],
   [
    "If they had left earlier, they {wouldn't have missed} the train.",
@@ -80,7 +80,7 @@
     "hadn't missed"
    ],
    "لو كانوا مشيوا بدري ماكانش القطر فاتهم.",
-   "القطر فاتهم فعلًا، وبنتخيل العكس، فالنتيجة wouldn't have missed. كلمة hadn't missed مكانها في نص الشرط."
+   "<p>القطر فاتهم، شافوه وهو ماشي. النتيجة المتخيلة: wouldn't have missed.</p><p>hadn't missed شكلها قريب، بس مكانها جنب if، وهنا إحنا في النص التاني.</p>"
   ],
   [
    "If Dumbledore {had told} Harry the truth, things would have been easier.",
@@ -90,7 +90,7 @@
     "would tell"
    ],
    "لو دمبلدور كان قال لهاري الحقيقة، الأمور كانت هتبقى أسهل.",
-   "Dumbledore ماقالش الحقيقة، والوقت فات، فنص الشرط بياخد had told."
+   "<p>دمبلدور خبّى الحقيقة ست أجزاء! وفي نص الـ if محتاجين had told.</p><p>بعد if had، وفي النتيجة would have. كل واحدة في بيتها.</p>"
   ],
   [
    "I {would have called} you if I'd had your number.",
@@ -100,7 +100,7 @@
     "will have called"
    ],
    "كنت هكلمك لو كان معايا رقمك.",
-   "هو ماكلموش عشان ماكانش معاه الرقم. النتيجة عن الماضي بتاخد would have + التصريف التالت called."
+   "<p>ماكلمكش، وكان نفسه: would have called.</p><p>وخد بالك من I'd had في الآخر: معناها I had had. شكلها غلطة مطبعية بس صح.</p>"
   ],
   [
    "If the Shark had invested, the company {would have grown} faster.",
@@ -110,7 +110,7 @@
     "grew"
    ],
    "لو الـ Shark كان استثمر، الشركة كانت كبرت أسرع.",
-   "الاستثمار ماحصلش، والنتيجة خيالية في الماضي: would have grown. التصريف التالت من grow هو grown."
+   "<p>الـ Shark ماستثمرش، والشركة كبرت ببطء. النتيجة المتخيلة would have grown.</p><p>grow ← grew ← grown، والتالت هو اللي بيركب مع have.</p>"
   ],
   [
    "If you'd asked me, I {would have said} yes.",
@@ -120,7 +120,7 @@
     "said"
    ],
    "لو كنت سألتني، كنت قلت آه.",
-   "الاختصار you'd هنا معناه you had، يعني ده نص الشرط. فالنتيجة لازم تبقى would have said."
+   "<p>you'd هنا had، لأن بعدها asked تصريف تالت. يبقى ده نص الـ if، والنتيجة would have said.</p><p>الدرس المستفاد: اسأل الأول.</p>"
   ],
   [
    "She wouldn't have been late if she {hadn't missed} the bus.",
@@ -130,7 +130,7 @@
     "hasn't missed"
    ],
    "ماكانتش هتتأخر لو الأتوبيس مافاتهاش.",
-   "الأتوبيس فاتها فعلًا، وبنتخيل العكس في الماضي، فبعد if بنقول hadn't missed."
+   "<p>الأتوبيس فاتها فعلًا، فبعد if العكس: hadn't missed.</p><p>النفيين في الجملة (wouldn't و hadn't) معناهم إن الاتنين <b>حصلوا</b>: اتأخرت، وفاتها.</p>"
   ]
  ]
 }

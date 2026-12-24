@@ -6,7 +6,7 @@ import { loadUnit } from "../_drill/loadUnit";
 import { kindOf, playsOf } from "../_player/StepPlayer";
 import { loadLesson } from "../loadLesson";
 
-const TYPE: Record<string, string> = { g: "gaps", q: "quiz", o: "order", t: "translate" };
+const TYPE: Record<string, string> = { g: "gaps", q: "quiz", o: "order", t: "translate", s: "shadow" };
 
 async function unitWhy(content: Content, id: string, index: number): Promise<string | undefined> {
   const u = await loadUnit(content, id);

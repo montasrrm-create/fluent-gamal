@@ -124,32 +124,38 @@
      {
       "en": "regret",
       "ar": "يندم / ندم",
-      "ex": "I regret saying that."
+      "ex": "I regret saying that.",
+      "why": "<p>دي مش زي sorry. كلمة sorry بتقولها لحد، لكن regret إحساس جواك إنك تتمنى ترجع بالزمن وتعمل حاجة تانية.</p><p>بتيجي فعل واسم: I regret it يعني «أنا ندمان عليها»، و full of regret يعني «مليان ندم».</p><p>الفعل اللي بعدها بيبقى بـ ing: I regret saying that يعني ندمان إني قلت كده.</p>"
      },
      {
       "en": "bully",
       "ar": "يتنمّر / المتنمّر",
-      "ex": "He was bullied at school."
+      "ex": "He was bullied at school.",
+      "why": "<p>الكلمة دي بتيجي فعل وشخص. الشخص اللي بيضايق اللي أضعف منه اسمه a bully، واللي بيعمله اسمه bullying.</p><p>لما الضحية تكون هي أول الجملة بنقول was bullied، يعني «اتنمّروا عليه».</p><p>وعكس الـ y لما نزوّد ed بتتقلب i: bully ثم bullied.</p>"
      },
      {
       "en": "loyal",
       "ar": "مخلص / وفي",
-      "ex": "Dogs are very loyal."
+      "ex": "Dogs are very loyal.",
+      "why": "<p>الشخص الـ loyal بيفضل معاك حتى لما الوقوف جنبك يبقى صعب أو يكلّفه حاجة.</p><p>بعدها بتيجي to: loyal to his friends.</p><p>وماتخلطهاش بـ royal اللي معناها ملكي. حرف واحد بيفرق بين الوفي والملك!</p>"
      },
      {
       "en": "secretly",
       "ar": "في السر",
-      "ex": "She was secretly in love with him."
+      "ex": "She was secretly in love with him.",
+      "why": "<p>الأصل كلمة secret يعني «سر»، وزوّدنا ly عشان نوصف <b>إزاي</b> الحاجة حصلت: في السر.</p><p>نفس الحيلة شغالة مع كلمات كتير: quick سريع، و quickly بسرعة.</p><p>في القصة Snape كان secretly in love، يعني بيحبها ومحدش يعرف.</p>"
      },
      {
       "en": "forgive",
       "ar": "يسامح",
-      "ex": "Can you forgive me?"
+      "ex": "Can you forgive me?",
+      "why": "<p>معناها إنك تسيب الزعل من قلبك، حتى لو الشخص غلط فيك بجد.</p><p>ركّز إنها بتاخد الشخص على طول من غير حروف: forgive me. ولو عايز تقول على إيه، زوّد for: forgive me for lying.</p><p>الماضي منها forgave، والتصريف التالت forgiven، زي give و gave و given بالظبط.</p>"
      },
      {
       "en": "unfair",
       "ar": "ظالم / مش عادل",
-      "ex": "That's so unfair!"
+      "ex": "That's so unfair!",
+      "why": "<p>كلمة fair معناها عادل، والـ un في الأول بتقلبها: مش عادل. زي happy و unhappy.</p><p>دي الكلمة اللي أي طفل بيصرخ بيها لما أخوه ياخد حتة أكبر: That's so unfair!</p>"
      }
     ]
    }
@@ -160,27 +166,33 @@
     "pairs": [
      [
       "regret",
-      "يندم / ندم"
+      "يندم / ندم",
+      "<p>دي مش زي sorry. كلمة sorry بتقولها لحد، لكن regret إحساس جواك إنك تتمنى ترجع بالزمن وتعمل حاجة تانية.</p><p>بتيجي فعل واسم: I regret it يعني «أنا ندمان عليها»، و full of regret يعني «مليان ندم».</p><p>الفعل اللي بعدها بيبقى بـ ing: I regret saying that يعني ندمان إني قلت كده.</p>"
      ],
      [
       "bully",
-      "يتنمّر / المتنمّر"
+      "يتنمّر / المتنمّر",
+      "<p>الكلمة دي بتيجي فعل وشخص. الشخص اللي بيضايق اللي أضعف منه اسمه a bully، واللي بيعمله اسمه bullying.</p><p>لما الضحية تكون هي أول الجملة بنقول was bullied، يعني «اتنمّروا عليه».</p><p>وعكس الـ y لما نزوّد ed بتتقلب i: bully ثم bullied.</p>"
      ],
      [
       "loyal",
-      "مخلص / وفي"
+      "مخلص / وفي",
+      "<p>الشخص الـ loyal بيفضل معاك حتى لما الوقوف جنبك يبقى صعب أو يكلّفه حاجة.</p><p>بعدها بتيجي to: loyal to his friends.</p><p>وماتخلطهاش بـ royal اللي معناها ملكي. حرف واحد بيفرق بين الوفي والملك!</p>"
      ],
      [
       "secretly",
-      "في السر"
+      "في السر",
+      "<p>الأصل كلمة secret يعني «سر»، وزوّدنا ly عشان نوصف <b>إزاي</b> الحاجة حصلت: في السر.</p><p>نفس الحيلة شغالة مع كلمات كتير: quick سريع، و quickly بسرعة.</p><p>في القصة Snape كان secretly in love، يعني بيحبها ومحدش يعرف.</p>"
      ],
      [
       "forgive",
-      "يسامح"
+      "يسامح",
+      "<p>معناها إنك تسيب الزعل من قلبك، حتى لو الشخص غلط فيك بجد.</p><p>ركّز إنها بتاخد الشخص على طول من غير حروف: forgive me. ولو عايز تقول على إيه، زوّد for: forgive me for lying.</p><p>الماضي منها forgave، والتصريف التالت forgiven، زي give و gave و given بالظبط.</p>"
      ],
      [
       "unfair",
-      "ظالم / مش عادل"
+      "ظالم / مش عادل",
+      "<p>كلمة fair معناها عادل، والـ un في الأول بتقلبها: مش عادل. زي happy و unhappy.</p><p>دي الكلمة اللي أي طفل بيصرخ بيها لما أخوه ياخد حتة أكبر: That's so unfair!</p>"
      ]
     ]
    }
@@ -192,22 +204,22 @@
      {
       "text": "If I ___ harder, I would have passed the exam.",
       "answer": "had studied",
-      "why": "الامتحان خلص وهو مانجحش، فنص الشرط بياخد had + التصريف التالت."
+      "why": "<p>آخر الجملة بيقول I would have passed، يعني «كنت نجحت». والمعنى الحقيقي إنه مانجحش، والامتحان خلص.</p><p>لما تتخيل ماضي مختلف عن اللي حصل، النص اللي فيه If بياخد had + التصريف التالت: If I had studied.</p><p>لو قلت If I studied هيبقى الكلام عن دلوقتي أو عادة، مش عن امتحان فات. والإنجليزي بيرجع خطوة لورا في الزمن عشان يقول «ده خيال، ماحصلش».</p>"
      },
      {
       "text": "If you had told me, I ___ you.",
       "answer": "would have helped",
-      "why": "المساعدة ماحصلتش، والنتيجة الخيالية في الماضي بتاخد would have + التصريف التالت."
+      "why": "<p>النص الأول If you had told me معناه إنك ماقلتليش. فالمساعدة كمان ماحصلتش، وده خيال عن الماضي.</p><p>نص النتيجة بياخد would have + التصريف التالت: I would have helped you، يعني «كنت ساعدتك».</p><p>لو قلت I would help you هيبقى المعنى إن لسه فيه فرصة أساعدك دلوقتي، بس الموقف فات خلاص.</p>"
      },
      {
       "text": "You ___ me! I waited for two hours!",
       "answer": "should have called",
-      "why": "ده عتاب على حاجة ماحصلتش، فبنقول should have + التصريف التالت called."
+      "why": "<p>هو استنى ساعتين! فبيعاتب صاحبه على مكالمة ماحصلتش.</p><p>لما تقول «كان المفروض تعمل كذا» والوقت فات، استخدم should have + التصريف التالت: You should have called me.</p><p>لو قلت You should call me، دي نصيحة لدلوقتي: «المفروض تكلمني». كلمة have هي اللي بتودّي العتاب للماضي.</p>"
      },
      {
       "text": "If I ___ my phone at home, I would have called you.",
       "answer": "hadn't left",
-      "why": "هو نسي الموبايل فعلًا وبنتخيل العكس، فنص الشرط منفي: hadn't left."
+      "why": "<p>النتيجة I would have called you يعني «كنت كلمتك»، والحقيقة إنه ماكلمهوش. ليه؟ لأنه نسي الموبايل في البيت.</p><p>هو بيتخيل العكس: لو <b>ماكنتش</b> نسيته. عشان كده محتاجين نفي: hadn't left.</p><p>لو كتبت had left المعنى هيبقى غريب: لو كنت نسيت الموبايل كنت كلمتك!</p><p>وكلمة left هنا من leave، يعني ساب الحاجة في مكان.</p>"
      }
     ]
    }
@@ -225,7 +237,7 @@
        "If I have studied, I will pass."
       ],
       "answer": 1,
-      "why": "الامتحان خلص، فالكلام عن ماضي ماحصلش: If + had studied، والنتيجة would have passed. أول اختيار معناه عن دلوقتي."
+      "why": "<p>في الجملة العربي «كنت ذاكرت» و«كنت نجحت»، والامتحان خلص. ده خيال عن ماضي مش هيتغيّر.</p><p>الشكل بتاعه ثابت: If + had studied، والنتيجة would have passed.</p><p>الاختيار الأول If I studied, I would pass سليم كإنجليزي، بس معناه مختلف: «لو بذاكر كنت هنجح»، يعني عن دلوقتي ولسه فيه أمل.</p><p>التالت غلط لأن would مابتقفش في نص الـ If.</p>"
      },
      {
       "q": "Which is correct?",
@@ -236,7 +248,7 @@
        "If I had know, I would told you."
       ],
       "answer": 1,
-      "why": "ممنوع <b>would</b> بعد <b>if</b>. والتصريف التالت: know → <b>known</b>، tell → <b>told</b>."
+      "why": "<p>بالعربي بنقول «لو كنت <b>ه</b>عرف كنت <b>ه</b>قولك»، فبنحط would مرتين. الإنجليزي عنده قاعدة صارمة: would في نص النتيجة بس، مش بعد If.</p><p>يبقى النص الأول If I had known، والتاني I would have told you.</p><p>الاختيارين الأخيرين فيهم الفعل غلط: بعد have لازم told مش tell، وبعد had لازم known مش know.</p>"
      },
      {
       "q": "\"You should have asked me\" means…",
@@ -247,7 +259,7 @@
        "You will ask me"
       ],
       "answer": 1,
-      "why": "كلمة should have + التصريف التالت معناها كان المفروض تعمل كده، بس ماعملتش. يعني عتاب على الماضي، مش أمر دلوقتي."
+      "why": "<p>كلمة should لوحدها نصيحة. ولما تزوّد have + التصريف التالت بتبقى «كان المفروض»، يعني الفرصة فاتت.</p><p>فلما حد يقول لك You should have asked me، هو بيقول ضمنيًا «وإنت ماسألتش»، وفيها عتاب.</p><p>عشان كده You asked me غلط، لأنه عكس اللي حصل.</p>"
      },
      {
       "q": "If Snape ___ kinder, Lily might have chosen him.",
@@ -258,7 +270,7 @@
        "has been"
       ],
       "answer": 1,
-      "why": "النتيجة might have chosen عن الماضي، فنص الشرط لازم had + التصريف التالت been. و would مابتجيش بعد If."
+      "why": "<p>النص التاني might have chosen him يعني «يمكن كانت اختارته»، وده خيال عن ماضي خلص. فالنص الأول لازم يمشي معاه: had been.</p><p>كلمة was بتشدّك لأن الكلام عن الماضي فعلًا. بس If Snape was بتتكلم عن حاجة ممكن تكون حصلت، وإحنا عارفين إنه ماكانش لطيف. الخيال محتاج خطوة زيادة لورا، وهي had.</p>"
      }
     ]
    }
@@ -270,17 +282,17 @@
      {
       "en": "If I had known I would have come",
       "ar": "لو كنت عرفت، كنت جيت",
-      "why": "نص الشرط الأول If I had known، وبعده النتيجة I would have come."
+      "why": "<p>قسّم الجملة نصين: الشرط If I had known، والنتيجة I would have come.</p><p>كل had معاها التصريف التالت known، وكل would have معاها التصريف التالت come (شكلها زي المضارع: come و came و come).</p><p>ينفع تقلب النصين وتقول I would have come if I had known، وساعتها مش محتاج فاصلة.</p>"
      },
      {
       "en": "You should have told me",
       "ar": "كان المفروض تقولّي",
-      "why": "كلمة should have وبعدها التصريف التالت told، وبعدها الشخص me."
+      "why": "<p>ابدأ بالشخص اللي بتعاتبه You، وبعده should have اللي معناها «كان المفروض»، وبعده told، وفي الآخر مين كان المفروض يعرف: me.</p><p>مانقولش told to me. الفعل tell بياخد الشخص على طول. (إنما say هي اللي بتاخد to: say to me.)</p>"
      },
      {
       "en": "I should have listened to you",
       "ar": "كان المفروض أسمع كلامك",
-      "why": "نفس التركيب should have + listened، و listen دايمًا معاها to."
+      "why": "<p>نفس تركيبة الندم should have، بس على نفسك: I should have listened.</p><p>بالعربي بنقول «أسمع كلامك» من غير حرف، لكن listen بالإنجليزي مابتوصلش للشخص غير بـ to: listen to you أو listen to music.</p>"
      }
     ]
    }
@@ -292,17 +304,17 @@
      {
       "ar": "لو سنيب كان ألطف، حياته كانت هتبقى مختلفة.",
       "en": "If Snape had been kinder, his life would have been different.",
-      "why": "القصة خلصت، فنص الشرط had been، والنتيجة would have been."
+      "why": "<p>القصة خلصت وسنيب مش هيتغيّر، فإحنا بنتخيل ماضي بديل. النص الأول If Snape had been، والنتيجة would have been.</p><p>كلمة «ألطف» يعني kinder: الصفات القصيرة بتاخد er بدل ما تقول more kind.</p><p>كلمة been هنا هي التصريف التالت من is و was، وعشان كده ظهرت في النصين.</p>"
      },
      {
       "ar": "كان المفروض أسأل عن السبب قبل ما أحكم عليه.",
       "en": "I should have asked why before I judged him.",
-      "why": "ندم على حاجة ماعملتهاش: should have asked. وبعد before ماضي عادي judged."
+      "why": "<p>«كان المفروض أسأل» وإنت ماسألتش، يبقى I should have asked.</p><p>«عن السبب» الإنجليزي بيقولها ببساطة كلمة why: asked why.</p><p>وبعد before الفعل بييجي ماضي عادي I judged him، لأن الحكم حصل فعلًا. الجزء الخيالي هو السؤال بس.</p>"
      },
      {
       "ar": "هاري سامحه لما عرف الحقيقة.",
       "en": "Harry decided to forgive him when he found out the truth.",
-      "why": "الفعل decide بعده to + فعل. و found out ماضي لأنه حدث حصل وخلص."
+      "why": "<p>الترتيب الطبيعي: هاري قرر يسامحه، إمتى؟ لما عرف الحقيقة.</p><p>كلمة decided بعدها to والفعل على أصله: decided to forgive.</p><p>و«عرف الحقيقة» هي found out، لأنها معلومة كانت مستخبية عنه سنين. لو قلت knew the truth هيبقى المعنى إنه كان عارفها أصلًا، مش اكتشفها.</p>"
      }
     ]
    }
@@ -312,13 +324,16 @@
    "data": {
     "items": [
      {
-      "en": "If I had known, I would have helped you."
+      "en": "If I had known, I would have helped you.",
+      "why": "<p>محدش بيقول الجملة دي كلمة كلمة. جزء I would have بيتقال I would've، وبتسمعها «وُدَڤ».</p><p>و If I had بتبقى If I'd، والـ d خفيفة قبل known.</p><p>علّي صوتك على known وعلى helped، والباقي يعدّي بسرعة. وحرف الـ k في أول known مابيتنطقش.</p>"
      },
      {
-      "en": "You should have told me."
+      "en": "You should have told me.",
+      "why": "<p>كلمة should have بتتقال «شُدَڤ» كأنها كلمة واحدة، وحرف الـ l في should مابيتنطقش خالص.</p><p>لأن الصوت كده، فيه ناس إنجليز نفسهم بيكتبوها غلط should of. إنت اكتبها have دايمًا.</p><p>الضغط على told، وفيه نبرة عتاب.</p>"
      },
      {
-      "en": "I shouldn't have said that."
+      "en": "I shouldn't have said that.",
+      "why": "<p>كلمة shouldn't have بتتلزق: «شُدنتَڤ». دي أصعب حتة، قولها ببطء كام مرة وبعدين سرّعها.</p><p>الضغط على said، وبتتنطق «سِد»، مش «سايد».</p>"
      }
     ]
    }
@@ -335,7 +350,8 @@
      "secretly",
      "forgive",
      "unfair"
-    ]
+    ],
+    "why": "<p>الموقف ده بيحصل لكلنا: حكمت على حد، وبعدين عرفت حكايته فاتكسفت من نفسك.</p><p>احكيها بالترتيب ده عشان اللي يقراك يحس بالمفاجأة: رأيك الأول، وبعدين السر، وبعدين ندمك.</p><p>مثال: I thought my teacher was unfair. Then I found out that her son was very sick. If I had known, I wouldn't have been so rude.</p><p>الجملة الأخيرة هي قلب المهمة: اللي بعد If ماحصلش، والنتيجة كمان ماحصلتش.</p>"
    }
   }
  ],

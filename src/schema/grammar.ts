@@ -20,8 +20,8 @@ export const GrammarUnit = z.object({
   lvl: Level,
   title: arabic(120),
   titleEn: english(100),
-  hook: rich(1200).optional(),
-  rule: rich(8000),
+  hook: rich().optional(),
+  rule: rich(),
   examples: z.array(english(200)).max(8),
   items: z.array(DrillItem).min(4).max(60),
 }).strict();

@@ -20,7 +20,7 @@
     "you do work"
    ],
    "ar": "بتشتغل فين؟",
-   "why": "مفيش مساعد في الجملة، فبنجيب do مع you، وبتيجي قبل الفاعل: do you work."
+   "why": "<p>بالعربي «بتشتغل فين؟» والنغمة بتكفي. الإنجليزي عايز شغّال زيادة: do، ومكانه قبل you.</p><p>Where you work بتتفهم، بس زي ساندوتش من غير عيش.</p>"
   },
   {
    "sentence": "What {did she say}?",
@@ -30,7 +30,7 @@
     "she did say"
    ],
    "ar": "قالت إيه؟",
-   "why": "السؤال عن الماضي، فالمساعد did، والفعل بعدها بيرجع لأصله say."
+   "why": "<p>she said جملة. عشان تبقى سؤال، did بتيجي قدام she وبتاخد الماضي معاها، فالفعل يرجع say.</p><p>did she said فيها ماضي مرتين.</p>"
   },
   {
    "sentence": "{Does he} like battle rap?",
@@ -40,7 +40,7 @@
     "Is he"
    ],
    "ar": "هو بيحب الباتل راب؟",
-   "why": "الفعل like محتاج مساعد، ومع he بنستخدم Does. كلمة Is مابتجيش مع فعل على أصله."
+   "why": "<p>مع he المساعد does. وهي خدت الـ s، فـ like من غيرها.</p><p>Is he like معناها حاجة تانية: «هو شبه…؟».</p>"
   },
   {
    "sentence": "How long {have you been} learning English?",
@@ -50,7 +50,7 @@
     "do you"
    ],
    "ar": "بقالك قد إيه بتتعلم إنجليزي؟",
-   "why": "كلمة have المساعد موجودة في الجملة، فبنقدمها على you: have you been."
+   "why": "<p>have مساعد وموجود أصلًا، فبس قدّمه على you: have you been.</p><p>يعني مش محتاج تجيب do من برّه.</p>"
   },
   {
    "sentence": "Why {are you} so tired?",
@@ -60,7 +60,7 @@
     "you"
    ],
    "ar": "إنت تعبان أوي كده ليه؟",
-   "why": "كلمة tired صفة، ومعاها بنستخدم are مش do. وفي السؤال are بتيجي قبل you."
+   "why": "<p>tired صفة، والصفات صاحبتها are: You are tired ← Are you tired?</p><p>do للأفعال بس.</p>"
   },
   {
    "sentence": "{Did you watch} the new episode?",
@@ -70,7 +70,7 @@
     "You watched did"
    ],
    "ar": "شفت الحلقة الجديدة؟",
-   "why": "السؤال عن الماضي بـ Did، وبعدها watch على أصلها لأن did شالت الماضي."
+   "why": "<p>الحلقة اتفرج عليها وخلصت: Did you watch.</p><p>watched شكلها منطقي، بس did شالت الماضي لوحدها.</p>"
   },
   {
    "sentence": "What time {does the show start}?",
@@ -80,7 +80,7 @@
     "do the show start"
    ],
    "ar": "البرنامج بيبدأ الساعة كام؟",
-   "why": "كلمة the show مفرد زي it، فالمساعد does، والفعل start من غير s."
+   "why": "<p>the show = it، فـ does. والفعل start رجع لأصله.</p><p>تلات كلمات عندها s واحدة بس بيتخانقوا عليها، و does كسبت.</p>"
   },
   {
    "sentence": "Who {wrote} this song?",
@@ -90,7 +90,7 @@
     "written"
    ],
    "ar": "مين كتب الأغنية دي؟",
-   "why": "كلمة Who هي الفاعل (مين اللي كتب)، فمانحتاجش did، وبنستخدم الماضي wrote على طول."
+   "why": "<p>مين كتب؟ Who نفسها هي <b>اللي عمل</b>، فمش محتاجة مساعد: Who wrote.</p><p>لو السؤال عن المفعول ترجع did: Who did you call?</p>"
   },
   {
    "sentence": "How much {does it cost}?",
@@ -100,7 +100,7 @@
     "is it cost"
    ],
    "ar": "بكام؟",
-   "why": "مع it بنستخدم does، والـ s راحت للمساعد، فالفعل cost من غير s."
+   "why": "<p>«بكام؟» كلمة واحدة بالعربي، وبالإنجليزي How much does it cost.</p><p>does خدت الـ s. اكتبها على إيدك قبل أي سفرية.</p>"
   },
   {
    "sentence": "{Can you} help me with this bug?",
@@ -110,7 +110,7 @@
     "Are you can"
    ],
    "ar": "ممكن تساعدني في الـ bug ده؟",
-   "why": "كلمة can مساعد أصلًا، فبنقدمها على you من غير ما نجيب do."
+   "why": "<p>can مساعد جاهز، فقدّمه وبس: Can you.</p><p>Do you can فيها مساعدين، وواحد منهم هيترفد.</p>"
   },
   {
    "sentence": "Where {were you} last night?",
@@ -120,7 +120,7 @@
     "was you"
    ],
    "ar": "كنت فين امبارح بالليل؟",
-   "why": "السؤال عن مكان في الماضي بفعل be، ومع you بنقول were. مفيش فعل تاني عشان نستخدم did."
+   "why": "<p>«كنت فين» مفيهاش فعل غير الكينونة، فـ were، وقبل you.</p><p>قولها بنبرة أمك وهي واقفة عند الباب، وهتفتكرها للأبد.</p>"
   },
   {
    "sentence": "What {do you think} about AI?",
@@ -130,7 +130,7 @@
     "does you think"
    ],
    "ar": "رأيك إيه في الـ AI؟",
-   "why": "السؤال عن رأيك بالفعل think، ومع you المساعد do."
+   "why": "<p>think فعل عادي، فالمساعد do: What do you think.</p><p>وخد بالك: «رأيك <b>إيه</b>» بـ What، مش How do you think.</p>"
   }
  ]
 }

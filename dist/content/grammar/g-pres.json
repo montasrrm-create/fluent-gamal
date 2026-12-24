@@ -20,7 +20,7 @@
     "studying"
    ],
    "ar": "هيرميون بتذاكر في المكتبة كل ليلة.",
-   "why": "كلمة every evening معناها عادة بتتكرر، والعادة بتاخد مضارع بسيط. الفاعل Hermione مفرد (زي she)، فبنزوّد s للفعل."
+   "why": "<p>كل ليلة، من غير إجازة. كلمة every evening بتقول روتين: مضارع بسيط.</p><p>هيرميون واحدة، فالفعل بياخد s، والـ y بتتقلب: studies.</p>"
   },
   {
    "sentence": "Look! Harry {is flying} over the lake right now.",
@@ -30,7 +30,7 @@
     "is fly"
    ],
    "ar": "بص! هاري طاير فوق البحيرة دلوقتي.",
-   "why": "كلمة Look! و right now معناهم إن الحاجة بتحصل قدامك حالًا، فبنستخدم is + flying. أما flies فمعناها إنه بيطير كعادة."
+   "why": "<p>Look! و right now بيزعقولك: ده بيحصل قدامك. يبقى is flying.</p><p>flies معناها إنه بيطير عمومًا، زي هواية.</p>"
   },
   {
    "sentence": "Ron {doesn't like} spiders.",
@@ -40,7 +40,7 @@
     "not like"
    ],
    "ar": "رون مابيحبش العناكب.",
-   "why": "الفعل like إحساس، فمابياخدش ing. والنفي مع Ron (زي he) بيبقى doesn't، والفعل بعدها من غير s."
+   "why": "<p>like إحساس جواك، مش حركة بتشوفها، فمابتاخدش ing.</p><p>والنفي مع Ron بـ doesn't، وهي اللي خدت الـ s، فـ like رجعت عادية.</p>"
   },
   {
    "sentence": "Shh! Snape {is watching} us.",
@@ -50,7 +50,7 @@
     "watching"
    ],
    "ar": "هس! سناب بيبص علينا.",
-   "why": "كلمة Shh! معناها إن ده بيحصل دلوقتي وإحنا بنتكلم، فبنقول is watching. كلمة watching لوحدها ناقصها is."
+   "why": "<p>Shh! يعني دلوقتي وحالًا وماتتنفسش: is watching.</p><p>watches هتبقى عادته كل يوم. وده صحيح برضه، بس الـ Shh عن اللحظة دي.</p>"
   },
   {
    "sentence": "The Hogwarts Express {leaves} at eleven o'clock.",
@@ -60,7 +60,7 @@
     "is leave"
    ],
    "ar": "قطر هوجورتس بيتحرك الساعة 11.",
-   "why": "مواعيد القطر جدول ثابت، والجداول بتاخد مضارع بسيط حتى لو الميعاد لسه جاي. القطر مفرد، فالفعل بياخد s."
+   "why": "<p>مواعيد القطر جدول مطبوع، والجداول مضارع بسيط، حتى لو القطر لسه هيمشي: leaves.</p><p>القطر مفرد، فمعاه s.</p>"
   },
   {
    "sentence": "{Do you know} the answer, Neville?",
@@ -70,7 +70,7 @@
     "Know you"
    ],
    "ar": "تعرف الإجابة يا نيفيل؟",
-   "why": "الفعل know مابياخدش ing، فالسؤال بيبدأ بـ Do مش Are. ومع you المساعد هو Do، أما Does فلـ he و she و it."
+   "why": "<p>know حاجة في دماغك، مابتشتغلش وتقف، فمالهاش ing. السؤال بـ Do.</p><p>Are you knowing من أشهر غلطات البداية.</p>"
   },
   {
    "sentence": "Hagrid {is building} a new hut this week.",
@@ -80,7 +80,7 @@
     "is build"
    ],
    "ar": "هاجريد بيبني كوخ جديد الأسبوع ده.",
-   "why": "كلمة this week بتقول إن البناء شغال الفترة دي ومؤقت، فبنستخدم is building. أما builds فمعناها إن دي شغلانته على طول."
+   "why": "<p>this week، يعني الأسبوع ده بس، والكوخ لسه مخلصش: is building.</p><p>builds هتخليه مقاول.</p>"
   },
   {
    "sentence": "Dumbledore usually {speaks} very calmly.",
@@ -90,7 +90,7 @@
     "speaking"
    ],
    "ar": "دمبلدور عادةً بيتكلم بهدوء.",
-   "why": "كلمة usually علامة على العادة، يبقى مضارع بسيط. Dumbledore مفرد، فبنقول speaks بالـ s."
+   "why": "<p>usually، عادته: speaks.</p><p>وفي الأفلام، المرة الوحيدة اللي زعق فيها بقت أشهر من كل المرات الهادية.</p>"
   },
   {
    "sentence": "Why {are you laughing}, Fred? It's not funny!",
@@ -100,7 +100,7 @@
     "are you laugh"
    ],
    "ar": "بتضحك ليه يا فريد؟ مش مضحك!",
-   "why": "هو بيضحك دلوقتي حالًا، فالسؤال مستمر. وفي السؤال are بتيجي قبل you، عشان كده ترتيب you are laughing غلط هنا."
+   "why": "<p>بيضحك دلوقتي وإنت متغاظ: are you laughing. و are قبل you لأنه سؤال.</p><p>do you laugh هتسأله لو بيضحك في العموم.</p>"
   },
   {
    "sentence": "Owls {deliver} the post at Hogwarts.",
@@ -110,7 +110,7 @@
     "delivering"
    ],
    "ar": "البوم بيوصّل البريد في هوجورتس.",
-   "why": "دي حقيقة ثابتة عن Hogwarts، فالزمن مضارع بسيط. كلمة Owls جمع، والجمع مابياخدش s في الفعل."
+   "why": "<p>البوم بيوصّل البريد دايمًا، حقيقة: deliver.</p><p>Owls جمع. والجمع بياخد s في <b>الاسم</b>، مش في الفعل.</p>"
   },
   {
    "sentence": "I {think} Malfoy is jealous.",
@@ -120,7 +120,7 @@
     "thinking"
    ],
    "ar": "أعتقد إن مالفوي غيران.",
-   "why": "كلمة think هنا معناها «رأيي إن»، والرأي مابياخدش ing. ومع I الفعل بيفضل من غير s."
+   "why": "<p>think هنا رأي، والرأي مالوش ing. و I من غير s.</p><p>I'm thinking موجودة، بس معناها «أنا بفكر دلوقتي»، زي قدام منيو طويل.</p>"
   },
   {
    "sentence": "Harry {is staying} with the Weasleys this summer.",
@@ -130,7 +130,7 @@
     "staying"
    ],
    "ar": "هاري قاعد عند عيلة ويزلي الصيف ده.",
-   "why": "كلمة this summer بتقول إنها إقامة مؤقتة، فبنستخدم is staying. لو قلنا stays يبقى ده بيته كل مرة."
+   "why": "<p>this summer، إقامة مؤقتة: is staying.</p><p>stays يعني ساكن هناك، ومدام ويزلي مش هتمانع.</p>"
   },
   {
    "sentence": "She never {forgets} a spell.",
@@ -140,7 +140,7 @@
     "forgetting"
    ],
    "ar": "هي عمرها ما بتنسى تعويذة.",
-   "why": "كلمة never بتتكلم عن طبعها على طول، يبقى مضارع بسيط. الفاعل She، فبنقول forgets بالـ s."
+   "why": "<p>never و always و usually عن الطبع، مش عن اللحظة: forgets.</p><p>والـ s عشان She.</p>"
   },
   {
    "sentence": "What {does this spell do}?",
@@ -150,7 +150,7 @@
     "do this spell do"
    ],
    "ar": "التعويذة دي بتعمل إيه؟",
-   "why": "السؤال عن وظيفة التعويذة، ودي حقيقة ثابتة. كلمة does شالت الـ s، فالفعل الأخير do بيفضل على أصله."
+   "why": "<p>وظيفة التعويذة ثابتة، فمضارع بسيط. does خدت الـ s، فـ do الأخيرة على أصلها.</p><p>الجملة فيها does و do، والأولى مساعد والتانية «يعمل».</p>"
   },
   {
    "sentence": "Neville {needs} help with Potions.",
@@ -160,7 +160,7 @@
     "needing"
    ],
    "ar": "نيفيل محتاج مساعدة في الجرعات.",
-   "why": "الفعل need مابياخدش ing حتى لو الاحتياج دلوقتي. Neville مفرد، فبنقول needs بالـ s."
+   "why": "<p>need احتياج، زي want و like، مابتاخدش ing حتى لو النجدة مطلوبة دلوقتي.</p><p>Neville مفرد: needs.</p>"
   }
  ]
 }

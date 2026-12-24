@@ -16,7 +16,7 @@ function checkHeader(lesson: JsonObject, trackIds: string[], report: Report): vo
   report.plain("ar", lesson.ar, { min: 3, max: 120 });
   checkLevel(lesson.lvl, report);
   report.integer("min", lesson.min, 3, 30);
-  report.rich("intro", lesson.intro, { optional: true, max: 800 });
+  report.rich("intro", lesson.intro, { optional: true });
   if (drill !== undefined && !(typeof drill === "string" && (BUILTIN_GRAMMAR_IDS.includes(drill) || GRAMMAR_ID.test(drill))))
     report.add(`drill: must be a built-in grammar unit id (${BUILTIN_GRAMMAR_IDS.join(", ")}) or an uploaded one ("g-p-...")`);
 }

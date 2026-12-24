@@ -141,42 +141,50 @@
      {
       "en": "hook",
       "ar": "أول ثواني بتشدّك",
-      "ex": "The hook is the first three seconds."
+      "ex": "The hook is the first three seconds.",
+      "why": "<p>سنّارة صيد بالحرف. أول تلات ثواني بتصطاد عين اللي بيقلّب.</p><p>الأغاني فيها hook برضه، الحتة اللي بتفضل في دماغك طول اليوم.</p>"
      },
      {
       "en": "retention",
       "ar": "قد إيه الناس بتكمّل الفيديو",
-      "ex": "Good retention means people watch till the end."
+      "ex": "Good retention means people watch till the end.",
+      "why": "<p>من retain، يحتفظ. الفيديو احتفظ بكام واحد لحد آخره؟</p><p>لو 100 بدأوا و70 كمّلوا، الـ retention عندك 70%.</p>"
      },
      {
       "en": "relatable",
       "ar": "حاجة الناس بتحس إنها عنها",
-      "ex": "The video was so relatable."
+      "ex": "The video was so relatable.",
+      "why": "<p>تشوفها وتقول «ده أنا!». زي فيديو عن واحد بيدوّر على نضارته وهي على راسه.</p><p>من relate to، يعني تحس إنك ليك علاقة بيها.</p>"
      },
      {
       "en": "engagement",
       "ar": "تفاعل (لايكات، كومنتات، شير)",
-      "ex": "Questions increase engagement."
+      "ex": "Questions increase engagement.",
+      "why": "<p>الناس مش بتتفرج بس، بتعمل حاجة: بتكتب، وبتشير، وبتتخانق في الكومنتات.</p><p>مابتتعدّش في المعنى ده.</p>"
      },
      {
       "en": "niche",
       "ar": "مجال صغير محدد",
-      "ex": "Find your niche."
+      "ex": "Find your niche.",
+      "why": "<p>ركن صغير بتاعك. مش «طبخ»، ده «طبخ لطلبة عندهم مقلاة واحدة».</p><p>بتتنطق «نيش» أو «نِتش»، والاتنين صح.</p>"
      },
      {
       "en": "authentic",
       "ar": "حقيقي / مش متصنّع",
-      "ex": "People love authentic creators."
+      "ex": "People love authentic creators.",
+      "why": "<p>حقيقي ومش بيمثّل. الأوضة المكركبة ورا اللي بيصوّر ساعات بتبقى أحلى من الاستوديو.</p><p>وبتتقال على الأكل كمان: authentic koshari.</p>"
      },
      {
       "en": "algorithm",
       "ar": "الخوارزمية اللي بتقرر مين يشوف إيه",
-      "ex": "The algorithm pushed the video."
+      "ex": "The algorithm pushed the video.",
+      "why": "<p>الكمبيوتر اللي بيقرر مين يشوف إيه. ماتلومش الناس لو الفيديو وقع، لوم الـ algorithm.</p>"
      },
      {
       "en": "controversial",
       "ar": "مثير للجدل",
-      "ex": "Controversial titles get clicks."
+      "ex": "Controversial titles get clicks.",
+      "why": "<p>الناس بتنقسم عليه نصين. الأناناس على البيتزا controversial.</p><p>الأصل controversy، يعني جدل.</p>"
      }
     ]
    }
@@ -187,27 +195,33 @@
     "pairs": [
      [
       "hook",
-      "أول ثواني بتشدّك"
+      "أول ثواني بتشدّك",
+      "<p>سنّارة صيد بالحرف. أول تلات ثواني بتصطاد عين اللي بيقلّب.</p><p>الأغاني فيها hook برضه، الحتة اللي بتفضل في دماغك طول اليوم.</p>"
      ],
      [
       "retention",
-      "قد إيه الناس بتكمّل الفيديو"
+      "قد إيه الناس بتكمّل الفيديو",
+      "<p>من retain، يحتفظ. الفيديو احتفظ بكام واحد لحد آخره؟</p><p>لو 100 بدأوا و70 كمّلوا، الـ retention عندك 70%.</p>"
      ],
      [
       "relatable",
-      "حاجة الناس بتحس إنها عنها"
+      "حاجة الناس بتحس إنها عنها",
+      "<p>تشوفها وتقول «ده أنا!». زي فيديو عن واحد بيدوّر على نضارته وهي على راسه.</p><p>من relate to، يعني تحس إنك ليك علاقة بيها.</p>"
      ],
      [
       "engagement",
-      "تفاعل (لايكات، كومنتات، شير)"
+      "تفاعل (لايكات، كومنتات، شير)",
+      "<p>الناس مش بتتفرج بس، بتعمل حاجة: بتكتب، وبتشير، وبتتخانق في الكومنتات.</p><p>مابتتعدّش في المعنى ده.</p>"
      ],
      [
       "niche",
-      "مجال صغير محدد"
+      "مجال صغير محدد",
+      "<p>ركن صغير بتاعك. مش «طبخ»، ده «طبخ لطلبة عندهم مقلاة واحدة».</p><p>بتتنطق «نيش» أو «نِتش»، والاتنين صح.</p>"
      ],
      [
       "authentic",
-      "حقيقي / مش متصنّع"
+      "حقيقي / مش متصنّع",
+      "<p>حقيقي ومش بيمثّل. الأوضة المكركبة ورا اللي بيصوّر ساعات بتبقى أحلى من الاستوديو.</p><p>وبتتقال على الأكل كمان: authentic koshari.</p>"
      ]
     ]
    }
@@ -219,27 +233,27 @@
      {
       "text": "The first three seconds are called the ___.",
       "answer": "hook",
-      "why": "كلمة hook معناها أول ثواني بتشد المشاهد، زي السنّارة."
+      "why": "<p>أول تلات ثواني، الحتة اللي بتشد: hook.</p><p>caption ده الكلام المكتوب مع الفيديو، مش أوله.</p>"
      },
      {
       "text": "Everyone felt it was about them. It was so ___.",
       "answer": "relatable",
-      "why": "كلمة relatable معناها الناس بتحس إنه عنها، والجملة الأولى بتشرحها."
+      "why": "<p>كل واحد حس إنه عنه: relatable.</p><p>authentic معناها إن <b>صاحب</b> الفيديو حقيقي. و relatable معناها إن <b>المتفرج</b> لقى نفسه.</p>"
      },
      {
       "text": "Likes, comments and shares = ___.",
       "answer": "engagement",
-      "why": "كلمة engagement معناها تفاعل الناس: لايكات وكومنتات ومشاركات."
+      "why": "<p>لايكات وكومنتات وشير، دي حاجات الناس بتعملها: engagement.</p><p>retention عن الوقت اللي بيتفرجوه، مش عن التفاعل.</p>"
      },
      {
       "text": "He doesn't fake anything. He's very ___.",
       "answer": "authentic",
-      "why": "كلمة authentic معناها على طبيعته ومش بيمثّل، و doesn't fake بتشرحها."
+      "why": "<p>doesn't fake، مش بيمثّل: authentic. الكلمتين عكس بعض.</p>"
      },
      {
       "text": "Office comedy is his ___.",
       "answer": "niche",
-      "why": "كلمة niche معناها التخصص اللي بيعمل فيه محتوى."
+      "why": "<p>كوميديا المكاتب بالذات، حتة صغيرة محددة: niche.</p><p>وكلمة his قبلها بتقول إنه مكانه الخاص.</p>"
      }
     ]
    }
@@ -257,7 +271,7 @@
        "nobody comments"
       ],
       "answer": 1,
-      "why": "كلمة retention جاية من retain يعني يحتفظ. يعني الفيديو احتفظ بالناس لحد الآخر. مش معناها إن الفيديو طويل."
+      "why": "<p>الناس فضلت لحد الآخر: people watch until the end.</p><p>الفيديو الطويل ممكن يبقى الـ retention بتاعه وحش جدًا، لأن الناس بتزهق وتقفل.</p>"
      },
      {
       "q": "Which sentence is passive?",
@@ -268,7 +282,7 @@
        "The algorithm loves it."
       ],
       "answer": 1,
-      "why": "الفيديو اتنشر، مش هو اللي نشر، والعلامة was + التصريف التالت posted. في باقي الجمل الفاعل هو اللي بيعمل."
+      "why": "<p>اسأل: اللي في أول الجملة عمل الفعل ولا اتعمل فيه؟ الفيديو ماقامش نشر نفسه، حد نشره. يبقى passive: was posted.</p><p>في الباقي he و people و algorithm هم اللي بيعملوا.</p>"
      },
      {
       "q": "Why did the controversial caption help?",
@@ -279,7 +293,7 @@
        "It was in a studio"
       ],
       "answer": 1,
-      "why": "الجدل خلّى الناس تكتب كومنتات. الكومنتات تفاعل، والتفاعل بيخلي الـ algorithm يعرض الفيديو لناس أكتر."
+      "why": "<p>السؤال كان «عادي تمثّل في الشغل؟»، والناس اتخانقت. كل خناقة كومنت، وكل كومنت بيقول للـ algorithm «فيه حاجة مهمة هنا».</p><p>ومحدش بيقاوم إنه يصلّح لحد غلطان على الإنترنت.</p>"
      },
      {
       "q": "If YOU started a channel tomorrow, what would your niche be?",
@@ -290,7 +304,7 @@
        "Personality & relationships analysis"
       ],
       "answer": null,
-      "why": "كلهم تخصصات ناجحة، فمفيش غلط. الأهم تختار حاجة تقدر تتكلم فيها كتير: <span class=\"en\">My niche would be… because…</span>"
+      "why": "<p>اختار اللي تقدر تتكلم فيه ساعة من غير ما تزهق.</p><p>كلهم ينفعوا: My niche would be relationships analysis, because all my friends ask me for advice.</p><p>ولو نيشك مش موجود في الاختيارات، قوله.</p>"
      }
     ]
    }
@@ -302,17 +316,17 @@
      {
       "en": "The video was watched millions of times",
       "ar": "الفيديو اتشاف ملايين المرات",
-      "why": "الفيديو اتشاف، فبنقول was watched. والعدد millions of times في الآخر."
+      "why": "<p>The video، وبعده was watched، وبعده العدد millions of times.</p><p>millions هنا بالـ s، لأن مفيش رقم قبلها.</p>"
      },
      {
       "en": "Hooks are designed to make you curious",
       "ar": "الـ hooks معمولة عشان تخليك فضولي",
-      "why": "كلمة Hooks جمع واتصمّمت، فبنقول are designed، وبعدها to + فعل."
+      "why": "<p>are designed to، يعني «معمولة عشان». وبعدها make you curious.</p><p>make + شخص + صفة، من غير to be.</p>"
      },
      {
       "en": "People love authentic creators",
       "ar": "الناس بتحب صناع المحتوى الحقيقيين",
-      "why": "الترتيب: People + love + المفعول. والصفة authentic قبل creators."
+      "why": "<p>الفاعل People، والفعل love، وبعده اللي بيحبوه.</p><p>الصفة authentic قبل creators، عكس العربي.</p>"
      }
     ]
    }
@@ -324,17 +338,17 @@
      {
       "ar": "الفيديو اتنشر الساعة 9 واتشاف ملايين المرات في 3 أيام.",
       "en": "The video was posted at 9 and watched millions of times in three days.",
-      "why": "الفيديو اتنشر واتشاف، فالاتنين مجهول: was posted. و was مش لازم تتكرر قبل watched."
+      "why": "<p>الفيديو اتنشر واتشاف، فالاتنين passive: was posted and watched. كلمة was مرة واحدة بتكفي الاتنين.</p><p>الساعة بتاخد at، والمدة in three days.</p>"
      },
      {
       "ar": "الفيديوهات اللي الناس بتحس إنها عنهم بتتشير أكتر.",
       "en": "Relatable videos are shared more because people see themselves in them.",
-      "why": "كلمة videos جمع، فقلنا are shared. و themselves معناها نفسهم."
+      "why": "<p>«بتتشير» = are shared. حد بيشيرها، مش هي.</p><p>see themselves in them: الأولى الناس، والتانية الفيديوهات. زي مراية.</p>"
      },
      {
       "ar": "العناوين المثيرة للجدل معمولة عشان تعصّبك وتخليك تكتب كومنت.",
       "en": "Controversial titles are designed to make you angry and comment.",
-      "why": "كلمة are designed to معناها معمولة عشان. و make + حد + صفة: make you angry."
+      "why": "<p>«معمولة عشان» = are designed to.</p><p>«تعصّبك» = make you angry، و comment بعد and، راجعة برضه على make you.</p><p>المرة الجاية اللي تتعصّب فيها من عنوان، افتكر الجملة دي!</p>"
      }
     ]
    }
@@ -344,13 +358,16 @@
    "data": {
     "items": [
      {
-      "en": "The video was watched twelve million times."
+      "en": "The video was watched twelve million times.",
+      "why": "<p>watched آخرها t: «ووتشت». وبعدها twelve million times، من غير s في million.</p><p>اضغط على الرقم.</p>"
      },
      {
-      "en": "Relatable videos are shared because people want to say 'this is so us'."
+      "en": "Relatable videos are shared because people want to say 'this is so us'.",
+      "why": "<p>relatable: «رِليتَبِل»، الضغط على لي.</p><p>قسّمها عند because، وقول this is so us بضحكة، زي حد بيتاج صاحبه.</p>"
      },
      {
-      "en": "Hooks are designed to create a question in your head."
+      "en": "Hooks are designed to create a question in your head.",
+      "why": "<p>designed to: «دِزايندتو»، والـ g مابتتنطقش.</p><p>create a question بتتلزق عند create a: «كرييتَ».</p>"
      }
     ]
    }
@@ -369,7 +386,8 @@
      "authentic",
      "algorithm",
      "controversial"
-    ]
+    ],
+    "why": "<p>أحسن hook بيفتح سؤال ومابيجاوبهوش. زي: «عملت كده في الشغل ومحدش قالي».</p><p>مثال: My hook would be: \"I ate only koshari for seven days.\" It's relatable for every student at the end of the month.</p><p>It will be filmed in my small kitchen. One new day is shown every four seconds, so people stay till the end.</p><p>The last question is designed to start a fight: \"Extra onions, or no onions?\"</p><p>جملتين passive على الأقل: will be filmed و is designed to.</p>"
    }
   }
  ],

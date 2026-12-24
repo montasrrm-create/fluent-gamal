@@ -17,42 +17,50 @@
   [
    "set up",
    "يجهّز / يظبط",
-   "Set up your account first."
+   "Set up your account first.",
+   "<p>تجهّز الحاجة عشان تشتغل لأول مرة: موبايل جديد، أو خيمة، أو حساب.</p><p>كفعل كلمتين set up، وكاسم كلمة واحدة setup.</p>"
   ],
   [
    "sign up",
    "يعمل حساب جديد",
-   "Sign up for free."
+   "Sign up for free.",
+   "<p>زي ما تمضي اسمك في كشف جديد. مرة واحدة لكل موقع.</p><p>sign يعني توقيع.</p>"
   ],
   [
    "log in",
    "يسجّل دخول",
-   "Log in with Google."
+   "Log in with Google.",
+   "<p>الحساب موجود، وإنت بتدخله. وده اللي بيخليك تكتشف إنك نسيت الباسورد.</p><p>كفعل كلمتين log in، والصفحة نفسها login.</p>"
   ],
   [
    "install",
    "ينزّل / يثبّت",
-   "Install the app."
+   "Install the app.",
+   "<p>تحط البرنامج على الجهاز ويبقى جاهز. download تنزّل الملف بس، و install تركّبه.</p>"
   ],
   [
    "run",
    "يشغّل (أمر / برنامج)",
-   "Run the following command."
+   "Run the following command.",
+   "<p>مالهاش علاقة بالجري هنا. تشغّل أمر أو برنامج.</p><p>الماضي ran: I ran the command.</p>"
   ],
   [
    "make sure",
    "اتأكد إن",
-   "Make sure it's saved."
+   "Make sure it's saved.",
+   "<p>«اتأكد». نفس كلمة sure بتاعة «متأكد»، بس هنا أمر ليك.</p><p>لو عايز تنصح حد من غير ما يبان أمر، زوّد please.</p>"
   ],
   [
    "deploy",
    "ينشر (الموقع / التطبيق)",
-   "Deploy to production."
+   "Deploy to production.",
+   "<p>أصلها عسكري: تنشر الجنود في مواقعهم. وفي البرمجة تنشر التطبيق للناس.</p><p>القاعدة الذهبية: محدش يعمل deploy يوم الخميس آخر النهار.</p>"
   ],
   [
    "requirement",
    "متطلب",
-   "Check the requirements first."
+   "Check the requirements first.",
+   "<p>الحاجة اللي لازم تكون موجودة الأول. من require، يتطلب.</p><p>لو اللعبة عايزة 16 جيجا رام وإنت معاك 4، يبقى الـ requirements مش عندك.</p>"
   ]
  ],
  "gloss": [
@@ -112,27 +120,27 @@
   [
    "___ for a free account to get started.",
    "Sign up",
-   "كلمة sign up معناها تعمل حساب جديد. أما log in فبتدخل بحساب موجود أصلًا."
+   "<p>free account to get started، لسه هتبدأ، يبقى هتعمل حساب: Sign up.</p><p>Log in محتاج حساب موجود أصلًا، وبعدها to أو with.</p>"
   ],
   [
    "___ you have the latest version before you continue.",
    "Make sure",
-   "كلمة make sure معناها اتأكد. الجملة أمر، فبدأت بالفعل على طول من غير فاعل."
+   "<p>قبل ما تكمّل، اتأكد إن معاك آخر نسخة: Make sure.</p><p>الجملة أمر، وفي الأوامر الفعل أول كلمة من غير you.</p>"
   ],
   [
    "___ the following command in your terminal.",
    "Run",
-   "الأوامر في الـ terminal بنقول معاها run a command، يعني شغّل الأمر."
+   "<p>مع command و terminal الفعل Run. محدش بيقول open a command ولا do a command.</p>"
   ],
   [
    "We'll ___ the new version to production tonight.",
    "deploy",
-   "كلمة deploy معناها تنزّل النسخة للناس، وكلمة to production بتأكد ده."
+   "<p>to production يعني النسخة اللي الناس بتستخدمها فعلًا. نقلها لهناك deploy.</p><p>install على جهازك إنت، و deploy للعالم.</p>"
   ],
   [
    "It takes 5 minutes to ___ the project.",
    "set up",
-   "كلمة set up معناها تجهّز حاجة لأول مرة. وبعد It takes + وقت بييجي to + فعل."
+   "<p>خمس دقايق عشان <b>تجهّز</b> المشروع: set up.</p><p>بعد It takes 5 minutes to بييجي الفعل على أصله.</p>"
   ]
  ],
  "quiz": [
@@ -145,7 +153,7 @@
     "Sign up = leave the app"
    ],
    1,
-   "كلمة sign up بتعملها مرة واحدة عشان تفتح حساب جديد. وبعدها log in كل مرة عايز تدخل نفس الحساب."
+   "<p>sign up مرة واحدة في العمر لكل موقع، و log in كل يوم.</p><p>التالت قالبهم، ودي أكتر لخبطة بتحصل، لأن الزرارين دايمًا جنب بعض.</p>"
   ],
   [
    "Before ___ the app, install the dependencies.",
@@ -156,7 +164,7 @@
     "ran"
    ],
    2,
-   "كلمة before هنا حرف جر، وبعد حروف الجر الفعل بياخد ing. عشان كده running مش run ولا to run."
+   "<p>before حرف جر هنا، وحروف الجر بتحب بعدها ing: before running.</p><p>لو حطيت فاعل ترجع عادي: before you run.</p>"
   ],
   [
    "\"Make sure you save your work\" means…",
@@ -167,7 +175,7 @@
     "Make your work"
    ],
    1,
-   "كلمة make sure معناها اتأكد، و be certain نفس المعنى. مالهاش علاقة بمعنى make لوحدها (يعمل)."
+   "<p>Make sure = اتأكد = be certain. ماتترجمش make «يعمل»، الاتنين مع بعض معنى واحد.</p><p>Save your work maybe عكسها، دي نصيحة حد عايزك تخسر شغل يوم كامل.</p>"
   ],
   [
    "\"Deploy\" means…",
@@ -178,45 +186,55 @@
     "download the app"
    ],
    1,
-   "كلمة deploy معناها ترفع التطبيق على سيرفر والناس تستخدمه. أما download فالعكس: بتنزّل حاجة على جهازك."
+   "<p>الناس هتستخدمه من على السيرفر: deploy.</p><p>download عكس الاتجاه: حاجة نازلة <b>ليك</b>. و deploy حاجة طالعة <b>للناس</b>.</p>"
   ]
  ],
  "order": [
   {
    "en": "Make sure you have the latest version",
    "ar": "اتأكد إن عندك آخر نسخة",
-   "why": "جملة أمر، فبتبدأ بالفعل Make sure، وبعدها الجملة اللي بتتأكد منها. و latest بتيجي قبل version."
+   "why": "<p>أمر، فأول كلمة Make sure، وبعدها الجملة اللي هتتأكد منها you have.</p><p>latest معناها الأحدث، وقبلها the.</p>"
   },
   {
    "en": "Before running the app install the dependencies",
    "ar": "قبل ما تشغّل التطبيق، نزّل الحاجات اللي محتاجها",
-   "why": "كلمة Before حرف جر هنا، فبعدها running بـ ing. وبعدها الأمر الأساسي install."
+   "why": "<p>Before running the app الأول، وبعده الأمر install the dependencies.</p><p>running بـ ing عشان بعد before.</p>"
   }
  ],
  "translate": [
   {
    "ar": "اتأكد إن عندك آخر نسخة قبل ما تكمّل.",
    "en": "Make sure you have the latest version before you continue.",
-   "why": "بعد كلمة before استخدمنا المضارع you continue رغم إن المعنى جاي قدام."
+   "why": "<p>«قبل ما تكمّل» = before you continue. مضارع عادي، ومن غير will رغم إنه لسه هيحصل.</p><p>«آخر نسخة» = the latest version، مش last. كلمة last ممكن تتفهم إنها النسخة الأخيرة ومفيش بعدها.</p>"
   },
   {
    "ar": "قبل ما تشغّل السيرفر، حط الـ API key بتاعك في الملف.",
    "en": "Before running the server, add your API key to the file.",
-   "why": "لما الفاعل واحد في الجزئين، بنقول Before + ing. وبنقول add something to، يعني ضيف حاجة لحاجة."
+   "why": "<p>«قبل ما تشغّل» = Before running. نفس الشخص بيعمل الاتنين، فمش محتاج you.</p><p>«حط في الملف» = add to the file، والـ add بتاخد to.</p>"
   },
   {
    "ar": "لو ظهرلك error، اقرا الرسالة كويس وبعدين دوّر عليها.",
    "en": "If you get an error, read the message carefully and then search for it.",
-   "why": "نص الشرط مضارع If you get، والنص التاني أمر على طول read. وبنقول search for، يعني دوّر على."
+   "why": "<p>«لو ظهرلك» = If you get. و get هنا يعني جالك.</p><p>وبعدها أمرين: read، و search for. والـ for إجبارية.</p>"
   }
  ],
  "shadow": [
-  "Sign up for a free account.",
-  "Make sure you're logged in.",
-  "Before deploying, run the tests."
+  {
+   "en": "Sign up for a free account.",
+   "why": "<p>Sign up بتتلزق: «ساينَپ». و free account: «فري أكاونت»، من غير وقفة.</p>"
+  },
+  {
+   "en": "Make sure you're logged in.",
+   "why": "<p>Make sure you're: «ميك شور يور»، ورا بعض.</p><p>logged in: «لوجدِن»، الـ d بتلزق في in.</p>"
+  },
+  {
+   "en": "Before deploying, run the tests.",
+   "why": "<p>deploying: «ديپلويِنج»، والـ P بنفَس.</p><p>سكتة عند الفاصلة، وبعدها اضغط على tests.</p>"
+  }
  ],
  "mission": [
   "Write a short README with 4–6 steps for something you know well (an app, a meal, a game). Start each step with an action word (Install, Open, Add…), and include one requirement, one 'Make sure…', one 'Before running…' and one 'If you get an error…' tip.",
-  "كل خطوة تبدأ بفعل: Install / Open / Add. واكتب متطلب واحد، و Make sure، و Before + ing، ونصيحة لو حصل error."
+  "كل خطوة تبدأ بفعل: Install / Open / Add. واكتب متطلب واحد، و Make sure، و Before + ing، ونصيحة لو حصل error.",
+  "<p>اكتب دليل لحاجة إنت خبير فيها بجد، حتى لو بيض مقلي. اللي بيقرا لازم يعرف يعملها من غير ما يكلمك.</p><p>مثال: How to make perfect tea. Requirement: a clean cup.</p><p>1. Boil the water. 2. Before adding the sugar, ask your guest.</p><p>3. Add the tea and make sure the water is still very hot. 4. Wait for three minutes.</p><p>If you get an error and the tea tastes like water, use two tea bags next time.</p><p>كل خطوة أولها فعل على أصله، من غير you.</p>"
  ]
 }

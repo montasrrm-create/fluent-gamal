@@ -153,42 +153,50 @@
      {
       "en": "prompt",
       "ar": "التعليمات اللي بتكتبها للـ AI",
-      "ex": "Write a clear prompt."
+      "ex": "Write a clear prompt.",
+      "why": "<p>التعليمات اللي بتكتبها للـ AI. كل ما وضّحت، كل ما وفّرت.</p><p>وهي نفس الكلمة اللي بتتقال في المسرح للملقّن اللي بيفكّر الممثل بالكلام.</p>"
      },
      {
       "en": "context",
       "ar": "الخلفية / المعلومات اللي حوالين الطلب",
-      "ex": "Give the model more context."
+      "ex": "Give the model more context.",
+      "why": "<p>الخلفية: مين، وليه، ولمين. من غيرها الموديل بيخمّن.</p><p>زي ما صاحبك يدخل يقولك «مش هتصدق عمل إيه!»، وإنت مش عارف مين أصلًا.</p>"
      },
      {
       "en": "hallucinate",
       "ar": "يخترع معلومة مش حقيقية بثقة",
-      "ex": "AI models can hallucinate facts."
+      "ex": "AI models can hallucinate facts.",
+      "why": "<p>بيألّف وهو واثق. زي الطالب اللي ماذاكرش وكتب صفحتين.</p>"
      },
      {
       "en": "output",
       "ar": "الناتج",
-      "ex": "The output was too long."
+      "ex": "The output was too long.",
+      "why": "<p>out + put: اللي طلع. وعكسها input، اللي دخلته إنت.</p><p>لو دخّلت كلام فاضي، هيطلع كلام فاضي.</p>"
      },
      {
       "en": "fine-tune",
       "ar": "يدرّب موديل زيادة على داتا معينة",
-      "ex": "They fine-tuned the model on medical data."
+      "ex": "They fine-tuned the model on medical data.",
+      "why": "<p>fine هنا دقيق، و tune يظبط، زي ظبط أوتار العود.</p><p>موديل متعلم عام، وبيتدرّب زيادة على حاجة واحدة.</p>"
      },
      {
       "en": "token",
       "ar": "حتة صغيرة من الكلام الموديل بيقراها",
-      "ex": "Long prompts use more tokens."
+      "ex": "Long prompts use more tokens.",
+      "why": "<p>حتة صغيرة من النص، ساعات كلمة وساعات نص كلمة. الموديل بيقرا ويتحاسب بيها.</p><p>زي عدّاد التاكسي: كل ما طوّلت، زاد.</p>"
      },
      {
       "en": "edge case",
       "ar": "حالة نادرة على الأطراف",
-      "ex": "Test the edge cases."
+      "ex": "Test the edge cases.",
+      "why": "<p>الحالة الغريبة اللي على الحافة: زبون عايز يحجز لـ 200 شخص، أو اسمه من حرف واحد.</p><p>المبرمج الشاطر بيدوّر عليها قبل ما هي تلاقيه.</p>"
      },
      {
       "en": "iterate",
       "ar": "تعدّل وتجرّب تاني وتالت",
-      "ex": "Iterate on your prompt."
+      "ex": "Iterate on your prompt.",
+      "why": "<p>تجرّب، تعدّل، تجرّب تاني. زي أول كوباية قهوة عملتها في حياتك وعاشر واحدة.</p><p>وبعدها on.</p>"
      }
     ]
    }
@@ -199,27 +207,33 @@
     "pairs": [
      [
       "prompt",
-      "التعليمات اللي بتكتبها للـ AI"
+      "التعليمات اللي بتكتبها للـ AI",
+      "<p>التعليمات اللي بتكتبها للـ AI. كل ما وضّحت، كل ما وفّرت.</p><p>وهي نفس الكلمة اللي بتتقال في المسرح للملقّن اللي بيفكّر الممثل بالكلام.</p>"
      ],
      [
       "context",
-      "الخلفية / المعلومات اللي حوالين الطلب"
+      "الخلفية / المعلومات اللي حوالين الطلب",
+      "<p>الخلفية: مين، وليه، ولمين. من غيرها الموديل بيخمّن.</p><p>زي ما صاحبك يدخل يقولك «مش هتصدق عمل إيه!»، وإنت مش عارف مين أصلًا.</p>"
      ],
      [
       "hallucinate",
-      "يخترع معلومة مش حقيقية بثقة"
+      "يخترع معلومة مش حقيقية بثقة",
+      "<p>بيألّف وهو واثق. زي الطالب اللي ماذاكرش وكتب صفحتين.</p>"
      ],
      [
       "output",
-      "الناتج"
+      "الناتج",
+      "<p>out + put: اللي طلع. وعكسها input، اللي دخلته إنت.</p><p>لو دخّلت كلام فاضي، هيطلع كلام فاضي.</p>"
      ],
      [
       "fine-tune",
-      "يدرّب موديل زيادة على داتا معينة"
+      "يدرّب موديل زيادة على داتا معينة",
+      "<p>fine هنا دقيق، و tune يظبط، زي ظبط أوتار العود.</p><p>موديل متعلم عام، وبيتدرّب زيادة على حاجة واحدة.</p>"
      ],
      [
       "token",
-      "حتة صغيرة من الكلام الموديل بيقراها"
+      "حتة صغيرة من الكلام الموديل بيقراها",
+      "<p>حتة صغيرة من النص، ساعات كلمة وساعات نص كلمة. الموديل بيقرا ويتحاسب بيها.</p><p>زي عدّاد التاكسي: كل ما طوّلت، زاد.</p>"
      ]
     ]
    }
@@ -231,27 +245,27 @@
      {
       "text": "The AI invented a fake study. It ___ .",
       "answer": "hallucinated",
-      "why": "كلمة hallucinated معناها ألّف معلومة، و invented a fake study بتشرحها."
+      "why": "<p>اخترع دراسة مش موجودة: hallucinated.</p><p>الفعل ماضي لأن الاختراع حصل (invented).</p>"
      },
      {
       "text": "Give the model more ___: who, what, for whom.",
       "answer": "context",
-      "why": "كلمة context معناها الخلفية والتفاصيل: مين، وإيه، ولمين."
+      "why": "<p>مين، وإيه، ولمين: دي تفاصيل الخلفية، context.</p><p>output اللي بيطلع <b>منه</b>، والجملة عن حاجة بتديها <b>له</b>.</p>"
      },
      {
       "text": "Your first prompt isn't perfect. ___ on it.",
       "answer": "Iterate",
-      "why": "كلمة Iterate معناها عدّل وجرّب تاني، وبعدها on. الجملة أمر، فبدأت بالفعل."
+      "why": "<p>أول محاولة مش مثالية، فعدّل عليها: Iterate on.</p><p>كلمة on بعد الفراغ دليل، لأن iterate بتيجي معاها.</p>"
      },
      {
       "text": "The ___ was too long, so I asked for a summary.",
       "answer": "output",
-      "why": "كلمة output معناها اللي الموديل طلّعه. كان طويل، فطلب ملخص."
+      "why": "<p>كان طويل فطلبت ملخص. اللي بيطلع من الموديل: output.</p><p>prompt إنت اللي كاتبه، فلو طويل، المشكلة عندك!</p>"
      },
      {
       "text": "A rare, strange situation is called an ___.",
       "answer": "edge case",
-      "why": "كلمة edge case معناها حالة نادرة، و rare بتشرحها. و an لأن أولها صوت متحرك."
+      "why": "<p>نادرة وغريبة: edge case. و edge يعني حافة.</p><p>وقبلها an لأن edge أولها صوت متحرك.</p>"
      }
     ]
    }
@@ -269,7 +283,7 @@
        "Tell me everything."
       ],
       "answer": 1,
-      "why": "الطلب ده محدد: العدد 5، والشكل captions، والمكان، والجمهور طلبة. كل ما الطلب يوضح، الموديل يخمّن أقل."
+      "why": "<p>الاختيار التاني قال كام، وإيه، وفين، ولمين. الموديل مش محتاج يخمّن حاجة.</p><p>Coffee!!! بتلات علامات تعجب بتوصّل حماسك، بس الموديل برضه مش فاهم عايز إيه.</p>"
      },
      {
       "q": "\"Avoid ___ difficult words.\"",
@@ -280,7 +294,7 @@
        "used"
       ],
       "answer": 1,
-      "why": "كلمة avoid بعدها ing دايمًا: avoid using. أما to use فبتيجي بعد أفعال زي want و decide."
+      "why": "<p>avoid بتاخد ing دايمًا: avoid using.</p><p>to use منطقية بالعربي («تجنّب أن»)، بس الإنجليزي قرر كده وخلاص.</p>"
      },
      {
       "q": "'Hallucinate' in AI means…",
@@ -291,7 +305,7 @@
        "it repeats the prompt"
       ],
       "answer": 1,
-      "why": "الموديل بيألّف معلومة غلط وبيقولها بثقة. عشان كده بنطلب منه يقول إنه مش عارف لو مش متأكد."
+      "why": "<p>معلومة غلط ومعاها ثقة. والثقة هي اللي بتخدع.</p><p>عشان كده قوله في الـ prompt: لو مش متأكد، قول «مش عارف».</p>"
      },
      {
       "q": "Which AI project would YOU build first?",
@@ -302,7 +316,7 @@
        "An app that reads chats and describes personalities"
       ],
       "answer": null,
-      "why": "كلها مشاريع حقيقية، فمفيش غلط. اختار اللي هتستخدمه إنت بنفسك، لأنك هتعرف عيوبه: <span class=\"en\">I'd build… because…</span>"
+      "why": "<p>اختار اللي هتستخدمه إنت كل يوم، لأنك هتبقى أول زبون وأول ناقد.</p><p>I'd build the rap app, because I can't rap, and my friends know it.</p>"
      }
     ]
    }
@@ -314,17 +328,17 @@
      {
       "en": "Avoid using technical words",
       "ar": "ابعد عن الكلمات التقنية",
-      "why": "كلمة Avoid بعدها ing: using. والصفة technical قبل words."
+      "why": "<p>Avoid، وبعدها using، وبعدها technical words.</p><p>الصفة technical قبل words.</p>"
      },
      {
       "en": "Ask it to explain step by step",
       "ar": "اطلب منه يشرح خطوة بخطوة",
-      "why": "كلمة ask + حد + to + فعل: Ask it to explain. و step by step في الآخر."
+      "why": "<p>Ask it، وبعدها to explain، وبعدها step by step.</p><p>ask + شخص + to + فعل.</p>"
      },
      {
       "en": "Give the model more context",
       "ar": "ادّي الموديل تفاصيل أكتر عن طلبك",
-      "why": "كلمة Give بعدها الشخص أو الحاجة، وبعدها اللي هتدّيه: the model، وبعدها more context."
+      "why": "<p>Give، وبعدها the model، وبعدها more context.</p><p>لو عكست، لازم to: Give more context to the model.</p>"
      }
     ]
    }
@@ -336,17 +350,17 @@
      {
       "ar": "ادّي الموديل تفاصيل أكتر: مين الجمهور، وعايز الشكل إزاي.",
       "en": "Give the model more context: who the audience is and what format you want.",
-      "why": "كلمة who the audience is ترتيبها عادي، is في الآخر، لأنه مش سؤال مباشر."
+      "why": "<p>«مين الجمهور» جوه جملة، فالترتيب عادي: who the audience <b>is</b>. مش who is the audience.</p><p>و what format you want نفس الفكرة، من غير do.</p>"
      },
      {
       "ar": "ابعد عن الكلام التقني، وخلّي كل إجابة أقل من عشرين كلمة.",
       "en": "Avoid using technical words, and keep each answer under twenty words.",
-      "why": "كلمة Avoid بعدها ing. و keep + حاجة + وصف: خلّيها كده."
+      "why": "<p>«ابعد عن» = Avoid using. و«خلّي كل إجابة أقل من» = keep each answer under.</p><p>each بعدها مفرد: answer.</p>"
      },
      {
       "ar": "أول prompt نادرًا ما بيكون أحسن واحد، فعدّل وجرّب تاني.",
       "en": "Your first prompt is rarely your best one, so iterate on it.",
-      "why": "كلمة rarely معناها نادرًا، وبتيجي بعد is. و best one اختصار لـ best prompt."
+      "why": "<p>rarely معناها نادرًا، وهي نفسها نفي، فماتزوّدش not.</p><p>«أحسن واحد» = your best one. و so للنتيجة.</p>"
      }
     ]
    }
@@ -356,13 +370,16 @@
    "data": {
     "items": [
      {
-      "en": "Give the model the role, the task, the audience and the format."
+      "en": "Give the model the role, the task, the audience and the format.",
+      "why": "<p>أربع حاجات في قايمة: صوتك يطلع في كل واحدة، وينزل في الأخيرة format.</p><p>audience: «أوديِنس».</p>"
      },
      {
-      "en": "Avoid using technical words."
+      "en": "Avoid using technical words.",
+      "why": "<p>Avoid using بتتلزق: «أَڤويد‌يوزِنج».</p><p>technical: «تِكنِكَل»، الـ ch هنا k.</p>"
      },
      {
-      "en": "Your first prompt is rarely your best one."
+      "en": "Your first prompt is rarely your best one.",
+      "why": "<p>rarely: «رِيرلي»، صعبة شوية، قولها ببطء الأول.</p><p>واضغط على first وعلى best، عشان المقارنة تبان.</p>"
      }
     ]
    }
@@ -381,7 +398,8 @@
      "token",
      "edge case",
      "iterate"
-    ]
+    ],
+    "why": "<p>اكتب واحد هتجربه فعلًا النهارده، وبعدها قارن الرد بأول سؤال كنت هتكتبه.</p><p>مثال: You are a friendly English teacher. Write ten short sentences about football for an A2 student who loves Al Ahly.</p><p>Avoid using rare words. Keep each sentence under eight words. If you aren't sure about a fact, say so.</p><p>If the sentences are boring, I'll ask it to add a joke about the referee.</p><p>الدور، والمهمة، والجمهور، والشكل. الأربعة موجودين؟ يبقى جاهز.</p>"
    }
   }
  ],

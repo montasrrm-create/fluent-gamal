@@ -9,7 +9,7 @@ id: "<track>-p<n or slug>" e.g. "hp-p01", "st-p-pricing" (lowercase). The track 
 Fields (unknown fields are rejected):
 - ar (plain, required): Arabic title, may contain English words. 3–120 chars.
 - min (int 3–30, required): minutes. lvl (required): CEFR level, one of ${LEVELS.join(", ")}.
-- intro (rich, optional, ≤800): what the learner will get, shown above the story. Two or three short sentences; the app puts each on its own line.
+- intro (rich, optional): the opening shown above the story. Drop the learner straight into the situation so they want to know what happens; the app puts each sentence on its own line.
 ${LESSON_STEPS.map(s => s.guide).join("\n")}
 - drill (optional): id of a grammar unit to practise inside the lesson (built-in: ${BUILTIN_GRAMMAR_IDS.join(", ")}; or an uploaded "g-p-..." unit that exists).
 Lesson steps shown to the learner: story → passage (if given) → skill → note → words → matching → gaps → quiz → grammar drill → order → translate → shadow → mission (AI feedback) → done.
@@ -18,11 +18,11 @@ Lesson steps shown to the learner: story → passage (if given) → skill → no
 id: "g-p-<slug>" e.g. "g-p-mixed-cond". Fields:
 - t: track id (theme + icon). lvl (required): CEFR level, one of ${LEVELS.join(", ")}.
 - en (plain): English name of the rule. ar (plain): Arabic title.
-- hook (rich): 1–2 Arabic sentences why it matters. rule (rich, ≤8000): the full explanation, laid out: formula box, then when to use it, how to build it, how it differs from the look-alike, and the common mistakes, with examples.
+- hook (rich): a situation, a funny mistake or a question that makes the learner curious about the rule; never a speech about how important it is. rule (rich): the full explanation, laid out: formula box, then when to use it, how to build it, how it differs from the look-alike, and the common mistakes, with examples.
 - ex (optional, 1–6): English example sentences.
-- items (6–60, aim for 12–20): ["English sentence with the tested part in {curly braces} exactly once", ["3–5 wrong options"], "Arabic meaning of the full sentence", "why (rich Arabic, REQUIRED): why the braces hold this and not the wrong options"].
+- items (6–60, aim for 12–20): ["English sentence with the tested part in {curly braces} exactly once", ["3–5 wrong options"], "Arabic meaning of the full sentence", "why (rich Arabic, REQUIRED): why the braces hold this and not the wrong options, explained in full"].
   The engine turns EVERY item into 7 question formats (multiple choice, true/false, spot the mistake, type it, reorder, listen, translate),
-  so: each wrong option must make a wrong sentence when it replaces the braces; keep the braced part short (1–4 words); use "—" as the
+  so: each wrong option must make a wrong sentence when it replaces the braces; the braced part is 1–4 words, because it becomes a button; use "—" as the
   answer or an option to mean "no word here" (zero article).
 - A test/exam = a grammar unit whose items mix several rules (ar like "اختبار B1: الأزمنة"), played the same way.
 

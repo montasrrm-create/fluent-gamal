@@ -18,42 +18,50 @@
   [
    "however",
    "لكن / ومع ذلك (في أول الجملة)",
-   "It's cheap. However, it's slow."
+   "It's cheap. However, it's slow.",
+   "<p>«بس» أو «ومع ذلك»، بين جملتين كل واحدة كاملة لوحدها.</p><p>شكلها ثابت: نقطة قبلها وفاصلة بعدها. It's cheap. However, it's slow.</p><p>في الكلام مع صحابك but أسهل، و however للكتابة والشغل.</p>"
   ],
   [
    "although",
    "بالرغم إن",
-   "Although it rained, we played football."
+   "Although it rained, we played football.",
+   "<p>بعدها جملة فيها فاعل وفعل، ومعناها إن اللي جاي مش متوقع.</p><p>بالعربي «بالرغم إن… إلا إن»، وده بيخلينا نزوّد but. بالإنجليزي واحدة بس تكفي.</p>"
   ],
   [
    "whereas",
    "في حين إن",
-   "I like tea, whereas she likes coffee."
+   "I like tea, whereas she likes coffee.",
+   "<p>بتحط اتنين جنب بعض وتقول كل واحد شكل. زي مقارنة بينك وبين أخوك اللي مابيرتبش سريره.</p><p>أخت while في المعنى ده، بس رسمية أكتر.</p>"
   ],
   [
    "therefore",
    "وعشان كده / بالتالي",
-   "He was late. Therefore, he missed it."
+   "He was late. Therefore, he missed it.",
+   "<p>«عشان كده»: قبلها السبب وبعدها النتيجة.</p><p>أخت so، بس بتحب نقطة قبلها وفاصلة بعدها.</p>"
   ],
   [
    "due to",
    "بسبب",
-   "The flight was delayed due to the weather."
+   "The flight was delayed due to the weather.",
+   "<p>«بسبب»، وبعدها <b>اسم</b> مش جملة: due to the weather.</p><p>لو عايز جملة كاملة استخدم because.</p>"
   ],
   [
    "algorithm",
    "الخوارزمية",
-   "The algorithm decides what you see."
+   "The algorithm decides what you see.",
+   "<p>مجموعة قواعد الكمبيوتر بيمشي عليها عشان يقرر. على السوشيال ميديا هو اللي بيختار فيديوهاتك.</p><p>اللي بتلاقيه عارف إنك بتفكر في كنافة قبل ما تقول.</p>"
   ],
   [
    "engagement",
    "التفاعل",
-   "This post has high engagement."
+   "This post has high engagement.",
+   "<p>كل حاجة الناس بتعملها على البوست: لايك، كومنت، شير.</p><p>وخد بالك، هي نفسها بتتقال على الخطوبة! السياق بيفرق.</p>"
   ],
   [
    "addictive",
    "بيسبب إدمان",
-   "Social media is very addictive."
+   "Social media is very addictive.",
+   "<p>الحاجة نفسها اللي بتدمن عليها: addictive. والشخص اللي أدمن addicted.</p><p>أنا addicted للشوكولاتة، والشوكولاتة addictive.</p>"
   ]
  ],
  "gloss": [
@@ -93,27 +101,27 @@
   [
    "___ the app is free, the company makes billions.",
    "Although",
-   "بعدها جملة كاملة the app is free، والمعنى رغم إن، فبنقول Although."
+   "<p>ببلاش، ومع ذلك بتكسب مليارات. فكرتين عكس بعض، وبعد الفراغ جملة كاملة the app is free، فـ Although.</p><p>However معناها قريب، بس محتاجة نقطة قبلها وفاصلة بعدها، ومش بتربط جملتين كده.</p>"
   ],
   [
    "The match was cancelled ___ the bad weather.",
    "due to",
-   "كلمة due to معناها بسبب، وبعدها اسم the bad weather."
+   "<p>الماتش اتلغى، والسبب الجو. بعد الفراغ اسم the bad weather مش جملة، يبقى due to.</p><p>because كانت هتنفع لو كملت بفعل: because the weather was bad.</p>"
   ],
   [
    "He studied hard. ___, he passed easily.",
    "Therefore",
-   "النجاح نتيجة المذاكرة، و Therefore معناها «عشان كده». أما However فللعكس."
+   "<p>ذاكر كويس، والنتيجة نجح. سبب ونتيجة: Therefore.</p><p>However بتقول إن حصل عكس المتوقع. ولو ذاكر ونجح، فين المفاجأة؟</p>"
   ],
   [
    "I love YouTube, ___ my brother prefers TikTok.",
    "whereas",
-   "كلمة whereas بتقارن بين اتنين مختلفين: أنا كذا، في حين إن أخويا كذا."
+   "<p>أنا يوتيوب وهو تيك توك. مقارنة بين اتنين مختلفين: whereas.</p><p>therefore كانت هتخلي أخوك اختار تيك توك <b>عشان</b> إنت بتحب يوتيوب. ممكن والله، بس ده مش قصد الجملة.</p>"
   ],
   [
    "The video was great. ___, nobody watched it.",
    "However",
-   "الفيديو حلو بس محدش شافه، وده تناقض. وفيه نقطة قبلها وفاصلة بعدها، فبنقول However."
+   "<p>الفيديو جامد، ومحدش شافه. تناقض محزن: However.</p><p>وشكل الجملة بيأكد: نقطة قبل الفراغ وفاصلة بعده.</p><p>Although ماينفعش بعدها فاصلة على طول.</p>"
   ]
  ],
  "quiz": [
@@ -126,7 +134,7 @@
     "Even"
    ],
    1,
-   "<b>Despite</b> + ing / اسم. أما <b>Although</b> فلازم بعدها جملة: Although he was exhausted…"
+   "<p>بعد الفراغ being، يعني فعل بـ ing، فمحتاجين Despite. هي بتحب بعدها اسم أو ing.</p><p>Although محتاجة جملة كاملة: Although he was exhausted.</p><p>كلمة Even لوحدها معناها «حتى»، وماتربطش كده.</p>"
   ],
   [
    "Which is correct?",
@@ -137,7 +145,7 @@
     "However it's cheap, it's bad."
    ],
    1,
-   "⚠️ ماتجمعش <b>although</b> و <b>but</b> في جملة واحدة. دي غلطة عربي شائعة («بالرغم… إلا إن»)."
+   "<p>في العربي بنقول «بالرغم إنه رخيص، <b>بس</b> وحش»، فبنزوّد but من غير ما نحس. في الإنجليزي Although شالت المعنى كله، فزيادة but غلط.</p><p>يا تقول Although it's cheap, it's bad. يا تقول It's cheap, but it's bad.</p><p>وآخر اختيار However مابتبدأش جملة بالشكل ده.</p>"
   ],
   [
    "The flight was delayed ___ a technical problem.",
@@ -148,7 +156,7 @@
     "although"
    ],
    1,
-   "بعدها اسم (a technical problem) مش جملة، فبنقول due to. أما because فبعدها جملة، و therefore معناها عشان كده."
+   "<p>technical problem اسم، فـ due to.</p><p>because كانت هتبقى صح لو فيه of بعدها، أو جملة: because there was a problem.</p>"
   ],
   [
    "High ___ means many likes, comments and shares.",
@@ -159,45 +167,55 @@
     "profit"
    ],
    1,
-   "كلمة engagement معناها تفاعل الناس: لايكات وكومنتات ومشاركات. أما algorithm فهو النظام اللي بيختار يعرض إيه."
+   "<p>الجملة نفسها تعريف: لايكات وكومنتات وشير = engagement.</p><p>الـ algorithm هو اللي بيبص على الـ engagement ويقرر يعرض الفيديو لمين.</p>"
   ]
  ],
  "order": [
   {
    "en": "Although it's free it makes millions",
    "ar": "رغم إنه ببلاش، بيكسب ملايين",
-   "why": "نبدأ بـ Although + جملة، وبعدها الجملة الأساسية من غير but."
+   "why": "<p>Although it's free، وبعدها على طول it makes millions. ومن غير but في النص.</p><p>ممكن تقلبها: It makes millions although it's free.</p>"
   },
   {
    "en": "However the app is very addictive",
    "ar": "ومع ذلك، التطبيق بيسبب إدمان جامد",
-   "why": "كلمة However في أول الجملة وبعدها فاصلة، وبعدها ترتيب عادي."
+   "why": "<p>However في الأول، وبعدها الجملة بترتيبها العادي: the app is، وبعدها very addictive.</p><p>في الكتابة حط فاصلة بعد However.</p>"
   }
  ],
  "translate": [
   {
    "ar": "رغم إن التطبيق ببلاش، بيكسب مليارات من وقتنا.",
    "en": "Although the app is free, it makes billions from our time.",
-   "why": "كلمة Although كفاية للتناقض، فمابنزوّدش but. و makes بالـ s لأن it مفرد."
+   "why": "<p>«رغم إن… بيكسب»: كلمة واحدة Although في الأول، والتاني من غير but.</p><p>makes بالـ s، لأن the app مفرد. و from our time هي النكتة الحزينة: بندفع بوقتنا.</p>"
   },
   {
    "ar": "التطبيق بيسبب إدمان، عشان كده لازم أحط حدود لنفسي.",
    "en": "The app is addictive; therefore, I need to set limits for myself.",
-   "why": "كلمة therefore بتربط السبب بالنتيجة. و addictive معناها بيسبب إدمان، للحاجة مش للشخص."
+   "why": "<p>«بيسبب إدمان» كلمة واحدة: addictive.</p><p>«عشان كده» = therefore. و«أحط حدود» = set limits، بالفعل set.</p>"
   },
   {
    "ar": "إنستجرام بيوريك الناس اللي متابعهم، في حين إن تيك توك بيوريك ناس غريبة.",
    "en": "Instagram shows you people you follow, whereas TikTok shows you strangers.",
-   "why": "كلمة whereas بتقارن بين الاتنين. و people you follow فيها «اللي» محذوفة وده عادي."
+   "why": "<p>جزئين ميزانهم واحد: Instagram shows you، وبعدها whereas، وبعدها TikTok shows you.</p><p>«الناس اللي متابعهم» = people you follow. كلمة who ممكن تتشال هنا.</p>"
   }
  ],
  "shadow": [
-  "Although the app is free, it makes billions.",
-  "However, it's extremely addictive.",
-  "Despite having millions of followers, he isn't happy."
+  {
+   "en": "Although the app is free, it makes billions.",
+   "why": "<p>Although «أولذو»، والـ th فيها زي حرف الذال.</p><p>خد سكتة عند الفاصلة، وبعدها اضغط على millions أو billions.</p>"
+  },
+  {
+   "en": "However, it's extremely addictive.",
+   "why": "<p>However ضغطها على النص: «هاوإڤَر». وبعدها سكتة.</p><p>و extremely addictive بتتلزق: «إكستريملي‌أَدِكتِڤ».</p>"
+  },
+  {
+   "en": "Despite having millions of followers, he isn't happy.",
+   "why": "<p>Despite ضغطها على الآخر: «دِسپايت».</p><p>والجملة طويلة، فقسّمها عند الفاصلة، وقول he isn't happy بهدوء. هنا اللحظة الدرامية.</p>"
+  }
  ],
  "mission": [
   "Analyse your own phone habits. Which app takes most of your time, and why is it so addictive? What's good, what's bad, and what limit will you set? Use 4 linking words (although, however, therefore, whereas, due to).",
-  "4–6 جمل. مثال: Although Instagram helps me…, it's very addictive due to… Therefore, I will…"
+  "4–6 جمل. مثال: Although Instagram helps me…, it's very addictive due to… Therefore, I will…",
+  "<p>افتح Screen Time في موبايلك وشوف الرقم الحقيقي. هيصدمك، وهيبقى أحلى أول جملة.</p><p>مثال: I spend three hours a day on TikTok. Although it makes me laugh, it's very addictive due to the endless videos.</p><p>Instagram shows me my friends, whereas TikTok shows me a man cleaning carpets. However, I love that man.</p><p>Therefore, I will only open the app after dinner.</p><p>راجع: بعد although مفيش but، وبعد due to اسم مش جملة.</p>"
  ]
 }

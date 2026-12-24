@@ -1,12 +1,14 @@
 // قول ورايا: the learner hears an English sentence (normal or slow), then says it into the mic and gets a score.
 import { z } from "zod";
-import { arabic, english } from "@schema/text";
+import { arabic, english, why } from "@schema/text";
 import { defineKind } from "../_core/kind";
 
 const Item = z.object({
   en: english(160),
   /** optional Egyptian Arabic meaning, shown under the sentence */
   ar: arabic(200, 1).optional(),
+  /** how the sentence really sounds */
+  why: why(),
 }).strict();
 
 export const ShadowData = z.object({
@@ -29,5 +31,6 @@ export default defineKind<ShadowData, ShadowItem>({
   itemKey: (_item, i) => String(i),
   points: { firstTry: 15, retry: 15 },
   says: data => data.items.map(i => i.en),
-  mistakes: (item, key) => [{ id: `s:${key}`, mistake: { t: "say", en: item.en } }],
+  why: item => item.why,
+  mistakes: (item, key) => [{ id: `s:${key}`, mistake: { t: "say", en: item.en, why: item.why } }],
 });

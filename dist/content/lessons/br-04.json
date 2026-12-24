@@ -136,32 +136,38 @@
      {
       "en": "whatcha",
       "ar": "what are you: إنت بـ… إيه؟",
-      "ex": "Whatcha gonna do?"
+      "ex": "Whatcha gonna do?",
+      "why": "<p>What are you أو What do you لما تتقال بسرعة. اسمعها بودنك «واتشا».</p><p>للكلام والشات بس.</p>"
      },
      {
       "en": "lemme",
       "ar": "let me: سيبني، خلّيني",
-      "ex": "Lemme see that."
+      "ex": "Lemme see that.",
+      "why": "<p>let me اتلزقوا. بعدها الفعل على أصله: Lemme see.</p>"
      },
      {
       "en": "gimme",
       "ar": "give me: اديني",
-      "ex": "Gimme five!"
+      "ex": "Gimme five!",
+      "why": "<p>give me اتلزقوا. Gimme five يعني اضرب كفك في كفي.</p><p>لو طلبت بيها من حد غريب، زوّد please، عشان ماتبانش أمر.</p>"
      },
      {
       "en": "dunno",
       "ar": "don't know: مش عارف",
-      "ex": "I dunno where he is."
+      "ex": "I dunno where he is.",
+      "why": "<p>don't know من غير نَفَس. I dunno، وغالبًا معاها هزة كتف.</p>"
      },
      {
       "en": "kinda",
       "ar": "kind of = شوية / نوعًا ما",
-      "ex": "I'm kinda tired."
+      "ex": "I'm kinda tired.",
+      "why": "<p>kind of. «شوية» أو «يعني كده».</p><p>kind لوحدها طيب، فمالهاش علاقة.</p>"
      },
      {
       "en": "y'know",
       "ar": "you know = إنت عارف",
-      "ex": "It's, y'know, complicated."
+      "ex": "It's, y'know, complicated.",
+      "why": "<p>you know. حشو لطيف زي «يعني» و«إنت عارف».</p><p>كل كام جملة مرة. لو كترت، you know, it's, you know…</p>"
      }
     ]
    }
@@ -172,27 +178,33 @@
     "pairs": [
      [
       "whatcha",
-      "what are you: إنت بـ… إيه؟"
+      "what are you: إنت بـ… إيه؟",
+      "<p>What are you أو What do you لما تتقال بسرعة. اسمعها بودنك «واتشا».</p><p>للكلام والشات بس.</p>"
      ],
      [
       "lemme",
-      "let me: سيبني، خلّيني"
+      "let me: سيبني، خلّيني",
+      "<p>let me اتلزقوا. بعدها الفعل على أصله: Lemme see.</p>"
      ],
      [
       "gimme",
-      "give me: اديني"
+      "give me: اديني",
+      "<p>give me اتلزقوا. Gimme five يعني اضرب كفك في كفي.</p><p>لو طلبت بيها من حد غريب، زوّد please، عشان ماتبانش أمر.</p>"
      ],
      [
       "dunno",
-      "don't know: مش عارف"
+      "don't know: مش عارف",
+      "<p>don't know من غير نَفَس. I dunno، وغالبًا معاها هزة كتف.</p>"
      ],
      [
       "kinda",
-      "kind of = شوية / نوعًا ما"
+      "kind of = شوية / نوعًا ما",
+      "<p>kind of. «شوية» أو «يعني كده».</p><p>kind لوحدها طيب، فمالهاش علاقة.</p>"
      ],
      [
       "y'know",
-      "you know = إنت عارف"
+      "you know = إنت عارف",
+      "<p>you know. حشو لطيف زي «يعني» و«إنت عارف».</p><p>كل كام جملة مرة. لو كترت، you know, it's, you know…</p>"
      ]
     ]
    }
@@ -204,22 +216,22 @@
      {
       "text": "___ doing tonight? Wanna hang out?",
       "answer": "Whatcha",
-      "why": "كلمة Whatcha هي What are you بالنطق السريع، وبعدها doing."
+      "why": "<p>بعد الفراغ doing، فمحتاجين What are you: Whatcha.</p><p>والسؤال الكامل: What are you doing tonight?</p>"
      },
      {
       "text": "I ___ — maybe he's at home.",
       "answer": "dunno",
-      "why": "كلمة dunno هي don't know بالنطق السريع. و maybe بتأكد إنه مش عارف."
+      "why": "<p>maybe he's at home، يعني مش متأكد: dunno.</p><p>قبلها I، و I dunno هي I don't know.</p>"
      },
      {
       "text": "___ think about it and call you back.",
       "answer": "Lemme",
-      "why": "كلمة Lemme هي Let me بالنطق السريع، وبعدها الفعل على أصله."
+      "why": "<p>think على أصلها بعد الفراغ، يبقى Let me: Lemme.</p><p>Gimme بعدها حاجة، زي Gimme a minute.</p>"
      },
      {
       "text": "I'm ___ hungry. Let's eat.",
       "answer": "kinda",
-      "why": "كلمة kinda هي kind of بالنطق السريع، ومعناها شوية، وبتيجي قبل الصفة."
+      "why": "<p>قبل صفة hungry، ومعناها «شوية»: kinda.</p><p>وغالبًا kinda hungry عند المصريين معناها «هاكل الترابيزة».</p>"
      }
     ]
    }
@@ -237,7 +249,7 @@
        "Go in a second"
       ],
       "answer": 0,
-      "why": "كلمة gimme هي give me بالنطق السريع، و sec اختصار second. يعني استنى ثانية."
+      "why": "<p>give me + a second. استنى ثانية.</p><p>الـ sec دي ساعات بتطلع ربع ساعة، بس الترجمة صح.</p>"
      },
      {
       "q": "\"Whatcha want?\" =",
@@ -248,7 +260,7 @@
        "What a want"
       ],
       "answer": 1,
-      "why": "كلمة whatcha هنا هي what do you، وبعدها want. و What you want ناقصها المساعد do."
+      "why": "<p>قبل want محتاجين do: What do you want. و whatcha بتبلع do you أو are you، واللي بعدها بيقولك أنهي واحدة:</p><ul><li>Whatcha want؟ يبقى do</li><li>Whatcha doing؟ يبقى are</li></ul>"
      },
      {
       "q": "\"I'm kinda busy\" means…",
@@ -259,7 +271,7 @@
        "I'm kind"
       ],
       "answer": 1,
-      "why": "كلمة kinda هي kind of، ومعناها شوية أو نوعًا ما. مش زي very، ومالهاش علاقة بمعنى kind (طيب)."
+      "why": "<p>kinda = شوية. مش جدًا ومش لأ، في النص.</p><p>وساعات بتبقى أدب: kinda busy يعني «مش فاضيلك خالص».</p>"
      },
      {
       "q": "Which is fine in a job email?",
@@ -270,7 +282,7 @@
        "Gimme info"
       ],
       "answer": 2,
-      "why": "إيميل الشغل رسمي، فبنكتب الكلام كامل: Please let me know. أما dunno و lemme و gimme فللكلام مع الصحاب."
+      "why": "<p>الإيميل الرسمي عايز الكلمات كاملة ومعاها please.</p><p>Gimme info لمدير التوظيف؟ هيديك info فعلًا: إنك مش مقبول.</p>"
      },
      {
       "q": "Ziko says: \"Say 'I'm excited', not 'I'm nervous'.\" Why?",
@@ -281,7 +293,7 @@
        "To lie to the crowd"
       ],
       "answer": 1,
-      "why": "الإحساسين في الجسم واحد: قلبك بيدق بسرعة. لما تسمّيه حماس بدل توتر، دماغك بيشوفه فرصة مش خطر. ده اسمه reframing."
+      "why": "<p>قلبك بيدق في الحالتين. الفرق الاسم اللي بتدّيه للدقة: خوف ولا حماس.</p><p>وده مش كدب على الجمهور، ده كلام بينك وبين نفسك. جربه قبل أول مكالمة إنجليزي.</p>"
      }
     ]
    }
@@ -293,12 +305,12 @@
      {
       "en": "Let me think about it",
       "ar": "سيبني أفكر فيها",
-      "why": "بعد Let me الفعل بييجي على أصله think من غير to، وبعده about it."
+      "why": "<p>Let me، وبعدها think، وبعدها about it.</p><p>think من غير to. و about لازم قبل الحاجة اللي بتفكر فيها.</p>"
      },
      {
       "en": "I don't know where he is",
       "ar": "معرفش هو فين",
-      "why": "ده مش سؤال مباشر، فبعد where الترتيب عادي: he is، مش is he."
+      "why": "<p>I don't know، وبعدها where، وبعدها he is.</p><p>ده مش سؤال، فـ is في الآخر. Where is he لو بتسأل على طول.</p>"
      }
     ]
    }
@@ -310,17 +322,17 @@
      {
       "ar": "معرفش، أنا خايفة شوية. افرض نسيت الكلام؟",
       "en": "I don't know, I'm kind of scared. What if I forget my bars?",
-      "why": "كلمة What if معناها «افرض إن»، وبعدها مضارع I forget رغم إن المعنى لسه جاي."
+      "why": "<p>«افرض نسيت» = What if I forget. مضارع رغم إن الخوف من حاجة جاية.</p><p>«خايفة شوية» = kind of scared.</p>"
      },
      {
       "ar": "سيبني أقولك سر: كله بيخاف، حتى المحترفين.",
       "en": "Let me tell you a secret: everybody's scared, even the pros.",
-      "why": "بعد Let me الفعل على أصله، و tell بعدها شخص على طول: tell you. و everybody مفرد فخد 's."
+      "why": "<p>«سيبني أقولك» = Let me tell you. من غير to في الاتنين.</p><p>everybody مفرد، فـ everybody's scared.</p>"
      },
      {
       "ar": "قول أول سطر ببطء، وبص لتلات وشوش مبتسمة.",
       "en": "Say your first line slowly and look at three smiling faces.",
-      "why": "أمر، فبيبدأ بالفعل Say. والظرف slowly بيوصف الطريقة. و look معاها at."
+      "why": "<p>«ببطء» = slowly، بتوصف طريقة القول. و look بتاخد at.</p><p>three smiling faces: smiling قبل faces.</p>"
      }
     ]
    }
@@ -330,13 +342,16 @@
    "data": {
     "items": [
      {
-      "en": "Whatcha doing tonight?"
+      "en": "Whatcha doing tonight?",
+      "why": "<p>«واتشا دوين تِنايت»، نفس واحد.</p><p>الصوت ينزل في الآخر، لأن السؤال بيبدأ بـ What.</p>"
      },
      {
-      "en": "Lemme think about it."
+      "en": "Lemme think about it.",
+      "why": "<p>«لِمي ثينكَباوتِت». think about it كلها كلمة واحدة تقريبًا.</p><p>الـ th لسانك بين سنانك.</p>"
      },
      {
-      "en": "I dunno, I'm kinda tired."
+      "en": "I dunno, I'm kinda tired.",
+      "why": "<p>«آيدَنو»، وهز كتفك. وبعدها «آيم كايندا تايرد».</p><p>خليها كسلانة، إنت تعبان فعلًا!</p>"
      }
     ]
    }
@@ -353,7 +368,8 @@
      "dunno",
      "kinda",
      "y'know"
-    ]
+    ],
+    "why": "<p>فكّر في صاحبك وهو واقف ورا الباب وإيده بتترعش، وإنت معاك دقيقة واحدة.</p><p>مثال: — I dunno, man. I'm kinda scared. What if I forget everything?</p><p>— Lemme tell you something. Nobody knows your speech, so nobody will notice!</p><p>— Gimme one tip.</p><p>— Breathe in for four seconds, and say the first line slowly. And look at me: I'll be the one eating your sandwich.</p><p>لو كان الشات مع المدرّس، كل دي بترجع let me و don't know.</p>"
    }
   }
  ],

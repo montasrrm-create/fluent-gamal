@@ -62,7 +62,7 @@ function texts(L) {
   (L.quiz || []).forEach((q, i) => { push(`quiz[${i}]`, q[0]); (q[1] || []).forEach((o, k) => push(`quiz[${i}] option ${k}`, o)); });
   (L.order || []).forEach((o, i) => push(`order[${i}]`, typeof o === "string" ? o : Array.isArray(o) ? o[0] : o && o.en));
   (L.translate || []).forEach((t, i) => push(`translate[${i}]`, t.en));
-  (L.shadow || []).forEach((t, i) => push(`shadow[${i}]`, t));
+  (L.shadow || []).forEach((t, i) => push(`shadow[${i}]`, t.en ?? t));
   if (L.mission) push("mission", L.mission[0]);
   return out;
 }

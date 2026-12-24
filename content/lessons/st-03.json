@@ -18,37 +18,44 @@
   [
    "founder",
    "مؤسس",
-   "He's the founder of a small company."
+   "He's the founder of a small company.",
+   "<p>اللي بدأ الشركة من الصفر. من found، يعني «يؤسس»، والماضي founded.</p><p>مالهاش علاقة بـ found اللي هي ماضي find، حتى لو نفس الشكل.</p>"
   ],
   [
    "launch",
    "يطلق (منتج / خدمة)",
-   "We launched the app in May."
+   "We launched the app in May.",
+   "<p>تطلق حاجة للناس أول مرة: app، منتج، أو حتى صاروخ. الصورة نفسها: عد تنازلي وبعدين انطلاق.</p><p>النطق «لونش».</p>"
   ],
   [
    "grow / growth",
    "يكبر / نمو",
-   "The company has grown fast."
+   "The company has grown fast.",
+   "<p>grow فعل، و growth اسم: The company grows، و We had good growth.</p><p>الماضي grew، والتصريف التالت grown.</p><p>بتتقال على شركة، أو شجرة، أو طفل بقى أطول منك.</p>"
   ],
   [
    "customer",
    "عميل / زبون",
-   "We have 2,000 customers."
+   "We have 2,000 customers.",
+   "<p>اللي بيشتري منك. لو بتقدم خدمة زي محامي أو مصمم، بيبقى اسمه client.</p><p>والمثل اللي كل بياع حافظه: the customer is always right.</p>"
   ],
   [
    "achieve",
    "يحقق",
-   "She has achieved a lot."
+   "She has achieved a lot.",
+   "<p>توصل لحاجة تعبت عشانها. مش أي حاجة عملتها: محدش بيقول I achieved my breakfast.</p><p>الاسم achievement، زي الأوسمة اللي بتاخدها في الألعاب.</p>"
   ],
   [
    "get promoted",
    "ياخد ترقية",
-   "I haven't been promoted yet."
+   "I haven't been promoted yet.",
+   "<p>التركيبة get + تصريف تالت معناها إن حد عمل فيك الحاجة. المدير هو اللي رقّاك.</p><p>يعني ماتقولش I promoted، دي معناها إنك <b>إنت</b> رقّيت حد.</p>"
   ],
   [
    "so far",
    "لحد دلوقتي",
-   "So far, we've sold 500 units."
+   "So far, we've sold 500 units.",
+   "<p>«لحد دلوقتي»، والحكاية لسه مكمّلة. عشان كده بييجي معاها have + تصريف تالت.</p><p>وفيها أمل كده: ردّ على How's the job? بـ So far, so good، يعني «لحد دلوقتي تمام».</p>"
   ]
  ],
  "gloss": [
@@ -88,27 +95,27 @@
   [
    "I ___ in this company for three years, but I haven't been promoted.",
    "have worked",
-   "الشغل بدأ من 3 سنين ولسه، فبنقول have worked. الماضي البسيط معناه إنه ساب الشغل."
+   "<p>بيشتغل من 3 سنين <b>ولسه هناك</b>، لأنه بيشتكي إن الترقية ماجتش. الماضي الواصل لدلوقتي: have worked.</p><p>لو قلت worked، يبقى ساب الشركة خلاص.</p><p>والمضارع work مابيركبش مع for three years، رغم إننا بالعربي بنقول «بشتغل من 3 سنين».</p>"
   ],
   [
    "We have sold 5,000 units ___ we launched.",
    "since",
-   "جملة we launched هي نقطة البداية، فبنستخدم since."
+   "<p>بعد الفراغ فيه we launched، ودي لحظة بدأ منها العد. نقطة البداية بتاخد since.</p><p>كلمة for محتاجة مدة، زي for two years.</p><p>الاختبار السريع: ينفع تسأل «من إمتى؟» يبقى since. ينفع تسأل «قد إيه؟» يبقى for.</p>"
   ],
   [
    "She has lived in Cairo ___ ten years.",
    "for",
-   "كلمة ten years مدة، فبنستخدم for."
+   "<p>عشر سنين دي مدة بتتعد، مش تاريخ. يبقى for.</p><p>لو عايز since هتقول السنة اللي بدأت فيها: since 2016.</p>"
   ],
   [
    "We ___ our app last May.",
    "launched",
-   "كلمة last May وقت محدد خلص، فبنستخدم ماضي بسيط launched."
+   "<p>كلمة last May قفلت الموضوع: يوم معين خلص. ساعتها ماضي عادي launched.</p><p>الـ have بتكره أي وقت محدد خلص، زي yesterday و last year و in 2019. لو شفت واحدة منهم، سيب have.</p>"
   ],
   [
    "___ you ever visited Alexandria?",
    "Have",
-   "كلمة ever بتسأل عن تجربة في حياتك، و visited تصريف تالت، فالمساعد Have."
+   "<p>السؤال عن حياتك كلها لحد النهارده، وده معنى ever. وبعدها visited تصريف تالت، فالمساعد Have.</p><p>كلمة Did مش هتنفع هنا، لأنها عايزة الفعل على أصله: Did you visit.</p>"
   ]
  ],
  "quiz": [
@@ -121,7 +128,7 @@
     "I worked here for 3 years, but I don't get promoted."
    ],
    1,
-   "<b>have worked … for</b> للمدة اللي لسه مستمرة، و<b>still haven't been promoted</b> للحاجة اللي لسه ماحصلتش."
+   "<p>الجملة فيها فكرتين، والاتنين لسه مكمّلين:</p><ul><li>بيشتغل من 3 سنين ولسه: have worked here for 3 years.</li><li>الترقية ماجتش لحد دلوقتي: still haven't been promoted.</li></ul><p>كلمة take a promotion ترجمة حرفية من «أخد ترقية»، ومحدش بيقولها.</p><p>وفي التالت since 3 years غلط، لأن 3 سنين مدة مش بداية.</p>"
   ],
   [
    "Which is correct?",
@@ -132,7 +139,7 @@
     "I seen him yesterday."
    ],
    1,
-   "كلمة yesterday وقت محدد خلص، فبنستخدم الماضي saw. و have seen ماتجيش معاها، و seen لوحدها ناقصها have."
+   "<p>كلمة yesterday وقت محدد وخلص، فالفعل ماضي عادي: saw.</p><p>الأول فيه have مع yesterday، ودول مابيقعدوش مع بعض.</p><p>والتالت حط saw بعد have، والصح seen. والأخير نسي have خالص.</p>"
   ],
   [
    "I've known her ___ 2015.",
@@ -143,7 +150,7 @@
     "ago"
    ],
    1,
-   "سنة 2015 نقطة بداية، فبنستخدم since. لو كانت مدة زي ten years كنا هنقول for."
+   "<p>سنة 2015 هي اليوم اللي اتعرّفوا فيه، يعني نقطة البداية: since.</p><p>كلمة from تترجم «من» برضه، بس مابتجيش مع have known. ولو عايز for هتعد السنين: for eleven years.</p>"
   ],
   [
    "So far, we ___ 300 customers.",
@@ -154,50 +161,60 @@
     "are getting"
    ],
    1,
-   "كلمة so far معناها لحد دلوقتي، والعدد لسه بيزيد، فبنستخدم have got. أما got لوحدها فلوقت خلص."
+   "<p>So far معناها إن العدّاد لسه شغال: 300 زبون لحد دلوقتي، وممكن ييجي كمان بكرة. فمحتاجين have got.</p><p>كلمة got لوحدها بتقفل العداد، زي We got 300 customers last year.</p>"
   ]
  ],
  "order": [
   {
    "en": "I have lived here since twenty twenty",
    "ar": "أنا ساكن هنا من سنة 2020",
-   "why": "كلمة have lived لأنه لسه ساكن. و since قبل سنة البداية."
+   "why": "<p>بالعربي «أنا ساكن هنا من 2020» مضارع، وبالإنجليزي have lived، لأنها بدأت زمان ولسه.</p><p>كلمة here قبل since، والسنة في الآخر.</p>"
   },
   {
    "en": "We have sold five thousand units",
    "ar": "بعنا خمس آلاف قطعة لحد دلوقتي",
-   "why": "كلمة have sold = بعنا لحد دلوقتي. و thousand بعد رقم من غير s."
+   "why": "<p>We have sold، وبعدها الرقم، وبعدها units.</p><p>الرقم five قبل thousand، فمفيش s. والـ s راحت على units.</p><p>كلمة sold هي نفسها الماضي والتصريف التالت من sell.</p>"
   },
   {
    "en": "I haven't been promoted yet",
    "ar": "لسه ماخدتش ترقية",
-   "why": "كلمة haven't been promoted = ماترقّيتش، و yet في آخر النفي."
+   "why": "<p>كلمة yet بتقول «لسه، بس مستني»، ومكانها آخر الجملة المنفية.</p><p>والترقية حد بيديهالك، عشان كده been promoted، يعني «اترقّيت».</p>"
   }
  ],
  "translate": [
   {
    "ar": "إحنا بعنا أكتر من خمس آلاف قطعة من ساعة ما فتحنا.",
    "en": "We have sold more than five thousand units since we launched.",
-   "why": "كلمة have sold نتيجة لحد دلوقتي. وبعد since ماضي launched لأنه نقطة البداية."
+   "why": "<p>«من ساعة ما فتحنا» = since we launched. لاحظ إن نص الجملة الأول have sold، والنص التاني ماضي عادي، لأن يوم الافتتاح خلص.</p><p>«أكتر من» = more than، وبعدها الرقم.</p>"
   },
   {
    "ar": "أنا بقالي تلات سنين بشتغل هنا، ولسه ماخدتش ترقية.",
    "en": "I have worked here for three years, but I haven't been promoted yet.",
-   "why": "كلمة for قبل المدة three years. و haven't been promoted مجهول لأن حد تاني هو اللي بيرقّي."
+   "why": "<p>نقطتين مهمين: المدة بتاخد for، والحاجة اللي لسه ماحصلتش بتاخد haven't … yet.</p><p>«ماخدتش ترقية» مش بـ take. قول haven't been promoted.</p>"
   },
   {
    "ar": "عملاءنا علّمونا أكتر من أي كتاب بيزنس.",
    "en": "Our customers have taught us more than any business book.",
-   "why": "كلمة have taught من teach. و more than مقارنة، وبعد any اسم مفرد."
+   "why": "<p>العملاء علّمونا على مدار السنين ولسه، يبقى have taught. وكلمة taught هي الماضي والتالت من teach، وبتتنطق «توت».</p><p>بعد than any الاسم بيبقى مفرد: any business book.</p>"
   }
  ],
  "shadow": [
-  "I've worked here for three years.",
-  "We've sold more than ten thousand units so far.",
-  "Have you ever started a business?"
+  {
+   "en": "I've worked here for three years.",
+   "why": "<p>I've بتبقى خفيفة قوي، مجرد «َيڤ». لو نسيتها خالص المعنى بيتغير.</p><p>كلمة worked آخرها t مش d: «وِركت». وماتنطقش «ووركِد».</p>"
+  },
+  {
+   "en": "We've sold more than ten thousand units so far.",
+   "why": "<p>We've sold، والـ v خفيفة، وركّز على sold.</p><p>الضغط بعدها على ten thousand، وعلى far في الآخر، لأنها بتقول إن اللي جاي أكتر.</p>"
+  },
+  {
+   "en": "Have you ever started a business?",
+   "why": "<p>Have you ever بتتلزق: «هاڤيو إيڤَر».</p><p>والضغط على ever وعلى business. وكلمة business مقطعين بس: «بِزنِس».</p>"
+  }
  ],
  "mission": [
   "Write a short success story about yourself or a project in 4–6 sentences, like Mona. Use at least three numbers as proof (customers, months, results), the present perfect with since or for, and one mistake you have learned from.",
-  "بدل «أنا ناجح» قول أرقام: I have… since… / for…. وضيف غلطة اتعلمت منها: I have made mistakes, but…"
+  "بدل «أنا ناجح» قول أرقام: I have… since… / for…. وضيف غلطة اتعلمت منها: I have made mistakes, but…",
+  "<p>خليك زي منى: رقم، وبعده غلطة، وبعدها درس. القصة اللي مفيهاش وقعة محدش بيصدقها.</p><p>والمشروع مش لازم شركة. ممكن تكون لعبة جري، أو قناة، أو إنك بتتعلم إنجليزي.</p><p>مثال: I have learned English for eight months. So far, I have finished 60 lessons and learned about 500 words. I have made a lot of funny mistakes.</p><p>Last month, I told a tourist that I was a chicken, not in the kitchen! But since then, I have practised every day.</p><p>لو كتبت last month أو yesterday، ارجع للماضي العادي.</p>"
  ]
 }
