@@ -4,7 +4,7 @@ import { Icon, type IconName } from "@ui/Icon/Icon";
 import css from "./Start.module.css";
 
 const NEXT: { icon: IconName; text: string }[] = [
-  { icon: "sparkles", text: "تختار المواضيع اللي تهمّك" },
+  { icon: "map", text: "تختار المواضيع اللي تهمّك" },
   { icon: "graduation-cap", text: "تبدأ من السهل وتطلع واحدة واحدة" },
   { icon: "target", text: "وبعدها تمرين ورا تمرين على قدّك" },
 ];

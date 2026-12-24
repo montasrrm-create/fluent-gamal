@@ -20,7 +20,7 @@ export default defineKind<SkillData>({
   type: "skill",
   name: "المهارة",
   blurb: "مهارة بتتعلمها من القصة غير الإنجليزي، ومصطلحاتها بالإنجليزي",
-  icon: "sparkles",
+  icon: "brain",
   role: "content",
   schema: SkillData,
 });

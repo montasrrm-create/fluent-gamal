@@ -18,7 +18,7 @@ export default function SkillView({ data, onDone }: ContentViewProps<SkillData>)
   return (
     <div data-src={__FILE__} className={css.skill} lang="ar" dir="rtl">
       <p className={css.eyebrow}>
-        <Icon name="sparkles" />
+        <Icon name="brain" />
         <span>مهارة الدرس</span>
         <span aria-hidden="true">·</span>
         <span><Mixed text={data.name} /></span>

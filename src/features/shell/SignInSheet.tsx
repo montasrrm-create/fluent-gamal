@@ -10,7 +10,7 @@ import css from "./SignInSheet.module.css";
 const WHY: { icon: IconName; text: string }[] = [
   { icon: "cloud", text: "نقطك ودروسك وغلطاتك محفوظين على حسابك، مش على الجهاز ده بس." },
   { icon: "smartphone", text: "ابدأ على الموبايل وكمّل على الكمبيوتر من نفس المكان." },
-  { icon: "sparkles", text: "لو مشترك في Pro، اشتراكك بيتفتح أول ما تسجّل." },
+  { icon: "crown", text: "لو مشترك في Pro، اشتراكك بيتفتح أول ما تسجّل." },
 ];
 
 export function SignInSheet({ auth, onClose }: { auth: Auth; onClose: () => void }) {

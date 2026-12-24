@@ -1,4 +1,4 @@
-آخر تحديث: 2026-12-23
+آخر تحديث: 2026-12-25
 
 # الـ architecture: فين كل حاجة
 
@@ -53,7 +53,7 @@
 | صفحة | `src/pages/<name>/`، والشغل نفسه في `src/features/<name>/` |
 | المايك: محرّك الجهاز لما المتصفح مايبقاش عنده | `src/services/speech/onDevice/`، والكارت اللي بيعرض التحميل `src/exercises/_core/MicDownload.tsx` |
 | الـ service worker (من غير نت، والإشعارات) | `public/sw.js`، و`tools/release-plugin.ts` بيملا قايمة الملفات |
-| أيقونة جديدة | `tools/icons.json`، وبعدين `node tools/gen-icons.mjs` |
+| أيقونة جديدة | `tools/icons.json`، وبعدين `node tools/gen-icons.mjs`. نجمة الـ AI (`sparkles` وأخواتها) ممنوعة، والمولّد بيرفضها |
 | لون، مسافة، خط | `src/styles/tokens.css` بس |
 | عنصر شايفه على الشاشة | Inspect، وبعدين `data-src` بتاعه = الملف |
 

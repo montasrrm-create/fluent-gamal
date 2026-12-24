@@ -12,7 +12,7 @@ export function OpenProblem({ error, what, proHref, back, onRetry, onSignIn }: P
     <Notice icon={t.icon} title={t.title} body={t.body}>
       {error === "offline" && <Button variant="primary" block icon="rotate-ccw" onClick={onRetry}>جرّب تاني</Button>}
       {error === "sign_in" && <Button variant="primary" block icon="cloud" onClick={onSignIn}>سجّل دخول</Button>}
-      {error === "pro_required" && <LinkButton href={proHref} variant="primary" block icon="sparkles">اشترك في Pro</LinkButton>}
+      {error === "pro_required" && <LinkButton href={proHref} variant="primary" block icon="crown">اشترك في Pro</LinkButton>}
       <LinkButton href={back.href} block icon="house">{back.text}</LinkButton>
     </Notice>
   );

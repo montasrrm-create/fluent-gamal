@@ -46,7 +46,7 @@ function Learning({ state }: { state: State }) {
   return (
     <Section title="التعلّم">
       <RowLink href={HREF.topics} start={<Icon name="map" />} title="كل المواضيع" hint="اختار درس بنفسك" />
-      <RowLink href={`${HREF.start}?step=interests`} start={<Icon name="sparkles" />} title="غيّر اهتماماتك" hint={topics(profileOf(state).interests.length)} />
+      <RowLink href={`${HREF.start}?step=interests`} start={<Icon name="pencil-line" />} title="غيّر اهتماماتك" hint={topics(profileOf(state).interests.length)} />
     </Section>
   );
 }

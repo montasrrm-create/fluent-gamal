@@ -1,1 +1,0 @@
-import{O as e}from"./Page-BH-kq47m.js";var t={group:`_group_1ltl9_1`,center:`_center_1ltl9_13`},n=e();function r({children:e,center:r=!1}){return(0,n.jsx)(`div`,{"data-src":`ui/Choice/ChoiceGroup.tsx`,className:r?`${t.group} ${t.center}`:t.group,children:e})}export{r as t};

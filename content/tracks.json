@@ -1,11 +1,11 @@
 [
  {
   "id": "hp",
-  "emoji": "🪄",
+  "emoji": "🏰",
   "name": "عالم هاري بوتر",
   "color": "#9FA8FF",
   "desc": "حكايات من مدرسة السحر في هاري بوتر: phrasal verbs والأزمنة",
-  "icon": "wand-sparkles"
+  "icon": "castle"
  },
  {
   "id": "st",

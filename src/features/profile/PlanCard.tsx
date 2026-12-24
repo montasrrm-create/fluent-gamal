@@ -13,7 +13,7 @@ import css from "./PlanCard.module.css";
 function Head({ pro }: { pro: boolean }) {
   return (
     <div className={css.head}>
-      <span className={css.icon}><Icon name={pro ? "sparkles" : "book-open"} /></span>
+      <span className={css.icon}><Icon name={pro ? "crown" : "book-open"} /></span>
       <div><span className={css.hint}>خطتك</span><b className={css.plan}>{pro ? <bdi>Pro</bdi> : "المجانية"}</b></div>
     </div>
   );

@@ -28,7 +28,7 @@ function useFirstName(): string {
 
 function ProTeaser({ count }: { count: number }) {
   return (
-    <RowLink href={HREF.pro} start={<Icon name="sparkles" />} title={<>فيه {countedNoun(count, "درس وتمرين", "دروس وتمارين")} {count >= 2 && count <= 10 ? "جديدة" : "جديد"} في <bdi>Pro</bdi></>}
+    <RowLink href={HREF.pro} start={<Icon name="crown" />} title={<>فيه {countedNoun(count, "درس وتمرين", "دروس وتمارين")} {count >= 2 && count <= 10 ? "جديدة" : "جديد"} في <bdi>Pro</bdi></>}
       hint="محتوى زيادة بيتضاف كل شوية. الخطة المجانية كفاية تكمّل بيها عادي." />
   );
 }
