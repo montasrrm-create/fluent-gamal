@@ -1,0 +1,522 @@
+{
+ "id": "ai-lab01",
+ "ar": "الـ plugin اتمسح وإعداداته لسه موجودة",
+ "lvl": "B1",
+ "min": 20,
+ "intro": "عميل مسح الـ plugin بتاعكم وساب وراه بيانات في الـ database. هتوصل بنفسك للصفحة الصح في WordPress Documentation، وتطلّع منها الطريقة الرسمية للتنضيف.",
+ "task": {
+  "title": "Clean up after our plugin",
+  "text": "Hi,\n\nA customer removed our booking plugin from their site last week. The plugin is gone, but its settings are still in the database: there is a row called booking_settings in the options table.\n\nWordPress has an official way to do this kind of clean-up. Please find the page that explains it in the WordPress documentation. Do not guess, and do not copy code from a blog. Tell me which method you would use, when it runs, and what we must check before we delete anything.\n\nOne condition: customers who only turn the plugin off for a day must not lose their settings.\n\nThanks,\nMona"
+ },
+ "words": [
+  {
+   "en": "clean-up",
+   "ar": "تنضيف"
+  },
+  {
+   "en": "settings",
+   "ar": "إعدادات"
+  },
+  {
+   "en": "row",
+   "ar": "صف في جدول"
+  },
+  {
+   "en": "turn off",
+   "ar": "يوقّف"
+  },
+  {
+   "en": "condition",
+   "ar": "شرط"
+  }
+ ],
+ "sources": [
+  {
+   "label": "صفحة Uninstall Methods",
+   "url": "https://developer.wordpress.org/plugins/plugin-basics/uninstall-methods/"
+  },
+  {
+   "label": "بداية WordPress Developer Resources",
+   "url": "https://developer.wordpress.org/"
+  },
+  {
+   "label": "الـ Plugin Handbook",
+   "url": "https://developer.wordpress.org/plugins/"
+  }
+ ],
+ "checked": "2026-12-25",
+ "steps": [
+  {
+   "skill": "understand",
+   "title": "منى عايزة إيه بالظبط؟",
+   "lead": "اقرا رسالة منى كويس قبل ما تفتح أي صفحة. اللي مش فاهم المطلوب بيدوّر على حاجة غلط.",
+   "lesson": "ai-p09",
+   "questions": [
+    {
+     "type": "choice",
+     "q": "إيه المشكلة اللي في الرسالة؟",
+     "options": [
+      {
+       "text": "The plugin left its settings in the database after it was removed.",
+       "right": true,
+       "why": "<p>منى بتقول: The plugin is gone, but its settings are still in the database.</p><p>يعني الـ plugin نفسه اتشال، والصف اللي اسمه booking_settings فضل مكانه.</p>"
+      },
+      {
+       "text": "The customer cannot remove the plugin from the site.",
+       "why": "<p>العميل شاله فعلًا: A customer removed our booking plugin.</p><p>المشكلة في اللي <b>فضل بعده</b>، مش في عملية المسح.</p>"
+      },
+      {
+       "text": "The customer lost the settings after turning the plugin off.",
+       "why": "<p>دي الحاجة اللي منى <b>خايفة</b> تحصل، مش اللي حصلت.</p><p>كلمة must not في آخر الرسالة شرط على الحل: ماتضيّعش إعدادات اللي وقّف الـ plugin مؤقتًا.</p>"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "علّم على كل اللي منى طالباه أو حاطّاه شرط.",
+     "options": [
+      {
+       "text": "Use the official documentation, not a blog.",
+       "right": true,
+       "why": "<p>قالتها بوضوح: do not copy code from a blog.</p><p>المصدر لازم يكون WordPress Documentation.</p>"
+      },
+      {
+       "text": "Say when the method runs.",
+       "right": true,
+       "why": "<p>من طلباتها: when it runs.</p><p>التوقيت هو قلب المهمة، لأن وقت الإيقاف غير وقت المسح.</p>"
+      },
+      {
+       "text": "Say what must be checked before deleting.",
+       "right": true,
+       "why": "<p>من طلباتها: what we must check before we delete anything.</p><p>كلمة before معناها إن الفحص ييجي الأول، والمسح بعده.</p>"
+      },
+      {
+       "text": "Keep the settings when the plugin is only turned off.",
+       "right": true,
+       "why": "<p>ده الشرط اللي بدأ بـ One condition.</p><p>أي حل يمسح الإعدادات وقت الإيقاف مرفوض، حتى لو نضّف الـ database.</p>"
+      },
+      {
+       "text": "Delete the row by hand from the customer's database.",
+       "why": "<p>ماطلبتش كده. هي عايزة الطريقة الرسمية اللي الـ plugin ينضّف بيها ورا نفسه عند أي عميل.</p><p>المسح باليد بيحل موقع واحد بس.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "find",
+   "title": "وصّل للصفحة الصح",
+   "lead": "افتح الـ documentation من أول صفحة، وامشي فيها لحد ما تلاقي الصفحة اللي بتشرح التنضيف بعد المسح. اسأل نفسك في كل خطوة: مهمتي عن theme ولا plugin ولا حاجة تانية؟",
+   "lesson": "ai-p07",
+   "links": [
+    {
+     "label": "افتح WordPress Developer Resources",
+     "url": "https://developer.wordpress.org/"
+    }
+   ],
+   "questions": [
+    {
+     "type": "choice",
+     "q": "تبدأ منين من الصفحة الرئيسية؟",
+     "options": [
+      {
+       "text": "Plugins",
+       "right": true,
+       "why": "<p>المهمة عن plugin بينضّف ورا نفسه، فمكانها الـ Plugin Handbook.</p><p>الـ handbook بيشرح إزاي تعمل الحاجة خطوة خطوة، وده اللي محتاجه لما مايكونش معاك اسم function.</p>"
+      },
+      {
+       "text": "Themes",
+       "why": "<p>الـ Theme Handbook عن شكل الموقع: القوالب والألوان والتصميم.</p><p>إحنا بنتكلم عن plugin.</p>"
+      },
+      {
+       "text": "Code Reference",
+       "why": "<p>الـ Code Reference زي القاموس: مفيد لما تكون <b>عارف</b> اسم الـ function.</p><p>إنت لسه مش عارف اسم الطريقة، فمحتاج شرح مش قاموس.</p>"
+      },
+      {
+       "text": "Block Editor",
+       "why": "<p>ده عن بناء الـ blocks والمحرر اللي بتكتب فيه المقالات.</p><p>مالوش علاقة بمسح الـ plugin.</p>"
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "q": "اكتب اسم الفصل والصفحة زي ما هم مكتوبين في الـ documentation.",
+     "hint": "<p>في الـ Plugin Handbook دوّر على الفصل اللي فيه أساسيات أي plugin.</p><p>الصفحة المطلوبة اسمها فيه عكس كلمة install.</p>",
+     "fields": [
+      {
+       "label": "Chapter: ___",
+       "accept": [
+        "Plugin Basics",
+        "Basics"
+       ],
+       "why": "<p>فصل Plugin Basics فيه أساسيات أي plugin: التشغيل والإيقاف والمسح.</p>",
+       "wrong": [
+        {
+         "is": [
+          "Plugin Security",
+          "Security"
+         ],
+         "why": "<p>فصل Plugin Security عن حماية الكود من الاختراق. اللي قبله على طول هو اللي فيه الأساسيات.</p>"
+        },
+        {
+         "is": [
+          "Introduction",
+          "Introduction to Plugin Development"
+         ],
+         "why": "<p>دي المقدمة بس. انزل للفصل اللي بعدها.</p>"
+        }
+       ]
+      },
+      {
+       "label": "Page: ___",
+       "accept": [
+        "Uninstall Methods",
+        "Uninstall Method"
+       ],
+       "why": "<p>صفحة Uninstall Methods بتبدأ بجملة على مقاس مهمتك: Your plugin may need to do some clean-up when it is uninstalled from a site.</p>",
+       "wrong": [
+        {
+         "is": [
+          "Activation / Deactivation Hooks",
+          "Activation Deactivation Hooks",
+          "Deactivation Hooks",
+          "Activation and Deactivation Hooks"
+         ],
+         "why": "<p>الصفحة دي عن التشغيل والإيقاف. الـ deactivation معناه الـ plugin واقف بس لسه موجود، ومنى عايزة اللي بيحصل بعد <b>المسح</b>.</p>"
+        },
+        {
+         "is": [
+          "Best Practices"
+         ],
+         "why": "<p>دي نصايح عامة لكتابة كود نضيف. دوّر على اسم فيه كلمة uninstall.</p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "إيه الأقسام الموجودة في الصفحة دي؟ علّم على كل الصح.",
+     "options": [
+      {
+       "text": "Method 1: register_uninstall_hook",
+       "right": true,
+       "why": "<p>أول طريقة: بتسجّل function تشتغل لما الـ plugin يتمسح.</p>"
+      },
+      {
+       "text": "Method 2: uninstall.php",
+       "right": true,
+       "why": "<p>تاني طريقة: ملف بالاسم ده بيشتغل لوحده لما الـ plugin يتمسح.</p>"
+      },
+      {
+       "text": "Method 3: register_deactivation_hook",
+       "why": "<p>مفيش طريقة تالتة. الـ deactivation hook مذكور في الصفحة للمقارنة بس، عشان ناس بتستخدمه هنا بالغلط.</p>"
+      },
+      {
+       "text": "Adding the Hook",
+       "why": "<p>ده قسم من صفحة تانية خالص، عن جدولة المهام بـ WP-Cron.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "extract",
+   "title": "طلّع الشروط من الصفحة",
+   "lead": "اقرا الصفحة وركّز في الجدول اللي بيقارن بين الـ deactivation والـ uninstall، وفي الجمل اللي فيها always و NOT.",
+   "lesson": "ai-p09",
+   "links": [
+    {
+     "label": "صفحة Uninstall Methods",
+     "url": "https://developer.wordpress.org/plugins/plugin-basics/uninstall-methods/"
+    }
+   ],
+   "questions": [
+    {
+     "type": "choice",
+     "q": "حسب الجدول، إيه اللي يتعمل في الـ uninstall ومش في الـ deactivation؟ علّم على كل الصح.",
+     "options": [
+      {
+       "text": "Remove options from the options table",
+       "right": true,
+       "why": "<p>في الجدول: No تحت Deactivation Hook، و Yes تحت Uninstall Hook.</p><p>وده بالظبط الصف اللي منى لقيته: booking_settings.</p>"
+      },
+      {
+       "text": "Remove tables",
+       "right": true,
+       "why": "<p>الجداول زي الإعدادات: بيانات العميل ممكن يحتاجها لو رجّع الـ plugin.</p><p>فماتتمسحش غير مع الـ uninstall.</p>"
+      },
+      {
+       "text": "Flush cache / temp",
+       "why": "<p>العكس: دي تتعمل في الـ deactivation.</p><p>الملفات المؤقتة بترجع تتعمل لوحدها، فمسحها وقت الإيقاف مابيضرش.</p>"
+      },
+      {
+       "text": "Flush permalinks",
+       "why": "<p>دي كمان مع الـ deactivation. معناها إن WordPress يعيد حساب شكل اللينكات لما الـ plugin يقف، ومفيش بيانات بتضيع.</p>"
+      }
+     ]
+    },
+    {
+     "type": "match",
+     "q": "وصّل كل حاجة باللي الصفحة بتقوله عنها.",
+     "hint": "<p>دوّر على كل اسم في الصفحة واقرا الجملة اللي حواليه.</p><p>فيه اسم منهم ملف، وواحد function، وواحد constant.</p>",
+     "pairs": [
+      {
+       "left": "uninstall.php",
+       "right": "A file in the root folder of the plugin",
+       "why": "<p>الصفحة بتقول: inside the root folder of your plugin.</p><p>لو حطيته في فولدر جوّاني، WordPress مش هيلاقيه.</p>"
+      },
+      {
+       "left": "register_uninstall_hook()",
+       "right": "A function that takes the name of your clean-up function",
+       "why": "<p>بتديها ملف الـ plugin واسم الـ function بتاعتك، وWordPress يشغّلها وقت المسح.</p>"
+      },
+      {
+       "left": "WP_UNINSTALL_PLUGIN",
+       "right": "A constant to check before doing anything",
+       "why": "<p>الصفحة بتقول: Always check for the constant.</p><p>وجوده معناه إن WordPress هو اللي شغّل الملف، مش حد فتحه من الـ browser.</p>"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "إمتى الـ constant اللي اسمه WP_UNINSTALL_PLUGIN مابيكونش متعرّف؟",
+     "options": [
+      {
+       "text": "When you use register_uninstall_hook()",
+       "right": true,
+       "why": "<p>الصفحة كتبتها بحروف كبيرة: The constant is NOT defined when uninstall is performed by register_uninstall_hook().</p><p>يعني الفحص ده يتكتب في uninstall.php بس. لو حطيته في الطريقة الأولى، التنضيف مش هيشتغل أبدًا.</p>"
+      },
+      {
+       "text": "When WordPress runs uninstall.php",
+       "why": "<p>ده الوقت اللي بيكون متعرّف فيه: The constant will be defined by WordPress during the uninstall.php invocation.</p>"
+      },
+      {
+       "text": "When the site uses Multisite",
+       "why": "<p>الصفحة مابتربطش بين الاتنين.</p><p>كلامها عن Multisite إن المرور على كل المواقع عشان تمسح الإعدادات تقيل على السيرفر.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "code",
+   "title": "اقرا الكود",
+   "lead": "ده الملف اللي زميلك كتبه على نظام مثال الصفحة. افهمه سطر سطر قبل ما توافق عليه.",
+   "lesson": "ai-p10",
+   "code": "<?php\n// uninstall.php\nif ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {\n    die;\n}\n\ndelete_option( 'booking_settings' );",
+   "questions": [
+    {
+     "type": "fields",
+     "q": "كمّل من الكود.",
+     "hint": "<p>اسم الـ constant كله حروف كبيرة.</p><p>اسم الـ function ييجي قبل القوس، واللي جوه القوس هو اللي هيتمسح.</p>",
+     "fields": [
+      {
+       "label": "The constant it checks: ___",
+       "accept": [
+        "WP_UNINSTALL_PLUGIN"
+       ],
+       "why": "<p>كلمة defined بتسأل: الاسم ده متعرّف؟ وعلامة ! قبلها معناها «مش».</p>"
+      },
+      {
+       "label": "The function that removes the settings: ___",
+       "accept": [
+        "delete_option"
+       ],
+       "why": "<p>الاسم بيشرح نفسه: delete يعني يمسح، و option يعني إعداد محفوظ في جدول الـ options.</p>",
+       "wrong": [
+        {
+         "is": [
+          "die"
+         ],
+         "why": "<p>كلمة die بتوقّف الملف كله، مابتمسحش حاجة.</p>"
+        },
+        {
+         "is": [
+          "defined"
+         ],
+         "why": "<p>كلمة defined بتسأل بس، مابتمسحش.</p>"
+        }
+       ]
+      },
+      {
+       "label": "The option it removes: ___",
+       "accept": [
+        "booking_settings"
+       ],
+       "why": "<p>ده الصف اللي منى لقيته في الـ database.</p>"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "حد كتب عنوان الملف ده في الـ browser وفتحه على طول. إيه اللي يحصل؟",
+     "options": [
+      {
+       "text": "It stops at die, and nothing is deleted.",
+       "right": true,
+       "why": "<p>WordPress ماشغّلش الملف، فالـ constant مش متعرّف، والشرط بيتحقق، و die بتوقّف كل حاجة.</p><p>ده معنى جملة الصفحة: This protects against direct access.</p>"
+      },
+      {
+       "text": "The settings are deleted.",
+       "why": "<p>ده اللي كان هيحصل <b>من غير</b> الشرط. سطر delete_option بعد die، والملف بيقف قبل ما يوصل له.</p>"
+      },
+      {
+       "text": "WordPress asks the user to confirm.",
+       "why": "<p>مفيش في الكود أي سؤال للمستخدم. فيه شرط واحد وبعده die.</p>"
+      }
+     ]
+    },
+    {
+     "type": "order",
+     "q": "رتّب اللي بيحصل من أول ما العميل يقرر يشيل الـ plugin.",
+     "hint": "<p>الصفحة بتقول إن الـ plugin بيتعتبر uninstalled بعد خطوتين من المستخدم بالترتيب.</p><p>وفي الملف، الفحص دايمًا قبل المسح.</p>",
+     "items": [
+      "The user deactivates the plugin.",
+      "The user clicks the delete link.",
+      "WordPress runs uninstall.php.",
+      "The file checks the constant.",
+      "The option is deleted."
+     ],
+     "why": "<p>الصفحة بتقول: a user has deactivated the plugin, and then clicks the delete link.</p><ul><li>الإيقاف لوحده مابيشغّلش uninstall.php، وده اللي بيحقق شرط منى.</li><li>الفحص قبل المسح، عشان الملف مايمسحش حاجة لو حد فتحه مباشرة.</li></ul>"
+    }
+   ]
+  },
+  {
+   "skill": "decide",
+   "title": "خد القرار",
+   "lead": "زميلين اقترحوا حلين مختلفين. احكم عليهم من الصفحة وشرط منى، مش من إحساسك.",
+   "lesson": "ai-p12",
+   "questions": [
+    {
+     "type": "choice",
+     "q": "زميلك قال: نمسح الإعدادات بـ register_deactivation_hook() وخلاص. ترد بإيه؟",
+     "options": [
+      {
+       "text": "No. Customers who turn the plugin off for a day would lose their settings.",
+       "right": true,
+       "why": "<p>الـ deactivation بيحصل كل مرة حد يوقّف الـ plugin، حتى لو هيرجّعه بكرة.</p><p>والصفحة بتحذّر منها: Less experienced developers sometimes make the mistake of using the deactivation hook for this purpose.</p>"
+      },
+      {
+       "text": "Yes. Deactivating and deleting are the same thing.",
+       "why": "<p>لأ، دول خطوتين. الـ deactivation بيوقّف الـ plugin وملفاته لسه موجودة، والـ delete بيشيله خالص.</p><p>الجدول كله معمول عشان الفرق ده.</p>"
+      },
+      {
+       "text": "Yes, if we also flush the cache.",
+       "why": "<p>مسح الـ cache مكانه الـ deactivation فعلًا، بس ده مايصلّحش المشكلة: الإعدادات هتضيع برضه من اللي وقّف يوم واحد.</p>"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "عايزين كود التنضيف في ملف لوحده، ومعاه فحص الـ constant. تختار إيه؟",
+     "options": [
+      {
+       "text": "uninstall.php in the root folder of the plugin",
+       "right": true,
+       "why": "<p>ده الاختيار الوحيد اللي بيحقق الاتنين: ملف لوحده، والـ constant بيكون متعرّف وقت ما يشتغل.</p><p>الطريقة التانية رسمية وسليمة برضه، بس مش للمطلوب هنا.</p>"
+      },
+      {
+       "text": "register_uninstall_hook() in the main plugin file",
+       "why": "<p>طريقة رسمية وبتشتغل، بس الـ constant <b>مش</b> بيكون متعرّف معاها.</p><p>فالفحص اللي مطلوب هيوقّف التنضيف كل مرة.</p>"
+      },
+      {
+       "text": "uninstall.php inside an includes folder",
+       "why": "<p>المكان غلط. الصفحة بتقول root folder، يعني جنب الملف الرئيسي للـ plugin على طول.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "explain",
+   "title": "رد على منى",
+   "lead": "اكتب لمنى رد قصير بالإنجليزي من 3 لـ 5 جمل. ماتنسخش من الصفحة، اشرح بكلامك.",
+   "lesson": "ai-p12",
+   "questions": [
+    {
+     "type": "write",
+     "q": "قول لها: هتستخدم إيه، وبيشتغل إمتى، وبتتأكد من إيه قبل المسح، وإيه اللي يحصل للي وقّف الـ plugin بس.",
+     "words": 35,
+     "criteria": [
+      {
+       "name": "ذكرت الطريقة الرسمية",
+       "need": [
+        [
+         "uninstall.php",
+         "register_uninstall_hook"
+        ]
+       ],
+       "tip": "<p>قول اسم الطريقة بالظبط: uninstall.php أو register_uninstall_hook().</p>"
+      },
+      {
+       "name": "قلت بيشتغل إمتى",
+       "need": [
+        [
+         "when",
+         "after",
+         "once",
+         "as soon as"
+        ],
+        [
+         "delete",
+         "deletes",
+         "deleted",
+         "uninstall",
+         "uninstalls",
+         "uninstalled",
+         "removes",
+         "removed"
+        ]
+       ],
+       "tip": "<p>منى سألت when it runs. ابدأ بحاجة زي: It runs when the user…</p>"
+      },
+      {
+       "name": "ذكرت الفحص قبل المسح",
+       "need": [
+        [
+         "WP_UNINSTALL_PLUGIN"
+        ]
+       ],
+       "tip": "<p>فيه constant لازم تتأكد منه الأول. ارجع لأول سطر في الكود واكتب اسمه.</p>"
+      },
+      {
+       "name": "وضّحت إن الإعدادات بتفضل مع الإيقاف المؤقت",
+       "need": [
+        [
+         "deactivat*",
+         "turn off",
+         "turns off",
+         "turned off",
+         "turning off",
+         "turn it off",
+         "turns it off",
+         "turn the plugin off",
+         "turns the plugin off"
+        ],
+        [
+         "keep",
+         "keeps",
+         "kept",
+         "stay",
+         "stays",
+         "remain",
+         "remains",
+         "safe",
+         "not lose",
+         "not deleted",
+         "not delete",
+         "still there",
+         "still in"
+        ]
+       ],
+       "tip": "<p>ده شرط منى. قول إيه اللي يحصل للإعدادات لو حد عمل deactivate بس: The settings stay…</p>"
+      }
+     ],
+     "model": "I would use an uninstall.php file in the root folder of the plugin. WordPress runs it automatically when the user deletes the plugin. First the file checks the WP_UNINSTALL_PLUGIN constant, so nobody can run it directly. Then it calls delete_option() to remove booking_settings. If a customer only deactivates the plugin, this file does not run and the settings stay in the database.",
+     "why": "<p>رد مفيد لمنى فيه أربع حاجات بالترتيب:</p><ul><li>اسم الطريقة، عشان تقدر تراجعها.</li><li>التوقيت: when the user deletes the plugin.</li><li>الفحص: constant قبل أي مسح.</li><li>شرطها هي: اللي وقّف بس، إعداداته فاضلة.</li></ul><p>لاحظ الـ present simple في runs و checks و calls: بنستخدمه لما نوصف كود بيشتغل إزاي.</p>"
+    }
+   ]
+  }
+ ]
+}
