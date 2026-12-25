@@ -1,0 +1,291 @@
+.stack,
+.head,
+.field,
+.places,
+.result,
+.model {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.stack {
+  gap: var(--space-3);
+}
+
+.head {
+  gap: var(--space-1);
+}
+
+.prompt {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.how,
+.count,
+.fine {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.fine {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.fine > :first-child {
+  flex: none;
+  margin-block-start: 0.35em;
+}
+
+.label,
+.codeLabel {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.codeLabel {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.92rem;
+}
+
+.gap {
+  display: inline-block;
+  min-inline-size: 40px;
+  margin-inline: var(--space-1);
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  text-align: center;
+}
+
+.inputBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline-end: var(--space-3);
+  border: 1.5px solid var(--border-2);
+  border-radius: var(--r);
+  background: var(--surface-2);
+}
+
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.input:disabled {
+  opacity: 1;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.textarea {
+  inline-size: 100%;
+  min-block-size: calc(var(--tap) * 3);
+  field-sizing: content;
+  padding: var(--space-3);
+  border: 1.5px solid var(--border-2);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.noteOk,
+.noteBad,
+.said {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.noteOk {
+  border-inline-start: 3px solid var(--success);
+}
+
+.noteBad {
+  border-inline-start: 3px solid var(--danger);
+}
+
+.places {
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pair {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.pair > .label {
+  font-weight: 600;
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.number {
+  flex: none;
+  inline-size: 1.4em;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.slot,
+.bankCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.slot {
+  background: var(--bg);
+}
+
+.slot:disabled {
+  cursor: default;
+}
+
+.lit {
+  border-color: var(--primary);
+}
+
+.empty {
+  color: var(--text-3);
+  font-size: 0.9rem;
+}
+
+.card {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.bank {
+  display: grid;
+  gap: var(--space-2);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--border);
+}
+
+.bankCard {
+  border-color: var(--border-2);
+  background: var(--surface-3);
+}
+
+.right {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.verdict,
+.met,
+.unmet {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.good .verdict,
+.met {
+  color: var(--success);
+}
+
+.bad .verdict,
+.unmet {
+  color: var(--danger);
+}
+
+.which {
+  margin: 0 0 var(--space-1);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.line {
+  margin: 0;
+}
+
+.rubric {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tip {
+  padding-inline-start: calc(1em + var(--space-3));
+  color: var(--text-2);
+}
+
+.model p[lang] {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--primary);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+}
+
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-2);
+  padding-block-start: var(--space-1);
+  border-block-start: 1px solid var(--border);
+}
+
+.help > button {
+  padding-inline: var(--space-2);
+  font-size: 0.9rem;
+}
+
+.inputBox:focus-within,
+.slot:focus-visible,
+.bankCard:focus-visible,
+.textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

@@ -8,7 +8,7 @@ import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { openDatabase } from "../server/container.ts";
 
-const TABLES = ["users", "progress", "push_devices", "push_stats", "content", "admin_keys", "subscriptions", "store", "errors", "tracks", "articles"];
+const TABLES = ["users", "progress", "push_devices", "push_stats", "content", "admin_keys", "subscriptions", "store", "errors", "tracks", "articles", "labs"];
 const INTERNAL = /^(sqlite_|_cf_|d1_)/;                        // SQLite's and Cloudflare's own tables hold nothing of ours
 
 function readSource(path) {

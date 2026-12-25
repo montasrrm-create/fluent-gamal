@@ -33,6 +33,11 @@
   background: var(--danger-soft);
 }
 
+.picked {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
 .dim {
   opacity: 0.5;
 }

@@ -41,8 +41,13 @@ export type GrammarCard = z.infer<typeof GrammarCard>;
 export const ArticleCard = Card.extend({ minutes: z.number() });
 export type ArticleCard = z.infer<typeof ArticleCard>;
 
+/** a practical task (exercises/_lab): always uploaded */
+export const LabCard = Card.extend({ minutes: z.number() });
+export type LabCard = z.infer<typeof LabCard>;
+
 /** lessons are listed in the recommended order */
 export const Catalog = z.object({
   tracks: z.array(Track), lessons: z.array(LessonCard), grammar: z.array(GrammarCard).default([]), articles: z.array(ArticleCard).default([]),
+  labs: z.array(LabCard).default([]),
 });
 export type Catalog = z.infer<typeof Catalog>;

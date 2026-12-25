@@ -14,8 +14,10 @@ export const AR_LETTERS = "\\u0621-\\u064A\\u066E-\\u06D3\\u06FA-\\u06FF";
 const AR = `${AR_LETTERS}\\u0640\\u064B-\\u065F\\u0670\\u0660-\\u06690-9${T}`;
 const AR_SEP = ` \\uE015،؛؟«»,.:!()\\-–—/${T}`;
 
+/** a word, or the name of a function with its empty brackets: get_option() */
+const WORD = `[${EN0}][${EN}]*(?:\\(\\))?`;
 /** English words with the neutral characters between them, across tags; group 1 = the punctuation that ends the run */
-export const EN_RUN = new RegExp(`[${T}]*["“]?-?[${EN0}][${EN}]*(?:[${EN_SEP}]+(?:[${EN0}][${EN}]*|\\[[${AR_LETTERS} ]{1,40}\\]))*((?: ?…[.!?]*|[.!?…:;,]+)["”]?(?![A-Za-z0-9])|["”](?![A-Za-z0-9]))?`, "g");
+export const EN_RUN = new RegExp(`[${T}]*["“]?-?${WORD}(?:[${EN_SEP}]+(?:${WORD}|\\[[${AR_LETTERS} ]{1,40}\\]))*((?: ?…[.!?]*|[.!?…:;,]+)["”]?(?![A-Za-z0-9])|["”](?![A-Za-z0-9]))?`, "g");
 // eslint-disable-next-line no-misleading-character-class -- the class lists Arabic vowel marks on purpose
 export const AR_RUN = new RegExp(`[${T}]*«?[${AR_LETTERS}][${AR}]*(?:[${AR_SEP}0-9]*[${AR_SEP}][${AR_SEP}0-9]*[${AR_LETTERS}][${AR}]*)*([؟!.…»]+)?`, "g");
 

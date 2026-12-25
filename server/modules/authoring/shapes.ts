@@ -26,19 +26,38 @@ const ARTICLE = {
   glossary: [{ en: "whispered", ar: "همس" }, { en: "turn off", ar: "يقفل", split: true }, { en: "broke the ice", ar: "كسر الجليد", mark: true }, { en: "light", ar: "خفيف", in: "a light jacket" }],
   sentences: [{ en: "That ship has sailed.", ar: "الفرصة دي ضاعت خلاص.", note: "optional" }],
 };
+const WHY = "<p>ليه الإجابة دي صح أو غلط، بالعامية وبالتفصيل.</p>", TIP = "<p>تلاقيها فين أو تفكر إزاي، من غير الإجابة نفسها.</p>";
+const LAB = {
+  id: "\"<track id>-lab01\", e.g. \"ai-lab01\". The part before the dash must be an existing track, or the id in new_track", ar: "\"المشكلة كعنوان حكاية\"", lvl: LEVEL, min: "20 (a number)",
+  intro: "\"سطر أو اتنين بالعربي يخلوا المتعلم عايز يحلها\"", task: { title: "English title", text: "English message from a client or a team lead. Paragraphs split by a blank line." }, words: [{ en: "condition", ar: "شرط" }],
+  sources: [{ label: "صفحة wp_trim_words()", url: "https://developer.wordpress.org/reference/functions/wp_trim_words/" }], checked: "\"2026-12-25\" (the day you compared the answers with the pages)",
+  steps: [{ skill: "extract", title: "عنوان الخطوة", lead: "يعمل إيه في الخطوة دي", links: [{ label: "الصفحة", url: "https://..." }], quote: "optional short excerpt", code: "optional\n  code", lesson: "ai-p11", questions: [
+    { type: "choice", q: "...", options: [{ text: "A", right: true, why: WHY }, { text: "B", why: WHY }] },
+    { type: "fields", q: "...", hint: TIP, fields: [{ label: "It returns a ___", accept: ["string"], why: WHY, wrong: [{ is: ["bool"], why: WHY }] }] },
+    { type: "match", q: "...", hint: TIP, pairs: [{ left: "$text", right: "The text to cut", why: WHY }, { left: "$more", right: "The ending", why: WHY }] },
+    { type: "order", q: "...", hint: TIP, items: ["first", "second", "third"], why: WHY },
+    { type: "write", q: "...", words: 25, criteria: [{ name: "قلت السبب", need: [["because", "so"], ["expir*"]], tip: TIP }, { name: "ذكرت الـ function", need: [["get_transient"]], tip: TIP }], model: "Your own English answer that meets every criterion.", why: WHY }] }],
+};
 export const SHAPES: Record<Kind, JsonObject> = {
   lesson: { ...LESSON_HEADER, ...Object.fromEntries(LESSON_STEPS.filter(s => s.shape !== undefined).map(s => [s.key, s.shape])), drill: DRILL, new_track: TRACK_SHAPE },
   grammar: { ...GRAMMAR, new_track: TRACK_SHAPE },
   article: { ...ARTICLE, new_track: TRACK_SHAPE },
+  lab: { ...LAB, new_track: TRACK_SHAPE },
 };
 export const REQUIRED = {
   lesson: ["id", "ar", "lvl", "min", ...LESSON_STEPS.filter(s => s.required).map(s => s.key)],
   grammar: ["id", "t", "lvl", "en", "ar", "hook", "rule", "items"],
   article: ["id", "ar", "lvl", "min", "intro", "title", "text", "glossary"],
+  lab: ["id", "ar", "lvl", "min", "intro", "task", "sources", "checked", "steps"],
 };
-export const MINIMUM = { lesson: "words 4-14, gaps 3-10 (at least 2 different answers), quiz 2-8", grammar: "items 6-60 (aim for 12-20), 3-5 wrong options each", article: "text 800 characters, and a meaning for every word of it" };
+export const MINIMUM = { lesson: "words 4-14, gaps 3-10 (at least 2 different answers), quiz 2-8", grammar: "items 6-60 (aim for 12-20), 3-5 wrong options each", article: "text 800 characters, and a meaning for every word of it", lab: "2 steps, one question each; every option, field, pair and criterion explained" };
 
 const level = { type: "string", enum: ["A1", "A2", "B1", "B2"] };
+const labSchema = (new_track: JsonObject): JsonObject => ({ type: "object", required: REQUIRED.lab, properties: {
+  id: text(LAB.id), ar: text("Arabic title: the problem, not the technology."), lvl: level, min: { type: "integer", description: "Minutes, 3-90." }, intro: text("One or two Arabic lines that make the learner want to solve it."),
+  task: { type: "object", description: `The job, in English. ${example(LAB.task)}` }, words: list(`Optional words of the task. ${example(LAB.words)}`),
+  sources: list(`Every page the answers were taken from. ${example(LAB.sources)}`), checked: text("YYYY-MM-DD: the day you opened the pages and compared every answer."),
+  steps: list(`2-10 steps. skill: understand, find, extract, code, decide or explain. Question types: choice, fields, match, order, write. ${example(LAB.steps)}`), new_track } });
 /** `icons` = the icon names a track can use */
 export function uploadSchemas(icons: string[]): Record<Kind, JsonObject> {
   const new_track = { type: "object", description: `Only for a NEW subject: creates its track in this same call (no create_track needed). ${example(TRACK_SHAPE)}. icon: one of ${icons.join(", ")}.` };
@@ -57,5 +76,6 @@ export function uploadSchemas(icons: string[]): Record<Kind, JsonObject> {
       title: text("English title."), text: text("The article, all in English, 800-8000 characters, paragraphs split by a blank line."),
       glossary: list(`The meaning of EVERY word of the text as it is used there. A phrasal verb or expression is ONE entry: a tap on any of its words shows all of it. ${example(ARTICLE.glossary)}`),
       sentences: list(`Sentences whose meaning is lost word by word: a tap on any word shows the whole sentence's meaning. ${example(ARTICLE.sentences)}`), new_track } },
+    lab: labSchema(new_track),
   };
 }

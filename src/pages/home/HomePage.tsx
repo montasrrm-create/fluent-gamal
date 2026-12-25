@@ -46,6 +46,7 @@ function Home({ path }: { path: PathInput }) {
           <NextCard step={step} track={catalog.tracks.find(t => t.id === step?.track)} level={level} started={started} />
           <Nudges first="reminder" />
           {catalog.articles.length > 0 && <RowLink href={HREF.read} start={<Icon name="book-open" />} title="قراءة" hint="مقالات تدوس على أي كلمة فيها تعرف معناها في مكانها" />}
+          {catalog.labs.length > 0 && <RowLink href={HREF.labs} start={<Icon name="clipboard-check" />} title="تطبيق عملي" hint="مهام برمجة بتحلها من الـ documentation الحقيقية" />}
           {locked > 0 && <ProTeaser count={locked} />}
           <Section title="اتمرّن على نوع واحد"><PracticeTiles counts={countItems(path, known)} seen={seenCounts(path, known)} units={scopeUnits(path).length} /></Section>
         </div>

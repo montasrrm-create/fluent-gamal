@@ -5,7 +5,7 @@
 //   node scripts/audit-bidi.mjs [--url https://deployed-site/] [--widths 390,1280] [--only lessons|uploads|grammar|pages] [--uploads folder] [--match regexp] [--jobs 4] [--shots dir] [--fail-on error|warn]
 // Needs Chrome installed (no download). Serves dist/ itself (run `npm run build` first); no network.
 import { readdirSync, readFileSync } from "node:fs";
-import { exampleArticle, normalizeContent } from "./lib/server.mjs";
+import { exampleArticle, exampleLab, normalizeContent } from "./lib/server.mjs";
 import { launch, auditPage } from "../tools/bidi-kit/bin/bidi-audit.mjs";
 import { serveDist } from "./lib/dist-server.mjs";
 import { loadBuiltins } from "./lib/builtins.mjs";
@@ -22,6 +22,26 @@ api["/api/content/catalog"] = { items: uploads.map(l => ({ id: l.id, kind: "less
 const ARTICLE = normalizeContent(exampleArticle).data;
 api[`/api/content/item/${ARTICLE.id}`] = { id: ARTICLE.id, kind: "article", tier: "free", status: "published", data: ARTICLE };
 api["/api/content/catalog"].items.push({ id: ARTICLE.id, kind: "article", track: "cm", title: ARTICLE.ar, level: ARTICLE.lvl, minutes: ARTICLE.min, tier: "free", sort: 1 });
+// labs: the guide's example and the ones in content/labs
+const LABS = [exampleLab, ...readdirSync(new URL("../content/labs/", import.meta.url)).filter(f => f.endsWith(".json")).map(f => JSON.parse(readFileSync(new URL(`../content/labs/${f}`, import.meta.url), "utf8")))].map(l => normalizeContent(l).data);
+for (const l of LABS) {
+  api[`/api/content/item/${l.id}`] = { id: l.id, kind: "lab", tier: "free", status: "published", data: l };
+  api["/api/content/catalog"].items.push({ id: l.id, kind: "lab", track: "ai", title: l.ar, level: l.lvl, minutes: l.min, tier: "free", sort: 1 });
+}
+/** every step, asked and then with its answers and explanations shown, and the end */
+const labSteps = async (page, audit) => {
+  for (let step = 1; step <= 12; step++) {
+    await page.locator("[data-lab-question]").first().waitFor();
+    await audit(`step ${step}`);
+    for (let show = page.getByRole("button", { name: /^وريني/ }); await show.count();) await show.first().click();
+    await audit(`step ${step} answered`);
+    const next = page.getByRole("button", { name: /الخطوة اللي بعدها|شوف نتيجتك/ }), last = /نتيجتك/.test(await next.innerText());
+    await next.click();
+    await page.waitForTimeout(80);
+    if (last) { await audit("end"); return; }
+  }
+  throw new Error("the lab never ended");
+};
 /** the text, the card of a word, of a split verb and of a sentence, then the end */
 const articleSteps = async (page, audit) => {
   await page.locator("article").waitFor();
@@ -54,8 +74,9 @@ const lessonSteps = async (page, audit) => {
   throw new Error("the lesson never ended");
 };
 const jobs = [];
-if (only === "all" || only === "pages") for (const p of ["index.html", "topics.html", "grammar.html", "practice.html", "review.html", "profile.html", "start.html", "404.html", "read.html"]) jobs.push({ t: p, expand: true });
+if (only === "all" || only === "pages") for (const p of ["index.html", "topics.html", "grammar.html", "practice.html", "review.html", "profile.html", "start.html", "404.html", "read.html", "lab.html"]) jobs.push({ t: p, expand: true });
 if (site && (only === "all" || only === "pages")) jobs.push({ t: `read.html?id=${ARTICLE.id}`, steps: articleSteps });
+if (site && (only === "all" || only === "pages")) for (const l of LABS) jobs.push({ t: `lab.html?id=${l.id}`, steps: labSteps });
 if (only === "all" || only === "grammar") for (const g of GRAMMAR) jobs.push({ t: `grammar.html?u=${g.id}` });
 if (only !== "grammar" && only !== "pages") for (const l of site ? uploads : []) jobs.push({ t: `lesson.html?id=${l.id}`, steps: lessonSteps });
 if (only === "all" || only === "lessons") for (const l of LESSONS) jobs.push({ t: `lesson.html?id=${l.id}`, steps: lessonSteps });

@@ -9,7 +9,7 @@ import type { ContentRepository } from "./content.repository.ts";
 export interface Reader { user: () => Promise<SignedInUser | null>; isAdmin: boolean }
 
 export const readingService = (repo: ContentRepository, tracks: TracksService, subscriptions: SubscriptionsService) => ({
-  /** published items + the created tracks that have one, a lesson, a unit or an article (built-in tracks live in the client) */
+  /** published items + the created tracks that have one, whatever its kind (built-in tracks live in the client) */
   async catalog() {
     const items = (await repo.catalog()).map(i => ({ ...i, title: normalizeText(i.title).text }));
     const used = new Set(items.map(i => i.track));

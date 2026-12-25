@@ -3,7 +3,7 @@ import { isObject } from "../../core/http/request.ts";
 import type { Report } from "./report.ts";
 import { bidiLint, type LintRule } from "./text/lint.ts";
 
-export type Kind = "lesson" | "grammar" | "article";
+export type Kind = "lesson" | "grammar" | "article" | "lab";
 export interface Checked { ok: boolean; errors: string[] }
 /** why:false = content stored before explanations became required (moving it to another track) */
 export interface CheckOptions { why?: boolean }

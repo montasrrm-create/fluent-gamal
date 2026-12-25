@@ -73,7 +73,8 @@ export function normalizeContent<T>(obj: T): Normalized<T> {
   const walk = (v: unknown, path: string): unknown => {
     if (typeof v === "string") { const r = normalizeText(v); fixes.push(...r.fixes.map(f => ({ path, ...f }))); return r.text; }
     if (Array.isArray(v)) return v.map((x, i) => walk(x, `${path}[${i}]`));
-    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x, path ? `${path}.${k}` : k)]));
+    // a code sample is shown as it was written: its spaces are its layout
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "code" && typeof x === "string" ? x : walk(x, path ? `${path}.${k}` : k)]));
     return v;
   };
   const data = walk(obj, "") as T, by_rule: Record<string, number> = {};

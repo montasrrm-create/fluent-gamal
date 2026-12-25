@@ -4,10 +4,11 @@ import type { PathStep } from "./path";
 
 const q = encodeURIComponent;
 export const HREF = {
-  home: "index.html", review: "review.html", practice: "practice.html", topics: "topics.html", profile: "profile.html", start: "start.html", grammar: "grammar.html", read: "read.html",
+  home: "index.html", review: "review.html", practice: "practice.html", topics: "topics.html", profile: "profile.html", start: "start.html", grammar: "grammar.html", read: "read.html", labs: "lab.html",
   lesson: (id: string) => `lesson.html?id=${q(id)}`,
   unit: (id: string) => `grammar.html?u=${q(id)}`,
   article: (id: string) => `read.html?id=${q(id)}`,
+  lab: (id: string) => `lab.html?id=${q(id)}`,
   type: (type: string) => `practice.html?type=${q(type)}`,
   pro: "profile.html#pro",
   /** choose topics, then come back home */

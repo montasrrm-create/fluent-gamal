@@ -3,6 +3,8 @@
 // Guest progress merged into an account, or two devices saving the same account, never lose anything:
 // union of finished lessons, max XP, newest SRS answer, mistakes / profile / resume point by last edit.
 
+import { mergeLabs, type LabLike } from "./mergeLab";
+
 /** the goal a new device starts with (emptyState in state.ts) */
 const NEW_GOAL = 50;
 type Rec<T> = Record<string, T>;
@@ -16,7 +18,7 @@ export interface Mergeable {
   xp?: number; done?: Rec<unknown>; missions?: Rec<string>; srs?: Rec<SrsLike>; gram?: Rec<GramLike>;
   streak?: { last?: string | null; count?: number }; daily?: { date?: string | null; xp?: number };
   profile?: StampedLike | null; cur?: StampedLike | null; mist?: Rec<StampedLike>; cel?: Rec<unknown>;
-  own?: Rec<unknown>; read?: Rec<unknown>; prac?: Rec<PracLike>;
+  own?: Rec<unknown>; read?: Rec<unknown>; lab?: Rec<LabLike>; prac?: Rec<PracLike>;
   goal?: number; sound?: unknown; speed?: number | string | undefined; lvlSeen?: number | null; ptsSeen?: number | null; goalHit?: string; setAt?: number;
   [k: string]: unknown;
 }
@@ -100,6 +102,14 @@ function mergeSettings(a: Mergeable, b: Mergeable): Pick<Mergeable, "goal" | "so
   return { goal: chosen ? x.goal || y.goal : y.goal || x.goal, sound: x.sound !== undefined ? x.sound : y.sound, speed: x.speed || y.speed };
 }
 
+/** fields that exist only once something wrote them */
+function mergeExtras(a: Mergeable, b: Mergeable, m: Mergeable): void {
+  if (a.own || b.own) m.own = Object.assign({}, b.own, a.own);
+  if (a.read || b.read) m.read = Object.assign({}, a.read, b.read);
+  if (a.lab || b.lab) m.lab = mergeLabs(a.lab, b.lab);
+  if (a.prac || b.prac) m.prac = mergePrac(a.prac, b.prac);
+}
+
 /** merge two saved progress objects (local + account copy) without losing anything; pure */
 export function mergeState<T extends Mergeable>(a: T | null | undefined, b: T | null | undefined): T | null | undefined {
   if (!b) return a; if (!a) return b;
@@ -116,9 +126,7 @@ export function mergeState<T extends Mergeable>(a: T | null | undefined, b: T | 
   m.mist = mergeMist(a, b);
   m.cel = Object.assign({}, b.cel, a.cel);
   mergeCounters(a, b, m);
-  if (a.own || b.own) m.own = Object.assign({}, b.own, a.own);
-  if (a.read || b.read) m.read = Object.assign({}, a.read, b.read);
-  if (a.prac || b.prac) m.prac = mergePrac(a.prac, b.prac);
+  mergeExtras(a, b, m);
   delete m.celQ;
   return m as T;
 }

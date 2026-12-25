@@ -10,7 +10,7 @@ const catalog: Catalog = {
   tracks: [{ id: "hp", name: "هاري" }, { id: "st", name: "شارك" }, { id: "nw", name: "جديد" }],
   lessons: [lesson("hp-01", { lvl: "A1" }), lesson("hp-pro", { tier: "pro" }), lesson("st-01"), lesson("st-02"), lesson("st-pro", { tier: "pro" }), lesson("nw-01", { lvl: "A1" })],
   grammar: [unit("g-hp", "hp"), unit("g-st", "st"), unit("g-hp-pro", "hp", { tier: "pro" })],
-  articles: [],
+  articles: [], labs: [],
 };
 const learner = (more: Partial<State> = {}): State => ({ ...emptyState(), profile: { interests: ["st"], onb: 1 }, ...more });
 const x = (state: State): PathInput => ({ state, catalog, plan: "free" });

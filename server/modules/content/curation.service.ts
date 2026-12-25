@@ -9,7 +9,7 @@ import { validate } from "./upload.ts";
 const missing = (id: string) => refuse(`no uploaded item "${id}"`);
 export interface Moved { from: ContentRow; to: ContentRow; trackName: string | null }
 
-/** the id of a lesson or an article starts with its track, so it changes with it; a grammar unit keeps its id */
+/** the id of a lesson, an article or a lab starts with its track, so it changes with it; a grammar unit keeps its id */
 function relocated(row: ContentRow, track: string): { id: string; obj: JsonObject } {
   const data = JSON.parse(row.data) as JsonObject;
   if (row.kind === "grammar") return { id: row.id, obj: { ...data, t: track } };
