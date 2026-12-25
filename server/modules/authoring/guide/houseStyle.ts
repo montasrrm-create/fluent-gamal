@@ -5,7 +5,7 @@ import { QUICK_START } from "./quickStart.ts";
 export const HOUSE_STYLE = `# FluentVibes — authoring guide (read fully before writing)
 
 FluentVibes teaches English to Egyptian Arabic speakers (level A2 → B1, some B2) through stories in themes they love, and every question explains itself.
-You write NEW lessons and grammar units; the server validates them against the exact shape the app's engine runs,
+You write NEW lessons, grammar units and reading articles; the server validates them against the exact shape the app's engine runs,
 publishes them right away (a draft only when the owner asks for one), and tells you the final status and track. Uploaded content is on the paid "pro" plan by default.
 
 ${QUICK_START}
@@ -14,10 +14,10 @@ Read the rules in resource fluentvibes://content-rules (or prompt content_manage
 1. Call list_tracks (themes) and list_content (what already exists). For a NEW subject also call check_content_similarity and tell the owner about any overlap (a warning, never a reason to merge or skip).
 2. A new independent subject gets its OWN track: call create_track first. Never put a new subject into an existing track unless the owner explicitly asks.
    NO create_track in your tool list? Your app is showing an old copy of the tools. New tracks still work: put new_track inside the lesson/unit you upload, e.g.
-   {"new_track": {"id": "pv", "name": "Phrasal Verbs", "desc": "وصف قصير بالعامية"}, "id": "pv-p01", ...} (grammar unit: "t": "pv"). The server creates the track and uploads into it
+   {"new_track": {"id": "pv", "name": "Phrasal Verbs", "desc": "وصف قصير بالعامية"}, "id": "pv-p01", ...} (grammar unit: "t": "pv"; article: "id": "pv-a01"). The server creates the track and uploads into it
    in one call. So never tell the owner that a new track is impossible or that they must pick an existing one. (id: 2-12 lowercase letters/digits, no dash.)
 3. Write the object exactly as specified below. Prefer one upsert per lesson/unit.
-4. Call upsert_lesson / upsert_grammar_unit. If it returns errors, fix every listed path and call again with the full object.
+4. Call upsert_lesson / upsert_grammar_unit / upsert_article. If it returns errors, fix every listed path and call again with the full object.
 5. New items are PUBLISHED by default. Pass publish:false only when the owner explicitly asked for a draft. The answer says the real status and track (read back from the database): report exactly that, and do not say it is live before ok:true.
    Drafts only show to someone whose browser has the admin key: open the preview once with &key=<admin key> appended; it is remembered on that browser.
 6. Re-uploading the same id replaces the content and keeps its current status/tier unless you pass publish / tier. Changing the track of existing content is only done with move_content, when the owner asks.

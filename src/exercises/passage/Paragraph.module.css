@@ -11,11 +11,18 @@
   user-select: text;
 }
 
-.joint {
-  white-space: pre-wrap;
+/* one unit looks like one piece: rounded only at its two ends */
+.joint + .word {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
 }
 
-/* the words of one unit (a phrasal verb, a term) share a soft shade: no line under them (DESIGN-SYSTEM.md) */
+.word:has(+ .joint) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* a unit worth noticing (a phrasal verb, an expression) has a soft shade: no line under them (DESIGN-SYSTEM.md) */
 .multi {
   background: var(--primary-soft);
   color: var(--focus);

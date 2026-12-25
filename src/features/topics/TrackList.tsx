@@ -1,6 +1,6 @@
-// Every track, closed until the learner opens one (one at a time), with its lessons.
+// Every track, closed until the learner opens one (one at a time), with its lessons and its «قراءة» part.
 import { useState } from "react";
-import type { LessonCard, Track } from "@schema/catalog";
+import type { ArticleCard, LessonCard, Track } from "@schema/catalog";
 import { isLocked } from "@services/content/plan";
 import { HREF } from "@services/path/links";
 import type { PathInput } from "@services/path/path";
@@ -14,17 +14,32 @@ import { ProgressBar } from "@ui/ProgressBar/ProgressBar";
 import { TrackIcon } from "@ui/TrackIcon/TrackIcon";
 import css from "./TrackList.module.css";
 
-function LessonRow({ l, path }: { l: LessonCard; path: PathInput }) {
+function ItemRow({ item: l, href, done, path }: { item: LessonCard | ArticleCard; href: string; done: string | false; path: PathInput }) {
   return (
     <li>
-      <a className={css.lesson} href={HREF.lesson(l.id)}>
+      <a className={css.lesson} href={href}>
         <span className={css.row}>
           <span><Mixed text={l.title} /></span>
           <span className={css.name}><Badge>{l.lvl}</Badge><span className={css.hint}>{countedNoun(l.minutes, "دقيقة", "دقايق")}</span>{l.tier === "pro" && <ProBadge locked={isLocked(l, path.plan)} />}</span>
         </span>
-        {path.state.done[l.id] && <span className={css.done}><Icon name="circle-check" label="خلّصته" /></span>}
+        {done && <span className={css.done}><Icon name="circle-check" label={done} /></span>}
       </a>
     </li>
+  );
+}
+
+function Contents({ track, lessons, articles, path }: { track: Track; lessons: LessonCard[]; articles: ArticleCard[]; path: PathInput }) {
+  return (
+    <div id={`tr-${track.id}`} className={css.body}>
+      {track.desc && <p className={css.hint}><Mixed text={track.desc} /></p>}
+      <ol className={css.lessons}>{lessons.map(l => <ItemRow key={l.id} item={l} href={HREF.lesson(l.id)} done={path.state.done[l.id] ? "خلّصته" : false} path={path} />)}</ol>
+      {articles.length > 0 && (
+        <>
+          <h3 className={css.part}><Icon name="book-open" /><span>قراءة</span></h3>
+          <ul className={css.lessons}>{articles.map(a => <ItemRow key={a.id} item={a} href={HREF.article(a.id)} done={path.state.read?.[a.id] ? "قريتها" : false} path={path} />)}</ul>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -42,12 +57,7 @@ function TrackRow({ track: t, path, open, onToggle }: { track: Track; path: Path
         </span>
         <span className={open ? css.up : ""}><Icon name="chevron-down" /></span>
       </button>
-      {open && (
-        <div id={`tr-${t.id}`} className={css.body}>
-          {t.desc && <p className={css.hint}><Mixed text={t.desc} /></p>}
-          <ol className={css.lessons}>{all.map(l => <LessonRow key={l.id} l={l} path={path} />)}</ol>
-        </div>
-      )}
+      {open && <Contents track={t} lessons={all} articles={path.catalog.articles.filter(a => a.track === t.id)} path={path} />}
     </div>
   );
 }

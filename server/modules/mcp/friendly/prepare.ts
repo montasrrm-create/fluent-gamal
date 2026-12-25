@@ -8,7 +8,7 @@ import { callShape, UPLOADS } from "./callShape.ts";
 import { fixObject } from "./fixObject.ts";
 
 const STATUS: Record<string, string | undefined> = { publish: "published", live: "published", public: "published", unpublish: "draft", unpublished: "draft", hidden: "draft", hide: "draft", private: "draft" };
-const WRAPPERS = ["lesson", "unit", "grammar_unit", "grammar", "content", "data", "object", "item"], OPTIONS = ["publish", "tier", "sort", "status"];
+const WRAPPERS = ["lesson", "unit", "grammar_unit", "grammar", "article", "reading", "content", "data", "object", "item"], OPTIONS = ["publish", "tier", "sort", "status"];
 const statusOf = (v: string): string => STATUS[v.toLowerCase()] ?? v.toLowerCase();
 const refusal = (tool: Tool, errors: string[], more: JsonObject = {}) => new Refusal({ errors, correct_call: callShape(tool), ...more });
 
@@ -50,7 +50,7 @@ function readOptions(args: JsonObject, object: JsonObject, key: string, notes: s
 function prepareUpload(tool: Tool, args: JsonObject, { key, kind, mark }: NonNullable<(typeof UPLOADS)[string]>, notes: string[]): void {
   if (args[key] === undefined) findUpload(args, key, mark, notes);
   const value = parseUpload(tool, args, key);
-  if (!isObject(value)) throw refusal(tool, [`${key}: missing. Send the whole ${key === "unit" ? "grammar unit" : "lesson"} as one JSON object in "${key}"`],
+  if (!isObject(value)) throw refusal(tool, [`${key}: missing. Send the whole ${key === "unit" ? "grammar unit" : key} as one JSON object in "${key}"`],
     { required_fields: REQUIRED[kind], minimums: MINIMUM[kind] });
   const object = { ...value };
   readOptions(args, object, key, notes);

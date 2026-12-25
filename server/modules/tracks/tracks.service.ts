@@ -28,7 +28,6 @@ export const tracksService = (repo: TracksRepository) => {
   }
   return {
     book, newTrackErrors, insert,
-    listPublic: () => repo.listPublic(),
     async create(a: JsonObject): Promise<Track> {
       const tracks = await book(), errors = newTrackErrors(a, tracks);
       if (errors.length) throw refuseAll(errors);

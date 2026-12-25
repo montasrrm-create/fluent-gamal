@@ -19,9 +19,6 @@ export const tracksRepository = (db: Database) => {
   return {
     list: () => safe(async () => (await db.all<Row>(`SELECT ${COLUMNS} FROM tracks ORDER BY sort, id`)).map(toTrack)),
     get: (id: string) => safe(async () => { const r = await db.first<Row>(`SELECT ${COLUMNS} FROM tracks WHERE id = ?1`, id); return r && toTrack(r); }),
-    /** tracks with at least one published item: what learners may see */
-    listPublic: () => safe(async () => (await db.all<Row>(`SELECT ${COLUMNS} FROM tracks t WHERE EXISTS
-      (SELECT 1 FROM content c WHERE c.track = t.id AND c.status = 'published') ORDER BY sort, id`)).map(toTrack)),
     nextSort: () => safe(async () => (await db.first<{ s: number }>(`SELECT COALESCE(MAX(sort), 0) + 10 AS s FROM tracks`))?.s ?? 10),
     insert: (t: TrackFields) => safe(() => db.run(`INSERT INTO tracks (${COLUMNS}) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?8)`,
       t.id, t.name, t.desc, t.icon, t.color, t.sort, metaText(t), nowIso())),

@@ -39,6 +39,12 @@ function splitRun(text: string, tokens: Token[], at: number, words: string[]): n
   return undefined;
 }
 
+/** every place these words stand one after another, whatever punctuation is between them (a sentence, a piece of the text) */
+export function places(tokens: Token[], words: string[]): number[][] {
+  if (!words.length) return [];
+  return tokens.flatMap((_, at) => (words.every((w, k) => tokens[at + k]?.key === w) ? [words.map((_w, k) => at + k)] : []));
+}
+
 export function candidates(text: string, tokens: Token[], patterns: Map<string, Pattern[]>): Candidate[] {
   return tokens.flatMap((t, at) => {
     const list = [...(patterns.get(t.key) ?? []), ...(t.alt ? patterns.get(t.alt) ?? [] : [])];

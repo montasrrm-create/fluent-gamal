@@ -16,7 +16,7 @@ export interface Mergeable {
   xp?: number; done?: Rec<unknown>; missions?: Rec<string>; srs?: Rec<SrsLike>; gram?: Rec<GramLike>;
   streak?: { last?: string | null; count?: number }; daily?: { date?: string | null; xp?: number };
   profile?: StampedLike | null; cur?: StampedLike | null; mist?: Rec<StampedLike>; cel?: Rec<unknown>;
-  own?: Rec<unknown>; prac?: Rec<PracLike>;
+  own?: Rec<unknown>; read?: Rec<unknown>; prac?: Rec<PracLike>;
   goal?: number; sound?: unknown; speed?: number | string | undefined; lvlSeen?: number | null; ptsSeen?: number | null; goalHit?: string; setAt?: number;
   [k: string]: unknown;
 }
@@ -117,6 +117,7 @@ export function mergeState<T extends Mergeable>(a: T | null | undefined, b: T | 
   m.cel = Object.assign({}, b.cel, a.cel);
   mergeCounters(a, b, m);
   if (a.own || b.own) m.own = Object.assign({}, b.own, a.own);
+  if (a.read || b.read) m.read = Object.assign({}, a.read, b.read);
   if (a.prac || b.prac) m.prac = mergePrac(a.prac, b.prac);
   delete m.celQ;
   return m as T;

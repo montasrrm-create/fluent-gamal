@@ -9,10 +9,11 @@ import type { ContentRepository } from "./content.repository.ts";
 export interface Reader { user: () => Promise<SignedInUser | null>; isAdmin: boolean }
 
 export const readingService = (repo: ContentRepository, tracks: TracksService, subscriptions: SubscriptionsService) => ({
-  /** published items + the created tracks that have one (built-in tracks live in the client) */
+  /** published items + the created tracks that have one, a lesson, a unit or an article (built-in tracks live in the client) */
   async catalog() {
     const items = (await repo.catalog()).map(i => ({ ...i, title: normalizeText(i.title).text }));
-    return { items, tracks: (await tracks.listPublic()).map(({ id, name, desc, icon, color, sort }) => ({ id, name, desc, icon, color, sort })) };
+    const used = new Set(items.map(i => i.track));
+    return { items, tracks: (await tracks.book()).created.filter(t => used.has(t.id)).map(({ id, name, desc, icon, color, sort }) => ({ id, name, desc, icon, color, sort })) };
   },
   /** a published item as learners get it, whatever its plan: for the server's own use, never for an answer */
   async published(id: string): Promise<{ kind: string; data: unknown } | null> {

@@ -5,7 +5,7 @@
 //   node scripts/audit-bidi.mjs [--url https://deployed-site/] [--widths 390,1280] [--only lessons|uploads|grammar|pages] [--uploads folder] [--match regexp] [--jobs 4] [--shots dir] [--fail-on error|warn]
 // Needs Chrome installed (no download). Serves dist/ itself (run `npm run build` first); no network.
 import { readdirSync, readFileSync } from "node:fs";
-import { normalizeContent } from "./lib/server.mjs";
+import { exampleArticle, normalizeContent } from "./lib/server.mjs";
 import { launch, auditPage } from "../tools/bidi-kit/bin/bidi-audit.mjs";
 import { serveDist } from "./lib/dist-server.mjs";
 import { loadBuiltins } from "./lib/builtins.mjs";
@@ -18,6 +18,20 @@ const uploads = [JSON.parse(readFileSync(new URL("fixtures/tricky-lesson.json", 
   .map(l => normalizeContent(l).data);
 const api = Object.fromEntries(uploads.map(l => [`/api/content/item/${l.id}`, { id: l.id, kind: "lesson", tier: "free", status: "published", data: l }]));
 api["/api/content/catalog"] = { items: uploads.map(l => ({ id: l.id, kind: "lesson", track: l.id.split("-")[0], title: l.ar, level: l.lvl, minutes: l.min, tier: "free", sort: 1 })), tracks: [] };
+// a reading article: the guide's example
+const ARTICLE = normalizeContent(exampleArticle).data;
+api[`/api/content/item/${ARTICLE.id}`] = { id: ARTICLE.id, kind: "article", tier: "free", status: "published", data: ARTICLE };
+api["/api/content/catalog"].items.push({ id: ARTICLE.id, kind: "article", track: "cm", title: ARTICLE.ar, level: ARTICLE.lvl, minutes: ARTICLE.min, tier: "free", sort: 1 });
+/** the text, the card of a word, of a split verb and of a sentence, then the end */
+const articleSteps = async (page, audit) => {
+  await page.locator("article").waitFor();
+  await audit("text");
+  for (const w of ["duck", "turns", "cats"]) { await page.locator("article").getByRole("button", { name: w, exact: true }).click(); await page.waitForTimeout(80); await audit(`card ${w}`); }
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "خلصت المقالة" }).click();
+  await page.waitForTimeout(80);
+  await audit("end");
+};
 const site = args.url ? null : await serveDist({ api });
 const base = args.url ? args.url.replace(/\/?$/, "/") : site.base;
 
@@ -40,7 +54,8 @@ const lessonSteps = async (page, audit) => {
   throw new Error("the lesson never ended");
 };
 const jobs = [];
-if (only === "all" || only === "pages") for (const p of ["index.html", "topics.html", "grammar.html", "practice.html", "review.html", "profile.html", "start.html", "404.html"]) jobs.push({ t: p, expand: true });
+if (only === "all" || only === "pages") for (const p of ["index.html", "topics.html", "grammar.html", "practice.html", "review.html", "profile.html", "start.html", "404.html", "read.html"]) jobs.push({ t: p, expand: true });
+if (site && (only === "all" || only === "pages")) jobs.push({ t: `read.html?id=${ARTICLE.id}`, steps: articleSteps });
 if (only === "all" || only === "grammar") for (const g of GRAMMAR) jobs.push({ t: `grammar.html?u=${g.id}` });
 if (only !== "grammar" && only !== "pages") for (const l of site ? uploads : []) jobs.push({ t: `lesson.html?id=${l.id}`, steps: lessonSteps });
 if (only === "all" || only === "lessons") for (const l of LESSONS) jobs.push({ t: `lesson.html?id=${l.id}`, steps: lessonSteps });

@@ -7,8 +7,8 @@ export const DICTIONARY: Readonly<Record<string, string>> = {
   some: "شوية / بعض", any: "أي", no: "لأ / مفيش", each: "كل واحد", every: "كل", all: "كل / كله", both: "الاتنين", many: "كتير", much: "كتير",
   more: "أكتر", most: "أغلب / أكتر حاجة", few: "قليل", other: "تاني", another: "واحد تاني", such: "زي كده", own: "الخاص بيه", one: "واحد",
   // pronouns
-  i: "أنا", you: "إنت / إنتو", he: "هو", she: "هي", it: "هو / هي (لغير العاقل)", we: "إحنا", they: "هم", me: "ليا / أنا", him: "ليه / هو",
-  her: "بتاعها / ليها", us: "لينا / إحنا", them: "ليهم / هم", my: "بتاعي", your: "بتاعك", his: "بتاعه", its: "بتاعه (لغير العاقل)",
+  i: "أنا", you: "إنت / إنتو", he: "هو", she: "هي", it: "هو / هي (لغير العاقل)", we: "إحنا", they: "هم", me: "أنا (ـني / ليا)", him: "هو (ـه / ليه)",
+  her: "هي (ـها / ليها) / بتاعها", us: "إحنا (ـنا / لينا)", them: "هم (ـهم / ليهم)", my: "بتاعي", your: "بتاعك", his: "بتاعه", its: "بتاعه (لغير العاقل)",
   our: "بتاعنا", their: "بتاعهم", myself: "نفسي", yourself: "نفسك", himself: "نفسه", herself: "نفسها", itself: "نفسه", ourselves: "نفسنا",
   themselves: "نفسهم", someone: "حد", something: "حاجة", anyone: "أي حد", anything: "أي حاجة", everyone: "كل الناس", everything: "كل حاجة",
   nobody: "محدش", nothing: "ولا حاجة",
@@ -41,3 +41,7 @@ export const DICTIONARY: Readonly<Record<string, string>> = {
   "aren't": "مش", "wasn't": "مكانش", "weren't": "مكانوش", "haven't": "لسه ما", "hasn't": "لسه ما", "hadn't": "مكانش لسه",
   "mustn't": "ممنوع", "let's": "يلا", "that's": "ده", "there's": "فيه", "here's": "اتفضل / أهو", "what's": "إيه هو", "who's": "مين",
 };
+
+/** the words above that mean the same thing in every sentence. An article (src/exercises/_article) gets only these for free:
+ *  "on", "had", "up" or "would" mean something else in every place, so its author says what they mean there. */
+export const PLAIN: ReadonlySet<string> = new Set(("the a an and or but i you he she it we they me him us them my your his our their").split(" "));

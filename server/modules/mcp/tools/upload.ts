@@ -31,4 +31,13 @@ export const uploadTools: Tool[] = [
       ...UPSERT_OPTS } },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: (ctx, a) => upload(ctx, "grammar", a.unit, a) },
+  { name: "upsert_article", title: "Create or replace a reading article (قراءة)",
+    description: "Validate and save a reading article: a fun English text on a track's subject in which the learner taps ANY word and sees its stored Arabic meaning in this context. " +
+      "You write all the meanings: every word has one; a phrasal verb or expression is ONE entry (a tap on any part shows all of it, also when split: turn it off); a sentence that only makes sense as a whole goes in sentences. " +
+      "Not an exercise: no questions. Shape and rules in get_authoring_guide section C; id like hp-a01. An article with a word that has no meaning is rejected with the full list of what is missing. Returns a preview URL.",
+    inputSchema: { type: "object", additionalProperties: false, required: ["article"], properties: {
+      article: SCHEMAS.article,
+      ...UPSERT_OPTS } },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: (ctx, a) => upload(ctx, "article", a.article, a) },
 ];

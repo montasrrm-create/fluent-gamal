@@ -1,5 +1,5 @@
 // Uploaded catalog items (/api/content/catalog) → the same cards the built-in content has. Malformed ones are dropped.
-import { GrammarCard, LessonCard, type Catalog, type Track } from "@schema/catalog";
+import { ArticleCard, GrammarCard, LessonCard, type Catalog, type Track } from "@schema/catalog";
 
 export interface Uploaded { id?: unknown; kind?: unknown; track?: unknown; level?: unknown; title?: unknown; minutes?: unknown; tier?: unknown }
 export interface UploadedCatalog { items?: Uploaded[]; tracks?: unknown[] }
@@ -15,6 +15,12 @@ export function uploadedCard(i: Uploaded): LessonCard | null {
 export function uploadedUnit(i: Uploaded): GrammarCard | null {
   if (i.kind !== "grammar") return null;
   const r = GrammarCard.safeParse(base(i));
+  return r.success ? r.data : null;
+}
+
+export function uploadedArticle(i: Uploaded): ArticleCard | null {
+  if (i.kind !== "article") return null;
+  const r = ArticleCard.safeParse({ ...base(i), minutes: i.minutes ?? 4 });
   return r.success ? r.data : null;
 }
 
@@ -38,5 +44,6 @@ export function mergeCatalog(builtIn: Catalog, up: UploadedCatalog): Catalog {
     tracks: join(builtIn.tracks, (up.tracks ?? []).flatMap(uploadedTrack)),
     lessons: join(builtIn.lessons, items.map(uploadedCard).filter(some)),
     grammar: join(builtIn.grammar, items.map(uploadedUnit).filter(some)),
+    articles: join(builtIn.articles, items.map(uploadedArticle).filter(some)),
   };
 }

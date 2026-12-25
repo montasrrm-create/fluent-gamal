@@ -3,7 +3,7 @@ import { isObject } from "../../core/http/request.ts";
 import type { Report } from "./report.ts";
 import { bidiLint, type LintRule } from "./text/lint.ts";
 
-export type Kind = "lesson" | "grammar";
+export type Kind = "lesson" | "grammar" | "article";
 export interface Checked { ok: boolean; errors: string[] }
 /** why:false = content stored before explanations became required (moving it to another track) */
 export interface CheckOptions { why?: boolean }
@@ -36,7 +36,7 @@ export interface Meta { kind: Kind; track: string; title: string; level: string;
 /** the searchable columns, derived from the object itself (its single source of truth) */
 export function metaOf(kind: Kind, o: Record<string, unknown>): Meta {
   const common = { kind, title: o.ar as string, level: o.lvl as string };
-  return kind === "lesson" ? { ...common, track: (o.id as string).split("-")[0] ?? "", minutes: o.min as number } : { ...common, track: o.t as string, minutes: null };
+  return kind !== "grammar" ? { ...common, track: (o.id as string).split("-")[0] ?? "", minutes: o.min as number } : { ...common, track: o.t as string, minutes: null };
 }
 export function sizeError(o: unknown): string | null {
   const n = JSON.stringify(o).length;

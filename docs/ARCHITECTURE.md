@@ -42,6 +42,7 @@
 | عايز | روح على |
 |---|---|
 | نوع سؤال جديد | `npm run new:exercise <type> "<الاسم>"`، وبعدين املا الـ TODO |
+| المقالات («قراءة») | الصفحة `src/pages/read/`، والشاشات `src/features/reading/`، والشكل `src/exercises/_article/`، وفحص الرفع `server/modules/authoring/article.ts`، والتخزين جدول `articles` (`server/modules/content/content.repository.ts` بيختار الجدول من الـ id) |
 | القطعة اللي كل كلمة فيها بتتداس | `src/exercises/passage/`، وقواعد مطابقة الـ phrasal verbs في `shared/` (السيرفر بياخد نسخة متولّدة منها) |
 | كلام عربي وإنجليزي شكله غلط | `src/ui/text/` (العرض)، و`server/modules/authoring/text/` (وقت الرفع). ممنوع تصلّحه في درس لوحده |
 | درس مش راضي يفتح | `src/exercises/playable.ts`: الخطوة المكسورة بتتشال لوحدها وتتسجل، والباقي بيفتح |
