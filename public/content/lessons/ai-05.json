@@ -328,17 +328,17 @@
      {
       "en": "Avoid using technical words",
       "ar": "ابعد عن الكلمات التقنية",
-      "why": "<p>Avoid، وبعدها using، وبعدها technical words.</p><p>الصفة technical قبل words.</p>"
+      "why": "<p>الترتيب: Avoid، وبعدها using، وبعدها technical words.</p><p>الصفة technical قبل words.</p>"
      },
      {
       "en": "Ask it to explain step by step",
       "ar": "اطلب منه يشرح خطوة بخطوة",
-      "why": "<p>Ask it، وبعدها to explain، وبعدها step by step.</p><p>ask + شخص + to + فعل.</p>"
+      "why": "<p>الترتيب: Ask it، وبعدها to explain، وبعدها step by step.</p><p>ask + شخص + to + فعل.</p>"
      },
      {
       "en": "Give the model more context",
       "ar": "ادّي الموديل تفاصيل أكتر عن طلبك",
-      "why": "<p>Give، وبعدها the model، وبعدها more context.</p><p>لو عكست، لازم to: Give more context to the model.</p>"
+      "why": "<p>الترتيب: Give، وبعدها the model، وبعدها more context.</p><p>لو عكست، لازم to: Give more context to the model.</p>"
      }
     ]
    }

@@ -313,17 +313,17 @@
      {
       "en": "I'm better than I was yesterday",
       "ar": "أنا أحسن من امبارح",
-      "why": "<p>I'm better، وبعدها than، وبعدها I was yesterday.</p><p>بتقارن نفسك بنفسك، ودي أنضف منافسة.</p>"
+      "why": "<p>الترتيب: I'm better، وبعدها than، وبعدها I was yesterday.</p><p>بتقارن نفسك بنفسك، ودي أنضف منافسة.</p>"
      },
      {
       "en": "I'm not the best yet but I'm better",
       "ar": "أنا لسه مش الأحسن، بس بقيت أحسن",
-      "why": "<p>I'm not the best yet، وبعدها but I'm better.</p><p>yet فيها وعد: «لسه، بس جاي».</p>"
+      "why": "<p>الترتيب: I'm not the best yet، وبعدها but I'm better.</p><p>yet فيها وعد: «لسه، بس جاي».</p>"
      },
      {
       "en": "You're as fake as a filter",
       "ar": "إنت مزيف زي فلتر الصور",
-      "why": "<p>You're، وبعدها الساندوتش as fake as، وبعدها a filter.</p>"
+      "why": "<p>الترتيب: You're، وبعدها الساندوتش as fake as، وبعدها a filter.</p>"
      }
     ]
    }

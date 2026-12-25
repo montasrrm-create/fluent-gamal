@@ -300,7 +300,7 @@
      {
       "en": "The model was trained on a huge dataset",
       "ar": "الموديل اتدرّب على كمية بيانات ضخمة",
-      "why": "<p>The model، وبعدها was trained، وبعدها on، وبعدها الداتا.</p><p>الصفة huge قبل dataset، ومعاها a.</p>"
+      "why": "<p>الترتيب: The model، وبعدها was trained، وبعدها on، وبعدها الداتا.</p><p>الصفة huge قبل dataset، ومعاها a.</p>"
      },
      {
       "en": "AI is a powerful tool",

@@ -125,7 +125,7 @@
    "type": "note",
    "data": {
     "title": "قد إيه إنت متأكد؟",
-    "html": "<p><b class=\"en\">must be</b> = أكيد (90%) — <span class=\"en\">He's always smiling. He <b>must be</b> happy.</span></p>\n<p><b class=\"en\">might / may / could be</b> = ممكن (50%) — <span class=\"en\">She <b>might be</b> tired.</span></p>\n<p><b class=\"en\">can't be</b> = مستحيل — <span class=\"en\">He <b>can't be</b> 40. He looks 20!</span></p>\n<p>⚠️ عكس <b>must be</b> هو <b>can't be</b>. ماتقولش mustn't be.</p>",
+    "html": "<p>أكيد (90%) = <b class=\"en\">must be</b>، زي: <span class=\"en\">He's always smiling. He <b>must be</b> happy.</span></p>\n<p>ممكن (50%) = <b class=\"en\">might / may / could be</b>، زي: <span class=\"en\">She <b>might be</b> tired.</span></p>\n<p>مستحيل = <b class=\"en\">can't be</b>، زي: <span class=\"en\">He <b>can't be</b> 40. He looks 20!</span></p>\n<p>⚠️ عكس <b>must be</b> هو <b>can't be</b>. ماتقولش mustn't be.</p>",
     "examples": [
      "She must be really smart.",
      "He might be lying.",
@@ -305,17 +305,17 @@
      {
       "en": "He must be really tired",
       "ar": "أكيد هو تعبان جدًا",
-      "why": "<p>He، وبعدها must be، وبعدها really tired.</p><p>كلمة really بتيجي قبل الصفة على طول.</p>"
+      "why": "<p>الترتيب: He، وبعدها must be، وبعدها really tired.</p><p>كلمة really بتيجي قبل الصفة على طول.</p>"
      },
      {
       "en": "That can't be true",
       "ar": "مستحيل يكون ده صح",
-      "why": "<p>That، وبعدها can't be، وبعدها true.</p><p>دي اللي بتقولها لما صاحبك يقولك إن الامتحان بكرة مش الأسبوع الجاي.</p>"
+      "why": "<p>الترتيب: That، وبعدها can't be، وبعدها true.</p><p>دي اللي بتقولها لما صاحبك يقولك إن الامتحان بكرة مش الأسبوع الجاي.</p>"
      },
      {
       "en": "She might be at home",
       "ar": "ممكن تكون في البيت",
-      "why": "<p>She might be، وبعدها at home.</p><p>مع البيت بنقول at home من غير the.</p>"
+      "why": "<p>الترتيب: She might be، وبعدها at home.</p><p>مع البيت بنقول at home من غير the.</p>"
      }
     ]
    }

@@ -21,7 +21,7 @@
 
 .english {
   color: var(--text-2);
-  text-align: end;
+  text-align: start;
 }
 
 .line {

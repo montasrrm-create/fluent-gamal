@@ -326,12 +326,12 @@
      {
       "en": "I'm interested in psychology and business",
       "ar": "أنا مهتم بعلم النفس والبيزنس",
-      "why": "<p>I'm interested in مرة واحدة، وبعدها الحاجتين بينهم and.</p><p>مش محتاج تكرر in قبل business.</p>"
+      "why": "<p>الترتيب: I'm interested in مرة واحدة، وبعدها الحاجتين بينهم and.</p><p>مش محتاج تكرر in قبل business.</p>"
      },
      {
       "en": "It depends on what you do every day",
       "ar": "ده بيعتمد على اللي بتعمله كل يوم",
-      "why": "<p>It depends on، وبعدها what you do، وبعدها every day.</p><p>بعد what ترتيب عادي مش سؤال، فمفيش do قبل you.</p>"
+      "why": "<p>الترتيب: It depends on، وبعدها what you do، وبعدها every day.</p><p>بعد what ترتيب عادي مش سؤال، فمفيش do قبل you.</p>"
      }
     ]
    }

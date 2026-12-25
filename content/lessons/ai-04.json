@@ -158,12 +158,12 @@
   {
    "en": "In my opinion AI will create new jobs",
    "ar": "في رأيي، الذكاء الاصطناعي هيعمل وظايف جديدة",
-   "why": "<p>In my opinion، وبعدها AI will create، وبعدها new jobs.</p><p>الصفة new قبل jobs.</p>"
+   "why": "<p>الترتيب: In my opinion، وبعدها AI will create، وبعدها new jobs.</p><p>الصفة new قبل jobs.</p>"
   },
   {
    "en": "It depends on how we use it",
    "ar": "ده بيعتمد على إحنا هنستخدمه إزاي",
-   "why": "<p>It depends on، وبعدها how، وبعدها we use it.</p><p>مش how do we use it، لأنه مش سؤال.</p>"
+   "why": "<p>الترتيب: It depends on، وبعدها how، وبعدها we use it.</p><p>مش how do we use it، لأنه مش سؤال.</p>"
   }
  ],
  "translate": [
@@ -186,7 +186,7 @@
  "shadow": [
   {
    "en": "In my opinion, AI will create more jobs.",
-   "why": "<p>opinion: «أُپِنيِن»، الضغط على pin.</p><p>In my opinion حتة واحدة، وبعدها سكتة صغيرة.</p>"
+   "why": "<p>opinion: «أُپِنيِن»، الضغط على pin.</p><p>الترتيب: In my opinion حتة واحدة، وبعدها سكتة صغيرة.</p>"
   },
   {
    "en": "It depends on how we use it.",

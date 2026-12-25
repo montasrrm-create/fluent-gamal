@@ -316,17 +316,17 @@
      {
       "en": "We rolled back the release",
       "ar": "رجّعنا النسخة اللي قبلها",
-      "why": "<p>We، وبعدها rolled back، وبعدها the release.</p><p>مع الضمير it بيدخل في النص: rolled it back.</p>"
+      "why": "<p>الترتيب: We، وبعدها rolled back، وبعدها the release.</p><p>مع الضمير it بيدخل في النص: rolled it back.</p>"
      },
      {
       "en": "Somebody had updated the library",
       "ar": "حد كان حدّث المكتبة قبلها",
-      "why": "<p>Somebody، وبعدها had updated، وبعدها the library.</p><p>had لأن التحديث حصل قبل المشكلة اللي بنحكيها.</p>"
+      "why": "<p>الترتيب: Somebody، وبعدها had updated، وبعدها the library.</p><p>had لأن التحديث حصل قبل المشكلة اللي بنحكيها.</p>"
      },
      {
       "en": "We should have run the tests",
       "ar": "كان المفروض نشغّل الاختبارات",
-      "why": "<p>We should have run، وبعدها the tests.</p><p>run هي نفسها التصريف التالت. و ran هنا غلط، رغم إنها بتغري.</p>"
+      "why": "<p>الترتيب: We should have run، وبعدها the tests.</p><p>run هي نفسها التصريف التالت. و ran هنا غلط، رغم إنها بتغري.</p>"
      }
     ]
    }

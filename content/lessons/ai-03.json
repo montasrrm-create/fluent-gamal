@@ -170,12 +170,12 @@
   {
    "en": "It's an app that helps users learn",
    "ar": "ده تطبيق بيساعد المستخدمين يتعلموا",
-   "why": "<p>It's an app، وبعدها that، وبعدها helps users learn.</p><p>بعد help والشخص، الفعل على أصله من غير to.</p>"
+   "why": "<p>الترتيب: It's an app، وبعدها that، وبعدها helps users learn.</p><p>بعد help والشخص، الفعل على أصله من غير to.</p>"
   },
   {
    "en": "It was built with JavaScript",
    "ar": "اتعمل بـ JavaScript",
-   "why": "<p>It was built، وبعدها with، وبعدها الأداة.</p><p>with للأداة، و by للشخص: built by Sami with JavaScript.</p>"
+   "why": "<p>الترتيب: It was built، وبعدها with، وبعدها الأداة.</p><p>with للأداة، و by للشخص: built by Sami with JavaScript.</p>"
   }
  ],
  "translate": [

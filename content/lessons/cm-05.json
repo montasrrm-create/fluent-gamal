@@ -183,17 +183,17 @@
   {
    "en": "You won't believe what happened",
    "ar": "مش هتصدّق اللي حصل",
-   "why": "<p>You won't believe، وبعدها what happened.</p><p>what هنا هي الفاعل، فمفيش did.</p>"
+   "why": "<p>الترتيب: You won't believe، وبعدها what happened.</p><p>what هنا هي الفاعل، فمفيش did.</p>"
   },
   {
    "en": "All of a sudden everything went dark",
    "ar": "فجأة الدنيا ضلمت",
-   "why": "<p>All of a sudden، وبعدها everything، وبعدها went dark.</p><p>go + صفة معناها «يبقى»: go dark, go bad, go crazy.</p>"
+   "why": "<p>الترتيب: All of a sudden، وبعدها everything، وبعدها went dark.</p><p>go + صفة معناها «يبقى»: go dark, go bad, go crazy.</p>"
   },
   {
    "en": "It turned out he was her brother",
    "ar": "طلع في الآخر إنه أخوها",
-   "why": "<p>It turned out، وبعدها جملة كاملة he was her brother.</p><p>it هنا فاضية، زي «طلع» بالعربي من غير فاعل واضح.</p>"
+   "why": "<p>الترتيب: It turned out، وبعدها جملة كاملة he was her brother.</p><p>it هنا فاضية، زي «طلع» بالعربي من غير فاعل واضح.</p>"
   }
  ],
  "translate": [

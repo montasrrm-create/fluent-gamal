@@ -184,12 +184,12 @@
   {
    "en": "Let me think about it",
    "ar": "سيبني أفكر فيها",
-   "why": "<p>Let me، وبعدها think، وبعدها about it.</p><p>think من غير to. و about لازم قبل الحاجة اللي بتفكر فيها.</p>"
+   "why": "<p>الترتيب: Let me، وبعدها think، وبعدها about it.</p><p>think من غير to. و about لازم قبل الحاجة اللي بتفكر فيها.</p>"
   },
   {
    "en": "I don't know where he is",
    "ar": "معرفش هو فين",
-   "why": "<p>I don't know، وبعدها where، وبعدها he is.</p><p>ده مش سؤال، فـ is في الآخر. Where is he لو بتسأل على طول.</p>"
+   "why": "<p>الترتيب: I don't know، وبعدها where، وبعدها he is.</p><p>ده مش سؤال، فـ is في الآخر. Where is he لو بتسأل على طول.</p>"
   }
  ],
  "translate": [
@@ -206,7 +206,7 @@
   {
    "ar": "قول أول سطر ببطء، وبص لتلات وشوش مبتسمة.",
    "en": "Say your first line slowly and look at three smiling faces.",
-   "why": "<p>«ببطء» = slowly، بتوصف طريقة القول. و look بتاخد at.</p><p>three smiling faces: smiling قبل faces.</p>"
+   "why": "<p>«ببطء» = slowly، بتوصف طريقة القول. و look بتاخد at.</p><p>الصفة smiling قبل faces: three smiling faces.</p>"
   }
  ],
  "shadow": [

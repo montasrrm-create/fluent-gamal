@@ -173,7 +173,7 @@
   {
    "en": "We have sold five thousand units",
    "ar": "بعنا خمس آلاف قطعة لحد دلوقتي",
-   "why": "<p>We have sold، وبعدها الرقم، وبعدها units.</p><p>الرقم five قبل thousand، فمفيش s. والـ s راحت على units.</p><p>كلمة sold هي نفسها الماضي والتصريف التالت من sell.</p>"
+   "why": "<p>الترتيب: We have sold، وبعدها الرقم، وبعدها units.</p><p>الرقم five قبل thousand، فمفيش s. والـ s راحت على units.</p><p>كلمة sold هي نفسها الماضي والتصريف التالت من sell.</p>"
   },
   {
    "en": "I haven't been promoted yet",

@@ -239,7 +239,7 @@
      {
       "text": "This level is too high for you. It's out of your ___.",
       "answer": "league",
-      "why": "<p>too high for you، أعلى منك: out of your league.</p>"
+      "why": "<p>«أعلى منك» = too high for you، وبالتعبير: out of your league.</p>"
      },
      {
       "text": "Everyone was talking about him. Too much ___.",
@@ -323,17 +323,17 @@
      {
       "en": "You are all bark and no bite",
       "ar": "إنت كلام كتير ومفيش فعل",
-      "why": "<p>You are، وبعدها all bark، وبعدها and no bite.</p><p>bark الأول دايمًا، زي ما الكلب بينبح قبل ما يعض. أو مايعضّش.</p>"
+      "why": "<p>الترتيب: You are، وبعدها all bark، وبعدها and no bite.</p><p>bark الأول دايمًا، زي ما الكلب بينبح قبل ما يعض. أو مايعضّش.</p>"
      },
      {
       "en": "This stage is out of your league",
       "ar": "المسرح ده أعلى من مستواك",
-      "why": "<p>This stage is، وبعدها out of your league.</p>"
+      "why": "<p>الترتيب: This stage is، وبعدها out of your league.</p>"
      },
      {
       "en": "You talk so much but say nothing",
       "ar": "بتتكلم كتير أوي بس مابتقولش حاجة",
-      "why": "<p>You talk so much، وبعدها but say nothing.</p><p>nothing نفي جاهز، فمن غير don't.</p>"
+      "why": "<p>الترتيب: You talk so much، وبعدها but say nothing.</p><p>nothing نفي جاهز، فمن غير don't.</p>"
      }
     ]
    }
