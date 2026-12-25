@@ -40,4 +40,13 @@ export const uploadTools: Tool[] = [
       ...UPSERT_OPTS } },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: (ctx, a) => upload(ctx, "article", a.article, a) },
+  { name: "upsert_lab", title: "Create or replace a lab (تطبيق عملي)",
+    description: "Validate and save a lab: a realistic job that the learner solves step by step by reading REAL documentation (understand the task, find the page, extract the conditions, read the code, decide, explain). " +
+      "Graded on the learner's device by the rules inside the object: accepted answers, right options, pairs, order, and a rubric of required words for writing. Every option, field, pair and criterion has its Arabic explanation. " +
+      "Open the source pages first and take every answer from them. Shape and rules in get_authoring_guide section D; id like ai-lab01; order inside the track with sort. A lab whose own right answers do not pass its rules is rejected with the exact place. Returns a preview URL.",
+    inputSchema: { type: "object", additionalProperties: false, required: ["lab"], properties: {
+      lab: SCHEMAS.lab,
+      ...UPSERT_OPTS } },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: (ctx, a) => upload(ctx, "lab", a.lab, a) },
 ];

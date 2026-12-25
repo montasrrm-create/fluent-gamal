@@ -51,7 +51,7 @@ write("legacy.gen.ts", head +
 
 // pure files the server needs too: their "./name.ts" imports are pointed at the copies
 const SERVER = new URL("../../server/modules/authoring/shared/", DIR);
-for (const t of types) {
+for (const t of [...types, "_lab"]) {                          // _lab: not a lesson step, but checked by the same rules on both sides
   const from = new URL(`${t}/shared/`, DIR);
   if (!existsSync(from)) continue;
   const to = new URL(`${t}/`, SERVER);

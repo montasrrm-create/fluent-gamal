@@ -1,7 +1,7 @@
 export const QUICK_START = `## Quick start (the whole job in 4 calls)
 1. list_tracks: see the tracks and what exists. Is the subject new? Pick a short new id for its own track, e.g. "pv".
 2. New subject only: create_track {"id":"pv","name":"Phrasal Verbs","desc":"...","icon":"puzzle"}. No such tool in your list? Put the same object as "new_track" inside the upload in step 3.
-3. upsert_lesson {"lesson": {...}} (a story lesson), upsert_grammar_unit {"unit": {...}} (a rule, drill or test) or upsert_article {"article": {...}} (قراءة: a text to enjoy, where every word can be tapped for its meaning; section C). Copy the shape of the real examples at the end of this guide.
+3. upsert_lesson {"lesson": {...}} (a story lesson), upsert_grammar_unit {"unit": {...}} (a rule, drill or test), upsert_article {"article": {...}} (قراءة: a text to enjoy, where every word can be tapped for its meaning; section C) or upsert_lab {"lab": {...}} (تطبيق عملي: a real job solved step by step from real documentation; section D). Copy the shape of the real examples at the end of this guide.
 4. The answer has ok:true, status and public_url: tell the owner exactly that and stop.
 Two things decide whether the item is good:
 - The learner enjoys it. They chose the subject because they love it: find what people love about it and write everything around that (see "The learner must ENJOY it").

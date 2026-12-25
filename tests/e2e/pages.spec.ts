@@ -15,7 +15,7 @@ const button = (page: Page, name: string | RegExp) => page.getByRole("button", {
 const PAGES: [string, string, RegExp][] = [
   ["home", "/index.html", /أهلًا/], ["topics", "/topics.html", /كل المواضيع/], ["review", "/review.html", /المراجعة/],
   ["profile", "/profile.html", /البروفايل/], ["grammar", "/grammar.html", /مكتبة القواعد/], ["unit", "/grammar.html?u=g-pp", /./],
-  ["read", "/read.html", /قراءة/], ["404", "/404.html", /مش موجودة/], ["practice-unknown", "/practice.html?type=nope", /مش موجود/], ["lesson-missing", "/lesson.html?id=nope", /./],
+  ["read", "/read.html", /قراءة/], ["lab", "/lab.html", /تطبيق عملي/], ["404", "/404.html", /مش موجودة/], ["practice-unknown", "/practice.html?type=nope", /مش موجود/], ["lesson-missing", "/lesson.html?id=nope", /./],
 ];
 for (const [name, address, heading] of PAGES) {
   test(`${name} opens and fits`, async ({ page }) => {

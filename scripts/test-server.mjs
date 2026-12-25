@@ -1,6 +1,6 @@
 // Runs every server test script, four at a time (each has its own database); fails if one of them fails.   npm run test:server
 import { spawn } from "node:child_process";
-const SCRIPTS = ["api", "mcp", "errlog", "check", "stt", "tts", "store", "bidi-text", "bidi", "why", "databases", "passage", "article", "ai-providers", "node-host", "move-database", "recordings"];
+const SCRIPTS = ["api", "mcp", "errlog", "check", "stt", "tts", "store", "bidi-text", "bidi", "why", "databases", "passage", "article", "lab", "ai-providers", "node-host", "move-database", "recordings"];
 const run = name => new Promise(done => {
   let out = "", err = "";
   const p = spawn(process.execPath, [`scripts/test-${name}.mjs`]);

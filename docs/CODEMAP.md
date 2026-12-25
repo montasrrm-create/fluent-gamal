@@ -10,6 +10,8 @@
 | `src/exercises/_ask/` | `_ask/`: سؤال واحد بره الدرس | `AskMistake.module.css`، `AskMistake.tsx`، `Mcq.module.css`، `Mcq.tsx`، `README.md`، `Verdict.module.css`، `Verdict.tsx`، `whyOf.ts`، `wordWhys.test.ts`، `wordWhys.ts` |
 | `src/exercises/_core/` | `src/exercises/_core/`: اللي كل الأنواع بتشاركه | `MeaningCard.module.css`، `MeaningCard.tsx`، `MicButton.module.css`، `MicButton.tsx`، `MicDownload.test.tsx`، `MicDownload.tsx`، `MicNote.module.css`، `MicNote.tsx`، `README.md`، `SpeakButton.module.css`، `SpeakButton.tsx`، `builtin.fixture.ts`، `capabilities.tsx`، `compare.test.ts`، `compare.ts`، `everyWhy.test.ts`، `hints.test.ts`، `hints.ts`، `kind.ts`، `legacyWhy.ts`، `normalize.test.ts`، `normalize.ts`، `numbers.ts`، `options.ts`، `random.ts`، `useListen.ts`، `useReadAloud.ts`، `view.ts`، `wordWhy.ts` |
 | `src/exercises/_drill/` | `_drill`: محرك تمارين القواعد | `Drill.module.css`، `Drill.tsx`، `DrillEnd.tsx`، `Feedback.tsx`، `Gap.tsx`، `Questions.tsx`، `README.md`، `TypeQuestion.tsx`، `drill.test.tsx`، `formats.ts`، `item.ts`، `legacyUnit.ts`، `loadUnit.ts`، `place.ts`، `record.ts`، `round.ts` |
+| `src/exercises/_lab/` | `_lab/`: تطبيق عملي | `ChoiceAnswer.tsx`، `FieldsAnswer.tsx`، `Lab.module.css`، `LabQuestion.tsx`، `PlaceAnswer.tsx`، `README.md`، `WriteAnswer.tsx`، `assess.ts`، `content.test.ts`، `grade.test.ts`، `lab.ts`، `load.ts`، `useQuestion.ts` |
+| `src/exercises/_lab/shared/` | (مفيش README) | `grade.ts`، `key.ts`، `types.ts` |
 | `src/exercises/_player/` | `src/exercises/_player/`: مشغّل الأسئلة المشترك | `HelpRow.module.css`، `HelpRow.tsx`، `ItemPlayer.module.css`، `ItemPlayer.test.tsx`، `ItemPlayer.tsx`، `README.md`، `SequencePlayer.tsx`، `StepPlayer.module.css`، `StepPlayer.test.tsx`، `StepPlayer.tsx`، `outcome.test.ts`، `outcome.ts`، `practice.ts`، `saved.test.ts`، `saved.ts`، `useView.ts` |
 | `src/exercises/clips/` | `clips`: من الأصل | `README.md`، `View.module.css`، `View.tsx`، `clips.test.ts`، `fixture.ts`، `kind.ts`، `legacy.ts` |
 | `src/exercises/gaps/` | نوع السؤال `gaps`: «كمّل الجملة» | `README.md`، `View.module.css`، `View.tsx`، `check.test.ts`، `check.ts`، `fixture.ts`، `kind.ts`، `legacy.test.ts`، `legacy.ts` |
@@ -28,6 +30,7 @@
 | `src/features/` | `src/features/`: الشاشات الكاملة | `README.md` |
 | `src/features/grammar/` | `grammar/`: مكتبة القواعد | `GrammarHub.module.css`، `GrammarHub.tsx`، `README.md`، `UnitIntro.module.css`، `UnitIntro.tsx` |
 | `src/features/home/` | `home/`: الرئيسية | `DayCard.module.css`، `DayCard.tsx`، `NextCard.module.css`، `NextCard.tsx`، `README.md` |
+| `src/features/lab/` | `lab/`: تطبيق عملي | `Lab.module.css`، `LabEnd.tsx`، `LabHub.tsx`، `LabPlayer.tsx`، `LabStep.tsx`، `LabTask.tsx`، `README.md`، `SkillBars.tsx`، `StepBar.module.css`، `StepBar.tsx`، `run.test.ts`، `run.ts` |
 | `src/features/lesson/` | (مفيش README) | `AdultGate.tsx`، `DrillStage.module.css`، `DrillStage.tsx`، `LessonEnd.module.css`، `LessonEnd.tsx`، `LessonHead.module.css`، `LessonHead.tsx`، `LessonRunner.test.tsx`، `LessonRunner.tsx`، `Segments.module.css`، `Segments.tsx`، `run.test.ts`، `run.ts`، `stages.ts` |
 | `src/features/practice/` | `practice/`: اتمرّن على نوع واحد | `PracticeRound.module.css`، `PracticeRound.tsx`، `PracticeTiles.module.css`، `PracticeTiles.tsx`، `README.md`، `practice.test.ts`، `rank.ts`، `round.ts` |
 | `src/features/profile/` | `profile/`: البروفايل | `IdentityCard.module.css`، `IdentityCard.tsx`، `PlanCard.module.css`، `PlanCard.tsx`، `README.md`، `Reminder.tsx`، `Settings.module.css`، `Settings.tsx`، `hours.ts`، `plan.ts`، `profile.test.ts`، `saved.ts` |
@@ -42,6 +45,7 @@
 | `src/pages/gallery/` | المعرض: كل أنواع الأسئلة من الـ fixtures، للناس ولفحص Playwright | `Gallery.module.css`، `Gallery.tsx`، `README.md`، `TypeSample.tsx`، `index.html`، `main.tsx` |
 | `src/pages/grammar/` | (مفيش README) | `DrillRound.tsx`، `GrammarPage.tsx`، `index.html`، `main.tsx` |
 | `src/pages/home/` | (مفيش README) | `HomePage.module.css`، `HomePage.tsx`، `index.html`، `main.tsx` |
+| `src/pages/lab/` | (مفيش README) | `LabPage.tsx`، `index.html`، `main.tsx` |
 | `src/pages/lesson/` | (مفيش README) | `LessonPage.tsx`، `demo.ts`، `index.html`، `loadAll.ts`، `main.tsx`، `save.ts`، `spoken.test.ts` |
 | `src/pages/practice/` | (مفيش README) | `PracticePage.tsx`، `index.html`، `main.tsx` |
 | `src/pages/profile/` | (مفيش README) | `ProfilePage.module.css`، `ProfilePage.tsx`، `index.html`، `main.tsx` |
@@ -58,7 +62,7 @@
 | `src/services/content/` | content: منين الدروس بتيجي | `README.md`، `cards.ts`، `content.test.ts`، `content.ts`، `counts.ts`، `plan.test.ts`، `plan.ts`، `preview.ts` |
 | `src/services/errlog/` | errlog: سجل الأخطاء من المتصفح لـ `/api/log` | `README.md`، `errlog.test.ts`، `errlog.ts`، `event.test.ts`، `event.ts`، `listen.test.ts`، `listen.ts`، `overflow.test.ts`، `overflow.ts`، `queue.test.ts`، `queue.ts`، `send.test.ts`، `send.ts` |
 | `src/services/path/` | `path/`: المسار الشخصي وعناوين الصفحات | `README.md`، `links.ts`، `path.ts`، `scope.test.ts`، `scope.ts` |
-| `src/services/progress/` | `progress/`: تقدّم المتعلّم بنفس شكل الموقع القديم | `README.md`، `celebrations.ts`، `gram.ts`، `levels.ts`، `merge.test.ts`، `merge.ts`، `milestones.ts`، `mistakes.ts`، `place.ts`، `practice.ts`، `profile.ts`، `progress.test.ts`، `progress.ts`، `read.test.ts`، `rules.test.ts`، `rules.ts`، `snooze.ts`، `srs.ts`، `state.test.ts`، `state.ts` |
+| `src/services/progress/` | `progress/`: تقدّم المتعلّم بنفس شكل الموقع القديم | `README.md`، `celebrations.ts`، `gram.ts`، `lab.test.ts`، `lab.ts`، `levels.ts`، `merge.test.ts`، `merge.ts`، `mergeLab.ts`، `milestones.ts`، `mistakes.ts`، `place.ts`، `practice.ts`، `profile.ts`، `progress.test.ts`، `progress.ts`، `read.test.ts`، `rules.test.ts`، `rules.ts`، `snooze.ts`، `srs.ts`، `state.test.ts`، `state.ts` |
 | `src/services/push/` | `push/`: التذكير اليومي وتثبيت التطبيق | `README.md`، `device.ts`، `keep.ts`، `push.test.ts`، `push.ts`، `types.ts`، `win.ts` |
 | `src/services/speech/` | speech: المايك بمحرّك المتصفح (`Speech` في `contracts.ts`) | `README.md`، `browserMic.ts`، `errors.test.ts`، `errors.ts`، `fakes.ts`، `recognition.test.ts`، `recognition.ts`، `recorder.test.ts`، `recorder.ts`، `server.ts`، `speech.test.ts`، `speech.ts`، `text.test.ts`، `text.ts`، `win.ts` |
 | `src/services/speech/onDevice/` | (مفيش README) | `ear.test.ts`، `ear.ts`، `messages.ts`، `samples.ts`، `worker.ts` |

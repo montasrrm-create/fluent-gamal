@@ -4,7 +4,7 @@ import { loadLesson } from "./loadLesson";
 
 const good = { id: "hp-01", track: "hp", lvl: "B1", title: "درس", minutes: 8,
   words: [["one", "واحد"], ["two", "اتنين"], ["three", "تلاتة"], ["four", "أربعة"]], steps: [{ type: "gaps", data: gaps }] };
-const content = (r: Awaited<ReturnType<Content["lesson"]>>): Content => ({ catalog: () => Promise.reject(new Error("x")), lesson: () => Promise.resolve(r), grammar: () => Promise.resolve(r), article: () => Promise.resolve(r) });
+const content = (r: Awaited<ReturnType<Content["lesson"]>>): Content => ({ catalog: () => Promise.reject(new Error("x")), lesson: () => Promise.resolve(r), grammar: () => Promise.resolve(r), article: () => Promise.resolve(r), lab: () => Promise.resolve(r) });
 
 test("a valid new-format lesson loads", async () => {
   const r = await loadLesson(content({ ok: true, body: { format: "new", data: good } }), "hp-01");

@@ -6,7 +6,9 @@ import { LEVELS } from "../common.ts";
 import { exampleGrammar, exampleLesson } from "../examples.ts";
 import { PLAIN } from "../shared/passage/dictionary.gen.ts";
 import { GLOSSARY_MAX, MARKS_MIN, MARKS_SHARE, SENTENCES_MAX, TEXT_MAX } from "../shared/passage/problems.gen.ts";
+import { exampleLab } from "../labExample.ts";
 import { LESSON_STEPS } from "../steps/index.ts";
+import { LAB_GUIDE } from "./lab.ts";
 
 /** one entry per line: a long list of meanings that a model can still read */
 const lines = ({ glossary, sentences, ...rest }: typeof exampleArticle): string =>
@@ -63,6 +65,8 @@ id: "g-p-<slug>" e.g. "g-p-mixed-cond". Fields:
 
 ${ARTICLE}
 
+${LAB_GUIDE}
+
 ## Real example — lesson (built-in "hp-01" in the current upload format; id like "hp-p01")
 ${JSON.stringify(exampleLesson(), null, 1)}
 
@@ -72,5 +76,8 @@ ${JSON.stringify(exampleGrammar(), null, 1)}
 ## Real example — reading article (every word of it has a meaning)
 ${lines(exampleArticle)}
 
-Preview URLs: ${origin}/lesson.html?id=<id>&preview=1, ${origin}/grammar.html?u=<id>&preview=1 and ${origin}/read.html?id=<id>&preview=1
+## Real example — lab (small, with every question type)
+${JSON.stringify(exampleLab, null, 1)}
+
+Preview URLs: ${origin}/lesson.html?id=<id>&preview=1, ${origin}/grammar.html?u=<id>&preview=1, ${origin}/read.html?id=<id>&preview=1 and ${origin}/lab.html?id=<id>&preview=1
 `;

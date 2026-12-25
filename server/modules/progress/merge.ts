@@ -1,6 +1,8 @@
 // Merge of two copies of one learner's progress (guest + account, or two devices): never loses anything.
 // Union of finished lessons, max XP, newest review answer, mistakes / profile / resume point by last edit.
 // The browser has the same rules (src/services/progress/merge.ts); a test compares them.
+import { mergeLabs, type LabLike } from "./mergeLab.ts";
+
 /** the goal a new device starts with */
 const NEW_GOAL = 50;
 type Dict<T> = Record<string, T>;
@@ -13,7 +15,7 @@ interface Prac { at?: number; n?: number; s?: string[] }
 export interface ProgressState extends Dict<unknown> {
   xp?: number; goal?: unknown; sound?: unknown; speed?: unknown;
   done?: Dict<unknown>; missions?: Dict<string>; srs?: Dict<Srs>; gram?: Dict<Gram>; mist?: Dict<Edited>; cel?: Dict<unknown>;
-  own?: Dict<unknown>; read?: Dict<unknown>; prac?: Dict<Prac>;
+  own?: Dict<unknown>; read?: Dict<unknown>; lab?: Dict<LabLike>; prac?: Dict<Prac>;
   streak?: Streak; daily?: Daily; profile?: Edited; cur?: Edited; goalHit?: string; setAt?: number; lvlSeen?: number; ptsSeen?: number;
 }
 
@@ -74,6 +76,7 @@ function mergePrac(a: Dict<Prac> = {}, b: Dict<Prac> = {}): Dict<Prac> {
 function mergeExtras(a: ProgressState, b: ProgressState, m: ProgressState): void {
   if (a.own || b.own) m.own = { ...b.own, ...a.own };
   if (a.read || b.read) m.read = { ...a.read, ...b.read };
+  if (a.lab || b.lab) m.lab = mergeLabs(a.lab, b.lab);
   if (a.prac || b.prac) m.prac = mergePrac(a.prac, b.prac);
 }
 

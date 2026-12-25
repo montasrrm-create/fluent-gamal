@@ -1,12 +1,12 @@
 // The checks of one upload that need more than the object itself: its new track and the call's options. Pure.
 import { isObject, type JsonObject } from "../../core/http/request.ts";
-import { validateArticle, validateGrammar, validateLesson, type Checked, type CheckOptions, type Kind } from "../authoring/index.ts";
+import { validateArticle, validateGrammar, validateLab, validateLesson, type Checked, type CheckOptions, type Kind } from "../authoring/index.ts";
 import type { TrackBook, TrackInput, TracksService } from "../tracks/index.ts";
 
 export interface UploadOptions { publish?: unknown; tier?: unknown; sort?: unknown }
 
 export const validate = (kind: Kind, obj: unknown, trackIds: string[], options?: CheckOptions): Checked =>
-  ({ lesson: validateLesson, grammar: validateGrammar, article: validateArticle })[kind](obj, trackIds, options);
+  ({ lesson: validateLesson, grammar: validateGrammar, article: validateArticle, lab: validateLab })[kind](obj, trackIds, options);
 
 export function optionErrors({ publish, tier, sort }: UploadOptions): string[] {
   return [
@@ -16,7 +16,7 @@ export function optionErrors({ publish, tier, sort }: UploadOptions): string[] {
   ];
 }
 const TRACK_RULE: Record<Kind, (track: string) => string> = {
-  lesson: id => `its id must start with "${id}-p"`, article: id => `its id must start with "${id}-a"`, grammar: id => `its t must be "${id}"`,
+  lesson: id => `its id must start with "${id}-p"`, article: id => `its id must start with "${id}-a"`, lab: id => `its id must start with "${id}-lab"`, grammar: id => `its t must be "${id}"`,
 };
 /**
  * new_track inside the lesson/unit creates its track in the same call. Why: AI apps keep the tool list they saw when the connector

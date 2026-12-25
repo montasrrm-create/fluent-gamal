@@ -8,7 +8,7 @@ import { callShape, UPLOADS } from "./callShape.ts";
 import { fixObject } from "./fixObject.ts";
 
 const STATUS: Record<string, string | undefined> = { publish: "published", live: "published", public: "published", unpublish: "draft", unpublished: "draft", hidden: "draft", hide: "draft", private: "draft" };
-const WRAPPERS = ["lesson", "unit", "grammar_unit", "grammar", "article", "reading", "content", "data", "object", "item"], OPTIONS = ["publish", "tier", "sort", "status"];
+const WRAPPERS = ["lesson", "unit", "grammar_unit", "grammar", "article", "reading", "lab", "activity", "content", "data", "object", "item"], OPTIONS = ["publish", "tier", "sort", "status"];
 const statusOf = (v: string): string => STATUS[v.toLowerCase()] ?? v.toLowerCase();
 const refusal = (tool: Tool, errors: string[], more: JsonObject = {}) => new Refusal({ errors, correct_call: callShape(tool), ...more });
 

@@ -29,6 +29,7 @@ const ofArticle = (d: Item): unknown[] => [d["title"], ...paragraphs(d["text"]),
 const ofUnit = (d: Item): unknown[] => [...list(d["ex"]).map(english), ...list(d["items"]).map(i => filled(part(i, 0)))];
 
 export function spokenTexts(kind: string, data: unknown): string[] {
+  if (kind === "lab") return [];                                   // read, never heard
   const all = (kind === "lesson" ? ofLesson : kind === "article" ? ofArticle : ofUnit)(data as Item);
   return [...new Set(all.filter((t): t is string => typeof t === "string" && /[A-Za-z]/.test(t)))];
 }

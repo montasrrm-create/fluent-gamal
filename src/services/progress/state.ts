@@ -35,6 +35,11 @@ const optList = z.array(z.string()).optional().catch(undefined);
 /** S.prac[type], see practice.ts */
 const PracEntry = z.looseObject({ at: optNum, n: optNum, s: optList, q: optList, i: optNum, r: optNum, p: optNum, c: optStr, rd: optNum });
 
+/** one answer in a lab: v = the answer, n = tries, s = score 0..100, k = its skill, c = v was checked, end = settled, r = the answer was shown */
+const LabAnswer = z.looseObject({ v: z.union([z.string(), z.array(z.string()), z.array(z.number().nullable())]), n: z.number(), s: z.number(), k: z.string(), at: z.number(), c: optNum, end: optNum, r: optNum });
+/** S.lab[id], see lab.ts: run = which time it is being solved, step = where they stopped */
+const LabEntry = z.looseObject({ at: z.number().catch(0), run: z.number().catch(1), step: z.number().catch(0), a: tolerantRecord(LabAnswer), done: optStr, best: optNum });
+
 const StateSchema = z.looseObject({
   xp: z.number().catch(0),
   done: tolerantRecord(DoneEntry),
@@ -57,6 +62,8 @@ const StateSchema = z.looseObject({
   own: tolerantRecord(z.number()).optional(),
   /** finished articles: id → "YYYY-MM-DD" */
   read: tolerantRecord(z.string()).optional(),
+  /** «تطبيق عملي»: every answer, so leaving in the middle loses nothing */
+  lab: tolerantRecord(LabEntry).optional(),
   /** «اتمرّن على نوع واحد», per type */
   prac: tolerantRecord(PracEntry).optional(),
   lvlSeen: optNum,
@@ -68,6 +75,8 @@ export type State = z.output<typeof StateSchema>;
 export type DoneEntry = z.output<typeof DoneEntry>;
 export type MistEntry = z.output<typeof MistEntry>;
 export type PracEntry = z.output<typeof PracEntry>;
+export type LabAnswer = z.output<typeof LabAnswer>;
+export type LabEntry = z.output<typeof LabEntry>;
 
 /** a learner who never practised: the same defaults the old app starts from */
 export function emptyState(): State {

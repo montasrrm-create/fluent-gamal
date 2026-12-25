@@ -1,0 +1,563 @@
+{
+ "id": "ai-lab02",
+ "ar": "الإيميل اليومي بيوصل 14 مرة",
+ "lvl": "B1",
+ "min": 20,
+ "intro": "كود بيبعت تقرير كل يوم، والعميل بيستلمه 14 مرة. هتقرا صفحة function واحدة صح: بتعمل إيه، ومحتاجة إيه، وبترجّع إيه، وإيه الشرط اللي زميلك فوّته.",
+ "task": {
+  "title": "The daily report arrives 14 times",
+  "text": "Hi,\n\nOur plugin sends a report email once a day. Yesterday the customer received the same email 14 times.\n\nThe code calls wp_schedule_event() every time a page loads. I think nobody on the team has read the documentation of this function. Please read its reference page and tell me what it does, what it needs, and what it returns. Then find out why the email repeats, and suggest the smallest fix.\n\nThe email must still go out every day after your fix.\n\nKarim"
+ },
+ "words": [
+  {
+   "en": "schedule",
+   "ar": "يجدول، يحدد ميعاد"
+  },
+  {
+   "en": "event",
+   "ar": "حدث أو مهمة ليها ميعاد"
+  },
+  {
+   "en": "recurring",
+   "ar": "بيتكرر"
+  },
+  {
+   "en": "duplicate",
+   "ar": "نسخة مكررة"
+  },
+  {
+   "en": "the smallest fix",
+   "ar": "أصغر تعديل يحل المشكلة"
+  }
+ ],
+ "sources": [
+  {
+   "label": "صفحة wp_schedule_event()",
+   "url": "https://developer.wordpress.org/reference/functions/wp_schedule_event/"
+  },
+  {
+   "label": "صفحة wp_next_scheduled()",
+   "url": "https://developer.wordpress.org/reference/functions/wp_next_scheduled/"
+  },
+  {
+   "label": "صفحة Scheduling WP Cron Events",
+   "url": "https://developer.wordpress.org/plugins/cron/scheduling-wp-cron-events/"
+  },
+  {
+   "label": "فصل Cron في الـ Plugin Handbook",
+   "url": "https://developer.wordpress.org/plugins/cron/"
+  }
+ ],
+ "checked": "2026-12-25",
+ "steps": [
+  {
+   "skill": "understand",
+   "title": "افهم الشكوى",
+   "lead": "اقرا رسالة كريم وحدد: إيه اللي بيحصل، وإيه اللي المفروض يحصل.",
+   "lesson": "ai-p09",
+   "questions": [
+    {
+     "type": "choice",
+     "q": "إيه أهم معلومة في الرسالة بتساعدك تلاقي السبب؟",
+     "options": [
+      {
+       "text": "The code calls the function every time a page loads.",
+       "right": true,
+       "why": "<p>كلمة every time a page loads معناها إن الكود بيشتغل مئات المرات في اليوم.</p><p>لو كل مرة بتضيف ميعاد جديد، يبقى التكرار مفهوم. ده احتمال هتتأكد منه من الصفحة.</p>"
+      },
+      {
+       "text": "The customer received the email yesterday.",
+       "why": "<p>ده وقت الشكوى بس. مابيقولش الكود بيعمل إيه.</p>"
+      },
+      {
+       "text": "The email is a report.",
+       "why": "<p>محتوى الإيميل مالوش دعوة بعدد مرات إرساله. دوّر على الجملة اللي بتوصف <b>الكود</b>.</p>"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "أنهي حل مرفوض حسب آخر جملة في الرسالة؟",
+     "options": [
+      {
+       "text": "Send the email only once and never again.",
+       "right": true,
+       "why": "<p>كريم قال: The email must still go out every day after your fix.</p><p>كلمة still معناها إن الإرسال اليومي لازم يفضل شغال. إحنا بنشيل التكرار، مش الميزة.</p>"
+      },
+      {
+       "text": "Keep one daily event and stop the extra ones.",
+       "why": "<p>ده المطلوب بالظبط: إيميل واحد كل يوم. السؤال عن الحل <b>المرفوض</b>.</p>"
+      },
+      {
+       "text": "Change as little code as possible.",
+       "why": "<p>ده طلبه هو: the smallest fix. فالحل ده مقبول، والسؤال عن المرفوض.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "find",
+   "title": "اعرف مكان كل معلومة",
+   "lead": "افتح صفحة الـ function. صفحات الـ Code Reference كلها بنفس الترتيب، فلو عرفت الأقسام مرة هتوفّر وقت كل مرة.",
+   "lesson": "ai-p11",
+   "links": [
+    {
+     "label": "صفحة wp_schedule_event()",
+     "url": "https://developer.wordpress.org/reference/functions/wp_schedule_event/"
+    }
+   ],
+   "questions": [
+    {
+     "type": "match",
+     "q": "كل سؤال إجابته في أنهي قسم من الصفحة؟",
+     "hint": "<p>أسماء الأقسام مكتوبة في Table of Contents أول الصفحة.</p><p>قسم منهم عن اللي بتديه للـ function، وقسم عن اللي بترجّعه.</p>",
+     "pairs": [
+      {
+       "left": "What does the function do?",
+       "right": "Description",
+       "why": "<p>قسم Description بيشرح الـ function بتعمل إيه، وفيه كمان النصايح زي «استخدم كذا عشان تمنع التكرار».</p>"
+      },
+      {
+       "left": "What do I have to give it?",
+       "right": "Parameters",
+       "why": "<p>الـ parameters هي القيم اللي بتديها للـ function بين القوسين، ومكتوب جنب كل واحدة required أو optional.</p>"
+      },
+      {
+       "left": "What do I get back?",
+       "right": "Return",
+       "why": "<p>قسم Return بيقول القيمة اللي بترجع لك في حالة النجاح وفي حالة الفشل.</p>"
+      },
+      {
+       "left": "In which version did it change?",
+       "right": "Changelog",
+       "why": "<p>كلمة change log معناها سجل التغييرات: كل إصدار من WordPress واللي اتغيّر فيه.</p>"
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "q": "املا من الصفحة.",
+     "hint": "<p>أول معلومة في الجملة القصيرة تحت العنوان.</p><p>التانية في قسم Description، في الجملة اللي فيها to prevent.</p>",
+     "fields": [
+      {
+       "label": "It schedules a ___ event.",
+       "accept": [
+        "recurring"
+       ],
+       "why": "<p>أول سطر في الصفحة: Schedules a recurring event. يعني حدث بيتكرر.</p>",
+       "wrong": [
+        {
+         "is": [
+          "non-recurring",
+          "single",
+          "nonrecurring"
+         ],
+         "why": "<p>دي function تانية اسمها wp_schedule_single_event(). دي للحدث اللي بيتكرر.</p>"
+        },
+        {
+         "is": [
+          "daily"
+         ],
+         "why": "<p>daily قيمة واحدة من القيم الممكنة. المطلوب الكلمة اللي بتوصف أي حدث بيتكرر.</p>"
+        }
+       ]
+      },
+      {
+       "label": "To prevent duplicate events, use ___",
+       "accept": [
+        "wp_next_scheduled"
+       ],
+       "why": "<p>الجملة: Use wp_next_scheduled() to prevent duplicate events.</p><p>كلمة duplicate هي نفس شكوى كريم، فالجملة دي مفتاح الحل.</p>",
+       "wrong": [
+        {
+         "is": [
+          "wp_schedule_single_event"
+         ],
+         "why": "<p>دي للحدث اللي بيحصل مرة واحدة بس. اقرا الجملة اللي قبلها.</p>"
+        },
+        {
+         "is": [
+          "cron_schedules",
+          "wp_get_schedules"
+         ],
+         "why": "<p>دي عشان تضيف مدة تكرار جديدة، مش عشان تمنع التكرار بالغلط.</p>"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "extract",
+   "title": "محتاجة إيه وبترجّع إيه",
+   "lead": "انزل لقسم Parameters وقسم Return. ركّز في كلمتين: required و optional.",
+   "lesson": "ai-p11",
+   "links": [
+    {
+     "label": "صفحة wp_schedule_event()",
+     "url": "https://developer.wordpress.org/reference/functions/wp_schedule_event/"
+    }
+   ],
+   "questions": [
+    {
+     "type": "choice",
+     "q": "أنهي parameters لازم تديها؟ علّم على كل الصح.",
+     "options": [
+      {
+       "text": "$timestamp",
+       "right": true,
+       "why": "<p>مكتوب جنبه required. ده وقت أول مرة الحدث يشتغل، بصيغة Unix timestamp وبتوقيت UTC.</p>"
+      },
+      {
+       "text": "$recurrence",
+       "right": true,
+       "why": "<p>مكتوب جنبه required. من غيره WordPress مش هيعرف يكرر كل قد إيه.</p>"
+      },
+      {
+       "text": "$hook",
+       "right": true,
+       "why": "<p>مكتوب جنبه required. ده اسم الـ action اللي هيشتغل في الميعاد.</p>"
+      },
+      {
+       "text": "$args",
+       "why": "<p>ده optional وقيمته الجاهزة array(). تستخدمه بس لو الـ function بتاعتك محتاجة بيانات.</p>"
+      },
+      {
+       "text": "$wp_error",
+       "why": "<p>ده optional وقيمته الجاهزة false. بيحدد شكل الخطأ اللي يرجع لك، مش لازم للتشغيل.</p>"
+      }
+     ]
+    },
+    {
+     "type": "match",
+     "q": "وصّل كل parameter بمعناه.",
+     "hint": "<p>كلمة recur معناها يتكرر.</p><p>كلمة hook في WordPress هي اسم النقطة اللي بتعلّق عليها كودك.</p>",
+     "pairs": [
+      {
+       "left": "$timestamp",
+       "right": "When to run the event next",
+       "why": "<p>الصفحة: Unix timestamp (UTC) for when to next run the event. رقم واحد فيه التاريخ والوقت.</p>"
+      },
+      {
+       "left": "$recurrence",
+       "right": "How often the event repeats",
+       "why": "<p>الصفحة: How often the event should subsequently recur. قيمه الجاهزة: hourly و twicedaily و daily و weekly.</p>"
+      },
+      {
+       "left": "$hook",
+       "right": "The action that runs",
+       "why": "<p>الصفحة: Action hook to execute when the event is run. يعني اسم الـ action، مش اسم الـ function بتاعتك.</p>"
+      },
+      {
+       "left": "$args",
+       "right": "Data for the callback function",
+       "why": "<p>الصفحة: arguments to pass to the hook's callback function. القيم دي بتوصل للـ function اللي هتشتغل.</p>"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "الجدولة فشلت و $wp_error متساب على قيمته الجاهزة. الـ function ترجّع إيه؟",
+     "options": [
+      {
+       "text": "false",
+       "right": true,
+       "why": "<p>قسم Return: False or WP_Error on failure. واللي بيختار بينهم هو $wp_error.</p><p>قيمته الجاهزة false، يعني ماطلبتش WP_Error، فبترجع false.</p>"
+      },
+      {
+       "text": "A WP_Error object",
+       "why": "<p>دي بترجع بس لو إنت بعتّ true في $wp_error.</p><p>في السؤال متساب على قيمته الجاهزة، وهي false.</p>"
+      },
+      {
+       "text": "true",
+       "why": "<p>true معناها إن الجدولة <b>نجحت</b>: True if event successfully scheduled.</p>"
+      },
+      {
+       "text": "The next timestamp",
+       "why": "<p>ده اللي بترجّعه wp_next_scheduled()، مش الـ function دي.</p>"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "الميعاد جه الساعة 2، ومحدش دخل الموقع غير الساعة 5. الحدث يشتغل إمتى؟",
+     "options": [
+      {
+       "text": "At about 5, when someone visits the site",
+       "right": true,
+       "why": "<p>قسم Description: The action will trigger when someone visits your WordPress site if the scheduled time has passed.</p><p>كلمة if هنا شرط: لازم الميعاد يعدّي، <b>و</b> حد يزور الموقع.</p>"
+      },
+      {
+       "text": "At exactly 2",
+       "why": "<p>WP-Cron مابيشتغلش لوحده طول الوقت. بيصحى مع زيارة، والساعة 2 مفيش زيارات.</p>"
+      },
+      {
+       "text": "It never runs",
+       "why": "<p>مابيضيعش. فاضل مستني أول زيارة بعد الميعاد.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "code",
+   "title": "لاقي الغلطة",
+   "lead": "ده الكود اللي كريم بيتكلم عنه. الـ action اللي اسمه init بيشتغل مع كل صفحة بتفتح.",
+   "lesson": "ai-p10",
+   "code": "add_action( 'init', 'acme_plan_report' );\nfunction acme_plan_report() {\n    wp_schedule_event( time(), 'daily', 'acme_daily_report' );\n}\n\nadd_action( 'acme_daily_report', 'acme_send_report' );\nfunction acme_send_report() {\n    // sends the email\n}",
+   "questions": [
+    {
+     "type": "fields",
+     "q": "حدد كل قيمة في النداء على wp_schedule_event().",
+     "hint": "<p>القيم بنفس ترتيب الـ parameters في الصفحة: الوقت، وبعده التكرار، وبعده الـ hook.</p>",
+     "fields": [
+      {
+       "label": "$timestamp = ___",
+       "accept": [
+        "time()",
+        "time"
+       ],
+       "why": "<p>time() بترجّع الوقت الحالي، يعني أول مرة تكون دلوقتي.</p>"
+      },
+      {
+       "label": "$recurrence = ___",
+       "accept": [
+        "daily"
+       ],
+       "why": "<p>daily واحدة من القيم الجاهزة في الصفحة، ومعناها مرة كل يوم.</p>"
+      },
+      {
+       "label": "$hook = ___",
+       "accept": [
+        "acme_daily_report"
+       ],
+       "why": "<p>ده اسم الـ action. وسطر add_action التاني هو اللي بيربطه بالـ function اللي بتبعت.</p>",
+       "wrong": [
+        {
+         "is": [
+          "acme_send_report"
+         ],
+         "why": "<p>دي الـ function اللي بتبعت الإيميل. اللي بيتجدول هو الـ <b>action</b>، وهو اللي بينادي عليها.</p>"
+        },
+        {
+         "is": [
+          "acme_plan_report"
+         ],
+         "why": "<p>دي الـ function اللي بتعمل الجدولة نفسها.</p>"
+        },
+        {
+         "is": [
+          "init"
+         ],
+         "why": "<p>init هو اللي بيشغّل الجدولة مع كل صفحة. بص على القيمة التالتة جوه القوس.</p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "ليه الإيميل بيتكرر؟",
+     "options": [
+      {
+       "text": "Page loads keep adding a new daily event.",
+       "right": true,
+       "why": "<p>الـ hook اللي اسمه init بيشتغل مع كل صفحة، والكود بيضيف حدث من غير ما يسأل: فيه واحد قبله؟</p><p>صفحة الـ Cron بتقولها: if you call wp_schedule_event() multiple times, even with the same hook name, the event will be scheduled multiple times.</p>"
+      },
+      {
+       "text": "The value daily means 14 times a day.",
+       "why": "<p>daily يعني مرة في اليوم. لو كان فيه حدث واحد بس، كان هيوصل إيميل واحد.</p>"
+      },
+      {
+       "text": "The email function has a loop.",
+       "why": "<p>مفيش loop في الكود. الـ function بتشتغل مرة لكل حدث متجدول، والمشكلة في عدد الأحداث.</p>"
+      },
+      {
+       "text": "A required parameter is missing.",
+       "why": "<p>التلاتة الـ required موجودين. ولو ناقص واحد، مكانش هيتبعت حاجة أصلًا.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "decide",
+   "title": "اختار أصغر تعديل",
+   "lead": "افتح صفحة الـ Cron واقرا قسم Scheduling the Task. فيه نفس المشكلة وحلها.",
+   "lesson": "ai-p12",
+   "links": [
+    {
+     "label": "صفحة Scheduling WP Cron Events",
+     "url": "https://developer.wordpress.org/plugins/cron/scheduling-wp-cron-events/"
+    }
+   ],
+   "questions": [
+    {
+     "type": "choice",
+     "q": "أنهي تعديل بيحل المشكلة ويسيب الإيميل اليومي شغال؟",
+     "options": [
+      {
+       "text": "Check wp_next_scheduled() first, and schedule only if it returns false.",
+       "right": true,
+       "why": "<p>wp_next_scheduled() بترجّع وقت الحدث الجاي، أو false لو مفيش.</p><p>فلو رجّعت false نجدول، ولو رجّعت وقت نسيبه. سطر واحد زيادة، وحدث واحد بس.</p>"
+      },
+      {
+       "text": "Use wp_schedule_single_event() instead.",
+       "why": "<p>دي للحدث اللي بيحصل <b>مرة واحدة</b>: a non-recurring event.</p><p>هتخسر التكرار اليومي اللي كريم طلب إنه يفضل.</p>"
+      },
+      {
+       "text": "Change daily to weekly.",
+       "why": "<p>الأحداث المكررة هتفضل تتضاف، وكل واحد هيشتغل كل أسبوع. وكمان كريم عايزه كل يوم.</p>"
+      },
+      {
+       "text": "Pass true as $wp_error.",
+       "why": "<p>ده بيغيّر شكل الخطأ لو الجدولة فشلت. عندنا الجدولة <b>بتنجح</b> أكتر من اللازم.</p>"
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "q": "كمّل الكود المتصلّح.",
+     "hint": "<p>أول فراغ: الـ function اللي بتسأل فيه ميعاد جاي ولا لأ.</p><p>علامة ! قبلها معناها «لو مفيش».</p><p>تاني فراغ: نفس الـ hook اللي بتسأل عنه.</p>",
+     "fields": [
+      {
+       "label": "if ( ! ___( 'acme_daily_report' ) ) {",
+       "accept": [
+        "wp_next_scheduled"
+       ],
+       "why": "<p>الجملة كلها بتتقرا: لو <b>مفيش</b> ميعاد جاي للـ hook ده.</p>",
+       "wrong": [
+        {
+         "is": [
+          "wp_schedule_event"
+         ],
+         "why": "<p>دي بتجدول. إحنا هنا لسه بنسأل قبل ما نجدول.</p>"
+        }
+       ]
+      },
+      {
+       "label": "wp_schedule_event( time(), 'daily', '___' );",
+       "accept": [
+        "acme_daily_report"
+       ],
+       "why": "<p>لازم يكون نفس الاسم في السطرين. لو سألت عن اسم وجدولت اسم تاني، الفحص هيقول «مفيش» كل مرة ويرجع التكرار.</p>"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "لو الجدولة فيها $args، تعمل إيه في wp_next_scheduled()؟",
+     "options": [
+      {
+       "text": "Pass exactly the same arguments.",
+       "right": true,
+       "why": "<p>صفحة wp_next_scheduled(): If the arguments do not match exactly, the event will not be found.</p><p>كلمة exactly مهمة: أي اختلاف معناه إنه مش هيلاقي الحدث، فتجدول تاني.</p>"
+      },
+      {
+       "text": "Pass only the hook name.",
+       "why": "<p>من غير الـ args هيدوّر على حدث بـ array() فاضية، ومش هيلاقي بتاعك، فيرجّع false ويحصل تكرار.</p>"
+      },
+      {
+       "text": "Pass the arguments in any order you like.",
+       "why": "<p>كلمة exactly في الصفحة بتمنع ده. الترتيب المختلف معناه arguments مختلفة.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "explain",
+   "title": "رد على كريم",
+   "lead": "اكتب له بالإنجليزي من 3 لـ 5 جمل: السبب، والحل، وليه الإيميل اليومي هيفضل شغال.",
+   "lesson": "ai-p12",
+   "questions": [
+    {
+     "type": "write",
+     "q": "اشرح لكريم الـ function بتعمل إيه، وليه الإيميل بيتكرر، وإيه أصغر تعديل.",
+     "words": 35,
+     "criteria": [
+      {
+       "name": "شرحت الـ function بتعمل إيه",
+       "need": [
+        [
+         "wp_schedule_event"
+        ],
+        [
+         "recurring",
+         "repeat*",
+         "every day",
+         "daily",
+         "regular*"
+        ]
+       ],
+       "tip": "<p>اكتب اسمها wp_schedule_event() وقول إنها بتجدول حدث بيتكرر: a recurring event.</p>"
+      },
+      {
+       "name": "قلت السبب",
+       "need": [
+        [
+         "every page",
+         "each page",
+         "page load*",
+         "every time",
+         "every visit",
+         "each visit",
+         "each time",
+         "every request",
+         "init"
+        ],
+        [
+         "again",
+         "another",
+         "new",
+         "many",
+         "multiple",
+         "duplicate*",
+         "more than one",
+         "several",
+         "extra"
+        ]
+       ],
+       "tip": "<p>اربط بين حاجتين: الكود بيشتغل إمتى، وبيضيف إيه كل مرة. مثلًا: On every page load it adds…</p>"
+      },
+      {
+       "name": "ذكرت الـ function اللي بتمنع التكرار",
+       "need": [
+        [
+         "wp_next_scheduled"
+        ]
+       ],
+       "tip": "<p>الصفحة سمّت function بالظبط عشان duplicate events. اكتب اسمها.</p>"
+      },
+      {
+       "name": "وضّحت الشرط",
+       "need": [
+        [
+         "if",
+         "only",
+         "unless",
+         "when"
+        ],
+        [
+         "false",
+         "no event",
+         "not scheduled",
+         "not already",
+         "already",
+         "nothing is scheduled",
+         "does not exist",
+         "no scheduled"
+        ]
+       ],
+       "tip": "<p>نجدول في أنهي حالة بس؟ استخدم only if… وقول إن مفيش حدث متجدول.</p>"
+      }
+     ],
+     "model": "wp_schedule_event() schedules a recurring event, and our code calls it on every page load. Each call can add another daily event, so the customer gets many emails. The fix is to call wp_next_scheduled() first, and schedule the event only if it returns false. Then there is one daily event, and the report still goes out every day. We should also remove the extra events that are already scheduled.",
+     "why": "<p>الرد القوي بيربط السبب بالحل:</p><ul><li>الـ function سليمة، وإحنا اللي بننادي عليها كتير.</li><li>الفحص بـ wp_next_scheduled() بيخلي عندنا حدث واحد.</li><li>آخر جملة إضافة ذكية: الأحداث المكررة القديمة لسه موجودة، والتعديل بيمنع الجديد بس.</li></ul><p>لاحظ only if: معناها «في الحالة دي بس»، وهي أدق من if لوحدها.</p>"
+    }
+   ]
+  }
+ ]
+}

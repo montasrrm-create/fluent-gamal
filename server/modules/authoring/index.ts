@@ -3,6 +3,8 @@ export { ARTICLE_ID, validateArticle } from "./article.ts";
 export { GRAMMAR_ID, metaOf, sizeError, type Checked, type CheckOptions, type Kind, type Meta } from "./common.ts";
 export { exampleArticle } from "./articleExample.ts";
 export { exampleGrammar, exampleLesson } from "./examples.ts";
+export { LAB_ID, validateLab } from "./lab.ts";
+export { exampleLab } from "./labExample.ts";
 export { itemFromObject, validateGrammar } from "./grammar/unit.ts";
 export { authoringGuide } from "./guide/index.ts";
 export { INSTRUCTIONS, RULES_TEXT } from "./guide/rules.ts";

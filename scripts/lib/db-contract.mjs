@@ -188,4 +188,16 @@ export const CASES = [
     await repo.remove("hp-a01");
     assert.deepEqual(ids(await repo.catalog()), ["hp-p01", "hp-a02"]);
   }],
+  ["labs: their own table too, next to an articles table that is already there", async db => {
+    const repo = contentRepository(db), lab = (id, o = {}) => lesson(id, { kind: "lab", ...o });
+    await repo.save(lesson("hp-a01", { kind: "article" }));
+    await repo.save(lab("hp-lab01", { sort: 30 }));
+    await repo.save(lab("hp-lab02", { sort: 10 }));
+    assert.equal(await repo.nextSort("lab", "hp"), 40);
+    assert.deepEqual(ids(await repo.list({ kind: "lab", track: "hp" })), ["hp-lab02", "hp-lab01"]);
+    assert.deepEqual(ids(await repo.catalog()), ["hp-a01", "hp-lab02", "hp-lab01"]);
+    await repo.remove("hp-lab02");
+    assert.equal(await repo.get("hp-lab02"), null);
+    assert.equal((await repo.get("hp-lab01")).kind, "lab");
+  }],
 ];

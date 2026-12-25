@@ -1,0 +1,488 @@
+{
+ "id": "ai-lab03",
+ "ar": "أنهي API تخزّن بيها أسعار العملات؟",
+ "lvl": "B2",
+ "min": 25,
+ "intro": "صفحة بطيئة وخدمة بتحظركم لو سألتوها كتير. قدامك كذا API في WordPress بتخزّن بيانات، وواحدة بس على مقاس الحالة دي. قارن من الـ documentation وخد قرارك واشرحه.",
+ "task": {
+  "title": "The exchange rates page is slow",
+  "text": "Hi,\n\nOur shop shows exchange rates. We get them from another company's service, and we call that service on every page view. Each call takes about two seconds, and the service blocks us after 1,000 calls a day.\n\nThe rates change once an hour, so a copy that is up to one hour old is fine. A copy that is older than one hour must never be shown.\n\nWordPress has more than one API for storing data. Please compare them in the documentation and choose one. Do not choose the one you know best. I need the reason, and I need to know what our code must do when the stored copy is missing.\n\nSalma"
+ },
+ "words": [
+  {
+   "en": "exchange rates",
+   "ar": "أسعار العملات"
+  },
+  {
+   "en": "page view",
+   "ar": "مرة فتح للصفحة"
+  },
+  {
+   "en": "a copy",
+   "ar": "نسخة محفوظة"
+  },
+  {
+   "en": "up to one hour old",
+   "ar": "عمرها ساعة بالكتير"
+  },
+  {
+   "en": "missing",
+   "ar": "مش موجودة"
+  }
+ ],
+ "sources": [
+  {
+   "label": "صفحة Transients API",
+   "url": "https://developer.wordpress.org/apis/transients/"
+  },
+  {
+   "label": "صفحة Options API",
+   "url": "https://developer.wordpress.org/apis/options/"
+  },
+  {
+   "label": "فصل Metadata",
+   "url": "https://developer.wordpress.org/plugins/metadata/"
+  },
+  {
+   "label": "صفحة WP_Object_Cache",
+   "url": "https://developer.wordpress.org/reference/classes/wp_object_cache/"
+  },
+  {
+   "label": "صفحة get_transient()",
+   "url": "https://developer.wordpress.org/reference/functions/get_transient/"
+  },
+  {
+   "label": "صفحة set_transient()",
+   "url": "https://developer.wordpress.org/reference/functions/set_transient/"
+  }
+ ],
+ "checked": "2026-12-25",
+ "steps": [
+  {
+   "skill": "understand",
+   "title": "حوّل الرسالة لشروط",
+   "lead": "سلمى ماقالتش اسم أي API، قالت شروط. القرار الصح بييجي من الشروط دي.",
+   "lesson": "ai-p12",
+   "questions": [
+    {
+     "type": "match",
+     "q": "كل جملة في الرسالة معناها إيه للحل؟",
+     "hint": "<p>اسأل عن كل جملة: دي بتقول أحفظ، ولا أحفظ لحد إمتى، ولا أحفظ فين؟</p>",
+     "pairs": [
+      {
+       "left": "The service blocks us after 1,000 calls a day.",
+       "right": "Store a copy instead of calling every time",
+       "why": "<p>كل فتحة صفحة دلوقتي نداء. لو حفظنا نسخة لمدة ساعة، يبقى النداءات حوالي 24 في اليوم.</p>"
+      },
+      {
+       "left": "A copy older than one hour must never be shown.",
+       "right": "The stored copy needs an expiration time",
+       "why": "<p>كلمة must never شرط قاطع. محتاجين تخزين بينتهي لوحده، مش بيفضل للأبد.</p>"
+      },
+      {
+       "left": "What must our code do when the copy is missing?",
+       "right": "The code needs a way to get the data again",
+       "why": "<p>سلمى متوقعة إن النسخة ممكن ماتكونش موجودة. يبقى لازم خطة بديلة: نجيبها من الخدمة تاني.</p>"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "البيانات دي بتخص مين؟",
+     "options": [
+      {
+       "text": "The whole site",
+       "right": true,
+       "why": "<p>كل الزوار بيشوفوا نفس الأسعار، فنسخة واحدة تكفي الموقع كله.</p><p>المعلومة دي هتستبعد API كاملة بعد شوية.</p>"
+      },
+      {
+       "text": "One post",
+       "why": "<p>الأسعار مش مربوطة بمقال معيّن. لو كانت كذلك كنا فكرنا في الـ metadata.</p>"
+      },
+      {
+       "text": "One user",
+       "why": "<p>مفيش في الرسالة حاجة بتتغيّر من مستخدم للتاني.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "find",
+   "title": "قارن الاختيارات",
+   "lead": "افتح الصفحات الأربعة، واقرا أول فقرة بس من كل واحدة (قسم Overview أو Description): دي اللي بتقول الـ API معمولة لإيه. في صفحة WP_Object_Cache كمّل لحد كلمة persistent.",
+   "lesson": "ai-p07",
+   "links": [
+    {
+     "label": "صفحة Transients API",
+     "url": "https://developer.wordpress.org/apis/transients/"
+    },
+    {
+     "label": "صفحة Options API",
+     "url": "https://developer.wordpress.org/apis/options/"
+    },
+    {
+     "label": "فصل Metadata",
+     "url": "https://developer.wordpress.org/plugins/metadata/"
+    },
+    {
+     "label": "صفحة WP_Object_Cache",
+     "url": "https://developer.wordpress.org/reference/classes/wp_object_cache/"
+    }
+   ],
+   "questions": [
+    {
+     "type": "match",
+     "q": "وصّل كل API بوصفها في الـ documentation.",
+     "hint": "<p>واحدة فيها expiration time.</p><p>واحدة مربوطة بـ posts و users.</p><p>واحدة بتعيش مدة الـ request بس.</p>",
+     "pairs": [
+      {
+       "left": "Options API",
+       "right": "Stores data under a name, with no expiration time",
+       "why": "<p>الصفحة بتقول: a simple and standardized way of storing data in the database.</p><p>وصفحة الـ Transients بتوضّح الفرق: نفس الفكرة، والزيادة عندها هي الـ expiration time.</p>"
+      },
+      {
+       "left": "Transients API",
+       "right": "Stores cached data for a limited time",
+       "why": "<p>الصفحة: storing cached data in the database temporarily.</p><p>كلمة temporarily معناها مؤقتًا، ودي الكلمة اللي بندوّر عليها.</p>"
+      },
+      {
+       "left": "Metadata",
+       "right": "Information about a post, user, comment or term",
+       "why": "<p>الصفحة: information associated with posts, users, comments and terms.</p><p>يعني لازم يكون فيه حاجة تتربط بيها.</p>"
+      },
+      {
+       "left": "Object Cache",
+       "right": "Keeps data in memory, by default for one request",
+       "why": "<p>الصفحة: only for the duration of the request.</p><p>يعني أول ما الصفحة تخلص، البيانات بتروح، إلا لو فيه persistent caching plugin.</p>"
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "q": "املا من قسم Overview في صفحة الـ Transients.",
+     "hint": "<p>أول فراغ: الـ API اللي الـ Transients شبهها.</p><p>التاني: الكلمة اللي بعد added feature of an.</p>",
+     "fields": [
+      {
+       "label": "Transients are very similar to the ___ API,",
+       "accept": [
+        "Options",
+        "Option",
+        "Options API"
+       ],
+       "why": "<p>الصفحة: The Transients API is very similar to the Options API.</p>"
+      },
+      {
+       "label": "but with an ___ time.",
+       "accept": [
+        "expiration",
+        "expiry"
+       ],
+       "why": "<p>كلمة but بتقدّم الفرق: with the added feature of an expiration time.</p><p>وده بالظبط شرط الساعة عند سلمى.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "extract",
+   "title": "طلّع الشروط اللي هتأثر على الكود",
+   "lead": "كمّل في صفحة الـ Transients، ودوّر على اللي بيحصل لما النسخة تنتهي أو تختفي بدري.",
+   "lesson": "ai-p09",
+   "links": [
+    {
+     "label": "صفحة Transients API",
+     "url": "https://developer.wordpress.org/apis/transients/"
+    }
+   ],
+   "quote": "transient expiration times are a maximum time. There is no minimum age.",
+   "questions": [
+    {
+     "type": "choice",
+     "q": "حفظت transient لمدة ساعة. أنهي جمل صح؟ علّم على كلهم.",
+     "options": [
+      {
+       "text": "It will never be returned after one hour.",
+       "right": true,
+       "why": "<p>الصفحة: they will never be around after the expiration time.</p><p>وده بيحقق شرط سلمى إن النسخة القديمة ماتظهرش.</p>"
+      },
+      {
+       "text": "It may disappear before one hour.",
+       "right": true,
+       "why": "<p>الصفحة: There is no minimum age.</p><p>كلمة maximum معناها ساعة <b>بالكتير</b>، مش ساعة مضمونة.</p>"
+      },
+      {
+       "text": "It is guaranteed to stay for one hour.",
+       "why": "<p>ده الفهم الغلط اللي الصفحة بتصلّحه: Everyone seems to misunderstand how transient expiration works.</p><p>الساعة حد أقصى، وممكن تختفي بعد ثانية.</p>"
+      },
+      {
+       "text": "It is always stored in the database.",
+       "why": "<p>الصفحة: Transients should also never be assumed to be in the database.</p><p>ممكن caching plugin يحفظها في الـ memory بدل الـ database.</p>"
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "q": "املا من صفحة الـ Transients.",
+     "hint": "<p>القيمة اللي بترجع في قسم Fetching Transients.</p><p>والعلامة مكتوبة هناك باسم identity operator.</p><p>والرقم جنب $transient في قسم Saving Transients.</p>",
+     "fields": [
+      {
+       "label": "If the transient is missing or expired, get_transient() returns ___",
+       "accept": [
+        "false"
+       ],
+       "why": "<p>false هنا معناها «مفيش نسخة صالحة»، وعليها الكود هيقرر يجيب البيانات من الخدمة.</p>",
+       "wrong": [
+        {
+         "is": [
+          "null",
+          "0",
+          "empty",
+          "nothing"
+         ],
+         "why": "<p>قريبة، بس الصفحة محددة قيمة واحدة: get_transient() will return false.</p>"
+        },
+        {
+         "is": [
+          "true"
+         ],
+         "why": "<p>العكس. true معناها حاجة موجودة.</p>"
+        }
+       ]
+      },
+      {
+       "label": "Check it with the operator ___",
+       "accept": [
+        "==="
+       ],
+       "why": "<p>علامة === بتقارن القيمة والنوع. لو السعر المحفوظ صفر، == هتعتبره زي false وتفتكر إن النسخة مش موجودة.</p>",
+       "wrong": [
+        {
+         "is": [
+          "=="
+         ],
+         "why": "<p>دي اللي الصفحة بتحذّر منها: 0 == false بتطلع صح، فتخلط بين «القيمة صفر» و«مفيش قيمة».</p>"
+        },
+        {
+         "is": [
+          "="
+         ],
+         "why": "<p>علامة = الواحدة بتحط قيمة، مابتقارنش.</p>"
+        }
+       ]
+      },
+      {
+       "label": "Longest name, in characters: ___",
+       "accept": [
+        "172"
+       ],
+       "why": "<p>الصفحة: Must be 172 characters or fewer in length. وصفحة get_transient() بتضيف إن الاسم الأطول بيفشل من غير أي رسالة.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "code",
+   "title": "اقرا الحل المقترح",
+   "lead": "زميلتك كتبت الكود ده. راجعه على الشروط اللي طلّعتها.",
+   "lesson": "ai-p10",
+   "code": "function acme_get_rates() {\n    $rates = get_transient( 'acme_rates' );\n\n    if ( false === $rates ) {\n        $rates = acme_ask_service();\n        set_transient( 'acme_rates', $rates, HOUR_IN_SECONDS );\n    }\n\n    return $rates;\n}",
+   "questions": [
+    {
+     "type": "order",
+     "q": "النسخة المحفوظة انتهت، وزائر فتح الصفحة. رتّب اللي بيحصل.",
+     "hint": "<p>الكود بيسأل عن النسخة الأول.</p><p>بص على اللي جوه if: سطرين ورا بعض.</p>",
+     "items": [
+      "get_transient() returns false.",
+      "The code asks the service for the rates.",
+      "set_transient() stores the new copy.",
+      "The function returns the rates."
+     ],
+     "why": "<p>الترتيب ده اسمه fallback: اسأل عن النسخة، ولو مش موجودة هاتها من المصدر واحفظها.</p><p>الزائر اللي بعده في نفس الساعة، غالبًا هيلاقي النسخة جاهزة ومش هيدخل جوه if خالص.</p>"
+    },
+    {
+     "type": "choice",
+     "q": "إيه لازمة HOUR_IN_SECONDS في السطر ده؟",
+     "options": [
+      {
+       "text": "It is the longest time the copy can be used.",
+       "right": true,
+       "why": "<p>ده الـ parameter التالت، $expiration، وهو بالثواني. الـ constant ده يساوي 3600.</p><p>وكلمة longest هنا دقيقة: حد أقصى، مش مدة مضمونة.</p>"
+      },
+      {
+       "text": "It makes the code run every hour.",
+       "why": "<p>مفيش جدولة هنا. الكود بيشتغل لما حد يفتح الصفحة، والرقم بيحدد عمر النسخة بس.</p><p>اللي بيشغّل كود كل ساعة هو WP-Cron.</p>"
+      },
+      {
+       "text": "It makes the function wait for one hour.",
+       "why": "<p>الـ function مابتستناش. بتحفظ وتكمّل على طول.</p>"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "لو حد مسح الـ parameter التالت من set_transient()، إيه اللي يحصل؟",
+     "options": [
+      {
+       "text": "The copy has no expiration, so old rates could stay.",
+       "right": true,
+       "why": "<p>صفحة set_transient(): Default 0 (no expiration).</p><p>كلمة optional معناها إن الكود هيشتغل من غير خطأ، بس شرط سلمى هيتكسر في صمت.</p>"
+      },
+      {
+       "text": "PHP shows an error because the parameter is required.",
+       "why": "<p>مكتوب جنبه optional، فمفيش خطأ. وده اللي بيخلي الغلطة دي صعبة تتلاحظ.</p>"
+      },
+      {
+       "text": "The copy expires at once.",
+       "why": "<p>الصفر هنا مش معناه «صفر ثانية». الصفحة شارحاه: 0 معناها no expiration.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "decide",
+   "title": "خد القرار وطبّقه على حالات تانية",
+   "lead": "القرار الأول لمهمة سلمى. وبعده حالات مختلفة، عشان تتأكد إنك بتختار من الشروط مش من التعوّد.",
+   "lesson": "ai-p12",
+   "questions": [
+    {
+     "type": "choice",
+     "q": "تختار إيه لأسعار العملات؟",
+     "options": [
+      {
+       "text": "Transients API",
+       "right": true,
+       "why": "<p>الوحيدة اللي بتحقق الشروط كلها: نسخة للموقع كله، بتفضل بين الصفحات، وبتنتهي بعد ساعة بالكتير.</p>"
+      },
+      {
+       "text": "Options API",
+       "why": "<p>هتحفظ البيانات فعلًا، بس من غير expiration. هتضطر تحفظ وقت التخزين وتقارنه بنفسك.</p><p>وده نفس اللي الـ Transients عاملاه جاهز.</p>"
+      },
+      {
+       "text": "Object Cache functions only",
+       "why": "<p>في الوضع العادي بتعيش for the duration of the request، فكل صفحة جديدة هتنادي على الخدمة تاني.</p><p>والصفحة نفسها بتقول استخدم الـ Transients لو محتاج تضمن التخزين.</p>"
+      },
+      {
+       "text": "Post metadata",
+       "why": "<p>دي لمعلومة تخص post معيّن. الأسعار للموقع كله، ومفيش كمان expiration.</p>"
+      }
+     ]
+    },
+    {
+     "type": "match",
+     "q": "اختار الأنسب لكل حالة.",
+     "hint": "<p>اسأل سؤالين: البيانات تخص مين؟ وينفع تنتهي؟</p>",
+     "pairs": [
+      {
+       "left": "The shop phone number, set once by the admin",
+       "right": "Options API",
+       "why": "<p>إعداد للموقع كله، ولازم يفضل لحد ما الأدمن يغيّره. لو انتهى لوحده تبقى مشكلة.</p>"
+      },
+      {
+       "left": "The reading time of each article",
+       "right": "Post metadata",
+       "why": "<p>كل مقال ليه رقم خاص بيه، فالمعلومة associated with posts.</p>"
+      },
+      {
+       "left": "The result of a slow query, refreshed every 12 hours",
+       "right": "Transients API",
+       "why": "<p>ده تقريبًا مثال الصفحة نفسها: special_query_results لمدة 12 ساعة. نتيجة ينفع تتحسب تاني لو ضاعت.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "explain",
+   "title": "دافع عن قرارك",
+   "lead": "سلمى طلبت السبب، مش الاسم بس. اكتب لها بالإنجليزي من 4 لـ 6 جمل.",
+   "lesson": "ai-p12",
+   "questions": [
+    {
+     "type": "write",
+     "q": "قول اخترت إيه وليه، وليه مش الـ Options API، والكود يعمل إيه لو النسخة مش موجودة.",
+     "words": 45,
+     "criteria": [
+      {
+       "name": "سمّيت الـ API",
+       "need": [
+        [
+         "transient",
+         "transients"
+        ]
+       ],
+       "tip": "<p>ابدأ بالقرار: I would use the…</p>"
+      },
+      {
+       "name": "ربطت السبب بشرط الساعة",
+       "need": [
+        [
+         "expir*"
+        ],
+        [
+         "hour",
+         "HOUR_IN_SECONDS",
+         "3600",
+         "60 minutes"
+        ]
+       ],
+       "tip": "<p>إيه الميزة اللي بتحقق شرط one hour؟ استخدم expiration أو expire.</p>"
+      },
+      {
+       "name": "قارنت بالـ Options API",
+       "need": [
+        [
+         "option",
+         "options"
+        ],
+        [
+         "no",
+         "not",
+         "without",
+         "never",
+         "but",
+         "unlike",
+         "while",
+         "forever",
+         "however"
+        ]
+       ],
+       "tip": "<p>قول الفرق في جملة واحدة: Options have no…</p>"
+      },
+      {
+       "name": "شرحت الحل لما النسخة تكون مش موجودة",
+       "need": [
+        [
+         "false",
+         "missing",
+         "not there",
+         "not available",
+         "disappear*",
+         "not exist",
+         "gone",
+         "no copy",
+         "expired"
+        ],
+        [
+         "again",
+         "service",
+         "fetch*",
+         "regenerate*",
+         "call*",
+         "request*",
+         "fallback",
+         "fall back"
+        ]
+       ],
+       "tip": "<p>get_transient() بترجّع إيه؟ والكود يعمل إيه بعدها؟ مثلًا: If it returns false, the code…</p>"
+      }
+     ],
+     "model": "I would use the Transients API because it stores data for a limited time. We can set the expiration to one hour, so old rates are never shown. The Options API is similar, but it has no expiration time. A transient may disappear early, so our code must check if get_transient() returns false. In that case it calls the service again and stores a new copy.",
+     "why": "<p>القرار التقني القوي فيه:</p><ul><li>الاختيار من أول جملة.</li><li>السبب من شروط المهمة: ساعة واحدة، ونسخة قديمة ماتظهرش.</li><li>البديل وليه لأ.</li><li>اللي يحصل لما الأمور ماتمشيش زي المتوقع.</li></ul><p>لاحظ الفرق بين may disappear و must check: الأولى احتمال، والتانية واجب على الكود.</p>"
+    }
+   ]
+  }
+ ]
+}

@@ -7,11 +7,12 @@ const RENAME: Record<Kind, Record<string, string>> = {
   lesson: { level: "lvl", cefr: "lvl", minutes: "min", vocabulary: "words", vocab: "words", glossary: "gloss" },
   grammar: { level: "lvl", cefr: "lvl", track: "t", examples: "ex", questions: "items" },
   article: { level: "lvl", cefr: "lvl", minutes: "min", hook: "intro", words: "glossary", vocabulary: "glossary" },
+  lab: { level: "lvl", cefr: "lvl", minutes: "min", hook: "intro", scenario: "task", vocabulary: "words" },
 };
 const ROWS: Record<Kind, [string, RowReader][]> = {
   lesson: LESSON_STEPS.flatMap(({ key, fromObject }) => fromObject ? [[key, fromObject] as [string, RowReader]] : []),
   grammar: [["items", itemFromObject]],
-  article: [],
+  article: [], lab: [],
 };
 
 function renameFields(kind: Kind, o: JsonObject, notes: string[]): void {

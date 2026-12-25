@@ -12,7 +12,7 @@ import { dealRound, takeTurns, type RoundPlan } from "./round";
 const lesson = (id: string): Lesson => ({ id, track: id.slice(0, 2), lvl: "A2", title: `درس ${id}`, minutes: 5, words: [["a", "أ"], ["b", "ب"], ["c", "ج"], ["d", "د"]],
   steps: Object.entries(FIXTURES).map(([type, data]) => ({ type, data })) });
 const card = (id: string, over: Partial<LessonCard> = {}): LessonCard => ({ id, track: id.slice(0, 2), lvl: "A2", title: "درس", minutes: 5, tier: "free", source: "built-in", counts: practiceCounts(lesson(id)), ...over });
-const catalog: Catalog = { tracks: [{ id: "hp", name: "هاري" }, { id: "st", name: "شارك" }, { id: "sl", name: "شارع", explicit: true }], grammar: [], articles: [],
+const catalog: Catalog = { tracks: [{ id: "hp", name: "هاري" }, { id: "st", name: "شارك" }, { id: "sl", name: "شارع", explicit: true }], grammar: [], articles: [], labs: [],
   lessons: [card("st-b1", { lvl: "B1" }), card("st-01"), card("st-pro", { tier: "pro" }), card("sl-01"), card("st-done", { lvl: "B2" }), card("hp-01")] };
 const chose = (interests: string[], more: object = {}): State => ({ ...emptyState(), profile: { interests, onb: 1, ...more }, done: { "st-done": true as const, "hp-01": true as const } });
 const load = async (id: string) => lesson(id);
