@@ -10,13 +10,21 @@ export interface GlossaryEntry {
   forms?: string[] | undefined;
   /** a phrasal verb that may be split by a short object: "pick it up" */
   split?: boolean | undefined;
+  /** this meaning holds only inside this piece of the text ("light jacket"): a word that means two things has two entries */
+  in?: string | undefined;
+  /** an expression worth learning: coloured in an article (a split phrasal verb and a whole sentence always are) */
+  mark?: boolean | undefined;
   note?: string | undefined;
 }
+
+/** a sentence or clause that means something only as a whole ("That ship has sailed."): a tap on any word shows all of it */
+export interface SentenceEntry { /** exactly as written in the text */ en: string; ar: string; note?: string | undefined }
 
 export interface PassageText {
   title: string;
   text: string;
   glossary: GlossaryEntry[];
+  sentences?: SentenceEntry[] | undefined;
 }
 
 /** one word (or number) of the text */
@@ -37,8 +45,12 @@ export interface Unit {
   label: string;
   ar: string;
   note?: string | undefined;
-  /** glossary index, or -1 for a built-in function word */
+  /** glossary index, or -1 for a built-in function word or a whole sentence */
   entry: number;
+  /** index in `sentences`, when the whole sentence is one unit */
+  sentence?: number;
+  /** coloured in the text before any tap: worth noticing */
+  mark: boolean;
   /** token indexes of its parts, in reading order */
   tokens: number[];
 }
@@ -57,6 +69,8 @@ export interface Analysis {
   missing: string[];
   /** glossary entries that are never found in the text */
   unused: number[];
+  /** sentences that are never found in the text */
+  lost: number[];
   /** problems with [shown|key] links */
   links: string[];
 }

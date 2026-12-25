@@ -1,5 +1,5 @@
 // Pure: an analysed paragraph → what is drawn, in order: plain text, words, and the space inside a unit
-// (so a highlighted unit whose words are neighbours looks like one piece).
+// (so a highlighted unit whose words are neighbours looks like one piece; a whole sentence keeps its commas inside).
 import type { Para } from "./shared/types";
 
 export type Piece =
@@ -10,7 +10,7 @@ export type Piece =
 function between(para: Para, from: number, to: number, unit: number): Piece[] {
   if (to <= from) return [];
   const text = para.text.slice(from, to);
-  return [unit >= 0 && /^[\s-]+$/.test(text) ? { type: "joint", text, unit } : { type: "text", text }];
+  return [unit >= 0 && (para.units[unit]?.sentence !== undefined || /^[\s-]+$/.test(text)) ? { type: "joint", text, unit } : { type: "text", text }];
 }
 
 export function pieces(para: Para): Piece[] {

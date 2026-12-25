@@ -26,8 +26,10 @@
   inset-block-start: 4.5rem;
 }
 
+/* an English line: the word on the left, the buttons on the right */
 .head {
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
   gap: var(--space-2);
 }
@@ -36,7 +38,7 @@
   flex: 1;
   min-inline-size: 0;
   font-size: 1.15rem;
-  text-align: end;   /* it is left-to-right text in a right-to-left card */
+  text-align: start;
   overflow-wrap: anywhere;
 }
 

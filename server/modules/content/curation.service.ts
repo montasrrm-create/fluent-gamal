@@ -9,7 +9,7 @@ import { validate } from "./upload.ts";
 const missing = (id: string) => refuse(`no uploaded item "${id}"`);
 export interface Moved { from: ContentRow; to: ContentRow; trackName: string | null }
 
-/** a lesson's id starts with its track, so it changes with it; a grammar unit keeps its id */
+/** the id of a lesson or an article starts with its track, so it changes with it; a grammar unit keeps its id */
 function relocated(row: ContentRow, track: string): { id: string; obj: JsonObject } {
   const data = JSON.parse(row.data) as JsonObject;
   if (row.kind === "grammar") return { id: row.id, obj: { ...data, t: track } };
@@ -58,8 +58,8 @@ export const curationService = (repo: ContentRepository, tracks: TracksService) 
       if (!book.ids.includes(toTrack)) throw refuse(`to_track must be an existing track (${book.ids.join(", ")}). A new subject: create_track first.`);
       if (from.track === toTrack) return null;
       const next = relocated(from, toTrack);
-      if (from.kind === "lesson" && from.status === "published" && !acceptsNewId)
-        throw refuse(`"${id}" is a PUBLISHED lesson: moving it changes its id (${id} -> ${next.id}), so learners lose their progress on it. If the owner accepts that, call again with acknowledge_id_change:true.`);
+      if (from.kind !== "grammar" && from.status === "published" && !acceptsNewId)
+        throw refuse(`"${id}" is a PUBLISHED ${from.kind}: moving it changes its id (${id} -> ${next.id}), so learners lose their progress on it. If the owner accepts that, call again with acknowledge_id_change:true.`);
       const { ok, errors } = validate(from.kind, next.obj, book.ids, { why: false });          // older items may have no explanations
       if (!ok) throw refuseAll(errors);
       if (next.id !== id && await repo.get(next.id)) throw refuse(`cannot move: "${next.id}" already exists`);

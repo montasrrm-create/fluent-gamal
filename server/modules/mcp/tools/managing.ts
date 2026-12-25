@@ -6,18 +6,18 @@ import { ID, STR, type Tool } from "../tool.ts";
 export const managingTools: Tool[] = [
   { name: "normalize_content", title: "Clean the Arabic/English text of stored content",
     description: "Re-applies the server's text rules (invisible direction marks, <bdi>/dir/style, Arabic-Indic digits, Latin ? , ; after Arabic words, spacing) to content that is already stored. Dry run by default (shows what would change); apply:true stores it. Status, track, tier and order are never changed. Optional filters: id, kind, track, status.",
-    inputSchema: { type: "object", additionalProperties: false, properties: { id: ID, kind: { type: "string", enum: ["lesson", "grammar"] }, track: { type: "string" }, status: { type: "string", enum: ["draft", "published"] }, apply: { type: "boolean", description: "true = store the corrections; default false = report only" } } },
+    inputSchema: { type: "object", additionalProperties: false, properties: { id: ID, kind: { type: "string", enum: ["lesson", "grammar", "article"] }, track: { type: "string" }, status: { type: "string", enum: ["draft", "published"] }, apply: { type: "boolean", description: "true = store the corrections; default false = report only" } } },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
     run: async ({ services }, { id, kind, track, status, apply }) => {
       const applied = apply === true, { checked, changed } = await services.curation.normalize({ id, kind, track, status } as ContentFilter & { id?: string }, applied);
       return { ok: true, applied, checked, changed: changed.length, items: changed,
         ...(applied ? {} : { note: "Dry run: nothing was stored. Send apply:true to store the corrections (status, track, tier and order are never changed)." }) };
     } },
-  { name: "move_content", title: "Move a lesson / grammar unit to another track",
-    description: "Explicit move of an existing uploaded item to another track; never happens by itself and only when the owner asked. Keeps the content, status, tier and order. A grammar unit keeps its id. A LESSON's id starts with its track, so it gets a new id (cm-p07 becomes cc-p07) and the old id disappears: if the lesson is published, learners' progress on it is lost, so you must pass acknowledge_id_change:true. Returns old and new id, track and status read back from the database.",
+  { name: "move_content", title: "Move a lesson / grammar unit / article to another track",
+    description: "Explicit move of an existing uploaded item to another track; never happens by itself and only when the owner asked. Keeps the content, status, tier and order. A grammar unit keeps its id. The id of a LESSON or an ARTICLE starts with its track, so it gets a new id (cm-p07 becomes cc-p07) and the old id disappears: if it is published, learners' progress on it is lost, so you must pass acknowledge_id_change:true. Returns old and new id, track and status read back from the database.",
     inputSchema: { type: "object", additionalProperties: false, required: ["id", "to_track"], properties: {
       id: ID, to_track: STR("Destination track id (must exist: built-in or created with create_track)."),
-      acknowledge_id_change: { type: "boolean", description: "Needed only for a PUBLISHED lesson, which changes id and loses learners' progress." } } },
+      acknowledge_id_change: { type: "boolean", description: "Needed only for a PUBLISHED lesson or article, which changes id and loses learners' progress." } } },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     run: async ({ services, origin }, a) => {
       const id = String(a.id), moved = await services.curation.move(id, String(a.to_track), a.acknowledge_id_change === true);
@@ -48,7 +48,7 @@ export const managingTools: Tool[] = [
       return { ok: true, verified: tier === a.tier, id, tier, status, track };
     } },
   { name: "delete_content", title: "Delete an uploaded item",
-    description: "Permanently delete an uploaded lesson or grammar unit. Only do this when the owner explicitly asked. Prefer set_status draft to hide something.",
+    description: "Permanently delete an uploaded lesson, grammar unit or article. Only do this when the owner explicitly asked. Prefer set_status draft to hide something.",
     inputSchema: { type: "object", additionalProperties: false, required: ["id"], properties: { id: ID } },
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     run: async ({ services }, a) => {

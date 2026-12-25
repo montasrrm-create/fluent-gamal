@@ -18,7 +18,7 @@ interface Props {
 
 function Words({ para, index, selected, rover, onPick }: Props) {
   const look = (base: string | undefined, unit: number) =>
-    [base, (para.units[unit]?.tokens.length ?? 0) > 1 ? css.multi : "", unit === selected ? css.on : ""].filter(Boolean).join(" ");
+    [base, para.units[unit]?.mark ? css.multi : "", unit === selected ? css.on : ""].filter(Boolean).join(" ");
   const press = (e: KeyboardEvent, unit: number, token: number) => {
     if (e.key !== "Enter" && e.key !== " ") return;
     e.preventDefault();

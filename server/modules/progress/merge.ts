@@ -13,7 +13,7 @@ interface Prac { at?: number; n?: number; s?: string[] }
 export interface ProgressState extends Dict<unknown> {
   xp?: number; goal?: unknown; sound?: unknown; speed?: unknown;
   done?: Dict<unknown>; missions?: Dict<string>; srs?: Dict<Srs>; gram?: Dict<Gram>; mist?: Dict<Edited>; cel?: Dict<unknown>;
-  own?: Dict<unknown>; prac?: Dict<Prac>;
+  own?: Dict<unknown>; read?: Dict<unknown>; prac?: Dict<Prac>;
   streak?: Streak; daily?: Daily; profile?: Edited; cur?: Edited; goalHit?: string; setAt?: number; lvlSeen?: number; ptsSeen?: number;
 }
 
@@ -73,6 +73,7 @@ function mergePrac(a: Dict<Prac> = {}, b: Dict<Prac> = {}): Dict<Prac> {
 /** fields that exist only once something wrote them */
 function mergeExtras(a: ProgressState, b: ProgressState, m: ProgressState): void {
   if (a.own || b.own) m.own = { ...b.own, ...a.own };
+  if (a.read || b.read) m.read = { ...a.read, ...b.read };
   if (a.prac || b.prac) m.prac = mergePrac(a.prac, b.prac);
 }
 

@@ -6,10 +6,12 @@ type RowReader = (row: JsonObject) => unknown[] | null;
 const RENAME: Record<Kind, Record<string, string>> = {
   lesson: { level: "lvl", cefr: "lvl", minutes: "min", vocabulary: "words", vocab: "words", glossary: "gloss" },
   grammar: { level: "lvl", cefr: "lvl", track: "t", examples: "ex", questions: "items" },
+  article: { level: "lvl", cefr: "lvl", minutes: "min", hook: "intro", words: "glossary", vocabulary: "glossary" },
 };
 const ROWS: Record<Kind, [string, RowReader][]> = {
   lesson: LESSON_STEPS.flatMap(({ key, fromObject }) => fromObject ? [[key, fromObject] as [string, RowReader]] : []),
   grammar: [["items", itemFromObject]],
+  article: [],
 };
 
 function renameFields(kind: Kind, o: JsonObject, notes: string[]): void {
@@ -21,7 +23,7 @@ function fixHeader(kind: Kind, o: JsonObject, notes: string[]): void {
   if (kind === "lesson" && o.ar === undefined && typeof o.title === "string" && /[\u0600-\u06FF]/.test(o.title)) {
     o.ar = o.title; delete o.title; notes.push('field "title" read as "ar"');
   }
-  if (kind === "lesson" && typeof o.min === "string" && /^\d+$/.test(o.min)) { o.min = Number(o.min); notes.push("min: text turned into a number"); }
+  if (kind !== "grammar" && typeof o.min === "string" && /^\d+$/.test(o.min)) { o.min = Number(o.min); notes.push("min: text turned into a number"); }
   if (typeof o.lvl === "string" && /^[ab][12]$/.test(o.lvl)) { o.lvl = o.lvl.toUpperCase(); notes.push("lvl: written in capitals"); }
 }
 /** an entry sent as an object → the list form; anything unclear stays as it is and is reported by the validator */

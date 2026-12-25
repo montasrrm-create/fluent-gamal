@@ -15,5 +15,6 @@ export function fromLegacy(L: Record<string, unknown>): PassageData | undefined 
   const p = L.passage;
   if (!isRecord(p) || typeof p.text !== "string") return undefined;
   const glossary = Array.isArray(p.glossary) ? p.glossary.map(entry) : [];
-  return { title: trimmed(p.title), text: p.text.replace(/\r\n?/g, "\n").trim(), glossary } as PassageData;
+  const sentences = Array.isArray(p.sentences) ? { sentences: p.sentences.map(entry) } : {};
+  return { title: trimmed(p.title), text: p.text.replace(/\r\n?/g, "\n").trim(), glossary, ...sentences } as PassageData;
 }

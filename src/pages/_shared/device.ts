@@ -24,7 +24,7 @@ function tellIfSilent(now: () => number = Date.now): (heard: boolean) => boolean
 export function deviceFrom(audio: Audio, speech: Speech, keep: Partial<Pick<Capabilities, "draft" | "rounds">> = {}): Capabilities {
   const told = tellIfSilent();
   return {
-    speak: async (text, opts) => told(await audio.speak(text, opts)),
+    speak: async (text, { quiet, ...opts } = {}) => { const heard = await audio.speak(text, opts); return quiet ? heard : told(heard); },
     stop: () => { audio.stop(); speech.stop(); },
     canSpeak: audio.canSpeak,
     draft: keep.draft ?? NO_DEVICE.draft,

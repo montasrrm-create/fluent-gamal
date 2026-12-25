@@ -15,6 +15,8 @@ export interface Content {
   catalog(): Promise<Catalog>;
   lesson(id: string): Promise<BodyResult>;
   grammar(id: string): Promise<BodyResult>;
+  /** always uploaded; its stored shape is the one the app reads */
+  article(id: string): Promise<BodyResult>;
 }
 
 export interface ContentDeps {
@@ -28,7 +30,7 @@ export interface ContentDeps {
 }
 
 const BASE = "/content";
-const EMPTY: Catalog = { tracks: [], lessons: [], grammar: [] };
+const EMPTY: Catalog = { tracks: [], lessons: [], grammar: [], articles: [] };
 
 const errorOf = (code: string, status: number): ContentError =>
   code === "sign_in" || code === "pro_required" || code === "not_found" ? code : status === 404 ? "not_found" : "offline";
@@ -69,5 +71,6 @@ export function createContent(d: ContentDeps): Content {
     })),
     lesson: id => body("lessons", id),
     grammar: id => body("grammar", id),
+    article: uploaded,
   };
 }

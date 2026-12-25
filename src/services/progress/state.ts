@@ -55,6 +55,8 @@ const StateSchema = z.looseObject({
   setAt: optNum,
   /** lessons and units opened from outside the chosen tracks (services/path/scope.ts) */
   own: tolerantRecord(z.number()).optional(),
+  /** finished articles: id → "YYYY-MM-DD" */
+  read: tolerantRecord(z.string()).optional(),
   /** «اتمرّن على نوع واحد», per type */
   prac: tolerantRecord(PracEntry).optional(),
   lvlSeen: optNum,

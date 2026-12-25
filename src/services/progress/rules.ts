@@ -5,6 +5,8 @@ import type { MistEntry, State } from "./state";
 
 /** bonus for finishing a lesson the first time */
 export const FIRST_DONE_BONUS = 25;
+/** for finishing an article the first time */
+export const ARTICLE_POINTS = 10;
 /** right answers in review before a mistake is cleared */
 export const MIST_OK = 2;
 /** cleared mistakes are only kept so a merge with an older copy does not bring them back */
@@ -41,6 +43,10 @@ export function markLessonDone(s: State, id: string, lessonXP: number, today: st
   const cur = next.cur && next.cur["id"] === id ? null : next.cur;
   return { ...next, done: { ...next.done, [id]: { date: today, xp } }, cur };
 }
+
+/** article finished: points and the day's streak the first time; reading it again changes nothing */
+export const markArticleRead = (s: State, id: string, today: string): State =>
+  (s.read?.[id] ? s : { ...addXP(s, ARTICLE_POINTS, today), read: { ...s.read, [id]: today } });
 
 /** what a mistake needs to be asked again in review: {t:"mcq", q, opts, a, ...} or {t:"order", en, ar} … */
 export type MistakePayload = Record<string, unknown>;

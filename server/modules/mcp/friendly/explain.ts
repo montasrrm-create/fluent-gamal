@@ -11,7 +11,7 @@ interface Failure { tool: Tool; args: JsonObject; out: JsonObject; errors: strin
 const DID_YOU_MEAN: Record<string, string | undefined> = { title: "ar (the Arabic title)", name: "ar (the Arabic title)", titleAr: "ar", arabic_title: "ar", text: "story.text", story_title: "story.title",
   exercises: "gaps and quiz", questions: "quiz", examples: "note.ex", track: "nothing: the track is the first part of the id", explanation: "note (lesson) or rule (grammar unit)",
   description: "intro or hook", grammar: "note" };
-const TOOL_ALIASES: [RegExp, string][] = [[/lesson/, "upsert_lesson"], [/grammar|unit|test|exam|quiz/, "upsert_grammar_unit"], [/track|section|category/, "create_track"], [/publish|status|draft/, "set_status"],
+const TOOL_ALIASES: [RegExp, string][] = [[/article|reading|passage/, "upsert_article"], [/lesson/, "upsert_lesson"], [/grammar|unit|test|exam|quiz/, "upsert_grammar_unit"], [/track|section|category/, "create_track"], [/publish|status|draft/, "set_status"],
   [/delete|remove/, "delete_content"], [/guide|help|schema|rules/, "get_authoring_guide"], [/list|content|search|find/, "list_content"]];
 
 export function unknownTool(name: unknown, tools: Tool[]): JsonObject {
@@ -56,10 +56,10 @@ function itemMissing({ args, out, known }: Failure): boolean {
   if (typeof out.error !== "string" || !out.error.startsWith("no uploaded item") || typeof id !== "string") return false;
   if (BUILTIN_LESSON_IDS.includes(id) || BUILTIN_GRAMMAR_IDS.includes(id)) {
     out.error = `"${id}" is built into the app: it exists for learners, but it cannot be read, edited, moved or deleted here`;
-    out.next = "Nothing is wrong and nothing was changed. These tools work only on uploaded items (ids with \"-p\", from list_content). To offer another version, upload a new item with its own id.";
+    out.next = "Nothing is wrong and nothing was changed. These tools work only on uploaded items (from list_content). To offer another version, upload a new item with its own id.";
     return true;
   }
-  const near = known.ids.filter(x => x.split("-p")[0] === id.split("-p")[0]).slice(0, 20);
+  const near = known.ids.filter(x => x.split(/-[pa]/)[0] === id.split(/-[pa]/)[0]).slice(0, 20);
   if (near.length) out.uploaded_ids_with_same_prefix = near;
   out.next = "Nothing was changed. Take the exact id from list_content; do not guess ids.";
   return true;

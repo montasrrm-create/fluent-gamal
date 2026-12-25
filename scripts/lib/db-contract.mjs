@@ -158,7 +158,7 @@ export const CASES = [
     assert.equal(await repo.revoke("a@b.test", null), 0);
     assert.equal((await db.first("SELECT plan FROM users WHERE id = ?1", "u1")).plan, "free");
   }],
-  ["tracks: creates its table, insert, update, order, public only with published content", async db => {
+  ["tracks: creates its table, insert, update, order", async db => {
     const repo = tracksRepository(db);
     assert.deepEqual(await repo.list(), []);
     assert.equal(await repo.nextSort(), 10);
@@ -172,11 +172,20 @@ export const CASES = [
     await assert.rejects(repo.insert(track));
     assert.equal(await repo.get("zz"), null);
   }, { schema: false }],
-  ["tracks: listPublic joins published content", async db => {
-    const repo = tracksRepository(db), content = contentRepository(db);
-    await repo.insert({ id: "cc", name: "C", desc: "", icon: null, color: null, sort: 1, metadata: null });
-    assert.deepEqual(await repo.listPublic(), []);
-    await content.save(lesson("cc-p01", { track: "cc" }));
-    assert.deepEqual(ids(await repo.listPublic()), ["cc"]);
+  ["articles: a table of their own, created on first use, one list with the lessons", async db => {
+    const repo = contentRepository(db), article = (id, o = {}) => lesson(id, { kind: "article", ...o });
+    assert.equal(await repo.get("hp-a01"), null);
+    assert.equal(await repo.nextSort("article", "hp"), 10);
+    await repo.save(lesson("hp-p01"));
+    await repo.save(article("hp-a01"));
+    await repo.save(article("hp-a02", { status: "draft", sort: 20 }));
+    assert.equal(await repo.nextSort("article", "hp"), 30);
+    assert.deepEqual(ids(await repo.catalog()), ["hp-p01", "hp-a01"]);
+    assert.deepEqual(ids(await repo.list({ kind: "article" })), ["hp-a01", "hp-a02"]);
+    assert.equal(await repo.setStatus("hp-a02", "published"), 1);
+    assert.equal(await repo.setTier("hp-a02", "free"), 1);
+    assert.deepEqual([(await repo.get("hp-a02")).status, (await repo.get("hp-a02")).tier], ["published", "free"]);
+    await repo.remove("hp-a01");
+    assert.deepEqual(ids(await repo.catalog()), ["hp-p01", "hp-a02"]);
   }],
 ];

@@ -15,7 +15,7 @@ import * as speech from "../../server/modules/speech/tts.text.ts";
 import * as answer from "../../server/modules/feedback/answer.ts";
 import { parseVerdict } from "../../server/modules/feedback/verdict.ts";
 
-export { validateLesson, validateGrammar, exampleLesson, exampleGrammar, sizeError, bidiLint, bidiFix, normalizeText as normalizeBidi, normalizeContent } from "../../server/modules/authoring/index.ts";
+export { validateArticle, exampleArticle, validateLesson, validateGrammar, exampleLesson, exampleGrammar, sizeError, bidiLint, bidiFix, normalizeText as normalizeBidi, normalizeContent } from "../../server/modules/authoring/index.ts";
 export { BIDI_VER } from "../../server/modules/authoring/text/normalize.ts";
 export { EXAMPLE_GRAMMAR } from "../../server/modules/authoring/builtin.gen.ts";
 export { ICON_NAMES, TRACK_ICONS } from "../../server/modules/tracks/index.ts";

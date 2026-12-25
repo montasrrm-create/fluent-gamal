@@ -14,8 +14,9 @@ export interface Heard {
 export type MicProblem = "denied" | "no-mic" | "network" | "server" | "no-speech" | "unsupported" | "download";
 
 export interface Capabilities {
-  /** say an English sentence; resolves when finished; false = the device could not say it */
-  speak(text: string, opts?: { rate?: number }): Promise<boolean>;
+  /** say an English sentence; resolves when finished; false = the device could not say it.
+   *  quiet: nobody asked for the sound itself (a word tapped for its meaning), so no notice covers the screen when there is none */
+  speak(text: string, opts?: { rate?: number; quiet?: boolean }): Promise<boolean>;
   /** silence whatever is being said now */
   stop(): void;
   /** can this device say anything? (no voice → no listening questions) */
