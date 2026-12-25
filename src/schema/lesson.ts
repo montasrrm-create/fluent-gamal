@@ -6,7 +6,7 @@ import { Level } from "./level";
 import { arabic, english, pair, rich } from "./text";
 import { RawStep } from "./step";
 
-export const LessonId = z.string().regex(/^[a-z]{2}-(?:p)?[a-z0-9]+(?:-[a-z0-9]+)*$/, 'like "hp-01" or "br-p03"');
+export const LessonId = z.string().regex(/^[a-z][a-z0-9]{1,11}-(?:p)?[a-z0-9]+(?:-[a-z0-9]+)*$/, 'like "hp-01", "br-p03" or "llm-p01"');
 
 /** [English, Arabic, example sentence?] */
 export const Word = z.tuple([english(40), arabic(80, 1), english(200).optional()]);
@@ -14,7 +14,7 @@ export type Word = z.infer<typeof Word>;
 
 export const Lesson = z.object({
   id: LessonId,
-  track: z.string().regex(/^[a-z]{2}$/),
+  track: z.string().regex(/^[a-z][a-z0-9]{1,11}$/),            // the same track ids the server accepts (2 to 12)
   lvl: Level,
   title: arabic(120),
   titleEn: english(120).optional(),

@@ -54,7 +54,7 @@ export function fromLegacyLesson(L: Record<string, unknown>): Converted {
   const drill = str(L["drill"]) || BUILT_IN_DRILL[id];
   const lesson: Lesson = {
     id,
-    track: id.slice(0, 2),
+    track: id.split("-")[0] ?? id,
     lvl: (str(L["lvl"]) || str(L["level"])).replace(/\+$/, "") as Lesson["lvl"],
     title: str(L["ar"]),
     minutes: typeof L["min"] === "number" ? L["min"] : 8,
