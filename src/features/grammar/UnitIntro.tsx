@@ -30,7 +30,7 @@ export function UnitIntro({ unit: u, track, state, questions, left, onPlay }: { 
         <Stars count={unitStars(state, u.id, u.items.length)} />
         <span>{countedNoun(u.items.length, "جملة", "جمل")} · {rounds ? <>لعبت <bdi>{rounds}</bdi> جولة، وأحسن نتيجة <bdi>{g?.best ?? 0}%</bdi></> : "لسه مالعبتهاش"}</span>
       </p>
-      <div className={css.cta}><Button variant="primary" size="lg" block icon="chevron-left" onClick={onPlay}>{left ? "كمّل الجولة من مكانك" : <>{rounds ? "جولة كمان" : "يلا نلعب"} ({countedNoun(questions, "سؤال", "أسئلة")})</>}</Button></div>
+      <div className={css.cta} data-bar><Button variant="primary" size="lg" block icon="chevron-left" onClick={onPlay}>{left ? "كمّل الجولة من مكانك" : <>{rounds ? "جولة كمان" : "يلا نلعب"} ({countedNoun(questions, "سؤال", "أسئلة")})</>}</Button></div>
     </div>
   );
 }

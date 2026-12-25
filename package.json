@@ -25,6 +25,7 @@
     "content:convert": "node tools/gen-registry.mjs && node tools/convert-lessons.mjs && node scripts/gen-builtin-ids.mjs",
     "check:dist": "node tools/check-dist.mjs",
     "audit:text": "node scripts/audit-bidi.mjs",
+    "audit:layout": "node scripts/audit-bidi.mjs --check layout --widths 360,390,768,1280",
     "test:offline": "node scripts/test-offline.mjs"
   },
   "devDependencies": {

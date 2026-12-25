@@ -2,12 +2,15 @@
 // of every lesson with its explanation opened,
 // at phone and desktop widths. It measures where each Arabic/English character lands on screen (tools/bidi-kit) and fails on
 // reversed English, detached punctuation, wrong alignment, Arabic inside a left-to-right box.
-//   node scripts/audit-bidi.mjs [--url https://deployed-site/] [--widths 390,1280] [--only lessons|uploads|grammar|pages] [--uploads folder] [--match regexp] [--jobs 4] [--shots dir] [--fail-on error|warn]
+// With --check layout it walks the same screens through the layout check instead (tests/e2e/lib/layout.ts): things drawn
+// over each other, hidden under a bar, or touching an edge (npm run audit:layout).
+//   node scripts/audit-bidi.mjs [--check layout] [--url https://deployed-site/] [--widths 390,1280] [--only lessons|uploads|grammar|pages] [--uploads folder] [--match regexp] [--jobs 4] [--shots dir] [--fail-on error|warn]
 // Needs Chrome installed (no download). Serves dist/ itself (run `npm run build` first); no network.
 import { readdirSync, readFileSync } from "node:fs";
 import { exampleArticle, exampleLab, normalizeContent } from "./lib/server.mjs";
 import { launch, auditPage } from "../tools/bidi-kit/bin/bidi-audit.mjs";
 import { serveDist } from "./lib/dist-server.mjs";
+import { layoutPage } from "./lib/layout-page.mjs";
 import { loadBuiltins } from "./lib/builtins.mjs";
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => x.startsWith("--") ? [...a, [x.slice(2), all[i + 1]]] : a, []));
@@ -94,7 +97,7 @@ try {
     for (let next = queue.shift(); next; next = queue.shift()) {
       const { j, w } = next;
       let res;
-      try { res = await auditPage(browser, base + j.t, { width: w, steps: j.steps, expand: !!j.expand, shots: args.shots || null }); }
+      try { res = await (args.check === "layout" ? layoutPage : auditPage)(browser, base + j.t, { width: w, steps: j.steps, expand: !!j.expand, shots: args.shots || null }); }
       catch (e) { res = [{ target: base + j.t, label: "crash", width: w, issues: [{ type: "audit-crash", severity: "error", text: String(e.message).split("\n")[0], where: "page", dir: "" }] }]; }
       for (const r of res) {
         checks++;
@@ -109,7 +112,7 @@ try {
 } finally { await browser.close(); site?.close(); }
 for (const r of bad) {
   console.log(`✗ ${r.target.replace(base, "")} [${r.label}] @${r.width}px${r.shot ? "  → " + r.shot : ""}`);
-  for (const i of r.issues) console.log(`    ${i.severity === "error" ? "ERROR" : "warn "} ${i.type} in ${i.where}: ${JSON.stringify(i.text.slice(0, 80))}${i.detail ? " — " + i.detail : ""}`);
+  for (const i of r.issues) console.log(`    ${i.severity === "error" ? "ERROR" : "warn "} ${i.type} in ${i.where}: ${args.check === "layout" ? i.text : JSON.stringify(i.text.slice(0, 80))}${i.detail ? " — " + i.detail : ""}`);
 }
 console.log(`\n${checks} checks (${jobs.length} pages × ${widths.length} widths, lessons stepped): ${errors} errors, ${warns} warnings`);
 process.exit(errors || (args["fail-on"] === "warn" && warns) ? 1 : 0);

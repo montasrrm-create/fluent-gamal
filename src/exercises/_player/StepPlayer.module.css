@@ -11,7 +11,7 @@
 /* always in reach, also under a long explanation */
 .next {
   position: sticky;
-  z-index: 2;
+  z-index: var(--z-raised);
   inset-block-end: calc(var(--space-2) + var(--safe-b));
 }
 

@@ -1,6 +1,6 @@
 .back {
   position: fixed;
-  z-index: 50;
+  z-index: var(--z-party);
   inset: 0;
   display: grid;
   place-items: center;

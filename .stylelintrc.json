@@ -7,6 +7,7 @@
     "selector-class-pattern": null,
     "color-no-hex": [true, { "message": "Use a token from src/styles/tokens.css (var(--…))" }],
     "declaration-property-value-disallowed-list": [{ "/^text-decoration/": ["/underline/"], "/^border/": ["/dotted/"] }, { "message": "No lines under words: tappable = soft shade (DESIGN-SYSTEM.md)" }],
+    "declaration-property-value-allowed-list": [{ "z-index": ["/^var\\(--z-[a-z]+\\)$/", "0", "-1"], "/^(padding|margin|gap|row-gap|column-gap)/": ["/^((var\\(--space-\\d\\)|var\\(--safe-b\\)|0|auto|calc\\(.*\\)|-?var\\(--[a-z0-9-]+\\)|-?[0-9.]+(em|ch|%)|1px|2px)\\s*)+$/"] }, { "message": "Layers and spacing come from tokens.css: z-index var(--z-…), spacing var(--space-…) (docs/decisions/0008-layout-system.md)" }],
     "property-disallowed-list": [["left", "right", "margin-left", "margin-right", "padding-left", "padding-right"], { "message": "Use logical properties (inset-inline-start, margin-inline-…): the app is RTL" }]
   },
   "overrides": [{ "files": ["src/styles/tokens.css"], "rules": { "color-no-hex": null } }]

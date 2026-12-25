@@ -8,7 +8,7 @@
   }
 
   .shell > main {
-    padding-inline: 116px;
+    padding-inline: var(--rail);
     box-sizing: content-box;
     inline-size: auto;
   }

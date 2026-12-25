@@ -14,7 +14,7 @@
 .bars {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: var(--space-1);
   block-size: 1.2em;
 }
 

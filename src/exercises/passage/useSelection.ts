@@ -12,7 +12,7 @@ export function useSelection(first: { p: number; token: number }) {
   const [rover, setRover] = useState(first);
   const onPick = useCallback((p: number, unit: number, token: number) => {
     const el = root.current?.querySelector(`[data-w="${p}:${token}"]`);
-    setPicked({ p, unit, token, side: el ? sideFor(el) : "bottom" });
+    setPicked({ p, unit, token, side: sideFor(el) });
     setRover({ p, token });
   }, []);
 

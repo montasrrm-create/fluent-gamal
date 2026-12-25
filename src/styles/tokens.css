@@ -1,4 +1,4 @@
-/* آخر تحديث: 2026-12-11
+/* آخر تحديث: 2026-12-25
    Design tokens: the ONLY place colours, radii, spacing and fonts are defined. Components use var(--…) only
    (stylelint refuses hex colours anywhere else). Palette "wave-spark", contrast numbers in _brand/BRAND.md.
    One meaning per colour: primary = actions + progress · reward = points/streak · success/danger = right/wrong answers. */
@@ -43,6 +43,17 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --scrim: rgb(8 9 22 / 72%);
   --nav: 72px;              /* height of the bottom tab bar */
+  --rail: 116px;            /* room kept on each side for the tab rail on wide screens */
+
+  /* layers, lowest first: the ONLY z-index values (stylelint refuses a number). docs/decisions/0008-layout-system.md
+     A floating card never sits over a bar: ui/layers/place.ts puts it between them. */
+  --z-raised: 2;            /* inside the page: the sticky button at the end of a step */
+  --z-sticky: 5;            /* the sticky top of a focus page (progress + exit) */
+  --z-bar: 10;              /* the app's top bar and tab bar */
+  --z-float: 30;            /* a card that floats over the text (the meaning of a word) */
+  --z-sheet: 35;            /* a sheet with its shade over everything (sign in) */
+  --z-toast: 40;            /* a short message */
+  --z-party: 50;            /* the celebration */
   --safe-b: env(safe-area-inset-bottom, 0px);
   --shadow: 0 10px 30px rgb(4 5 15 / 45%);
 

@@ -30,7 +30,7 @@ function OnePlay({ play, onSettled, onNext }: { play: Play; onSettled: (r: ItemR
     <>
       <ItemPlayer kind={play.kind} View={View} item={play.item} itemKey={play.key}
         onResults={(_key, r, s) => { if (s) { onSettled(r); setSettled(true); } }} onSkip={() => onNext(true)} />
-      {settled && <div className={css.next}><Button variant="primary" block icon="chevron-left" onClick={() => onNext(false)}>كمّل</Button></div>}
+      {settled && <div className={css.next} data-bar><Button variant="primary" block icon="chevron-left" onClick={() => onNext(false)}>كمّل</Button></div>}
     </>
   );
 }

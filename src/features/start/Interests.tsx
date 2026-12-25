@@ -31,7 +31,7 @@ export function Interests({ tracks, chosen, action, onSave }: Props) {
           </button>
         ))}
       </div>
-      <div className={css.cta}>
+      <div className={css.cta} data-bar>
         <Button variant="primary" size="lg" block icon="chevron-left" disabled={!ids.length} onClick={() => onSave(ids)}>{ids.length ? action : "اختار موضوع واحد على الأقل"}</Button>
       </div>
     </section>

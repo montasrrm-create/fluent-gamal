@@ -9,7 +9,7 @@
 
 .top {
   position: sticky;
-  z-index: 5;
+  z-index: var(--z-sticky);
   inset-block-start: 0;
   display: flex;
   align-items: center;
@@ -27,6 +27,15 @@
 
 .fill > :first-child {
   flex: 1;
+}
+
+.slot {
+  display: flex;
+  flex: none;
+}
+
+.slot:empty {
+  display: none;
 }
 
 .count {

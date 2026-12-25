@@ -99,4 +99,5 @@
 | `src/ui/Why/` | `Why`: صندوق «ليه؟» اللي بيظهر بعد كل سؤال، صح أو غلط | `README.md`، `Why.module.css`، `Why.tsx` |
 | `src/ui/WordDiff/` | WordDiff: جملة كلمة بكلمة، والكلمات الناقصة متعلّم عليها | `README.md`، `WordDiff.module.css`، `WordDiff.tsx` |
 | `src/ui/hooks/` | `hooks/`: إعادة الرسم لما خدمة تتغيّر، وانتظار نتيجة | `README.md`، `useBusy.ts`، `useStore.ts` |
+| `src/ui/layers/` | (مفيش README) | `place.ts` |
 | `src/ui/text/` | `src/ui/text/`: محرك النص المختلط (عربي وإنجليزي) | `README.md`، `anyAuthor.test.ts`، `chars.ts`، `count.ts`، `days.ts`، `direction.ts`، `isolate.test.ts`، `isolate.ts`، `lines.ts`، `runs.ts`، `sentence.ts`، `tags.ts`، `text.test.ts`، `tidy.test.ts`، `tidy.ts`، `wrap.ts` |
