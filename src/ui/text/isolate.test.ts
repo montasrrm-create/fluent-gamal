@@ -16,6 +16,12 @@ test("formatting inside an English run keeps ONE isolate (i, span.en, b, code)",
 test("entities stay inside the run: P&amp;L is one isolate", () => {
   eq(B("اقرا الـ P&amp;L كويس"), "اقرا الـ <bdi>P&amp;L</bdi> كويس");
 });
+test("a function keeps its empty brackets, a variable its $", () => {
+  eq(B("صفحة wp_schedule_event()"), "صفحة <bdi>wp_schedule_event()</bdi>");
+  eq(B("time() بترجّع الوقت، و get_option()."), "<bdi>time()</bdi> بترجّع الوقت، و <bdi>get_option()</bdi>.");
+  eq(B("لو $wp_error متساب"), "لو <bdi>$wp_error</bdi> متساب");
+  eq(B("فاضي () هنا"), "فاضي () هنا");
+});
 test("numbers + English unit, lists with slashes", () => {
   eq(B("فيه 5 GB بس"), "فيه <bdi>5 GB</bdi> بس");
   eq(bdis(B("القيم: Fresh / Honest / Slow")), 1);

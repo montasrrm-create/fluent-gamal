@@ -21,8 +21,10 @@ export const GLUED = `(?:(?<![A-Za-z0-9.…\\u0600-\\u06FF])(?:--|[+.@#~]?\\/(?!
 /** …and to its end: C++, A+, 5+ ("be+فعل" is a pattern: its plus stands between the two) */
 const PLUS = "\\+{1,2}(?![A-Za-z0-9+\\u0600-\\u06FF])";
 
+/** a word, or the name of a function with its empty brackets: get_option() */
+const WORD = `[${EN0}][${EN}]*(?:\\(\\))?`;
 /** English words with the neutral characters between them, across tags; group 1 = the punctuation that ends the run */
-export const EN_RUN = new RegExp(`[${T}]*["“]?${GLUED}?[${EN0}][${EN}]*(?:[${EN_SEP}]+(?:[@#~]?[${EN0}][${EN}]*|\\[[${AR_LETTERS} ]{1,40}\\]))*(?:${PLUS})?((?: ?…[.!?]*|[.!?…:;,]+)["”]?(?![A-Za-z0-9])|["”](?![A-Za-z0-9]))?`, "g");
+export const EN_RUN = new RegExp(`[${T}]*["“]?${GLUED}?${WORD}(?:[${EN_SEP}]+(?:[@#~]?${WORD}|\\[[${AR_LETTERS} ]{1,40}\\]))*(?:${PLUS})?((?: ?…[.!?]*|[.!?…:;,]+)["”]?(?![A-Za-z0-9])|["”](?![A-Za-z0-9]))?`, "g");
 // eslint-disable-next-line no-misleading-character-class -- the class lists Arabic vowel marks on purpose
 export const AR_RUN = new RegExp(`[${T}]*«?[${AR_LETTERS}][${AR}]*(?:[${AR_SEP}0-9]*[${AR_SEP}][${AR_SEP}0-9]*[${AR_LETTERS}][${AR}]*)*([؟!.…»]+)?`, "g");
 
