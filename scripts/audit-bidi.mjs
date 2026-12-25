@@ -73,6 +73,9 @@ const lessonSteps = async (page, audit) => {
   }
   throw new Error("the lesson never ended");
 };
+/** sums said in Arabic, on purpose from right to left ("50 ألف مقابل 10% = 500 ألف"): the checker reads them as reversed English */
+const ARABIC_SUM = /^(?:÷ [\d%]+(?: = \d+)?|10% = 500|profit margin: 60 ÷ 400 = 15)$/;
+const meant = i => i.type === "english-reversed" && ARABIC_SUM.test(i.text.trim());
 const jobs = [];
 if (only === "all" || only === "pages") for (const p of ["index.html", "topics.html", "grammar.html", "practice.html", "review.html", "profile.html", "start.html", "404.html", "read.html", "lab.html"]) jobs.push({ t: p, expand: true });
 if (site && (only === "all" || only === "pages")) jobs.push({ t: `read.html?id=${ARTICLE.id}`, steps: articleSteps });
@@ -95,6 +98,7 @@ try {
       catch (e) { res = [{ target: base + j.t, label: "crash", width: w, issues: [{ type: "audit-crash", severity: "error", text: String(e.message).split("\n")[0], where: "page", dir: "" }] }]; }
       for (const r of res) {
         checks++;
+        r.issues = r.issues.filter(i => !meant(i));
         const e = r.issues.filter(i => i.severity === "error"), wr = r.issues.length - e.length;
         errors += e.length; warns += wr;
         if (r.issues.length) bad.push(r);

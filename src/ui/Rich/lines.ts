@@ -8,10 +8,13 @@ const isBreak = (n: RichNode): boolean => n.kind === "el" && (n.tag === "br" || 
 const AR = /[\u0600-\u06FF]/;
 const MIN_WORDS = 3;
 
+/** "$100,000 = a hundred thousand dollars": it starts with a sum, but the words are English ("1. Present perfect" is a heading) */
+const startsWithSum = (text: string): boolean => /^[$€£]?\d/.test(text) && !/^\d+[.)-]/.test(text) && (text.match(/[A-Za-z]{2,}/g) ?? []).length >= MIN_WORDS;
+
 const isExample = (line: RichNode[]): boolean => {
   const text = line.map(textOf).join("").trim();
   const words = text.split(/\s+/).length;
-  return (/^["“]?[A-Z]/.test(text) ? words >= MIN_WORDS : /^["“]?[a-z]/.test(text) && words >= 5 && !/[=+→]/.test(text)) && !AR.test(text) && line.every(n => n.kind !== "el" || !BLOCK.has(n.tag));
+  return (startsWithSum(text) || /^["“]?[A-Z]/.test(text) ? words >= MIN_WORDS : /^["“]?[a-z]/.test(text) && words >= 5 && !/[=+→]/.test(text)) && !AR.test(text) && line.every(n => n.kind !== "el" || !BLOCK.has(n.tag));
 };
 const BLOCK = new Set(["p", "div", "ul", "ol", "li"]);
 const example = (children: RichNode[]): El => ({ kind: "el", tag: "span", classes: ["ex"], dir: "ltr", children });

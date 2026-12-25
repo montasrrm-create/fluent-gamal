@@ -1,5 +1,5 @@
 // Inline tags as single characters, so a run can cross "<b>…</b>" and still be found by one regular expression.
-import { ATOM, ENTITY, ENTITY_BACK, TAG_BASE, isTagMark } from "./chars";
+import { ATOM, NUMBER_ATOM, ENTITY, ENTITY_BACK, TAG_BASE, isTagMark } from "./chars";
 
 const INLINE = /^<(\/?)(b|strong|i|em|u|small|span|mark|sup|sub|a|abbr|q|s)\b[^>]*>$/i;
 const MAX_TAGS = 6000;
@@ -58,8 +58,9 @@ export function cutAtoms(html: string, atoms: string[]): string {
   for (let m = open.exec(html); m; m = open.exec(html)) {
     const end = elementEnd(html, (m[1] ?? m[2] ?? "").toLowerCase(), m.index);
     if (end < 0) break;                                    // unclosed: leave the rest as it is
-    out += html.slice(i, m.index) + ATOM;
-    atoms.push(html.slice(m.index, end));
+    const atom = html.slice(m.index, end), isNumber = /^<bdi/i.test(atom) && !/\p{L}/u.test(atom.replace(/<[^>]*>|&\w+;/g, ""));
+    out += html.slice(i, m.index) + (isNumber ? NUMBER_ATOM : ATOM);
+    atoms.push(atom);
     i = open.lastIndex = end;
   }
   return out + html.slice(i);
@@ -71,6 +72,6 @@ export const markEntities = (s: string): string =>
 /** marks → the HTML they stand for */
 export function restore(s: string, atoms: string[], tags: TagTable): string {
   let at = 0;
-  return s.replace(/[\uE003\uE010-\uE015\uE100-\uF8FF]/g, c =>
-    (c === ATOM ? atoms[at++] ?? "" : isTagMark(c) ? tags.of(c).html : ENTITY_BACK[c] ?? c));
+  return s.replace(/[\uE003\uE004\uE010-\uE015\uE100-\uF8FF]/g, c =>
+    (c === ATOM || c === NUMBER_ATOM ? atoms[at++] ?? "" : isTagMark(c) ? tags.of(c).html : ENTITY_BACK[c] ?? c));
 }
