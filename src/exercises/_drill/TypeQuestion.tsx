@@ -17,7 +17,7 @@ export function TypeQuestion({ p, answered, onAnswer }: Props) {
     <form data-src={__FILE__} className={css.stack} onSubmit={e => { e.preventDefault(); check(); }}>
       <Gap p={p} answered={answered} />
       {p.ar && <p className={css.hint}>المعنى: <Mixed text={p.ar} /></p>}
-      <input className={css.input} lang="en" dir="ltr" value={text} readOnly={answered} aria-label="الكلمة الناقصة"
+      <input className={css.input} lang={text ? "en" : "ar"} dir={text ? "ltr" : "rtl"} value={text} readOnly={answered} aria-label="الكلمة الناقصة"
         placeholder="اكتب الكلمة الناقصة" autoComplete="off" autoCapitalize="off" spellCheck={false} onChange={e => setText(e.currentTarget.value)} />
       {!answered && (
         <>

@@ -23,8 +23,8 @@ test("numbers + English unit, lists with slashes", () => {
 test("numbers alone and Arabic alone are untouched", () => {
   for (const s of ["سنة 1997 كانت صعبة", "مفيش إنجليزي هنا", "من <bdi>6</bdi> دروس"]) eq(B(s), s);
 });
-test("sentence punctuation: ? stays in the English, a full stop belongs to the Arabic line", () => {
-  eq(B("قال: So what?"), "قال: <bdi>So what?</bdi>");
+test("sentence punctuation: a mark that ends the Arabic line belongs to it", () => {
+  eq(B("قال: So what?"), "قال: <bdi>So what</bdi>?");
   eq(B("ابدأ بـ Neville never gave up. وبعدين"), "ابدأ بـ <bdi>Neville never gave up</bdi>. وبعدين");
   eq(B("هل نحتاج Cache؟"), "هل نحتاج <bdi>Cache</bdi>؟");
 });
@@ -38,7 +38,7 @@ test("block tags split runs; bold around Arabic is kept", () => {
   eq(B("<b>give up = يستسلم</b>"), "<b><bdi>give up</bdi> = يستسلم</b>");
 });
 test("runs that cross tags stay ONE isolate and the HTML stays well nested", () => {
-  eq(B(`مثال: <span class="en"><b>Before running</b> the app, <b>install</b> it.</span>`), `مثال: <span class="en"><bdi><b>Before running</b> the app, <b>install</b> it</bdi>.</span>`);
+  eq(B(`مثال: <span class="en"><b>Before running</b> the app, <b>install</b> it.</span>`), `مثال: <span class="en"><bdi><b>Before running</b> the app, <b>install</b> it.</bdi></span>`);
   eq(B("Hello world."), "<bdi>Hello world.</bdi>");   // a line of its own is turned to ltr by Rich/lines.ts
   eq(B("المستقبل في الـ passive: <b>will be</b> + V3."), "المستقبل في الـ <bdi>passive: <b>will be</b> + V3</bdi>.");
   const h = B(`كلمة قصيرة ← <span class="en">-er than / the -est</span>: <span class="en">fast</span> → <span class="en">faster</span>`);
@@ -67,7 +67,7 @@ test("escaped user text (arT): quotes and ampersands", () => {
 test("two touching isolates are merged into one", () => {
   eq(bdis(B("<code>a</code> <code>b</code> هنا").replace(/<code>.*?<\/code>/g, "")), 1);
 });
-test("trailing . : , ; belong to the Arabic sentence and stay outside; ! ? stay inside", () => {
+test("trailing . : , ; belong to the Arabic sentence and stay outside", () => {
   eq(B("بتدي punch."), "بتدي <bdi>punch</bdi>.");
   eq(B("بعد رقم من غير s."), "بعد رقم من غير <bdi>s</bdi>.");
   eq(B("فبنقول a. مش an."), "فبنقول <bdi>a</bdi>. مش <bdi>an</bdi>.");
@@ -122,4 +122,43 @@ test("a sign stays on the left of its number", () => {
   eq(B("كسبت +15 نقطة"), "كسبت <bdi>+15</bdi> نقطة");
   eq(B("الحرارة -5."), "الحرارة <bdi>-5</bdi>.");
   eq(B(B("كسبت +15 نقطة")), "كسبت <bdi>+15</bdi> نقطة");
+});
+test("a sign glued to a word or a number stays with it: C++, .NET, @name, #1, +18, 5+, a phone", () => {
+  eq(B("لغة C++ مهمة"), "لغة <bdi>C++</bdi> مهمة");
+  eq(B("لغتي C++ وC#."), "لغتي <bdi>C++</bdi> و<bdi>C#</bdi>.");
+  eq(B("منصة .NET والـ.NET"), "منصة <bdi>.NET</bdi> والـ<bdi>.NET</bdi>");
+  eq(B("اكتب لـ @gamal_dev."), "اكتب لـ <bdi>@gamal_dev</bdi>.");
+  eq(B("بتغلي عند 100°C وابعت لـ Sara, @omar"), "بتغلي عند <bdi>100°C</bdi> وابعت لـ <bdi>Sara, @omar</bdi>");
+  eq(B("اكتب /start وافتح .env"), "اكتب <bdi>/start</bdi> وافتح <bdi>.env</bdi>");
+  eq(B("ألفاظ صريحة (+18) وبس"), "ألفاظ صريحة (<bdi>+18</bdi>) وبس");
+  eq(B("خبرة 5+ سنين بـ $500."), "خبرة <bdi>5+</bdi> سنين بـ <bdi>$500</bdi>.");
+  eq(B("كلم +20 100 123 4567 أو 010 1234 5678"), "كلم <bdi>+20 100 123 4567</bdi> أو <bdi>010 1234 5678</bdi>");
+});
+test("…but a plus between two parts, a sound between slashes and a list of numbers stay in the Arabic order", () => {
+  eq(B("be + فعل، وbe+فعل"), "<bdi>be</bdi> + فعل، و<bdi>be</bdi>+فعل");
+  eq(B("بصوت /y/ ساكن"), "بصوت /<bdi>y</bdi>/ ساكن");
+  eq(B("الـ-ing بتيجي في الآخر"), "الـ<bdi>-ing</bdi> بتيجي في الآخر");
+  eq(B("الأرقام 5 10 15 كده"), "الأرقام 5 10 15 كده");
+  eq(B("خد 25%: 60 × 0.75 = 45 كده"), "خد <bdi>25%</bdi>: <bdi>60 × 0.75 = 45</bdi> كده");
+});
+test("the mark that ends the Arabic sentence shows on the left of the last English word", () => {
+  eq(B("هدوّر على Vercel!"), "هدوّر على <bdi>Vercel</bdi>!");
+  eq(B("Look! و right now بيزعقولك"), "<bdi>Look</bdi>! و <bdi>right now</bdi> بيزعقولك");
+  eq(B('<b class="en">Task:</b> المطلوب'), '<bdi><b class="en">Task</b></bdi>: المطلوب');
+  eq(B(tidy("بعد الصفة: good enough. وقبل الاسم: enough money.")).replaceAll(/<span[^>]*><\/span>/g, "|"), "بعد الصفة: <bdi>good enough</bdi>.|وقبل الاسم: <bdi>enough money</bdi>.");
+  eq(B("يعني إيه Fresh…"), "يعني إيه <bdi>Fresh</bdi>…");
+  eq(B("اتفرج على <b>Shark Tank</b>!"), "اتفرج على <bdi><b>Shark Tank</b></bdi>!");
+});
+test("the mark stays with the English when it is its own", () => {
+  eq(B("معناها حلو: The tacos are bussin."), "معناها حلو: <bdi>The tacos are bussin.</bdi>");       // a whole sentence
+  eq(B("دوس Create new project."), "دوس <bdi>Create new project</bdi>.");                            // a button is not one
+  eq(B("كتبلي \"Are you sure?\" ومشي"), "كتبلي <bdi>\"Are you sure?\"</bdi> ومشي");
+  eq(B("قال (Really?)"), "قال (<bdi>Really?</bdi>)");
+  eq(B('قول <span class="en">Shut up!</span>'), 'قول <span class="en"><bdi>Shut up!</bdi></span>');
+  eq(B("القالب the more…, the more…"), "القالب <bdi>the more…, the more…</bdi>");
+  eq(B("Look!"), "<bdi>Look!</bdi>");                                                               // no Arabic at all
+});
+test("in an English line the full stop after an Arabic word stays with the English", () => {
+  eq(B("The folder شغل. Is it ok?", "ltr"), "The folder <bdi>شغل</bdi>. Is it ok?");
+  eq(B("bars (سطور.)", "ltr"), "bars (<bdi>سطور.</bdi>)");
 });
