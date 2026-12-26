@@ -18,6 +18,23 @@ export function roomBetweenBars(): { top: number; bottom: number } {
   return { top, bottom };
 }
 
+/** a sheet at the bottom: right over the bars at the bottom (the sticky «كمّل», the tabs), as tall as the room allows */
+export function sheetPlace(anchor: Element | null): Place & { anchor: Element | null } {
+  const { top, bottom } = roomBetweenBars(), H = window.innerHeight;
+  return { side: "bottom", offset: H - bottom, max: Math.min(H * 0.5, bottom - top - 2 * GAP), anchor };
+}
+
+/** the page makes room under itself for a sheet this tall, and brings the tapped word above it (nothing hides) */
+export function makeRoomFor(sheetHeight: number, offset: number, anchor: Element | null): () => void {
+  const body = document.body, before = body.style.paddingBlockEnd;
+  body.style.paddingBlockEnd = `${sheetHeight + offset}px`;
+  // the tapped word, and the rest of its expression when the page marked it (aria-pressed), possibly on the next line
+  const lit = [anchor, ...document.querySelectorAll('[aria-pressed="true"]')].filter((e): e is Element => !!e);
+  const bottom = Math.max(...lit.map(e => e.getBoundingClientRect().bottom)), line = window.innerHeight - offset - sheetHeight - GAP;
+  if (lit.length && bottom > line) window.scrollBy({ top: bottom - line, behavior: "smooth" });
+  return () => { body.style.paddingBlockEnd = before; };
+}
+
 export interface Place { side: "top" | "bottom"; offset: number; max: number }
 
 /** a card for this tapped element: on the side with more room, between the bars, never reaching the element */

@@ -1,6 +1,7 @@
 // Text hygiene done by the SERVER, whatever wrote the text: invisible direction marks, <bdi>/dir/style, Arabic-Indic digits,
-// Latin ? , ; after Arabic words, Markdown marks and spacing. Applied before storing and again when serving. Idempotent.
-export const BIDI_VER = 2;
+// Latin ? , ; after Arabic words, Markdown marks and spacing, and the «.»/«:» after a short English ending of an Arabic line (W6). Applied before storing and again when serving. Idempotent.
+import { isEnglishSentence } from "../shared/_schema/englishSentence.gen.ts";
+export const BIDI_VER = 3;   // 3: rule W6
 export interface Fix { rule: string; before: string; after: string }
 export interface Normalized<T> { data: T; fixes: (Fix & { path: string })[]; summary: FixSummary | null }
 export interface FixSummary { count: number; by_rule: Record<string, number>; examples: (Fix & { path: string })[] }
@@ -34,6 +35,37 @@ const MARKDOWN: typeof ALWAYS_FIRST = [
   ["M1", /(^|\n)[ \t]*#{1,4} +/g, (_m, start) => start ?? ""],
   ["M1", /(^|\n)[ \t]*[-*] +(?=\S)/g, (_m, start) => `${start}• `]];
 
+/** W6: an Arabic line that ends with a few English words and then «.» or «:». No renderer can put that mark where both
+ *  readers expect it: it lands on the far left, glued to the English («:have / has + V3»). The mark says nothing the line
+ *  does not, so it goes. A whole English sentence keeps its own mark («زي: I found a bug in the code.»). */
+const LINE_END = /([.:])((?:\s*<\/(?:b|strong|em|i|span|q|u)>)*)[ \t]*(?=<\/(?:p|li|h[1-6]|div|td|blockquote)>|<br\s*\/?>|\n|$)/gi;
+const LINE_START = /<(?:p|li|h[1-6]|div|td|blockquote|br)\b[^>]*>|\n/gi;
+const ENGLISH_END = /([A-Za-z0-9][A-Za-z0-9 /+'’()&,.-]*)["”»']?$/;
+const ABBREVIATION = /(?:\betc|\be\.g|\bi\.e|\bvs|\b[A-Z]\.[A-Z]|\.)$/;
+/** the lines of text (HTML or plain) whose final mark W6 drops: [index of the mark, the line as read] */
+export function englishEndings(text: string): [number, string][] {
+  const out: [number, string][] = [];
+  for (const m of text.matchAll(LINE_END)) {
+    const at = m.index ?? 0, line = lineBefore(text, at), mark = m[1] ?? "";
+    if (endsInEnglishFragment(line, mark)) out.push([at, line + mark]);
+  }
+  return out;
+}
+/** the text of the line that ends at `at`, without tags */
+function lineBefore(text: string, at: number): string {
+  let start = 0;
+  for (const o of text.slice(0, at).matchAll(LINE_START)) start = (o.index ?? 0) + o[0].length;
+  return text.slice(start, at).replace(/<[^>]*>/g, "").replace(/&[#a-z0-9]+;/gi, " ").trimEnd();
+}
+/** an Arabic line whose last words are a few English ones: not an abbreviation, and not a whole sentence ending in its own
+ *  full stop (the app's text engine keeps that dot with the English: the same isEnglishSentence) */
+function endsInEnglishFragment(line: string, mark: string): boolean {
+  const en = ENGLISH_END.exec(line), fragment = (en?.[1] ?? "").trim();
+  if (!en || !/[A-Za-z]/.test(fragment)) return false;
+  const before = line.slice(0, en.index).trimEnd();
+  return HAS_ARABIC.test(before) && !/[A-Za-z0-9]$/.test(before) && !(mark === "." && isEnglishSentence(fragment, 4)) && !ABBREVIATION.test(fragment);
+}
+
 const short = (s: string) => s.length > 40 ? "…" + s.slice(-40) : s;
 
 class Fixer {
@@ -63,7 +95,9 @@ class Fixer {
 }
 export function normalizeText(input: string): { text: string; fixes: Fix[] } {
   const fixer = new Fixer(), nfc = fixer.markdown(input.normalize("NFC"));
-  const s = /[<&]/.test(nfc) ? fixer.html(nfc) : fixer.segment(nfc), text = s.trim();
+  let s = /[<&]/.test(nfc) ? fixer.html(nfc) : fixer.segment(nfc);
+  for (const [at, line] of englishEndings(s).reverse()) { s = s.slice(0, at) + s.slice(at + 1); fixer.fixes.push({ rule: "W6", before: short(line), after: short(line.slice(0, -1)) }); }
+  const text = s.trim();
   if (text !== s) fixer.fixes.push({ rule: "S2", before: "(edge space)", after: "" });
   return { text, fixes: fixer.fixes };
 }

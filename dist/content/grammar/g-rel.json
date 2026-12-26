@@ -5,7 +5,7 @@
  "title": "الشخص اللي… / الحاجة اللي…",
  "titleEn": "Relative clauses: who / which / that / where",
  "hook": "وإنت بتحلل الناس: «<b>الشخص اللي</b> دايمًا بيقاطعك»، «<b>المكان اللي</b> بترتاح فيه». «اللي» دي ليها 4 أشكال.",
- "rule": "<div class=\"formula\">ناس → <i>who</i><br>حاجات → <i>which</i><br>ناس أو حاجات → <i>that</i><br>مكان → <i>where</i><br>ملكية → <i>whose</i></div>\n<p>كلمة «اللي» بتربط جملتين عن نفس الشخص أو الحاجة. في الإنجليزي بتتغير حسب <b>اللي قبلها</b>.</p>\n<p><b>اختارها إزاي:</b></p>\n<ul><li>قبلها إنسان: a man who talks.</li><li>قبلها حاجة: an app which works.</li><li>كلمة that تنفع مكان الاتنين: the book that you gave me.</li><li>قبلها مكان، وبعدها جملة فيها فاعل: the café where we met.</li><li>بعدها حاجة بتاعة الشخص: the girl whose brother is a rapper.</li></ul>\n<p><b>اتنين بيتلخبطوا:</b></p>\n<ul><li>whose = اللي بتاعه / بتاعته.</li><li>أما who's فاختصار لـ who is أو who has.</li></ul>\n<p>⚠️ مانكررش الضمير زي العربي: the book that you gave me، مش the book that you gave me it.</p>\n<p>⚠️ كلمة what مابتجيش بعد اسم: everything that he said، مش everything what he said.</p>",
+ "rule": "<div class=\"formula\">ناس → <i>who</i><br>حاجات → <i>which</i><br>ناس أو حاجات → <i>that</i><br>مكان → <i>where</i><br>ملكية → <i>whose</i></div>\n<p>كلمة «اللي» بتربط جملتين عن نفس الشخص أو الحاجة. في الإنجليزي بتتغير حسب <b>اللي قبلها</b>.</p>\n<p><b>اختارها إزاي:</b></p>\n<ul><li>قبلها إنسان: a man who talks</li><li>قبلها حاجة: an app which works</li><li>كلمة that تنفع مكان الاتنين: the book that you gave me</li><li>قبلها مكان، وبعدها جملة فيها فاعل: the café where we met</li><li>بعدها حاجة بتاعة الشخص: the girl whose brother is a rapper</li></ul>\n<p><b>اتنين بيتلخبطوا:</b></p>\n<ul><li>whose = اللي بتاعه / بتاعته.</li><li>أما who's فاختصار لـ who is أو who has</li></ul>\n<p>⚠️ مانكررش الضمير زي العربي: the book that you gave me، مش the book that you gave me it</p>\n<p>⚠️ كلمة what مابتجيش بعد اسم: everything that he said، مش everything what he said</p>",
  "examples": [
   "A narcissist is someone who needs constant attention.",
   "That's the café where we first met."
@@ -19,7 +19,7 @@
     "whose"
    ],
    "ar": "النرجسي شخص محتاج اهتمام طول الوقت.",
-   "why": "<p>بالعربي «اللي» واحدة للكل. الإنجليزي بيبص وراه: قبلها إنسان ولا حاجة؟ someone إنسان، يبقى who.</p><p>which للحاجات، ولو قلتها على حد ممكن يزعل.</p>"
+   "why": "<p>بالعربي «اللي» واحدة للكل. الإنجليزي بيبص وراه: قبلها إنسان ولا حاجة؟ someone إنسان، يبقى who</p><p>which للحاجات، ولو قلتها على حد ممكن يزعل.</p>"
   },
   {
    "sentence": "That's the café {where} we first met.",
@@ -29,7 +29,7 @@
     "when"
    ],
    "ar": "ده الكافيه اللي اتقابلنا فيه أول مرة.",
-   "why": "<p>مكان، وبعده حصلت فيه حاجة: we met. «اللي اتقابلنا <b>فيه</b>» = where.</p><p>which كانت هتحتاج in: the café which we met in.</p>"
+   "why": "<p>مكان، وبعده حصلت فيه حاجة: we met. «اللي اتقابلنا <b>فيه</b>» = where</p><p>which كانت هتحتاج in: the café which we met in</p>"
   },
   {
    "sentence": "I hate people {who} talk behind your back.",
@@ -39,7 +39,7 @@
     "what"
    ],
    "ar": "بكره الناس اللي بتتكلم في ضهرك.",
-   "why": "<p>people ناس: who.</p><p>what معناها «اللي» ساعات، بس مابتيجيش بعد اسم أبدًا.</p>"
+   "why": "<p>people ناس: who</p><p>what معناها «اللي» ساعات، بس مابتيجيش بعد اسم أبدًا.</p>"
   },
   {
    "sentence": "This is the app {which} changed my life.",
@@ -59,7 +59,7 @@
     "which"
    ],
    "ar": "ده الصاحب اللي دايمًا بسمع نصيحته.",
-   "why": "<p>النصيحة <b>بتاعته</b>، ملكية: whose.</p><p>وفخ الإملا: who's بفاصلة معناها who is، ونطقهم واحد. حط who is مكانها، ركبت؟ لأ، يبقى whose.</p>"
+   "why": "<p>النصيحة <b>بتاعته</b>، ملكية: whose</p><p>وفخ الإملا: who's بفاصلة معناها who is، ونطقهم واحد. حط who is مكانها، ركبت؟ لأ، يبقى whose</p>"
   },
   {
    "sentence": "The book {that} you gave me is amazing.",
@@ -89,7 +89,7 @@
     "who"
    ],
    "ar": "ده البيت اللي هاري اتربى فيه؟",
-   "why": "<p>house مكان، و Harry عاش فيه: where.</p><p>وبما إننا بنتكلم عن هاري، الإجابة غالبًا كانت دولاب تحت السلم.</p>"
+   "why": "<p>house مكان، و Harry عاش فيه: where</p><p>وبما إننا بنتكلم عن هاري، الإجابة غالبًا كانت دولاب تحت السلم.</p>"
   },
   {
    "sentence": "I need a partner {who} is honest.",
@@ -99,7 +99,7 @@
     "whom is"
    ],
    "ar": "محتاج شريك صريح.",
-   "why": "<p>partner إنسان: who.</p><p>whom موجودة بس للمفعول، وهنا اللي بعدها is، يعني هو الفاعل.</p>"
+   "why": "<p>partner إنسان: who</p><p>whom موجودة بس للمفعول، وهنا اللي بعدها is، يعني هو الفاعل.</p>"
   },
   {
    "sentence": "The video {which} went viral was only 15 seconds.",
@@ -109,7 +109,7 @@
     "what"
    ],
    "ar": "الفيديو اللي انتشر كان 15 ثانية بس.",
-   "why": "<p>video حاجة: which.</p><p>where للأماكن بس، حتى لو الفيديو «على» يوتيوب.</p>"
+   "why": "<p>video حاجة: which</p><p>where للأماكن بس، حتى لو الفيديو «على» يوتيوب.</p>"
   },
   {
    "sentence": "She's the girl {whose} brother is a rapper.",
@@ -119,7 +119,7 @@
     "which"
    ],
    "ar": "دي البنت اللي أخوها رابر.",
-   "why": "<p>أخوها <b>هي</b>: whose brother.</p><p>who's brother تترجم «مين هو أخ»، ومش هتركب.</p>"
+   "why": "<p>أخوها <b>هي</b>: whose brother</p><p>who's brother تترجم «مين هو أخ»، ومش هتركب.</p>"
   },
   {
    "sentence": "Everything {that} he said was a lie.",
@@ -129,7 +129,7 @@
     "where"
    ],
    "ar": "كل اللي قاله كان كدب.",
-   "why": "<p>everything و something و nothing بيحبوا that.</p><p>«كل <b>ما</b> قاله» بتخليك تقول what، والغلطة دي بتقع من ناس متقدمة كمان.</p>"
+   "why": "<p>everything و something و nothing بيحبوا that</p><p>«كل <b>ما</b> قاله» بتخليك تقول what، والغلطة دي بتقع من ناس متقدمة كمان.</p>"
   }
  ]
 }

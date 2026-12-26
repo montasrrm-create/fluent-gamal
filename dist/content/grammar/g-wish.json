@@ -5,7 +5,7 @@
  "title": "يا ريت: wish و if only",
  "titleEn": "wish / if only",
  "hook": "في هاري بوتر فيه مراية سحرية (Mirror of Erised)، أي حد يبص فيها يشوف أكتر حاجة نفسه فيها. <b>I wish</b> = «يا ريت»، والزمن بيرجع خطوة لورا عشان الأمنية مش حقيقية.",
- "rule": "<div class=\"formula\">عن دلوقتي → I wish I <i>had / were / could</i><br>عن الماضي → I wish I <i>had done</i><br>متضايق من حاجة → I wish it <i>would stop</i></div>\n<p>كلمة wish معناها «يا ريت»، والحقيقة عكس اللي بتقوله. عشان نبيّن إنه مش حقيقي، <b>الزمن بيرجع خطوة لورا</b>.</p>\n<p><b>أمنية عن دلوقتي، بناخد ماضي بسيط:</b></p>\n<ul><li>I don't know ← I wish I knew.</li><li>I can't ← I wish I could.</li><li>مع be بنستخدم were مع الكل: I wish I were taller.</li></ul>\n<p><b>ندم على الماضي، بناخد had + التصريف التالت:</b></p>\n<ul><li>I didn't study ← I wish I had studied.</li></ul>\n<p><b>عايز حد أو حاجة تتغير، بناخد would:</b></p>\n<ul><li>I wish you would stop talking.</li><li>مانستخدمهاش مع نفسنا: مانقولش I wish I would.</li></ul>\n<p>كلمة If only نفس القاعدة بالظبط، بس الإحساس أقوى: If only I had more time!</p>",
+ "rule": "<div class=\"formula\">عن دلوقتي → I wish I <i>had / were / could</i><br>عن الماضي → I wish I <i>had done</i><br>متضايق من حاجة → I wish it <i>would stop</i></div>\n<p>كلمة wish معناها «يا ريت»، والحقيقة عكس اللي بتقوله. عشان نبيّن إنه مش حقيقي، <b>الزمن بيرجع خطوة لورا</b>.</p>\n<p><b>أمنية عن دلوقتي، بناخد ماضي بسيط:</b></p>\n<ul><li>I don't know ← I wish I knew.</li><li>I can't ← I wish I could.</li><li>مع be بنستخدم were مع الكل: I wish I were taller.</li></ul>\n<p><b>ندم على الماضي، بناخد had + التصريف التالت:</b></p>\n<ul><li>I didn't study ← I wish I had studied.</li></ul>\n<p><b>عايز حد أو حاجة تتغير، بناخد would</b></p>\n<ul><li>I wish you would stop talking.</li><li>مانستخدمهاش مع نفسنا: مانقولش I wish I would.</li></ul>\n<p>كلمة If only نفس القاعدة بالظبط، بس الإحساس أقوى: If only I had more time!</p>",
  "examples": [
   "I wish I could do magic.",
   "Harry wished his parents were alive.",
@@ -20,7 +20,7 @@
     "could to"
    ],
    "ar": "يا ريتني أقدر أعمل سحر.",
-   "why": "<p>مابيعرفش يعمل سحر (للأسف). wish بتقول عكس الحقيقة، والزمن بيرجع خطوة: can ← could.</p><p>could بعدها الفعل على طول، من غير to.</p>"
+   "why": "<p>مابيعرفش يعمل سحر (للأسف). wish بتقول عكس الحقيقة، والزمن بيرجع خطوة: can ← could</p><p>could بعدها الفعل على طول، من غير to</p>"
   },
   {
    "sentence": "Harry wishes his parents {were} alive.",
@@ -30,7 +30,7 @@
     "have been"
    ],
    "ar": "هاري بيتمنى أهله يكونوا عايشين.",
-   "why": "<p>أهله ماتوا، وهو بيتمنى العكس. are ← were.</p><p>الجملة دي هي هاري بوتر كله في سبع كلمات.</p>"
+   "why": "<p>أهله ماتوا، وهو بيتمنى العكس. are ← were</p><p>الجملة دي هي هاري بوتر كله في سبع كلمات.</p>"
   },
   {
    "sentence": "I wish I {had studied} harder last year.",
@@ -40,7 +40,7 @@
     "would study"
    ],
    "ar": "يا ريتني كنت ذاكرت أكتر السنة اللي فاتت.",
-   "why": "<p>last year راحت، فده ندم على الماضي: had studied.</p><p>لو الأمنية عن دلوقتي كنت قلت studied بس. الندم على زمان محتاج خطوة أبعد.</p>"
+   "why": "<p>last year راحت، فده ندم على الماضي: had studied</p><p>لو الأمنية عن دلوقتي كنت قلت studied بس. الندم على زمان محتاج خطوة أبعد.</p>"
   },
   {
    "sentence": "If only I {had} more time!",
@@ -50,7 +50,7 @@
     "will have"
    ],
    "ar": "يا ريت كان معايا وقت أكتر!",
-   "why": "<p>مامعاهوش وقت دلوقتي: had.</p><p>If only هي I wish بس بتنهيدة.</p>"
+   "why": "<p>مامعاهوش وقت دلوقتي: had</p><p>If only هي I wish بس بتنهيدة.</p>"
   },
   {
    "sentence": "I wish you {would stop} talking during the movie.",
@@ -60,7 +60,7 @@
     "stopped to"
    ],
    "ar": "يا ريت تبطّل كلام وقت الفيلم.",
-   "why": "<p>متضايق من حد وعايزه يغيّر تصرفه: would stop.</p><p>would هنا للحاجة اللي مش في إيدك. زي اللي ورا في السينما.</p>"
+   "why": "<p>متضايق من حد وعايزه يغيّر تصرفه: would stop</p><p>would هنا للحاجة اللي مش في إيدك. زي اللي ورا في السينما.</p>"
   },
   {
    "sentence": "Ron wishes he {weren't} so poor.",
@@ -80,7 +80,7 @@
     "wouldn't say"
    ],
    "ar": "يا ريتني ماكنتش قلت كده.",
-   "why": "<p>قالها خلاص، ومفيش زرار undo: hadn't said.</p><p>ندم على الماضي = had + تصريف تالت.</p>"
+   "why": "<p>قالها خلاص، ومفيش زرار undo: hadn't said</p><p>ندم على الماضي = had + تصريف تالت.</p>"
   },
   {
    "sentence": "If only I {knew} her number.",
@@ -90,7 +90,7 @@
     "have known"
    ],
    "ar": "يا ريتني أعرف رقمها.",
-   "why": "<p>مايعرفش الرقم دلوقتي: knew.</p><p>know بترجع خطوة واحدة، لأن الموضوع في الحاضر.</p>"
+   "why": "<p>مايعرفش الرقم دلوقتي: knew</p><p>know بترجع خطوة واحدة، لأن الموضوع في الحاضر.</p>"
   },
   {
    "sentence": "She wishes she {lived} closer to the sea.",
@@ -100,7 +100,7 @@
     "has lived"
    ],
    "ar": "نفسها تسكن قريب من البحر.",
-   "why": "<p>بعيدة عن البحر ونفسها تقرّب: lived.</p><p>lived هنا مش ماضي، دي حلم في الحاضر.</p>"
+   "why": "<p>بعيدة عن البحر ونفسها تقرّب: lived</p><p>lived هنا مش ماضي، دي حلم في الحاضر.</p>"
   },
   {
    "sentence": "Neville wished he {had been} braver in his first year.",
@@ -110,7 +110,7 @@
     "would be"
    ],
    "ar": "نيفيل اتمنى لو كان أشجع في أول سنة.",
-   "why": "<p>in his first year راحت: had been.</p><p>مع إن نيفيل كان شجاع فعلًا، بس محدش قاله.</p>"
+   "why": "<p>in his first year راحت: had been</p><p>مع إن نيفيل كان شجاع فعلًا، بس محدش قاله.</p>"
   },
   {
    "sentence": "I wish it {would stop} raining.",
@@ -120,7 +120,7 @@
     "stopped to"
    ],
    "ar": "يا ريت المطر يوقف.",
-   "why": "<p>المطر مش في إيدك: would stop.</p><p>وماينفعش تستخدمها على نفسك: مفيش I wish I would.</p>"
+   "why": "<p>المطر مش في إيدك: would stop</p><p>وماينفعش تستخدمها على نفسك: مفيش I wish I would.</p>"
   },
   {
    "sentence": "Do you ever wish you {were} someone else?",
@@ -130,7 +130,7 @@
     "be"
    ],
    "ar": "عمرك اتمنيت تكون حد تاني؟",
-   "why": "<p>إنت مش حد تاني، فالكلام عكس الحقيقة: were.</p><p>وكلنا عملناها، غالبًا يوم الامتحان.</p>"
+   "why": "<p>إنت مش حد تاني، فالكلام عكس الحقيقة: were</p><p>وكلنا عملناها، غالبًا يوم الامتحان.</p>"
   }
  ]
 }

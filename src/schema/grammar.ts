@@ -2,6 +2,7 @@
 import { z } from "zod";
 import { Level } from "./level";
 import { arabic, english, rich, why } from "./text";
+import { GRAMMAR_ID, TRACK_ID } from "./shared/ids";
 
 /** "She {has lived} here since 2019.": the answer is inside the braces; "—" as an answer means "no word here" */
 const sentence = z.string().max(240).regex(/^[^{}]*\{[^{}]+\}[^{}]*$/, "must contain exactly one {answer} in curly braces");
@@ -15,8 +16,8 @@ export const DrillItem = z.object({
 export type DrillItem = z.infer<typeof DrillItem>;
 
 export const GrammarUnit = z.object({
-  id: z.string().regex(/^g-[a-z0-9]+(?:-[a-z0-9]+)*$/, 'like "g-pres" or "g-p-mixed-cond"'),
-  track: z.string(),
+  id: z.string().regex(GRAMMAR_ID, 'like "g-pres" or "g-p-mixed-cond"'),
+  track: z.string().regex(TRACK_ID),
   lvl: Level,
   title: arabic(120),
   titleEn: english(100),

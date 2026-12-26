@@ -18,7 +18,7 @@
    "set up",
    "يجهّز / يظبط",
    "Set up your account first.",
-   "<p>تجهّز الحاجة عشان تشتغل لأول مرة: موبايل جديد، أو خيمة، أو حساب.</p><p>كفعل كلمتين set up، وكاسم كلمة واحدة setup.</p>"
+   "<p>تجهّز الحاجة عشان تشتغل لأول مرة: موبايل جديد، أو خيمة، أو حساب.</p><p>كفعل كلمتين set up، وكاسم كلمة واحدة setup</p>"
   ],
   [
    "sign up",
@@ -30,7 +30,7 @@
    "log in",
    "يسجّل دخول",
    "Log in with Google.",
-   "<p>الحساب موجود، وإنت بتدخله. وده اللي بيخليك تكتشف إنك نسيت الباسورد.</p><p>كفعل كلمتين log in، والصفحة نفسها login.</p>"
+   "<p>الحساب موجود، وإنت بتدخله. وده اللي بيخليك تكتشف إنك نسيت الباسورد.</p><p>كفعل كلمتين log in، والصفحة نفسها login</p>"
   ],
   [
    "install",
@@ -48,7 +48,7 @@
    "make sure",
    "اتأكد إن",
    "Make sure it's saved.",
-   "<p>«اتأكد». نفس كلمة sure بتاعة «متأكد»، بس هنا أمر ليك.</p><p>لو عايز تنصح حد من غير ما يبان أمر، زوّد please.</p>"
+   "<p>«اتأكد». نفس كلمة sure بتاعة «متأكد»، بس هنا أمر ليك.</p><p>لو عايز تنصح حد من غير ما يبان أمر، زوّد please</p>"
   ],
   [
    "deploy",
@@ -96,7 +96,7 @@
  "skill": {
   "name": "قراية الـ docs",
   "title": "الـ README مش رواية: اقراه بالترتيب ده وهتوفّر ساعات",
-  "html": "<p>أغلب المشاكل اللي المبتدئين بيقعوا فيها، حلّها مكتوب في الـ docs. بس محدش بيقراها بالترتيب. اقراها كده:</p>\n<ol><li><b>الـ <span class=\"en\">requirements</span> الأول:</b> لو المشروع عايز Node 18 وعندك 16، هتاخد errors غريبة. اكتب <code>node -v</code> واتأكد قبل أي حاجة.</li><li><b>نفّذ الخطوات بالترتيب:</b> ماتنطّش خطوة. <span class=\"en\">install</span> قبل <span class=\"en\">run</span>.</li><li><b>الإعدادات السرية:</b> الـ <span class=\"en\">API key</span> بيتحط في ملف <code>.env</code>. ⚠️ عمره ما يترفع على GitHub ولا يتبعت لحد، لأنه زي باسورد بيتحسب عليك فلوسه.</li><li><b>لو ظهر error:</b> اقرا الرسالة لآخرها، وانسخ أهم سطر فيها بالظبط في البحث أو في الـ <span class=\"en\">Issues</span> بتاعة المشروع. غالبًا حد قابله قبلك.</li></ol>\n<p>💡 الـ docs مكتوبة بالأوامر (<span class=\"en\">Install, Run, Make sure</span>)، فلو فهمت الأفعال دي هتفهم معظم أي دليل.</p>\n<p>نفس الترتيب ينفع في أي حاجة: جهاز جديد، أو ورق حكومي، أو امتحان. المتطلبات الأول، وبعدين الخطوات.</p>",
+  "html": "<p>أغلب المشاكل اللي المبتدئين بيقعوا فيها، حلّها مكتوب في الـ docs. بس محدش بيقراها بالترتيب. اقراها كده:</p>\n<ol><li><b>الـ <span class=\"en\">requirements</span> الأول:</b> لو المشروع عايز Node 18 وعندك 16، هتاخد errors غريبة. اكتب <code>node -v</code> واتأكد قبل أي حاجة.</li><li><b>نفّذ الخطوات بالترتيب:</b> ماتنطّش خطوة. <span class=\"en\">install</span> قبل <span class=\"en\">run</span></li><li><b>الإعدادات السرية:</b> الـ <span class=\"en\">API key</span> بيتحط في ملف <code>.env</code>. ⚠️ عمره ما يترفع على GitHub ولا يتبعت لحد، لأنه زي باسورد بيتحسب عليك فلوسه.</li><li><b>لو ظهر error:</b> اقرا الرسالة لآخرها، وانسخ أهم سطر فيها بالظبط في البحث أو في الـ <span class=\"en\">Issues</span> بتاعة المشروع. غالبًا حد قابله قبلك.</li></ol>\n<p>💡 الـ docs مكتوبة بالأوامر (<span class=\"en\">Install, Run, Make sure</span>)، فلو فهمت الأفعال دي هتفهم معظم أي دليل.</p>\n<p>نفس الترتيب ينفع في أي حاجة: جهاز جديد، أو ورق حكومي، أو امتحان. المتطلبات الأول، وبعدين الخطوات.</p>",
   "terms": [
    [
     "README",
@@ -120,27 +120,27 @@
   [
    "___ for a free account to get started.",
    "Sign up",
-   "<p>free account to get started، لسه هتبدأ، يبقى هتعمل حساب: Sign up.</p><p>الترتيب: Log in محتاج حساب موجود أصلًا، وبعدها to أو with.</p>"
+   "<p>free account to get started، لسه هتبدأ، يبقى هتعمل حساب: Sign up</p><p>الترتيب: Log in محتاج حساب موجود أصلًا، وبعدها to أو with</p>"
   ],
   [
    "___ you have the latest version before you continue.",
    "Make sure",
-   "<p>قبل ما تكمّل، اتأكد إن معاك آخر نسخة: Make sure.</p><p>الجملة أمر، وفي الأوامر الفعل أول كلمة من غير you.</p>"
+   "<p>قبل ما تكمّل، اتأكد إن معاك آخر نسخة: Make sure</p><p>الجملة أمر، وفي الأوامر الفعل أول كلمة من غير you</p>"
   ],
   [
    "___ the following command in your terminal.",
    "Run",
-   "<p>مع command و terminal الفعل Run. محدش بيقول open a command ولا do a command.</p>"
+   "<p>مع command و terminal الفعل Run. محدش بيقول open a command ولا do a command</p>"
   ],
   [
    "We'll ___ the new version to production tonight.",
    "deploy",
-   "<p>to production يعني النسخة اللي الناس بتستخدمها فعلًا. نقلها لهناك deploy.</p><p>install على جهازك إنت، و deploy للعالم.</p>"
+   "<p>to production يعني النسخة اللي الناس بتستخدمها فعلًا. نقلها لهناك deploy</p><p>install على جهازك إنت، و deploy للعالم.</p>"
   ],
   [
    "It takes 5 minutes to ___ the project.",
    "set up",
-   "<p>خمس دقايق عشان <b>تجهّز</b> المشروع: set up.</p><p>بعد It takes 5 minutes to بييجي الفعل على أصله.</p>"
+   "<p>خمس دقايق عشان <b>تجهّز</b> المشروع: set up</p><p>بعد It takes 5 minutes to بييجي الفعل على أصله.</p>"
   ]
  ],
  "quiz": [
@@ -164,7 +164,7 @@
     "ran"
    ],
    2,
-   "<p>before حرف جر هنا، وحروف الجر بتحب بعدها ing: before running.</p><p>لو حطيت فاعل ترجع عادي: before you run.</p>"
+   "<p>before حرف جر هنا، وحروف الجر بتحب بعدها ing: before running</p><p>لو حطيت فاعل ترجع عادي: before you run</p>"
   ],
   [
    "\"Make sure you save your work\" means…",
@@ -186,19 +186,19 @@
     "download the app"
    ],
    1,
-   "<p>الناس هتستخدمه من على السيرفر: deploy.</p><p>download عكس الاتجاه: حاجة نازلة <b>ليك</b>. و deploy حاجة طالعة <b>للناس</b>.</p>"
+   "<p>الناس هتستخدمه من على السيرفر: deploy</p><p>download عكس الاتجاه: حاجة نازلة <b>ليك</b>. و deploy حاجة طالعة <b>للناس</b>.</p>"
   ]
  ],
  "order": [
   {
    "en": "Make sure you have the latest version",
    "ar": "اتأكد إن عندك آخر نسخة",
-   "why": "<p>أمر، فأول كلمة Make sure، وبعدها الجملة اللي هتتأكد منها you have.</p><p>latest معناها الأحدث، وقبلها the.</p>"
+   "why": "<p>أمر، فأول كلمة Make sure، وبعدها الجملة اللي هتتأكد منها you have</p><p>latest معناها الأحدث، وقبلها the</p>"
   },
   {
    "en": "Before running the app install the dependencies",
    "ar": "قبل ما تشغّل التطبيق، نزّل الحاجات اللي محتاجها",
-   "why": "<p>Before running the app الأول، وبعده الأمر install the dependencies.</p><p>running بـ ing عشان بعد before.</p>"
+   "why": "<p>Before running the app الأول، وبعده الأمر install the dependencies</p><p>running بـ ing عشان بعد before</p>"
   }
  ],
  "translate": [
@@ -210,7 +210,7 @@
   {
    "ar": "قبل ما تشغّل السيرفر، حط الـ API key بتاعك في الملف.",
    "en": "Before running the server, add your API key to the file.",
-   "why": "<p>«قبل ما تشغّل» = Before running. نفس الشخص بيعمل الاتنين، فمش محتاج you.</p><p>«حط في الملف» = add to the file، والـ add بتاخد to.</p>"
+   "why": "<p>«قبل ما تشغّل» = Before running. نفس الشخص بيعمل الاتنين، فمش محتاج you</p><p>«حط في الملف» = add to the file، والـ add بتاخد to</p>"
   },
   {
    "ar": "لو ظهرلك error، اقرا الرسالة كويس وبعدين دوّر عليها.",
@@ -225,16 +225,16 @@
   },
   {
    "en": "Make sure you're logged in.",
-   "why": "<p>Make sure you're: «ميك شور يور»، ورا بعض.</p><p>logged in: «لوجدِن»، الـ d بتلزق في in.</p>"
+   "why": "<p>Make sure you're: «ميك شور يور»، ورا بعض.</p><p>logged in: «لوجدِن»، الـ d بتلزق في in</p>"
   },
   {
    "en": "Before deploying, run the tests.",
-   "why": "<p>deploying: «ديپلويِنج»، والـ P بنفَس.</p><p>سكتة عند الفاصلة، وبعدها اضغط على tests.</p>"
+   "why": "<p>deploying: «ديپلويِنج»، والـ P بنفَس.</p><p>سكتة عند الفاصلة، وبعدها اضغط على tests</p>"
   }
  ],
  "mission": [
   "Write a short README with 4–6 steps for something you know well (an app, a meal, a game). Start each step with an action word (Install, Open, Add…), and include one requirement, one 'Make sure…', one 'Before running…' and one 'If you get an error…' tip.",
-  "كل خطوة تبدأ بفعل: Install / Open / Add. واكتب متطلب واحد، و Make sure، و Before + ing، ونصيحة لو حصل error.",
-  "<p>اكتب دليل لحاجة إنت خبير فيها بجد، حتى لو بيض مقلي. اللي بيقرا لازم يعرف يعملها من غير ما يكلمك.</p><p>مثال: How to make perfect tea. Requirement: a clean cup.</p><p>1. Boil the water. 2. Before adding the sugar, ask your guest.</p><p>3. Add the tea and make sure the water is still very hot. 4. Wait for three minutes.</p><p>If you get an error and the tea tastes like water, use two tea bags next time.</p><p>كل خطوة أولها فعل على أصله، من غير you.</p>"
+  "كل خطوة تبدأ بفعل: Install / Open / Add. واكتب متطلب واحد، و Make sure، و Before + ing، ونصيحة لو حصل error",
+  "<p>اكتب دليل لحاجة إنت خبير فيها بجد، حتى لو بيض مقلي. اللي بيقرا لازم يعرف يعملها من غير ما يكلمك.</p><p>مثال: How to make perfect tea. Requirement: a clean cup</p><p>1. Boil the water. 2. Before adding the sugar, ask your guest.</p><p>3. Add the tea and make sure the water is still very hot. 4. Wait for three minutes.</p><p>If you get an error and the tea tastes like water, use two tea bags next time.</p><p>كل خطوة أولها فعل على أصله، من غير you</p>"
  ]
 }

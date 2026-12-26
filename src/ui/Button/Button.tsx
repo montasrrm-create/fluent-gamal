@@ -9,7 +9,7 @@ import css from "./Button.module.css";
 
 export interface ButtonProps {
   variant?: "primary" | "secondary" | "ghost";
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
   /** full width of its container */
   block?: boolean;
   icon?: IconName;
@@ -28,7 +28,7 @@ export interface ButtonProps {
 
 /** the class list for a button's look */
 function classes(p: ButtonProps): string {
-  return [css.button, css[p.variant ?? "secondary"], p.size === "lg" && css.lg, p.block && css.block, !p.children && css.iconOnly]
+  return [css.button, css[p.variant ?? "secondary"], p.size === "lg" && css.lg, p.size === "sm" && css.sm, p.block && css.block, !p.children && css.iconOnly]
     .filter(Boolean).join(" ");
 }
 

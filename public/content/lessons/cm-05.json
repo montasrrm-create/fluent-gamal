@@ -130,7 +130,7 @@
    "type": "note",
    "data": {
     "title": "هيكل الحكاية اللي بتشدّ",
-    "html": "<p><b>1.</b> الـ hook: <span class=\"en\">You won't believe what happened…</span></p>\n<p><b>2.</b> الخلفية: <span class=\"en\">I <b>was standing</b>… it <b>was raining</b>…</span></p>\n<p><b>3.</b> الحدث: <span class=\"en\"><b>All of a sudden</b>, a car <b>stopped</b>.</span></p>\n<p><b>4.</b> المفاجأة: <span class=\"en\"><b>It turned out</b> the real Mr. Hassan <b>had ordered</b>…</span></p>\n<p><b>5.</b> النهاية: <span class=\"en\"><b>In the end</b>, …</span></p>",
+    "html": "<p><b>1.</b> الـ hook: <span class=\"en\">You won't believe what happened…</span></p>\n<p><b>2.</b> الخلفية: <span class=\"en\">I <b>was standing</b>… it <b>was raining</b>…</span></p>\n<p><b>3.</b> الحدث: <span class=\"en\"><b>All of a sudden</b>, a car <b>stopped</b></span></p>\n<p><b>4.</b> المفاجأة: <span class=\"en\"><b>It turned out</b> the real Mr. Hassan <b>had ordered</b>…</span></p>\n<p><b>5.</b> النهاية: <span class=\"en\"><b>In the end</b>, …</span></p>",
     "examples": [
      "You won't believe what happened to me.",
      "All of a sudden, a car stopped in front of me.",
@@ -146,7 +146,7 @@
       "en": "all of a sudden",
       "ar": "فجأة",
       "ex": "All of a sudden, everything went dark.",
-      "why": "<p>أخت suddenly، بس أطول وفيها دراما أكتر. حلوة للحكي بصوتك.</p><p>الترتيب ثابت: all of a sudden، ومفيش all of the sudden.</p>"
+      "why": "<p>أخت suddenly، بس أطول وفيها دراما أكتر. حلوة للحكي بصوتك.</p><p>الترتيب ثابت: all of a sudden، ومفيش all of the sudden</p>"
      },
      {
       "en": "it turned out (that)",
@@ -170,25 +170,25 @@
       "en": "out of nowhere",
       "ar": "من العدم / فجأة",
       "ex": "A dog appeared out of nowhere.",
-      "why": "<p>من اللا مكان: مفيش إنذار ومفيش سبب. القط اللي بينط قدام العربية.</p><p>حرفيًا out of + nowhere.</p>"
+      "why": "<p>من اللا مكان: مفيش إنذار ومفيش سبب. القط اللي بينط قدام العربية.</p><p>حرفيًا out of + nowhere</p>"
      },
      {
       "en": "at first",
       "ar": "في الأول",
       "ex": "At first, I didn't believe him.",
-      "why": "<p>«في الأول»، وبتوعد إن الوضع هيتغيّر بعدها. لو مفيش تغيير، قول first.</p>"
+      "why": "<p>«في الأول»، وبتوعد إن الوضع هيتغيّر بعدها. لو مفيش تغيير، قول first</p>"
      },
      {
       "en": "in the end",
       "ar": "في الآخر",
       "ex": "In the end, everything was fine.",
-      "why": "<p>«في الآخر» بعد كل اللي حصل.</p><p>فرّق بينها وبين at the end، دي محتاجة of: at the end of the street.</p>"
+      "why": "<p>«في الآخر» بعد كل اللي حصل.</p><p>فرّق بينها وبين at the end، دي محتاجة of: at the end of the street</p>"
      },
      {
       "en": "you won't believe",
       "ar": "مش هتصدّق",
       "ex": "You won't believe what happened.",
-      "why": "<p>بتفتح بيها الحكاية عشان اللي قدامك يسيب الموبايل.</p><p>بعدها ترتيب عادي من غير did: what happened.</p>"
+      "why": "<p>بتفتح بيها الحكاية عشان اللي قدامك يسيب الموبايل.</p><p>بعدها ترتيب عادي من غير did: what happened</p>"
      }
     ]
    }
@@ -200,7 +200,7 @@
      [
       "all of a sudden",
       "فجأة",
-      "<p>أخت suddenly، بس أطول وفيها دراما أكتر. حلوة للحكي بصوتك.</p><p>الترتيب ثابت: all of a sudden، ومفيش all of the sudden.</p>"
+      "<p>أخت suddenly، بس أطول وفيها دراما أكتر. حلوة للحكي بصوتك.</p><p>الترتيب ثابت: all of a sudden، ومفيش all of the sudden</p>"
      ],
      [
       "it turned out (that)",
@@ -220,12 +220,12 @@
      [
       "out of nowhere",
       "من العدم / فجأة",
-      "<p>من اللا مكان: مفيش إنذار ومفيش سبب. القط اللي بينط قدام العربية.</p><p>حرفيًا out of + nowhere.</p>"
+      "<p>من اللا مكان: مفيش إنذار ومفيش سبب. القط اللي بينط قدام العربية.</p><p>حرفيًا out of + nowhere</p>"
      ],
      [
       "at first",
       "في الأول",
-      "<p>«في الأول»، وبتوعد إن الوضع هيتغيّر بعدها. لو مفيش تغيير، قول first.</p>"
+      "<p>«في الأول»، وبتوعد إن الوضع هيتغيّر بعدها. لو مفيش تغيير، قول first</p>"
      ]
     ]
    }
@@ -237,27 +237,27 @@
      {
       "text": "___ , everything went dark and everyone screamed.",
       "answer": "All of a sudden",
-      "why": "<p>ضلمة وصريخ، لحظة خضّة: All of a sudden.</p><p>At first هدوء البداية، مش صريخ.</p>"
+      "why": "<p>ضلمة وصريخ، لحظة خضّة: All of a sudden</p><p>At first هدوء البداية، مش صريخ.</p>"
      },
      {
       "text": "We thought he was a stranger, but it ___ he was her cousin.",
       "answer": "turned out",
-      "why": "<p>كنا فاكرينه غريب، والحقيقة إنه ابن عمها: turned out.</p><p>كلمة but قبلها هي اللي بتقول إن فيه مفاجأة.</p>"
+      "why": "<p>كنا فاكرينه غريب، والحقيقة إنه ابن عمها: turned out</p><p>كلمة but قبلها هي اللي بتقول إن فيه مفاجأة.</p>"
      },
      {
       "text": "What a ___! I didn't see that coming.",
       "answer": "plot twist",
-      "why": "<p>I didn't see that coming يعني «ماكنتش متوقعها خالص». دي اللي بنقولها عند الـ plot twist.</p><p>وقبلها What a، زي «يا لها من…».</p>"
+      "why": "<p>I didn't see that coming يعني «ماكنتش متوقعها خالص». دي اللي بنقولها عند الـ plot twist</p><p>وقبلها What a، زي «يا لها من…».</p>"
      },
      {
       "text": "___ , I didn't like him, but now he's my best friend.",
       "answer": "At first",
-      "why": "<p>ماكنتش بحبه، <b>دلوقتي</b> أعز صاحب. الوضع اتغيّر: At first.</p><p>All of a sudden هتخلي الكره يحصل فجأة، والجملة عن البداية.</p>"
+      "why": "<p>ماكنتش بحبه، <b>دلوقتي</b> أعز صاحب. الوضع اتغيّر: At first</p><p>All of a sudden هتخلي الكره يحصل فجأة، والجملة عن البداية.</p>"
      },
      {
       "text": "___ , everything was fine and we laughed about it.",
       "answer": "In the end",
-      "why": "<p>خلصت على خير وضحكنا: In the end.</p><p>دي قفلة الحكاية، زي «وعاشوا في تبات ونبات».</p>"
+      "why": "<p>خلصت على خير وضحكنا: In the end</p><p>دي قفلة الحكاية، زي «وعاشوا في تبات ونبات».</p>"
      }
     ]
    }
@@ -286,7 +286,7 @@
        "was order"
       ],
       "answer": 1,
-      "why": "<p>الأحداث في الماضي، والطلب حصل <b>قبلها</b>. الأقدم من الماضي بياخد had + تصريف تالت: had ordered.</p><p>has بتربط بدلوقتي. و was order مش موجودة.</p>"
+      "why": "<p>الأحداث في الماضي، والطلب حصل <b>قبلها</b>. الأقدم من الماضي بياخد had + تصريف تالت: had ordered</p><p>has بتربط بدلوقتي. و was order مش موجودة.</p>"
      },
      {
       "q": "'To make a long story short' is used to…",
@@ -320,17 +320,17 @@
      {
       "en": "You won't believe what happened",
       "ar": "مش هتصدّق اللي حصل",
-      "why": "<p>الترتيب: You won't believe، وبعدها what happened.</p><p>what هنا هي الفاعل، فمفيش did.</p>"
+      "why": "<p>الترتيب: You won't believe، وبعدها what happened</p><p>what هنا هي الفاعل، فمفيش did</p>"
      },
      {
       "en": "All of a sudden everything went dark",
       "ar": "فجأة الدنيا ضلمت",
-      "why": "<p>الترتيب: All of a sudden، وبعدها everything، وبعدها went dark.</p><p>go + صفة معناها «يبقى»: go dark, go bad, go crazy.</p>"
+      "why": "<p>الترتيب: All of a sudden، وبعدها everything، وبعدها went dark</p><p>go + صفة معناها «يبقى»: go dark, go bad, go crazy</p>"
      },
      {
       "en": "It turned out he was her brother",
       "ar": "طلع في الآخر إنه أخوها",
-      "why": "<p>الترتيب: It turned out، وبعدها جملة كاملة he was her brother.</p><p>it هنا فاضية، زي «طلع» بالعربي من غير فاعل واضح.</p>"
+      "why": "<p>الترتيب: It turned out، وبعدها جملة كاملة he was her brother</p><p>it هنا فاضية، زي «طلع» بالعربي من غير فاعل واضح.</p>"
      }
     ]
    }
@@ -342,12 +342,12 @@
      {
       "ar": "مش هتصدّق اللي حصلي في التاكسي امبارح.",
       "en": "You won't believe what happened to me in the taxi yesterday.",
-      "why": "<p>«مش هتصدّق» = You won't believe. و«اللي حصلي» = what happened to me، و to مهمة.</p><p>في التاكسي: in the taxi. وفي الأتوبيس بنقول on.</p>"
+      "why": "<p>«مش هتصدّق» = You won't believe. و«اللي حصلي» = what happened to me، و to مهمة.</p><p>في التاكسي: in the taxi. وفي الأتوبيس بنقول on</p>"
      },
      {
       "ar": "في الأول كل حاجة كانت عادية، وفجأة العربية وقفت.",
       "en": "At first, everything was normal, but all of a sudden the car stopped.",
-      "why": "<p>هدوء وبعدين خضّة: At first … but all of a sudden.</p><p>stopped بحرفين p، لأنها كلمة قصيرة.</p>"
+      "why": "<p>هدوء وبعدين خضّة: At first … but all of a sudden</p><p>stopped بحرفين p، لأنها كلمة قصيرة.</p>"
      },
      {
       "ar": "طلع في الآخر إن السواق كان مستني راكب تاني.",
@@ -380,7 +380,7 @@
    "type": "mission",
    "data": {
     "task": "Tell a short story (5–6 sentences) with the 5-step structure: a hook, the background, a problem, a plot twist and an ending. Use at least 4 phrases from this lesson, like at first, all of a sudden and it turned out.",
-    "example": "ابدأ بـ hook (You won't believe…)، وخلفية بـ was + ing، ومشكلة، وtwist بـ It turned out…، ونهاية بـ In the end. خبّي المعلومة المهمة لحد الـ twist.",
+    "example": "ابدأ بـ hook (You won't believe…)، وخلفية بـ was + ing، ومشكلة، وtwist بـ It turned out…، ونهاية بـ In the end. خبّي المعلومة المهمة لحد الـ twist",
     "words": [
      "all of a sudden",
      "it turned out (that)",

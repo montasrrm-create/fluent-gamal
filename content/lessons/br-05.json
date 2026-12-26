@@ -11,7 +11,7 @@
    "punchline",
    "الجملة اللي بتضرب في الآخر",
    "The punchline made the crowd scream.",
-   "<p>بوكس الكلام، ومكانه آخر السطر. النكتة برضه ليها punchline.</p>"
+   "<p>بوكس الكلام، ومكانه آخر السطر. النكتة برضه ليها punchline</p>"
   ],
   [
    "wordplay",
@@ -29,7 +29,7 @@
    "homophone",
    "كلمتين نفس النطق ومعنى مختلف",
    "'Right' and 'write' are homophones.",
-   "<p>homo نفس، و phone صوت: نفس الصوت. زي sea و see.</p>"
+   "<p>homo نفس، و phone صوت: نفس الصوت. زي sea و see</p>"
   ],
   [
    "simile",
@@ -111,7 +111,7 @@
  },
  "note": {
   "title": "اعمل punchline بالمقارنة",
-  "html": "<p>المقارنة هي أسهل punchline:</p>\n<p class=\"en\"><b>Your verse is longer than</b> … · <b>You're slower than</b> … · <b>the hardest-working</b> … <b>in</b> …</p>\n<p>تشبيه: <b class=\"en\">as useful as a winter coat in August</b> · <b class=\"en\">like a…</b></p>\n<p>الكلمات اللي شبه بعض: <span class=\"en\">break/brake · sole/soul · right/write · knight/night · bars (سطور) / bars (سجن)</span></p>",
+  "html": "<p>المقارنة هي أسهل punchline</p>\n<p class=\"en\"><b>Your verse is longer than</b> … · <b>You're slower than</b> … · <b>the hardest-working</b> … <b>in</b> …</p>\n<p>تشبيه: <b class=\"en\">as useful as a winter coat in August</b> · <b class=\"en\">like a…</b></p>\n<p>الكلمات اللي شبه بعض: <span class=\"en\">break/brake · sole/soul · right/write · knight/night · bars (سطور) / bars (سجن)</span></p>",
   "ex": [
    "Your verse is longer than the line at the bank.",
    "You're the hardest-working fan in the building.",
@@ -122,27 +122,27 @@
   [
    "'Right' and 'write' sound the same. They're a ___ pair.",
    "homophone",
-   "<p>sound the same، نفس الصوت: homophone.</p><p>double meaning كلمة <b>واحدة</b> بمعنيين. وهنا كلمتين.</p>"
+   "<p>sound the same، نفس الصوت: homophone</p><p>double meaning كلمة <b>واحدة</b> بمعنيين. وهنا كلمتين.</p>"
   ],
   [
    "'Cold as ice' uses 'as', so it's a ___.",
    "simile",
-   "<p>فيها as، يبقى simile. شيل as وقول «إنت تلاجة»، تبقى metaphor.</p>"
+   "<p>فيها as، يبقى simile. شيل as وقول «إنت تلاجة»، تبقى metaphor</p>"
   ],
   [
    "The last line that makes everyone scream is the ___.",
    "punchline",
-   "<p>آخر سطر وبيخلي الكل يصرخ: punchline.</p>"
+   "<p>آخر سطر وبيخلي الكل يصرخ: punchline</p>"
   ],
   [
    "Her rhythm is perfect. She has great ___.",
    "flow",
-   "<p>rhythm مظبوط، يعني راكبة المزيكا صح: flow.</p><p>wordplay عن المعنى، و flow عن الإيقاع.</p>"
+   "<p>rhythm مظبوط، يعني راكبة المزيكا صح: flow</p><p>wordplay عن المعنى، و flow عن الإيقاع.</p>"
   ],
   [
    "That line has a ___: it means two things at once.",
    "double meaning",
-   "<p>two things at once، حاجتين في نفس الوقت: double meaning.</p><p>وقبلها a، فالكلمة مفرد.</p>"
+   "<p>two things at once، حاجتين في نفس الوقت: double meaning</p><p>وقبلها a، فالكلمة مفرد.</p>"
   ]
  ],
  "quiz": [
@@ -155,7 +155,7 @@
     "question"
    ],
    1,
-   "<p>قال I'm the power cut على طول، من غير like: metaphor.</p><p>حط like قبلها وهتبقى simile. حرف جر واحد بيغيّر الاسم.</p>"
+   "<p>قال I'm the power cut على طول، من غير like: metaphor</p><p>حط like قبلها وهتبقى simile. حرف جر واحد بيغيّر الاسم.</p>"
   ],
   [
    "Which pair are homophones?",
@@ -195,29 +195,29 @@
   {
    "en": "You're not my rival, you're my fan",
    "ar": "إنت مش منافسي، إنت معجب بيّا",
-   "why": "<p>الترتيب: You're not my rival، وبعدها you're my fan.</p><p>الضربة كلها في fan: معجب، ومروحة. وعشان كده لازم تبقى آخر كلمة.</p>"
+   "why": "<p>الترتيب: You're not my rival، وبعدها you're my fan</p><p>الضربة كلها في fan: معجب، ومروحة. وعشان كده لازم تبقى آخر كلمة.</p>"
   },
   {
    "en": "Your verse is longer than the line at the bank",
    "ar": "الكوبليه بتاعك أطول من طابور البنك",
-   "why": "<p>الترتيب: Your verse is، وبعدها longer than، وبعدها the line at the bank.</p><p>line هنا طابور، وفي نفس الوقت سطر راب. لعبة جوه لعبة.</p>"
+   "why": "<p>الترتيب: Your verse is، وبعدها longer than، وبعدها the line at the bank</p><p>line هنا طابور، وفي نفس الوقت سطر راب. لعبة جوه لعبة.</p>"
   },
   {
    "en": "I'm the power cut in your summer",
    "ar": "أنا انقطاع الكهربا في صيفك",
-   "why": "<p>الترتيب: I'm the power cut، وبعدها in your summer.</p><p>من غير like، يبقى metaphor.</p>"
+   "why": "<p>الترتيب: I'm the power cut، وبعدها in your summer</p><p>من غير like، يبقى metaphor</p>"
   }
  ],
  "translate": [
   {
    "ar": "التمهيد الأول، والمفاجأة في آخر كلمة.",
    "en": "The setup comes first, and the surprise comes at the last word.",
-   "why": "<p>«الأول» = first، والتاني comes at the last word.</p><p>حقيقة، فالمضارع بالـ s.</p>"
+   "why": "<p>«الأول» = first، والتاني comes at the last word</p><p>حقيقة، فالمضارع بالـ s</p>"
   },
   {
    "ar": "الـ punchline المتأخر زي النكتة المتأخرة: محدش بيضحك.",
    "en": "A late punchline is like a late joke: nobody laughs.",
-   "why": "<p>«زي النكتة» = like a late joke. و«محدش بيضحك» = nobody laughs، من غير doesn't.</p>"
+   "why": "<p>«زي النكتة» = like a late joke. و«محدش بيضحك» = nobody laughs، من غير doesn't</p>"
   },
   {
    "ar": "الاستعارة بتضرب أقوى من التشبيه عشان أقصر وأكتر مباشرة.",

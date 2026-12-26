@@ -121,7 +121,7 @@
       {
        "left": "What do I have to give it?",
        "right": "Parameters",
-       "why": "<p>الـ parameters هي القيم اللي بتديها للـ function بين القوسين، ومكتوب جنب كل واحدة required أو optional.</p>"
+       "why": "<p>الـ parameters هي القيم اللي بتديها للـ function بين القوسين، ومكتوب جنب كل واحدة required أو optional</p>"
       },
       {
        "left": "What do I get back?",
@@ -138,7 +138,7 @@
     {
      "type": "fields",
      "q": "املا من الصفحة.",
-     "hint": "<p>أول معلومة في الجملة القصيرة تحت العنوان.</p><p>التانية في قسم Description، في الجملة اللي فيها to prevent.</p>",
+     "hint": "<p>أول معلومة في الجملة القصيرة تحت العنوان.</p><p>التانية في قسم Description، في الجملة اللي فيها to prevent</p>",
      "fields": [
       {
        "label": "It schedules a ___ event.",
@@ -168,7 +168,7 @@
        "accept": [
         "wp_next_scheduled"
        ],
-       "why": "<p>الجملة: Use wp_next_scheduled() to prevent duplicate events.</p><p>كلمة duplicate هي نفس شكوى كريم، فالجملة دي مفتاح الحل.</p>",
+       "why": "<p>الجملة: Use wp_next_scheduled() to prevent duplicate events</p><p>كلمة duplicate هي نفس شكوى كريم، فالجملة دي مفتاح الحل.</p>",
        "wrong": [
         {
          "is": [
@@ -192,7 +192,7 @@
   {
    "skill": "extract",
    "title": "محتاجة إيه وبترجّع إيه",
-   "lead": "انزل لقسم Parameters وقسم Return. ركّز في كلمتين: required و optional.",
+   "lead": "انزل لقسم Parameters وقسم Return. ركّز في كلمتين: required و optional",
    "lesson": "ai-p11",
    "links": [
     {
@@ -208,7 +208,7 @@
       {
        "text": "$timestamp",
        "right": true,
-       "why": "<p>مكتوب جنبه required. ده وقت أول مرة الحدث يشتغل، بصيغة Unix timestamp وبتوقيت UTC.</p>"
+       "why": "<p>مكتوب جنبه required. ده وقت أول مرة الحدث يشتغل، بصيغة Unix timestamp وبتوقيت UTC</p>"
       },
       {
        "text": "$recurrence",
@@ -243,7 +243,7 @@
       {
        "left": "$recurrence",
        "right": "How often the event repeats",
-       "why": "<p>الصفحة: How often the event should subsequently recur. قيمه الجاهزة: hourly و twicedaily و daily و weekly.</p>"
+       "why": "<p>الصفحة: How often the event should subsequently recur. قيمه الجاهزة: hourly و twicedaily و daily و weekly</p>"
       },
       {
        "left": "$hook",
@@ -264,15 +264,15 @@
       {
        "text": "false",
        "right": true,
-       "why": "<p>قسم Return: False or WP_Error on failure. واللي بيختار بينهم هو $wp_error.</p><p>قيمته الجاهزة false، يعني ماطلبتش WP_Error، فبترجع false.</p>"
+       "why": "<p>قسم Return: False or WP_Error on failure. واللي بيختار بينهم هو $wp_error</p><p>قيمته الجاهزة false، يعني ماطلبتش WP_Error، فبترجع false</p>"
       },
       {
        "text": "A WP_Error object",
-       "why": "<p>دي بترجع بس لو إنت بعتّ true في $wp_error.</p><p>في السؤال متساب على قيمته الجاهزة، وهي false.</p>"
+       "why": "<p>دي بترجع بس لو إنت بعتّ true في $wp_error</p><p>في السؤال متساب على قيمته الجاهزة، وهي false</p>"
       },
       {
        "text": "true",
-       "why": "<p>true معناها إن الجدولة <b>نجحت</b>: True if event successfully scheduled.</p>"
+       "why": "<p>true معناها إن الجدولة <b>نجحت</b>: True if event successfully scheduled</p>"
       },
       {
        "text": "The next timestamp",
@@ -310,8 +310,8 @@
    "questions": [
     {
      "type": "fields",
-     "q": "حدد كل قيمة في النداء على wp_schedule_event().",
-     "hint": "<p>القيم بنفس ترتيب الـ parameters في الصفحة: الوقت، وبعده التكرار، وبعده الـ hook.</p>",
+     "q": "حدد كل قيمة في النداء على wp_schedule_event()",
+     "hint": "<p>القيم بنفس ترتيب الـ parameters في الصفحة: الوقت، وبعده التكرار، وبعده الـ hook</p>",
      "fields": [
       {
        "label": "$timestamp = ___",
@@ -364,7 +364,7 @@
       {
        "text": "Page loads keep adding a new daily event.",
        "right": true,
-       "why": "<p>الـ hook اللي اسمه init بيشتغل مع كل صفحة، والكود بيضيف حدث من غير ما يسأل: فيه واحد قبله؟</p><p>صفحة الـ Cron بتقولها: if you call wp_schedule_event() multiple times, even with the same hook name, the event will be scheduled multiple times.</p>"
+       "why": "<p>الـ hook اللي اسمه init بيشتغل مع كل صفحة، والكود بيضيف حدث من غير ما يسأل: فيه واحد قبله؟</p><p>صفحة الـ Cron بتقولها: if you call wp_schedule_event() multiple times, even with the same hook name, the event will be scheduled multiple times</p>"
       },
       {
        "text": "The value daily means 14 times a day.",
@@ -405,7 +405,7 @@
       },
       {
        "text": "Use wp_schedule_single_event() instead.",
-       "why": "<p>دي للحدث اللي بيحصل <b>مرة واحدة</b>: a non-recurring event.</p><p>هتخسر التكرار اليومي اللي كريم طلب إنه يفضل.</p>"
+       "why": "<p>دي للحدث اللي بيحصل <b>مرة واحدة</b>: a non-recurring event</p><p>هتخسر التكرار اليومي اللي كريم طلب إنه يفضل.</p>"
       },
       {
        "text": "Change daily to weekly.",
@@ -492,7 +492,7 @@
          "regular*"
         ]
        ],
-       "tip": "<p>اكتب اسمها wp_schedule_event() وقول إنها بتجدول حدث بيتكرر: a recurring event.</p>"
+       "tip": "<p>اكتب اسمها wp_schedule_event() وقول إنها بتجدول حدث بيتكرر: a recurring event</p>"
       },
       {
        "name": "قلت السبب",

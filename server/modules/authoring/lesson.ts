@@ -3,10 +3,11 @@ import type { JsonObject } from "../../core/http/request.ts";
 import { BUILTIN_GRAMMAR_IDS, BUILTIN_LESSON_IDS, TRACK_IDS } from "./builtin.gen.ts";
 import { checkLevel, checkMixedText, GRAMMAR_ID, NEW_TRACK_HINT, type Checked, type CheckOptions } from "./common.ts";
 import { Report } from "./report.ts";
+import { uploadedLessonId } from "./shared/_schema/ids.gen.ts";
 import { LESSON_STEPS } from "./steps/index.ts";
 
 const HEADER = ["id", "ar", "lvl", "min", "intro", "drill"];
-export const lessonIdPattern = (trackIds: string[]): RegExp => new RegExp(`^(${trackIds.join("|")})-p[a-z0-9]+(-[a-z0-9]+)*$`);
+export const lessonIdPattern = uploadedLessonId;   // shared with the app (src/schema/shared/ids.ts)
 
 function checkHeader(lesson: JsonObject, trackIds: string[], report: Report): void {
   const { id, drill } = lesson;

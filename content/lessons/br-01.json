@@ -6,7 +6,7 @@
  "intro": "الـ <b>battle rap</b> منافسة بين رابرين قصاد بعض قدام جمهور: كل واحد بيقول سطور مقفّاة (<b>bars</b>) يحفّل بيها على التاني، والجمهور بصريخه هو الحَكَم. في الـ track ده هتتابع <b>Nour</b>، بنت بتحضر أول باتل في حياتها، وبتتعلم الصنعة من <b>Ziko</b> خطوة بخطوة. أول سلاح: القافية والنطق.",
  "note": {
   "title": "الكتابة ≠ النطق",
-  "html": "<p>في الإنجليزي ساعات كلمتين يتكتبوا مختلف بس نطقهم قافية واحدة:</p>\n<p class=\"en\"><b>night / light / bite / write</b> — كلهم بيتنطقوا «-ايت»</p>\n<p class=\"en\"><b>flow / though / go / know</b> — كلهم «-أو»</p>\n<p><b>حروف مابتتنطقش (silent)</b>:<br>\n<span class=\"en\"><b>k</b>now, <b>k</b>nife, <b>w</b>rite, ni<b>gh</b>t, ha<b>l</b>f, ta<b>l</b>k, lis<b>t</b>en</span><br>\nوالـ <b>h</b> مابتتنطقش في <span class=\"en\"><b>h</b>onest</span> و <span class=\"en\"><b>h</b>our</span> (عشان كده بنقول <span class=\"en\">an hour</span>).</p>\n<p>قول الكلمات دي بصوت عالي وحس بالإيقاع.</p>",
+  "html": "<p>في الإنجليزي ساعات كلمتين يتكتبوا مختلف بس نطقهم قافية واحدة:</p>\n<p class=\"en\"><b>night / light / bite / write</b> — كلهم بيتنطقوا «-ايت»</p>\n<p class=\"en\"><b>flow / though / go / know</b> — كلهم «-أو»</p>\n<p><b>حروف مابتتنطقش (silent)</b><br>\n<span class=\"en\"><b>k</b>now, <b>k</b>nife, <b>w</b>rite, ni<b>gh</b>t, ha<b>l</b>f, ta<b>l</b>k, lis<b>t</b>en</span><br>\nوالـ <b>h</b> مابتتنطقش في <span class=\"en\"><b>h</b>onest</span> و <span class=\"en\"><b>h</b>our</span> (عشان كده بنقول <span class=\"en\">an hour</span>)</p>\n<p>قول الكلمات دي بصوت عالي وحس بالإيقاع.</p>",
   "ex": [
    "Word rhymes with heard, but the spelling is different.",
    "True rhymes with do.",
@@ -30,7 +30,7 @@
    "rhyme",
    "قافية / يقفّي",
    "Night rhymes with light.",
-   "<p>آخر كلمتين صوتهم واحد: night و light. المهم الصوت، مش الحروف.</p><p>الـ h ساكتة: «رايم». وبعدها with.</p>"
+   "<p>آخر كلمتين صوتهم واحد: night و light. المهم الصوت، مش الحروف.</p><p>الـ h ساكتة: «رايم». وبعدها with</p>"
   ],
   [
    "bars",
@@ -82,7 +82,7 @@
  "skill": {
   "name": "صنعة القافية",
   "title": "نظام القافية: إزاي تخلي سطورك ليها إيقاع يشدّ الودن",
-  "html": "<p>القافية في الإنجليزي <b>بالصوت مش بالحروف</b>: <span class=\"en\">knife</span> و <span class=\"en\">life</span> قافية، و <span class=\"en\">fight</span> و <span class=\"en\">night</span> قافية، حتى لو الكتابة مختلفة. اسمع الكلمة بودنك قبل ما تحكم.</p>\n<p><b>نظامين لازم تعرفهم</b> (<span class=\"en\">rhyme scheme</span>):</p>\n<ul><li><b>AABB</b>: كل سطرين ورا بعض قافية واحدة. ده اللي عمله Blaze: <span class=\"en\">word / heard</span> وبعدين <span class=\"en\">friend / end</span>. سهل وواضح، بس متوقع.</li>\n<li><b>ABAB</b>: السطر الأول مع التالت، والتاني مع الرابع. ده اللي عمله Ziko: <span class=\"en\">sound / true / found / do</span>. الودن بتستنى القافية، فلما تيجي بتفرح أكتر.</li></ul>\n<p>💡 <b>سر Ziko</b>: القافية بتخلّي الناس تسمع، بس <b>الفكرة</b> هي اللي بتفجّرهم. Blaze قال عليه «هادي»، فـ Ziko بقى الحرف الساكت في <span class=\"en\">know</span>: مش سامعينه، بس من غيره الكلمة تبقى <span class=\"en\">now</span>. وحط الضربة في <b>آخر السطر</b>.</p>\n<p><b>في حياتك</b>: نفس الفكرة بتنفع في كابشن أو شعار أو أي جملة عايز الناس تفتكرها: جملة قصيرة، قافية بالصوت، والكلمة المهمة في الآخر.</p>",
+  "html": "<p>القافية في الإنجليزي <b>بالصوت مش بالحروف</b>: <span class=\"en\">knife</span> و <span class=\"en\">life</span> قافية، و <span class=\"en\">fight</span> و <span class=\"en\">night</span> قافية، حتى لو الكتابة مختلفة. اسمع الكلمة بودنك قبل ما تحكم.</p>\n<p><b>نظامين لازم تعرفهم</b> (<span class=\"en\">rhyme scheme</span>)</p>\n<ul><li><b>AABB</b>: كل سطرين ورا بعض قافية واحدة. ده اللي عمله Blaze: <span class=\"en\">word / heard</span> وبعدين <span class=\"en\">friend / end</span>. سهل وواضح، بس متوقع.</li>\n<li><b>ABAB</b>: السطر الأول مع التالت، والتاني مع الرابع. ده اللي عمله Ziko: <span class=\"en\">sound / true / found / do</span>. الودن بتستنى القافية، فلما تيجي بتفرح أكتر.</li></ul>\n<p>💡 <b>سر Ziko</b>: القافية بتخلّي الناس تسمع، بس <b>الفكرة</b> هي اللي بتفجّرهم. Blaze قال عليه «هادي»، فـ Ziko بقى الحرف الساكت في <span class=\"en\">know</span>: مش سامعينه، بس من غيره الكلمة تبقى <span class=\"en\">now</span>. وحط الضربة في <b>آخر السطر</b>.</p>\n<p><b>في حياتك</b>: نفس الفكرة بتنفع في كابشن أو شعار أو أي جملة عايز الناس تفتكرها: جملة قصيرة، قافية بالصوت، والكلمة المهمة في الآخر.</p>",
   "terms": [
    [
     "rhyme scheme",
@@ -102,22 +102,22 @@
   [
    "Night ___ with light.",
    "rhymes",
-   "<p>night و light آخرهم نفس الصوت، يبقى بيقفّوا مع بعض: rhymes.</p><p>كلمة Night هنا مفرد (كلمة واحدة)، فالفعل بالـ s، وبعده with.</p>"
+   "<p>night و light آخرهم نفس الصوت، يبقى بيقفّوا مع بعض: rhymes</p><p>كلمة Night هنا مفرد (كلمة واحدة)، فالفعل بالـ s، وبعده with</p>"
   ],
   [
    "The ___ went crazy when he finished.",
    "crowd",
-   "<p>مين اللي ممكن يتجنن بعد ما الرابر يخلص؟ الناس اللي بتتفرج: crowd.</p><p>الخصم opponent مش هيفرح أوي في اللحظة دي.</p>"
+   "<p>مين اللي ممكن يتجنن بعد ما الرابر يخلص؟ الناس اللي بتتفرج: crowd</p><p>الخصم opponent مش هيفرح أوي في اللحظة دي.</p>"
   ],
   [
    "His last ___ destroyed his opponent.",
    "punchline",
-   "<p>آخر حاجة قالها هي اللي دمّرت الخصم: punchline.</p><p>كلمة beat شغالة طول الأغنية، فمفيش «آخر beat».</p>"
+   "<p>آخر حاجة قالها هي اللي دمّرت الخصم: punchline</p><p>كلمة beat شغالة طول الأغنية، فمفيش «آخر beat»</p>"
   ],
   [
    "I love this ___. Turn the music up!",
    "beat",
-   "<p>عايز يعلّي المزيكا، يبقى بيتكلم عن الإيقاع: beat.</p>"
+   "<p>عايز يعلّي المزيكا، يبقى بيتكلم عن الإيقاع: beat</p>"
   ]
  ],
  "quiz": [
@@ -130,7 +130,7 @@
     "now"
    ],
    3,
-   "<p>اقراهم بصوت عالي: know، flow، though، كلهم آخرهم «أو» زي go. و now آخرها «آو» زي cow.</p><p>الكتابة هنا بتنصب عليك، لأن know و now فرقهم حرف واحد. صدّق ودنك.</p>"
+   "<p>اقراهم بصوت عالي: know، flow، though، كلهم آخرهم «أو» زي go. و now آخرها «آو» زي cow</p><p>الكتابة هنا بتنصب عليك، لأن know و now فرقهم حرف واحد. صدّق ودنك.</p>"
   ],
   [
    "In \"know\", which letter is silent?",
@@ -141,7 +141,7 @@
     "w"
    ],
    1,
-   "<p>زمان الإنجليز كانوا بينطقوا الـ k فعلًا، وبطّلوا، بس الكتابة فضلت.</p><p>أي كلمة أولها kn نفس الحكاية: knife، knee، knock.</p>"
+   "<p>زمان الإنجليز كانوا بينطقوا الـ k فعلًا، وبطّلوا، بس الكتابة فضلت.</p><p>أي كلمة أولها kn نفس الحكاية: knife، knee، knock</p>"
   ],
   [
    "In \"listen\", which letter is silent?",
@@ -174,36 +174,36 @@
     "No rhyme"
    ],
    1,
-   "<p>ادّي لكل صوت حرف: sound = A، و true = B، و found رجعت لـ A، و do رجعت لـ B. يبقى ABAB، زي خطوة رجل وخطوة رجل.</p><p>AABB يعني كل سطرين ورا بعض زي بعض، ودي كانت طريقة Blaze.</p>"
+   "<p>ادّي لكل صوت حرف: sound = A، و true = B، و found رجعت لـ A، و do رجعت لـ B. يبقى ABAB، زي خطوة رجل وخطوة رجل.</p><p>AABB يعني كل سطرين ورا بعض زي بعض، ودي كانت طريقة Blaze</p>"
   ]
  ],
  "order": [
   {
    "en": "I am the silent letter in know",
    "ar": "أنا الحرف الساكت في know",
-   "why": "<p>الترتيب: I am، وبعدها the silent letter، وبعدها in know.</p><p>silent قبل letter، لأن الصفة بتيجي قبل الاسم.</p>"
+   "why": "<p>الترتيب: I am، وبعدها the silent letter، وبعدها in know</p><p>silent قبل letter، لأن الصفة بتيجي قبل الاسم.</p>"
   },
   {
    "en": "You can't hear me but I'm always around",
    "ar": "مش سامعني، بس أنا موجود دايمًا",
-   "why": "<p>نفي الأول You can't hear me، وبعد but المفاجأة: I'm always around.</p><p>always بتقف بعد am.</p>"
+   "why": "<p>نفي الأول You can't hear me، وبعد but المفاجأة: I'm always around</p><p>always بتقف بعد am</p>"
   }
  ],
  "translate": [
   {
    "ar": "القافية بالصوت مش بالكتابة، فاسمع الكلمة الأول.",
    "en": "Rhyme is about sound, not spelling, so listen to the word first.",
-   "why": "<p>«بالصوت مش بالكتابة» = about sound, not spelling.</p><p>«اسمع الكلمة» = listen <b>to</b> the word، والـ to إجبارية.</p>"
+   "why": "<p>«بالصوت مش بالكتابة» = about sound, not spelling</p><p>«اسمع الكلمة» = listen <b>to</b> the word، والـ to إجبارية.</p>"
   },
   {
-   "ar": "الجمهور سكت ثانية، وبعدين انفجر بعد الـ punchline.",
+   "ar": "الجمهور سكت ثانية، وبعدين انفجر بعد الـ punchline",
    "en": "The crowd went silent for a second, then exploded after the punchline.",
-   "why": "<p>اتنين ماضي ورا بعض: went silent وبعدها exploded.</p><p>«لثانية» = for a second، حتى لو كانت خمسة.</p>"
+   "why": "<p>اتنين ماضي ورا بعض: went silent وبعدها exploded</p><p>«لثانية» = for a second، حتى لو كانت خمسة.</p>"
   },
   {
    "ar": "خصمه ابتسم وقال سطور بسيطة بس فيها فكرة.",
    "en": "His opponent smiled and said simple bars with a real idea.",
-   "why": "<p>said و smiled ماضي. said بتتنطق «سِد».</p><p>«فيها فكرة» = with a real idea. مش محتاج that have.</p>"
+   "why": "<p>said و smiled ماضي. said بتتنطق «سِد».</p><p>«فيها فكرة» = with a real idea. مش محتاج that have</p>"
   }
  ],
  "shadow": [

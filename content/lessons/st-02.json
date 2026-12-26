@@ -3,10 +3,10 @@
  "level": "B1",
  "ar": "التفاوض: «I'm out» ولا «Deal»؟",
  "min": 8,
- "intro": "الدرس اللي فات عمر قال «Deal» على طول. المرة دي <b>تامر</b> مش هيوافق بسهولة. بعد الـ pitch بييجي أحلى جزء: التفاوض. الـ Shark يقول «هديك الفلوس، بس عايز نسبة أكبر»، وصاحب المشروع يرد بعرض تاني، أو الـ Shark يقول <b>I'm out</b> (أنا مش داخل). هتتعلم عبارات التفاوض المؤدبة، وجمل «لو… هـ…» (conditionals).",
+ "intro": "الدرس اللي فات عمر قال «Deal» على طول. المرة دي <b>تامر</b> مش هيوافق بسهولة. بعد الـ pitch بييجي أحلى جزء: التفاوض. الـ Shark يقول «هديك الفلوس، بس عايز نسبة أكبر»، وصاحب المشروع يرد بعرض تاني، أو الـ Shark يقول <b>I'm out</b> (أنا مش داخل). هتتعلم عبارات التفاوض المؤدبة، وجمل «لو… هـ…» (conditionals)",
  "note": {
   "title": "لو… هـ… (الأول والتاني)",
-  "html": "<p><b>حاجة ممكن تحصل فعلًا</b> ← <span class=\"en\"><b>If + present, will</b></span><br>\n<span class=\"en\">If you give me 20%, I <b>will</b> invest.</span></p>\n<p><b>حاجة خيالية أو بعيدة</b> ← <span class=\"en\"><b>If + past, would</b></span><br>\n<span class=\"en\">If I <b>were</b> you, I <b>would</b> take the deal.</span> = لو أنا مكانك كنت خدت الصفقة.</p>\n<p>النوع الأول (<b>will</b>) غالبًا إنت عارفه. دلوقتي ضيف عليه النوع التاني (<b>would</b>).</p>",
+  "html": "<p><b>حاجة ممكن تحصل فعلًا</b> ← <span class=\"en\"><b>If + present, will</b></span><br>\n<span class=\"en\">If you give me 20%, I <b>will</b> invest.</span></p>\n<p><b>حاجة خيالية أو بعيدة</b> ← <span class=\"en\"><b>If + past, would</b></span><br>\n<span class=\"en\">If I <b>were</b> you, I <b>would</b> take the deal.</span> = لو أنا مكانك كنت خدت الصفقة.</p>\n<p>النوع الأول (<b>will</b>) غالبًا إنت عارفه. دلوقتي ضيف عليه النوع التاني (<b>would</b>)</p>",
   "ex": [
    "If you lower the price, I'll buy ten.",
    "If I were you, I'd accept the offer.",
@@ -24,25 +24,25 @@
    "counter-offer",
    "عرض مضاد",
    "He made a counter-offer of 25%.",
-   "<p>كلمة counter يعني «قصاد». هو قال 20%، وإنت رديت بـ 12%، يبقى ده counter-offer.</p><p>مش رفض ومش قبول. ده معناه «تعالى نكمّل كلام».</p>"
+   "<p>كلمة counter يعني «قصاد». هو قال 20%، وإنت رديت بـ 12%، يبقى ده counter-offer</p><p>مش رفض ومش قبول. ده معناه «تعالى نكمّل كلام».</p>"
   ],
   [
    "I'm out",
    "أنا مش داخل / انسحبت",
    "Sorry, it's too risky. I'm out.",
-   "<p>أشهر جملة في البرنامج. حرفيًا «أنا برّه»، يعني مش هدخل الصفقة دي.</p><p>وبتنفع في حياتك العادية: صحابك رايحين يجروا 6 الصبح؟ I'm out.</p><p>وعكسها I'm in، يعني «أنا معاكم».</p>"
+   "<p>أشهر جملة في البرنامج. حرفيًا «أنا برّه»، يعني مش هدخل الصفقة دي.</p><p>وبتنفع في حياتك العادية: صحابك رايحين يجروا 6 الصبح؟ I'm out</p><p>وعكسها I'm in، يعني «أنا معاكم».</p>"
   ],
   [
    "risky",
    "فيه مخاطرة",
    "Starting a new business is risky.",
-   "<p>من risk، يعني خطر أو مخاطرة. الحاجة risky، مش الشخص.</p><p>الشخص اللي بيخاطر من غير تفكير reckless.</p>"
+   "<p>من risk، يعني خطر أو مخاطرة. الحاجة risky، مش الشخص.</p><p>الشخص اللي بيخاطر من غير تفكير reckless</p>"
   ],
   [
    "accept",
    "يقبل",
    "I accept your offer.",
-   "<p>تقول آه لعرض أو دعوة. وفيه كلمة شبهها في النطق: except، ومعناها «ما عدا». خد بالك وإنت بتكتب.</p><p>وبعدها الحاجة على طول، من غير on ولا with.</p>"
+   "<p>تقول آه لعرض أو دعوة. وفيه كلمة شبهها في النطق: except، ومعناها «ما عدا». خد بالك وإنت بتكتب.</p><p>وبعدها الحاجة على طول، من غير on ولا with</p>"
   ],
   [
    "reject / turn down",
@@ -54,7 +54,7 @@
    "take a risk",
    "يخاطر",
    "You have to take risks to succeed.",
-   "<p>الفعل هنا take، مش do ولا make: take a risk.</p><p>ومن غير مخاطرة خالص مفيش مشروع، بس الشاطر بيحسبها الأول.</p>"
+   "<p>الفعل هنا take، مش do ولا make: take a risk</p><p>ومن غير مخاطرة خالص مفيش مشروع، بس الشاطر بيحسبها الأول.</p>"
   ]
  ],
  "gloss": [
@@ -90,27 +90,27 @@
   [
    "If you lower the price, I ___ two of them.",
    "will buy",
-   "<p>فيه If، وبعدها lower في المضارع. يعني الموضوع ممكن يحصل بجد: هتنزّل السعر، هشتري.</p><p>القاعدة هنا: If + مضارع، والنتيجة will + فعل.</p><p>لو كانت lowered كنا هنروح للخيال ونقول would buy.</p>"
+   "<p>فيه If، وبعدها lower في المضارع. يعني الموضوع ممكن يحصل بجد: هتنزّل السعر، هشتري.</p><p>القاعدة هنا: If + مضارع، والنتيجة will + فعل.</p><p>لو كانت lowered كنا هنروح للخيال ونقول would buy</p>"
   ],
   [
    "If I ___ you, I would accept the offer.",
    "were",
-   "<p>أنا عمري ما هبقى إنت، فالكلام خيال. والإنجليزي بيعلّم الخيال بماضي، وفي التعبير ده بيستخدم were حتى مع I.</p><p>هتسمع ناس بتقول If I was you في الكلام، بس If I were you هي الصح في أي امتحان أو إيميل.</p>"
+   "<p>أنا عمري ما هبقى إنت، فالكلام خيال. والإنجليزي بيعلّم الخيال بماضي، وفي التعبير ده بيستخدم were حتى مع I</p><p>هتسمع ناس بتقول If I was you في الكلام، بس If I were you هي الصح في أي امتحان أو إيميل.</p>"
   ],
   [
    "I'm sorry, it's too risky for me. I'm ___.",
    "out",
-   "<p>قال آسف، وقال إن فيها مخاطرة كبيرة عليه. الخطوة اللي بعدها إنه ينسحب: I'm out.</p><p>لو كتبت in، يبقى بيقول «ده خطر جدًا... أنا داخل!». جريء، بس مش منطقي مع I'm sorry.</p>"
+   "<p>قال آسف، وقال إن فيها مخاطرة كبيرة عليه. الخطوة اللي بعدها إنه ينسحب: I'm out</p><p>لو كتبت in، يبقى بيقول «ده خطر جدًا... أنا داخل!». جريء، بس مش منطقي مع I'm sorry</p>"
   ],
   [
    "She ___ the job offer because the salary was too low.",
    "turned down",
-   "<p>المرتب قليل، فرفضت: turned down. والحكاية خلصت (was too low)، فالفعل ماضي.</p><p>كلمة accepted كانت هتنفع لو الجملة فيها although بدل because.</p>"
+   "<p>المرتب قليل، فرفضت: turned down. والحكاية خلصت (was too low)، فالفعل ماضي.</p><p>كلمة accepted كانت هتنفع لو الجملة فيها although بدل because</p>"
   ],
   [
    "If I had more money, I ___ in your company.",
    "would invest",
-   "<p>كلمة had هنا مش بتتكلم عن زمان. هي بتقول «لو <b>كان</b> معايا»، يعني مامعيش.</p><p>الخيال نصه الأول ماضي ونصه التاني would: would invest.</p><p>قارنها بأول سؤال: If you lower ممكن يحصل، فكانت will.</p>"
+   "<p>كلمة had هنا مش بتتكلم عن زمان. هي بتقول «لو <b>كان</b> معايا»، يعني مامعيش.</p><p>الخيال نصه الأول ماضي ونصه التاني would: would invest</p><p>قارنها بأول سؤال: If you lower ممكن يحصل، فكانت will</p>"
   ]
  ],
  "quiz": [
@@ -145,7 +145,7 @@
     "have had"
    ],
    1,
-   "<p>المطر بكرة ممكن ييجي فعلًا، فإحنا في الواقع مش في الخيال. If + مضارع rains، والنتيجة will have.</p><p>لو كانت If it rained كنا هنختار would have.</p><p>وماتقولش If it will rain، حتى لو بنتكلم عن بكرة.</p>"
+   "<p>المطر بكرة ممكن ييجي فعلًا، فإحنا في الواقع مش في الخيال. If + مضارع rains، والنتيجة will have</p><p>لو كانت If it rained كنا هنختار would have</p><p>وماتقولش If it will rain، حتى لو بنتكلم عن بكرة.</p>"
   ],
   [
    "\"He made a counter-offer\" means…",
@@ -163,29 +163,29 @@
   {
    "en": "If I were you I would accept",
    "ar": "لو أنا مكانك، كنت وافقت",
-   "why": "<p>النص الخيالي الأول If I were you، وبعده النتيجة I would accept.</p><p>ممكن تقلبهم: I would accept if I were you. نفس المعنى.</p>"
+   "why": "<p>النص الخيالي الأول If I were you، وبعده النتيجة I would accept</p><p>ممكن تقلبهم: I would accept if I were you. نفس المعنى.</p>"
   },
   {
    "en": "Would you consider ten percent",
    "ar": "ممكن توافق على عشرة في المية؟",
-   "why": "<p>السؤال بيبدأ بـ Would، وبعدها you، وبعدها الفعل على أصله consider.</p><p>من غير to بعدها: consider ten percent، مش consider to ten percent.</p>"
+   "why": "<p>السؤال بيبدأ بـ Would، وبعدها you، وبعدها الفعل على أصله consider</p><p>من غير to بعدها: consider ten percent، مش consider to ten percent</p>"
   },
   {
    "en": "I'm sorry but I'm out",
    "ar": "آسف، بس أنا مش داخل",
-   "why": "<p>اعتذار، وبعده الحقيقة. بتبدأ بـ I'm sorry، وبعدها but، وبعدها I'm out.</p><p>كلمة but بتقلب الجو: كل اللي قبلها لطافة، والمهم اللي بعدها.</p>"
+   "why": "<p>اعتذار، وبعده الحقيقة. بتبدأ بـ I'm sorry، وبعدها but، وبعدها I'm out</p><p>كلمة but بتقلب الجو: كل اللي قبلها لطافة، والمهم اللي بعدها.</p>"
   }
  ],
  "translate": [
   {
    "ar": "لو إديتني خمستاشر في المية، هعمل الصفقة دلوقتي.",
    "en": "If you give me fifteen percent, I'll do the deal right now.",
-   "why": "<p>ده عرض حقيقي على الترابيزة، مش خيال. فبعد If مضارع عادي: give me.</p><p>والنتيجة I'll do the deal. «دلوقتي حالًا» = right now.</p><p>إحنا بالعربي بنقول «لو إديتني» بالماضي، فاوعى تترجمها gave.</p>"
+   "why": "<p>ده عرض حقيقي على الترابيزة، مش خيال. فبعد If مضارع عادي: give me</p><p>والنتيجة I'll do the deal. «دلوقتي حالًا» = right now</p><p>إحنا بالعربي بنقول «لو إديتني» بالماضي، فاوعى تترجمها gave</p>"
   },
   {
    "ar": "لو أنا مكانك، كنت قبلت العرض ده.",
    "en": "If I were you, I would accept this offer.",
-   "why": "<p>نصيحة من واحد حاطط نفسه مكانك: If I were you، والنتيجة I would accept.</p><p>الفعل بعد would على أصله، من غير ed ومن غير to.</p>"
+   "why": "<p>نصيحة من واحد حاطط نفسه مكانك: If I were you، والنتيجة I would accept</p><p>الفعل بعد would على أصله، من غير ed ومن غير to</p>"
   },
   {
    "ar": "ده فيه مخاطرة كبيرة بالنسبة لي، فأنا مش داخل.",
@@ -200,11 +200,11 @@
   },
   {
    "en": "If I were you, I'd take the deal.",
-   "why": "<p>If I were بتتلزق كأنها «إفايوير». وكلمة I'd خفيفة، مجرد d صغيرة بعد I.</p><p>الضغط على you وعلى take.</p>"
+   "why": "<p>If I were بتتلزق كأنها «إفايوير». وكلمة I'd خفيفة، مجرد d صغيرة بعد I</p><p>الضغط على you وعلى take</p>"
   },
   {
    "en": "It's too risky for me. I'm out.",
-   "why": "<p>اضغط على too وطوّلها شوية: toooo risky.</p><p>وبعدين سكتة، وبعدها I'm out بهدوء. الـ Sharks الكبار مابيزعقوش.</p>"
+   "why": "<p>اضغط على too وطوّلها شوية: toooo risky</p><p>وبعدين سكتة، وبعدها I'm out بهدوء. الـ Sharks الكبار مابيزعقوش.</p>"
   }
  ],
  "mission": [

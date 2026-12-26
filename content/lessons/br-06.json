@@ -29,7 +29,7 @@
    "fall off",
    "يقع / مستواه ينزل",
    "He used to be great, but he fell off.",
-   "<p>كان فوق ووقع. نجم وبقى محدش فاكره.</p><p>الماضي fell off، والتصريف التالت fallen off.</p>"
+   "<p>كان فوق ووقع. نجم وبقى محدش فاكره.</p><p>الماضي fell off، والتصريف التالت fallen off</p>"
   ],
   [
    "talk trash",
@@ -69,7 +69,7 @@
  "skill": {
   "name": "سرعة البديهة",
   "title": "تقلب الإهانة لصالحك: رد Ziko في 3 حركات",
-  "html": "<p>Venom قال كلام كتير وعالي، وZiko رد بـ 4 سطور بس وكسب. ليه؟ لأنه استخدم <b>3 حركات</b> تنفع في أي موقف:</p>\n<ol><li><b>اهدى واسمع</b>: ابتسامة وثانيتين سكوت. الهدوء بيقول للجمهور «أنا مش متهز» قبل ما تفتح بقك، وبيديك وقت تفكّر.</li>\n<li><b>خد كلمته واقلبها</b> (<span class=\"en\">flip</span>): Venom قال عليه «قديم»، فـ Ziko رد إن <span class=\"en\">old</span> قاعدة جوه <span class=\"en\">gold</span>. واسم Venom نفسه بقى ضده: تعبان مابيعضّش وكله نباح؟ ده كلب لابس بدلة تعبان. مش محتاج تألّف من الصفر، خصمك إداك المادة.</li>\n<li><b>اقفل بجملة قصيرة</b>: آخر سطر قصير وواضح، والكلمة المهمة في الآخر، زي ما اتعلمنا في درس الـ punchline.</li></ol>\n<p>⚠️ الشتيمة مش رد ذكي. بتقول للناس إنك اتضايقت، يعني الخصم كسب.</p>\n<p><b>في حياتك</b>: لو حد قال «إنجليزيتك وحشة»، جرّب: <span class=\"en\">Maybe. But it's better than yesterday, and that's enough for me.</span> هادي، بياخد كلامه، وبيقفل بثقة.</p>",
+  "html": "<p>Venom قال كلام كتير وعالي، وZiko رد بـ 4 سطور بس وكسب. ليه؟ لأنه استخدم <b>3 حركات</b> تنفع في أي موقف:</p>\n<ol><li><b>اهدى واسمع</b>: ابتسامة وثانيتين سكوت. الهدوء بيقول للجمهور «أنا مش متهز» قبل ما تفتح بقك، وبيديك وقت تفكّر.</li>\n<li><b>خد كلمته واقلبها</b> (<span class=\"en\">flip</span>): Venom قال عليه «قديم»، فـ Ziko رد إن <span class=\"en\">old</span> قاعدة جوه <span class=\"en\">gold</span>. واسم Venom نفسه بقى ضده: تعبان مابيعضّش وكله نباح؟ ده كلب لابس بدلة تعبان. مش محتاج تألّف من الصفر، خصمك إداك المادة.</li>\n<li><b>اقفل بجملة قصيرة</b>: آخر سطر قصير وواضح، والكلمة المهمة في الآخر، زي ما اتعلمنا في درس الـ punchline</li></ol>\n<p>⚠️ الشتيمة مش رد ذكي. بتقول للناس إنك اتضايقت، يعني الخصم كسب.</p>\n<p><b>في حياتك</b>: لو حد قال «إنجليزيتك وحشة»، جرّب: <span class=\"en\">Maybe. But it's better than yesterday, and that's enough for me.</span> هادي، بياخد كلامه، وبيقفل بثقة.</p>",
   "terms": [
    [
     "comeback",
@@ -91,7 +91,7 @@
  },
  "note": {
   "title": "too / enough / so / such في التحفيل",
-  "html": "<p><b class=\"en\">too</b> + صفة: <span class=\"en\">You're too slow.</span></p>\n<p>صفة + <b class=\"en\">enough</b>: <span class=\"en\">not sharp enough</span> · <b class=\"en\">enough</b> + اسم: <span class=\"en\">enough followers</span></p>\n<p><b class=\"en\">so</b> + صفة: <span class=\"en\">You talk so much.</span> · <b class=\"en\">such a</b> + صفة + اسم: <span class=\"en\">such a strong round</span></p>",
+  "html": "<p><b class=\"en\">too</b> + صفة: <span class=\"en\">You're too slow</span></p>\n<p>صفة + <b class=\"en\">enough</b>: <span class=\"en\">not sharp enough</span> · <b class=\"en\">enough</b> + اسم: <span class=\"en\">enough followers</span></p>\n<p><b class=\"en\">so</b> + صفة: <span class=\"en\">You talk so much.</span> · <b class=\"en\">such a</b> + صفة + اسم: <span class=\"en\">such a strong round</span></p>",
   "ex": [
    "You've got enough followers, but not enough bars.",
    "You're all bark and no bite.",
@@ -107,17 +107,17 @@
   [
    "He was the best, but in the last two years he ___.",
    "fell off",
-   "<p>كان الأحسن، وبعدين مستواه نزل: fell off.</p><p>stepped up عكسها، وكلمة but بتقول إن فيه نزول.</p>"
+   "<p>كان الأحسن، وبعدين مستواه نزل: fell off</p><p>stepped up عكسها، وكلمة but بتقول إن فيه نزول.</p>"
   ],
   [
    "This level is too high for you. It's out of your ___.",
    "league",
-   "<p>«أعلى منك» = too high for you، وبالتعبير: out of your league.</p>"
+   "<p>«أعلى منك» = too high for you، وبالتعبير: out of your league</p>"
   ],
   [
    "Everyone was talking about him. Too much ___.",
    "hype",
-   "<p>الكل بيتكلم، وكلمة Too much فيها نقد: hype.</p><p>hype مابتتعدّش، وعشان كده much مش many.</p>"
+   "<p>الكل بيتكلم، وكلمة Too much فيها نقد: hype</p><p>hype مابتتعدّش، وعشان كده much مش many</p>"
   ],
   [
    "Nobody believed in him, but he won. What a ___!",
@@ -146,7 +146,7 @@
     "You're good not enough."
    ],
    1,
-   "<p>enough بتيجي <b>بعد</b> الصفة: good enough. وقبل الاسم: enough money.</p><p>بالعربي «كفاية» مكانها حر، فعشان كده بنتوه.</p>"
+   "<p>enough بتيجي <b>بعد</b> الصفة: good enough. وقبل الاسم: enough money</p><p>بالعربي «كفاية» مكانها حر، فعشان كده بنتوه.</p>"
   ],
   [
    "\"It was ___ a strong round.\"",
@@ -157,7 +157,7 @@
     "enough"
    ],
    1,
-   "<p>بعد الفراغ فيه a واسم round، يبقى such: such a strong round.</p><p>so مابتحبش الأسماء: so strong وبس.</p>"
+   "<p>بعد الفراغ فيه a واسم round، يبقى such: such a strong round</p><p>so مابتحبش الأسماء: so strong وبس.</p>"
   ],
   [
    "Venom called Ziko old. What did Ziko do with that word?",
@@ -186,29 +186,29 @@
   {
    "en": "You are all bark and no bite",
    "ar": "إنت كلام كتير ومفيش فعل",
-   "why": "<p>الترتيب: You are، وبعدها all bark، وبعدها and no bite.</p><p>bark الأول دايمًا، زي ما الكلب بينبح قبل ما يعض. أو مايعضّش.</p>"
+   "why": "<p>الترتيب: You are، وبعدها all bark، وبعدها and no bite</p><p>bark الأول دايمًا، زي ما الكلب بينبح قبل ما يعض. أو مايعضّش.</p>"
   },
   {
    "en": "This stage is out of your league",
    "ar": "المسرح ده أعلى من مستواك",
-   "why": "<p>الترتيب: This stage is، وبعدها out of your league.</p>"
+   "why": "<p>الترتيب: This stage is، وبعدها out of your league</p>"
   },
   {
    "en": "You talk so much but say nothing",
    "ar": "بتتكلم كتير أوي بس مابتقولش حاجة",
-   "why": "<p>الترتيب: You talk so much، وبعدها but say nothing.</p><p>nothing نفي جاهز، فمن غير don't.</p>"
+   "why": "<p>الترتيب: You talk so much، وبعدها but say nothing</p><p>nothing نفي جاهز، فمن غير don't</p>"
   }
  ],
  "translate": [
   {
    "ar": "إنت بتتكلم كتير أوي، بس سطورك مش حادة كفاية.",
    "en": "You talk so much, but your bars aren't sharp enough.",
-   "why": "<p>«حادة كفاية» = sharp enough، بالترتيب ده.</p><p>«كتير أوي» مع فعل = so much.</p>"
+   "why": "<p>«حادة كفاية» = sharp enough، بالترتيب ده.</p><p>«كتير أوي» مع فعل = so much</p>"
   },
   {
    "ar": "ماتردش بشتيمة: خد كلمته واقلبها عليه.",
    "en": "Don't answer with an insult: take his word and flip it.",
-   "why": "<p>نهي Don't answer، وبعده أمرين take و flip.</p><p>النصيحة دي تنفع مع التعليقات، ومع حماتك كمان، بس بحذر.</p>"
+   "why": "<p>نهي Don't answer، وبعده أمرين take و flip</p><p>النصيحة دي تنفع مع التعليقات، ومع حماتك كمان، بس بحذر.</p>"
   },
   {
    "ar": "كانت رجعة قوية لدرجة إن القاعة كلها انفجرت.",
@@ -223,7 +223,7 @@
   },
   {
    "en": "A snake that only barks is a dog in a costume.",
-   "why": "<p>سطر طويل لحد dog، وبعدها in a costume أبطأ.</p><p>snake: «سنيك»، من غير «إ» قبل الـ s.</p>"
+   "why": "<p>سطر طويل لحد dog، وبعدها in a costume أبطأ.</p><p>snake: «سنيك»، من غير «إ» قبل الـ s</p>"
   },
   {
    "en": "It wasn't just a win. It was a comeback.",

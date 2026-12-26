@@ -6,7 +6,7 @@
  "en": "much / many / a few / a little",
  "ar": "كتير وقليل: much ولا many؟",
  "hook": "الفلوس والوقت مابيتعدّوش (<b>much</b>)، والعملا والدولارات بيتعدّوا (<b>many</b>). الفرق ده بيبان في أي كلام بيزنس.",
- "rule": "<div class=\"formula\">يتعدّ → <i>many / a few</i><br>مايتعدّش → <i>much / a little</i><br>الاتنين → <i>a lot of / some</i></div>\n<p>اسأل: أقدر أقول واحد، اتنين، تلاتة من الحاجة دي؟</p>\n<p><b>يتعدّ (customers, orders, questions):</b></p>\n<ul><li>كتير: many customers.</li><li>كام واحد: a few orders.</li><li>السؤال: How many?</li></ul>\n<p><b>مايتعدّش (money, time, advice):</b></p>\n<ul><li>كتير: much money.</li><li>شوية: a little advice.</li><li>السؤال: How much؟ وده كمان سؤال السعر.</li></ul>\n<p><b>ينفع مع الاتنين:</b></p>\n<ul><li>a lot of و some.</li></ul>\n<p>⚠️ كلمات بتتعدّ في العربي ومابتتعدّش في الإنجليزي: information و advice و experience و feedback. مابتاخدش a ولا s في الآخر.</p>\n<p>⚠️ money نفسها مابتتعدّش، لكن dollars بتتعدّ: much money بس many dollars.</p>\n<p>💡 في الجمل المثبتة a lot of طبيعية أكتر من much: She has a lot of experience.</p>",
+ "rule": "<div class=\"formula\">يتعدّ → <i>many / a few</i><br>مايتعدّش → <i>much / a little</i><br>الاتنين → <i>a lot of / some</i></div>\n<p>اسأل: أقدر أقول واحد، اتنين، تلاتة من الحاجة دي؟</p>\n<p><b>يتعدّ (customers, orders, questions)</b></p>\n<ul><li>كتير: many customers</li><li>كام واحد: a few orders</li><li>السؤال: How many?</li></ul>\n<p><b>مايتعدّش (money, time, advice)</b></p>\n<ul><li>كتير: much money</li><li>شوية: a little advice</li><li>السؤال: How much؟ وده كمان سؤال السعر.</li></ul>\n<p><b>ينفع مع الاتنين:</b></p>\n<ul><li>a lot of و some</li></ul>\n<p>⚠️ كلمات بتتعدّ في العربي ومابتتعدّش في الإنجليزي: information و advice و experience و feedback. مابتاخدش a ولا s في الآخر.</p>\n<p>⚠️ money نفسها مابتتعدّش، لكن dollars بتتعدّ: much money بس many dollars</p>\n<p>💡 في الجمل المثبتة a lot of طبيعية أكتر من much: She has a lot of experience.</p>",
  "ex": [
   "How many customers do you have?",
   "We don't have much money.",
@@ -21,7 +21,7 @@
     "lot"
    ],
    "عندك كام عميل؟",
-   "<p>تقدر تعدّهم: عميل، اتنين، تلاتة. يبقى many.</p><p>much للحاجات اللي بتتكال أو بتتقاس، زي الوقت والمايه.</p>"
+   "<p>تقدر تعدّهم: عميل، اتنين، تلاتة. يبقى many</p><p>much للحاجات اللي بتتكال أو بتتقاس، زي الوقت والمايه.</p>"
   ],
   [
    "We don't have {much} money left.",
@@ -31,7 +31,7 @@
     "few of"
    ],
    "مافاضلش معانا فلوس كتير.",
-   "<p>غريبة، صح؟ الفلوس بتتعدّ على إيدك، بس كلمة money في الإنجليزي كتلة واحدة: much money.</p><p>اللي بتتعدّ dollars و pounds.</p>"
+   "<p>غريبة، صح؟ الفلوس بتتعدّ على إيدك، بس كلمة money في الإنجليزي كتلة واحدة: much money</p><p>اللي بتتعدّ dollars و pounds</p>"
   ],
   [
    "I need {a little} advice.",
@@ -41,7 +41,7 @@
     "an"
    ],
    "محتاج شوية نصيحة.",
-   "<p>advice نصيحة، ومع ذلك مفيش advices ولا an advice. يبقى a little، «شوية».</p><p>وعند أي عيلة مصرية، عمرها ما بتبقى little.</p>"
+   "<p>advice نصيحة، ومع ذلك مفيش advices ولا an advice. يبقى a little، «شوية».</p><p>وعند أي عيلة مصرية، عمرها ما بتبقى little</p>"
   ],
   [
    "We got {a few} orders yesterday.",
@@ -51,7 +51,7 @@
     "little of"
    ],
    "جالنا كام أوردر امبارح.",
-   "<p>orders جمع وبيتعدّ: a few، يعني «كام واحد».</p><p>a little للكتلة، زي a little sugar.</p>"
+   "<p>orders جمع وبيتعدّ: a few، يعني «كام واحد».</p><p>a little للكتلة، زي a little sugar</p>"
   ],
   [
    "How {much} time do you need?",
@@ -61,7 +61,7 @@
     "lot"
    ],
    "محتاج وقت قد إيه؟",
-   "<p>الوقت مابتقولش عليه وقت، وقتين: How much time.</p><p>times بالـ s موجودة، بس معناها «مرات».</p>"
+   "<p>الوقت مابتقولش عليه وقت، وقتين: How much time</p><p>times بالـ s موجودة، بس معناها «مرات».</p>"
   ],
   [
    "There aren't {many} investors in this niche.",
@@ -81,7 +81,7 @@
     "much of"
    ],
    "عندها خبرة كبيرة في التسويق.",
-   "<p>experience هنا «خبرة»، كتلة، والجملة مثبتة: a lot of.</p><p>experiences بالجمع معناها «تجارب»، زي السفر والحب والفشل.</p>"
+   "<p>experience هنا «خبرة»، كتلة، والجملة مثبتة: a lot of</p><p>experiences بالجمع معناها «تجارب»، زي السفر والحب والفشل.</p>"
   ],
   [
    "How {much} does it cost?",
@@ -91,7 +91,7 @@
     "few"
    ],
    "بكام؟",
-   "<p>السعر فلوس، والفلوس بتاخد much: How much.</p>"
+   "<p>السعر فلوس، والفلوس بتاخد much: How much</p>"
   ],
   [
    "I have {a few} questions about the deal.",
@@ -111,7 +111,7 @@
     "lot"
    ],
    "الطباخين الكتير بيبوّظوا الأكلة.",
-   "<p>طباخين كتير، كل واحد حط ملح. cooks بتتعدّ، فـ Too many.</p><p>مثل إنجليزي معناه إن لو الكل اتدخل، الشغل بيبوظ.</p>"
+   "<p>طباخين كتير، كل واحد حط ملح. cooks بتتعدّ، فـ Too many</p><p>مثل إنجليزي معناه إن لو الكل اتدخل، الشغل بيبوظ.</p>"
   ],
   [
    "We got {a lot of} feedback from users.",

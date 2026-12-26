@@ -1,5 +1,7 @@
 // Server-side text hygiene (server/modules/authoring/text): every rule, idempotence, and "never damages correct text".
+import { readdirSync, readFileSync } from "node:fs";
 import { BIDI_VER, normalizeBidi as normalizeText, normalizeContent } from "./lib/server.mjs";
+import { englishEndings } from "../server/modules/authoring/text/normalize.ts";
 let pass = 0, fail = 0;
 const eq = (name, got, want) => { if (got === want) pass++; else { fail++; console.log(`FAIL ${name}\n  got:  ${JSON.stringify(got)}\n  want: ${JSON.stringify(want)}`); } };
 const n = s => normalizeText(s).text;
@@ -39,6 +41,20 @@ eq("object: strings fixed at any depth", JSON.stringify(c.data), JSON.stringify(
 eq("object: fixes counted", c.fixes.length, 4);
 eq("object: summary by rule", JSON.stringify(c.summary.by_rule), JSON.stringify({ W2: 2, W8: 1, W2b: 1 }));
 eq("object: clean input gives no summary", normalizeContent({ a: "نص سليم." }).summary, null);
+// W6: the «.»/«:» after a short English ending of an Arabic line goes (it would land glued to the far left)
+eq("W6 colon after a term", n("<p><b>يبقى have / has + V3:</b></p>"), "<p><b>يبقى have / has + V3</b></p>");
+eq("W6 dot after a short example", n("<li>حاجة معروفة: the window.</li>"), "<li>حاجة معروفة: the window</li>");
+eq("W6 plain text", n("سطر بيخلص بـ Deal."), "سطر بيخلص بـ Deal");
+eq("W6 a whole English sentence keeps its dot", n("<p>زي: I found a bug in the login page.</p>"), "<p>زي: I found a bug in the login page.</p>");
+eq("W6 abbreviation kept", n("<p>وغيرهم etc.</p>"), "<p>وغيرهم etc.</p>");
+eq("W6 Arabic line kept", n("<p>جملة عربي خالص.</p>"), "<p>جملة عربي خالص.</p>");
+{ // the built-in content holds none (content/: the one source of the lessons, units and labs shipped with the app)
+  const found = [];
+  const walk = (v, at) => typeof v === "string" ? englishEndings(v).forEach(([, line]) => found.push(`${at}: …${line.slice(-50)}`))
+    : Array.isArray(v) ? v.forEach((x, i) => walk(x, `${at}[${i}]`)) : v && typeof v === "object" ? Object.entries(v).forEach(([k, x]) => k !== "code" && walk(x, `${at}.${k}`)) : null;
+  for (const dir of ["lessons", "grammar", "labs"]) for (const f of readdirSync(new URL(`../content/${dir}`, import.meta.url)).filter(x => x.endsWith(".json"))) walk(JSON.parse(readFileSync(new URL(`../content/${dir}/${f}`, import.meta.url), "utf8")), f);
+  eq("W6 built-in content: no Arabic line ends with English + mark", found.slice(0, 5).join("\n"), "");
+}
 eq("version is a positive integer", Number.isInteger(BIDI_VER) && BIDI_VER > 0, true);
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -6,7 +6,7 @@
  "en": "will / going to / present continuous",
  "ar": "المستقبل: will ولا going to؟",
  "hook": "المستثمر عايز يعرف خطتك. <b>going to</b> = خطة متقررة، و<b>will</b> = قرار لحظي أو توقع أو وعد.",
- "rule": "<div class=\"formula\">خطة متقررة → <i>going to</i><br>قرار دلوقتي أو وعد → <i>will</i><br>ميعاد متحدد → <i>I'm meeting</i></div>\n<p>التلاتة معناهم «هـ» بالعربي، والفرق في <b>إمتى قررت</b>.</p>\n<p><b>going to:</b></p>\n<ul><li>حاجة كنت مقررها قبل ما تتكلم: We're going to open a second store.</li><li>توقع عليه دليل قدامك: Look at those numbers! It's going to fail.</li></ul>\n<p><b>will:</b></p>\n<ul><li>قرار طلع في اللحظة: OK, I'll take it!</li><li>وعد: I promise I will pay you back.</li><li>رأي أو توقع عام، غالبًا مع I think: AI will change everything.</li></ul>\n<p><b>المضارع المستمر:</b></p>\n<ul><li>ميعاد متفق عليه، ليه يوم أو ساعة: I'm meeting them on Monday.</li></ul>\n<p>⚠️ بعد will الفعل بييجي على طول من غير to، والنفي منها won't. أما going to فلازم قبلها am / is / are.</p>",
+ "rule": "<div class=\"formula\">خطة متقررة → <i>going to</i><br>قرار دلوقتي أو وعد → <i>will</i><br>ميعاد متحدد → <i>I'm meeting</i></div>\n<p>التلاتة معناهم «هـ» بالعربي، والفرق في <b>إمتى قررت</b>.</p>\n<p><b>going to:</b></p>\n<ul><li>حاجة كنت مقررها قبل ما تتكلم: We're going to open a second store.</li><li>توقع عليه دليل قدامك: Look at those numbers! It's going to fail.</li></ul>\n<p><b>will:</b></p>\n<ul><li>قرار طلع في اللحظة: OK, I'll take it!</li><li>وعد: I promise I will pay you back.</li><li>رأي أو توقع عام، غالبًا مع I think: AI will change everything.</li></ul>\n<p><b>المضارع المستمر:</b></p>\n<ul><li>ميعاد متفق عليه، ليه يوم أو ساعة: I'm meeting them on Monday.</li></ul>\n<p>⚠️ بعد will الفعل بييجي على طول من غير to، والنفي منها won't. أما going to فلازم قبلها am / is / are</p>",
  "ex": [
   "We're going to open a second factory next year.",
   "OK, I'll give you 100k for 20%.",
@@ -21,7 +21,7 @@
     "go to"
    ],
    "السنة الجاية هنفتح فرع تاني.",
-   "<p>الفرع التاني خطة متقررة من بدري، مش فكرة طلعت دلوقتي: going to.</p><p>قبل الفراغ فيه we're، فمحتاجين going to كاملة وبعدها الفعل على أصله. going لوحدها ناقصها to.</p>"
+   "<p>الفرع التاني خطة متقررة من بدري، مش فكرة طلعت دلوقتي: going to</p><p>قبل الفراغ فيه we're، فمحتاجين going to كاملة وبعدها الفعل على أصله. going لوحدها ناقصها to</p>"
   ],
   [
    "\"That's a great offer.\" \"OK, I{'ll} take it!\"",
@@ -31,7 +31,7 @@
     "'d"
    ],
    "«عرض حلو» – «خلاص، موافق!»",
-   "<p>سمع العرض ووافق في نفس الثانية. القرار اللي بيتولد وإنت بتتكلم بياخد will: I'll take it.</p><p>لو قال I'm going to take it، يبقى كان مقرر قبل ما يسمع العرض أصلًا.</p>"
+   "<p>سمع العرض ووافق في نفس الثانية. القرار اللي بيتولد وإنت بتتكلم بياخد will: I'll take it</p><p>لو قال I'm going to take it، يبقى كان مقرر قبل ما يسمع العرض أصلًا.</p>"
   ],
   [
    "I'm {meeting} the investors on Monday at 10.",
@@ -41,7 +41,7 @@
     "will meeting"
    ],
    "عندي ميعاد مع المستثمرين الاتنين الساعة 10.",
-   "<p>يوم الاتنين الساعة 10، والناس عارفة وموافقة. ميعاد مكتوب في الأجندة بياخد مضارع مستمر: I'm meeting.</p><p>يعني ing مش دايمًا «دلوقتي». لو فيه معاد متفق عليه، بتبقى مستقبل.</p>"
+   "<p>يوم الاتنين الساعة 10، والناس عارفة وموافقة. ميعاد مكتوب في الأجندة بياخد مضارع مستمر: I'm meeting</p><p>يعني ing مش دايمًا «دلوقتي». لو فيه معاد متفق عليه، بتبقى مستقبل.</p>"
   ],
   [
    "I promise I {will} pay you back.",
@@ -51,7 +51,7 @@
     "going to"
    ],
    "أوعدك هرجّعلك الفلوس.",
-   "<p>I promise وراها وعد، والوعد بياخد will.</p><p>وبعد will الفعل على طول، من غير to.</p>"
+   "<p>I promise وراها وعد، والوعد بياخد will</p><p>وبعد will الفعل على طول، من غير to</p>"
   ],
   [
    "Look at those numbers! This company {is going to} fail.",
@@ -61,7 +61,7 @@
     "going to"
    ],
    "بص على الأرقام دي! الشركة دي هتفشل.",
-   "<p>الأرقام قدام عينك بتصرخ. توقع عليه دليل شايفه: is going to.</p><p>زي ما تبص على السحاب الأسود وتقول It's going to rain.</p>"
+   "<p>الأرقام قدام عينك بتصرخ. توقع عليه دليل شايفه: is going to</p><p>زي ما تبص على السحاب الأسود وتقول It's going to rain.</p>"
   ],
   [
    "I think AI {will} change every industry.",
@@ -71,7 +71,7 @@
     "shall to"
    ],
    "أعتقد إن الـ AI هيغيّر كل صناعة.",
-   "<p>I think يعني ده رأيه، مش خطة ومش دليل قدامه: will.</p><p>going to ناقصها is قبلها عشان تنفع.</p>"
+   "<p>I think يعني ده رأيه، مش خطة ومش دليل قدامه: will</p><p>going to ناقصها is قبلها عشان تنفع.</p>"
   ],
   [
    "\"The phone is ringing.\" \"I{'ll} get it.\"",
@@ -81,7 +81,7 @@
     "'d"
    ],
    "«التليفون بيرن» – «هرد أنا».",
-   "<p>التليفون رن <b>دلوقتي</b>، ومحدش كان مخطط يرد: I'll get it.</p><p>get هنا معناها يرد أو يفتح الباب.</p>"
+   "<p>التليفون رن <b>دلوقتي</b>، ومحدش كان مخطط يرد: I'll get it</p><p>get هنا معناها يرد أو يفتح الباب.</p>"
   ],
   [
    "What {are you going to do} with the money?",
@@ -91,7 +91,7 @@
     "you going to do"
    ],
    "هتعمل إيه بالفلوس؟",
-   "<p>الفلوس معاه، وبيسأله عن خطته: are you going to do.</p><p>في السؤال are بتنط قدام you. من غيرها، زي آخر اختيار، دي عامية جدًا.</p>"
+   "<p>الفلوس معاه، وبيسأله عن خطته: are you going to do</p><p>في السؤال are بتنط قدام you. من غيرها، زي آخر اختيار، دي عامية جدًا.</p>"
   ],
   [
    "We{'re launching} the new app tomorrow — everything's ready.",
@@ -101,7 +101,7 @@
     "are launch"
    ],
    "هنطلق الأبلكيشن بكرة، كل حاجة جاهزة.",
-   "<p>بكرة، وكل حاجة جاهزة. ميعاد متقفل: We're launching.</p><p>will launching مابتركبش، لأن بعد will الفعل على أصله.</p>"
+   "<p>بكرة، وكل حاجة جاهزة. ميعاد متقفل: We're launching</p><p>will launching مابتركبش، لأن بعد will الفعل على أصله.</p>"
   ],
   [
    "Don't worry, I {won't} tell anyone.",
@@ -111,7 +111,7 @@
     "not will"
    ],
    "ماتقلقش، مش هقول لحد.",
-   "<p>بيوعدك دلوقتي إنه مش هيقول: won't، وهي will not.</p><p>don't tell معناها عمومًا مابيقولش، كعادة. وإنت محتاج وعد على السر ده بالذات.</p>"
+   "<p>بيوعدك دلوقتي إنه مش هيقول: won't، وهي will not</p><p>don't tell معناها عمومًا مابيقولش، كعادة. وإنت محتاج وعد على السر ده بالذات.</p>"
   ],
   [
    "She has decided. She{'s going to} quit her job.",

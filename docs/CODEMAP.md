@@ -5,7 +5,7 @@
 | الفولدر | مسؤول عن | الملفات |
 |---|---|---|
 | `src/` | (مفيش README) | `vite-env.d.ts` |
-| `src/exercises/` | أنواع الأسئلة والمحتوى: فولدر لكل نوع، والـ registry متولّد | `README.md`، `anyUpload.test.ts`، `legacyLesson.ts`، `loadLesson.test.ts`، `loadLesson.ts`، `playable.ts`، `registry.test.ts`، `reveal.test.tsx`، `validate.ts` |
+| `src/exercises/` | أنواع الأسئلة والمحتوى: فولدر لكل نوع، والـ registry متولّد | `README.md`، `anyUpload.test.ts`، `contract.test.ts`، `legacyLesson.ts`، `loadLesson.test.ts`، `loadLesson.ts`، `playable.ts`، `registry.test.ts`، `reveal.test.tsx`، `validate.ts` |
 | `src/exercises/_article/` | `_article/`: المقالة | `README.md`، `article.ts` |
 | `src/exercises/_ask/` | `_ask/`: سؤال واحد بره الدرس | `AskMistake.module.css`، `AskMistake.tsx`، `Mcq.module.css`، `Mcq.tsx`، `README.md`، `Verdict.module.css`، `Verdict.tsx`، `whyOf.ts`، `wordWhys.test.ts`، `wordWhys.ts` |
 | `src/exercises/_core/` | `src/exercises/_core/`: اللي كل الأنواع بتشاركه | `MeaningCard.module.css`، `MeaningCard.tsx`، `MicButton.module.css`، `MicButton.tsx`، `MicDownload.test.tsx`، `MicDownload.tsx`، `MicNote.module.css`، `MicNote.tsx`، `README.md`، `SpeakButton.module.css`، `SpeakButton.tsx`، `builtin.fixture.ts`، `capabilities.tsx`، `compare.test.ts`، `compare.ts`، `everyWhy.test.ts`، `hints.test.ts`، `hints.ts`، `kind.ts`، `legacyWhy.ts`، `normalize.test.ts`، `normalize.ts`، `numbers.ts`، `options.ts`، `random.ts`، `useListen.ts`، `useReadAloud.ts`، `view.ts`، `wordWhy.ts` |
@@ -54,6 +54,7 @@
 | `src/pages/start/` | (مفيش README) | `StartPage.tsx`، `index.html`، `main.tsx` |
 | `src/pages/topics/` | (مفيش README) | `TopicsPage.tsx`، `index.html`، `main.tsx` |
 | `src/schema/` | `src/schema/` — شكل البيانات (Zod) | `README.md`، `catalog.ts`، `grammar.ts`، `lesson.ts`، `level.ts`، `mistake.ts`، `result.ts`، `step.ts`، `text.ts`، `tolerant.ts` |
+| `src/schema/shared/` | (مفيش README) | `englishSentence.ts`، `ids.ts` |
 | `src/services/` | `src/services/`: الخدمات من غير UI | `README.md`، `app.ts`، `contracts.ts`، `session.test.ts`، `session.ts` |
 | `src/services/api/` | api: المكان الوحيد اللي بيعمل fetch. بيرجّع ApiResult، وفيه timeout وتوكن الدخول | `README.md`، `api.test.ts`، `api.ts` |
 | `src/services/audio/` | audio: النطق وأصوات الصح والغلط (`Audio` في `contracts.ts`) | `README.md`، `audio.test.ts`، `audio.ts`، `cache.test.ts`، `cache.ts`، `canSpeak.ts`، `fakes.ts`، `loader.test.ts`، `loader.ts`، `pad.test.ts`، `pad.ts`، `sfx.test.ts`، `sfx.ts`، `speed.ts`، `text.test.ts`، `text.ts`، `tts.test.ts`، `tts.ts`، `unlock.ts`، `voice.test.ts`، `voice.ts`، `warm.test.ts`، `warm.ts`، `win.test.ts`، `win.ts` |

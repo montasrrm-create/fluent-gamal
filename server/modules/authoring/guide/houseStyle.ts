@@ -73,7 +73,8 @@ Read it back as the learner: would you want to know what comes next? If a part i
   it REJECTS English-word + الـ + English-word, which no machine can reorder; the app isolates English runs itself, so NEVER add <bdi>, dir= or
   invisible direction marks; stored content is normalized again whenever it is served): an Arabic sentence takes Arabic punctuation ، ؛ ؟ (an English sentence or quote keeps its own);
   keep a multi-word English term whole in English order ("عن الـSystem Architecture", never "عن Architecture الـSystem");
-  do not end an Arabic clause on an English word followed by . or : (reword so an Arabic word comes last: "الحرف up معناه لفوق.", not "up: لفوق");
+  do not end an Arabic line on a few English words followed by . or : (that mark lands glued to the far left, ":have / has + V3"; the server DROPS it
+  and reports rule W6): reword so an Arabic word comes last ("يبقى نستخدم have / has + V3 بالشكل ده:", "الحرف up معناه لفوق."); a whole English sentence keeps its own mark;
   put an Arabic word between two separate English names; digits are 0-9 (no ٠-٩).
 
 `;

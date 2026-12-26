@@ -38,6 +38,16 @@
   font-size: 1.05rem;
 }
 
+.sm {
+  min-block-size: calc(var(--tap) * 0.8);
+  padding-inline: var(--space-2);
+}
+
+.sm.iconOnly {
+  inline-size: calc(var(--tap) * 0.8);
+  padding-inline: 0;
+}
+
 .block {
   inline-size: 100%;
 }

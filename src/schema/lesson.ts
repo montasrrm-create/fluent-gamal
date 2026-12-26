@@ -5,8 +5,9 @@ import { z } from "zod";
 import { Level } from "./level";
 import { arabic, english, pair, rich } from "./text";
 import { RawStep } from "./step";
+import { GRAMMAR_ID, LESSON_ID, TRACK_ID } from "./shared/ids";
 
-export const LessonId = z.string().regex(/^[a-z][a-z0-9]{1,11}-(?:p)?[a-z0-9]+(?:-[a-z0-9]+)*$/, 'like "hp-01", "br-p03" or "llm-p01"');
+export const LessonId = z.string().regex(LESSON_ID, 'like "hp-01", "br-p03" or "llm-p01"');
 
 /** [English, Arabic, example sentence?] */
 export const Word = z.tuple([english(40), arabic(80, 1), english(200).optional()]);
@@ -14,7 +15,7 @@ export type Word = z.infer<typeof Word>;
 
 export const Lesson = z.object({
   id: LessonId,
-  track: z.string().regex(/^[a-z][a-z0-9]{1,11}$/),            // the same track ids the server accepts (2 to 12)
+  track: z.string().regex(TRACK_ID),                            // shared/ids.ts: the same rule as the server
   lvl: Level,
   title: arabic(120),
   titleEn: english(120).optional(),
@@ -23,7 +24,7 @@ export const Lesson = z.object({
   words: z.array(Word).min(4).max(14),
   gloss: z.array(pair(60, 120)).max(40).optional(),
   /** the grammar unit practised in the middle of the lesson (a short round after the quiz) */
-  drill: z.string().regex(/^g-[a-z0-9-]+$/).optional(),
+  drill: z.string().regex(GRAMMAR_ID).optional(),
   steps: z.array(RawStep).min(1).max(40),
 }).strict();
 export type Lesson = z.infer<typeof Lesson>;

@@ -87,7 +87,7 @@
    "data": {
     "name": "فن الدردشة (small talk)",
     "title": "إزاي الكلام مايقفش: جاوب، زوّد تفصيلة، رجّع السؤال",
-    "html": "<p>الدردشة بتموت لما حد يرد بكلمة: <span class=\"en\">\"Do you like your job?\" \"Yes.\"</span> وبعدين سكوت محرج. Omar ماشي على معادلة بسيطة:</p>\n<ol><li><b>جاوب</b>: <span class=\"en\">I'm a developer.</span></li>\n<li><b>زوّد تفصيلة</b>: <span class=\"en\">I build websites and apps, mostly for small businesses.</span> التفصيلة بتدّي اللي قدامك حاجة يمسك فيها.</li>\n<li><b>رجّع السؤال</b>: <span class=\"en\">What about you?</span> / <span class=\"en\">How do you deal with that?</span></li></ol>\n<p>💡 ولو وقفت على كلمة، ماتسكتش: <span class=\"en\">How can I say this…</span> بتكسبك ثانيتين، والناس بتشوفك بتفكر مش تايه.</p>\n<p>⚠️ السؤال المفتوح (<span class=\"en\">What / How / Why</span>) بيفتح كلام، والمقفول (<span class=\"en\">Do you…?</span>) إجابته غالبًا yes أو no.</p>\n<p><b>في حياتك</b>: في أي تعارف (شغل، كورس، فرح) جرّب المعادلة 3 مرات ورا بعض. Omar طلع من الدردشة دي بفرصة شغل.</p>",
+    "html": "<p>الدردشة بتموت لما حد يرد بكلمة: <span class=\"en\">\"Do you like your job?\" \"Yes.\"</span> وبعدين سكوت محرج. Omar ماشي على معادلة بسيطة:</p>\n<ol><li><b>جاوب</b>: <span class=\"en\">I'm a developer</span></li>\n<li><b>زوّد تفصيلة</b>: <span class=\"en\">I build websites and apps, mostly for small businesses.</span> التفصيلة بتدّي اللي قدامك حاجة يمسك فيها.</li>\n<li><b>رجّع السؤال</b>: <span class=\"en\">What about you?</span> / <span class=\"en\">How do you deal with that?</span></li></ol>\n<p>💡 ولو وقفت على كلمة، ماتسكتش: <span class=\"en\">How can I say this…</span> بتكسبك ثانيتين، والناس بتشوفك بتفكر مش تايه.</p>\n<p>⚠️ السؤال المفتوح (<span class=\"en\">What / How / Why</span>) بيفتح كلام، والمقفول (<span class=\"en\">Do you…?</span>) إجابته غالبًا yes أو no</p>\n<p><b>في حياتك</b>: في أي تعارف (شغل، كورس، فرح) جرّب المعادلة 3 مرات ورا بعض. Omar طلع من الدردشة دي بفرصة شغل.</p>",
     "terms": [
      [
       "small talk",
@@ -135,7 +135,7 @@
       "en": "let me think",
       "ar": "خليني أفكر",
       "ex": "Hmm, let me think.",
-      "why": "<p>قول اللي بتعمله بدل ما تسكت. السكوت بيحرج، والجملة دي بتطمّن إنك سامع وبتجهز رد.</p><p>بعد let me الفعل على أصله، من غير to.</p>"
+      "why": "<p>قول اللي بتعمله بدل ما تسكت. السكوت بيحرج، والجملة دي بتطمّن إنك سامع وبتجهز رد.</p><p>بعد let me الفعل على أصله، من غير to</p>"
      },
      {
       "en": "to be honest",
@@ -153,13 +153,13 @@
       "en": "actually",
       "ar": "في الحقيقة",
       "ex": "Actually, I've never been there.",
-      "why": "<p><b>مش</b> «حاليًا»! شبهها بس كلمة تانية، حاليًا currently.</p><p>معناها «في الحقيقة»، وبتقول حاجة اللي قدامك مش متوقعها.</p>"
+      "why": "<p><b>مش</b> «حاليًا»! شبهها بس كلمة تانية، حاليًا currently</p><p>معناها «في الحقيقة»، وبتقول حاجة اللي قدامك مش متوقعها.</p>"
      },
      {
       "en": "kind of like",
       "ar": "حاجة زي",
       "ex": "It's kind of like a game.",
-      "why": "<p>«حاجة زي». بتنقذك لما الكلمة الدقيقة تهرب منك.</p><p>في الكلام بتتنطق kinda like.</p>"
+      "why": "<p>«حاجة زي». بتنقذك لما الكلمة الدقيقة تهرب منك.</p><p>في الكلام بتتنطق kinda like</p>"
      }
     ]
    }
@@ -176,7 +176,7 @@
      [
       "let me think",
       "خليني أفكر",
-      "<p>قول اللي بتعمله بدل ما تسكت. السكوت بيحرج، والجملة دي بتطمّن إنك سامع وبتجهز رد.</p><p>بعد let me الفعل على أصله، من غير to.</p>"
+      "<p>قول اللي بتعمله بدل ما تسكت. السكوت بيحرج، والجملة دي بتطمّن إنك سامع وبتجهز رد.</p><p>بعد let me الفعل على أصله، من غير to</p>"
      ],
      [
       "to be honest",
@@ -191,12 +191,12 @@
      [
       "actually",
       "في الحقيقة",
-      "<p><b>مش</b> «حاليًا»! شبهها بس كلمة تانية، حاليًا currently.</p><p>معناها «في الحقيقة»، وبتقول حاجة اللي قدامك مش متوقعها.</p>"
+      "<p><b>مش</b> «حاليًا»! شبهها بس كلمة تانية، حاليًا currently</p><p>معناها «في الحقيقة»، وبتقول حاجة اللي قدامك مش متوقعها.</p>"
      ],
      [
       "kind of like",
       "حاجة زي",
-      "<p>«حاجة زي». بتنقذك لما الكلمة الدقيقة تهرب منك.</p><p>في الكلام بتتنطق kinda like.</p>"
+      "<p>«حاجة زي». بتنقذك لما الكلمة الدقيقة تهرب منك.</p><p>في الكلام بتتنطق kinda like</p>"
      ]
     ]
    }
@@ -213,17 +213,17 @@
      {
       "text": "Hmm, ___. I'll tell you tomorrow.",
       "answer": "let me think",
-      "why": "<p>Hmm، وهيردّ بكرة. يعني محتاج وقت: let me think.</p><p>وبيبان مهتم بدل ما يقول I don't know ويقفل الموضوع.</p>"
+      "why": "<p>Hmm، وهيردّ بكرة. يعني محتاج وقت: let me think</p><p>وبيبان مهتم بدل ما يقول I don't know ويقفل الموضوع.</p>"
      },
      {
       "text": "___, I didn't like the movie. It was boring.",
       "answer": "To be honest",
-      "why": "<p>رأي سلبي: الفيلم ممل. قبل الكلام اللي ممكن يزعّل حد بنقول To be honest.</p><p>خصوصًا لو صاحبك هو اللي اختار الفيلم.</p>"
+      "why": "<p>رأي سلبي: الفيلم ممل. قبل الكلام اللي ممكن يزعّل حد بنقول To be honest</p><p>خصوصًا لو صاحبك هو اللي اختار الفيلم.</p>"
      },
      {
       "text": "It's a good job. ___, the salary isn't great, but I like it.",
       "answer": "I mean",
-      "why": "<p>قال good job، وبعدين حس إنها محتاجة توضيح: المرتب مش أوي. الرجوع عشان توضّح هو I mean.</p>"
+      "why": "<p>قال good job، وبعدين حس إنها محتاجة توضيح: المرتب مش أوي. الرجوع عشان توضّح هو I mean</p>"
      }
     ]
    }
@@ -233,7 +233,7 @@
    "data": {
     "items": [
      {
-      "q": "You forgot the English word for \"فتّاحة\". Best strategy:",
+      "q": "You forgot the English word for \"فتّاحة\". Best strategy",
       "options": [
        "Stop talking",
        "Say it in Arabic",
@@ -241,7 +241,7 @@
        "Change the topic"
       ],
       "answer": 2,
-      "why": "<p>نسيت الكلمة؟ عادي. اوصف الحاجة: the thing you use to open a bottle.</p><p>اللي قدامك هيقولك Ah, a bottle opener! فكسبت كلمة جديدة ببلاش والكلام ماوقفش.</p><p>السكوت بيقتل المحادثة، وده المهارة رقم واحد عند أي حد بيتكلم لغة تانية.</p>"
+      "why": "<p>نسيت الكلمة؟ عادي. اوصف الحاجة: the thing you use to open a bottle</p><p>اللي قدامك هيقولك Ah, a bottle opener! فكسبت كلمة جديدة ببلاش والكلام ماوقفش.</p><p>السكوت بيقتل المحادثة، وده المهارة رقم واحد عند أي حد بيتكلم لغة تانية.</p>"
      },
      {
       "q": "Someone asks a hard question. You say:",
@@ -286,12 +286,12 @@
      {
       "en": "To be honest I'm not sure",
       "ar": "بصراحة، أنا مش متأكد",
-      "why": "<p>الترتيب: To be honest في الأول زي مقدمة، وبعدها الجملة العادية I'm not sure.</p><p>في الكتابة فاصلة بينهم.</p>"
+      "why": "<p>الترتيب: To be honest في الأول زي مقدمة، وبعدها الجملة العادية I'm not sure</p><p>في الكتابة فاصلة بينهم.</p>"
      },
      {
       "en": "Hmm let me think",
       "ar": "امم، خليني أفكر",
-      "why": "<p>الترتيب: Hmm، وبعدها let me، وبعدها think.</p><p>الترتيب ده ثابت زي ما بنقول «خليني أفكر» بالظبط.</p>"
+      "why": "<p>الترتيب: Hmm، وبعدها let me، وبعدها think</p><p>الترتيب ده ثابت زي ما بنقول «خليني أفكر» بالظبط.</p>"
      }
     ]
    }
@@ -303,17 +303,17 @@
      {
       "ar": "بصراحة، شغلي حلو، بس ساعات بيبقى صعب. وإنت بتشتغل إيه؟",
       "en": "To be honest, my job is nice, but sometimes it's hard. What do you do?",
-      "why": "<p>«بصراحة» في الأول: To be honest.</p><p>وسؤال «بتشتغل إيه» = What do you do? من غير كلمة job ولا work. حرفيًا «بتعمل إيه؟»، والكل بيفهم إنها عن الشغل.</p>"
+      "why": "<p>«بصراحة» في الأول: To be honest</p><p>وسؤال «بتشتغل إيه» = What do you do? من غير كلمة job ولا work. حرفيًا «بتعمل إيه؟»، والكل بيفهم إنها عن الشغل.</p>"
      },
      {
       "ar": "أقصد إن أصعب حاجة مش الكود، إنما فهم العميل.",
       "en": "I mean, the hardest part isn't the code, it's understanding the client.",
-      "why": "<p>«أقصد» = I mean. وأصعب حاجة = the hardest part.</p><p>«فهم العميل» اسم، فالفعل اتحول بـ ing: understanding the client.</p><p>وأي مبرمج هيهز راسه وهو بيقرا الجملة دي.</p>"
+      "why": "<p>«أقصد» = I mean. وأصعب حاجة = the hardest part</p><p>«فهم العميل» اسم، فالفعل اتحول بـ ing: understanding the client</p><p>وأي مبرمج هيهز راسه وهو بيقرا الجملة دي.</p>"
      },
      {
       "ar": "خليني أفكر… هو حاجة زي لعبة بس للمذاكرة.",
       "en": "Let me think… it's kind of like a game, but for studying.",
-      "why": "<p>«حاجة زي لعبة» = kind of like a game.</p><p>بعد for الفعل بـ ing: for studying، لأنها غرض الحاجة.</p>"
+      "why": "<p>«حاجة زي لعبة» = kind of like a game</p><p>بعد for الفعل بـ ing: for studying، لأنها غرض الحاجة.</p>"
      }
     ]
    }
@@ -350,7 +350,7 @@
      "actually",
      "kind of like"
     ],
-    "why": "<p>مش مطلوب إنجليزي كامل، مطلوب إنك ماتقفش. عمر كسب كارت شغل وهو بيقول how can I say this.</p><p>مثال: Well, I'm an accountant. I mean, I play with numbers all day.</p><p>To be honest, it's not as boring as people think. It's kind of like solving puzzles.</p><p>How about you? What do you do when you're not at events like this?</p><p>لو شغلك طالب، قول بتدرس إيه وإيه أغرب حاجة فيه. وآخر جملة لازم سؤال راجع.</p>"
+    "why": "<p>مش مطلوب إنجليزي كامل، مطلوب إنك ماتقفش. عمر كسب كارت شغل وهو بيقول how can I say this</p><p>مثال: Well, I'm an accountant. I mean, I play with numbers all day.</p><p>To be honest, it's not as boring as people think. It's kind of like solving puzzles.</p><p>How about you? What do you do when you're not at events like this?</p><p>لو شغلك طالب، قول بتدرس إيه وإيه أغرب حاجة فيه. وآخر جملة لازم سؤال راجع.</p>"
    }
   }
  ],

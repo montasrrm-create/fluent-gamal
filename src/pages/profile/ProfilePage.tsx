@@ -75,7 +75,7 @@ export function ProfilePage() {
   useEffect(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, []);
   return (
     <AppShell tab="profile">
-      <Page wide title="البروفايل">
+      <Page wide tab title="البروفايل">
         <div data-src={__FILE__} className={css.grid}>
           <div className={css.column}>
             <IdentityCard user={user} state={state} today={app.progress.today()} sync={saved} />

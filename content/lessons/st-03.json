@@ -19,7 +19,7 @@
    "founder",
    "مؤسس",
    "He's the founder of a small company.",
-   "<p>اللي بدأ الشركة من الصفر. من found، يعني «يؤسس»، والماضي founded.</p><p>مالهاش علاقة بـ found اللي هي ماضي find، حتى لو نفس الشكل.</p>"
+   "<p>اللي بدأ الشركة من الصفر. من found، يعني «يؤسس»، والماضي founded</p><p>مالهاش علاقة بـ found اللي هي ماضي find، حتى لو نفس الشكل.</p>"
   ],
   [
    "launch",
@@ -31,13 +31,13 @@
    "grow / growth",
    "يكبر / نمو",
    "The company has grown fast.",
-   "<p>grow فعل، و growth اسم: The company grows، و We had good growth.</p><p>الماضي grew، والتصريف التالت grown.</p><p>بتتقال على شركة، أو شجرة، أو طفل بقى أطول منك.</p>"
+   "<p>grow فعل، و growth اسم: The company grows، و We had good growth.</p><p>الماضي grew، والتصريف التالت grown</p><p>بتتقال على شركة، أو شجرة، أو طفل بقى أطول منك.</p>"
   ],
   [
    "customer",
    "عميل / زبون",
    "We have 2,000 customers.",
-   "<p>اللي بيشتري منك. لو بتقدم خدمة زي محامي أو مصمم، بيبقى اسمه client.</p><p>والمثل اللي كل بياع حافظه: the customer is always right.</p>"
+   "<p>اللي بيشتري منك. لو بتقدم خدمة زي محامي أو مصمم، بيبقى اسمه client</p><p>والمثل اللي كل بياع حافظه: the customer is always right</p>"
   ],
   [
    "achieve",
@@ -95,27 +95,27 @@
   [
    "I ___ in this company for three years, but I haven't been promoted.",
    "have worked",
-   "<p>بيشتغل من 3 سنين <b>ولسه هناك</b>، لأنه بيشتكي إن الترقية ماجتش. الماضي الواصل لدلوقتي: have worked.</p><p>لو قلت worked، يبقى ساب الشركة خلاص.</p><p>والمضارع work مابيركبش مع for three years، رغم إننا بالعربي بنقول «بشتغل من 3 سنين».</p>"
+   "<p>بيشتغل من 3 سنين <b>ولسه هناك</b>، لأنه بيشتكي إن الترقية ماجتش. الماضي الواصل لدلوقتي: have worked</p><p>لو قلت worked، يبقى ساب الشركة خلاص.</p><p>والمضارع work مابيركبش مع for three years، رغم إننا بالعربي بنقول «بشتغل من 3 سنين».</p>"
   ],
   [
    "We have sold 5,000 units ___ we launched.",
    "since",
-   "<p>بعد الفراغ فيه we launched، ودي لحظة بدأ منها العد. نقطة البداية بتاخد since.</p><p>كلمة for محتاجة مدة، زي for two years.</p><p>الاختبار السريع: ينفع تسأل «من إمتى؟» يبقى since. ينفع تسأل «قد إيه؟» يبقى for.</p>"
+   "<p>بعد الفراغ فيه we launched، ودي لحظة بدأ منها العد. نقطة البداية بتاخد since</p><p>كلمة for محتاجة مدة، زي for two years</p><p>الاختبار السريع: ينفع تسأل «من إمتى؟» يبقى since. ينفع تسأل «قد إيه؟» يبقى for</p>"
   ],
   [
    "She has lived in Cairo ___ ten years.",
    "for",
-   "<p>عشر سنين دي مدة بتتعد، مش تاريخ. يبقى for.</p><p>لو عايز since هتقول السنة اللي بدأت فيها: since 2016.</p>"
+   "<p>عشر سنين دي مدة بتتعد، مش تاريخ. يبقى for</p><p>لو عايز since هتقول السنة اللي بدأت فيها: since 2016</p>"
   ],
   [
    "We ___ our app last May.",
    "launched",
-   "<p>كلمة last May قفلت الموضوع: يوم معين خلص. ساعتها ماضي عادي launched.</p><p>الـ have بتكره أي وقت محدد خلص، زي yesterday و last year و in 2019. لو شفت واحدة منهم، سيب have.</p>"
+   "<p>كلمة last May قفلت الموضوع: يوم معين خلص. ساعتها ماضي عادي launched</p><p>الـ have بتكره أي وقت محدد خلص، زي yesterday و last year و in 2019. لو شفت واحدة منهم، سيب have</p>"
   ],
   [
    "___ you ever visited Alexandria?",
    "Have",
-   "<p>السؤال عن حياتك كلها لحد النهارده، وده معنى ever. وبعدها visited تصريف تالت، فالمساعد Have.</p><p>كلمة Did مش هتنفع هنا، لأنها عايزة الفعل على أصله: Did you visit.</p>"
+   "<p>السؤال عن حياتك كلها لحد النهارده، وده معنى ever. وبعدها visited تصريف تالت، فالمساعد Have</p><p>كلمة Did مش هتنفع هنا، لأنها عايزة الفعل على أصله: Did you visit</p>"
   ]
  ],
  "quiz": [
@@ -128,7 +128,7 @@
     "I worked here for 3 years, but I don't get promoted."
    ],
    1,
-   "<p>الجملة فيها فكرتين، والاتنين لسه مكمّلين:</p><ul><li>بيشتغل من 3 سنين ولسه: have worked here for 3 years.</li><li>الترقية ماجتش لحد دلوقتي: still haven't been promoted.</li></ul><p>كلمة take a promotion ترجمة حرفية من «أخد ترقية»، ومحدش بيقولها.</p><p>وفي التالت since 3 years غلط، لأن 3 سنين مدة مش بداية.</p>"
+   "<p>الجملة فيها فكرتين، والاتنين لسه مكمّلين:</p><ul><li>بيشتغل من 3 سنين ولسه: have worked here for 3 years</li><li>الترقية ماجتش لحد دلوقتي: still haven't been promoted</li></ul><p>كلمة take a promotion ترجمة حرفية من «أخد ترقية»، ومحدش بيقولها.</p><p>وفي التالت since 3 years غلط، لأن 3 سنين مدة مش بداية.</p>"
   ],
   [
    "Which is correct?",
@@ -139,7 +139,7 @@
     "I seen him yesterday."
    ],
    1,
-   "<p>كلمة yesterday وقت محدد وخلص، فالفعل ماضي عادي: saw.</p><p>الأول فيه have مع yesterday، ودول مابيقعدوش مع بعض.</p><p>والتالت حط saw بعد have، والصح seen. والأخير نسي have خالص.</p>"
+   "<p>كلمة yesterday وقت محدد وخلص، فالفعل ماضي عادي: saw</p><p>الأول فيه have مع yesterday، ودول مابيقعدوش مع بعض.</p><p>والتالت حط saw بعد have، والصح seen. والأخير نسي have خالص.</p>"
   ],
   [
    "I've known her ___ 2015.",
@@ -150,7 +150,7 @@
     "ago"
    ],
    1,
-   "<p>سنة 2015 هي اليوم اللي اتعرّفوا فيه، يعني نقطة البداية: since.</p><p>كلمة from تترجم «من» برضه، بس مابتجيش مع have known. ولو عايز for هتعد السنين: for eleven years.</p>"
+   "<p>سنة 2015 هي اليوم اللي اتعرّفوا فيه، يعني نقطة البداية: since</p><p>كلمة from تترجم «من» برضه، بس مابتجيش مع have known. ولو عايز for هتعد السنين: for eleven years</p>"
   ],
   [
    "So far, we ___ 300 customers.",
@@ -161,7 +161,7 @@
     "are getting"
    ],
    1,
-   "<p>So far معناها إن العدّاد لسه شغال: 300 زبون لحد دلوقتي، وممكن ييجي كمان بكرة. فمحتاجين have got.</p><p>كلمة got لوحدها بتقفل العداد، زي We got 300 customers last year.</p>"
+   "<p>So far معناها إن العدّاد لسه شغال: 300 زبون لحد دلوقتي، وممكن ييجي كمان بكرة. فمحتاجين have got</p><p>كلمة got لوحدها بتقفل العداد، زي We got 300 customers last year.</p>"
   ]
  ],
  "order": [
@@ -173,7 +173,7 @@
   {
    "en": "We have sold five thousand units",
    "ar": "بعنا خمس آلاف قطعة لحد دلوقتي",
-   "why": "<p>الترتيب: We have sold، وبعدها الرقم، وبعدها units.</p><p>الرقم five قبل thousand، فمفيش s. والـ s راحت على units.</p><p>كلمة sold هي نفسها الماضي والتصريف التالت من sell.</p>"
+   "why": "<p>الترتيب: We have sold، وبعدها الرقم، وبعدها units</p><p>الرقم five قبل thousand، فمفيش s. والـ s راحت على units</p><p>كلمة sold هي نفسها الماضي والتصريف التالت من sell</p>"
   },
   {
    "en": "I haven't been promoted yet",
@@ -190,12 +190,12 @@
   {
    "ar": "أنا بقالي تلات سنين بشتغل هنا، ولسه ماخدتش ترقية.",
    "en": "I have worked here for three years, but I haven't been promoted yet.",
-   "why": "<p>نقطتين مهمين: المدة بتاخد for، والحاجة اللي لسه ماحصلتش بتاخد haven't … yet.</p><p>«ماخدتش ترقية» مش بـ take. قول haven't been promoted.</p>"
+   "why": "<p>نقطتين مهمين: المدة بتاخد for، والحاجة اللي لسه ماحصلتش بتاخد haven't … yet</p><p>«ماخدتش ترقية» مش بـ take. قول haven't been promoted</p>"
   },
   {
    "ar": "عملاءنا علّمونا أكتر من أي كتاب بيزنس.",
    "en": "Our customers have taught us more than any business book.",
-   "why": "<p>العملاء علّمونا على مدار السنين ولسه، يبقى have taught. وكلمة taught هي الماضي والتالت من teach، وبتتنطق «توت».</p><p>بعد than any الاسم بيبقى مفرد: any business book.</p>"
+   "why": "<p>العملاء علّمونا على مدار السنين ولسه، يبقى have taught. وكلمة taught هي الماضي والتالت من teach، وبتتنطق «توت».</p><p>بعد than any الاسم بيبقى مفرد: any business book</p>"
   }
  ],
  "shadow": [
@@ -205,7 +205,7 @@
   },
   {
    "en": "We've sold more than ten thousand units so far.",
-   "why": "<p>We've sold، والـ v خفيفة، وركّز على sold.</p><p>الضغط بعدها على ten thousand، وعلى far في الآخر، لأنها بتقول إن اللي جاي أكتر.</p>"
+   "why": "<p>We've sold، والـ v خفيفة، وركّز على sold</p><p>الضغط بعدها على ten thousand، وعلى far في الآخر، لأنها بتقول إن اللي جاي أكتر.</p>"
   },
   {
    "en": "Have you ever started a business?",

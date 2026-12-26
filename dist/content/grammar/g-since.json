@@ -5,7 +5,7 @@
  "title": "بقالي قد إيه: for و since",
  "titleEn": "For / since + present perfect continuous",
  "hook": "«<b>بقالي 3 سنين شغال على الفكرة دي</b>». الجملة دي بتتقال في كل pitch، وبيغلط فيها ناس كتير بالمضارع.",
- "rule": "<div class=\"formula\">for + مدة → <i>for three years</i><br>since + نقطة بداية → <i>since 2021</i></div>\n<p>«بقالي كذا بعمل كذا» معناها إن الحاجة بدأت زمان ولسه شغالة. العربي بيستخدم المضارع، والإنجليزي بيستخدم <b>have / has been + ing</b>.</p>\n<p><b>تختار for ولا since؟</b></p>\n<ul><li>كلمة for بعدها مدة تتعدّ: ten minutes و two hours و six months.</li><li>كلمة since بعدها لحظة البداية: 2021 و March و last summer، أو جملة كاملة: since we joined.</li></ul>\n<p><b>الزمن:</b></p>\n<ul><li>حاجة بتعملها ولسه: I have been working here since March.</li><li>أفعال زي know و have (يمتلك) مابتاخدش ing، فبنقول have known و have had.</li><li>السؤال: How long have you been + ing?</li></ul>\n<p>❌ <span class=\"en\">I am working here since 2020.</span></p>\n<p>✅ <span class=\"en\">I have been working here since 2020.</span></p>",
+ "rule": "<div class=\"formula\">for + مدة → <i>for three years</i><br>since + نقطة بداية → <i>since 2021</i></div>\n<p>«بقالي كذا بعمل كذا» معناها إن الحاجة بدأت زمان ولسه شغالة. العربي بيستخدم المضارع، والإنجليزي بيستخدم <b>have / has been + ing</b></p>\n<p><b>تختار for ولا since؟</b></p>\n<ul><li>كلمة for بعدها مدة تتعدّ: ten minutes و two hours و six months</li><li>كلمة since بعدها لحظة البداية: 2021 و March و last summer، أو جملة كاملة: since we joined</li></ul>\n<p><b>الزمن:</b></p>\n<ul><li>حاجة بتعملها ولسه: I have been working here since March.</li><li>أفعال زي know و have (يمتلك) مابتاخدش ing، فبنقول have known و have had</li><li>السؤال: How long have you been + ing?</li></ul>\n<p>❌ <span class=\"en\">I am working here since 2020.</span></p>\n<p>✅ <span class=\"en\">I have been working here since 2020.</span></p>",
  "examples": [
   "I've been working on this idea for three years.",
   "We've been selling online since 2021."
@@ -19,7 +19,7 @@
     "during"
    ],
    "ar": "بقالي 3 سنين شغال على الفكرة دي.",
-   "why": "<p>3 سنين، تقدر تعدّهم: for.</p><p>since محتاجة لحظة البداية: since 2023.</p>"
+   "why": "<p>3 سنين، تقدر تعدّهم: for</p><p>since محتاجة لحظة البداية: since 2023</p>"
   },
   {
    "sentence": "We've been selling online {since} 2021.",
@@ -29,7 +29,7 @@
     "ago"
    ],
    "ar": "بنبيع أونلاين من 2021.",
-   "why": "<p>2021 هي يوم الافتتاح، نقطة: since.</p><p>اسأل: «من إمتى؟» since، «قد إيه؟» for.</p>"
+   "why": "<p>2021 هي يوم الافتتاح، نقطة: since</p><p>اسأل: «من إمتى؟» since، «قد إيه؟» for</p>"
   },
   {
    "sentence": "I {have been working} here since March.",
@@ -39,7 +39,7 @@
     "was working"
    ],
    "ar": "أنا شغال هنا من مارس.",
-   "why": "<p>بالعربي «أنا شغال هنا <b>من</b> مارس» مضارع، فإيدك هتروح لـ am working. الإنجليزي شايف إنها بدأت زمان ولسه، فـ have been working.</p>"
+   "why": "<p>بالعربي «أنا شغال هنا <b>من</b> مارس» مضارع، فإيدك هتروح لـ am working. الإنجليزي شايف إنها بدأت زمان ولسه، فـ have been working</p>"
   },
   {
    "sentence": "How long {have you been running} this company?",
@@ -49,7 +49,7 @@
     "you have been running"
    ],
    "ar": "بقالك قد إيه ماسك الشركة دي؟",
-   "why": "<p>How long عن مدة لسه شغالة: have you been running. و have قبل you.</p><p>are you running هيفتكر إنك بتسأله عن الجري.</p>"
+   "why": "<p>How long عن مدة لسه شغالة: have you been running. و have قبل you</p><p>are you running هيفتكر إنك بتسأله عن الجري.</p>"
   },
   {
    "sentence": "She has been a Shark {since} the first season.",
@@ -59,7 +59,7 @@
     "in"
    ],
    "ar": "هي Shark من أول موسم.",
-   "why": "<p>the first season نقطة بداية، مش مدة: since.</p>"
+   "why": "<p>the first season نقطة بداية، مش مدة: since</p>"
   },
   {
    "sentence": "They've been waiting {for} two hours!",
@@ -79,7 +79,7 @@
     "have been knowing"
    ],
    "ar": "أعرف شريكي من أيام المدرسة.",
-   "why": "<p>المعرفة بدأت في المدرسة ولسه: have known. و know مالهاش ing، فمفيش been knowing.</p><p>الترجمة الحرفية I know since هي الفخ.</p>"
+   "why": "<p>المعرفة بدأت في المدرسة ولسه: have known. و know مالهاش ing، فمفيش been knowing</p><p>الترجمة الحرفية I know since هي الفخ.</p>"
   },
   {
    "sentence": "We have been growing {since} we joined Amazon.",
@@ -89,7 +89,7 @@
     "after"
    ],
    "ar": "بنكبر من ساعة ما دخلنا أمازون.",
-   "why": "<p>we joined Amazon جملة كاملة، وهي لحظة البداية: since.</p><p>يعني since تقبل سنة، أو شهر، أو جملة.</p>"
+   "why": "<p>we joined Amazon جملة كاملة، وهي لحظة البداية: since</p><p>يعني since تقبل سنة، أو شهر، أو جملة.</p>"
   },
   {
    "sentence": "He's been talking {for} ten minutes and still no numbers!",
@@ -129,7 +129,7 @@
     "ago"
    ],
    "ar": "الأبلكيشن شغال بقاله 6 شهور.",
-   "why": "<p>6 شهور، مدة: for.</p><p>ago كانت هتبقى للحظة الإطلاق: We launched six months ago.</p>"
+   "why": "<p>6 شهور، مدة: for</p><p>ago كانت هتبقى للحظة الإطلاق: We launched six months ago.</p>"
   },
   {
    "sentence": "We {have been testing} the product since last summer.",
@@ -139,7 +139,7 @@
     "tested since"
    ],
    "ar": "بنجرّب المنتج من الصيف اللي فات.",
-   "why": "<p>من الصيف اللي فات ولسه بيجرّبوا: have been testing.</p><p>since مابتقعدش مع المضارع العادي في الجملة دي.</p>"
+   "why": "<p>من الصيف اللي فات ولسه بيجرّبوا: have been testing</p><p>since مابتقعدش مع المضارع العادي في الجملة دي.</p>"
   }
  ]
 }

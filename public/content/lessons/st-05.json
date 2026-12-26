@@ -101,7 +101,7 @@
    "data": {
     "name": "حسبة الصفقة",
     "title": "نسبة أكبر ولا royalty؟ حوّل كل عرض لأرقام قبل ما تختار",
-    "html": "<p>العرضين قدام ليلى بنفس الفلوس (150 ألف دولار)، بس التمن مختلف. عشان تختار، حوّل كل عرض لأرقام:</p>\n<p><b>عرض نادية:</b> 25%، يعني تقييم 150,000 ÷ 0.25 = <b>600 ألف</b> بس، وليلى شايفة شركتها بمليون ونص. وكمان ربع الشركة بيروح للأبد.</p>\n<p><b>عرض فيكتور:</b> 10% (التقييم اللي ليلى طلبته) + <span class=\"en\">$3 royalty</span>. عشان يرجّع الـ 150 ألف لازم تتباع 150,000 ÷ 3 = <b>50,000 زجاجة</b>. هي بتبيع 30,000 زجاجة في السنة (900 ألف ÷ 30)، يعني حوالي <b>20 شهر</b> الـ royalty بتاكل فيهم من الـ <span class=\"en\">cash flow</span>.</p>\n<p><b>قاعدة الـ leverage:</b> أقوى ورقة في أي تفاوض إن عندك بديل. عشان عندها عرضين، ليلى قدرت تقول <span class=\"en\">If you came down to 18%, I'd take it</span> من غير خوف.</p>\n<p>⚠️ الـ <span class=\"en\">due diligence</span> بييجي بعد الحلقة: المستثمر بيراجع أرقامك بجد. لو كنت مكبّر حاجة في الـ pitch، الصفقة بتقع.</p>\n<p>💡 في حياتك: قبل ما ترد على عرض شغل، دوّر على عرض تاني. ده الـ leverage بتاعك.</p>",
+    "html": "<p>العرضين قدام ليلى بنفس الفلوس (150 ألف دولار)، بس التمن مختلف. عشان تختار، حوّل كل عرض لأرقام:</p>\n<p><b>عرض نادية:</b> 25%، يعني تقييم 150,000 ÷ 0.25 = <b>600 ألف</b> بس، وليلى شايفة شركتها بمليون ونص. وكمان ربع الشركة بيروح للأبد.</p>\n<p><b>عرض فيكتور:</b> 10% (التقييم اللي ليلى طلبته) + <span class=\"en\">$3 royalty</span>. عشان يرجّع الـ 150 ألف لازم تتباع 150,000 ÷ 3 = <b>50,000 زجاجة</b>. هي بتبيع 30,000 زجاجة في السنة (900 ألف ÷ 30)، يعني حوالي <b>20 شهر</b> الـ royalty بتاكل فيهم من الـ <span class=\"en\">cash flow</span></p>\n<p><b>قاعدة الـ leverage:</b> أقوى ورقة في أي تفاوض إن عندك بديل. عشان عندها عرضين، ليلى قدرت تقول <span class=\"en\">If you came down to 18%, I'd take it</span> من غير خوف.</p>\n<p>⚠️ الـ <span class=\"en\">due diligence</span> بييجي بعد الحلقة: المستثمر بيراجع أرقامك بجد. لو كنت مكبّر حاجة في الـ pitch، الصفقة بتقع.</p>\n<p>💡 في حياتك: قبل ما ترد على عرض شغل، دوّر على عرض تاني. ده الـ leverage بتاعك.</p>",
     "terms": [
      [
       "royalty",
@@ -126,7 +126,7 @@
    "type": "note",
    "data": {
     "title": "التفاوض بالشرط التاني (أشيك وأهدى)",
-    "html": "<p>الشرط الأول مباشر: <span class=\"en\">If you give me 15%, I'll take it.</span></p>\n<p>الشرط التاني <b>أهدى وأذكى</b> في التفاوض، كأنك بتقترح مش بتفرض:</p>\n<p><b class=\"en\">If you came down to 18%, I'd take your deal.</b></p>\n<p><b class=\"en\">Would you do it for…?</b> = توافق على…؟ (أشهر جملة counteroffer)</p>",
+    "html": "<p>الشرط الأول مباشر: <span class=\"en\">If you give me 15%, I'll take it</span></p>\n<p>الشرط التاني <b>أهدى وأذكى</b> في التفاوض، كأنك بتقترح مش بتفرض:</p>\n<p><b class=\"en\">If you came down to 18%, I'd take your deal.</b></p>\n<p><b class=\"en\">Would you do it for…?</b> = توافق على…؟ (أشهر جملة counteroffer)</p>",
     "examples": [
      "Would you do it for fifteen percent?",
      "If you came down to eighteen percent, I'd take it.",
@@ -184,7 +184,7 @@
       "en": "due diligence",
       "ar": "مراجعة وفحص قبل الاستثمار",
       "ex": "The deal depends on due diligence.",
-      "why": "<p>المستثمر بيفتّش ورا كلامك قبل ما يدفع: حسابات، وعقود، وأرقام.</p><p>زي ما بتاخد العربية المستعملة لميكانيكي قبل ما تشتريها.</p><p>مابتتعدّش، ومن غير a.</p>"
+      "why": "<p>المستثمر بيفتّش ورا كلامك قبل ما يدفع: حسابات، وعقود، وأرقام.</p><p>زي ما بتاخد العربية المستعملة لميكانيكي قبل ما تشتريها.</p><p>مابتتعدّش، ومن غير a</p>"
      }
     ]
    }
@@ -233,27 +233,27 @@
      {
       "text": "She didn't accept. She made a ___ of 15%.",
       "answer": "counteroffer",
-      "why": "<p>ماقبلتش، وقالت رقم جديد: 15%. ده عرض في وش عرض، counteroffer.</p><p>وكلمة made وراها دليل، لأن التعبير make a counteroffer.</p>"
+      "why": "<p>ماقبلتش، وقالت رقم جديد: 15%. ده عرض في وش عرض، counteroffer</p><p>وكلمة made وراها دليل، لأن التعبير make a counteroffer</p>"
      },
      {
       "text": "I want a $2 ___ on every unit you sell.",
       "answer": "royalty",
-      "why": "<p>on every unit you sell، يعني على كل قطعة بتبيعها. ده تعريف الـ royalty.</p><p>كلمة margin بتقيس مكسبك إنت، مش فلوس بتروح لحد كل ما تبيع.</p>"
+      "why": "<p>on every unit you sell، يعني على كل قطعة بتبيعها. ده تعريف الـ royalty</p><p>كلمة margin بتقيس مكسبك إنت، مش فلوس بتروح لحد كل ما تبيع.</p>"
      },
      {
       "text": "No patent? Sorry, that's a ___.",
       "answer": "deal-breaker",
-      "why": "<p>مفيش براءة اختراع، وقال Sorry. يعني الحاجة دي لوحدها كفاية تقفل الموضوع: deal-breaker.</p><p>لو كان لسه بيفاوض مكانش هيبدأ بـ Sorry.</p>"
+      "why": "<p>مفيش براءة اختراع، وقال Sorry. يعني الحاجة دي لوحدها كفاية تقفل الموضوع: deal-breaker</p><p>لو كان لسه بيفاوض مكانش هيبدأ بـ Sorry</p>"
      },
      {
       "text": "Having two offers gave her ___.",
       "answer": "leverage",
-      "why": "<p>عرضين في إيدها، فهي مش محتاجة أي واحد فيهم أوي. القوة دي اسمها leverage.</p><p>مفيش a قبلها، لأنها مابتتعدّش.</p>"
+      "why": "<p>عرضين في إيدها، فهي مش محتاجة أي واحد فيهم أوي. القوة دي اسمها leverage</p><p>مفيش a قبلها، لأنها مابتتعدّش.</p>"
      },
      {
       "text": "If the price is too low, be ready to ___.",
       "answer": "walk away",
-      "why": "<p>السعر قليل أوي، فخليك مستعد تقوم وتمشي: walk away.</p><p>بعد be ready to الفعل على أصله، فمش walking ولا walked.</p>"
+      "why": "<p>السعر قليل أوي، فخليك مستعد تقوم وتمشي: walk away</p><p>بعد be ready to الفعل على أصله، فمش walking ولا walked</p>"
      }
     ]
    }
@@ -271,7 +271,7 @@
        "nothing"
       ],
       "answer": 1,
-      "why": "<p>الـ royalty بتشتغل زي عدّاد: قطعة اتباعت، راح للـ Shark تلاتة دولار.</p><p>عشان كده المستثمر بيحبها، لأنه بياخد فلوسه بدري. وصاحب الشركة بيقلق منها، لأنها بتسحب كاش كل يوم.</p><p>مش بياخد الشركة كلها، هو أصلًا ممكن يكتفي بنسبة صغيرة لأن معاه الـ royalty.</p>"
+      "why": "<p>الـ royalty بتشتغل زي عدّاد: قطعة اتباعت، راح للـ Shark تلاتة دولار.</p><p>عشان كده المستثمر بيحبها، لأنه بياخد فلوسه بدري. وصاحب الشركة بيقلق منها، لأنها بتسحب كاش كل يوم.</p><p>مش بياخد الشركة كلها، هو أصلًا ممكن يكتفي بنسبة صغيرة لأن معاه الـ royalty</p>"
      },
      {
       "q": "Which counteroffer sounds the most professional?",
@@ -316,17 +316,17 @@
      {
       "en": "Would you do it for fifteen percent",
       "ar": "توافق تعملها بخمستاشر في المية؟",
-      "why": "<p>الترتيب: Would you الأول، وبعدها do it، وبعدها for fifteen percent.</p><p>كلمة for هنا «بـ» أو «مقابل»، ودايمًا بتيجي قبل السعر.</p>"
+      "why": "<p>الترتيب: Would you الأول، وبعدها do it، وبعدها for fifteen percent</p><p>كلمة for هنا «بـ» أو «مقابل»، ودايمًا بتيجي قبل السعر.</p>"
      },
      {
       "en": "If you came down I'd take it",
       "ar": "لو نزلت شوية، كنت هوافق",
-      "why": "<p>نص الشرط If you came down، وبعده I'd take it.</p><p>كلمة I'd هنا اختصار I would، مش I had.</p>"
+      "why": "<p>نص الشرط If you came down، وبعده I'd take it</p><p>كلمة I'd هنا اختصار I would، مش I had</p>"
      },
      {
       "en": "That is a deal-breaker for me",
       "ar": "دي حاجة تبوّظ الصفقة بالنسبة لي",
-      "why": "<p>الترتيب: That is، وبعدها a deal-breaker، وبعدها for me.</p><p>آخر كلمتين بيلطّفوا الكلام: «بالنسبة لي أنا»، مش حكم على الدنيا كلها.</p>"
+      "why": "<p>الترتيب: That is، وبعدها a deal-breaker، وبعدها for me</p><p>آخر كلمتين بيلطّفوا الكلام: «بالنسبة لي أنا»، مش حكم على الدنيا كلها.</p>"
      }
     ]
    }
@@ -338,17 +338,17 @@
      {
       "ar": "لو نزلت لتمنتاشر في المية، كنت قبلت عرضك دلوقتي حالًا.",
       "en": "If you came down to eighteen percent, I'd take your deal right now.",
-      "why": "<p>«لو نزلت» = If you came down to، والرقم بعد to.</p><p>«كنت قبلت» = I'd take، مش I took. ده تخيّل في الحاضر.</p><p>و right now بتزوّد إغراء: وافق دلوقتي ونخلص.</p>"
+      "why": "<p>«لو نزلت» = If you came down to، والرقم بعد to</p><p>«كنت قبلت» = I'd take، مش I took. ده تخيّل في الحاضر.</p><p>و right now بتزوّد إغراء: وافق دلوقتي ونخلص.</p>"
      },
      {
       "ar": "عندي عرضين، فعندي ورقة ضغط في التفاوض ده.",
       "en": "I have two offers, so I have leverage in this negotiation.",
-      "why": "<p>«ورقة ضغط» مش pressure paper! الكلمة هي leverage، ومن غير a.</p><p>و so بتربط السبب بالنتيجة. و«في التفاوض ده» = in this negotiation.</p>"
+      "why": "<p>«ورقة ضغط» مش pressure paper! الكلمة هي leverage، ومن غير a</p><p>و so بتربط السبب بالنتيجة. و«في التفاوض ده» = in this negotiation</p>"
      },
      {
       "ar": "الـ royalty هتأثر على الكاش، بس هحافظ على نسبتي في الشركة.",
       "en": "The royalty will hurt my cash flow, but I'll keep my equity.",
-      "why": "<p>الجزئين عن المستقبل: will hurt و I'll keep.</p><p>كلمة hurt معناها «هتوجع»، وبتتقال على الفلوس برضه. و cash flow حركة الفلوس، و equity حصتك.</p>"
+      "why": "<p>الجزئين عن المستقبل: will hurt و I'll keep</p><p>كلمة hurt معناها «هتوجع»، وبتتقال على الفلوس برضه. و cash flow حركة الفلوس، و equity حصتك.</p>"
      }
     ]
    }
@@ -363,7 +363,7 @@
      },
      {
       "en": "If you came down to eighteen percent, I'd take your deal right now.",
-      "why": "<p>دي جملة طويلة، فخد سكتة بعد percent. الجزء الأول طُعم، والتاني الجايزة.</p><p>eighteen ضغطها على الآخر: «إيتيين». لو ضغطت على أولها هتتسمع eighty.</p>"
+      "why": "<p>دي جملة طويلة، فخد سكتة بعد percent. الجزء الأول طُعم، والتاني الجايزة.</p><p>eighteen ضغطها على الآخر: «إيتيين». لو ضغطت على أولها هتتسمع eighty</p>"
      },
      {
       "en": "I'm ready to walk away.",

@@ -135,7 +135,7 @@
       "en": "build",
       "ar": "يبني",
       "ex": "I built this app with React.",
-      "why": "<p>الماضي والتصريف التالت الاتنين built، مش builded.</p><p>بتتقال على بيت، أو تطبيق، أو عضلات.</p>"
+      "why": "<p>الماضي والتصريف التالت الاتنين built، مش builded</p><p>بتتقال على بيت، أو تطبيق، أو عضلات.</p>"
      },
      {
       "en": "feature",
@@ -147,7 +147,7 @@
       "en": "bug",
       "ar": "خطأ في الكود",
       "ex": "I fixed a bug.",
-      "why": "<p>حشرة بالحرف. زمان لقوا فراشة حقيقية جوه كمبيوتر ووقفته، والاسم اتشهر أكتر.</p><p>وتصليح الأخطاء اسمه debugging.</p>"
+      "why": "<p>حشرة بالحرف. زمان لقوا فراشة حقيقية جوه كمبيوتر ووقفته، والاسم اتشهر أكتر.</p><p>وتصليح الأخطاء اسمه debugging</p>"
      },
      {
       "en": "fix",
@@ -189,7 +189,7 @@
      [
       "build",
       "يبني",
-      "<p>الماضي والتصريف التالت الاتنين built، مش builded.</p><p>بتتقال على بيت، أو تطبيق، أو عضلات.</p>"
+      "<p>الماضي والتصريف التالت الاتنين built، مش builded</p><p>بتتقال على بيت، أو تطبيق، أو عضلات.</p>"
      ],
      [
       "feature",
@@ -199,7 +199,7 @@
      [
       "bug",
       "خطأ في الكود",
-      "<p>حشرة بالحرف. زمان لقوا فراشة حقيقية جوه كمبيوتر ووقفته، والاسم اتشهر أكتر.</p><p>وتصليح الأخطاء اسمه debugging.</p>"
+      "<p>حشرة بالحرف. زمان لقوا فراشة حقيقية جوه كمبيوتر ووقفته، والاسم اتشهر أكتر.</p><p>وتصليح الأخطاء اسمه debugging</p>"
      ],
      [
       "fix",
@@ -226,27 +226,27 @@
      {
       "text": "I ___ this website with HTML and JavaScript.",
       "answer": "built",
-      "why": "<p>الموقع اتعمل وخلص، يبقى ماضي: built.</p><p>مش builded، والغلطة دي بيقع فيها ناس كتير لأنهم بيزوّدوا ed لكل حاجة.</p>"
+      "why": "<p>الموقع اتعمل وخلص، يبقى ماضي: built</p><p>مش builded، والغلطة دي بيقع فيها ناس كتير لأنهم بيزوّدوا ed لكل حاجة.</p>"
      },
      {
       "text": "The new ___ lets users pay with their phones.",
       "answer": "feature",
-      "why": "<p>حاجة جديدة في التطبيق بتخلي الناس <b>تعرف تعمل</b> حاجة: feature.</p><p>bug مابتخلّيش حد يدفع، إلا لو كانت بتدفعهم مرتين!</p>"
+      "why": "<p>حاجة جديدة في التطبيق بتخلي الناس <b>تعرف تعمل</b> حاجة: feature</p><p>bug مابتخلّيش حد يدفع، إلا لو كانت بتدفعهم مرتين!</p>"
      },
      {
       "text": "I spent all night trying to fix a ___.",
       "answer": "bug",
-      "why": "<p>fix دايمًا معاها حاجة بايظة، وطول الليل: a bug.</p><p>كل مبرمج عاش الجملة دي بالحرف.</p>"
+      "why": "<p>fix دايمًا معاها حاجة بايظة، وطول الليل: a bug</p><p>كل مبرمج عاش الجملة دي بالحرف.</p>"
      },
      {
       "text": "We ___ the speed of the app by 40%.",
       "answer": "improved",
-      "why": "<p>by 40% بتقول «بنسبة»، يعني حاجة زادت حلاوة: improved.</p><p>fixed بتصلّح حاجة بايظة، والسرعة كانت شغالة بس بطيئة.</p>"
+      "why": "<p>by 40% بتقول «بنسبة»، يعني حاجة زادت حلاوة: improved</p><p>fixed بتصلّح حاجة بايظة، والسرعة كانت شغالة بس بطيئة.</p>"
      },
      {
       "text": "The biggest ___ was finding good data.",
       "answer": "challenge",
-      "why": "<p>أصعب حاجة كانت الداتا الكويسة: challenge.</p><p>والوصف biggest قبلها بيروح مع حاجات زي problem و challenge.</p>"
+      "why": "<p>أصعب حاجة كانت الداتا الكويسة: challenge</p><p>والوصف biggest قبلها بيروح مع حاجات زي problem و challenge</p>"
      }
     ]
    }
@@ -275,7 +275,7 @@
        "has built"
       ],
       "answer": 1,
-      "why": "<p>حد بنى التطبيق، فهو اتعمل فيه الفعل: was built.</p><p>The app built معناها التطبيق شمّر وبنى حاجة. لسه الـ AI ماوصلش لكده. أو يمكن وصل.</p>"
+      "why": "<p>حد بنى التطبيق، فهو اتعمل فيه الفعل: was built</p><p>The app built معناها التطبيق شمّر وبنى حاجة. لسه الـ AI ماوصلش لكده. أو يمكن وصل.</p>"
      },
      {
       "q": "\"The server handles 1,000 requests\" means…",
@@ -297,7 +297,7 @@
        "fixing"
       ],
       "answer": 1,
-      "why": "<p>yesterday وقت خلص، فالفعل ماضي: fixed.</p><p>و have fixed حلوة من غير وقت: I have fixed the bug، والمهم إنه اتصلح.</p>"
+      "why": "<p>yesterday وقت خلص، فالفعل ماضي: fixed</p><p>و have fixed حلوة من غير وقت: I have fixed the bug، والمهم إنه اتصلح.</p>"
      }
     ]
    }
@@ -309,12 +309,12 @@
      {
       "en": "It's an app that helps users learn",
       "ar": "ده تطبيق بيساعد المستخدمين يتعلموا",
-      "why": "<p>الترتيب: It's an app، وبعدها that، وبعدها helps users learn.</p><p>بعد help والشخص، الفعل على أصله من غير to.</p>"
+      "why": "<p>الترتيب: It's an app، وبعدها that، وبعدها helps users learn</p><p>بعد help والشخص، الفعل على أصله من غير to</p>"
      },
      {
       "en": "It was built with JavaScript",
       "ar": "اتعمل بـ JavaScript",
-      "why": "<p>الترتيب: It was built، وبعدها with، وبعدها الأداة.</p><p>with للأداة، و by للشخص: built by Sami with JavaScript.</p>"
+      "why": "<p>الترتيب: It was built، وبعدها with، وبعدها الأداة.</p><p>with للأداة، و by للشخص: built by Sami with JavaScript</p>"
      }
     ]
    }
@@ -331,12 +331,12 @@
      {
       "ar": "أكبر تحدي كان السرعة، فغيّرت طريقة تحميل الداتا.",
       "en": "The biggest challenge was speed, so I changed how the data loads.",
-      "why": "<p>«أكبر تحدي» = the biggest challenge.</p><p>«طريقة تحميل الداتا» = how the data loads. ترتيب عادي، لأنه مش سؤال، فمفيش does.</p>"
+      "why": "<p>«أكبر تحدي» = the biggest challenge</p><p>«طريقة تحميل الداتا» = how the data loads. ترتيب عادي، لأنه مش سؤال، فمفيش does</p>"
      },
      {
       "ar": "التطبيق اتعمل بـ JavaScript، وبيتعامل مع ألفين طلب في اليوم.",
       "en": "The app was built with JavaScript, and it handles two thousand orders a day.",
-      "why": "<p>«اتعمل» مرة وخلص: was built. و«بيتعامل» كل يوم: handles.</p><p>«ألفين» = two thousand، من غير s.</p>"
+      "why": "<p>«اتعمل» مرة وخلص: was built. و«بيتعامل» كل يوم: handles</p><p>«ألفين» = two thousand، من غير s</p>"
      }
     ]
    }
@@ -364,7 +364,7 @@
    "type": "mission",
    "data": {
     "task": "Answer the interview question 'Tell me about a project you're proud of' in 4–6 sentences using STAR: the situation, your task, what YOU did, and the result with a number. Any project works: an app, a school project or an event you organised.",
-    "example": "الترتيب: Situation ثم Task ثم Action ثم Result. استخدم It's a… that helps…، و was built with، وخلّي النتيجة رقم (by 30%، 500 users).",
+    "example": "الترتيب: Situation ثم Task ثم Action ثم Result. استخدم It's a… that helps…، و was built with، وخلّي النتيجة رقم (by 30%، 500 users)",
     "words": [
      "build",
      "feature",

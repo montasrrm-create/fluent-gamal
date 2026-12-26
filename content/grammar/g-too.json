@@ -5,8 +5,8 @@
  "level": "B1",
  "en": "too / enough / so / such",
  "ar": "أوي / كفاية / so و such",
- "hook": "التحفيل في الباتل: «إنت <b>too slow</b>»، «مش <b>good enough</b>»، «<b>such a</b> weak verse». الكلمات دي بتدي punch.",
- "rule": "<div class=\"formula\"><i>too</i> + صفة = زيادة عن اللزوم<br>صفة + <i>enough</i> = كفاية<br><i>so</i> + صفة = جدًا<br><i>such a</i> + صفة + اسم = جدًا</div>\n<p><b>كلمة too:</b></p>\n<ul><li>معناها زيادة لدرجة فيها مشكلة: too fast for me = سريع لدرجة إني مش ملاحق.</li><li>مش زي very، لأن very مجرد «جدًا» من غير مشكلة.</li></ul>\n<p><b>كلمة enough مكانها بيتغير:</b></p>\n<ul><li>بعد الصفة: good enough.</li><li>قبل الاسم: enough time.</li></ul>\n<p><b>so ولا such؟ بص على اللي بعدها:</b></p>\n<ul><li>صفة لوحدها بتاخد so: so weak.</li><li>صفة وبعدها اسم بتاخد such: such a weak verse.</li><li>لو الاسم مفرد بيتعدّ، لازم a أو an بعد such: such an amazing night.</li></ul>\n<p><b>عشان تقول «لدرجة إن»:</b></p>\n<ul><li>so + صفة + that: so loud that I couldn't hear.</li></ul>\n<p>❌ <span class=\"en\">You're enough good.</span></p>\n<p>✅ <span class=\"en\">You're good enough.</span></p>",
+ "hook": "التحفيل في الباتل: «إنت <b>too slow</b>»، «مش <b>good enough</b>»، «<b>such a</b> weak verse». الكلمات دي بتدي punch",
+ "rule": "<div class=\"formula\"><i>too</i> + صفة = زيادة عن اللزوم<br>صفة + <i>enough</i> = كفاية<br><i>so</i> + صفة = جدًا<br><i>such a</i> + صفة + اسم = جدًا</div>\n<p><b>كلمة too</b></p>\n<ul><li>معناها زيادة لدرجة فيها مشكلة: too fast for me = سريع لدرجة إني مش ملاحق.</li><li>مش زي very، لأن very مجرد «جدًا» من غير مشكلة.</li></ul>\n<p><b>كلمة enough مكانها بيتغير:</b></p>\n<ul><li>بعد الصفة: good enough</li><li>قبل الاسم: enough time</li></ul>\n<p><b>so ولا such؟ بص على اللي بعدها:</b></p>\n<ul><li>صفة لوحدها بتاخد so: so weak</li><li>صفة وبعدها اسم بتاخد such: such a weak verse</li><li>لو الاسم مفرد بيتعدّ، لازم a أو an بعد such: such an amazing night</li></ul>\n<p><b>عشان تقول «لدرجة إن»:</b></p>\n<ul><li>so + صفة + that: so loud that I couldn't hear</li></ul>\n<p>❌ <span class=\"en\">You're enough good.</span></p>\n<p>✅ <span class=\"en\">You're good enough.</span></p>",
  "ex": [
   "You're too slow for this beat.",
   "Your bars aren't good enough.",
@@ -21,7 +21,7 @@
     "such"
    ],
    "إنت بطيء زيادة على البيت ده.",
-   "<p>البيت سابقه! بطيء <b>زيادة عن اللزوم</b>: too slow.</p><p>such عايزة اسم بعدها، و slow صفة لوحدها.</p>"
+   "<p>البيت سابقه! بطيء <b>زيادة عن اللزوم</b>: too slow</p><p>such عايزة اسم بعدها، و slow صفة لوحدها.</p>"
   ],
   [
    "Your bars aren't good {enough}.",
@@ -41,7 +41,7 @@
     "enough"
    ],
    "ده كان verse ضعيف أوي!",
-   "<p>بعد الفراغ a weak verse، فيها اسم: such.</p><p>so بتحب الصفة لوحدها: so weak.</p>"
+   "<p>بعد الفراغ a weak verse، فيها اسم: such</p><p>so بتحب الصفة لوحدها: so weak</p>"
   ],
   [
    "Your punchline was {so} predictable.",
@@ -51,7 +51,7 @@
     "enough"
    ],
    "الـ punchline بتاعتك كانت متوقعة جدًا.",
-   "<p>predictable صفة لوحدها، ومفيش اسم: so.</p><p>جرّب تزوّد punchline بعدها وهتتقلب such a.</p>"
+   "<p>predictable صفة لوحدها، ومفيش اسم: so</p><p>جرّب تزوّد punchline بعدها وهتتقلب such a</p>"
   ],
   [
    "He didn't have {enough} time to finish.",
@@ -61,7 +61,7 @@
     "such"
    ],
    "ماكانش معاه وقت كفاية يخلّص.",
-   "<p>time اسم، و enough بتيجي <b>قبل</b> الاسم: enough time.</p><p>احفظها: الصفة قبلها، والاسم بعدها.</p>"
+   "<p>time اسم، و enough بتيجي <b>قبل</b> الاسم: enough time</p><p>احفظها: الصفة قبلها، والاسم بعدها.</p>"
   ],
   [
    "It's {too} late to apologize now.",
@@ -71,7 +71,7 @@
     "so much"
    ],
    "فات الأوان تعتذر دلوقتي.",
-   "<p>الوقت عدّى والاعتذار مابقاش ينفع: too late to.</p><p>التركيبة too + صفة + to معناها إن الحاجة مش هتحصل.</p>"
+   "<p>الوقت عدّى والاعتذار مابقاش ينفع: too late to</p><p>التركيبة too + صفة + to معناها إن الحاجة مش هتحصل.</p>"
   ],
   [
    "She's {such} a talented writer.",
@@ -81,7 +81,7 @@
     "enough"
    ],
    "هي كاتبة موهوبة جدًا.",
-   "<p>a talented writer، اسم مفرد ومعاه صفة: such.</p><p>الاختصار: شفت a بعد الفراغ؟ such.</p>"
+   "<p>a talented writer، اسم مفرد ومعاه صفة: such</p><p>الاختصار: شفت a بعد الفراغ؟ such</p>"
   ],
   [
    "The crowd was {so} loud that I couldn't hear.",
@@ -91,7 +91,7 @@
     "enough"
    ],
    "الجمهور كان عالي أوي لدرجة إني ماسمعتش.",
-   "<p>loud لوحدها، وبعدها that «لدرجة إن»: so loud that.</p><p>such … that محتاجة اسم: such a loud crowd that.</p>"
+   "<p>loud لوحدها، وبعدها that «لدرجة إن»: so loud that</p><p>such … that محتاجة اسم: such a loud crowd that</p>"
   ],
   [
    "You're not old {enough} to battle here.",
@@ -101,7 +101,7 @@
     "such"
    ],
    "إنت لسه صغير على الباتل هنا.",
-   "<p>«كبير كفاية» = old enough.</p><p>too old عكسها، يعني عجوز على الباتل، والرابرز مابيعترفوش بيها.</p>"
+   "<p>«كبير كفاية» = old enough</p><p>too old عكسها، يعني عجوز على الباتل، والرابرز مابيعترفوش بيها.</p>"
   ],
   [
    "This beat is {too} fast for me.",
@@ -111,7 +111,7 @@
     "so much"
    ],
    "البيت ده سريع زيادة عليا.",
-   "<p>for me بتقول إن المشكلة عنده هو: too fast for me.</p><p>very fast كانت هتبقى مدح في البيت.</p>"
+   "<p>for me بتقول إن المشكلة عنده هو: too fast for me</p><p>very fast كانت هتبقى مدح في البيت.</p>"
   ],
   [
    "It was {such} an amazing night!",
@@ -121,7 +121,7 @@
     "enough"
    ],
    "كانت ليلة تحفة!",
-   "<p>an amazing night، اسم ومعاه صفة: such.</p><p>وماتنساش an، لأن amazing أولها صوت متحرك.</p>"
+   "<p>an amazing night، اسم ومعاه صفة: such</p><p>وماتنساش an، لأن amazing أولها صوت متحرك.</p>"
   ],
   [
    "Is your mic loud {enough}?",

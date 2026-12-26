@@ -23,6 +23,12 @@ try {
   const { unitFromLegacy } = await vite.ssrLoadModule("/src/exercises/_drill/legacyUnit.ts");
   const { practiceCounts } = await vite.ssrLoadModule("/src/exercises/_player/practice.ts");
   const old = loadBuiltins();
+  // W6: an Arabic line must not end with a few English words and then «.»/«:» (the server drops such a mark on upload)
+  const { englishEndings } = await vite.ssrLoadModule("/server/modules/authoring/text/normalize.ts");
+  const w6 = [], scan = (v, at) => typeof v === "string" ? englishEndings(v).forEach(([, line]) => w6.push(`${at}: …${line.slice(-50)}`))
+    : Array.isArray(v) ? v.forEach((x, i) => scan(x, `${at}[${i}]`)) : v && typeof v === "object" ? Object.entries(v).forEach(([k, x]) => k !== "code" && scan(x, `${at}.${k}`)) : null;
+  for (const [what, list] of Object.entries(old)) if (Array.isArray(list)) list.forEach((x, i) => scan(x, `${what}[${i}]`));
+  if (w6.length) bad.push(`W6: ${w6.length} Arabic line(s) end with English + «.»/«:» (drop the mark or end the line in Arabic):\n  ${w6.slice(0, 10).join("\n  ")}`);
 
   const lessonCard = raw => {
     const { lesson, skipped } = fromLegacyLesson(raw);

@@ -19,7 +19,7 @@
    "lit",
    "جامد / نار (حلو جدًا)",
    "This party is lit!",
-   "<p>حرفيًا «منوّر» أو «والع». والحفلة لما بتولع بتبقى lit.</p><p>للصحاب بس. ماتقولش لمديرك The meeting was lit.</p>"
+   "<p>حرفيًا «منوّر» أو «والع». والحفلة لما بتولع بتبقى lit</p><p>للصحاب بس. ماتقولش لمديرك The meeting was lit.</p>"
   ],
   [
    "flex",
@@ -37,7 +37,7 @@
    "diss",
    "يهين / تراك هجوم",
    "He dropped a diss track.",
-   "<p>من disrespect. يشتم أو يقلل من حد، غالبًا في أغنية.</p><p>النطق زي this تقريبًا، بس بـ d و s.</p>"
+   "<p>من disrespect. يشتم أو يقلل من حد، غالبًا في أغنية.</p><p>النطق زي this تقريبًا، بس بـ d و s</p>"
   ],
   [
    "low-key",
@@ -117,27 +117,27 @@
   [
    "This song is ___! Play it again!",
    "lit",
-   "<p>Play it again، يعني عجبته جدًا: lit.</p><p>salty هتخلي الأغنية زعلانة.</p>"
+   "<p>Play it again، يعني عجبته جدًا: lit</p><p>salty هتخلي الأغنية زعلانة.</p>"
   ],
   [
    "He's ___ because his ex is dating his friend.",
    "salty",
-   "<p>حبيبته القديمة مع صاحبه. أي حد هيبقى متضايق وغيران: salty.</p><p>lit عكس اللي هو فيه خالص.</p>"
+   "<p>حبيبته القديمة مع صاحبه. أي حد هيبقى متضايق وغيران: salty</p><p>lit عكس اللي هو فيه خالص.</p>"
   ],
   [
    "___, this is the best burger in Cairo.",
    "No cap",
-   "<p>عايزك تصدّق إنه أحسن برجر، فبيحلف بالـ slang: No cap.</p>"
+   "<p>عايزك تصدّق إنه أحسن برجر، فبيحلف بالـ slang: No cap</p>"
   ],
   [
    "I ___ want to stay home tonight.",
    "low-key",
-   "<p>نفسه يقعد في البيت بس مش عايز يعلنها: low-key.</p><p>مكانها قبل الفعل want، زي really بالظبط.</p>"
+   "<p>نفسه يقعد في البيت بس مش عايز يعلنها: low-key</p><p>مكانها قبل الفعل want، زي really بالظبط.</p>"
   ],
   [
    "He's always ___ his money on Instagram.",
    "flexing",
-   "<p>بيوري الناس فلوسه: flexing.</p><p>always مع He's + ing فيها زهق: «دايمًا بيتفشخر!».</p>"
+   "<p>بيوري الناس فلوسه: flexing</p><p>always مع He's + ing فيها زهق: «دايمًا بيتفشخر!».</p>"
   ]
  ],
  "quiz": [
@@ -150,7 +150,7 @@
     "I'm going call you."
    ],
    0,
-   "<p>gonna = going to. والجملة الكاملة فيها I'm و going و to، التلاتة.</p><p>وعلى فكرة I gonna من غير 'm غلط حتى في الـ slang.</p>"
+   "<p>gonna = going to. والجملة الكاملة فيها I'm و going و to، التلاتة.</p><p>وعلى فكرة I gonna من غير 'm غلط حتى في الـ slang</p>"
   ],
   [
    "\"Those two have beef\" means…",
@@ -201,7 +201,7 @@
   {
    "en": "I'm gonna win this",
    "ar": "أنا هكسب دي",
-   "why": "<p>الترتيب: I'm، وبعدها gonna، وبعدها win، وبعدها this.</p><p>بعد gonna الفعل على أصله، لأن to جواها أصلًا.</p>"
+   "why": "<p>الترتيب: I'm، وبعدها gonna، وبعدها win، وبعدها this</p><p>بعد gonna الفعل على أصله، لأن to جواها أصلًا.</p>"
   },
   {
    "en": "No cap this beat is lit",
@@ -211,14 +211,14 @@
   {
    "en": "He's salty because he lost",
    "ar": "هو متضايق عشان خسر",
-   "why": "<p>الترتيب: He's salty، وبعدها because، وبعدها السبب he lost.</p><p>lost ماضي lose، ومعناها خسر أو ضيّع.</p>"
+   "why": "<p>الترتيب: He's salty، وبعدها because، وبعدها السبب he lost</p><p>lost ماضي lose، ومعناها خسر أو ضيّع.</p>"
   }
  ],
  "translate": [
   {
    "ar": "هو بيتباهى بعربيته الجديدة عشان متضايق إنه خسر.",
    "en": "He's flexing his new car because he's salty that he lost.",
-   "why": "<p>بيتباهى <b>دلوقتي</b>: He's flexing. والخسارة خلصت: he lost.</p>"
+   "why": "<p>بيتباهى <b>دلوقتي</b>: He's flexing. والخسارة خلصت: he lost</p>"
   },
   {
    "ar": "من غير كدب، رد Ziko الهادي كان أقوى من الـ diss track كله.",
@@ -228,17 +228,17 @@
   {
    "ar": "الخناقة أونلاين فخ: لو اتعصبت، هو اللي بيكسب.",
    "en": "Online beef is a trap: if you get angry, he wins.",
-   "why": "<p>حقيقة عامة، فالاتنين مضارع: if you get angry, he wins.</p><p>get angry = يتعصب. get هنا يعني «يبقى».</p>"
+   "why": "<p>حقيقة عامة، فالاتنين مضارع: if you get angry, he wins</p><p>get angry = يتعصب. get هنا يعني «يبقى».</p>"
   }
  ],
  "shadow": [
   {
    "en": "No cap, this beat is lit.",
-   "why": "<p>No cap سريعة: «نوكاپ»، والـ p مقفولة.</p><p>lit قصيرة: «لِت». لو طوّلتها هتبقى leet.</p>"
+   "why": "<p>No cap سريعة: «نوكاپ»، والـ p مقفولة.</p><p>lit قصيرة: «لِت». لو طوّلتها هتبقى leet</p>"
   },
   {
    "en": "I'm gonna win this battle.",
-   "why": "<p>I'm gonna: «آيمَ جُنَّا»، ومع السرعة «آمَّنا».</p><p>واضغط على win.</p>"
+   "why": "<p>I'm gonna: «آيمَ جُنَّا»، ومع السرعة «آمَّنا».</p><p>واضغط على win</p>"
   },
   {
    "en": "He's just salty because he lost.",
@@ -247,7 +247,7 @@
  ],
  "mission": [
   "Someone writes under your video: \"Your English is so bad, lol.\" Write 3 or 4 calm replies: one that ignores them nicely, one with a light joke, and one that answers with your work. Use at least 2 words from this lesson.",
-  "اكتب 3 أو 4 ردود هادية: واحد بيتجاهل بأدب، وواحد فيه هزار خفيف، وواحد بيرد بشغلك (زي See you on stage). استخدم كلمتين slang على الأقل زي no cap و vibe.",
+  "اكتب 3 أو 4 ردود هادية: واحد بيتجاهل بأدب، وواحد فيه هزار خفيف، وواحد بيرد بشغلك (زي See you on stage). استخدم كلمتين slang على الأقل زي no cap و vibe",
   "<p>ارسم الموقف: التعليق نزل، وإيدك على الكيبورد، والعالم مستني. خد نفس.</p><p>مثال: 1. Thanks for watching till the end!</p><p>2. No cap, my English is still loading… 70% now.</p><p>3. I low-key agree, and that's why I practise every day. See you at 100%.</p><p>الردود دي بتقفل الكلام، لأن مفيش فيها حاجة يمسكها ويرد عليها.</p>"
  ]
 }

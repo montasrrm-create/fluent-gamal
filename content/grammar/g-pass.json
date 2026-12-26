@@ -6,7 +6,7 @@
  "en": "Passive voice",
  "ar": "المبني للمجهول: الموديل اتدرّب",
  "hook": "في الـ docs وأخبار التكنولوجيا مش مهم <b>مين</b> عمل الحاجة، المهم <b>إيه اللي حصلها</b>: «The model <b>was trained</b> on…».",
- "rule": "<div class=\"formula\">be + V3 → <i>was trained</i></div>\n<p>بنستخدم المبني للمجهول لما <b>الحاجة اللي اتعمل فيها</b> أهم من <b>اللي عمل</b>، أو لما مانعرفش مين عمل.</p>\n<p>اسأل: الفاعل اللي في أول الجملة هو اللي بيعمل، ولا بيتعمل فيه؟ لو بيتعمل فيه، يبقى مجهول.</p>\n<p><b>كلمة be هي اللي بتشيل الزمن:</b></p>\n<ul><li>مضارع: is used / are generated.</li><li>ماضي: was trained / were made.</li><li>مستقبل: will be released.</li><li>لحد دلوقتي: has been fixed.</li><li>دلوقتي حالًا: is being processed.</li><li>بعد can و must: can be corrected / must be kept.</li></ul>\n<p>التصريف التالت مابيتغيرش في كل الأزمنة دي.</p>\n<p>لو عايز تقول مين اللي عمل، استخدم by: The app was built by two students.</p>\n<p>⚠️ أشهر غلطة إننا ننسى be: The model trained معناها إن الموديل هو اللي درّب.</p>",
+ "rule": "<div class=\"formula\">be + V3 → <i>was trained</i></div>\n<p>بنستخدم المبني للمجهول لما <b>الحاجة اللي اتعمل فيها</b> أهم من <b>اللي عمل</b>، أو لما مانعرفش مين عمل.</p>\n<p>اسأل: الفاعل اللي في أول الجملة هو اللي بيعمل، ولا بيتعمل فيه؟ لو بيتعمل فيه، يبقى مجهول.</p>\n<p><b>كلمة be هي اللي بتشيل الزمن:</b></p>\n<ul><li>مضارع: is used / are generated</li><li>ماضي: was trained / were made</li><li>مستقبل: will be released</li><li>لحد دلوقتي: has been fixed</li><li>دلوقتي حالًا: is being processed</li><li>بعد can و must: can be corrected / must be kept</li></ul>\n<p>التصريف التالت مابيتغيرش في كل الأزمنة دي.</p>\n<p>لو عايز تقول مين اللي عمل، استخدم by: The app was built by two students.</p>\n<p>⚠️ أشهر غلطة إننا ننسى be: The model trained معناها إن الموديل هو اللي درّب.</p>",
  "ex": [
   "The model was trained on billions of words.",
   "Your data is stored in the cloud.",
@@ -21,7 +21,7 @@
     "is training"
    ],
    "الموديل اتدرّب على مليارات الكلمات.",
-   "<p>مين درّب مين؟ المهندسين درّبوا الموديل، فهو اتدرّب: was trained.</p><p>The model trained من غير was هتخليه لابس ترنج وبيتمرن.</p>"
+   "<p>مين درّب مين؟ المهندسين درّبوا الموديل، فهو اتدرّب: was trained</p><p>The model trained من غير was هتخليه لابس ترنج وبيتمرن.</p>"
   ],
   [
    "Your password {is stored} in an encrypted form.",
@@ -31,7 +31,7 @@
     "stored is"
    ],
    "الباسورد بتاعك متخزّن بشكل مشفّر.",
-   "<p>الباسورد مابيخزّنش حاجة، هو اللي بيتخزّن: is stored.</p><p>مضارع لأنه نظام شغال على طول. وبعد is لازم stored، مش store.</p>"
+   "<p>الباسورد مابيخزّنش حاجة، هو اللي بيتخزّن: is stored</p><p>مضارع لأنه نظام شغال على طول. وبعد is لازم stored، مش store</p>"
   ],
   [
    "This feature {will be released} next month.",
@@ -41,7 +41,7 @@
     "is releasing"
    ],
    "الميزة دي هتنزل الشهر الجاي.",
-   "<p>الميزة هتتنزّل، والشركة هي اللي هتنزّلها: will be released.</p><p>تلات قطع: will للمستقبل، و be للمجهول، و released.</p>"
+   "<p>الميزة هتتنزّل، والشركة هي اللي هتنزّلها: will be released</p><p>تلات قطع: will للمستقبل، و be للمجهول، و released</p>"
   ],
   [
    "The bug {has been fixed} in version 2.1.",
@@ -51,7 +51,7 @@
     "is fixing"
    ],
    "الـ bug اتصلّح في نسخة 2.1.",
-   "<p>الـ bug اتصلّح، والنتيجة قدامنا في نسخة 2.1: has been fixed.</p><p>has fixed من غير been هتخلي الـ bug هو اللي صلّح. يا ريت!</p>"
+   "<p>الـ bug اتصلّح، والنتيجة قدامنا في نسخة 2.1: has been fixed</p><p>has fixed من غير been هتخلي الـ bug هو اللي صلّح. يا ريت!</p>"
   ],
   [
    "Python {is used} by millions of developers.",
@@ -61,7 +61,7 @@
     "used by is"
    ],
    "بايثون بيستخدمها ملايين المبرمجين.",
-   "<p>الناس بتستخدم Python، فهي بتُستخدم: is used.</p><p>وكلمة by بعدها بتدلّك، لأنها بتقدّم اللي بيعمل الفعل.</p>"
+   "<p>الناس بتستخدم Python، فهي بتُستخدم: is used</p><p>وكلمة by بعدها بتدلّك، لأنها بتقدّم اللي بيعمل الفعل.</p>"
   ],
   [
    "The app was built {by} two students.",
@@ -71,7 +71,7 @@
     "of"
    ],
    "الأبلكيشن اتعمل على إيد طالبين.",
-   "<p>«على إيد مين؟» = by.</p><p>with للأداة: built with React، و from للمادة أو المصدر.</p>"
+   "<p>«على إيد مين؟» = by</p><p>with للأداة: built with React، و from للمادة أو المصدر.</p>"
   ],
   [
    "Mistakes {can be corrected} easily.",
@@ -81,7 +81,7 @@
     "can correct"
    ],
    "الأخطاء ممكن تتصلّح بسهولة.",
-   "<p>الأخطاء مابتصلّحش، حد بيصلّحها. بعد can بنحط be وبعدها corrected.</p><p>can corrected ناقصها be، ودي أكتر حتة بتقع مننا.</p>"
+   "<p>الأخطاء مابتصلّحش، حد بيصلّحها. بعد can بنحط be وبعدها corrected</p><p>can corrected ناقصها be، ودي أكتر حتة بتقع مننا.</p>"
   ],
   [
    "The API key {must be kept} secret.",
@@ -91,7 +91,7 @@
     "must kept"
    ],
    "الـ API key لازم يفضل سري.",
-   "<p>المفتاح لازم <b>يتحفظ</b> سري: must be kept.</p><p>keep ← kept في الماضي والتالت. وبجد، ماتحطهوش على GitHub.</p>"
+   "<p>المفتاح لازم <b>يتحفظ</b> سري: must be kept</p><p>keep ← kept في الماضي والتالت. وبجد، ماتحطهوش على GitHub</p>"
   ],
   [
    "ChatGPT {was released} in November 2022.",
@@ -101,7 +101,7 @@
     "has released in"
    ],
    "ChatGPT نزل في نوفمبر 2022.",
-   "<p>نوفمبر 2022 معاد خلص، والبرنامج اتنزّل: was released.</p><p>has released فيها مشكلتين: الوقت المحدد، وإن ChatGPT هو اللي بينزّل نفسه.</p>"
+   "<p>نوفمبر 2022 معاد خلص، والبرنامج اتنزّل: was released</p><p>has released فيها مشكلتين: الوقت المحدد، وإن ChatGPT هو اللي بينزّل نفسه.</p>"
   ],
   [
    "Thousands of images {are generated} every second.",
@@ -111,7 +111,7 @@
     "is generated"
    ],
    "آلاف الصور بتتعمل كل ثانية.",
-   "<p>الصور بتتعمل، وجمع، وكل ثانية: are generated.</p><p>is مع المفرد. و generate لوحدها هتخلي الصور بترسم صور.</p>"
+   "<p>الصور بتتعمل، وجمع، وكل ثانية: are generated</p><p>is مع المفرد. و generate لوحدها هتخلي الصور بترسم صور.</p>"
   ],
   [
    "The data {is being processed} right now.",
@@ -121,7 +121,7 @@
     "being processed is"
    ],
    "الداتا بتتعالج دلوقتي.",
-   "<p>right now، شغالة وإحنا بنتكلم: is being processed.</p><p>being هي اللي بتقول «دلوقتي حالًا» في المجهول. is processing هتخلي الداتا هي اللي بتعالج.</p>"
+   "<p>right now، شغالة وإحنا بنتكلم: is being processed</p><p>being هي اللي بتقول «دلوقتي حالًا» في المجهول. is processing هتخلي الداتا هي اللي بتعالج.</p>"
   ],
   [
    "Your account {has been deleted}.",
@@ -131,7 +131,7 @@
     "is delete"
    ],
    "حسابك اتمسح.",
-   "<p>الحساب اتمسح والنتيجة إنك مش عارف تدخل: has been deleted.</p><p>has deleted معناها إن حسابك مسح حاجة، وده فيلم رعب تاني.</p>"
+   "<p>الحساب اتمسح والنتيجة إنك مش عارف تدخل: has been deleted</p><p>has deleted معناها إن حسابك مسح حاجة، وده فيلم رعب تاني.</p>"
   ],
   [
    "This video {was watched} ten million times.",
@@ -141,7 +141,7 @@
     "has watched"
    ],
    "الفيديو ده اتشاف 10 مليون مرة.",
-   "<p>الفيديو اتشاف، ماشافش: was watched.</p><p>لو قلت The video watched، يبقى الفيديو هو اللي بيراقبك.</p>"
+   "<p>الفيديو اتشاف، ماشافش: was watched</p><p>لو قلت The video watched، يبقى الفيديو هو اللي بيراقبك.</p>"
   ]
  ]
 }

@@ -9,7 +9,7 @@
    "build",
    "يبني",
    "I built this app with React.",
-   "<p>الماضي والتصريف التالت الاتنين built، مش builded.</p><p>بتتقال على بيت، أو تطبيق، أو عضلات.</p>"
+   "<p>الماضي والتصريف التالت الاتنين built، مش builded</p><p>بتتقال على بيت، أو تطبيق، أو عضلات.</p>"
   ],
   [
    "feature",
@@ -21,7 +21,7 @@
    "bug",
    "خطأ في الكود",
    "I fixed a bug.",
-   "<p>حشرة بالحرف. زمان لقوا فراشة حقيقية جوه كمبيوتر ووقفته، والاسم اتشهر أكتر.</p><p>وتصليح الأخطاء اسمه debugging.</p>"
+   "<p>حشرة بالحرف. زمان لقوا فراشة حقيقية جوه كمبيوتر ووقفته، والاسم اتشهر أكتر.</p><p>وتصليح الأخطاء اسمه debugging</p>"
   ],
   [
    "fix",
@@ -97,27 +97,27 @@
   [
    "I ___ this website with HTML and JavaScript.",
    "built",
-   "<p>الموقع اتعمل وخلص، يبقى ماضي: built.</p><p>مش builded، والغلطة دي بيقع فيها ناس كتير لأنهم بيزوّدوا ed لكل حاجة.</p>"
+   "<p>الموقع اتعمل وخلص، يبقى ماضي: built</p><p>مش builded، والغلطة دي بيقع فيها ناس كتير لأنهم بيزوّدوا ed لكل حاجة.</p>"
   ],
   [
    "The new ___ lets users pay with their phones.",
    "feature",
-   "<p>حاجة جديدة في التطبيق بتخلي الناس <b>تعرف تعمل</b> حاجة: feature.</p><p>bug مابتخلّيش حد يدفع، إلا لو كانت بتدفعهم مرتين!</p>"
+   "<p>حاجة جديدة في التطبيق بتخلي الناس <b>تعرف تعمل</b> حاجة: feature</p><p>bug مابتخلّيش حد يدفع، إلا لو كانت بتدفعهم مرتين!</p>"
   ],
   [
    "I spent all night trying to fix a ___.",
    "bug",
-   "<p>fix دايمًا معاها حاجة بايظة، وطول الليل: a bug.</p><p>كل مبرمج عاش الجملة دي بالحرف.</p>"
+   "<p>fix دايمًا معاها حاجة بايظة، وطول الليل: a bug</p><p>كل مبرمج عاش الجملة دي بالحرف.</p>"
   ],
   [
    "We ___ the speed of the app by 40%.",
    "improved",
-   "<p>by 40% بتقول «بنسبة»، يعني حاجة زادت حلاوة: improved.</p><p>fixed بتصلّح حاجة بايظة، والسرعة كانت شغالة بس بطيئة.</p>"
+   "<p>by 40% بتقول «بنسبة»، يعني حاجة زادت حلاوة: improved</p><p>fixed بتصلّح حاجة بايظة، والسرعة كانت شغالة بس بطيئة.</p>"
   ],
   [
    "The biggest ___ was finding good data.",
    "challenge",
-   "<p>أصعب حاجة كانت الداتا الكويسة: challenge.</p><p>والوصف biggest قبلها بيروح مع حاجات زي problem و challenge.</p>"
+   "<p>أصعب حاجة كانت الداتا الكويسة: challenge</p><p>والوصف biggest قبلها بيروح مع حاجات زي problem و challenge</p>"
   ]
  ],
  "quiz": [
@@ -141,7 +141,7 @@
     "has built"
    ],
    1,
-   "<p>حد بنى التطبيق، فهو اتعمل فيه الفعل: was built.</p><p>The app built معناها التطبيق شمّر وبنى حاجة. لسه الـ AI ماوصلش لكده. أو يمكن وصل.</p>"
+   "<p>حد بنى التطبيق، فهو اتعمل فيه الفعل: was built</p><p>The app built معناها التطبيق شمّر وبنى حاجة. لسه الـ AI ماوصلش لكده. أو يمكن وصل.</p>"
   ],
   [
    "\"The server handles 1,000 requests\" means…",
@@ -163,19 +163,19 @@
     "fixing"
    ],
    1,
-   "<p>yesterday وقت خلص، فالفعل ماضي: fixed.</p><p>و have fixed حلوة من غير وقت: I have fixed the bug، والمهم إنه اتصلح.</p>"
+   "<p>yesterday وقت خلص، فالفعل ماضي: fixed</p><p>و have fixed حلوة من غير وقت: I have fixed the bug، والمهم إنه اتصلح.</p>"
   ]
  ],
  "order": [
   {
    "en": "It's an app that helps users learn",
    "ar": "ده تطبيق بيساعد المستخدمين يتعلموا",
-   "why": "<p>الترتيب: It's an app، وبعدها that، وبعدها helps users learn.</p><p>بعد help والشخص، الفعل على أصله من غير to.</p>"
+   "why": "<p>الترتيب: It's an app، وبعدها that، وبعدها helps users learn</p><p>بعد help والشخص، الفعل على أصله من غير to</p>"
   },
   {
    "en": "It was built with JavaScript",
    "ar": "اتعمل بـ JavaScript",
-   "why": "<p>الترتيب: It was built، وبعدها with، وبعدها الأداة.</p><p>with للأداة، و by للشخص: built by Sami with JavaScript.</p>"
+   "why": "<p>الترتيب: It was built، وبعدها with، وبعدها الأداة.</p><p>with للأداة، و by للشخص: built by Sami with JavaScript</p>"
   }
  ],
  "translate": [
@@ -187,12 +187,12 @@
   {
    "ar": "أكبر تحدي كان السرعة، فغيّرت طريقة تحميل الداتا.",
    "en": "The biggest challenge was speed, so I changed how the data loads.",
-   "why": "<p>«أكبر تحدي» = the biggest challenge.</p><p>«طريقة تحميل الداتا» = how the data loads. ترتيب عادي، لأنه مش سؤال، فمفيش does.</p>"
+   "why": "<p>«أكبر تحدي» = the biggest challenge</p><p>«طريقة تحميل الداتا» = how the data loads. ترتيب عادي، لأنه مش سؤال، فمفيش does</p>"
   },
   {
    "ar": "التطبيق اتعمل بـ JavaScript، وبيتعامل مع ألفين طلب في اليوم.",
    "en": "The app was built with JavaScript, and it handles two thousand orders a day.",
-   "why": "<p>«اتعمل» مرة وخلص: was built. و«بيتعامل» كل يوم: handles.</p><p>«ألفين» = two thousand، من غير s.</p>"
+   "why": "<p>«اتعمل» مرة وخلص: was built. و«بيتعامل» كل يوم: handles</p><p>«ألفين» = two thousand، من غير s</p>"
   }
  ],
  "shadow": [
@@ -211,7 +211,7 @@
  ],
  "mission": [
   "Answer the interview question 'Tell me about a project you're proud of' in 4–6 sentences using STAR: the situation, your task, what YOU did, and the result with a number. Any project works: an app, a school project or an event you organised.",
-  "الترتيب: Situation ثم Task ثم Action ثم Result. استخدم It's a… that helps…، و was built with، وخلّي النتيجة رقم (by 30%، 500 users).",
+  "الترتيب: Situation ثم Task ثم Action ثم Result. استخدم It's a… that helps…، و was built with، وخلّي النتيجة رقم (by 30%، 500 users)",
   "<p>سامي اتقبل بإجابة من 5 جمل، لأنها فيها حكاية ورقم.</p><p>مثال: Last year, our school party had no music, because nobody had time to organise it. My task was to find a band for free.</p><p>I called ten bands and offered them pizza. One of them said yes!</p><p>More than 200 students came, and it was the biggest party in five years. The biggest challenge was the pizza bill.</p><p>الترتيب: الموقف، ومهمتك، واللي <b>إنت</b> عملته، والنتيجة برقم.</p>"
  ]
 }

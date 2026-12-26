@@ -6,7 +6,7 @@
  "en": "Reported speech",
  "ar": "هو قال إن…: الكلام المنقول",
  "hook": "بعد الحلقة بتحكي لصاحبك: «<b>الـ Shark قال إن التقييم عالي أوي</b>». لما تنقل كلام حد، الزمن بيرجع خطوة لورا.",
- "rule": "<div class=\"formula\">\"I <i>am</i> out.\" → He said he <i>was</i> out.</div>\n<p>لما تنقل كلام حد بعد ما قاله، بيتغير 3 حاجات.</p>\n<p><b>1- الزمن بيرجع خطوة لورا:</b></p>\n<ul><li>is ← was</li><li>will ← would</li><li>can ← could</li><li>من have done أو did ← لـ had done</li></ul>\n<p><b>2- الضمير بيتغير حسب مين بيتكلم:</b></p>\n<ul><li>\"I will invest.\" ← He said he would invest.</li></ul>\n<p><b>3- الوقت بيتغير:</b></p>\n<ul><li>tomorrow ← the next day</li></ul>\n<p><b>said ولا told؟</b></p>\n<ul><li>told لازم بعدها شخص: He told me.</li><li>said من غير شخص: He said that.</li></ul>\n<p><b>نقل السؤال:</b></p>\n<ul><li>سؤال إجابته آه أو لأ بيتنقل بـ if: She asked if we had a patent.</li><li>سؤال بكلمة زي where بيفضل بيها، بس الترتيب بيرجع لترتيب الجملة: She asked where I lived.</li></ul>\n<p><b>نقل الأمر:</b></p>\n<ul><li>told + شخص + to: He told me to call him.</li></ul>",
+ "rule": "<div class=\"formula\">\"I <i>am</i> out.\" → He said he <i>was</i> out.</div>\n<p>لما تنقل كلام حد بعد ما قاله، بيتغير 3 حاجات.</p>\n<p><b>1- الزمن بيرجع خطوة لورا:</b></p>\n<ul><li>is ← was</li><li>will ← would</li><li>can ← could</li><li>من have done أو did ← لـ had done</li></ul>\n<p><b>2- الضمير بيتغير حسب مين بيتكلم:</b></p>\n<ul><li>\"I will invest.\" ← He said he would invest.</li></ul>\n<p><b>3- الوقت بيتغير:</b></p>\n<ul><li>tomorrow ← the next day</li></ul>\n<p><b>said ولا told؟</b></p>\n<ul><li>told لازم بعدها شخص: He told me</li><li>said من غير شخص: He said that</li></ul>\n<p><b>نقل السؤال:</b></p>\n<ul><li>سؤال إجابته آه أو لأ بيتنقل بـ if: She asked if we had a patent.</li><li>سؤال بكلمة زي where بيفضل بيها، بس الترتيب بيرجع لترتيب الجملة: She asked where I lived.</li></ul>\n<p><b>نقل الأمر:</b></p>\n<ul><li>told + شخص + to: He told me to call him.</li></ul>",
  "ex": [
   "She said the valuation was too high.",
   "He told me he would invest.",
@@ -21,7 +21,7 @@
     "were"
    ],
    "قالت إن التقييم عالي أوي.",
-   "<p>لما تنقل كلام حد، بترجع خطوة لورا في الزمن، لأن الكلام اتقال وخلص: is ← was.</p><p>valuation واحد، فـ was مش were.</p>"
+   "<p>لما تنقل كلام حد، بترجع خطوة لورا في الزمن، لأن الكلام اتقال وخلص: is ← was</p><p>valuation واحد، فـ was مش were</p>"
   ],
   [
    "\"I will invest.\" → He said he {would} invest.",
@@ -41,7 +41,7 @@
     "told to"
    ],
    "قالي إنه خارج.",
-   "<p>told لازم بعدها حد، زي تليفون لازم فيه طرف تاني: told me.</p><p>said me غلطة مشهورة، سببها «قال<b>لي</b>».</p>"
+   "<p>told لازم بعدها حد، زي تليفون لازم فيه طرف تاني: told me</p><p>said me غلطة مشهورة، سببها «قال<b>لي</b>».</p>"
   ],
   [
    "She {said} that she loved the product.",
@@ -51,7 +51,7 @@
     "told that"
    ],
    "قالت إنها حبت المنتج.",
-   "<p>مفيش شخص بعد الفراغ، that على طول: said.</p><p>لو فيه me كنا قلنا told.</p>"
+   "<p>مفيش شخص بعد الفراغ، that على طول: said</p><p>لو فيه me كنا قلنا told</p>"
   ],
   [
    "\"Do you have a patent?\" → She asked {if} we had a patent.",
@@ -71,7 +71,7 @@
     "could to"
    ],
    "قالوا إنهم يقدروا يكبروا بسرعة.",
-   "<p>can ← could، وبعدها الفعل على أصله من غير to.</p>"
+   "<p>can ← could، وبعدها الفعل على أصله من غير to</p>"
   ],
   [
    "\"We have sold 5,000 units.\" → He said they {had sold} 5,000 units.",
@@ -111,7 +111,7 @@
     "do I want"
    ],
    "سألني عايز إيه.",
-   "<p>what بعدها ترتيب عادي I wanted، من غير did.</p><p>وفي الآخر علامة نقطة، مش استفهام.</p>"
+   "<p>what بعدها ترتيب عادي I wanted، من غير did</p><p>وفي الآخر علامة نقطة، مش استفهام.</p>"
   ],
   [
    "\"I made a mistake.\" → She admitted she {had made} a mistake.",
@@ -121,7 +121,7 @@
     "made had"
    ],
    "اعترفت إنها غلطت.",
-   "<p>made ماضي أصلًا، فترجع خطوة أبعد: had made.</p><p>الاعتراف حصل، والغلطة حصلت <b>قبله</b>.</p>"
+   "<p>made ماضي أصلًا، فترجع خطوة أبعد: had made</p><p>الاعتراف حصل، والغلطة حصلت <b>قبله</b>.</p>"
   ],
   [
    "\"Call me tomorrow.\" → He told me {to call} him the next day.",
@@ -131,7 +131,7 @@
     "that call"
    ],
    "قالي أكلمه تاني يوم.",
-   "<p>أمر منقول: told + شخص + to + فعل: told me to call.</p><p>وكمان tomorrow بقت the next day، لأن «بكرة» ساعتها غير بكرة دلوقتي.</p>"
+   "<p>أمر منقول: told + شخص + to + فعل: told me to call</p><p>وكمان tomorrow بقت the next day، لأن «بكرة» ساعتها غير بكرة دلوقتي.</p>"
   ]
  ]
 }

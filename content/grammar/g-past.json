@@ -6,7 +6,7 @@
  "en": "Past simple vs past continuous",
  "ar": "الماضي البسيط والماضي المستمر",
  "hook": "أي حكاية حلوة فيها <b>خلفية شغالة</b> (كان بيمشي…) وفجأة <b>حدث يقطعها</b> (لقى…). ده سر الحكي بالإنجليزي.",
- "rule": "<div class=\"formula\">الخلفية الشغالة → <i>was / were + ing</i><br>الحدث اللي حصل → <i>V2 (saw, fell)</i></div>\n<p>تخيّل مشهد فيلم: فيه حاجة شغالة في الخلفية، وفجأة حصل حدث.</p>\n<p><b>الماضي المستمر (was walking):</b></p>\n<ul><li>للحاجة اللي كانت شغالة وماخلصتش وقتها.</li><li>بنقول was مع I و he و she و it، وبنقول were مع you و we و they.</li></ul>\n<p><b>الماضي البسيط (saw):</b></p>\n<ul><li>للحدث القصير اللي حصل وخلص.</li><li>لو أحداث ورا بعض في الحكاية، كلها ماضي بسيط: He smiled and left.</li><li>في النفي والسؤال بنستخدم did، والفعل بيرجع لأصله: I didn't see.</li></ul>\n<p><b>الربط بينهم:</b></p>\n<ul><li>كلمة when بتيجي قبل الحدث القصير: when he saw the ghost.</li><li>كلمة while بتيجي قبل الخلفية الطويلة: while Ron was sleeping.</li></ul>\n<p>⚠️ كلمة during معناها برضه «وقت كذا»، بس بعدها اسم مش جملة: during the lesson.</p>",
+ "rule": "<div class=\"formula\">الخلفية الشغالة → <i>was / were + ing</i><br>الحدث اللي حصل → <i>V2 (saw, fell)</i></div>\n<p>تخيّل مشهد فيلم: فيه حاجة شغالة في الخلفية، وفجأة حصل حدث.</p>\n<p><b>الماضي المستمر (was walking)</b></p>\n<ul><li>للحاجة اللي كانت شغالة وماخلصتش وقتها.</li><li>بنقول was مع I و he و she و it، وبنقول were مع you و we و they</li></ul>\n<p><b>الماضي البسيط (saw)</b></p>\n<ul><li>للحدث القصير اللي حصل وخلص.</li><li>لو أحداث ورا بعض في الحكاية، كلها ماضي بسيط: He smiled and left.</li><li>في النفي والسؤال بنستخدم did، والفعل بيرجع لأصله: I didn't see</li></ul>\n<p><b>الربط بينهم:</b></p>\n<ul><li>كلمة when بتيجي قبل الحدث القصير: when he saw the ghost</li><li>كلمة while بتيجي قبل الخلفية الطويلة: while Ron was sleeping</li></ul>\n<p>⚠️ كلمة during معناها برضه «وقت كذا»، بس بعدها اسم مش جملة: during the lesson</p>",
  "ex": [
   "Harry was walking to class when he saw the ghost.",
   "While Ron was sleeping, Scabbers escaped."
@@ -20,7 +20,7 @@
     "were walking"
    ],
    "هاري كان ماشي للفصل لما شاف بيفز.",
-   "<p>كان ماشي (شغال)، وفجأة شاف الشبح (لحظة). الخلفية was walking.</p><p>walked هتخلي الاتنين ورا بعض: شافه، <b>وبعدين</b> مشي.</p><p>و Harry واحد، فـ was.</p>"
+   "<p>كان ماشي (شغال)، وفجأة شاف الشبح (لحظة). الخلفية was walking</p><p>walked هتخلي الاتنين ورا بعض: شافه، <b>وبعدين</b> مشي.</p><p>و Harry واحد، فـ was</p>"
   ],
   [
    "While Ron was sleeping, Scabbers {escaped}.",
@@ -30,7 +30,7 @@
     "escape"
    ],
    "وهو رون نايم، سكابرز هرب.",
-   "<p>نوم رون هو الخلفية، وهو نوم تقيل. والهروب لحظة: escaped.</p><p>was escaping هتخلي الفار بيهرب على مهله طول الليل.</p>"
+   "<p>نوم رون هو الخلفية، وهو نوم تقيل. والهروب لحظة: escaped</p><p>was escaping هتخلي الفار بيهرب على مهله طول الليل.</p>"
   ],
   [
    "Hermione {was reading} when the lights went out.",
@@ -40,7 +40,7 @@
     "were reading"
    ],
    "هيرميون كانت بتقرا لما النور قطع.",
-   "<p>القراية شغالة، والنور قطع. was reading.</p><p>وطبعًا هيرميون كانت بتقرا، دي مش محتاجة قاعدة.</p>"
+   "<p>القراية شغالة، والنور قطع. was reading</p><p>وطبعًا هيرميون كانت بتقرا، دي مش محتاجة قاعدة.</p>"
   ],
   [
    "Neville {fell} off his broom during the first lesson.",
@@ -50,7 +50,7 @@
     "felt"
    ],
    "نيفيل وقع من على المكنسة في أول حصة.",
-   "<p>الوقوع بيحصل في ثانية: fell.</p><p>felt ماضي feel (حَس). هو طبعًا felt كمان بعد ما fell.</p>"
+   "<p>الوقوع بيحصل في ثانية: fell</p><p>felt ماضي feel (حَس). هو طبعًا felt كمان بعد ما fell</p>"
   ],
   [
    "What {were you doing} at midnight, Potter?",
@@ -60,7 +60,7 @@
     "you were doing"
    ],
    "كنت بتعمل إيه الساعة 12 بالليل يا بوتر؟",
-   "<p>at midnight، لحظة معينة، والسؤال عن اللي كان شغال فيها: were you doing.</p><p>you بتاخد were، وفي السؤال بتيجي قبلها. قولها بصوت سناب وهتثبت في دماغك.</p>"
+   "<p>at midnight، لحظة معينة، والسؤال عن اللي كان شغال فيها: were you doing</p><p>you بتاخد were، وفي السؤال بتيجي قبلها. قولها بصوت سناب وهتثبت في دماغك.</p>"
   ],
   [
    "The students were eating dinner when the troll {appeared}.",
@@ -70,7 +70,7 @@
     "appeared it"
    ],
    "الطلبة كانوا بياكلوا لما الترول ظهر.",
-   "<p>الأكل شغال، والترول دخل. الدخول لحظة: appeared.</p><p>appear مابتاخدش بعدها حاجة، فـ appeared it غلط.</p>"
+   "<p>الأكل شغال، والترول دخل. الدخول لحظة: appeared</p><p>appear مابتاخدش بعدها حاجة، فـ appeared it غلط.</p>"
   ],
   [
    "I {didn't see} the Snitch.",
@@ -80,7 +80,7 @@
     "not saw"
    ],
    "أنا ماشفتش السنيتش.",
-   "<p>didn't خدت الماضي كله لنفسها، فالفعل رجع لأصله: see.</p><p>didn't saw فيها ماضي مرتين، زي ما تدفع الحساب مرتين.</p>"
+   "<p>didn't خدت الماضي كله لنفسها، فالفعل رجع لأصله: see</p><p>didn't saw فيها ماضي مرتين، زي ما تدفع الحساب مرتين.</p>"
   ],
   [
    "It {was raining} hard during the Quidditch match.",
@@ -90,7 +90,7 @@
     "were raining"
    ],
    "المطر كان نازل جامد وقت الماتش.",
-   "<p>المطر نازل طول الماتش: was raining.</p><p>hardly فخ جميل: معناها «يا دوب»، فـ rained hardly يعني ماكادتش تمطر.</p>"
+   "<p>المطر نازل طول الماتش: was raining</p><p>hardly فخ جميل: معناها «يا دوب»، فـ rained hardly يعني ماكادتش تمطر.</p>"
   ],
   [
    "Fred and George {were laughing} while Filch was cleaning.",
@@ -100,7 +100,7 @@
     "are laughing"
    ],
    "فريد وجورج كانوا بيضحكوا وفيلتش بينضّف.",
-   "<p>التوأم اتنين، فـ were. والضحك شغال في نفس وقت التنضيف: were laughing.</p><p>والسبب إنهم هم اللي وسّخوا المكان غالبًا.</p>"
+   "<p>التوأم اتنين، فـ were. والضحك شغال في نفس وقت التنضيف: were laughing</p><p>والسبب إنهم هم اللي وسّخوا المكان غالبًا.</p>"
   ],
   [
    "Harry {found} the Mirror of Erised last winter.",
@@ -110,7 +110,7 @@
     "founded"
    ],
    "هاري لقى مرآة إيريسيد الشتا اللي فات.",
-   "<p>last winter خلص، فماضي بسيط: found.</p><p>founded معناها «أسّس». لو هاري founded المراية، يبقى فتح مصنع مرايات.</p>"
+   "<p>last winter خلص، فماضي بسيط: found</p><p>founded معناها «أسّس». لو هاري founded المراية، يبقى فتح مصنع مرايات.</p>"
   ],
   [
    "{When} the door opened, everyone stopped talking.",
@@ -120,7 +120,7 @@
     "Since"
    ],
    "لما الباب اتفتح، الكل سكت.",
-   "<p>الباب اتفتح في لحظة، فقبله When.</p><p>While عايزة حاجة طويلة. و During بعدها اسم: during the class.</p>"
+   "<p>الباب اتفتح في لحظة، فقبله When</p><p>While عايزة حاجة طويلة. و During بعدها اسم: during the class</p>"
   ],
   [
    "{While} Snape was talking, Harry was looking at the clock.",
@@ -140,7 +140,7 @@
     "smiled and was leaving"
    ],
    "دمبلدور ابتسم وخرج من الأوضة.",
-   "<p>ابتسم، وبعدين خرج. خطوتين ورا بعض، كل واحدة ماضي بسيط: smiled and left.</p><p>was smiling هتخلي الابتسامة خلفية، والجملة بتحكي خطوات.</p>"
+   "<p>ابتسم، وبعدين خرج. خطوتين ورا بعض، كل واحدة ماضي بسيط: smiled and left</p><p>was smiling هتخلي الابتسامة خلفية، والجملة بتحكي خطوات.</p>"
   ],
   [
    "They {were flying} home when the car broke down.",
@@ -150,7 +150,7 @@
     "was flying"
    ],
    "كانوا طايرين للبيت لما العربية عطلت.",
-   "<p>في نص الطريق للبيت، والعربية عطلت في الجو! الطيران خلفية: were flying.</p><p>They بتاخد were. و flew هتقول إنهم وصلوا خلاص.</p>"
+   "<p>في نص الطريق للبيت، والعربية عطلت في الجو! الطيران خلفية: were flying</p><p>They بتاخد were. و flew هتقول إنهم وصلوا خلاص.</p>"
   ]
  ]
 }

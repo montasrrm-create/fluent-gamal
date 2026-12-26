@@ -30,12 +30,12 @@ function Review({ path }: { path: PathInput }) {
   const waiting = { mistakes: listOf(path, false).length, later: listOf(path, true).length, due: dueWords(s, progress.today()).length, words: savedWords(s).length };
   return (
     <AppShell tab="review">
-      <Page wide title="المراجعة" intro="دقيقتين هنا كل يوم بيثبّتوا اللي اتعلمته."><ReviewHub waiting={waiting} onStart={setSession} /></Page>
+      <Page wide tab title="المراجعة" intro="دقيقتين هنا كل يوم بيثبّتوا اللي اتعلمته."><ReviewHub waiting={waiting} onStart={setSession} /></Page>
     </AppShell>
   );
 }
 
 export function ReviewPage() {
   const path = usePath();
-  return path ? <Review path={path} /> : <AppShell tab="review"><Page wide title="المراجعة"><Skeleton /></Page></AppShell>;
+  return path ? <Review path={path} /> : <AppShell tab="review"><Page wide tab title="المراجعة"><Skeleton /></Page></AppShell>;
 }

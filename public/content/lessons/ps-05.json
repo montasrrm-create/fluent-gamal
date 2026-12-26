@@ -101,7 +101,7 @@
    "data": {
     "name": "العلاقات الصحية والحدود",
     "title": "red flag ولا يوم وحش؟ وإزاي تحط حدودك بجملة واحدة",
-    "html": "<p>أي حد ممكن يبعت رسالة سخيفة في يوم وحش. الفرق بين يوم وحش وعلاقة <span class=\"en\">toxic</span> هو <b>التكرار</b> (<span class=\"en\">pattern</span>). اسأل 3 أسئلة:</p>\n<ol><li><b>بيتكرر؟</b> مرة = غلطة. كل أسبوع = <span class=\"en\">pattern</span>.</li>\n<li><b>بحس بإيه بعد ما أكلمه؟</b> أكبر ولا أصغر؟ مطمّن ولا <span class=\"en\">walking on eggshells</span>؟</li>\n<li><b>لما بقول «لأ» بيحصل إيه؟</b> الشخص الصحي بيحترم الـ <span class=\"en\">boundaries</span>، والـ <span class=\"en\">manipulative</span> بيزعل أو يعاقبك.</li></ol>\n<p>💡 الحد (<span class=\"en\">boundary</span>) مش عقاب للتاني. هو جملة هادية عنك إنت، زي اللي اتعلمناها في درس سارة وعلي: <span class=\"en\">I'm not comfortable with this. I need…</span> وزي جملة نور في الآخر: <span class=\"en\">I need some time to think.</span></p>\n<p>⚠️ ده مش للحب بس: نفس العلامات بتظهر في صحوبية، أو مع مدير في الشغل.</p>\n<p>في حياتك: فكّر في علاقة مهمة ليك، وجاوب على الـ 3 أسئلة بصراحة.</p>",
+    "html": "<p>أي حد ممكن يبعت رسالة سخيفة في يوم وحش. الفرق بين يوم وحش وعلاقة <span class=\"en\">toxic</span> هو <b>التكرار</b> (<span class=\"en\">pattern</span>). اسأل 3 أسئلة:</p>\n<ol><li><b>بيتكرر؟</b> مرة = غلطة. كل أسبوع = <span class=\"en\">pattern</span></li>\n<li><b>بحس بإيه بعد ما أكلمه؟</b> أكبر ولا أصغر؟ مطمّن ولا <span class=\"en\">walking on eggshells</span>؟</li>\n<li><b>لما بقول «لأ» بيحصل إيه؟</b> الشخص الصحي بيحترم الـ <span class=\"en\">boundaries</span>، والـ <span class=\"en\">manipulative</span> بيزعل أو يعاقبك.</li></ol>\n<p>💡 الحد (<span class=\"en\">boundary</span>) مش عقاب للتاني. هو جملة هادية عنك إنت، زي اللي اتعلمناها في درس سارة وعلي: <span class=\"en\">I'm not comfortable with this. I need…</span> وزي جملة نور في الآخر: <span class=\"en\">I need some time to think.</span></p>\n<p>⚠️ ده مش للحب بس: نفس العلامات بتظهر في صحوبية، أو مع مدير في الشغل.</p>\n<p>في حياتك: فكّر في علاقة مهمة ليك، وجاوب على الـ 3 أسئلة بصراحة.</p>",
     "terms": [
      [
       "pattern",
@@ -148,7 +148,7 @@
       "en": "boundaries",
       "ar": "حدود شخصية",
       "ex": "Healthy people respect your boundaries.",
-      "why": "<p>خطوط بترسمها: لحد هنا آه، وبعد كده لأ. زي «ماتفتحش موبايلي».</p><p>دايمًا جمع في المعنى ده، ومعاها set أو respect.</p>"
+      "why": "<p>خطوط بترسمها: لحد هنا آه، وبعد كده لأ. زي «ماتفتحش موبايلي».</p><p>دايمًا جمع في المعنى ده، ومعاها set أو respect</p>"
      },
      {
       "en": "manipulative",
@@ -172,7 +172,7 @@
       "en": "take (someone) for granted",
       "ar": "يتعامل مع وجودك كأنه مضمون",
       "ex": "Don't take your friends for granted.",
-      "why": "<p>granted يعني مضمون. متعوّد على وجودك لدرجة إنه بطّل يشكرك.</p><p>الشخص في النص: take <b>me</b> for granted.</p>"
+      "why": "<p>granted يعني مضمون. متعوّد على وجودك لدرجة إنه بطّل يشكرك.</p><p>الشخص في النص: take <b>me</b> for granted</p>"
      },
      {
       "en": "red flag / green flag",
@@ -201,7 +201,7 @@
      [
       "boundaries",
       "حدود شخصية",
-      "<p>خطوط بترسمها: لحد هنا آه، وبعد كده لأ. زي «ماتفتحش موبايلي».</p><p>دايمًا جمع في المعنى ده، ومعاها set أو respect.</p>"
+      "<p>خطوط بترسمها: لحد هنا آه، وبعد كده لأ. زي «ماتفتحش موبايلي».</p><p>دايمًا جمع في المعنى ده، ومعاها set أو respect</p>"
      ],
      [
       "manipulative",
@@ -221,7 +221,7 @@
      [
       "take (someone) for granted",
       "يتعامل مع وجودك كأنه مضمون",
-      "<p>granted يعني مضمون. متعوّد على وجودك لدرجة إنه بطّل يشكرك.</p><p>الشخص في النص: take <b>me</b> for granted.</p>"
+      "<p>granted يعني مضمون. متعوّد على وجودك لدرجة إنه بطّل يشكرك.</p><p>الشخص في النص: take <b>me</b> for granted</p>"
      ]
     ]
    }
@@ -233,12 +233,12 @@
      {
       "text": "She always encourages me. She's very ___.",
       "answer": "supportive",
-      "why": "<p>always encourages me، دايمًا بتشجعني: supportive.</p><p>manipulative ممكن يشجعك برضه، بس على اللي في مصلحته هو.</p>"
+      "why": "<p>always encourages me، دايمًا بتشجعني: supportive</p><p>manipulative ممكن يشجعك برضه، بس على اللي في مصلحته هو.</p>"
      },
      {
       "text": "He says I imagine things that really happened. That's ___.",
       "answer": "gaslighting",
-      "why": "<p>الحاجة حصلت فعلًا (really happened)، وهو بيقولها إنها بتتخيل. ده gaslighting بالظبط.</p><p>لو كان بيزعّلها من تحت لتحت بس، كنا قلنا passive-aggressive.</p>"
+      "why": "<p>الحاجة حصلت فعلًا (really happened)، وهو بيقولها إنها بتتخيل. ده gaslighting بالظبط.</p><p>لو كان بيزعّلها من تحت لتحت بس، كنا قلنا passive-aggressive</p>"
      },
      {
       "text": "Healthy people respect your ___.",
@@ -248,12 +248,12 @@
      {
       "text": "'Fine. Whatever.' sounds so ___.",
       "answer": "passive-aggressive",
-      "why": "<p>'Fine. Whatever.' معناها الحقيقي «أنا متضايق جدًا»، بس متغلّف: passive-aggressive.</p><p>gaslighting بيغيّر الحقيقة، وده بيخبّي زعله بس.</p>"
+      "why": "<p>'Fine. Whatever.' معناها الحقيقي «أنا متضايق جدًا»، بس متغلّف: passive-aggressive</p><p>gaslighting بيغيّر الحقيقة، وده بيخبّي زعله بس.</p>"
      },
      {
       "text": "He's charming, but he uses people. He's ___.",
       "answer": "manipulative",
-      "why": "<p>لطيف (charming)، <b>بس</b> بيستغل الناس. اللطف هنا أداة: manipulative.</p><p>كلمة but هي اللي بتقولك إن الجاي وحش، فـ supportive مش ممكن.</p>"
+      "why": "<p>لطيف (charming)، <b>بس</b> بيستغل الناس. اللطف هنا أداة: manipulative</p><p>كلمة but هي اللي بتقولك إن الجاي وحش، فـ supportive مش ممكن.</p>"
      }
     ]
    }
@@ -282,7 +282,7 @@
        "Despite of sweet, …"
       ],
       "answer": 1,
-      "why": "<p>بعد الفراغ عندنا he is sweet، جملة كاملة، فـ Although.</p><p>Despite بتاخد اسم أو ing: Despite being sweet.</p><p>و Despite of غلطة مشهورة، سببها إن in spite of فيها of فعلًا.</p>"
+      "why": "<p>بعد الفراغ عندنا he is sweet، جملة كاملة، فـ Although</p><p>Despite بتاخد اسم أو ing: Despite being sweet</p><p>و Despite of غلطة مشهورة، سببها إن in spite of فيها of فعلًا.</p>"
      },
      {
       "q": "\"Walking on eggshells\" means…",
@@ -316,7 +316,7 @@
      {
       "en": "Healthy people respect your boundaries",
       "ar": "الناس الأسوياء بيحترموا حدودك",
-      "why": "<p>الترتيب: Healthy people الفاعل، وبعده respect من غير s لأن people جمع، وبعدها your boundaries.</p>"
+      "why": "<p>الترتيب: Healthy people الفاعل، وبعده respect من غير s لأن people جمع، وبعدها your boundaries</p>"
      },
      {
       "en": "Although he is sweet I don't feel safe",
@@ -326,7 +326,7 @@
      {
       "en": "Don't take your friends for granted",
       "ar": "ماتعتبرش وجود صحابك حاجة مضمونة",
-      "why": "<p>نهي: Don't take. وبعدها الناس your friends، وبعدها for granted.</p><p>for granted ماتتفصلش عن بعضها، والأشخاص في النص.</p>"
+      "why": "<p>نهي: Don't take. وبعدها الناس your friends، وبعدها for granted</p><p>for granted ماتتفصلش عن بعضها، والأشخاص في النص.</p>"
      }
     ]
    }
@@ -343,10 +343,10 @@
      {
       "ar": "الصاحب الحقيقي بيدعمك وبيحترم حدودك.",
       "en": "A real friend is supportive and respects your boundaries.",
-      "why": "<p>فاعل واحد وعنده حاجتين: is supportive و respects.</p><p>A real friend مفرد، فالـ s في respects إجبارية.</p>"
+      "why": "<p>فاعل واحد وعنده حاجتين: is supportive و respects</p><p>A real friend مفرد، فالـ s في respects إجبارية.</p>"
      },
      {
-      "ar": "مرة واحدة تبقى غلطة، بس لو اتكررت تبقى red flag.",
+      "ar": "مرة واحدة تبقى غلطة، بس لو اتكررت تبقى red flag",
       "en": "Once is a mistake, but if it keeps happening, it's a red flag.",
       "why": "<p>«مرة واحدة» = Once، مش one time في أول الجملة.</p><p>«لو اتكررت» = if it keeps happening. keep + ing معناها إن الحاجة بتحصل ورا بعض.</p>"
      }
@@ -363,7 +363,7 @@
      },
      {
       "en": "Although he's sweet sometimes, I feel like I'm walking on eggshells.",
-      "why": "<p>جملة طويلة، فاقف عند الفاصلة.</p><p>feel like I'm بتتلزق: «فيل‌لايكَم». و eggshells «إجشِلز»، والضغط على egg.</p>"
+      "why": "<p>جملة طويلة، فاقف عند الفاصلة.</p><p>feel like I'm بتتلزق: «فيل‌لايكَم». و eggshells «إجشِلز»، والضغط على egg</p>"
      },
      {
       "en": "That's not love. That's control.",

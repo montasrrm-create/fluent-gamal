@@ -1,23 +1,13 @@
 // Pure: who owns the mark after the last English word, the Arabic sentence or the English one?
 import { isTagMark } from "./chars";
 import type { TagTable } from "./tags";
+import { isEnglishSentence as isSentence } from "@schema/shared/englishSentence";
 
 /** where a run stands: the character before it, and the rest of the text after it */
 export interface Around { before: string; rest: string }
 
 const TAIL = /( ?…[.!?]*|[.!?…:;,]+)[\uE100-\uF8FF]*$/;
 const ABBREVIATION = /[A-Za-z]\.[A-Za-z]$|\betc$/;
-const OPENING = /^(?:We|You|He|She|It|They|This|That|There|What|Who|Why|How|Are|Is|Do|Does|Did|Can|Could|Will|Would)$/;
-const VERB = /(?<![\p{L}\d/\\.@_-])(?:I|you|he|she|it|we|they|is|are|was|were|am|does|did|has|had|have|will|would|can|could|should|must|\p{L}+['’](?:s|re|m|ll|ve|d|t))(?![\p{L}\d/\\@_-])/u;
-
-/** a whole English sentence, not a name or a button ("Create new project"): a capital, enough words, and a pronoun or a
- *  helping verb, or a full stop inside it already */
-function isSentence(said: string, min: number): boolean {
-  const words = said.replace(/^["“]/, "").match(/[\p{L}\d][\p{L}\d'’]*/gu) ?? [], first = words[0] ?? "";
-  if (words.length < min || !/^\p{Lu}/u.test(first) || words.filter(w => /^\p{Ll}/u.test(w)).length < 2) return false;
-  return /[a-z][.!?] \p{Lu}/u.test(said) || OPENING.test(first) || VERB.test(said);
-}
-
 /** the run is all there is between its brackets or quotes: «So what?», (Really?) */
 const fills = ({ before, rest }: Around): boolean => (before === "«" && rest.startsWith("»")) || (before === "(" && rest.startsWith(")"));
 

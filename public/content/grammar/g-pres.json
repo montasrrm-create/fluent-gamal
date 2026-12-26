@@ -5,7 +5,7 @@
  "title": "المضارع البسيط ولا المستمر؟",
  "titleEn": "Present simple vs present continuous",
  "hook": "في Hogwarts، مدرسة السحر في هاري بوتر، فيه حاجات بتحصل <b>كل يوم</b> (روتين)، وحاجات بتحصل <b>دلوقتي حالًا</b> قدام عينك. كل واحدة ليها زمن.",
- "rule": "<div class=\"formula\">روتين → <i>he plays</i><br>دلوقتي → <i>he is playing</i></div>\n<p><b>المضارع البسيط (he plays):</b></p>\n<ul><li>عادة أو روتين بيتكرر: every day و usually و always و never.</li><li>حقيقة ثابتة: Owls deliver the post.</li><li>مواعيد وجداول: The train leaves at eleven.</li></ul>\n<p><b>المضارع المستمر (he is playing):</b></p>\n<ul><li>حاجة بتحصل وإنت بتتكلم: now و right now و Look! وغيرهم.</li><li>حاجة مؤقتة الفترة دي: this week و this summer.</li></ul>\n<p><b>إزاي تكوّنه:</b></p>\n<ul><li>في البسيط، مع he و she و it بنزوّد s للفعل: he plays.</li><li>في السؤال والنفي، الـ s بتروح للمساعد والفعل بيرجع لأصله: Does he play? و He doesn't play.</li><li>المستمر محتاج حاجتين مع بعض: am / is / are وبعدهم فعل فيه ing.</li></ul>\n<p>⚠️ أفعال الرأي والإحساس (know, like, want, need, believe) مابتاخدش ing حتى لو بتتكلم عن دلوقتي: I need help now.</p>",
+ "rule": "<div class=\"formula\">روتين → <i>he plays</i><br>دلوقتي → <i>he is playing</i></div>\n<p><b>المضارع البسيط (he plays)</b></p>\n<ul><li>عادة أو روتين بيتكرر: every day و usually و always و never</li><li>حقيقة ثابتة: Owls deliver the post</li><li>مواعيد وجداول: The train leaves at eleven</li></ul>\n<p><b>المضارع المستمر (he is playing)</b></p>\n<ul><li>حاجة بتحصل وإنت بتتكلم: now و right now و Look! وغيرهم.</li><li>حاجة مؤقتة الفترة دي: this week و this summer</li></ul>\n<p><b>إزاي تكوّنه:</b></p>\n<ul><li>في البسيط، مع he و she و it بنزوّد s للفعل: he plays</li><li>في السؤال والنفي، الـ s بتروح للمساعد والفعل بيرجع لأصله: Does he play? و He doesn't play</li><li>المستمر محتاج حاجتين مع بعض: am / is / are وبعدهم فعل فيه ing</li></ul>\n<p>⚠️ أفعال الرأي والإحساس (know, like, want, need, believe) مابتاخدش ing حتى لو بتتكلم عن دلوقتي: I need help now.</p>",
  "examples": [
   "Harry plays Quidditch every Saturday.",
   "Look! Harry is flying over the lake.",
@@ -20,7 +20,7 @@
     "studying"
    ],
    "ar": "هيرميون بتذاكر في المكتبة كل ليلة.",
-   "why": "<p>كل ليلة، من غير إجازة. كلمة every evening بتقول روتين: مضارع بسيط.</p><p>هيرميون واحدة، فالفعل بياخد s، والـ y بتتقلب: studies.</p>"
+   "why": "<p>كل ليلة، من غير إجازة. كلمة every evening بتقول روتين: مضارع بسيط.</p><p>هيرميون واحدة، فالفعل بياخد s، والـ y بتتقلب: studies</p>"
   },
   {
    "sentence": "Look! Harry {is flying} over the lake right now.",
@@ -30,7 +30,7 @@
     "is fly"
    ],
    "ar": "بص! هاري طاير فوق البحيرة دلوقتي.",
-   "why": "<p>Look! و right now بيزعقولك: ده بيحصل قدامك. يبقى is flying.</p><p>flies معناها إنه بيطير عمومًا، زي هواية.</p>"
+   "why": "<p>Look! و right now بيزعقولك: ده بيحصل قدامك. يبقى is flying</p><p>flies معناها إنه بيطير عمومًا، زي هواية.</p>"
   },
   {
    "sentence": "Ron {doesn't like} spiders.",
@@ -40,7 +40,7 @@
     "not like"
    ],
    "ar": "رون مابيحبش العناكب.",
-   "why": "<p>like إحساس جواك، مش حركة بتشوفها، فمابتاخدش ing.</p><p>والنفي مع Ron بـ doesn't، وهي اللي خدت الـ s، فـ like رجعت عادية.</p>"
+   "why": "<p>like إحساس جواك، مش حركة بتشوفها، فمابتاخدش ing</p><p>والنفي مع Ron بـ doesn't، وهي اللي خدت الـ s، فـ like رجعت عادية.</p>"
   },
   {
    "sentence": "Shh! Snape {is watching} us.",
@@ -50,7 +50,7 @@
     "watching"
    ],
    "ar": "هس! سناب بيبص علينا.",
-   "why": "<p>Shh! يعني دلوقتي وحالًا وماتتنفسش: is watching.</p><p>watches هتبقى عادته كل يوم. وده صحيح برضه، بس الـ Shh عن اللحظة دي.</p>"
+   "why": "<p>Shh! يعني دلوقتي وحالًا وماتتنفسش: is watching</p><p>watches هتبقى عادته كل يوم. وده صحيح برضه، بس الـ Shh عن اللحظة دي.</p>"
   },
   {
    "sentence": "The Hogwarts Express {leaves} at eleven o'clock.",
@@ -60,7 +60,7 @@
     "is leave"
    ],
    "ar": "قطر هوجورتس بيتحرك الساعة 11.",
-   "why": "<p>مواعيد القطر جدول مطبوع، والجداول مضارع بسيط، حتى لو القطر لسه هيمشي: leaves.</p><p>القطر مفرد، فمعاه s.</p>"
+   "why": "<p>مواعيد القطر جدول مطبوع، والجداول مضارع بسيط، حتى لو القطر لسه هيمشي: leaves</p><p>القطر مفرد، فمعاه s</p>"
   },
   {
    "sentence": "{Do you know} the answer, Neville?",
@@ -70,7 +70,7 @@
     "Know you"
    ],
    "ar": "تعرف الإجابة يا نيفيل؟",
-   "why": "<p>know حاجة في دماغك، مابتشتغلش وتقف، فمالهاش ing. السؤال بـ Do.</p><p>Are you knowing من أشهر غلطات البداية.</p>"
+   "why": "<p>know حاجة في دماغك، مابتشتغلش وتقف، فمالهاش ing. السؤال بـ Do</p><p>Are you knowing من أشهر غلطات البداية.</p>"
   },
   {
    "sentence": "Hagrid {is building} a new hut this week.",
@@ -80,7 +80,7 @@
     "is build"
    ],
    "ar": "هاجريد بيبني كوخ جديد الأسبوع ده.",
-   "why": "<p>this week، يعني الأسبوع ده بس، والكوخ لسه مخلصش: is building.</p><p>builds هتخليه مقاول.</p>"
+   "why": "<p>this week، يعني الأسبوع ده بس، والكوخ لسه مخلصش: is building</p><p>builds هتخليه مقاول.</p>"
   },
   {
    "sentence": "Dumbledore usually {speaks} very calmly.",
@@ -90,7 +90,7 @@
     "speaking"
    ],
    "ar": "دمبلدور عادةً بيتكلم بهدوء.",
-   "why": "<p>usually، عادته: speaks.</p><p>وفي الأفلام، المرة الوحيدة اللي زعق فيها بقت أشهر من كل المرات الهادية.</p>"
+   "why": "<p>usually، عادته: speaks</p><p>وفي الأفلام، المرة الوحيدة اللي زعق فيها بقت أشهر من كل المرات الهادية.</p>"
   },
   {
    "sentence": "Why {are you laughing}, Fred? It's not funny!",
@@ -110,7 +110,7 @@
     "delivering"
    ],
    "ar": "البوم بيوصّل البريد في هوجورتس.",
-   "why": "<p>البوم بيوصّل البريد دايمًا، حقيقة: deliver.</p><p>Owls جمع. والجمع بياخد s في <b>الاسم</b>، مش في الفعل.</p>"
+   "why": "<p>البوم بيوصّل البريد دايمًا، حقيقة: deliver</p><p>Owls جمع. والجمع بياخد s في <b>الاسم</b>، مش في الفعل.</p>"
   },
   {
    "sentence": "I {think} Malfoy is jealous.",
@@ -120,7 +120,7 @@
     "thinking"
    ],
    "ar": "أعتقد إن مالفوي غيران.",
-   "why": "<p>think هنا رأي، والرأي مالوش ing. و I من غير s.</p><p>I'm thinking موجودة، بس معناها «أنا بفكر دلوقتي»، زي قدام منيو طويل.</p>"
+   "why": "<p>think هنا رأي، والرأي مالوش ing. و I من غير s</p><p>I'm thinking موجودة، بس معناها «أنا بفكر دلوقتي»، زي قدام منيو طويل.</p>"
   },
   {
    "sentence": "Harry {is staying} with the Weasleys this summer.",
@@ -130,7 +130,7 @@
     "staying"
    ],
    "ar": "هاري قاعد عند عيلة ويزلي الصيف ده.",
-   "why": "<p>this summer، إقامة مؤقتة: is staying.</p><p>stays يعني ساكن هناك، ومدام ويزلي مش هتمانع.</p>"
+   "why": "<p>this summer، إقامة مؤقتة: is staying</p><p>stays يعني ساكن هناك، ومدام ويزلي مش هتمانع.</p>"
   },
   {
    "sentence": "She never {forgets} a spell.",
@@ -140,7 +140,7 @@
     "forgetting"
    ],
    "ar": "هي عمرها ما بتنسى تعويذة.",
-   "why": "<p>never و always و usually عن الطبع، مش عن اللحظة: forgets.</p><p>والـ s عشان She.</p>"
+   "why": "<p>never و always و usually عن الطبع، مش عن اللحظة: forgets</p><p>والـ s عشان She</p>"
   },
   {
    "sentence": "What {does this spell do}?",
@@ -160,7 +160,7 @@
     "needing"
    ],
    "ar": "نيفيل محتاج مساعدة في الجرعات.",
-   "why": "<p>need احتياج، زي want و like، مابتاخدش ing حتى لو النجدة مطلوبة دلوقتي.</p><p>Neville مفرد: needs.</p>"
+   "why": "<p>need احتياج، زي want و like، مابتاخدش ing حتى لو النجدة مطلوبة دلوقتي.</p><p>Neville مفرد: needs</p>"
   }
  ]
 }

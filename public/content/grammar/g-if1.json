@@ -5,7 +5,7 @@
  "title": "الشرط الأول: لغة التفاوض",
  "titleEn": "First conditional (real deals)",
  "hook": "«<b>لو اديتني 20%، هديك 200 ألف</b>». ده الشرط الأول، لغة أي صفقة حقيقية ممكن تحصل فعلًا.",
- "rule": "<div class=\"formula\">If + مضارع → <i>will + verb</i></div>\n<p>بنستخدمه لحاجة <b>ممكن تحصل فعلًا</b>: صفقة، أو خطة، أو تحذير.</p>\n<p><b>الجملة ليها نصين:</b></p>\n<ul><li>نص الشرط (بعد if) بياخد مضارع بسيط: If you give me 20%.</li><li>نص النتيجة بياخد will: I'll invest.</li><li>النصين ممكن يتبدلوا، والقاعدة ماتتغيرش: I'll invest if you give me 20%.</li></ul>\n<p><b>كلمة unless:</b></p>\n<ul><li>معناها «إلا لو»، يعني if not.</li><li>فيها نفي جاهز، فمانحطش don't بعدها: Unless you agree, there's no deal.</li></ul>\n<p>❌ <span class=\"en\">If you will give me 20%, I'll invest.</span></p>\n<p>✅ <span class=\"en\">If you give me 20%, I'll invest.</span></p>\n<p>💡 المعنى مستقبل في النصين، بس will بتتقال مرة واحدة بس، في نص النتيجة.</p>",
+ "rule": "<div class=\"formula\">If + مضارع → <i>will + verb</i></div>\n<p>بنستخدمه لحاجة <b>ممكن تحصل فعلًا</b>: صفقة، أو خطة، أو تحذير.</p>\n<p><b>الجملة ليها نصين:</b></p>\n<ul><li>نص الشرط (بعد if) بياخد مضارع بسيط: If you give me 20%.</li><li>نص النتيجة بياخد will: I'll invest</li><li>النصين ممكن يتبدلوا، والقاعدة ماتتغيرش: I'll invest if you give me 20%.</li></ul>\n<p><b>كلمة unless</b></p>\n<ul><li>معناها «إلا لو»، يعني if not</li><li>فيها نفي جاهز، فمانحطش don't بعدها: Unless you agree, there's no deal.</li></ul>\n<p>❌ <span class=\"en\">If you will give me 20%, I'll invest.</span></p>\n<p>✅ <span class=\"en\">If you give me 20%, I'll invest.</span></p>\n<p>💡 المعنى مستقبل في النصين، بس will بتتقال مرة واحدة بس، في نص النتيجة.</p>",
  "examples": [
   "If you give me 20%, I'll invest 200 thousand.",
   "I won't do the deal unless you lower the price."
@@ -19,7 +19,7 @@
     "giving"
    ],
    "ar": "لو اديتني 20%، هستثمر 200 ألف.",
-   "why": "<p>الـ Shark بيعرض صفقة حقيقية: لو اديتني، هستثمر. نص الـ if بياخد مضارع: you give.</p><p>will بتتقال مرة واحدة، وهي في النص التاني خلاص (I'll). زي ملح الأكل، مرة تكفي.</p>"
+   "why": "<p>الـ Shark بيعرض صفقة حقيقية: لو اديتني، هستثمر. نص الـ if بياخد مضارع: you give</p><p>will بتتقال مرة واحدة، وهي في النص التاني خلاص (I'll). زي ملح الأكل، مرة تكفي.</p>"
   },
   {
    "sentence": "If the numbers are good, I{'ll make} an offer.",
@@ -29,7 +29,7 @@
     "would made"
    ],
    "ar": "لو الأرقام حلوة، هعمل عرض.",
-   "why": "<p>ده نص النتيجة: لو الأرقام حلوة، <b>هعمل</b> عرض. I'll make.</p><p>make لوحدها هتبقى حاجة بتحصل كل مرة زي روتين. وهنا بيتكلم عن الصفقة دي.</p>"
+   "why": "<p>ده نص النتيجة: لو الأرقام حلوة، <b>هعمل</b> عرض. I'll make</p><p>make لوحدها هتبقى حاجة بتحصل كل مرة زي روتين. وهنا بيتكلم عن الصفقة دي.</p>"
   },
   {
    "sentence": "I won't invest {unless} you have a patent.",
@@ -39,7 +39,7 @@
     "except"
    ],
    "ar": "مش هستثمر إلا لو معاك براءة اختراع.",
-   "why": "<p>«إلا لو معاك براءة اختراع» = unless.</p><p>if هتقلب المعنى: مش هستثمر <b>لو</b> معاك براءة اختراع! Shark غريب جدًا.</p><p>until «لحد ما»، ودي بتوعد إنه هيستثمر بعدين.</p>"
+   "why": "<p>«إلا لو معاك براءة اختراع» = unless</p><p>if هتقلب المعنى: مش هستثمر <b>لو</b> معاك براءة اختراع! Shark غريب جدًا.</p><p>until «لحد ما»، ودي بتوعد إنه هيستثمر بعدين.</p>"
   },
   {
    "sentence": "If you {don't lower} the valuation, I'm out.",
@@ -49,7 +49,7 @@
     "not lower"
    ],
    "ar": "لو مانزّلتش التقييم، أنا برّه.",
-   "why": "<p>النفي في نص الـ if بيبقى don't، مش won't.</p><p>إيدك هتروح لـ won't لأن المعنى مستقبل. القاعدة مابتتغيرش: مفيش will بعد if، لا مثبتة ولا منفية.</p>"
+   "why": "<p>النفي في نص الـ if بيبقى don't، مش won't</p><p>إيدك هتروح لـ won't لأن المعنى مستقبل. القاعدة مابتتغيرش: مفيش will بعد if، لا مثبتة ولا منفية.</p>"
   },
   {
    "sentence": "What {will you do} if Amazon copies your product?",
@@ -59,7 +59,7 @@
     "will you doing"
    ],
    "ar": "هتعمل إيه لو أمازون قلّدت منتجك؟",
-   "why": "<p>السؤال عن <b>النتيجة</b>: هتعمل إيه؟ يبقى will، وفي السؤال قبل you.</p><p>وبعدها do على أصلها، مش doing.</p>"
+   "why": "<p>السؤال عن <b>النتيجة</b>: هتعمل إيه؟ يبقى will، وفي السؤال قبل you</p><p>وبعدها do على أصلها، مش doing</p>"
   },
   {
    "sentence": "If we sell more, the price {will go} down.",
@@ -69,7 +69,7 @@
     "would going"
    ],
    "ar": "لو بعنا أكتر، السعر هينزل.",
-   "why": "<p>لو بعنا أكتر، السعر <b>هينزل</b>: will go down.</p><p>would للخيال، وبيبقى معاها ماضي: If we sold more.</p>"
+   "why": "<p>لو بعنا أكتر، السعر <b>هينزل</b>: will go down</p><p>would للخيال، وبيبقى معاها ماضي: If we sold more.</p>"
   },
   {
    "sentence": "{If} you accept now, I'll add my team's support.",
@@ -79,7 +79,7 @@
     "Will"
    ],
    "ar": "لو وافقت دلوقتي، هضيفلك دعم فريقي.",
-   "why": "<p>العرض بيقول «لو وافقت دلوقتي، هزوّد»: If.</p><p>Unless هتخليه يكافئك لو <b>رفضت</b>. محدش بيفاوض كده.</p>"
+   "why": "<p>العرض بيقول «لو وافقت دلوقتي، هزوّد»: If</p><p>Unless هتخليه يكافئك لو <b>رفضت</b>. محدش بيفاوض كده.</p>"
   },
   {
    "sentence": "She'll walk away if you {ask} for too much.",
@@ -89,7 +89,7 @@
     "asking"
    ],
    "ar": "هتمشي لو طلبت كتير.",
-   "why": "<p>if في نص الجملة المرة دي، والقاعدة زي ما هي: اللي بعدها مضارع: if you ask.</p><p>بص على اللي <b>بعد if</b>، مش على أول الجملة.</p>"
+   "why": "<p>if في نص الجملة المرة دي، والقاعدة زي ما هي: اللي بعدها مضارع: if you ask</p><p>بص على اللي <b>بعد if</b>، مش على أول الجملة.</p>"
   },
   {
    "sentence": "If I {invest}, I want to be involved.",
@@ -109,7 +109,7 @@
     "until"
    ],
    "ar": "هنكسب لو المبيعات فضلت تزيد.",
-   "why": "<p>هنكسب <b>لو</b> المبيعات فضلت تزيد: if.</p><p>unless هتقول إننا هنكسب طول ما المبيعات مابتزيدش. شركة بتشتغل بالمقلوب.</p>"
+   "why": "<p>هنكسب <b>لو</b> المبيعات فضلت تزيد: if</p><p>unless هتقول إننا هنكسب طول ما المبيعات مابتزيدش. شركة بتشتغل بالمقلوب.</p>"
   },
   {
    "sentence": "Unless you {agree}, there's no deal.",
@@ -129,7 +129,7 @@
     "rain"
    ],
    "ar": "لو مطرت بكرة، هنلغي الإيفنت.",
-   "why": "<p>المطر بكرة، بس بعد if مضارع: rains.</p><p>والـ s عشان it. ناس كتير بتركز في will وتنسى الـ s.</p>"
+   "why": "<p>المطر بكرة، بس بعد if مضارع: rains</p><p>والـ s عشان it. ناس كتير بتركز في will وتنسى الـ s</p>"
   }
  ]
 }

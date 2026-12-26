@@ -5,8 +5,8 @@
  "level": "B1",
  "en": "Gerund vs infinitive",
  "ar": "تقول enjoy doing ولا want to do؟",
- "hook": "«بحب <b>أتكلم</b>»، «عايز <b>أتعلم</b>»، «بطّلت <b>أدخّن</b>». في الإنجليزي كل فعل ليه ذوقه: ناس بتحب -ing، وناس بتحب to.",
- "rule": "<div class=\"formula\">enjoy, finish, avoid, mind, keep, suggest → <i>ing</i><br>want, need, decide, hope, plan, promise, refuse → <i>to + verb</i><br>حرف جر → <i>ing</i></div>\n<p>لما فعلين ييجوا ورا بعض، <b>الفعل الأول</b> هو اللي بيقرر شكل التاني.</p>\n<p><b>بعده ing:</b></p>\n<ul><li>غالبًا أفعال عن حاجة موجودة أو بتتعمل: enjoy watching و keep practising و finish reading.</li></ul>\n<p><b>بعده to:</b></p>\n<ul><li>غالبًا أفعال عن حاجة لسه جاية: want to improve و decide to quit و hope to see.</li></ul>\n<p><b>بعد أي حرف جر:</b></p>\n<ul><li>دايمًا ing: good at making و think about starting و without saying.</li></ul>\n<p><b>حالات خاصة:</b></p>\n<ul><li>like و love و hate ينفع معاهم الاتنين.</li><li>stop smoking = بطّل التدخين.</li><li>stop to smoke = وقف عشان يدخّن.</li></ul>\n<p>⚠️ مانجمعش الاتنين: want to improve، مش want to improving.</p>",
+ "hook": "«بحب <b>أتكلم</b>»، «عايز <b>أتعلم</b>»، «بطّلت <b>أدخّن</b>». في الإنجليزي كل فعل ليه ذوقه: ناس بتحب -ing، وناس بتحب to",
+ "rule": "<div class=\"formula\">enjoy, finish, avoid, mind, keep, suggest → <i>ing</i><br>want, need, decide, hope, plan, promise, refuse → <i>to + verb</i><br>حرف جر → <i>ing</i></div>\n<p>لما فعلين ييجوا ورا بعض، <b>الفعل الأول</b> هو اللي بيقرر شكل التاني.</p>\n<p><b>بعده ing</b></p>\n<ul><li>غالبًا أفعال عن حاجة موجودة أو بتتعمل: enjoy watching و keep practising و finish reading</li></ul>\n<p><b>بعده to</b></p>\n<ul><li>غالبًا أفعال عن حاجة لسه جاية: want to improve و decide to quit و hope to see</li></ul>\n<p><b>بعد أي حرف جر:</b></p>\n<ul><li>دايمًا ing: good at making و think about starting و without saying</li></ul>\n<p><b>حالات خاصة:</b></p>\n<ul><li>like و love و hate ينفع معاهم الاتنين.</li><li>stop smoking = بطّل التدخين.</li><li>stop to smoke = وقف عشان يدخّن.</li></ul>\n<p>⚠️ مانجمعش الاتنين: want to improve، مش want to improving</p>",
  "ex": [
   "I enjoy watching battle rap.",
   "I want to improve my English.",
@@ -31,7 +31,7 @@
     "to improving"
    ],
    "عايز أحسّن إنجليزيتي.",
-   "<p>want عينها على حاجة لسه ماحصلتش، والمستقبل بياخد to: want to improve.</p><p>to improving دمج الاتنين، زي اللي بيلبس فردة شبشب وفردة جزمة.</p>"
+   "<p>want عينها على حاجة لسه ماحصلتش، والمستقبل بياخد to: want to improve</p><p>to improving دمج الاتنين، زي اللي بيلبس فردة شبشب وفردة جزمة.</p>"
   ],
   [
    "He finally stopped {smoking}.",
@@ -61,7 +61,7 @@
     "to quitting"
    ],
    "قررت تسيب شغلها.",
-   "<p>القرار عن حاجة جاية، فـ to: decided to quit.</p><p>decide من عيلة want و hope و plan، كلهم عينهم لقدام.</p>"
+   "<p>القرار عن حاجة جاية، فـ to: decided to quit</p><p>decide من عيلة want و hope و plan، كلهم عينهم لقدام.</p>"
   ],
   [
    "Do you mind {waiting} a minute?",
@@ -71,7 +71,7 @@
     "waited"
    ],
    "تمانع تستنى دقيقة؟",
-   "<p>الترتيب: Do you mind معناها «يضايقك لو»، وبعدها ing: waiting.</p><p>وخد بالك من الرد! No معناها «لأ مايضايقنيش»، يعني موافق.</p>"
+   "<p>الترتيب: Do you mind معناها «يضايقك لو»، وبعدها ing: waiting</p><p>وخد بالك من الرد! No معناها «لأ مايضايقنيش»، يعني موافق.</p>"
   ],
   [
    "We need {to talk}.",
@@ -91,7 +91,7 @@
     "practised"
    ],
    "كمّل تمرين، هتسهل!",
-   "<p>keep يعني «كمّل وماتوقفش»، وبعدها ing: keep practising.</p><p>دي حاجة شغالة أصلًا وإنت مكمّل فيها، عشان كده ing.</p>"
+   "<p>keep يعني «كمّل وماتوقفش»، وبعدها ing: keep practising</p><p>دي حاجة شغالة أصلًا وإنت مكمّل فيها، عشان كده ing</p>"
   ],
   [
    "I'm thinking about {starting} a YouTube channel.",
@@ -101,7 +101,7 @@
     "started"
    ],
    "بفكر أبدأ قناة يوتيوب.",
-   "<p>about حرف جر، يبقى starting.</p><p>زي at و without و of. أول ما تشوف حرف جر، اطلب ing.</p>"
+   "<p>about حرف جر، يبقى starting</p><p>زي at و without و of. أول ما تشوف حرف جر، اطلب ing</p>"
   ],
   [
    "He refused {to answer} the question.",
@@ -111,7 +111,7 @@
     "to answering"
    ],
    "رفض يجاوب على السؤال.",
-   "<p>refuse بيرفض حاجة اتطلبت منه ولسه ماعملهاش: refused to answer.</p><p>answering ممكن تيجي في دماغك من avoid answering، ودي معناها قريب، بس صاحبتها ing.</p>"
+   "<p>refuse بيرفض حاجة اتطلبت منه ولسه ماعملهاش: refused to answer</p><p>answering ممكن تيجي في دماغك من avoid answering، ودي معناها قريب، بس صاحبتها ing</p>"
   ],
   [
    "Avoid {making} promises you can't keep.",
@@ -121,7 +121,7 @@
     "made"
    ],
    "ابعد عن إنك توعد بحاجات مش هتقدر عليها.",
-   "<p>avoid دايمًا ing: Avoid making promises.</p><p>بالعربي «ابعد عن <b>إنك</b>…»، وده بيخليك تفكر في to.</p>"
+   "<p>avoid دايمًا ing: Avoid making promises</p><p>بالعربي «ابعد عن <b>إنك</b>…»، وده بيخليك تفكر في to</p>"
   ],
   [
    "I hope {to see} you soon.",
@@ -131,7 +131,7 @@
     "to seeing"
    ],
    "أتمنى أشوفك قريب.",
-   "<p>الأمل دايمًا على بكرة: hope to see.</p><p>seeing بتيجي مع look forward to: I look forward to seeing you. الاتنين معناهم قريب وشكلهم مختلف.</p>"
+   "<p>الأمل دايمًا على بكرة: hope to see</p><p>seeing بتيجي مع look forward to: I look forward to seeing you. الاتنين معناهم قريب وشكلهم مختلف.</p>"
   ],
   [
    "She left without {saying} goodbye.",
@@ -141,7 +141,7 @@
     "said"
    ],
    "مشيت من غير ما تقول باي.",
-   "<p>without حرف جر، فـ saying.</p><p>العربي «من غير ما <b>تقول</b>» فيه فعل عادي، وعشان كده بنقول without say، ودي غلط.</p>"
+   "<p>without حرف جر، فـ saying</p><p>العربي «من غير ما <b>تقول</b>» فيه فعل عادي، وعشان كده بنقول without say، ودي غلط.</p>"
   ],
   [
    "They plan {to launch} in March.",
@@ -151,7 +151,7 @@
     "to launching"
    ],
    "مخططين يطلقوا في مارس.",
-   "<p>الخطة لقدام: plan to launch.</p><p>لو قلت plan on هتبقى حرف جر، وساعتها launching: plan on launching.</p>"
+   "<p>الخطة لقدام: plan to launch</p><p>لو قلت plan on هتبقى حرف جر، وساعتها launching: plan on launching</p>"
   ]
  ]
 }

@@ -1,0 +1,1 @@
+var e=`[a-z][a-z0-9]{1,11}`,t=`[a-z0-9]+(?:-[a-z0-9]+)*`,n=RegExp(`^${e}$`),r=RegExp(`^${e}-p?${t}$`),i=RegExp(`^g-${t}$`);RegExp(`^g-p-${t}$`);export{r as n,n as r,i as t};

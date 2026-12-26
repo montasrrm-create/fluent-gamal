@@ -73,7 +73,7 @@
  "skill": {
   "name": "تفكير المبرمج",
   "title": "وقت الأزمة: وقّف النزيف الأول، وبعدين دوّر على السبب",
-  "html": "<p>سامي ما بدأش يصلّح الكود وهو مرعوب. مشي بالترتيب اللي المحترفين بيمشوا بيه:</p>\n<ol><li><b>وقّف الخسارة</b> (<span class=\"en\">mitigate</span>): الفلوس بتضيع كل دقيقة، فعمل <span class=\"en\">roll back</span> للنسخة اللي كانت شغالة. الحل الكامل بييجي بعدين.</li><li><b>كرّر المشكلة</b> (<span class=\"en\">reproduce</span>): لو مش قادر تكررها، مش هتعرف إذا كنت صلّحتها ولا لأ.</li><li><b>اقرا الأدلة:</b> الـ <span class=\"en\">stack trace</span> قال فين بالظبط، والتوقيت قال «بعد الـ release».</li><li><b>اسأل «ليه؟» كذا مرة</b> لحد الـ <span class=\"en\">root cause</span>: الدفع وقع. ليه؟ دالة اتشالت. ليه؟ المكتبة اتحدثت. ليه محدش خد باله؟ محدش قرا الـ changelog ولا شغّل الاختبارات.</li><li><b>اكتب <span class=\"en\">postmortem</span> من غير لوم</b> (<span class=\"en\">blameless</span>): السؤال «إيه اللي في النظام سمح بده؟» مش «مين الغلطان؟».</li></ol>\n<p>💡 فاكر درس الـ docs؟ قراية الـ changelog كانت هتوفّر ليلة كاملة.</p>\n<p>ده ينفع في أي أزمة: عربيتك عطلت أو مشروع اتأخر. وقّف الضرر، افهم، وبعدين صلّح.</p>",
+  "html": "<p>سامي ما بدأش يصلّح الكود وهو مرعوب. مشي بالترتيب اللي المحترفين بيمشوا بيه:</p>\n<ol><li><b>وقّف الخسارة</b> (<span class=\"en\">mitigate</span>): الفلوس بتضيع كل دقيقة، فعمل <span class=\"en\">roll back</span> للنسخة اللي كانت شغالة. الحل الكامل بييجي بعدين.</li><li><b>كرّر المشكلة</b> (<span class=\"en\">reproduce</span>): لو مش قادر تكررها، مش هتعرف إذا كنت صلّحتها ولا لأ.</li><li><b>اقرا الأدلة:</b> الـ <span class=\"en\">stack trace</span> قال فين بالظبط، والتوقيت قال «بعد الـ release»</li><li><b>اسأل «ليه؟» كذا مرة</b> لحد الـ <span class=\"en\">root cause</span>: الدفع وقع. ليه؟ دالة اتشالت. ليه؟ المكتبة اتحدثت. ليه محدش خد باله؟ محدش قرا الـ changelog ولا شغّل الاختبارات.</li><li><b>اكتب <span class=\"en\">postmortem</span> من غير لوم</b> (<span class=\"en\">blameless</span>): السؤال «إيه اللي في النظام سمح بده؟» مش «مين الغلطان؟».</li></ol>\n<p>💡 فاكر درس الـ docs؟ قراية الـ changelog كانت هتوفّر ليلة كاملة.</p>\n<p>ده ينفع في أي أزمة: عربيتك عطلت أو مشروع اتأخر. وقّف الضرر، افهم، وبعدين صلّح.</p>",
   "terms": [
    [
     "mitigate",
@@ -106,27 +106,27 @@
   [
    "It worked yesterday but broke after the update. It's a ___.",
    "regression",
-   "<p>كان شغال امبارح، والتحديث كسره: regression.</p><p>deprecated معناها قديم، مش مكسور.</p>"
+   "<p>كان شغال امبارح، والتحديث كسره: regression</p><p>deprecated معناها قديم، مش مكسور.</p>"
   ],
   [
    "I can't ___ the bug. It works on my machine!",
    "reproduce",
-   "<p>It works on my machine! أشهر جملة في تاريخ البرمجة. المشكلة مش راضية تحصل عنده: can't reproduce.</p>"
+   "<p>It works on my machine! أشهر جملة في تاريخ البرمجة. المشكلة مش راضية تحصل عنده: can't reproduce</p>"
   ],
   [
    "We need the real reason — the ___.",
    "root cause",
-   "<p>real reason، والسبب الحقيقي = root cause.</p><p>stack trace بيساعدك توصل له، بس مش هو السبب.</p>"
+   "<p>real reason، والسبب الحقيقي = root cause</p><p>stack trace بيساعدك توصل له، بس مش هو السبب.</p>"
   ],
   [
    "This function is old and not recommended. It's ___.",
    "deprecated",
-   "<p>قديمة ومش منصوح بيها: deprecated.</p><p>لسه بتشتغل، وده الفرق عن removed.</p>"
+   "<p>قديمة ومش منصوح بيها: deprecated</p><p>لسه بتشتغل، وده الفرق عن removed</p>"
   ],
   [
    "Payments are failing! ___ the release now!",
    "Roll back",
-   "<p>الفلوس بتضيع كل دقيقة! مش وقت بحث، ارجع للنسخة السليمة: Roll back.</p><p>Refactor دلوقتي زي إنك ترتّب المطبخ وهو بيولع.</p>"
+   "<p>الفلوس بتضيع كل دقيقة! مش وقت بحث، ارجع للنسخة السليمة: Roll back</p><p>Refactor دلوقتي زي إنك ترتّب المطبخ وهو بيولع.</p>"
   ]
  ],
  "quiz": [
@@ -161,7 +161,7 @@
     "a type of test"
    ],
    1,
-   "<p>حل مؤقت يمشّي الحال: a temporary solution.</p><p>الأول عكسه، ده اسمه fix. والـ workaround اللي بقاله سنتين اسمه... برضه workaround.</p>"
+   "<p>حل مؤقت يمشّي الحال: a temporary solution</p><p>الأول عكسه، ده اسمه fix. والـ workaround اللي بقاله سنتين اسمه... برضه workaround</p>"
   ],
   [
    "It's 3 a.m. and payments are failing. What do YOU do first?",
@@ -179,40 +179,40 @@
   {
    "en": "We rolled back the release",
    "ar": "رجّعنا النسخة اللي قبلها",
-   "why": "<p>الترتيب: We، وبعدها rolled back، وبعدها the release.</p><p>مع الضمير it بيدخل في النص: rolled it back.</p>"
+   "why": "<p>الترتيب: We، وبعدها rolled back، وبعدها the release</p><p>مع الضمير it بيدخل في النص: rolled it back</p>"
   },
   {
    "en": "Somebody had updated the library",
    "ar": "حد كان حدّث المكتبة قبلها",
-   "why": "<p>الترتيب: Somebody، وبعدها had updated، وبعدها the library.</p><p>had لأن التحديث حصل قبل المشكلة اللي بنحكيها.</p>"
+   "why": "<p>الترتيب: Somebody، وبعدها had updated، وبعدها the library</p><p>had لأن التحديث حصل قبل المشكلة اللي بنحكيها.</p>"
   },
   {
    "en": "We should have run the tests",
    "ar": "كان المفروض نشغّل الاختبارات",
-   "why": "<p>الترتيب: We should have run، وبعدها the tests.</p><p>run هي نفسها التصريف التالت. و ran هنا غلط، رغم إنها بتغري.</p>"
+   "why": "<p>الترتيب: We should have run، وبعدها the tests</p><p>run هي نفسها التصريف التالت. و ran هنا غلط، رغم إنها بتغري.</p>"
   }
  ],
  "translate": [
   {
    "ar": "العملا كانوا بيحاولوا يدفعوا لما الصفحة وقعت.",
    "en": "Customers were trying to pay when the page stopped working.",
-   "why": "<p>«كانوا بيحاولوا» = were trying، و«وقعت» = stopped working.</p><p>stop + ing يعني بطّلت. حاجة شغالة، وحاجة قطعتها.</p>"
+   "why": "<p>«كانوا بيحاولوا» = were trying، و«وقعت» = stopped working</p><p>stop + ing يعني بطّلت. حاجة شغالة، وحاجة قطعتها.</p>"
   },
   {
-   "ar": "حد كان حدّث المكتبة من غير ما يقرا الـ changelog.",
+   "ar": "حد كان حدّث المكتبة من غير ما يقرا الـ changelog",
    "en": "Somebody had updated the library without reading the changelog.",
    "why": "<p>«كان حدّث» = had updated، لأنه أقدم.</p><p>«من غير ما يقرا» = without reading، بـ ing بعد حرف الجر.</p>"
   },
   {
    "ar": "كان المفروض نشغّل اختبارات الدفع قبل ما ننزّل النسخة.",
    "en": "We should have run the payment tests before releasing the update.",
-   "why": "<p>«كان المفروض» = should have run، ندم على حاجة ماحصلتش.</p><p>«قبل ما ننزّل» = before releasing.</p>"
+   "why": "<p>«كان المفروض» = should have run، ندم على حاجة ماحصلتش.</p><p>«قبل ما ننزّل» = before releasing</p>"
   }
  ],
  "shadow": [
   {
    "en": "The update caused a regression.",
-   "why": "<p>regression: «رِجرِشِن»، والضغط على gre.</p><p>caused a بتتلزق: «كوزدَ».</p>"
+   "why": "<p>regression: «رِجرِشِن»، والضغط على gre</p><p>caused a بتتلزق: «كوزدَ».</p>"
   },
   {
    "en": "While he was searching for the root cause, customers were still losing money.",
@@ -226,6 +226,6 @@
  "mission": [
   "Write a mini postmortem (4–6 sentences) about a problem you faced, in tech or in life. Say what was happening (past continuous), what you did first to stop the damage (past simple), what had happened before (had + V3), the root cause, and what you should have done.",
   "زي سامي: الخلفية بـ was/were + ing، والأحداث بالماضي البسيط، والسبب بـ had + V3، وآخر جملة: I should have…",
-  "<p>مش لازم bug في كود. ممكن bug في حياتك: زي يوم ما نسيت المنبه.</p><p>مثال: At 7 a.m., I was sleeping, and my boss was waiting for me. I ran out of the house without breakfast.</p><p>Before that night, I had updated my phone, and it had deleted all my alarms. That was the root cause!</p><p>My workaround was my mum. I should have checked the alarm before sleeping.</p><p>الترتيب بيفرق: الخلفية was + ing، والأقدم had + تصريف تالت، والندم should have.</p>"
+  "<p>مش لازم bug في كود. ممكن bug في حياتك: زي يوم ما نسيت المنبه.</p><p>مثال: At 7 a.m., I was sleeping, and my boss was waiting for me. I ran out of the house without breakfast.</p><p>Before that night, I had updated my phone, and it had deleted all my alarms. That was the root cause!</p><p>My workaround was my mum. I should have checked the alarm before sleeping.</p><p>الترتيب بيفرق: الخلفية was + ing، والأقدم had + تصريف تالت، والندم should have</p>"
  ]
 }

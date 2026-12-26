@@ -102,7 +102,7 @@
    "data": {
     "name": "قراءة الشخصيات بإنصاف",
     "title": "ماتلزقش لحد صفة واحدة: الصفة + الموقف + المثال",
-    "html": "<p>أسهل غلطة في الحكم على الناس إنك تلزق صفة واحدة: «ده مغرور وخلاص». المحلل الشاطر بيمشي 3 خطوات:</p>\n<ol><li><b>الصفة</b> (<span class=\"en\">trait</span>): Adam <span class=\"en\">confident</span>.</li>\n<li><b>الموقف</b>: إمتى بتظهر؟ قدام المستثمرين بيبقى نجم، بس في الاجتماعات مابيعترفش بغلطه.</li>\n<li><b>المثال</b>: موقف حقيقي يثبت كلامك، مش مجرد إحساس.</li></ol>\n<p>💡 وفكرة مهمة من حكاية Adam وYoussef: الفريق الناجح مش ناس شبه بعض. ده ناس بتكمّل بعض (<span class=\"en\">complementary</span>): واحد <span class=\"en\">outgoing</span> يقابل الناس، وواحد <span class=\"en\">reliable</span> يمسك الشغل.</p>\n<p>⚠️ والفرق بين <span class=\"en\">confident</span> و<span class=\"en\">arrogant</span>: الواثق بيقول «أنا أقدر»، والمغرور بيقول «إنتوا ماتقدروش».</p>\n<p>في حياتك: لما تختار شريك في مشروع أو مذاكرة، دوّر على اللي عنده الصفة اللي ناقصاك، مش اللي شبهك.</p>",
+    "html": "<p>أسهل غلطة في الحكم على الناس إنك تلزق صفة واحدة: «ده مغرور وخلاص». المحلل الشاطر بيمشي 3 خطوات:</p>\n<ol><li><b>الصفة</b> (<span class=\"en\">trait</span>): Adam <span class=\"en\">confident</span></li>\n<li><b>الموقف</b>: إمتى بتظهر؟ قدام المستثمرين بيبقى نجم، بس في الاجتماعات مابيعترفش بغلطه.</li>\n<li><b>المثال</b>: موقف حقيقي يثبت كلامك، مش مجرد إحساس.</li></ol>\n<p>💡 وفكرة مهمة من حكاية Adam وYoussef: الفريق الناجح مش ناس شبه بعض. ده ناس بتكمّل بعض (<span class=\"en\">complementary</span>): واحد <span class=\"en\">outgoing</span> يقابل الناس، وواحد <span class=\"en\">reliable</span> يمسك الشغل.</p>\n<p>⚠️ والفرق بين <span class=\"en\">confident</span> و<span class=\"en\">arrogant</span>: الواثق بيقول «أنا أقدر»، والمغرور بيقول «إنتوا ماتقدروش».</p>\n<p>في حياتك: لما تختار شريك في مشروع أو مذاكرة، دوّر على اللي عنده الصفة اللي ناقصاك، مش اللي شبهك.</p>",
     "terms": [
      [
       "trait",
@@ -131,13 +131,13 @@
       "en": "confident",
       "ar": "واثق من نفسه",
       "ex": "She's confident when she speaks.",
-      "why": "<p>مصدّق في نفسه ومش محتاج يثبت حاجة لحد. الاسم منها confidence.</p><p>وبعدها in أو about: confident in myself.</p><p>الـ confident بيدخل المكان ومش بيبص مين بيبص عليه.</p>"
+      "why": "<p>مصدّق في نفسه ومش محتاج يثبت حاجة لحد. الاسم منها confidence</p><p>وبعدها in أو about: confident in myself</p><p>الـ confident بيدخل المكان ومش بيبص مين بيبص عليه.</p>"
      },
      {
       "en": "arrogant",
       "ar": "مغرور / متكبر",
       "ex": "He's so arrogant — he never listens.",
-      "why": "<p>ثقة زيادة ومعاها احتقار للناس.</p><p>الفرق في سؤال واحد: لما تصحّحله معلومة، يشكرك ولا يزعل؟ لو زعل، arrogant.</p>"
+      "why": "<p>ثقة زيادة ومعاها احتقار للناس.</p><p>الفرق في سؤال واحد: لما تصحّحله معلومة، يشكرك ولا يزعل؟ لو زعل، arrogant</p>"
      },
      {
       "en": "stubborn",
@@ -149,7 +149,7 @@
       "en": "ambitious",
       "ar": "طموح",
       "ex": "She's very ambitious.",
-      "why": "<p>عنده هدف كبير وبيجري وراه. وبعدها for أو to: ambitious to succeed.</p>"
+      "why": "<p>عنده هدف كبير وبيجري وراه. وبعدها for أو to: ambitious to succeed</p>"
      },
      {
       "en": "introverted / an introvert",
@@ -191,12 +191,12 @@
      [
       "confident",
       "واثق من نفسه",
-      "<p>مصدّق في نفسه ومش محتاج يثبت حاجة لحد. الاسم منها confidence.</p><p>وبعدها in أو about: confident in myself.</p><p>الـ confident بيدخل المكان ومش بيبص مين بيبص عليه.</p>"
+      "<p>مصدّق في نفسه ومش محتاج يثبت حاجة لحد. الاسم منها confidence</p><p>وبعدها in أو about: confident in myself</p><p>الـ confident بيدخل المكان ومش بيبص مين بيبص عليه.</p>"
      ],
      [
       "arrogant",
       "مغرور / متكبر",
-      "<p>ثقة زيادة ومعاها احتقار للناس.</p><p>الفرق في سؤال واحد: لما تصحّحله معلومة، يشكرك ولا يزعل؟ لو زعل، arrogant.</p>"
+      "<p>ثقة زيادة ومعاها احتقار للناس.</p><p>الفرق في سؤال واحد: لما تصحّحله معلومة، يشكرك ولا يزعل؟ لو زعل، arrogant</p>"
      ],
      [
       "stubborn",
@@ -206,7 +206,7 @@
      [
       "ambitious",
       "طموح",
-      "<p>عنده هدف كبير وبيجري وراه. وبعدها for أو to: ambitious to succeed.</p>"
+      "<p>عنده هدف كبير وبيجري وراه. وبعدها for أو to: ambitious to succeed</p>"
      ],
      [
       "introverted / an introvert",
@@ -233,22 +233,22 @@
      {
       "text": "She talks to everyone at parties. She's very ___.",
       "answer": "outgoing",
-      "why": "<p>بتكلم كل الناس في الحفلات. لو كانت introverted كنت هتلاقيها في المطبخ بتلعب مع القطة. يبقى outgoing.</p>"
+      "why": "<p>بتكلم كل الناس في الحفلات. لو كانت introverted كنت هتلاقيها في المطبخ بتلعب مع القطة. يبقى outgoing</p>"
      },
      {
       "text": "You can always trust him. He's really ___.",
       "answer": "reliable",
-      "why": "<p>always trust him، تقدر تعتمد عليه دايمًا: reliable.</p><p>كلمة confident عن ثقته في <b>نفسه</b>، والجملة عن ثقتك <b>إنت</b> فيه. دي النقطة اللي بتلخبط بالعربي، لأن كلمة «ثقة» واحدة.</p>"
+      "why": "<p>always trust him، تقدر تعتمد عليه دايمًا: reliable</p><p>كلمة confident عن ثقته في <b>نفسه</b>، والجملة عن ثقتك <b>إنت</b> فيه. دي النقطة اللي بتلخبط بالعربي، لأن كلمة «ثقة» واحدة.</p>"
      },
      {
       "text": "He thinks he's better than everyone. He's ___.",
       "answer": "arrogant",
-      "why": "<p>better than everyone، شايف نفسه فوق الناس: arrogant.</p><p>لو الجملة وقفت عند He believes in himself كانت هتبقى confident.</p>"
+      "why": "<p>better than everyone، شايف نفسه فوق الناس: arrogant</p><p>لو الجملة وقفت عند He believes in himself كانت هتبقى confident</p>"
      },
      {
       "text": "She wants to be the CEO in five years. She's very ___.",
       "answer": "ambitious",
-      "why": "<p>مديرة في خمس سنين. هدف كبير بميعاد، يبقى ambitious.</p><p>كلمة confident ممكن تكون صح عنها برضه، بس دليل الجملة هو <b>الهدف</b>.</p>"
+      "why": "<p>مديرة في خمس سنين. هدف كبير بميعاد، يبقى ambitious</p><p>كلمة confident ممكن تكون صح عنها برضه، بس دليل الجملة هو <b>الهدف</b>.</p>"
      }
     ]
    }
@@ -277,7 +277,7 @@
        "arrogant"
       ],
       "answer": 0,
-      "why": "<p>بيفهم الناس حاسة بإيه: empathetic. الكلمة جواها path، من أصل يوناني معناه الإحساس، وهي نفسها اللي في sympathy.</p><p>الـ stubborn مابيسمعش، والـ arrogant مايهموش، والـ insecure مشغول بإحساسه هو.</p>"
+      "why": "<p>بيفهم الناس حاسة بإيه: empathetic. الكلمة جواها path، من أصل يوناني معناه الإحساس، وهي نفسها اللي في sympathy</p><p>الـ stubborn مابيسمعش، والـ arrogant مايهموش، والـ insecure مشغول بإحساسه هو.</p>"
      },
      {
       "q": "\"She's insecure\" means…",
@@ -288,7 +288,7 @@
        "She's dangerous"
       ],
       "answer": 1,
-      "why": "<p>أول اختيار فخ: secure فعلًا فيها معنى الأمان، بس لما نقول على <b>شخص</b> insecure يبقى الكلام عن ثقته في نفسه.</p><p>لو عايز «مش في أمان» قول She's not safe.</p>"
+      "why": "<p>أول اختيار فخ: secure فعلًا فيها معنى الأمان، بس لما نقول على <b>شخص</b> insecure يبقى الكلام عن ثقته في نفسه.</p><p>لو عايز «مش في أمان» قول She's not safe</p>"
      },
      {
       "q": "The opposite of introverted:",
@@ -299,7 +299,7 @@
        "stubborn"
       ],
       "answer": 2,
-      "why": "<p>الانطوائي طاقته لجوه، والـ outgoing طاقته لبرّه. حتى الكلمة فيها out.</p><p>shy و quiet شبه introverted، مش عكسها. ومش كل انطوائي مكسوف على فكرة.</p>"
+      "why": "<p>الانطوائي طاقته لجوه، والـ outgoing طاقته لبرّه. حتى الكلمة فيها out</p><p>shy و quiet شبه introverted، مش عكسها. ومش كل انطوائي مكسوف على فكرة.</p>"
      }
     ]
    }
@@ -316,7 +316,7 @@
      {
       "en": "She is shy but very reliable",
       "ar": "هي خجولة، بس تقدر تعتمد عليها جدًا",
-      "why": "<p>نفس فكرة اللي قبلها بس بالعكس: الأضعف الأول shy، وبعد but الحلو very reliable.</p><p>في الإنجليزي اللي بعد but هو اللي بيفضل في الدماغ، فخلي الحلو في الآخر لو بتمدح.</p>"
+      "why": "<p>نفس فكرة اللي قبلها بس بالعكس: الأضعف الأول shy، وبعد but الحلو very reliable</p><p>في الإنجليزي اللي بعد but هو اللي بيفضل في الدماغ، فخلي الحلو في الآخر لو بتمدح.</p>"
      }
     ]
    }
@@ -333,7 +333,7 @@
      {
       "ar": "يوسف انطوائي، بس الفريق كله بيعتمد عليه.",
       "en": "Youssef is an introvert, but the whole team relies on him.",
-      "why": "<p>«بيعتمد عليه» = relies on him. كلمة on هنا هي «على»، مريحة.</p><p>the whole team مفرد في الشكل، فالفعل relies بالـ s.</p><p>وكلمة introvert هنا اسم، فقبلها an.</p>"
+      "why": "<p>«بيعتمد عليه» = relies on him. كلمة on هنا هي «على»، مريحة.</p><p>the whole team مفرد في الشكل، فالفعل relies بالـ s</p><p>وكلمة introvert هنا اسم، فقبلها an</p>"
      },
      {
       "ar": "الفريق الناجح فيه ناس شخصياتهم بتكمّل بعض.",
@@ -357,7 +357,7 @@
      },
      {
       "en": "I can be really stubborn.",
-      "why": "<p>really معناها «بجد»، واضغط عليها.</p><p>can هنا خفيفة: «كِن». لو ضغطت عليها هتتسمع can't.</p>"
+      "why": "<p>really معناها «بجد»، واضغط عليها.</p><p>can هنا خفيفة: «كِن». لو ضغطت عليها هتتسمع can't</p>"
      }
     ]
    }
@@ -382,6 +382,6 @@
    }
   }
  ],
- "intro": "بتحب تحلّل الناس اللي حواليك؟ هنا هتقابل <b>آدم</b> و<b>يوسف</b>: صاحبين عملوا شركة سوا، وشخصياتهم عكس بعض تمامًا. من حكايتهم هتاخد كلمات توصف بيها أي حد بالإنجليزي، ومش هتقف عند good و bad.",
+ "intro": "بتحب تحلّل الناس اللي حواليك؟ هنا هتقابل <b>آدم</b> و<b>يوسف</b>: صاحبين عملوا شركة سوا، وشخصياتهم عكس بعض تمامًا. من حكايتهم هتاخد كلمات توصف بيها أي حد بالإنجليزي، ومش هتقف عند good و bad",
  "drill": "g-rel"
 }

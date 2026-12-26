@@ -63,7 +63,7 @@
       },
       {
        "text": "The customer cannot remove the plugin from the site.",
-       "why": "<p>العميل شاله فعلًا: A customer removed our booking plugin.</p><p>المشكلة في اللي <b>فضل بعده</b>، مش في عملية المسح.</p>"
+       "why": "<p>العميل شاله فعلًا: A customer removed our booking plugin</p><p>المشكلة في اللي <b>فضل بعده</b>، مش في عملية المسح.</p>"
       },
       {
        "text": "The customer lost the settings after turning the plugin off.",
@@ -78,22 +78,22 @@
       {
        "text": "Use the official documentation, not a blog.",
        "right": true,
-       "why": "<p>قالتها بوضوح: do not copy code from a blog.</p><p>المصدر لازم يكون WordPress Documentation.</p>"
+       "why": "<p>قالتها بوضوح: do not copy code from a blog</p><p>المصدر لازم يكون WordPress Documentation</p>"
       },
       {
        "text": "Say when the method runs.",
        "right": true,
-       "why": "<p>من طلباتها: when it runs.</p><p>التوقيت هو قلب المهمة، لأن وقت الإيقاف غير وقت المسح.</p>"
+       "why": "<p>من طلباتها: when it runs</p><p>التوقيت هو قلب المهمة، لأن وقت الإيقاف غير وقت المسح.</p>"
       },
       {
        "text": "Say what must be checked before deleting.",
        "right": true,
-       "why": "<p>من طلباتها: what we must check before we delete anything.</p><p>كلمة before معناها إن الفحص ييجي الأول، والمسح بعده.</p>"
+       "why": "<p>من طلباتها: what we must check before we delete anything</p><p>كلمة before معناها إن الفحص ييجي الأول، والمسح بعده.</p>"
       },
       {
        "text": "Keep the settings when the plugin is only turned off.",
        "right": true,
-       "why": "<p>ده الشرط اللي بدأ بـ One condition.</p><p>أي حل يمسح الإعدادات وقت الإيقاف مرفوض، حتى لو نضّف الـ database.</p>"
+       "why": "<p>ده الشرط اللي بدأ بـ One condition</p><p>أي حل يمسح الإعدادات وقت الإيقاف مرفوض، حتى لو نضّف الـ database</p>"
       },
       {
        "text": "Delete the row by hand from the customer's database.",
@@ -122,26 +122,26 @@
       {
        "text": "Plugins",
        "right": true,
-       "why": "<p>المهمة عن plugin بينضّف ورا نفسه، فمكانها الـ Plugin Handbook.</p><p>الـ handbook بيشرح إزاي تعمل الحاجة خطوة خطوة، وده اللي محتاجه لما مايكونش معاك اسم function.</p>"
+       "why": "<p>المهمة عن plugin بينضّف ورا نفسه، فمكانها الـ Plugin Handbook</p><p>الـ handbook بيشرح إزاي تعمل الحاجة خطوة خطوة، وده اللي محتاجه لما مايكونش معاك اسم function</p>"
       },
       {
        "text": "Themes",
-       "why": "<p>الـ Theme Handbook عن شكل الموقع: القوالب والألوان والتصميم.</p><p>إحنا بنتكلم عن plugin.</p>"
+       "why": "<p>الـ Theme Handbook عن شكل الموقع: القوالب والألوان والتصميم.</p><p>إحنا بنتكلم عن plugin</p>"
       },
       {
        "text": "Code Reference",
-       "why": "<p>الـ Code Reference زي القاموس: مفيد لما تكون <b>عارف</b> اسم الـ function.</p><p>إنت لسه مش عارف اسم الطريقة، فمحتاج شرح مش قاموس.</p>"
+       "why": "<p>الـ Code Reference زي القاموس: مفيد لما تكون <b>عارف</b> اسم الـ function</p><p>إنت لسه مش عارف اسم الطريقة، فمحتاج شرح مش قاموس.</p>"
       },
       {
        "text": "Block Editor",
-       "why": "<p>ده عن بناء الـ blocks والمحرر اللي بتكتب فيه المقالات.</p><p>مالوش علاقة بمسح الـ plugin.</p>"
+       "why": "<p>ده عن بناء الـ blocks والمحرر اللي بتكتب فيه المقالات.</p><p>مالوش علاقة بمسح الـ plugin</p>"
       }
      ]
     },
     {
      "type": "fields",
-     "q": "اكتب اسم الفصل والصفحة زي ما هم مكتوبين في الـ documentation.",
-     "hint": "<p>في الـ Plugin Handbook دوّر على الفصل اللي فيه أساسيات أي plugin.</p><p>الصفحة المطلوبة اسمها فيه عكس كلمة install.</p>",
+     "q": "اكتب اسم الفصل والصفحة زي ما هم مكتوبين في الـ documentation",
+     "hint": "<p>في الـ Plugin Handbook دوّر على الفصل اللي فيه أساسيات أي plugin</p><p>الصفحة المطلوبة اسمها فيه عكس كلمة install</p>",
      "fields": [
       {
        "label": "Chapter: ___",
@@ -188,7 +188,7 @@
          "is": [
           "Best Practices"
          ],
-         "why": "<p>دي نصايح عامة لكتابة كود نضيف. دوّر على اسم فيه كلمة uninstall.</p>"
+         "why": "<p>دي نصايح عامة لكتابة كود نضيف. دوّر على اسم فيه كلمة uninstall</p>"
         }
        ]
       }
@@ -214,7 +214,7 @@
       },
       {
        "text": "Adding the Hook",
-       "why": "<p>ده قسم من صفحة تانية خالص، عن جدولة المهام بـ WP-Cron.</p>"
+       "why": "<p>ده قسم من صفحة تانية خالص، عن جدولة المهام بـ WP-Cron</p>"
       }
      ]
     }
@@ -223,7 +223,7 @@
   {
    "skill": "extract",
    "title": "طلّع الشروط من الصفحة",
-   "lead": "اقرا الصفحة وركّز في الجدول اللي بيقارن بين الـ deactivation والـ uninstall، وفي الجمل اللي فيها always و NOT.",
+   "lead": "اقرا الصفحة وركّز في الجدول اللي بيقارن بين الـ deactivation والـ uninstall، وفي الجمل اللي فيها always و NOT",
    "lesson": "ai-p09",
    "links": [
     {
@@ -239,16 +239,16 @@
       {
        "text": "Remove options from the options table",
        "right": true,
-       "why": "<p>في الجدول: No تحت Deactivation Hook، و Yes تحت Uninstall Hook.</p><p>وده بالظبط الصف اللي منى لقيته: booking_settings.</p>"
+       "why": "<p>في الجدول: No تحت Deactivation Hook، و Yes تحت Uninstall Hook</p><p>وده بالظبط الصف اللي منى لقيته: booking_settings</p>"
       },
       {
        "text": "Remove tables",
        "right": true,
-       "why": "<p>الجداول زي الإعدادات: بيانات العميل ممكن يحتاجها لو رجّع الـ plugin.</p><p>فماتتمسحش غير مع الـ uninstall.</p>"
+       "why": "<p>الجداول زي الإعدادات: بيانات العميل ممكن يحتاجها لو رجّع الـ plugin</p><p>فماتتمسحش غير مع الـ uninstall</p>"
       },
       {
        "text": "Flush cache / temp",
-       "why": "<p>العكس: دي تتعمل في الـ deactivation.</p><p>الملفات المؤقتة بترجع تتعمل لوحدها، فمسحها وقت الإيقاف مابيضرش.</p>"
+       "why": "<p>العكس: دي تتعمل في الـ deactivation</p><p>الملفات المؤقتة بترجع تتعمل لوحدها، فمسحها وقت الإيقاف مابيضرش.</p>"
       },
       {
        "text": "Flush permalinks",
@@ -259,12 +259,12 @@
     {
      "type": "match",
      "q": "وصّل كل حاجة باللي الصفحة بتقوله عنها.",
-     "hint": "<p>دوّر على كل اسم في الصفحة واقرا الجملة اللي حواليه.</p><p>فيه اسم منهم ملف، وواحد function، وواحد constant.</p>",
+     "hint": "<p>دوّر على كل اسم في الصفحة واقرا الجملة اللي حواليه.</p><p>فيه اسم منهم ملف، وواحد function، وواحد constant</p>",
      "pairs": [
       {
        "left": "uninstall.php",
        "right": "A file in the root folder of the plugin",
-       "why": "<p>الصفحة بتقول: inside the root folder of your plugin.</p><p>لو حطيته في فولدر جوّاني، WordPress مش هيلاقيه.</p>"
+       "why": "<p>الصفحة بتقول: inside the root folder of your plugin</p><p>لو حطيته في فولدر جوّاني، WordPress مش هيلاقيه.</p>"
       },
       {
        "left": "register_uninstall_hook()",
@@ -274,7 +274,7 @@
       {
        "left": "WP_UNINSTALL_PLUGIN",
        "right": "A constant to check before doing anything",
-       "why": "<p>الصفحة بتقول: Always check for the constant.</p><p>وجوده معناه إن WordPress هو اللي شغّل الملف، مش حد فتحه من الـ browser.</p>"
+       "why": "<p>الصفحة بتقول: Always check for the constant</p><p>وجوده معناه إن WordPress هو اللي شغّل الملف، مش حد فتحه من الـ browser</p>"
       }
      ]
     },
@@ -285,7 +285,7 @@
       {
        "text": "When you use register_uninstall_hook()",
        "right": true,
-       "why": "<p>الصفحة كتبتها بحروف كبيرة: The constant is NOT defined when uninstall is performed by register_uninstall_hook().</p><p>يعني الفحص ده يتكتب في uninstall.php بس. لو حطيته في الطريقة الأولى، التنضيف مش هيشتغل أبدًا.</p>"
+       "why": "<p>الصفحة كتبتها بحروف كبيرة: The constant is NOT defined when uninstall is performed by register_uninstall_hook()</p><p>يعني الفحص ده يتكتب في uninstall.php بس. لو حطيته في الطريقة الأولى، التنضيف مش هيشتغل أبدًا.</p>"
       },
       {
        "text": "When WordPress runs uninstall.php",
@@ -323,7 +323,7 @@
        "accept": [
         "delete_option"
        ],
-       "why": "<p>الاسم بيشرح نفسه: delete يعني يمسح، و option يعني إعداد محفوظ في جدول الـ options.</p>",
+       "why": "<p>الاسم بيشرح نفسه: delete يعني يمسح، و option يعني إعداد محفوظ في جدول الـ options</p>",
        "wrong": [
         {
          "is": [
@@ -344,7 +344,7 @@
        "accept": [
         "booking_settings"
        ],
-       "why": "<p>ده الصف اللي منى لقيته في الـ database.</p>"
+       "why": "<p>ده الصف اللي منى لقيته في الـ database</p>"
       }
      ]
     },
@@ -363,13 +363,13 @@
       },
       {
        "text": "WordPress asks the user to confirm.",
-       "why": "<p>مفيش في الكود أي سؤال للمستخدم. فيه شرط واحد وبعده die.</p>"
+       "why": "<p>مفيش في الكود أي سؤال للمستخدم. فيه شرط واحد وبعده die</p>"
       }
      ]
     },
     {
      "type": "order",
-     "q": "رتّب اللي بيحصل من أول ما العميل يقرر يشيل الـ plugin.",
+     "q": "رتّب اللي بيحصل من أول ما العميل يقرر يشيل الـ plugin",
      "hint": "<p>الصفحة بتقول إن الـ plugin بيتعتبر uninstalled بعد خطوتين من المستخدم بالترتيب.</p><p>وفي الملف، الفحص دايمًا قبل المسح.</p>",
      "items": [
       "The user deactivates the plugin.",
@@ -378,7 +378,7 @@
       "The file checks the constant.",
       "The option is deleted."
      ],
-     "why": "<p>الصفحة بتقول: a user has deactivated the plugin, and then clicks the delete link.</p><ul><li>الإيقاف لوحده مابيشغّلش uninstall.php، وده اللي بيحقق شرط منى.</li><li>الفحص قبل المسح، عشان الملف مايمسحش حاجة لو حد فتحه مباشرة.</li></ul>"
+     "why": "<p>الصفحة بتقول: a user has deactivated the plugin, and then clicks the delete link</p><ul><li>الإيقاف لوحده مابيشغّلش uninstall.php، وده اللي بيحقق شرط منى.</li><li>الفحص قبل المسح، عشان الملف مايمسحش حاجة لو حد فتحه مباشرة.</li></ul>"
     }
    ]
   },
@@ -395,7 +395,7 @@
       {
        "text": "No. Customers who turn the plugin off for a day would lose their settings.",
        "right": true,
-       "why": "<p>الـ deactivation بيحصل كل مرة حد يوقّف الـ plugin، حتى لو هيرجّعه بكرة.</p><p>والصفحة بتحذّر منها: Less experienced developers sometimes make the mistake of using the deactivation hook for this purpose.</p>"
+       "why": "<p>الـ deactivation بيحصل كل مرة حد يوقّف الـ plugin، حتى لو هيرجّعه بكرة.</p><p>والصفحة بتحذّر منها: Less experienced developers sometimes make the mistake of using the deactivation hook for this purpose</p>"
       },
       {
        "text": "Yes. Deactivating and deleting are the same thing.",
@@ -447,7 +447,7 @@
          "register_uninstall_hook"
         ]
        ],
-       "tip": "<p>قول اسم الطريقة بالظبط: uninstall.php أو register_uninstall_hook().</p>"
+       "tip": "<p>قول اسم الطريقة بالظبط: uninstall.php أو register_uninstall_hook()</p>"
       },
       {
        "name": "قلت بيشتغل إمتى",
@@ -514,7 +514,7 @@
       }
      ],
      "model": "I would use an uninstall.php file in the root folder of the plugin. WordPress runs it automatically when the user deletes the plugin. First the file checks the WP_UNINSTALL_PLUGIN constant, so nobody can run it directly. Then it calls delete_option() to remove booking_settings. If a customer only deactivates the plugin, this file does not run and the settings stay in the database.",
-     "why": "<p>رد مفيد لمنى فيه أربع حاجات بالترتيب:</p><ul><li>اسم الطريقة، عشان تقدر تراجعها.</li><li>التوقيت: when the user deletes the plugin.</li><li>الفحص: constant قبل أي مسح.</li><li>شرطها هي: اللي وقّف بس، إعداداته فاضلة.</li></ul><p>لاحظ الـ present simple في runs و checks و calls: بنستخدمه لما نوصف كود بيشتغل إزاي.</p>"
+     "why": "<p>رد مفيد لمنى فيه أربع حاجات بالترتيب:</p><ul><li>اسم الطريقة، عشان تقدر تراجعها.</li><li>التوقيت: when the user deletes the plugin</li><li>الفحص: constant قبل أي مسح.</li><li>شرطها هي: اللي وقّف بس، إعداداته فاضلة.</li></ul><p>لاحظ الـ present simple في runs و checks و calls: بنستخدمه لما نوصف كود بيشتغل إزاي.</p>"
     }
    ]
   }

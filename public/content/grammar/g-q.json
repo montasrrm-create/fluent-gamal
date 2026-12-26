@@ -5,7 +5,7 @@
  "title": "إزاي تسأل سؤال صح",
  "titleEn": "Making questions",
  "hook": "في العربي بنسأل بالنغمة بس: «إنت بتشتغل؟». في الإنجليزي لازم <b>مساعد</b> (do/does/did/are/have) يطلع قدام.",
- "rule": "<div class=\"formula\">كلمة سؤال + <i>مساعد</i> + فاعل + فعل</div>\n<p>في العربي النغمة كفاية عشان نسأل. في الإنجليزي لازم <b>كلمة مساعدة تيجي قبل الفاعل</b>.</p>\n<p><b>لو الجملة فيها مساعد أصلًا، قدّمه:</b></p>\n<ul><li>You are tired ← Are you tired?</li><li>You can help ← Can you help?</li><li>You have finished ← Have you finished?</li></ul>\n<p><b>لو مفيش مساعد، هات واحد:</b></p>\n<ul><li>do مع I و you و we و they: Where do you work?</li><li>does مع he و she و it: How much does it cost?</li><li>did في الماضي مع الكل: What did she say?</li></ul>\n<p><b>الفعل بعدهم بيرجع لأصله:</b></p>\n<ul><li>قول does it cost، مش does it costs.</li><li>قول did she say، مش did she said.</li></ul>\n<p><b>استثناء مهم:</b> لو who أو what هي الفاعل نفسها، مانستخدمش do: Who wrote this song?</p>",
+ "rule": "<div class=\"formula\">كلمة سؤال + <i>مساعد</i> + فاعل + فعل</div>\n<p>في العربي النغمة كفاية عشان نسأل. في الإنجليزي لازم <b>كلمة مساعدة تيجي قبل الفاعل</b>.</p>\n<p><b>لو الجملة فيها مساعد أصلًا، قدّمه:</b></p>\n<ul><li>You are tired ← Are you tired?</li><li>You can help ← Can you help?</li><li>You have finished ← Have you finished?</li></ul>\n<p><b>لو مفيش مساعد، هات واحد:</b></p>\n<ul><li>do مع I و you و we و they: Where do you work?</li><li>does مع he و she و it: How much does it cost?</li><li>did في الماضي مع الكل: What did she say?</li></ul>\n<p><b>الفعل بعدهم بيرجع لأصله:</b></p>\n<ul><li>قول does it cost، مش does it costs</li><li>قول did she say، مش did she said</li></ul>\n<p><b>استثناء مهم:</b> لو who أو what هي الفاعل نفسها، مانستخدمش do: Who wrote this song?</p>",
  "examples": [
   "Where do you work?",
   "What did she say?",
@@ -20,7 +20,7 @@
     "you do work"
    ],
    "ar": "بتشتغل فين؟",
-   "why": "<p>بالعربي «بتشتغل فين؟» والنغمة بتكفي. الإنجليزي عايز شغّال زيادة: do، ومكانه قبل you.</p><p>Where you work بتتفهم، بس زي ساندوتش من غير عيش.</p>"
+   "why": "<p>بالعربي «بتشتغل فين؟» والنغمة بتكفي. الإنجليزي عايز شغّال زيادة: do، ومكانه قبل you</p><p>Where you work بتتفهم، بس زي ساندوتش من غير عيش.</p>"
   },
   {
    "sentence": "What {did she say}?",
@@ -30,7 +30,7 @@
     "she did say"
    ],
    "ar": "قالت إيه؟",
-   "why": "<p>she said جملة. عشان تبقى سؤال، did بتيجي قدام she وبتاخد الماضي معاها، فالفعل يرجع say.</p><p>did she said فيها ماضي مرتين.</p>"
+   "why": "<p>she said جملة. عشان تبقى سؤال، did بتيجي قدام she وبتاخد الماضي معاها، فالفعل يرجع say</p><p>did she said فيها ماضي مرتين.</p>"
   },
   {
    "sentence": "{Does he} like battle rap?",
@@ -50,7 +50,7 @@
     "do you"
    ],
    "ar": "بقالك قد إيه بتتعلم إنجليزي؟",
-   "why": "<p>have مساعد وموجود أصلًا، فبس قدّمه على you: have you been.</p><p>يعني مش محتاج تجيب do من برّه.</p>"
+   "why": "<p>have مساعد وموجود أصلًا، فبس قدّمه على you: have you been</p><p>يعني مش محتاج تجيب do من برّه.</p>"
   },
   {
    "sentence": "Why {are you} so tired?",
@@ -70,7 +70,7 @@
     "You watched did"
    ],
    "ar": "شفت الحلقة الجديدة؟",
-   "why": "<p>الحلقة اتفرج عليها وخلصت: Did you watch.</p><p>watched شكلها منطقي، بس did شالت الماضي لوحدها.</p>"
+   "why": "<p>الحلقة اتفرج عليها وخلصت: Did you watch</p><p>watched شكلها منطقي، بس did شالت الماضي لوحدها.</p>"
   },
   {
    "sentence": "What time {does the show start}?",
@@ -90,7 +90,7 @@
     "written"
    ],
    "ar": "مين كتب الأغنية دي؟",
-   "why": "<p>مين كتب؟ Who نفسها هي <b>اللي عمل</b>، فمش محتاجة مساعد: Who wrote.</p><p>لو السؤال عن المفعول ترجع did: Who did you call?</p>"
+   "why": "<p>مين كتب؟ Who نفسها هي <b>اللي عمل</b>، فمش محتاجة مساعد: Who wrote</p><p>لو السؤال عن المفعول ترجع did: Who did you call?</p>"
   },
   {
    "sentence": "How much {does it cost}?",
@@ -110,7 +110,7 @@
     "Are you can"
    ],
    "ar": "ممكن تساعدني في الـ bug ده؟",
-   "why": "<p>can مساعد جاهز، فقدّمه وبس: Can you.</p><p>Do you can فيها مساعدين، وواحد منهم هيترفد.</p>"
+   "why": "<p>can مساعد جاهز، فقدّمه وبس: Can you</p><p>Do you can فيها مساعدين، وواحد منهم هيترفد.</p>"
   },
   {
    "sentence": "Where {were you} last night?",
@@ -120,7 +120,7 @@
     "was you"
    ],
    "ar": "كنت فين امبارح بالليل؟",
-   "why": "<p>«كنت فين» مفيهاش فعل غير الكينونة، فـ were، وقبل you.</p><p>قولها بنبرة أمك وهي واقفة عند الباب، وهتفتكرها للأبد.</p>"
+   "why": "<p>«كنت فين» مفيهاش فعل غير الكينونة، فـ were، وقبل you</p><p>قولها بنبرة أمك وهي واقفة عند الباب، وهتفتكرها للأبد.</p>"
   },
   {
    "sentence": "What {do you think} about AI?",

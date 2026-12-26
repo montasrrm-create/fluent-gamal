@@ -118,7 +118,7 @@
    "type": "note",
    "data": {
     "title": "احكي النقاش بالـ reported speech",
-    "html": "<p>\"AI <b>will</b> take our jobs.\" ← Rana said AI <b>would</b> take our jobs.</p>\n<p>\"I <b>see</b> your point.\" ← He said he <b>saw</b> her point.</p>\n<p>\"What <b>have</b> you learned?\" ← The host asked what they <b>had</b> learned.</p>\n<p><b class=\"en\">admitted</b> (اعترف) · <b class=\"en\">replied</b> (رد) · <b class=\"en\">argued</b> (جادل)، بدايل لـ said.</p>",
+    "html": "<p>\"AI <b>will</b> take our jobs.\" ← Rana said AI <b>would</b> take our jobs.</p>\n<p>\"I <b>see</b> your point.\" ← He said he <b>saw</b> her point.</p>\n<p>\"What <b>have</b> you learned?\" ← The host asked what they <b>had</b> learned.</p>\n<p><b class=\"en\">admitted</b> (اعترف) · <b class=\"en\">replied</b> (رد) · <b class=\"en\">argued</b> (جادل)، بدايل لـ said</p>",
     "examples": [
      "She said half of today's jobs would be gone.",
      "He admitted that some jobs would disappear.",
@@ -164,13 +164,13 @@
       "en": "agree to disagree",
       "ar": "نتفق إننا مختلفين",
       "ex": "Let's agree to disagree.",
-      "why": "<p>اتفقنا على حاجة واحدة بس: إننا مختلفين. وبعدها نشرب الشاي.</p><p>disagree هنا فعل بعد to.</p>"
+      "why": "<p>اتفقنا على حاجة واحدة بس: إننا مختلفين. وبعدها نشرب الشاي.</p><p>disagree هنا فعل بعد to</p>"
      },
      {
       "en": "it depends on",
       "ar": "يعتمد على",
       "ex": "It depends on the situation.",
-      "why": "<p>«على حسب». بتهرب بيها من آه ولأ لما الحقيقة في النص.</p><p>الفعل بالـ s، وبعده on.</p>"
+      "why": "<p>«على حسب». بتهرب بيها من آه ولأ لما الحقيقة في النص.</p><p>الفعل بالـ s، وبعده on</p>"
      },
      {
       "en": "to be fair",
@@ -213,7 +213,7 @@
      [
       "agree to disagree",
       "نتفق إننا مختلفين",
-      "<p>اتفقنا على حاجة واحدة بس: إننا مختلفين. وبعدها نشرب الشاي.</p><p>disagree هنا فعل بعد to.</p>"
+      "<p>اتفقنا على حاجة واحدة بس: إننا مختلفين. وبعدها نشرب الشاي.</p><p>disagree هنا فعل بعد to</p>"
      ]
     ]
    }
@@ -225,27 +225,27 @@
      {
       "text": "OK, you're right about that. That's a ___ point.",
       "answer": "fair",
-      "why": "<p>you're right about that، يعني موافق على النقطة دي: a fair point.</p><p>fair هنا «منطقي».</p>"
+      "why": "<p>you're right about that، يعني موافق على النقطة دي: a fair point</p><p>fair هنا «منطقي».</p>"
      },
      {
       "text": "We can't agree, so let's agree to ___.",
       "answer": "disagree",
-      "why": "<p>مش عارفين نتفق، فنتفق إننا <b>نختلف</b>: agree to disagree.</p><p>النكتة في التعبير نفسه، إن الكلمتين عكس بعض.</p>"
+      "why": "<p>مش عارفين نتفق، فنتفق إننا <b>نختلف</b>: agree to disagree</p><p>النكتة في التعبير نفسه، إن الكلمتين عكس بعض.</p>"
      },
      {
       "text": "With all due ___, that's not true.",
       "answer": "respect",
-      "why": "<p>With all due respect، تعبير بيتحفظ حتة واحدة. وبعده اعتراض: that's not true.</p>"
+      "why": "<p>With all due respect، تعبير بيتحفظ حتة واحدة. وبعده اعتراض: that's not true</p>"
      },
      {
       "text": "I don't really believe it, but let me play devil's ___.",
       "answer": "advocate",
-      "why": "<p>I don't really believe it، يعني بيقول رأي مش رأيه، عشان النقاش بس: play devil's advocate.</p><p>وال 's بعد devil، يعني محامي <b>بتاع</b> الشيطان.</p>"
+      "why": "<p>I don't really believe it، يعني بيقول رأي مش رأيه، عشان النقاش بس: play devil's advocate</p><p>وال 's بعد devil، يعني محامي <b>بتاع</b> الشيطان.</p>"
      },
      {
       "text": "Is it good or bad? It ___ on the situation.",
       "answer": "depends",
-      "why": "<p>سؤال وإجابته «على حسب الموقف»: depends on.</p><p>الـ s عشان It، و on جاهزة بعد الفراغ.</p>"
+      "why": "<p>سؤال وإجابته «على حسب الموقف»: depends on</p><p>الـ s عشان It، و on جاهزة بعد الفراغ.</p>"
      }
     ]
    }
@@ -274,7 +274,7 @@
        "had"
       ],
       "answer": 1,
-      "why": "<p>الكلام اتنقل، فالزمن رجع خطوة: will بقت would.</p><p>will تنفع أحيانًا لو الكلام لسه صحيح دلوقتي، بس القاعدة الأساسية would، وهي المطلوبة في أي امتحان.</p>"
+      "why": "<p>الكلام اتنقل، فالزمن رجع خطوة: will بقت would</p><p>will تنفع أحيانًا لو الكلام لسه صحيح دلوقتي، بس القاعدة الأساسية would، وهي المطلوبة في أي امتحان.</p>"
      },
      {
       "q": "'To play devil's advocate' means…",
@@ -285,7 +285,7 @@
        "to stop talking"
       ],
       "answer": 1,
-      "why": "<p>تدافع عن الناحية التانية عشان النقاش يتعمق، حتى لو مش مقتنع.</p><p>مفيش شر ولا قرون، رغم كلمة devil.</p>"
+      "why": "<p>تدافع عن الناحية التانية عشان النقاش يتعمق، حتى لو مش مقتنع.</p><p>مفيش شر ولا قرون، رغم كلمة devil</p>"
      },
      {
       "q": "Before giving his opinion, what did Omar do with Rana's argument?",
@@ -319,17 +319,17 @@
      {
       "en": "I see your point but I don't agree",
       "ar": "فاهم وجهة نظرك، بس مش موافق",
-      "why": "<p>الاعتراف، وبعده but، وبعده الاعتراض: I don't agree.</p><p>agree فعل، فالنفي don't مش I'm not.</p>"
+      "why": "<p>الاعتراف، وبعده but، وبعده الاعتراض: I don't agree</p><p>agree فعل، فالنفي don't مش I'm not</p>"
      },
      {
       "en": "With all due respect that's not true",
       "ar": "مع كامل احترامي، ده مش صح",
-      "why": "<p>التعبير الطويل كله في الأول With all due respect، وبعده that's not true.</p><p>ماتقفش عند respect كتير، اللي قدامك مستني الضربة.</p>"
+      "why": "<p>التعبير الطويل كله في الأول With all due respect، وبعده that's not true</p><p>ماتقفش عند respect كتير، اللي قدامك مستني الضربة.</p>"
      },
      {
       "en": "Let's agree to disagree",
       "ar": "خلّينا نتفق إننا مختلفين",
-      "why": "<p>الترتيب: Let's، وبعدها agree على أصلها، وبعدها to disagree.</p><p>أحسن قفلة لأي نقاش كورة.</p>"
+      "why": "<p>الترتيب: Let's، وبعدها agree على أصلها، وبعدها to disagree</p><p>أحسن قفلة لأي نقاش كورة.</p>"
      }
     ]
    }
@@ -346,12 +346,12 @@
      {
       "ar": "مع كامل احترامي، أنا شايف إن المرة دي مختلفة.",
       "en": "With all due respect, I'd argue that this time is different.",
-      "why": "<p>جملتين أدب ورا بعض: With all due respect، وبعدها I'd argue that.</p><p>«المرة دي» = this time من غير حرف جر.</p>"
+      "why": "<p>جملتين أدب ورا بعض: With all due respect، وبعدها I'd argue that</p><p>«المرة دي» = this time من غير حرف جر.</p>"
      },
      {
       "ar": "هي قالت إنها لسه مقتنعة إن شغلانات كتير في خطر.",
       "en": "She said she still believed many jobs were in danger.",
-      "why": "<p>كلام منقول، فالأزمنة رجعت خطوة: believed و were.</p><p>«لسه مقتنعة» = still believed، و still قبل الفعل.</p><p>و«في خطر» = in danger، من غير the.</p>"
+      "why": "<p>كلام منقول، فالأزمنة رجعت خطوة: believed و were</p><p>«لسه مقتنعة» = still believed، و still قبل الفعل.</p><p>و«في خطر» = in danger، من غير the</p>"
      }
     ]
    }
@@ -362,7 +362,7 @@
     "items": [
      {
       "en": "I see your point, but I'd argue that new technology creates new jobs.",
-      "why": "<p>see your بتتلزق: «سيور». وخد سكتة عند but.</p><p>I'd خفيفة، والضغط على argue: «آرجيو».</p>"
+      "why": "<p>see your بتتلزق: «سيور». وخد سكتة عند but</p><p>I'd خفيفة، والضغط على argue: «آرجيو».</p>"
      },
      {
       "en": "With all due respect, this time is different.",
@@ -394,6 +394,6 @@
    }
   }
  ],
- "intro": "آخر فصل: <b>Mai</b> عملت بودكاست للشركة، وضيوف الحلقة <b>Omar</b> و<b>Rana</b>، باحثة في الـ AI. السؤال: هل الـ AI هياخد شغلنا؟ في درس الاجتماع اتعلمنا «فاهمك، بس…»؛ هنا هنطلع مستوى: تعبيرات نقاش B2، وإزاي تسمع الرأي التاني بجد قبل ما ترد، وتحكي النقاش بعدين بالـ reported speech.",
+ "intro": "آخر فصل: <b>Mai</b> عملت بودكاست للشركة، وضيوف الحلقة <b>Omar</b> و<b>Rana</b>، باحثة في الـ AI. السؤال: هل الـ AI هياخد شغلنا؟ في درس الاجتماع اتعلمنا «فاهمك، بس…»؛ هنا هنطلع مستوى: تعبيرات نقاش B2، وإزاي تسمع الرأي التاني بجد قبل ما ترد، وتحكي النقاش بعدين بالـ reported speech",
  "drill": "g-rep"
 }

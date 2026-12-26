@@ -13,4 +13,5 @@ export { MINIMUM, REQUIRED, SHAPES, TRACK_SHAPE, uploadSchemas } from "./shapes.
 export { PLAIN as SAME_EVERYWHERE } from "./shared/passage/dictionary.gen.ts";
 export { LESSON_STEPS } from "./steps/index.ts";
 export { bidiFix, bidiLint } from "./text/lint.ts";
+export { TRACK_ID } from "./shared/_schema/ids.gen.ts";
 export { normalizeContent, normalizeText, type FixSummary, type Normalized } from "./text/normalize.ts";

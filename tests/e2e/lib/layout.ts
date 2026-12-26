@@ -6,6 +6,7 @@
 //              a popover on top of the word that opened it)
 //   cramped  : text touching the side of its card/button, or the side of the screen
 //   touching : two boxes, or an icon and its text, with no space between them
+//   unbalanced: a grid with more columns than things in it (one side of the card stays empty)
 // Something that overlaps on purpose (a count badge on an icon) says so: data-overlap on it or on a parent.
 // Used by tests/e2e/layout-overlap.spec.ts (with the normal tests) and scripts/audit-bidi.mjs --check layout (every
 // screen of every lesson, at 4 widths). The rules and the layers are explained in docs/decisions/0008-layout-system.md.
@@ -100,6 +101,14 @@ export async function layoutProblems(): Promise<string[]> {
       const gapX = Math.max(a.r.left, b.r.left) - Math.min(a.r.right, b.r.right), gapY = Math.max(a.r.top, b.r.top) - Math.min(a.r.bottom, b.r.bottom);
       if ((across > 4 && gapX > -1 && gapX < GAP - 1) || (along > 4 && gapY > -1 && gapY < GAP - 1)) out.add(`touching: the boxes ${name(a.el)} and ${name(b.el)} have no space between them`);
     }
+  }
+  // 3b. a grid with more columns than things to put in them: one side of the card is always empty
+  for (const g of document.body.querySelectorAll("*")) {
+    const s = css(g);
+    if (s.display !== "grid" || !shown(g) || meant(g)) continue;
+    // auto-fit drops its empty tracks to 0px: they are not columns
+    const columns = s.gridTemplateColumns.split(" ").filter(t => t && t !== "0px").length, items = [...g.children].filter(c => shown(c) && css(c).position !== "absolute").length;
+    if (columns >= 2 && items >= 1 && items < columns) out.add(`unbalanced: ${name(g)} has ${columns} columns for ${items} item(s), so one side stays empty`);
   }
   // 4. hidden under something else: at the top of the page (bars at the top) and at the end (bars at the bottom).
   //    A bar = sticky, or fixed against an edge of the screen. Anything else fixed floats (a card, a toast): it may lie

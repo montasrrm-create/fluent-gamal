@@ -25,7 +25,7 @@
    "while",
    "وإحنا / في الوقت اللي",
    "While I was driving, I saw him.",
-   "<p>حاجة كانت شغالة ومعاها حاجة تانية. الفعل بعدها غالبًا was + ing.</p><p>زي ستارة ورا المسرح، والحدث بيحصل قدامها.</p>"
+   "<p>حاجة كانت شغالة ومعاها حاجة تانية. الفعل بعدها غالبًا was + ing</p><p>زي ستارة ورا المسرح، والحدث بيحصل قدامها.</p>"
   ],
   [
    "eventually",
@@ -43,13 +43,13 @@
    "realise",
    "يكتشف / ياخد باله",
    "I realised I had lost my phone.",
-   "<p>اللحظة اللي مخك فيها بينوّر: «ياه! أنا نسيت المفتاح».</p><p>بالأمريكاني realize بالـ z.</p>"
+   "<p>اللحظة اللي مخك فيها بينوّر: «ياه! أنا نسيت المفتاح».</p><p>بالأمريكاني realize بالـ z</p>"
   ],
   [
    "embarrassing",
    "محرج",
    "It was so embarrassing!",
-   "<p>الموقف نفسه embarrassing، وإنت اللي بتحس embarrassed.</p><p>لو قلت I'm embarrassing، يبقى إنت اللي بتكسف الناس اللي معاك!</p>"
+   "<p>الموقف نفسه embarrassing، وإنت اللي بتحس embarrassed</p><p>لو قلت I'm embarrassing، يبقى إنت اللي بتكسف الناس اللي معاك!</p>"
   ]
  ],
  "gloss": [
@@ -93,7 +93,7 @@
   [
    "I was watching TV ___ my phone rang.",
    "when",
-   "<p>الفرجة شغالة، والتليفون قطعها في ثانية. قبل الحدث القصير بنحط when.</p><p>while بتحب الحاجة الطويلة، والرنة مش طويلة.</p>"
+   "<p>الفرجة شغالة، والتليفون قطعها في ثانية. قبل الحدث القصير بنحط when</p><p>while بتحب الحاجة الطويلة، والرنة مش طويلة.</p>"
   ],
   [
    "___ I was cooking, my friend called.",
@@ -103,7 +103,7 @@
   [
    "We waited for hours. ___, the bus arrived.",
    "Eventually",
-   "<p>استنينا ساعات، وفي الآخر جه: Eventually.</p><p>كلمة Suddenly هتقول إنه ظهر فجأة، وده مش إحساس حد مستني من ساعات.</p>"
+   "<p>استنينا ساعات، وفي الآخر جه: Eventually</p><p>كلمة Suddenly هتقول إنه ظهر فجأة، وده مش إحساس حد مستني من ساعات.</p>"
   ],
   [
    "I was walking home when it ___ to rain.",
@@ -113,7 +113,7 @@
   [
    "When I got to the station, I ___ I had lost my ticket.",
    "realised",
-   "<p>ماكنتش واخد بالي، وفي المحطة اكتشفت: realised.</p><p>had lost بعدها، لأن التذكرة ضاعت <b>قبل</b> ما توصل، والأقدم بياخد had.</p>"
+   "<p>ماكنتش واخد بالي، وفي المحطة اكتشفت: realised</p><p>had lost بعدها، لأن التذكرة ضاعت <b>قبل</b> ما توصل، والأقدم بياخد had</p>"
   ]
  ],
  "quiz": [
@@ -126,7 +126,7 @@
     "take"
    ],
    1,
-   "<p>الدش كان شغال، والموبايل قطعه (وهو دايمًا بيختار اللحظة دي). الحاجة الشغالة: was taking.</p><p>took كانت هتبقى كإنك دخلت الدش <b>لما</b> الموبايل رن. رد فعل غريب شوية!</p>"
+   "<p>الدش كان شغال، والموبايل قطعه (وهو دايمًا بيختار اللحظة دي). الحاجة الشغالة: was taking</p><p>took كانت هتبقى كإنك دخلت الدش <b>لما</b> الموبايل رن. رد فعل غريب شوية!</p>"
   ],
   [
    "While they ___ football, it started to rain.",
@@ -137,7 +137,7 @@
     "are playing"
    ],
    1,
-   "<p>بعد While حاجة شغالة، يبقى ing. و they جمع، يبقى were.</p><p>was playing الزمن صح بس مع he أو she. و are playing دلوقتي، والمطر بدأ زمان.</p>"
+   "<p>بعد While حاجة شغالة، يبقى ing. و they جمع، يبقى were</p><p>was playing الزمن صح بس مع he أو she. و are playing دلوقتي، والمطر بدأ زمان.</p>"
   ],
   [
    "Best word: \"We got lost three times. ___, we found the place.\"",
@@ -148,7 +148,7 @@
     "When"
    ],
    1,
-   "<p>تاهوا تلات مرات، وبعد كل ده لقوه: Eventually.</p><p>Suddenly هتقول إن المكان نط قدامهم. و While و When محتاجين جملتين.</p>"
+   "<p>تاهوا تلات مرات، وبعد كل ده لقوه: Eventually</p><p>Suddenly هتقول إن المكان نط قدامهم. و While و When محتاجين جملتين.</p>"
   ],
   [
    "Omar's phone rang in the interview. What saved the moment?",
@@ -166,29 +166,29 @@
   {
    "en": "I was walking home when my phone rang",
    "ar": "كنت ماشي مروّح لما موبايلي رن",
-   "why": "<p>الخلفية الأول: I was walking home. وبعدها when، وبعدها المفاجأة my phone rang.</p><p>home من غير to: walking home.</p>"
+   "why": "<p>الخلفية الأول: I was walking home. وبعدها when، وبعدها المفاجأة my phone rang</p><p>home من غير to: walking home</p>"
   },
   {
    "en": "Suddenly everything went dark",
    "ar": "فجأة الدنيا ضلمت",
-   "why": "<p>الترتيب: Suddenly أول حاجة، وبعدها everything، وبعدها went dark.</p><p>كلمة everything مفرد في الإنجليزي حتى لو معناها «كل حاجة».</p>"
+   "why": "<p>الترتيب: Suddenly أول حاجة، وبعدها everything، وبعدها went dark</p><p>كلمة everything مفرد في الإنجليزي حتى لو معناها «كل حاجة».</p>"
   }
  ],
  "translate": [
   {
    "ar": "كنت بشرح خبرتي لما موبايلي رن بصوت عالي.",
    "en": "I was explaining my experience when my phone rang loudly.",
-   "why": "<p>«كنت بشرح» = was explaining، و«رن» = rang. خلفية وقطع.</p><p>rang ماضي ring، ومفيش ringed.</p>"
+   "why": "<p>«كنت بشرح» = was explaining، و«رن» = rang. خلفية وقطع.</p><p>rang ماضي ring، ومفيش ringed</p>"
   },
   {
    "ar": "كان محرج جدًا، بس ضحكت وكمّلت كلامي.",
    "en": "It was so embarrassing, but I laughed and continued talking.",
-   "why": "<p>الموقف محرج: embarrassing. وبعدها اتنين ماضي: laughed و continued.</p><p>بعد continue الفعل بـ ing: talking.</p>"
+   "why": "<p>الموقف محرج: embarrassing. وبعدها اتنين ماضي: laughed و continued</p><p>بعد continue الفعل بـ ing: talking</p>"
   },
   {
    "ar": "في الآخر خدت الشغلانة، عشان فضلت هادي تحت الضغط.",
    "en": "Eventually, I got the job because I stayed calm under pressure.",
-   "why": "<p>«خدت الشغلانة» = got the job، مش took.</p><p>«فضلت هادي» = stayed calm، و«تحت الضغط» = under pressure، من غير the.</p>"
+   "why": "<p>«خدت الشغلانة» = got the job، مش took</p><p>«فضلت هادي» = stayed calm، و«تحت الضغط» = under pressure، من غير the</p>"
   }
  ],
  "shadow": [
@@ -202,12 +202,12 @@
   },
   {
    "en": "Eventually, everything was fine.",
-   "why": "<p>Eventually: «إڤِنشوَلي»، الضغط على vent.</p><p>وقولها براحة، زي حد خد نفسه بعد مغامرة.</p>"
+   "why": "<p>Eventually: «إڤِنشوَلي»، الضغط على vent</p><p>وقولها براحة، زي حد خد نفسه بعد مغامرة.</p>"
   }
  ],
  "mission": [
   "Tell a short story (5–6 sentences) about an embarrassing moment, real or not. Use was/were + walking, eating… for the background, when or suddenly for the surprise, and show how you saved the moment: admit it, laugh, continue.",
-  "رتّب الحكاية: خلفية (I was walking…)، حدث مفاجئ (Suddenly…)، وإزاي اتصرفت (اعترفت، ضحكت، كمّلت)، ونهاية بـ Eventually.",
+  "رتّب الحكاية: خلفية (I was walking…)، حدث مفاجئ (Suddenly…)، وإزاي اتصرفت (اعترفت، ضحكت، كمّلت)، ونهاية بـ Eventually",
   "<p>المواقف المحرجة أحسن حكايات، لأن كلنا عشناها. زي لما تلوّح لحد وتكتشف إنه بيلوّح للي وراك.</p><p>مثال: Last week, I was walking in the street, and I was feeling very cool. Suddenly, I saw my friend and waved.</p><p>While I was waving, I realised that he was a stranger. It was so embarrassing!</p><p>So I continued waving, laughed, and pretended to call a taxi. Eventually, a taxi stopped, and I had to take it.</p><p>الخلفية was + ing، والمفاجأة ماضي عادي.</p>"
  ]
 }

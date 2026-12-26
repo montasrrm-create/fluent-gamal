@@ -100,7 +100,7 @@
    "data": {
     "name": "قراءة الناس من غير ظلم",
     "title": "لاحظ، خمّن، اتأكد: اقرا لغة الجسد من غير ما تتسرع",
-    "html": "<p>لغة الجسد (<span class=\"en\">body language</span>) مفيدة، بس خطيرة لو صدقتها على طول. المحلل الشاطر بيمشي 3 خطوات:</p>\n<ol><li><b>لاحظ</b> (<span class=\"en\">observe</span>): عرق، بيلمس وشه، مش بيبص في العين. دي ملاحظات، مش أحكام.</li>\n<li><b>خمّن كذا احتمال</b>: متوتر؟ مخبي حاجة؟ محتاج الشغل جدًا؟ هنا تقول <span class=\"en\">might be</span> مش <span class=\"en\">must be</span>.</li>\n<li><b>اتأكد</b>: اسأل سؤال كمان، ودوّر على أدلة أكتر قبل ما تقول <span class=\"en\">must</span> أو <span class=\"en\">can't</span>. ده بالظبط اللي Youssef عمله.</li></ol>\n<p>⚠️ مفيش حركة واحدة معناها «كذاب». ناس كتير بتتوتر وهي بتقول الحقيقة، خصوصًا الـ <span class=\"en\">introverts</span>.</p>\n<p>💡 القاعدة: ثقتك في حكمك لازم تساوي قوة أدلتك. دليل واحد = <span class=\"en\">might</span>. أدلة كتير متفقة = <span class=\"en\">must</span>.</p>\n<p>في حياتك: المرة الجاية اللي تحس فيها إن حد «أكيد زعلان منك»، قولها لنفسك بـ <span class=\"en\">might</span> واسأله.</p>",
+    "html": "<p>لغة الجسد (<span class=\"en\">body language</span>) مفيدة، بس خطيرة لو صدقتها على طول. المحلل الشاطر بيمشي 3 خطوات:</p>\n<ol><li><b>لاحظ</b> (<span class=\"en\">observe</span>): عرق، بيلمس وشه، مش بيبص في العين. دي ملاحظات، مش أحكام.</li>\n<li><b>خمّن كذا احتمال</b>: متوتر؟ مخبي حاجة؟ محتاج الشغل جدًا؟ هنا تقول <span class=\"en\">might be</span> مش <span class=\"en\">must be</span></li>\n<li><b>اتأكد</b>: اسأل سؤال كمان، ودوّر على أدلة أكتر قبل ما تقول <span class=\"en\">must</span> أو <span class=\"en\">can't</span>. ده بالظبط اللي Youssef عمله.</li></ol>\n<p>⚠️ مفيش حركة واحدة معناها «كذاب». ناس كتير بتتوتر وهي بتقول الحقيقة، خصوصًا الـ <span class=\"en\">introverts</span></p>\n<p>💡 القاعدة: ثقتك في حكمك لازم تساوي قوة أدلتك. دليل واحد = <span class=\"en\">might</span>. أدلة كتير متفقة = <span class=\"en\">must</span></p>\n<p>في حياتك: المرة الجاية اللي تحس فيها إن حد «أكيد زعلان منك»، قولها لنفسك بـ <span class=\"en\">might</span> واسأله.</p>",
     "terms": [
      [
       "body language",
@@ -125,7 +125,7 @@
    "type": "note",
    "data": {
     "title": "قد إيه إنت متأكد؟",
-    "html": "<p>أكيد (90%) = <b class=\"en\">must be</b>، زي: <span class=\"en\">He's always smiling. He <b>must be</b> happy.</span></p>\n<p>ممكن (50%) = <b class=\"en\">might / may / could be</b>، زي: <span class=\"en\">She <b>might be</b> tired.</span></p>\n<p>مستحيل = <b class=\"en\">can't be</b>، زي: <span class=\"en\">He <b>can't be</b> 40. He looks 20!</span></p>\n<p>⚠️ عكس <b>must be</b> هو <b>can't be</b>. ماتقولش mustn't be.</p>",
+    "html": "<p>أكيد (90%) = <b class=\"en\">must be</b>، زي: <span class=\"en\">He's always smiling. He <b>must be</b> happy.</span></p>\n<p>ممكن (50%) = <b class=\"en\">might / may / could be</b>، زي: <span class=\"en\">She <b>might be</b> tired.</span></p>\n<p>مستحيل = <b class=\"en\">can't be</b>، زي: <span class=\"en\">He <b>can't be</b> 40. He looks 20!</span></p>\n<p>⚠️ عكس <b>must be</b> هو <b>can't be</b>. ماتقولش mustn't be</p>",
     "examples": [
      "She must be really smart.",
      "He might be lying.",
@@ -148,7 +148,7 @@
       "en": "might be",
       "ar": "ممكن يكون",
       "ex": "He might be at home.",
-      "why": "<p>نص نص. ممكن آه وممكن لأ، ومعندكش دليل كفاية.</p><p>كلمة might بعدها الفعل على أصله، من غير to: might be، مش might to be.</p>"
+      "why": "<p>نص نص. ممكن آه وممكن لأ، ومعندكش دليل كفاية.</p><p>كلمة might بعدها الفعل على أصله، من غير to: might be، مش might to be</p>"
      },
      {
       "en": "can't be",
@@ -166,19 +166,19 @@
       "en": "body language",
       "ar": "لغة الجسد",
       "ex": "His body language says he's nervous.",
-      "why": "<p>اللي جسمك بيقوله وإنت ساكت: إيدك، وعينك، وقعدتك.</p><p>مابتتعدّش، فمفيش body languages.</p>"
+      "why": "<p>اللي جسمك بيقوله وإنت ساكت: إيدك، وعينك، وقعدتك.</p><p>مابتتعدّش، فمفيش body languages</p>"
      },
      {
       "en": "avoid eye contact",
       "ar": "يتجنب يبص في العين",
       "ex": "Liars often avoid eye contact.",
-      "why": "<p>avoid يعني يتجنّب، و eye contact يعني العين في العين. بيبص للسقف، للأرض، لأي حاجة إلا إنت.</p><p>بعد avoid لو فيه فعل، بياخد ing: avoid talking.</p>"
+      "why": "<p>avoid يعني يتجنّب، و eye contact يعني العين في العين. بيبص للسقف، للأرض، لأي حاجة إلا إنت.</p><p>بعد avoid لو فيه فعل، بياخد ing: avoid talking</p>"
      },
      {
       "en": "nervous",
       "ar": "متوتر",
       "ex": "I'm nervous before exams.",
-      "why": "<p>متوتر أو قلقان، زي قبل الامتحان بخمس دقايق.</p><p>مش زي «نرفوز» بالعامية المصرية! عصبي بالإنجليزي angry أو short-tempered.</p>"
+      "why": "<p>متوتر أو قلقان، زي قبل الامتحان بخمس دقايق.</p><p>مش زي «نرفوز» بالعامية المصرية! عصبي بالإنجليزي angry أو short-tempered</p>"
      }
     ]
    }
@@ -195,7 +195,7 @@
      [
       "might be",
       "ممكن يكون",
-      "<p>نص نص. ممكن آه وممكن لأ، ومعندكش دليل كفاية.</p><p>كلمة might بعدها الفعل على أصله، من غير to: might be، مش might to be.</p>"
+      "<p>نص نص. ممكن آه وممكن لأ، ومعندكش دليل كفاية.</p><p>كلمة might بعدها الفعل على أصله، من غير to: might be، مش might to be</p>"
      ],
      [
       "can't be",
@@ -210,12 +210,12 @@
      [
       "body language",
       "لغة الجسد",
-      "<p>اللي جسمك بيقوله وإنت ساكت: إيدك، وعينك، وقعدتك.</p><p>مابتتعدّش، فمفيش body languages.</p>"
+      "<p>اللي جسمك بيقوله وإنت ساكت: إيدك، وعينك، وقعدتك.</p><p>مابتتعدّش، فمفيش body languages</p>"
      ],
      [
       "avoid eye contact",
       "يتجنب يبص في العين",
-      "<p>avoid يعني يتجنّب، و eye contact يعني العين في العين. بيبص للسقف، للأرض، لأي حاجة إلا إنت.</p><p>بعد avoid لو فيه فعل، بياخد ing: avoid talking.</p>"
+      "<p>avoid يعني يتجنّب، و eye contact يعني العين في العين. بيبص للسقف، للأرض، لأي حاجة إلا إنت.</p><p>بعد avoid لو فيه فعل، بياخد ing: avoid talking</p>"
      ]
     ]
    }
@@ -227,22 +227,22 @@
      {
       "text": "You've been working for 12 hours. You ___ exhausted.",
       "answer": "must be",
-      "why": "<p>اتناشر ساعة شغل! أي حد هيبقى مهدود. الدليل قوي، فبنقول must be.</p><p>might be كانت هتبقى غريبة، كأنك مش متأكد إن حد شغال من الصبح تعبان.</p>"
+      "why": "<p>اتناشر ساعة شغل! أي حد هيبقى مهدود. الدليل قوي، فبنقول must be</p><p>might be كانت هتبقى غريبة، كأنك مش متأكد إن حد شغال من الصبح تعبان.</p>"
      },
      {
       "text": "I'm not sure where he is. He ___ at the gym.",
       "answer": "might be",
-      "why": "<p>قالها صريحة: I'm not sure. إحنا في منطقة «يمكن»، فـ might be.</p><p>لو كنت شايف شنطة الجيم مش في مكانها، ساعتها ممكن ترفعها لـ must be.</p>"
+      "why": "<p>قالها صريحة: I'm not sure. إحنا في منطقة «يمكن»، فـ might be</p><p>لو كنت شايف شنطة الجيم مش في مكانها، ساعتها ممكن ترفعها لـ must be</p>"
      },
      {
       "text": "That ___ Ahmed! He's in London right now.",
       "answer": "can't be",
-      "why": "<p>أحمد في لندن دلوقتي، فمستحيل اللي شفته يكون هو: can't be.</p><p>mustn't be معناها ممنوع يكون أحمد، كأن فيه قانون بيمنعه!</p>"
+      "why": "<p>أحمد في لندن دلوقتي، فمستحيل اللي شفته يكون هو: can't be</p><p>mustn't be معناها ممنوع يكون أحمد، كأن فيه قانون بيمنعه!</p>"
      },
      {
       "text": "She keeps looking at the floor. She's probably ___.",
       "answer": "nervous",
-      "why": "<p>بتبص في الأرض طول الوقت، ودي علامة توتر: nervous.</p><p>وكلمة probably قبلها معناها «غالبًا»، لأن علامة واحدة مش كفاية للحكم.</p>"
+      "why": "<p>بتبص في الأرض طول الوقت، ودي علامة توتر: nervous</p><p>وكلمة probably قبلها معناها «غالبًا»، لأن علامة واحدة مش كفاية للحكم.</p>"
      }
     ]
    }
@@ -260,7 +260,7 @@
        "isn't"
       ],
       "answer": 0,
-      "why": "<p>خمس عربيات وبيت كبير، دليل يتشاف من آخر الشارع: must be.</p><p>can't be عكس الدليل تمامًا. و might not ناقصها be.</p><p>طبعًا ممكن يكون عليه ديون قد البيت، وعشان كده قلنا must be مش is.</p>"
+      "why": "<p>خمس عربيات وبيت كبير، دليل يتشاف من آخر الشارع: must be</p><p>can't be عكس الدليل تمامًا. و might not ناقصها be</p><p>طبعًا ممكن يكون عليه ديون قد البيت، وعشان كده قلنا must be مش is</p>"
      },
      {
       "q": "She didn't study at all. She ___ the top student.",
@@ -271,7 +271,7 @@
        "might being"
       ],
       "answer": 1,
-      "why": "<p>ماذاكرتش خالص، فمستحيل تبقى الأولى: can't be.</p><p>is must و might being تركيبات مش موجودة. بعد الكلمات دي الفعل على أصله: be.</p>"
+      "why": "<p>ماذاكرتش خالص، فمستحيل تبقى الأولى: can't be</p><p>is must و might being تركيبات مش موجودة. بعد الكلمات دي الفعل على أصله: be</p>"
      },
      {
       "q": "\"He might be lying\" means…",
@@ -293,7 +293,7 @@
        "will"
       ],
       "answer": 2,
-      "why": "<p>عندك تلات درجات: must أكيد، و can't مستحيل، واللي في النص might و may و could.</p><p>could هنا مالهاش علاقة بالقدرة في الماضي.</p>"
+      "why": "<p>عندك تلات درجات: must أكيد، و can't مستحيل، واللي في النص might و may و could</p><p>could هنا مالهاش علاقة بالقدرة في الماضي.</p>"
      }
     ]
    }
@@ -305,17 +305,17 @@
      {
       "en": "He must be really tired",
       "ar": "أكيد هو تعبان جدًا",
-      "why": "<p>الترتيب: He، وبعدها must be، وبعدها really tired.</p><p>كلمة really بتيجي قبل الصفة على طول.</p>"
+      "why": "<p>الترتيب: He، وبعدها must be، وبعدها really tired</p><p>كلمة really بتيجي قبل الصفة على طول.</p>"
      },
      {
       "en": "That can't be true",
       "ar": "مستحيل يكون ده صح",
-      "why": "<p>الترتيب: That، وبعدها can't be، وبعدها true.</p><p>دي اللي بتقولها لما صاحبك يقولك إن الامتحان بكرة مش الأسبوع الجاي.</p>"
+      "why": "<p>الترتيب: That، وبعدها can't be، وبعدها true</p><p>دي اللي بتقولها لما صاحبك يقولك إن الامتحان بكرة مش الأسبوع الجاي.</p>"
      },
      {
       "en": "She might be at home",
       "ar": "ممكن تكون في البيت",
-      "why": "<p>الترتيب: She might be، وبعدها at home.</p><p>مع البيت بنقول at home من غير the.</p>"
+      "why": "<p>الترتيب: She might be، وبعدها at home</p><p>مع البيت بنقول at home من غير the</p>"
      }
     ]
    }
@@ -332,12 +332,12 @@
      {
       "ar": "مستحيل يكون مدير بجد، ده بيتكلم زي واحد لسه مبتدئ.",
       "en": "He can't be a real manager; he talks like a beginner.",
-      "why": "<p>«مستحيل يكون» = can't be. و«مدير بجد» = a real manager.</p><p>«زي» قبل اسم = like: like a beginner.</p>"
+      "why": "<p>«مستحيل يكون» = can't be. و«مدير بجد» = a real manager</p><p>«زي» قبل اسم = like: like a beginner</p>"
      },
      {
       "ar": "دليل واحد مش كفاية عشان تحكم على حد.",
       "en": "One clue isn't enough to judge a person fairly.",
-      "why": "<p>«مش كفاية» = isn't enough، وبعدها to + فعل.</p><p>«دليل واحد» = One clue، مفرد، فالفعل isn't.</p><p>وكلمة fairly معناها «بعدل»، ودي روح الدرس كله.</p>"
+      "why": "<p>«مش كفاية» = isn't enough، وبعدها to + فعل.</p><p>«دليل واحد» = One clue، مفرد، فالفعل isn't</p><p>وكلمة fairly معناها «بعدل»، ودي روح الدرس كله.</p>"
      }
     ]
    }
@@ -379,7 +379,7 @@
    }
   }
  ],
- "intro": "حللنا الشخصيات والعلاقات؛ النهارده نقرا الناس من تصرفاتهم. <b>Youssef</b>، الشريك الهادي من أول درس، بيعمل إنترفيو لواحد: عرقان، وبيلمس وشه، ومش قادر يبص في عينه. تقول عنه إيه؟ لما بتحلّل حد إنت بتستنتج، والإنجليزي فيه كلمات بتقول قد إيه إنت متأكد: must و might و can't.",
+ "intro": "حللنا الشخصيات والعلاقات؛ النهارده نقرا الناس من تصرفاتهم. <b>Youssef</b>، الشريك الهادي من أول درس، بيعمل إنترفيو لواحد: عرقان، وبيلمس وشه، ومش قادر يبص في عينه. تقول عنه إيه؟ لما بتحلّل حد إنت بتستنتج، والإنجليزي فيه كلمات بتقول قد إيه إنت متأكد: must و might و can't",
  "drill": "g-deduce",
  "gloss": [
   [

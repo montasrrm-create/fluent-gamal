@@ -1,8 +1,9 @@
 // What a track definition may contain. Pure.
 import { isObject, type JsonObject } from "../../core/http/request.ts";
+import { TRACK_ID } from "../authoring/index.ts";
 
 /** lowercase letters/digits, no dash (lesson ids start with "<track>-p"); "g" is the grammar prefix */
-export const TRACK_ID = /^[a-z][a-z0-9]{1,11}$/;
+export { TRACK_ID };   // shared with the app (src/schema/shared/ids.ts)
 export interface TrackInput { id: string; name: string; desc?: string; icon?: string; color?: string; order?: number; metadata?: JsonObject }
 
 const isPlain = (v: unknown, max: number): v is string => typeof v === "string" && v.length <= max && !/[<>]/.test(v);

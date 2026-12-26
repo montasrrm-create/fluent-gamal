@@ -105,7 +105,7 @@
    "data": {
     "name": "تقديم نفسك",
     "title": "Tell me about yourself: عرّف نفسك في 30 ثانية بحاضر وماضي ومستقبل",
-    "html": "<p>أشهر سؤال في أي إنترفيو أو تعارف: <span class=\"en\">Tell me about yourself</span>. ناس كتير بتحكي حياتها من ابتدائي. الأحسن <b>3 أجزاء في 30 ثانية</b>، ورسالة Omar فيها التلاتة:</p>\n<ol><li><b>الحاضر</b>: إنت مين وبتحب إيه. <span class=\"en\">I'm interested in… / I'm good at…</span></li>\n<li><b>الماضي (الدليل)</b>: موقف واحد بيثبت كلامك. Omar ماقالش «أنا بقيت أشجع»، قال إنه اتكلم 20 دقيقة إنجليزي مع واحدة غريبة في الـ meetup.</li>\n<li><b>المستقبل</b>: رايح على فين. <span class=\"en\">One day, I'll apply for…</span></li></ol>\n<p>💡 حروف الجر هنا مش تفصيلة: <span class=\"en\">interested in</span> و <span class=\"en\">good at</span> أول حاجة بتطلع في أي تعريف بالنفس، وغلطة زي <span class=\"en\">interested about</span> بتبان من أول جملة.</p>\n<p>⚠️ ممكن تقول نقطة ضعف بصدق، بشرط يكون معاها خطة، زي Omar: <span class=\"en\">afraid of</span> الكلام قدام الناس، بس بيتمرن كل يوم.</p>\n<p><b>في حياتك</b>: اكتب تعريفك بالمعادلة دي واحفظه. هتحتاجه في الإنترفيو والكورس وأي مكان جديد.</p>",
+    "html": "<p>أشهر سؤال في أي إنترفيو أو تعارف: <span class=\"en\">Tell me about yourself</span>. ناس كتير بتحكي حياتها من ابتدائي. الأحسن <b>3 أجزاء في 30 ثانية</b>، ورسالة Omar فيها التلاتة:</p>\n<ol><li><b>الحاضر</b>: إنت مين وبتحب إيه. <span class=\"en\">I'm interested in… / I'm good at…</span></li>\n<li><b>الماضي (الدليل)</b>: موقف واحد بيثبت كلامك. Omar ماقالش «أنا بقيت أشجع»، قال إنه اتكلم 20 دقيقة إنجليزي مع واحدة غريبة في الـ meetup</li>\n<li><b>المستقبل</b>: رايح على فين. <span class=\"en\">One day, I'll apply for…</span></li></ol>\n<p>💡 حروف الجر هنا مش تفصيلة: <span class=\"en\">interested in</span> و <span class=\"en\">good at</span> أول حاجة بتطلع في أي تعريف بالنفس، وغلطة زي <span class=\"en\">interested about</span> بتبان من أول جملة.</p>\n<p>⚠️ ممكن تقول نقطة ضعف بصدق، بشرط يكون معاها خطة، زي Omar: <span class=\"en\">afraid of</span> الكلام قدام الناس، بس بيتمرن كل يوم.</p>\n<p><b>في حياتك</b>: اكتب تعريفك بالمعادلة دي واحفظه. هتحتاجه في الإنترفيو والكورس وأي مكان جديد.</p>",
     "terms": [
      [
       "elevator pitch",
@@ -147,19 +147,19 @@
       "en": "interested in",
       "ar": "مهتم بـ",
       "ex": "I'm interested in business.",
-      "why": "<p>الحرف هنا in، كأنك <b>جوه</b> الموضوع. بالعربي «مهتم بـ»، فماتترجمش الباء.</p><p>ولو بعدها فعل حطه بـ ing: interested in learning.</p>"
+      "why": "<p>الحرف هنا in، كأنك <b>جوه</b> الموضوع. بالعربي «مهتم بـ»، فماتترجمش الباء.</p><p>ولو بعدها فعل حطه بـ ing: interested in learning</p>"
      },
      {
       "en": "good at",
       "ar": "شاطر في",
       "ex": "He's good at football.",
-      "why": "<p>شاطر في حاجة: good at. وعكسها bad at.</p><p>أمك بتقولك إنك good at إضاعة الوقت؟ ده wasting time، والفعل بـ ing.</p>"
+      "why": "<p>شاطر في حاجة: good at. وعكسها bad at</p><p>أمك بتقولك إنك good at إضاعة الوقت؟ ده wasting time، والفعل بـ ing</p>"
      },
      {
       "en": "afraid of",
       "ar": "خايف من",
       "ex": "I'm afraid of heights.",
-      "why": "<p>الخوف بييجي <b>من</b> حاجة، بس الحرف of مش from.</p><p>afraid صفة، فمحتاجة am: I'm afraid of.</p>"
+      "why": "<p>الخوف بييجي <b>من</b> حاجة، بس الحرف of مش from</p><p>afraid صفة، فمحتاجة am: I'm afraid of</p>"
      },
      {
       "en": "proud of",
@@ -171,7 +171,7 @@
       "en": "depend on",
       "ar": "يعتمد على",
       "ex": "It depends on you.",
-      "why": "<p>بيعتمد على: depend on. لحسن الحظ on هنا هي «على» فعلًا.</p><p>وأشهر رد في العالم: It depends، يعني «على حسب»، ومن غير on.</p>"
+      "why": "<p>بيعتمد على: depend on. لحسن الحظ on هنا هي «على» فعلًا.</p><p>وأشهر رد في العالم: It depends، يعني «على حسب»، ومن غير on</p>"
      },
      {
       "en": "wait for",
@@ -183,7 +183,7 @@
       "en": "apply for",
       "ar": "يقدّم على",
       "ex": "I applied for a job.",
-      "why": "<p>تقدّم على وظيفة أو منحة: apply for a job.</p><p>ولو المكان نفسه، apply to: apply to Google.</p>"
+      "why": "<p>تقدّم على وظيفة أو منحة: apply for a job</p><p>ولو المكان نفسه، apply to: apply to Google</p>"
      },
      {
       "en": "listen to",
@@ -201,17 +201,17 @@
      [
       "interested in",
       "مهتم بـ",
-      "<p>الحرف هنا in، كأنك <b>جوه</b> الموضوع. بالعربي «مهتم بـ»، فماتترجمش الباء.</p><p>ولو بعدها فعل حطه بـ ing: interested in learning.</p>"
+      "<p>الحرف هنا in، كأنك <b>جوه</b> الموضوع. بالعربي «مهتم بـ»، فماتترجمش الباء.</p><p>ولو بعدها فعل حطه بـ ing: interested in learning</p>"
      ],
      [
       "good at",
       "شاطر في",
-      "<p>شاطر في حاجة: good at. وعكسها bad at.</p><p>أمك بتقولك إنك good at إضاعة الوقت؟ ده wasting time، والفعل بـ ing.</p>"
+      "<p>شاطر في حاجة: good at. وعكسها bad at</p><p>أمك بتقولك إنك good at إضاعة الوقت؟ ده wasting time، والفعل بـ ing</p>"
      ],
      [
       "afraid of",
       "خايف من",
-      "<p>الخوف بييجي <b>من</b> حاجة، بس الحرف of مش from.</p><p>afraid صفة، فمحتاجة am: I'm afraid of.</p>"
+      "<p>الخوف بييجي <b>من</b> حاجة، بس الحرف of مش from</p><p>afraid صفة، فمحتاجة am: I'm afraid of</p>"
      ],
      [
       "proud of",
@@ -221,7 +221,7 @@
      [
       "depend on",
       "يعتمد على",
-      "<p>بيعتمد على: depend on. لحسن الحظ on هنا هي «على» فعلًا.</p><p>وأشهر رد في العالم: It depends، يعني «على حسب»، ومن غير on.</p>"
+      "<p>بيعتمد على: depend on. لحسن الحظ on هنا هي «على» فعلًا.</p><p>وأشهر رد في العالم: It depends، يعني «على حسب»، ومن غير on</p>"
      ],
      [
       "wait for",
@@ -258,12 +258,12 @@
      {
       "text": "My sister is afraid ___ dogs.",
       "answer": "of",
-      "why": "<p>afraid of. و from بتيجي في دماغك من «خايف <b>من</b>»، بس الإنجليزي هنا بيستخدم of.</p>"
+      "why": "<p>afraid of. و from بتيجي في دماغك من «خايف <b>من</b>»، بس الإنجليزي هنا بيستخدم of</p>"
      },
      {
       "text": "He's married ___ an engineer.",
       "answer": "to",
-      "why": "<p>«متجوز من» و«متجوز» الاتنين بيترجموا married to.</p><p>married with معناها قريب من «متجوز وعنده»، زي married with three kids.</p>"
+      "why": "<p>«متجوز من» و«متجوز» الاتنين بيترجموا married to</p><p>married with معناها قريب من «متجوز وعنده»، زي married with three kids</p>"
      }
     ]
    }
@@ -281,7 +281,7 @@
        "I interest in music."
       ],
       "answer": 1,
-      "why": "<p>interested إحساسك إنت، و interesting الحاجة اللي بتشد. لو قلت I'm interesting يبقى بتمدح نفسك إنك شخص شيق!</p><p>والحرف in.</p>"
+      "why": "<p>interested إحساسك إنت، و interesting الحاجة اللي بتشد. لو قلت I'm interesting يبقى بتمدح نفسك إنك شخص شيق!</p><p>والحرف in</p>"
      },
      {
       "q": "Let's discuss ___ the plan.",
@@ -292,7 +292,7 @@
        "of"
       ],
       "answer": 2,
-      "why": "<p>discuss جواها معنى «عن» جاهز، فمش محتاجة حرف: discuss the plan.</p><p>بنزوّد about لأننا بنقول «نتناقش في» و«نتكلم عن». talk هي اللي بتاخد about.</p>"
+      "why": "<p>discuss جواها معنى «عن» جاهز، فمش محتاجة حرف: discuss the plan</p><p>بنزوّد about لأننا بنقول «نتناقش في» و«نتكلم عن». talk هي اللي بتاخد about</p>"
      },
      {
       "q": "I applied ___ a job at Google.",
@@ -303,7 +303,7 @@
        "at"
       ],
       "answer": 1,
-      "why": "<p>بعد الفراغ a job، حاجة إنت عايزها: apply for.</p><p>لو الجملة بدأت بـ Google على طول كنا قلنا apply to Google.</p>"
+      "why": "<p>بعد الفراغ a job، حاجة إنت عايزها: apply for</p><p>لو الجملة بدأت بـ Google على طول كنا قلنا apply to Google</p>"
      },
      {
       "q": "She's very proud ___ her son.",
@@ -326,12 +326,12 @@
      {
       "en": "I'm interested in psychology and business",
       "ar": "أنا مهتم بعلم النفس والبيزنس",
-      "why": "<p>الترتيب: I'm interested in مرة واحدة، وبعدها الحاجتين بينهم and.</p><p>مش محتاج تكرر in قبل business.</p>"
+      "why": "<p>الترتيب: I'm interested in مرة واحدة، وبعدها الحاجتين بينهم and</p><p>مش محتاج تكرر in قبل business</p>"
      },
      {
       "en": "It depends on what you do every day",
       "ar": "ده بيعتمد على اللي بتعمله كل يوم",
-      "why": "<p>الترتيب: It depends on، وبعدها what you do، وبعدها every day.</p><p>بعد what ترتيب عادي مش سؤال، فمفيش do قبل you.</p>"
+      "why": "<p>الترتيب: It depends on، وبعدها what you do، وبعدها every day</p><p>بعد what ترتيب عادي مش سؤال، فمفيش do قبل you</p>"
      }
     ]
    }
@@ -343,7 +343,7 @@
      {
       "ar": "أنا مهتم بالبيزنس، وشاطر في تحليل الناس.",
       "en": "I'm interested in business, and I'm good at analysing people.",
-      "why": "<p>«مهتم بـ» in، و«شاطر في» at. كل كلمة ماشية مع حرفها زي اتنين صحاب.</p><p>بعد at الفعل بـ ing: analysing people.</p>"
+      "why": "<p>«مهتم بـ» in، و«شاطر في» at. كل كلمة ماشية مع حرفها زي اتنين صحاب.</p><p>بعد at الفعل بـ ing: analysing people</p>"
      },
      {
       "ar": "لسه خايف أتكلم إنجليزي قدام الناس، بس بتمرن كل يوم.",
@@ -353,7 +353,7 @@
      {
       "ar": "يوم من الأيام هقدّم على شغل بره، وهبقى فخور بنفسي.",
       "en": "One day, I'll apply for a job abroad, and I'll be proud of myself.",
-      "why": "<p>«هقدّم على» = apply for، و«بره» = abroad من غير to ولا in.</p><p>«فخور بنفسي» = proud of myself.</p>"
+      "why": "<p>«هقدّم على» = apply for، و«بره» = abroad من غير to ولا in</p><p>«فخور بنفسي» = proud of myself</p>"
      }
     ]
    }
@@ -368,7 +368,7 @@
      },
      {
       "en": "It depends on what you do every day.",
-      "why": "<p>depends on بتتلزق: «دِپِندزون».</p><p>و what you do بتتقال بسرعة: «واتشو دو»، والضغط على every day.</p>"
+      "why": "<p>depends on بتتلزق: «دِپِندزون».</p><p>و what you do بتتقال بسرعة: «واتشو دو»، والضغط على every day</p>"
      },
      {
       "en": "I'm proud of how far I've come.",
@@ -392,7 +392,7 @@
      "apply for",
      "listen to"
     ],
-    "why": "<p>الحكاية أحلى من قايمة صفات. اللي بيسألك في الإنترفيو سمع I'm hardworking مية مرة النهارده.</p><p>مثال: I'm a student, and I'm interested in design. I'm good at finding simple ideas.</p><p>Two years ago, I was afraid of showing my work. Then I designed a menu for my uncle's café, and his sales grew.</p><p>I'm really proud of that menu. One day, I'll apply for a job at a big company.</p><p>لو نسيت حرف، ارجع للكلمة كحتة واحدة: good at، proud of، apply for.</p>"
+    "why": "<p>الحكاية أحلى من قايمة صفات. اللي بيسألك في الإنترفيو سمع I'm hardworking مية مرة النهارده.</p><p>مثال: I'm a student, and I'm interested in design. I'm good at finding simple ideas.</p><p>Two years ago, I was afraid of showing my work. Then I designed a menu for my uncle's café, and his sales grew.</p><p>I'm really proud of that menu. One day, I'll apply for a job at a big company.</p><p>لو نسيت حرف، ارجع للكلمة كحتة واحدة: good at، proud of، apply for</p>"
    }
   }
  ],

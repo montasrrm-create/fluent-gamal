@@ -19,7 +19,7 @@
    "like a …",
    "زي (تشبيه)",
    "He eats like a student before a test.",
-   "<p>like هنا «زي»، مش «يحب». وبعدها اسم: like a student.</p><p>He likes a student حاجة تانية خالص، وممكن تعمل مشكلة!</p>"
+   "<p>like هنا «زي»، مش «يحب». وبعدها اسم: like a student</p><p>He likes a student حاجة تانية خالص، وممكن تعمل مشكلة!</p>"
   ],
   [
    "as … as",
@@ -37,7 +37,7 @@
    "better / the best",
    "أحسن / الأحسن",
    "I'm getting better every day.",
-   "<p>good ← better ← the best. برضه من غير more.</p><p>better لوحدها، مش more better.</p>"
+   "<p>good ← better ← the best. برضه من غير more</p><p>better لوحدها، مش more better</p>"
   ],
   [
    "weak",
@@ -49,7 +49,7 @@
    "sharp",
    "حاد / ذكي",
    "His mind is sharp.",
-   "<p>للسكينة، وللذكاء، وللساعة بالظبط: at 8 o'clock sharp.</p>"
+   "<p>للسكينة، وللذكاء، وللساعة بالظبط: at 8 o'clock sharp</p>"
   ],
   [
    "fake",
@@ -83,7 +83,7 @@
  "skill": {
   "name": "صنعة التشبيه",
   "title": "التشبيه اللي بيضرب: خلّي الجمهور يشوف الصورة",
-  "html": "<p>«بطيء زي السلحفاة» و«بارد زي التلج» اتقالوا مليون مرة، فالودن بتعدّيهم. التشبيه الجامد بيعدّي <b>اختبار 3 أسئلة</b>:</p>\n<ol><li><b>أقدر أشوفه؟</b> صورة ملموسة من الحياة: <span class=\"en\">a filter</span>، <span class=\"en\">primary school</span>.</li>\n<li><b>جديد؟</b> لو سمعته قبل كده كتير، غيّره.</li>\n<li><b>فيه معنى مخفي؟</b> <span class=\"en\">as fake as a filter</span> مش بس «مزيف»: الفلتر بيخبّي الحقيقة، وده بالظبط اللي Nour عايزة تقوله عن خصمها. وفي الآخر قلبت <span class=\"en\">the best</span> نفسها: «الأحسن من ابتدائي… ولسه في ابتدائي».</li></ol>\n<p><b>الوصفة</b>: <span class=\"en\">You're as [صفة] as [حاجة من حياتنا اليومية]</span>. جرّب: <span class=\"en\">You're as slow as Cairo traffic.</span></p>\n<p>💡 الاستعارة (<span class=\"en\">metaphor</span>، من غير like) أقوى بشوية، وهنشوفها في درس الـ punchline.</p>\n<p><b>في حياتك</b>: لما تشرح فكرة صعبة في شغل أو مذاكرة، تشبيه واحد ملموس بيفهّم أسرع من فقرة كاملة. مثلًا: «الـ cache زي الدُرج اللي جنب سريرك: الحاجات اللي بتستخدمها كتير قريبة منك».</p>",
+  "html": "<p>«بطيء زي السلحفاة» و«بارد زي التلج» اتقالوا مليون مرة، فالودن بتعدّيهم. التشبيه الجامد بيعدّي <b>اختبار 3 أسئلة</b>:</p>\n<ol><li><b>أقدر أشوفه؟</b> صورة ملموسة من الحياة: <span class=\"en\">a filter</span>، <span class=\"en\">primary school</span></li>\n<li><b>جديد؟</b> لو سمعته قبل كده كتير، غيّره.</li>\n<li><b>فيه معنى مخفي؟</b> <span class=\"en\">as fake as a filter</span> مش بس «مزيف»: الفلتر بيخبّي الحقيقة، وده بالظبط اللي Nour عايزة تقوله عن خصمها. وفي الآخر قلبت <span class=\"en\">the best</span> نفسها: «الأحسن من ابتدائي… ولسه في ابتدائي».</li></ol>\n<p><b>الوصفة</b>: <span class=\"en\">You're as [صفة] as [حاجة من حياتنا اليومية]</span>. جرّب: <span class=\"en\">You're as slow as Cairo traffic.</span></p>\n<p>💡 الاستعارة (<span class=\"en\">metaphor</span>، من غير like) أقوى بشوية، وهنشوفها في درس الـ punchline</p>\n<p><b>في حياتك</b>: لما تشرح فكرة صعبة في شغل أو مذاكرة، تشبيه واحد ملموس بيفهّم أسرع من فقرة كاملة. مثلًا: «الـ cache زي الدُرج اللي جنب سريرك: الحاجات اللي بتستخدمها كتير قريبة منك».</p>",
   "terms": [
    [
     "simile",
@@ -103,27 +103,27 @@
   [
    "I'm getting ___ at English every day.",
    "better",
-   "<p>every day يعني بيزيد يوم عن يوم، فمقارنة بين النهارده وامبارح: better.</p><p>best محتاجة the، وماينفعش تبقى الأحسن كل يوم من جديد.</p>"
+   "<p>every day يعني بيزيد يوم عن يوم، فمقارنة بين النهارده وامبارح: better</p><p>best محتاجة the، وماينفعش تبقى الأحسن كل يوم من جديد.</p>"
   ],
   [
    "That was the ___ movie I've ever seen. Terrible!",
    "worst",
-   "<p>I've ever seen يعني من كل اللي شفته في حياتي، و Terrible: يبقى the worst.</p><p>worse بتقارن فيلمين بس.</p>"
+   "<p>I've ever seen يعني من كل اللي شفته في حياتي، و Terrible: يبقى the worst</p><p>worse بتقارن فيلمين بس.</p>"
   ],
   [
    "Her jokes are as fresh ___ morning bread.",
    "as",
-   "<p>as fresh وبعدها لازم as التانية تقفل الساندوتش.</p><p>than بتيجي مع fresher.</p>"
+   "<p>as fresh وبعدها لازم as التانية تقفل الساندوتش.</p><p>than بتيجي مع fresher</p>"
   ],
   [
    "He drives ___ a crazy driver.",
    "like",
-   "<p>بيسوق <b>زي</b> سواق مجنون، وبعد الفراغ اسم: like.</p><p>لو قلت as a crazy driver، يبقى دي وظيفته الرسمية!</p>"
+   "<p>بيسوق <b>زي</b> سواق مجنون، وبعد الفراغ اسم: like</p><p>لو قلت as a crazy driver، يبقى دي وظيفته الرسمية!</p>"
   ],
   [
    "This beat is ___ than the last one.",
    "harder",
-   "<p>than كشفت إنها مقارنة. hard كلمة قصيرة، فـ harder.</p>"
+   "<p>than كشفت إنها مقارنة. hard كلمة قصيرة، فـ harder</p>"
   ]
  ],
  "quiz": [
@@ -136,7 +136,7 @@
     "most best"
    ],
    1,
-   "<p>الأحسن في مصر كلها: the best. good عنيدة، بتتغيّر كلها بدل ما تاخد est.</p><p>the better بتقارن اتنين بس.</p>"
+   "<p>الأحسن في مصر كلها: the best. good عنيدة، بتتغيّر كلها بدل ما تاخد est</p><p>the better بتقارن اتنين بس.</p>"
   ],
   [
    "Which is correct?",
@@ -147,7 +147,7 @@
     "more faster"
    ],
    2,
-   "<p>مقارنة سرعة: faster than. علامة مقارنة واحدة بتكفي، فـ more faster زيادة.</p><p>fastest معاها the، مش than.</p>"
+   "<p>مقارنة سرعة: faster than. علامة مقارنة واحدة بتكفي، فـ more faster زيادة.</p><p>fastest معاها the، مش than</p>"
   ],
   [
    "This is ___ dangerous job in the world.",
@@ -169,7 +169,7 @@
     "same"
    ],
    1,
-   "<p>حياتي <b>زي</b> فيلم، وبعدها اسم: like a movie.</p><p>as لوحدها محتاجة صفة وكمان as: as crazy as a movie.</p>"
+   "<p>حياتي <b>زي</b> فيلم، وبعدها اسم: like a movie</p><p>as لوحدها محتاجة صفة وكمان as: as crazy as a movie</p>"
   ],
   [
    "Which comparison is the freshest?",
@@ -187,34 +187,34 @@
   {
    "en": "I'm better than I was yesterday",
    "ar": "أنا أحسن من امبارح",
-   "why": "<p>الترتيب: I'm better، وبعدها than، وبعدها I was yesterday.</p><p>بتقارن نفسك بنفسك، ودي أنضف منافسة.</p>"
+   "why": "<p>الترتيب: I'm better، وبعدها than، وبعدها I was yesterday</p><p>بتقارن نفسك بنفسك، ودي أنضف منافسة.</p>"
   },
   {
    "en": "I'm not the best yet but I'm better",
    "ar": "أنا لسه مش الأحسن، بس بقيت أحسن",
-   "why": "<p>الترتيب: I'm not the best yet، وبعدها but I'm better.</p><p>yet فيها وعد: «لسه، بس جاي».</p>"
+   "why": "<p>الترتيب: I'm not the best yet، وبعدها but I'm better</p><p>yet فيها وعد: «لسه، بس جاي».</p>"
   },
   {
    "en": "You're as fake as a filter",
    "ar": "إنت مزيف زي فلتر الصور",
-   "why": "<p>الترتيب: You're، وبعدها الساندوتش as fake as، وبعدها a filter.</p>"
+   "why": "<p>الترتيب: You're، وبعدها الساندوتش as fake as، وبعدها a filter</p>"
   }
  ],
  "translate": [
   {
    "ar": "إنت أبطأ من زحمة القاهرة الساعة خمسة.",
    "en": "You're slower than Cairo traffic at five o'clock.",
-   "why": "<p>«أبطأ من» = slower than. و Cairo traffic من غير the.</p><p>والساعة بـ at. صورة أي حد في القاهرة هيحس بيها في عضمه.</p>"
+   "why": "<p>«أبطأ من» = slower than. و Cairo traffic من غير the</p><p>والساعة بـ at. صورة أي حد في القاهرة هيحس بيها في عضمه.</p>"
   },
   {
    "ar": "التشبيه الجامد قصير وواضح وفيه هزار خفيف.",
    "en": "A great comparison is short, clear and a little bit funny.",
-   "why": "<p>تلات صفات بفواصل، و and قبل الأخيرة بس.</p><p>«خفيف» هنا = a little bit.</p>"
+   "why": "<p>تلات صفات بفواصل، و and قبل الأخيرة بس.</p><p>«خفيف» هنا = a little bit</p>"
   },
   {
    "ar": "أنا أحسن من امبارح، وده سبب إني بطلع لفوق.",
    "en": "I'm better than yesterday, and that's why I rise.",
-   "why": "<p>better من غير more. و«وده سبب» = and that's why.</p>"
+   "why": "<p>better من غير more. و«وده سبب» = and that's why</p>"
   }
  ],
  "shadow": [
@@ -224,11 +224,11 @@
   },
   {
    "en": "I'm not the best yet. I'm better than yesterday.",
-   "why": "<p>جملتين، فخد سكتة عند النقطة. الأولى متواضعة والتانية فيها تحدي.</p><p>اضغط على yet وعلى yesterday.</p>"
+   "why": "<p>جملتين، فخد سكتة عند النقطة. الأولى متواضعة والتانية فيها تحدي.</p><p>اضغط على yet وعلى yesterday</p>"
   },
   {
    "en": "You're as fake as a filter.",
-   "why": "<p>as … as خفاف: «أَز فيك أَز». والضغط على fake و filter، والاتنين بيبدأوا بـ f.</p><p>التكرار ده اسمه alliteration، وبيدّي السطر ضربة زيادة.</p>"
+   "why": "<p>as … as خفاف: «أَز فيك أَز». والضغط على fake و filter، والاتنين بيبدأوا بـ f</p><p>التكرار ده اسمه alliteration، وبيدّي السطر ضربة زيادة.</p>"
   }
  ],
  "mission": [

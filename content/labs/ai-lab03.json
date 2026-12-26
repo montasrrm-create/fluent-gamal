@@ -97,7 +97,7 @@
       },
       {
        "text": "One post",
-       "why": "<p>الأسعار مش مربوطة بمقال معيّن. لو كانت كذلك كنا فكرنا في الـ metadata.</p>"
+       "why": "<p>الأسعار مش مربوطة بمقال معيّن. لو كانت كذلك كنا فكرنا في الـ metadata</p>"
       },
       {
        "text": "One user",
@@ -110,7 +110,7 @@
   {
    "skill": "find",
    "title": "قارن الاختيارات",
-   "lead": "افتح الصفحات الأربعة، واقرا أول فقرة بس من كل واحدة (قسم Overview أو Description): دي اللي بتقول الـ API معمولة لإيه. في صفحة WP_Object_Cache كمّل لحد كلمة persistent.",
+   "lead": "افتح الصفحات الأربعة، واقرا أول فقرة بس من كل واحدة (قسم Overview أو Description): دي اللي بتقول الـ API معمولة لإيه. في صفحة WP_Object_Cache كمّل لحد كلمة persistent",
    "lesson": "ai-p07",
    "links": [
     {
@@ -133,35 +133,35 @@
    "questions": [
     {
      "type": "match",
-     "q": "وصّل كل API بوصفها في الـ documentation.",
-     "hint": "<p>واحدة فيها expiration time.</p><p>واحدة مربوطة بـ posts و users.</p><p>واحدة بتعيش مدة الـ request بس.</p>",
+     "q": "وصّل كل API بوصفها في الـ documentation",
+     "hint": "<p>واحدة فيها expiration time</p><p>واحدة مربوطة بـ posts و users</p><p>واحدة بتعيش مدة الـ request بس.</p>",
      "pairs": [
       {
        "left": "Options API",
        "right": "Stores data under a name, with no expiration time",
-       "why": "<p>الصفحة بتقول: a simple and standardized way of storing data in the database.</p><p>وصفحة الـ Transients بتوضّح الفرق: نفس الفكرة، والزيادة عندها هي الـ expiration time.</p>"
+       "why": "<p>الصفحة بتقول: a simple and standardized way of storing data in the database</p><p>وصفحة الـ Transients بتوضّح الفرق: نفس الفكرة، والزيادة عندها هي الـ expiration time</p>"
       },
       {
        "left": "Transients API",
        "right": "Stores cached data for a limited time",
-       "why": "<p>الصفحة: storing cached data in the database temporarily.</p><p>كلمة temporarily معناها مؤقتًا، ودي الكلمة اللي بندوّر عليها.</p>"
+       "why": "<p>الصفحة: storing cached data in the database temporarily</p><p>كلمة temporarily معناها مؤقتًا، ودي الكلمة اللي بندوّر عليها.</p>"
       },
       {
        "left": "Metadata",
        "right": "Information about a post, user, comment or term",
-       "why": "<p>الصفحة: information associated with posts, users, comments and terms.</p><p>يعني لازم يكون فيه حاجة تتربط بيها.</p>"
+       "why": "<p>الصفحة: information associated with posts, users, comments and terms</p><p>يعني لازم يكون فيه حاجة تتربط بيها.</p>"
       },
       {
        "left": "Object Cache",
        "right": "Keeps data in memory, by default for one request",
-       "why": "<p>الصفحة: only for the duration of the request.</p><p>يعني أول ما الصفحة تخلص، البيانات بتروح، إلا لو فيه persistent caching plugin.</p>"
+       "why": "<p>الصفحة: only for the duration of the request</p><p>يعني أول ما الصفحة تخلص، البيانات بتروح، إلا لو فيه persistent caching plugin</p>"
       }
      ]
     },
     {
      "type": "fields",
-     "q": "املا من قسم Overview في صفحة الـ Transients.",
-     "hint": "<p>أول فراغ: الـ API اللي الـ Transients شبهها.</p><p>التاني: الكلمة اللي بعد added feature of an.</p>",
+     "q": "املا من قسم Overview في صفحة الـ Transients",
+     "hint": "<p>أول فراغ: الـ API اللي الـ Transients شبهها.</p><p>التاني: الكلمة اللي بعد added feature of an</p>",
      "fields": [
       {
        "label": "Transients are very similar to the ___ API,",
@@ -178,7 +178,7 @@
         "expiration",
         "expiry"
        ],
-       "why": "<p>كلمة but بتقدّم الفرق: with the added feature of an expiration time.</p><p>وده بالظبط شرط الساعة عند سلمى.</p>"
+       "why": "<p>كلمة but بتقدّم الفرق: with the added feature of an expiration time</p><p>وده بالظبط شرط الساعة عند سلمى.</p>"
       }
      ]
     }
@@ -204,7 +204,7 @@
       {
        "text": "It will never be returned after one hour.",
        "right": true,
-       "why": "<p>الصفحة: they will never be around after the expiration time.</p><p>وده بيحقق شرط سلمى إن النسخة القديمة ماتظهرش.</p>"
+       "why": "<p>الصفحة: they will never be around after the expiration time</p><p>وده بيحقق شرط سلمى إن النسخة القديمة ماتظهرش.</p>"
       },
       {
        "text": "It may disappear before one hour.",
@@ -213,18 +213,18 @@
       },
       {
        "text": "It is guaranteed to stay for one hour.",
-       "why": "<p>ده الفهم الغلط اللي الصفحة بتصلّحه: Everyone seems to misunderstand how transient expiration works.</p><p>الساعة حد أقصى، وممكن تختفي بعد ثانية.</p>"
+       "why": "<p>ده الفهم الغلط اللي الصفحة بتصلّحه: Everyone seems to misunderstand how transient expiration works</p><p>الساعة حد أقصى، وممكن تختفي بعد ثانية.</p>"
       },
       {
        "text": "It is always stored in the database.",
-       "why": "<p>الصفحة: Transients should also never be assumed to be in the database.</p><p>ممكن caching plugin يحفظها في الـ memory بدل الـ database.</p>"
+       "why": "<p>الصفحة: Transients should also never be assumed to be in the database.</p><p>ممكن caching plugin يحفظها في الـ memory بدل الـ database</p>"
       }
      ]
     },
     {
      "type": "fields",
-     "q": "املا من صفحة الـ Transients.",
-     "hint": "<p>القيمة اللي بترجع في قسم Fetching Transients.</p><p>والعلامة مكتوبة هناك باسم identity operator.</p><p>والرقم جنب $transient في قسم Saving Transients.</p>",
+     "q": "املا من صفحة الـ Transients",
+     "hint": "<p>القيمة اللي بترجع في قسم Fetching Transients</p><p>والعلامة مكتوبة هناك باسم identity operator</p><p>والرقم جنب $transient في قسم Saving Transients</p>",
      "fields": [
       {
        "label": "If the transient is missing or expired, get_transient() returns ___",
@@ -240,7 +240,7 @@
           "empty",
           "nothing"
          ],
-         "why": "<p>قريبة، بس الصفحة محددة قيمة واحدة: get_transient() will return false.</p>"
+         "why": "<p>قريبة، بس الصفحة محددة قيمة واحدة: get_transient() will return false</p>"
         },
         {
          "is": [
@@ -312,7 +312,7 @@
       },
       {
        "text": "It makes the code run every hour.",
-       "why": "<p>مفيش جدولة هنا. الكود بيشتغل لما حد يفتح الصفحة، والرقم بيحدد عمر النسخة بس.</p><p>اللي بيشغّل كود كل ساعة هو WP-Cron.</p>"
+       "why": "<p>مفيش جدولة هنا. الكود بيشتغل لما حد يفتح الصفحة، والرقم بيحدد عمر النسخة بس.</p><p>اللي بيشغّل كود كل ساعة هو WP-Cron</p>"
       },
       {
        "text": "It makes the function wait for one hour.",
@@ -327,7 +327,7 @@
       {
        "text": "The copy has no expiration, so old rates could stay.",
        "right": true,
-       "why": "<p>صفحة set_transient(): Default 0 (no expiration).</p><p>كلمة optional معناها إن الكود هيشتغل من غير خطأ، بس شرط سلمى هيتكسر في صمت.</p>"
+       "why": "<p>صفحة set_transient(): Default 0 (no expiration)</p><p>كلمة optional معناها إن الكود هيشتغل من غير خطأ، بس شرط سلمى هيتكسر في صمت.</p>"
       },
       {
        "text": "PHP shows an error because the parameter is required.",
@@ -335,7 +335,7 @@
       },
       {
        "text": "The copy expires at once.",
-       "why": "<p>الصفر هنا مش معناه «صفر ثانية». الصفحة شارحاه: 0 معناها no expiration.</p>"
+       "why": "<p>الصفر هنا مش معناه «صفر ثانية». الصفحة شارحاه: 0 معناها no expiration</p>"
       }
      ]
     }
@@ -366,7 +366,7 @@
       },
       {
        "text": "Post metadata",
-       "why": "<p>دي لمعلومة تخص post معيّن. الأسعار للموقع كله، ومفيش كمان expiration.</p>"
+       "why": "<p>دي لمعلومة تخص post معيّن. الأسعار للموقع كله، ومفيش كمان expiration</p>"
       }
      ]
     },
@@ -383,7 +383,7 @@
       {
        "left": "The reading time of each article",
        "right": "Post metadata",
-       "why": "<p>كل مقال ليه رقم خاص بيه، فالمعلومة associated with posts.</p>"
+       "why": "<p>كل مقال ليه رقم خاص بيه، فالمعلومة associated with posts</p>"
       },
       {
        "left": "The result of a slow query, refreshed every 12 hours",
@@ -428,7 +428,7 @@
          "60 minutes"
         ]
        ],
-       "tip": "<p>إيه الميزة اللي بتحقق شرط one hour؟ استخدم expiration أو expire.</p>"
+       "tip": "<p>إيه الميزة اللي بتحقق شرط one hour؟ استخدم expiration أو expire</p>"
       },
       {
        "name": "قارنت بالـ Options API",
