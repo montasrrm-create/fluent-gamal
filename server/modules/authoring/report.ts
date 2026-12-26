@@ -4,6 +4,8 @@ import { ARABIC, EMOJI, plainProblems, richProblems, RICH_MARKERS, wallOfText } 
 
 export { ARABIC } from "./textRules.ts";
 interface Size { min?: number; max?: number; optional?: boolean }
+/** a "why" that only says the answer is right: «عشان دي الإجابة الصح.», «لأنها الصح»… (explain everything, never this) */
+const EMPTY_WHY = /^(?:(?:عشان|لأن|لان|علشان)(?:ها)?\s+)?(?:دي|ده|هي|هو)?\s*(?:الإجابة|الاجابة|الكلمة|الاختيار)?\s*(?:الصح|الصحيحة|الصحيح|الصح هنا|المناسبة|الأنسب)[.!؟،\s]*$/;
 
 export class Report {
   readonly errors: string[] = [];
@@ -44,7 +46,8 @@ export class Report {
     }
     if (!this.rich(path, v) || !this.strict) return;
     const text = v.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-    if (text.length < 20 || !ARABIC.test(text)) this.add(`${path}: too thin to teach anything (${text.length} characters). Explain it in Arabic the way a teacher answers "ليه؟": what decides the answer, how it works, and what goes wrong with the other choice`);
+    if (EMPTY_WHY.test(text)) this.add(`${path}: says only that it is the right answer ("${text}"). Explain everything: what in the sentence decides it, the rule, an example, and why the other choice is wrong`);
+    else if (text.length < 20 || !ARABIC.test(text)) this.add(`${path}: too thin to teach anything (${text.length} characters). Explain it in Arabic the way a teacher answers "ليه؟": what decides the answer, how it works, and what goes wrong with the other choice`);
     this.layout(path, v);
   }
   list(path: string, v: unknown, { min = 1, max = 50, optional = false }: Size = {}): v is unknown[] {

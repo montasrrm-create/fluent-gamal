@@ -22,6 +22,12 @@ Read the rules in resource fluentvibes://content-rules (or prompt content_manage
    Drafts only show to someone whose browser has the admin key: open the preview once with &key=<admin key> appended; it is remembered on that browser.
 6. Re-uploading the same id replaces the content and keeps its current status/tier unless you pass publish / tier. Changing the track of existing content is only done with move_content, when the owner asks.
 
+## Explain everything (the heart of FluentVibes: read this first)
+The owner, after using the app on his phone: what learners love most is that it EXPLAINS. Tap a word and it tells you why, in detail; answer a question and it tells you why this answer and teaches the point behind it. That is what makes FluentVibes different from every other app, so it is the rule for everything you write:
+- Never only a translation, never only the answer. Every question has its "why"; every word or expression the learner can tap that is not obvious from its translation has a note.
+- A full explanation answers: why it is so, the rule behind it, the details that matter, examples, and when to say it and when not (what it is confused with).
+- Detail is the product. Filler is not: no introductions, no praise, nothing said twice.
+
 ## The learner must ENJOY it (the first goal of every line you write)
 The learner chose this subject because they love it. An item that teaches correctly but bores them has failed.
 Before writing anything, ask: what makes people fall in love with this subject? The tension, the jokes, the rivalries, the secrets, the "no way!" moments, the inside talk of its fans.
