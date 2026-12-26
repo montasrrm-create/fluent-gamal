@@ -14,13 +14,14 @@ export const readingTools: Tool[] = [
     inputSchema: { type: "object", properties: {}, additionalProperties: false }, annotations: READ_ONLY,
     run: ({ services }) => services.library.overview() },
   { name: "list_content", title: "List uploaded content",
-    description: "Uploaded (AI-authored) lessons, grammar units, reading articles and labs with status (draft/published), tier (free/pro) and order. Filters are optional.",
+    description: "Uploaded (AI-authored) lessons, grammar units, reading articles and labs with status (draft/published), tier (free/pro), order, and their track's id, name and Bit Skill. Filters are optional.",
     inputSchema: { type: "object", additionalProperties: false, properties: {
       kind: { type: "string", enum: ["lesson", "grammar", "article", "lab"] }, track: STR("Track id, e.g. hp"), status: { type: "string", enum: ["draft", "published"] } } },
     annotations: READ_ONLY,
     run: async ({ services }, { kind, track, status }) => {
-      const items = await services.curation.list({ kind, track, status } as ContentFilter);
-      return { count: items.length, items };
+      const [items, book] = await Promise.all([services.curation.list({ kind, track, status } as ContentFilter), services.tracks.book()]);
+      // the track's clear name and skill next to its id: a model reading "cc" alone cannot tell what it is (docs/decisions/0011)
+      return { count: items.length, items: items.map(i => ({ ...i, track_name: book.nameOf(i.track), track_skill: book.skillOf(i.track) })) };
     } },
   { name: "get_content", title: "Get one uploaded item",
     description: "Full stored object of an uploaded lesson, grammar unit, article or lab (drafts included), e.g. to edit it and upload again.",

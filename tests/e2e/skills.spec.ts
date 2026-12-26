@@ -1,4 +1,5 @@
 // Bit Skills (docs/decisions/0010): a finished track becomes a skill in the profile, and an account gets an English certificate.
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { layoutProblems } from "./lib/layout";
 import { LEARNER, openAs } from "./lib/page";
@@ -38,6 +39,10 @@ for (const name of ["جمال أحمد", "Gamal Ahmed"]) {
     await expect(sheet).toContainText("Earned December 15, 2026");
     await expect(sheet).toHaveAttribute("dir", "ltr");
     await expect(sheet.locator("p", { hasText: name })).toHaveAttribute("dir", /[A-Za-z]/.test(name) ? "ltr" : "rtl");
+    // «نزّل PDF»: a real PDF file, downloaded at once (docs/decisions/0011)
+    const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /نزّل PDF/ }).click()]);
+    expect(file.suggestedFilename()).toMatch(/^FluentVibes-Certificate-.+\.pdf$/);
+    expect(readFileSync(await file.path()).subarray(0, 5).toString()).toBe("%PDF-");
     const field = page.getByRole("textbox");
     await field.fill("Mona Adel");
     await expect(sheet).toContainText("Mona Adel");

@@ -5,7 +5,7 @@
 | الفولدر | مسؤول عن | الملفات |
 |---|---|---|
 | `src/` | (مفيش README) | `vite-env.d.ts` |
-| `src/exercises/` | أنواع الأسئلة والمحتوى: فولدر لكل نوع، والـ registry متولّد | `README.md`، `anyUpload.test.ts`، `contract.test.ts`، `legacyLesson.ts`، `loadLesson.test.ts`، `loadLesson.ts`، `playable.ts`، `registry.test.ts`، `reveal.test.tsx`، `validate.ts` |
+| `src/exercises/` | أنواع الأسئلة والمحتوى: فولدر لكل نوع، والـ registry متولّد | `README.md`، `anyUpload.test.ts`، `contract.test.ts`، `contractEdges.test.ts`، `legacyLesson.ts`، `loadLesson.test.ts`، `loadLesson.ts`، `playable.ts`، `registry.test.ts`، `reveal.test.tsx`، `validate.ts` |
 | `src/exercises/_article/` | `_article/`: المقالة | `README.md`، `article.ts` |
 | `src/exercises/_ask/` | `_ask/`: سؤال واحد بره الدرس | `AskMistake.module.css`، `AskMistake.tsx`، `Mcq.module.css`، `Mcq.tsx`، `README.md`، `Verdict.module.css`، `Verdict.tsx`، `whyOf.ts`، `wordWhys.test.ts`، `wordWhys.ts` |
 | `src/exercises/_core/` | `src/exercises/_core/`: اللي كل الأنواع بتشاركه | `MeaningCard.module.css`، `MeaningCard.tsx`، `MicButton.module.css`، `MicButton.tsx`، `MicDownload.test.tsx`، `MicDownload.tsx`، `MicNote.module.css`، `MicNote.tsx`، `README.md`، `SpeakButton.module.css`، `SpeakButton.tsx`، `builtin.fixture.ts`، `capabilities.tsx`، `compare.test.ts`، `compare.ts`، `everyWhy.test.ts`، `hints.test.ts`، `hints.ts`، `kind.ts`، `legacyWhy.ts`، `normalize.test.ts`، `normalize.ts`، `numbers.ts`، `options.ts`، `random.ts`، `useListen.ts`، `useReadAloud.ts`، `view.ts`، `wordWhy.ts` |
@@ -42,7 +42,7 @@
 | `src/pages/` | صفحات HTML، كل صفحة في فولدر فيه index.html وmain.tsx | `README.md` |
 | `src/pages/404/` | (مفيش README) | `NotFoundPage.tsx`، `index.html`، `main.tsx` |
 | `src/pages/_shared/` | `src/pages/_shared/`: حاجات مشتركة بين الصفحات | `AppShell.tsx`، `Frame.tsx`، `Nudges.tsx`، `README.md`، `app.ts`، `device.test.ts`، `device.ts`، `mount.tsx`، `usePath.ts` |
-| `src/pages/certificate/` | (مفيش README) | `CertificatePage.module.css`، `CertificatePage.tsx`، `index.html`، `main.tsx` |
+| `src/pages/certificate/` | (مفيش README) | `CertificatePage.module.css`، `CertificatePage.tsx`، `index.html`، `main.tsx`، `pdf.test.ts`، `pdf.ts` |
 | `src/pages/gallery/` | المعرض: كل أنواع الأسئلة من الـ fixtures، للناس ولفحص Playwright | `Gallery.module.css`، `Gallery.tsx`، `README.md`، `TypeSample.tsx`، `index.html`، `main.tsx` |
 | `src/pages/grammar/` | (مفيش README) | `DrillRound.tsx`، `GrammarPage.tsx`، `index.html`، `main.tsx` |
 | `src/pages/home/` | (مفيش README) | `HomePage.module.css`، `HomePage.tsx`، `index.html`، `main.tsx` |

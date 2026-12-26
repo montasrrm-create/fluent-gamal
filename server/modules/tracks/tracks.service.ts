@@ -1,12 +1,12 @@
 import type { JsonObject } from "../../core/http/request.ts";
 import { refuse, refuseAll } from "../../core/refusal.ts";
 import { TRACK_IDS, TRACKS_INFO } from "../authoring/index.ts";
-import { fieldErrors, TRACK_ID, withSkill, type TrackInput } from "./definition.ts";
+import { fieldErrors, skillOf, TRACK_ID, withSkill, type TrackInput } from "./definition.ts";
 import type { Track, TracksRepository } from "./tracks.repository.ts";
 
 const COLORS = ["#7BD389", "#F28F6B", "#6BB8F2", "#E8B04B", "#B48CF2", "#F26B8A", "#5FD3C8"];
 /** built-in tracks + the created ones, read once per operation */
-export interface TrackBook { created: Track[]; ids: string[]; nameOf(id: string): string | null }
+export interface TrackBook { created: Track[]; ids: string[]; nameOf(id: string): string | null; skillOf(id: string): string | null }
 
 /** the stored track with the fields that were sent: anything not sent stays as it was */
 function edited(current: Track, { name, desc, icon, color, order, metadata, skill }: Partial<TrackInput>) {
@@ -18,7 +18,10 @@ function edited(current: Track, { name, desc, icon, color, order, metadata, skil
 export const tracksService = (repo: TracksRepository) => {
   async function book(): Promise<TrackBook> {
     const created = await repo.list();
-    return { created, ids: [...TRACK_IDS, ...created.map(t => t.id)], nameOf: id => [...TRACKS_INFO, ...created].find(t => t.id === id)?.name ?? null };
+    const builtin = (id: string) => TRACKS_INFO.find(t => t.id === id), made = (id: string) => created.find(t => t.id === id);
+    return { created, ids: [...TRACK_IDS, ...created.map(t => t.id)],
+      nameOf: id => (builtin(id) ?? made(id))?.name ?? null,
+      skillOf: id => { const b = builtin(id), m = made(id); return b ? b.skill : m ? skillOf(m.metadata) ?? null : null; } };
   }
   /** problems with the definition of a new track */
   function newTrackErrors(a: JsonObject, { ids, nameOf }: TrackBook): string[] {

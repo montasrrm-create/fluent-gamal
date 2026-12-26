@@ -13,16 +13,16 @@ export interface Exclude { track?: string | null; item?: string; keepOwnItems?: 
 
 export const libraryService = (repo: ContentRepository, tracks: TracksService) => ({
   async overview() {
-    const { created } = await tracks.book(), all = await repo.list();
+    const book = await tracks.book(), { created } = book, all = await repo.list();
     const uploaded = (track: string) => all.filter(u => u.track === track).map(({ id, kind, title, level, status, tier, sort }) => ({ id, kind, title, level, status, tier, sort }));
     return [...TRACKS_INFO.map(t => ({ ...t, builtin: true, builtin_lessons: builtinLessons(t.id), builtin_grammar_units: builtinUnits(t.id), uploaded: uploaded(t.id) })),
-      ...created.map(({ id, name, desc, icon, color, sort }) => ({ id, name, desc, icon, color, sort, builtin: false, uploaded: uploaded(id) }))];
+      ...created.map(({ id, name, desc, icon, color, sort }) => ({ id, name, skill: book.skillOf(id), desc, icon, color, sort, builtin: false, uploaded: uploaded(id) }))];
   },
   async track(id: string) {
-    const { created } = await tracks.book(), builtin = TRACKS_INFO.find(t => t.id === id), own = created.find(t => t.id === id);
-    if (!builtin && !own) throw refuse(`no track "${id}"`, { tracks: [...TRACKS_INFO, ...created].map(t => t.id) });
+    const book = await tracks.book(), builtin = TRACKS_INFO.find(t => t.id === id), own = book.created.find(t => t.id === id);
+    if (!builtin && !own) throw refuse(`no track "${id}"`, { tracks: [...TRACKS_INFO, ...book.created].map(t => ({ id: t.id, name: t.name })) });
     const uploaded = await repo.list({ track: id }), count = (status: string) => uploaded.filter(u => u.status === status).length;
-    return { track: { ...(builtin ?? own), builtin: !!builtin }, builtin_lessons: builtinLessons(id), builtin_grammar_units: builtinUnits(id),
+    return { track: { ...(builtin ?? own), skill: book.skillOf(id), builtin: !!builtin }, builtin_lessons: builtinLessons(id), builtin_grammar_units: builtinUnits(id),
       uploaded, counts: { uploaded: uploaded.length, published: count("published"), draft: count("draft") } };
   },
   /** compares a subject with all tracks and all content */

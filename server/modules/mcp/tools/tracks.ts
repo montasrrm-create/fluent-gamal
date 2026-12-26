@@ -7,7 +7,7 @@ export const trackTools: Tool[] = [
   { name: "create_track", title: "Create a new track (section)",
     description: "Create a NEW track for a new independent learning subject (e.g. Call Center English, Business English, Interview Preparation). Every track is a Bit Skill: learners who finish it earn that skill (in their profile and on a PDF certificate), so give it a short English skill name. Every new subject gets its own track: never put it inside an existing one unless the owner explicitly asked. Create the track first, then upload its lessons/grammar units with ids '<track id>-p...' (lessons) or t:'<track id>' (grammar). Returns similarity warnings about existing tracks (they never block).",
     inputSchema: { type: "object", additionalProperties: false, required: ["id", "name"], properties: {
-      id: STR("Short unique id: lowercase letters/digits, 2-12 chars, no dash, e.g. cc. It becomes the prefix of lesson ids (cc-p01)."),
+      id: STR("Unique id that says the subject: ONE readable lowercase English word, 2-12 letters/digits, no dash, e.g. callcenter, logic, phrasal (not an abbreviation like cc). It becomes the prefix of lesson ids (callcenter-p01) and never changes."),
       name: STR("Track name shown to learners, e.g. Call Center English."),
       skill: STR("The Bit Skill learners earn by finishing this track, in ENGLISH, 3-60 characters; printed on their certificate, e.g. \"Call Center English\" or \"Reading Technical Documentation\". Omit only when name is already that English skill."),
       desc: STR("One-line description shown under the name (Egyptian Arabic is fine)."),

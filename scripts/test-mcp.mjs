@@ -293,6 +293,8 @@ t = await tool("create_track", { id: "lgc", name: "المنطق والتفكير
 ok(t.data.ok && /update_track/.test(t.data.warning ?? ""), "an Arabic track without a skill is created, with a warning to add one", t.data);
 t = await tool("update_track", { id: "lgc", skill: "Logic & Critical Thinking" });
 ok(t.data.ok && t.data.track.metadata.skill === "Logic & Critical Thinking" && t.data.track.name === "المنطق والتفكير", "update_track sets the skill alone", t.data);
+t = await tool("list_content", {});
+ok(t.data.items.length > 0 && t.data.items.every(i => typeof i.track_name === "string" && i.track_name && typeof i.track_skill === "string"), "list_content names each item's track and skill, not only its id", t.data.items[0]);
 t = await tool("create_track", { id: "cc", name: "Again" });
 ok(t.res.isError && t.data.errors[0].includes("already exists"), "create_track never overwrites");
 for (const bad of ["hp", "g", "c-c", "Cc", "1ab", "x"]) {
@@ -303,6 +305,7 @@ t = await tool("create_track", { id: "zz", name: "x<b>", color: "red", icon: "Ba
 ok(t.res.isError && t.data.errors.length >= 3, "create_track validates name/color/icon", t.data);
 t = await tool("list_tracks", {});
 ok(t.data.some(x => x.id === "cc" && x.builtin === false) && t.data.some(x => x.id === "hp" && x.builtin === true), "list_tracks shows built-in and created tracks");
+ok(t.data.find(x => x.id === "cc")?.skill === "Call Center English" && t.data.find(x => x.id === "lgc")?.skill === "Logic & Critical Thinking" && t.data.find(x => x.id === "hp")?.skill === "Harry Potter English", "list_tracks shows every track's Bit Skill", t.data.map(x => [x.id, x.skill]));
 c = await content("catalog");
 ok(c.body.tracks.length === 0, "catalog hides a created track until it has a published item", c.body.tracks);
 

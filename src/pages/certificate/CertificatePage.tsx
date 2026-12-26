@@ -1,6 +1,6 @@
 // certificate.html: the learner's Bit Skills as a certificate, all in English (docs/decisions/0010). For an account only.
-// «نزّل PDF» prints the certificate alone on A4 landscape: the browser's «Save as PDF» gives a real PDF with real text, and
-// draws an Arabic name right (PDF libraries in the browser cannot shape Arabic, and the page is never turned into a picture).
+// «نزّل PDF» downloads the file at once (pdf.ts, docs/decisions/0011): real text in the app's font, an Arabic name shaped right.
+// If the file cannot be made (offline, the font did not load), the browser prints the same sheet alone on A4 landscape instead.
 import { useEffect, useState } from "react";
 import { HREF } from "@services/path/links";
 import { bitSkills, earnedSkills, recordSkills, type BitSkill } from "@services/progress/skills";
@@ -12,6 +12,7 @@ import { Skeleton } from "@ui/Skeleton/Skeleton";
 import { englishDate } from "@ui/text/dates";
 import { directionOf } from "@ui/text/direction";
 import { useStore } from "@ui/hooks/useStore";
+import { downloadCertificate } from "./pdf";
 import { useApp } from "../_shared/app";
 import { usePath } from "../_shared/usePath";
 import css from "./CertificatePage.module.css";
@@ -40,6 +41,13 @@ function Ready({ account, skills, today }: { account: string; skills: BitSkill[]
   const { store } = useApp(), [name, setName] = useState(() => { const kept = store.read(NAME_KEY); return typeof kept === "string" ? kept : account; });
   useEffect(() => { document.title = "Certificate — FluentVibes"; }, []);
   const change = (v: string) => { setName(v); store.write(NAME_KEY, v); };
+  const [busy, setBusy] = useState(false), shown = name.trim() || account;
+  const download = async () => {
+    setBusy(true);
+    try { await downloadCertificate({ name: shown, skills: skills.map(k => ({ name: k.name, earned: k.earned ?? today })), today }); }
+    catch { window.print(); }
+    finally { setBusy(false); }
+  };
   return (
     <div data-src={__FILE__} className={css.page}>
       <div className={css.controls}>
@@ -47,10 +55,10 @@ function Ready({ account, skills, today }: { account: string; skills: BitSkill[]
           <span>الاسم اللي هيتكتب في الشهادة</span>
           <input value={name} onChange={e => change(e.target.value)} dir={name ? directionOf(name) : "ltr"} placeholder="Your name" maxLength={60} autoComplete="name" />
         </label>
-        <p className={css.hint}>لو هتحطها في الـ CV اكتب اسمك بالإنجليزي. وزرار «نزّل PDF» بيفتح الطباعة، ومنها اختار «<bdi>Save as PDF</bdi>».</p>
-        <Button variant="primary" block icon="graduation-cap" onClick={() => window.print()}>نزّل PDF</Button>
+        <p className={css.hint}>لو هتحطها في الـ CV اكتب اسمك بالإنجليزي. الشهادة بتنزل ملف PDF على جهازك على طول.</p>
+        <Button variant="primary" block icon="graduation-cap" disabled={busy} onClick={() => void download()}>{busy ? "بنجهّز الملف…" : "نزّل PDF"}</Button>
       </div>
-      <div className={css.preview}><Sheet name={name.trim() || account} skills={skills} today={today} /></div>
+      <div className={css.preview}><Sheet name={shown} skills={skills} today={today} /></div>
     </div>
   );
 }
