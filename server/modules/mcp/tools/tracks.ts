@@ -5,10 +5,11 @@ import { READ_ONLY, STR, type Tool } from "../tool.ts";
 
 export const trackTools: Tool[] = [
   { name: "create_track", title: "Create a new track (section)",
-    description: "Create a NEW track for a new independent learning subject (e.g. Call Center English, Business English, Interview Preparation). Every new subject gets its own track: never put it inside an existing one unless the owner explicitly asked. Create the track first, then upload its lessons/grammar units with ids '<track id>-p...' (lessons) or t:'<track id>' (grammar). Returns similarity warnings about existing tracks (they never block).",
+    description: "Create a NEW track for a new independent learning subject (e.g. Call Center English, Business English, Interview Preparation). Every track is a Bit Skill: learners who finish it earn that skill (in their profile and on a PDF certificate), so give it a short English skill name. Every new subject gets its own track: never put it inside an existing one unless the owner explicitly asked. Create the track first, then upload its lessons/grammar units with ids '<track id>-p...' (lessons) or t:'<track id>' (grammar). Returns similarity warnings about existing tracks (they never block).",
     inputSchema: { type: "object", additionalProperties: false, required: ["id", "name"], properties: {
       id: STR("Short unique id: lowercase letters/digits, 2-12 chars, no dash, e.g. cc. It becomes the prefix of lesson ids (cc-p01)."),
       name: STR("Track name shown to learners, e.g. Call Center English."),
+      skill: STR("The Bit Skill learners earn by finishing this track, in ENGLISH, 3-60 characters; printed on their certificate, e.g. \"Call Center English\" or \"Reading Technical Documentation\". Omit only when name is already that English skill."),
       desc: STR("One-line description shown under the name (Egyptian Arabic is fine)."),
       icon: STR(`Optional icon, one of: ${TRACK_ICONS.join(", ")}.`),
       color: STR("Optional #RRGGBB accent color. Omit = the server picks one."),
@@ -18,7 +19,9 @@ export const trackTools: Tool[] = [
     run: async ({ services }, a) => {
       const track = await services.tracks.create(a);
       const similar = similarNotice(await services.library.similar(`${track.name} ${track.desc}`, { track: track.id }));
+      const noSkill = typeof track.metadata?.skill !== "string";
       return { ok: true, verified: true, created: true, track,
+        ...(noSkill ? { warning: "This track has no Bit Skill name (its name is not English). Call update_track with skill: a short ENGLISH name of the skill, e.g. \"Logic & Critical Thinking\". Learners see it in their profile and on their certificate." } : {}),
         next: `Upload its lessons with ids "${track.id}-p01", "${track.id}-p02"... (grammar units with t:"${track.id}"). Learners see the track once it has a published item.`,
         ...(similar ? { similar_content: similar } : {}) };
     } },
@@ -27,9 +30,9 @@ export const trackTools: Tool[] = [
     inputSchema: { type: "object", properties: { id: STR("Track id, e.g. cm or cc.") }, required: ["id"], additionalProperties: false }, annotations: READ_ONLY,
     run: async ({ services }, a) => ({ ok: true, ...await services.library.track(String(a.id)) }) },
   { name: "update_track", title: "Edit a created track",
-    description: "Change the name, description, icon, color, order or metadata of a track made with create_track (built-in tracks cannot be edited here). Only the fields you send change. The id never changes.",
+    description: "Change the name, description, icon, color, order, Bit Skill name (skill) or metadata of a track made with create_track (built-in tracks cannot be edited here). Only the fields you send change. The id never changes.",
     inputSchema: { type: "object", additionalProperties: false, required: ["id"], properties: {
-      id: STR("Track id."), name: STR("New name."), desc: STR("New description."), icon: STR("New icon name."), color: STR("New #RRGGBB color."),
+      id: STR("Track id."), name: STR("New name."), skill: STR("The Bit Skill earned by finishing the track, in ENGLISH, 3-60 characters (printed on the certificate)."), desc: STR("New description."), icon: STR("New icon name."), color: STR("New #RRGGBB color."),
       order: { type: "integer" }, metadata: { type: "object" } } },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: async ({ services }, a) => ({ ok: true, verified: true, track: await services.tracks.update(a) }) },

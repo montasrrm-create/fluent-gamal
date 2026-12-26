@@ -1,0 +1,160 @@
+/* the controls, then the certificate as it will print: A4 landscape, scaled to the screen (sizes in cqi follow its width) */
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.controls {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.field input {
+  min-block-size: var(--tap);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.preview {
+  container-type: inline-size;
+}
+
+.sheet {
+  aspect-ratio: 297 / 210;
+  padding: 3.2%;
+  border-radius: var(--r);
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-size: 2cqi;
+  box-shadow: var(--shadow);
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  block-size: 100%;
+  padding: 3% 6%;
+  border: 2px solid var(--paper-gold);
+  border-radius: 1em;
+  text-align: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+.brand img {
+  inline-size: 2em;
+  block-size: 2em;
+  border-radius: 0.4em;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--paper-gold-ink);
+  font-size: 1.9em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.line {
+  margin: 0;
+  color: var(--paper-ink-2);
+}
+
+.name {
+  margin: 0;
+  max-inline-size: 100%;
+  padding-block-end: 0.15em;
+  border-block-end: 1px solid var(--paper-line);
+  font-size: 2.6em;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6em 1em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  display: grid;
+  padding: 0.5em 1em;
+  border: 1px solid var(--paper-gold);
+  border-radius: 0.6em;
+  background: var(--paper-gold-soft);
+}
+
+.skills b {
+  font-size: 1.15em;
+}
+
+/* more skills, smaller chips: the certificate stays one page */
+.many {
+  font-size: 0.85em;
+}
+
+.lots {
+  gap: 0.4em 0.7em;
+  font-size: 0.7em;
+}
+
+.skills span {
+  color: var(--paper-ink-3);
+  font-size: 0.8em;
+}
+
+.about {
+  max-inline-size: 46em;
+  margin: 0;
+  color: var(--paper-ink-2);
+  font-size: 0.85em;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4em 2em;
+  color: var(--paper-ink-3);
+  font-size: 0.8em;
+}
+
+/* printing (with the print rule in styles/base.css): this sheet alone, on one A4 page across */
+@media print {
+  .sheet {
+    inline-size: 297mm;
+    block-size: 210mm;
+    aspect-ratio: auto;
+    border-radius: 0;
+    font-size: 5.6mm;
+    box-shadow: none;
+  }
+}

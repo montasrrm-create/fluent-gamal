@@ -35,7 +35,7 @@ function uploadedTrack(t: unknown): Track[] {
   const x = t && typeof t === "object" ? (t as Record<string, unknown>) : {};
   const text = (v: unknown) => (typeof v === "string" ? v : "");
   return text(x["id"]) && text(x["name"])
-    ? [{ id: text(x["id"]), name: text(x["name"]), desc: text(x["desc"]), color: text(x["color"]) || "#9FA8FF", icon: text(x["icon"]), ...(x["explicit"] === true ? { explicit: true } : {}) }]
+    ? [{ id: text(x["id"]), name: text(x["name"]), desc: text(x["desc"]), color: text(x["color"]) || "#9FA8FF", icon: text(x["icon"]), ...(text(x["skill"]) ? { skill: text(x["skill"]) } : {}), ...(x["explicit"] === true ? { explicit: true } : {}) }]
     : [];
 }
 

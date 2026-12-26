@@ -3,7 +3,7 @@ import { HttpError, notFound } from "../../core/http/errors.ts";
 import { normalizeContent, normalizeText } from "../authoring/index.ts";
 import type { SignedInUser } from "../identity/index.ts";
 import type { SubscriptionsService } from "../subscriptions/index.ts";
-import type { TracksService } from "../tracks/index.ts";
+import { skillOf, type TracksService } from "../tracks/index.ts";
 import type { ContentRepository } from "./content.repository.ts";
 
 export interface Reader { user: () => Promise<SignedInUser | null>; isAdmin: boolean }
@@ -13,7 +13,7 @@ export const readingService = (repo: ContentRepository, tracks: TracksService, s
   async catalog() {
     const items = (await repo.catalog()).map(i => ({ ...i, title: normalizeText(i.title).text }));
     const used = new Set(items.map(i => i.track));
-    return { items, tracks: (await tracks.book()).created.filter(t => used.has(t.id)).map(({ id, name, desc, icon, color, sort }) => ({ id, name, desc, icon, color, sort })) };
+    return { items, tracks: (await tracks.book()).created.filter(t => used.has(t.id)).map(({ id, name, desc, icon, color, sort, metadata }) => ({ id, name, desc, icon, color, sort, skill: skillOf(metadata) })) };
   },
   /** a published item as learners get it, whatever its plan: for the server's own use, never for an answer */
   async published(id: string): Promise<{ kind: string; data: unknown } | null> {

@@ -1,12 +1,19 @@
 import type { JsonObject } from "../../core/http/request.ts";
 import { refuse, refuseAll } from "../../core/refusal.ts";
 import { TRACK_IDS, TRACKS_INFO } from "../authoring/index.ts";
-import { fieldErrors, TRACK_ID, type TrackInput } from "./definition.ts";
+import { fieldErrors, TRACK_ID, withSkill, type TrackInput } from "./definition.ts";
 import type { Track, TracksRepository } from "./tracks.repository.ts";
 
 const COLORS = ["#7BD389", "#F28F6B", "#6BB8F2", "#E8B04B", "#B48CF2", "#F26B8A", "#5FD3C8"];
 /** built-in tracks + the created ones, read once per operation */
 export interface TrackBook { created: Track[]; ids: string[]; nameOf(id: string): string | null }
+
+/** the stored track with the fields that were sent: anything not sent stays as it was */
+function edited(current: Track, { name, desc, icon, color, order, metadata, skill }: Partial<TrackInput>) {
+  const newName = name?.trim() ?? current.name;
+  return { id: current.id, name: newName, desc: desc?.trim() ?? current.desc, icon: icon ?? current.icon, color: color ?? current.color,
+    sort: order ?? current.sort, metadata: withSkill(metadata ?? current.metadata, skill, newName) };
+}
 
 export const tracksService = (repo: TracksRepository) => {
   async function book(): Promise<TrackBook> {
@@ -23,7 +30,7 @@ export const tracksService = (repo: TracksRepository) => {
   /** stores a definition that already passed newTrackErrors; null = the database did not keep it */
   async function insert(a: TrackInput, { created }: TrackBook): Promise<Track | null> {
     await repo.insert({ id: a.id, name: a.name.trim(), desc: (a.desc ?? "").trim(), icon: a.icon ?? null, color: a.color || COLORS[created.length % COLORS.length] || null,
-      sort: a.order ?? await repo.nextSort(), metadata: a.metadata ?? null });
+      sort: a.order ?? await repo.nextSort(), metadata: withSkill(a.metadata, a.skill, a.name) });
     return repo.get(a.id);
   }
   return {
@@ -40,9 +47,7 @@ export const tracksService = (repo: TracksRepository) => {
       if (!current) throw refuse(TRACK_IDS.includes(id) ? `"${id}" is a built-in track: it cannot be edited here` : `no created track "${id}"`);
       const errors = fieldErrors(a, false);
       if (errors.length) throw refuseAll(errors);
-      const { name, desc, icon, color, order, metadata } = a as Partial<TrackInput>;
-      await repo.update({ id, name: name?.trim() ?? current.name, desc: desc?.trim() ?? current.desc, icon: icon ?? current.icon,
-        color: color ?? current.color, sort: order ?? current.sort, metadata: metadata ?? current.metadata });
+      await repo.update(edited(current, a as Partial<TrackInput>));
       return repo.get(id);
     },
   };

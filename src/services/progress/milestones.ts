@@ -59,14 +59,14 @@ export function checkMilestones(s: State, today: string): Checked {
 }
 
 export interface LessonMilestoneInput {
-  /** the finished lesson's track, and whether every lesson of it is done */
+  /** the finished lesson's track (name = its Bit Skill), and whether its skill was just earned */
   track: { id: string; name: string; finished: boolean };
   level: { name: string; finished: boolean };
 }
 export function lessonMilestones(s: State, x: LessonMilestoneInput, today: string): Checked {
   let c: Checked = { state: s, earned: [] };
   if (Object.keys(s.done).length === 1) c = once(c, "first", { ic: "party-popper", kicker: "أول درس", title: "أول درس خلص", line: "البداية دايمًا أصعب حتة، وإنت عدّيتها. الجاي أسهل وأحلى", big: 1 }, today);
-  if (x.track.finished) c = once(c, `track-${x.track.id}`, { ic: "medal", kicker: "خلصت مسار", title: x.track.name, line: "خلّصت كل دروس المسار ده. حاجة تفرّح بجد", big: 1 }, today);
+  if (x.track.finished) c = once(c, `track-${x.track.id}`, { ic: "medal", kicker: "Bit Skill جديدة", title: x.track.name, line: "خلّصت المسار ده، والمهارة بقت في حصيلتك وفي شهادتك. حاجة تفرّح بجد", big: 1 }, today);
   if (x.level.finished) c = once(c, `lv-${x.level.name}`, { ic: "graduation-cap", kicker: "خلصت مستوى", title: `خلّصت مستوى ${x.level.name}`, line: "كده تقدر تطلع للمستوى اللي بعده. إحنا معاك", big: 1 }, today);
   return c;
 }

@@ -7,6 +7,8 @@ export const Track = z.looseObject({
   id: z.string(), name: z.string(), desc: z.string().optional(), color: z.string().optional(),
   /** a lucide icon name; missing or unknown = book-open */
   icon: z.string().optional(),
+  /** the Bit Skill earned by finishing the track, in English (profile and certificate); docs/decisions/0010 */
+  skill: z.string().optional(),
   /** real swearing (+18): only an explicit choice adds it to the path, and its first lesson asks for the age */
   explicit: z.boolean().optional(),
 });

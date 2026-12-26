@@ -3,6 +3,7 @@
   {
    "id": "hp",
    "name": "عالم هاري بوتر",
+   "skill": "Harry Potter English",
    "desc": "حكايات من مدرسة السحر في هاري بوتر: phrasal verbs والأزمنة",
    "color": "#9FA8FF",
    "icon": "castle"
@@ -10,6 +11,7 @@
   {
    "id": "st",
    "name": "Shark Tank والبيزنس",
+   "skill": "Shark Tank Business English",
    "desc": "برنامج المستثمرين الشهير: تعرض فكرة، وتتفاوض، وتتكلم أرقام وفلوس",
    "color": "#5FD3C8",
    "icon": "briefcase-business"
@@ -17,6 +19,7 @@
   {
    "id": "br",
    "name": "الباتل راب",
+   "skill": "Battle Rap English",
    "desc": "نطق وقوافي وكلام الشارع، وتكتب bars بنفسك",
    "color": "#C8DC6E",
    "icon": "mic-vocal"
@@ -24,6 +27,7 @@
   {
    "id": "ps",
    "name": "تحليل الشخصيات والعلاقات",
+   "skill": "Analyzing People & Relationships",
    "desc": "تحلل الناس والعلاقات والمحتوى بالإنجليزي",
    "color": "#D29BE8",
    "icon": "brain"
@@ -31,6 +35,7 @@
   {
    "id": "ai",
    "name": "الـ AI والبرمجة",
+   "skill": "AI & Programming English",
    "desc": "تقرا docs وتتكلم تكنولوجيا",
    "color": "#6FB8F5",
    "icon": "bot"
@@ -38,6 +43,7 @@
   {
    "id": "cm",
    "name": "الكلام الارتجالي",
+   "skill": "Impromptu Speaking",
    "desc": "تتكلم من غير ما تفكر كتير: small talk، رأي، حكاية",
    "color": "#F49AC1",
    "icon": "messages-square"
@@ -45,6 +51,7 @@
   {
    "id": "mk",
    "name": "الماركتينج والبراندينج: حكاية Apple",
+   "skill": "Marketing & Branding English",
    "desc": "إزاي Apple بنت أقوى براند في العالم: الإعلانات، والعروض، والبساطة. تتعلم الماركتينج وتطبّقه على مشروعك، بالإنجليزي",
    "color": "#F5C451",
    "icon": "target"
@@ -52,6 +59,7 @@
   {
    "id": "sl",
    "name": "السلانج وكلام الشارع",
+   "skill": "English Slang & Street Talk",
    "desc": "إنجليزي الشارع والراب والإنترنت زي ما بيتقال بجد، بالشتايم والألفاظ القاسية. للكبار بس (+18)",
    "color": "#FF8A5B",
    "icon": "flame",

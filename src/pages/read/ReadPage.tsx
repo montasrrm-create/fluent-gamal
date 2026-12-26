@@ -9,6 +9,7 @@ import { HREF } from "@services/path/links";
 import type { PathInput } from "@services/path/path";
 import { editProfile, profileOf } from "@services/progress/profile";
 import { ARTICLE_POINTS, markArticleRead } from "@services/progress/rules";
+import { bitSkills, recordSkills } from "@services/progress/skills";
 import { OpenProblem } from "@ui/Notice/OpenProblem";
 import { Page } from "@ui/Page/Page";
 import { Skeleton } from "@ui/Skeleton/Skeleton";
@@ -36,6 +37,7 @@ function Reading({ article, path }: { article: Article; path: PathInput }) {
     const first = !app.progress.get().read?.[article.id];
     app.audio.stop();
     app.progress.update(s => markArticleRead(s, article.id, app.progress.today()));
+    app.progress.update(s => recordSkills(s, bitSkills(s, path.catalog, path.plan), app.progress.today()));
     app.audio.sfx("done");
     setTimeout(app.celebrate, 900);
     return { points: first ? ARTICLE_POINTS : 0, next: nextArticle({ ...path, state: app.progress.get() }, article.id) };

@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { layoutProblems } from "./lib/layout";
 import { LEARNER, NO_AUDIO, openAs } from "./lib/page";
 
-const PAGES = ["/index.html", "/topics.html", "/grammar.html", "/grammar.html?u=g-pp", "/practice.html", "/review.html", "/profile.html", "/start.html", "/read.html", "/lab.html", "/404.html"];
+const PAGES = ["/index.html", "/topics.html", "/grammar.html", "/grammar.html?u=g-pp", "/practice.html", "/review.html", "/profile.html", "/start.html", "/read.html", "/lab.html", "/certificate.html", "/404.html"];
 const problems = (page: Page) => page.evaluate(layoutProblems);
 
 for (const address of PAGES) {

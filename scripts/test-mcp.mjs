@@ -285,6 +285,14 @@ ok(t.data.ok && t.data.verified && t.data.track.id === "cs" && /^#[0-9a-f]{6}$/i
 t = await tool("create_track", { id: "cc", name: "Call Center English", desc: "إنجليزي الكول سنتر", icon: "headset", order: 50 });
 ok(t.data.ok && t.data.track.id === "cc" && t.data.track.icon === "headset" && t.data.track.sort === 50, "create_track cc", t.data);
 ok(t.data.similar_content && t.data.similar_content.similar_tracks.some(x => x.id === "cs"), "create_track warns about the similar Customer Service track, but still creates", t.data);
+// Bit Skills (docs/decisions/0010): an English skill name, kept in metadata.skill; an English track name is its skill
+ok(t.data.track.metadata?.skill === "Call Center English" && !t.data.warning, "an English track name is its Bit Skill", t.data);
+t = await tool("create_track", { id: "lgc", name: "المنطق", skill: "المنطق" });
+ok(t.res.isError && t.data.errors.some(e => e.startsWith("skill:")), "a Bit Skill must be English", t.data);
+t = await tool("create_track", { id: "lgc", name: "المنطق والتفكير" });
+ok(t.data.ok && /update_track/.test(t.data.warning ?? ""), "an Arabic track without a skill is created, with a warning to add one", t.data);
+t = await tool("update_track", { id: "lgc", skill: "Logic & Critical Thinking" });
+ok(t.data.ok && t.data.track.metadata.skill === "Logic & Critical Thinking" && t.data.track.name === "المنطق والتفكير", "update_track sets the skill alone", t.data);
 t = await tool("create_track", { id: "cc", name: "Again" });
 ok(t.res.isError && t.data.errors[0].includes("already exists"), "create_track never overwrites");
 for (const bad of ["hp", "g", "c-c", "Cc", "1ab", "x"]) {

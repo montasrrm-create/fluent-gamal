@@ -30,6 +30,16 @@
   --danger-soft: rgb(255 107 135 / 13%);
   --selection: rgb(249 194 60 / 32%);
 
+  /* paper: the certificate is printed, so it is light whatever the app's theme (pages/certificate) */
+  --paper: #FFFDF6;
+  --paper-ink: #1B1A33;
+  --paper-ink-2: #4A4866;
+  --paper-ink-3: #6A6680;
+  --paper-line: #C9C3AE;
+  --paper-gold: #E2B33A;
+  --paper-gold-ink: #9A7414;
+  --paper-gold-soft: #FFF6DA;
+
   /* shape and motion */
   --r-sm: 10px;
   --r: 14px;

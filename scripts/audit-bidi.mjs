@@ -80,7 +80,7 @@ const lessonSteps = async (page, audit) => {
 const ARABIC_SUM = /^(?:÷ [\d%]+(?: = \d+)?|10% = 500|profit margin: 60 ÷ 400 = 15)$/;
 const meant = i => i.type === "english-reversed" && ARABIC_SUM.test(i.text.trim());
 const jobs = [];
-if (only === "all" || only === "pages") for (const p of ["index.html", "topics.html", "grammar.html", "practice.html", "review.html", "profile.html", "start.html", "404.html", "read.html", "lab.html"]) jobs.push({ t: p, expand: true });
+if (only === "all" || only === "pages") for (const p of ["index.html", "topics.html", "grammar.html", "practice.html", "review.html", "profile.html", "start.html", "404.html", "read.html", "lab.html", "certificate.html"]) jobs.push({ t: p, expand: true });
 if (site && (only === "all" || only === "pages")) jobs.push({ t: `read.html?id=${ARTICLE.id}`, steps: articleSteps });
 if (site && (only === "all" || only === "pages")) for (const l of LABS) jobs.push({ t: `lab.html?id=${l.id}`, steps: labSteps });
 if (only === "all" || only === "grammar") for (const g of GRAMMAR) jobs.push({ t: `grammar.html?u=${g.id}` });

@@ -8,6 +8,7 @@ import { stepHref } from "@services/path/links";
 import { levelProgress, pathNext, type PathInput } from "@services/path/path";
 import { openMistakes } from "@services/progress/mistakes";
 import { lessonMilestones } from "@services/progress/milestones";
+import { bitSkills, recordSkills } from "@services/progress/skills";
 import { enterLesson, forgetLessonPlace, isCurrentLesson, saveLessonPlace } from "@services/progress/place";
 import { addWords, FIRST_DONE_BONUS, markLessonDone } from "@services/progress/rules";
 
@@ -40,9 +41,10 @@ export function finish(s: Services, p: Playing, summary: Summary): EndInfo {
   const words = lesson.words.filter(w => !s.progress.get().srs[w[0]]).length;
   s.progress.update(st => addWords(markLessonDone(st, lesson.id, summary.points, today), lesson.words, today));
   forgetLessonPlace(s.store, lesson.id);
-  const { done } = s.progress.get(), ofTrack = catalog.lessons.filter(l => l.track === lesson.track), lv = levelProgress(pathInput(s, catalog), lesson.lvl);
+  const lv = levelProgress(pathInput(s, catalog), lesson.lvl), skill = bitSkills(s.progress.get(), catalog, s.plan.get()).find(k => k.id === lesson.track);
+  s.progress.update(st => recordSkills(st, skill ? [skill] : [], today));
   s.celebrations.apply(st => lessonMilestones(st, {
-    track: { id: lesson.track, name: track?.name ?? "", finished: ofTrack.length > 0 && ofTrack.every(l => done[l.id]) },
+    track: { id: lesson.track, name: skill?.name ?? track?.name ?? "", finished: Boolean(skill?.earned) },
     level: { name: lv.level, finished: lv.total > 0 && lv.done === lv.total },
   }, today));
   s.audio.sfx("done");

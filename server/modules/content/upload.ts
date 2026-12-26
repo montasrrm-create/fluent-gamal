@@ -26,7 +26,7 @@ const TRACK_RULE: Record<Kind, (track: string) => string> = {
 export function takeNewTrack(kind: Kind, uploaded: unknown, book: TrackBook, tracks: TracksService): { obj: unknown; newTrack: TrackInput | null; errors: string[] } {
   if (!isObject(uploaded) || uploaded.new_track === undefined) return { obj: uploaded, newTrack: null, errors: [] };
   const { new_track: def, ...obj } = uploaded;
-  if (!isObject(def)) return { obj, newTrack: null, errors: ["new_track.must be an object {id, name, desc?, icon?, color?}"] };
+  if (!isObject(def)) return { obj, newTrack: null, errors: ["new_track.must be an object {id, name, skill?, desc?, icon?, color?}"] };
   const errors: string[] = [], used = kind === "grammar" ? obj.t : String(obj.id || "").split("-")[0];
   if (used !== def.id) errors.push(`id: "${def.id}" does not match this ${kind} (${TRACK_RULE[kind](String(def.id))})`);
   const old = book.created.find(t => t.id === def.id), same = !!old && typeof def.name === "string" && old.name === def.name.trim();   // a retry, or the track's next lesson

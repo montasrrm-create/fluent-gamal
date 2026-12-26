@@ -46,7 +46,7 @@ try {
   };
 
   const lessons = old.LESSONS.flatMap(lessonCard), grammar = old.GRAMMAR.flatMap(unitCard);
-  const tracks = old.TRACKS.map(t => ({ id: t.id, name: t.name, desc: t.desc, color: t.color, icon: t.icon, ...(t.explicit ? { explicit: true } : {}) }));
+  const tracks = old.TRACKS.map(t => ({ id: t.id, name: t.name, skill: t.skill, desc: t.desc, color: t.color, icon: t.icon, ...(t.explicit ? { explicit: true } : {}) }));
   write("catalog.json", { tracks, lessons, grammar });
   if (!bad.length) {
     fresh("lessons/");

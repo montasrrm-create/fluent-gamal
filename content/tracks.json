@@ -3,6 +3,7 @@
   "id": "hp",
   "emoji": "🏰",
   "name": "عالم هاري بوتر",
+  "skill": "Harry Potter English",
   "color": "#9FA8FF",
   "desc": "حكايات من مدرسة السحر في هاري بوتر: phrasal verbs والأزمنة",
   "icon": "castle"
@@ -11,6 +12,7 @@
   "id": "st",
   "emoji": "💼",
   "name": "Shark Tank والبيزنس",
+  "skill": "Shark Tank Business English",
   "color": "#5FD3C8",
   "desc": "برنامج المستثمرين الشهير: تعرض فكرة، وتتفاوض، وتتكلم أرقام وفلوس",
   "icon": "briefcase-business"
@@ -19,6 +21,7 @@
   "id": "br",
   "emoji": "🎤",
   "name": "الباتل راب",
+  "skill": "Battle Rap English",
   "color": "#C8DC6E",
   "desc": "نطق وقوافي وكلام الشارع، وتكتب bars بنفسك",
   "icon": "mic-vocal"
@@ -27,6 +30,7 @@
   "id": "ps",
   "emoji": "🧠",
   "name": "تحليل الشخصيات والعلاقات",
+  "skill": "Analyzing People & Relationships",
   "color": "#D29BE8",
   "desc": "تحلل الناس والعلاقات والمحتوى بالإنجليزي",
   "icon": "brain"
@@ -35,6 +39,7 @@
   "id": "ai",
   "emoji": "🤖",
   "name": "الـ AI والبرمجة",
+  "skill": "AI & Programming English",
   "color": "#6FB8F5",
   "desc": "تقرا docs وتتكلم تكنولوجيا",
   "icon": "bot"
@@ -43,6 +48,7 @@
   "id": "cm",
   "emoji": "🗣️",
   "name": "الكلام الارتجالي",
+  "skill": "Impromptu Speaking",
   "color": "#F49AC1",
   "desc": "تتكلم من غير ما تفكر كتير: small talk، رأي، حكاية",
   "icon": "messages-square"
@@ -51,6 +57,7 @@
   "id": "mk",
   "emoji": "🎯",
   "name": "الماركتينج والبراندينج: حكاية Apple",
+  "skill": "Marketing & Branding English",
   "color": "#F5C451",
   "casestudy": true,
   "desc": "إزاي Apple بنت أقوى براند في العالم: الإعلانات، والعروض، والبساطة. تتعلم الماركتينج وتطبّقه على مشروعك، بالإنجليزي",
@@ -60,6 +67,7 @@
   "id": "sl",
   "emoji": "🔥",
   "name": "السلانج وكلام الشارع",
+  "skill": "English Slang & Street Talk",
   "color": "#FF8A5B",
   "explicit": true,
   "desc": "إنجليزي الشارع والراب والإنترنت زي ما بيتقال بجد، بالشتايم والألفاظ القاسية. للكبار بس (+18)",

@@ -3,6 +3,7 @@ export const RULES = [
   "Always publish newly created content by default.",
   "Only create drafts when the platform owner explicitly requests draft status (publish:false).",
   "Never place new subject matter inside an existing track unless the owner explicitly requests it.",
+  "FluentVibes teaches bit skills (small real-world skills) and the English that comes with them: every track is one Bit Skill that learners collect in their profile and on a PDF certificate. Give every new track a short English skill name (create_track skill, or new_track.skill).",
   "Every new independent learning subject gets its own dedicated track (create_track first, then the content; if your app does not show create_track, put new_track:{id,name,desc} inside the uploaded lesson/unit). Never tell the owner that only existing tracks can be used.",
   "Always inspect existing tracks and content (list_tracks, list_content, check_content_similarity) before creating new material.",
   "Warn the owner about similar or overlapping topics before proceeding.",
@@ -28,7 +29,7 @@ export const RULES_TEXT = "FluentVibes Content Management Rules\n\n" + RULES.map
   " Text hygiene (rule 13) is enforced too: the server normalizes every string before storing it (invisible marks, <bdi>/dir/style, Arabic-Indic digits, Latin ? , ; after Arabic words, spacing),"+
   " answers with text_normalized listing what it changed, and rejects the one thing it cannot fix by machine (English word + الـ + English word); stored content is normalized again when served; normalize_content backfills old rows.";
 
-export const INSTRUCTIONS = "Write and manage English lessons, grammar units (also tests), reading articles and labs (upsert_lab: a real job solved from real documentation, graded by rules you write) for FluentVibes, an app for Egyptian Arabic speakers. " +
+export const INSTRUCTIONS = "Write and manage English lessons, grammar units (also tests), reading articles and labs (upsert_lab: a real job solved from real documentation, graded by rules you write) for FluentVibes, an app for Egyptian Arabic speakers that teaches bit skills and their English (every track is a Bit Skill: create_track takes a short English skill name). " +
   "Always call get_authoring_guide first and follow it exactly (it starts with a 4-step quick start and what is normal or not). " +
   "Every refusal lists all problems with the correct shape and a next step: do what next says, never probe with test uploads. Before creating anything call list_tracks and list_content, and check_content_similarity for a new subject. " +
   "RULES (same for every AI; full text in resource fluentvibes://content-rules): new content is PUBLISHED by default (draft only if the owner explicitly asks, publish:false); " +
