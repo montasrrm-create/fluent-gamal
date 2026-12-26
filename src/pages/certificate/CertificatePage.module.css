@@ -30,6 +30,10 @@
   font-size: 0.9rem;
 }
 
+.hint bdi {
+  white-space: nowrap;
+}
+
 .preview {
   container-type: inline-size;
 }
@@ -49,7 +53,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  block-size: 100%;
+  gap: 0.8em;
+  min-block-size: 100%;               /* on screen the sheet grows with many skills; on paper it is one A4 page */
   padding: 3% 6%;
   border: 2px solid var(--paper-gold);
   border-radius: 1em;
@@ -156,5 +161,10 @@
     border-radius: 0;
     font-size: 5.6mm;
     box-shadow: none;
+  }
+
+  .frame {
+    gap: 0;
+    block-size: 100%;
   }
 }
