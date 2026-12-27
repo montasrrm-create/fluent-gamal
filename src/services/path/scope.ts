@@ -16,6 +16,9 @@ const mine = <T extends { track: string }>(s: State, list: T[]): T[] => {
 
 export const scopeLessons = (x: PathInput): LessonCard[] => mine(x.state, x.catalog.lessons);
 export const scopeUnits = (x: PathInput): GrammarCard[] => mine(x.state, x.catalog.grammar);
+/** everything of the chosen tracks, of every kind: what a count of «content in your topics» means */
+export const scopeAll = (x: PathInput) =>
+  [...scopeLessons(x), ...scopeUnits(x), ...mine(x.state, x.catalog.articles), ...mine(x.state, x.catalog.labs)];
 /** the units of the other tracks: only behind «باقي القواعد» */
 export function otherUnits(x: PathInput): GrammarCard[] {
   const chosen = chosenTracks(x.state);

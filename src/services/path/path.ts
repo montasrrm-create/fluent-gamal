@@ -7,7 +7,7 @@ import { isLocked, type Plan } from "../content/plan";
 import { unitStarted } from "../progress/gram";
 import { profileOf } from "../progress/profile";
 import type { State } from "../progress/state";
-import { isTheirs, scopeLessons, scopeUnits } from "./scope";
+import { isTheirs, scopeLessons, scopeUnits, scopeAll } from "./scope";
 
 const UNIT_EVERY = 2, UNIT_MINUTES = 4;
 
@@ -62,4 +62,4 @@ export function levelProgress(x: PathInput, at?: Level): { level: Level; total: 
 }
 
 /** Pro items a free learner would get in their tracks (a gentle teaser on the home page only) */
-export const lockedCount = (x: PathInput): number => [...scopeLessons(x), ...scopeUnits(x)].filter(c => isLocked(c, x.plan)).length;
+export const lockedCount = (x: PathInput): number => scopeAll(x).filter(c => isLocked(c, x.plan)).length;

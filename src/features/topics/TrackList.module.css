@@ -44,8 +44,20 @@
   gap: var(--space-2);
 }
 
+.whole {
+  white-space: nowrap;
+}
+
+/* the Pro badge and what it opens wrap together */
+.pro {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .hint {
   display: flex;
+  flex-wrap: wrap;                    /* the open count, then what Pro opens: on a phone they take two lines */
   align-items: center;
   gap: var(--space-2);
   margin: 0;

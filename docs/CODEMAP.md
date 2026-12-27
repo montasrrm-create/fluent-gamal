@@ -38,7 +38,7 @@
 | `src/features/review/` | `review/`: المراجعة | `MistakesRound.tsx`، `README.md`، `ReviewHub.module.css`، `ReviewHub.tsx`، `WordsRound.module.css`، `WordsRound.tsx`، `queue.test.ts`، `queue.ts` |
 | `src/features/shell/` | `shell/`: إطار صفحات التصفح | `CelebrationHost.tsx`، `README.md`، `Shell.module.css`، `Shell.tsx`، `SignInSheet.module.css`، `SignInSheet.tsx`، `TabBar.module.css`، `TabBar.tsx`، `TopBar.module.css`، `TopBar.tsx` |
 | `src/features/start/` | `start/`: البداية | `Interests.tsx`، `README.md`، `Start.module.css`، `Welcome.tsx` |
-| `src/features/topics/` | `topics/`: كل المواضيع | `README.md`، `TrackList.module.css`، `TrackList.tsx` |
+| `src/features/topics/` | `topics/`: كل المواضيع | `README.md`، `TrackList.module.css`، `TrackList.tsx`، `counts.test.ts`، `counts.ts` |
 | `src/pages/` | صفحات HTML، كل صفحة في فولدر فيه index.html وmain.tsx | `README.md` |
 | `src/pages/404/` | (مفيش README) | `NotFoundPage.tsx`، `index.html`، `main.tsx` |
 | `src/pages/_shared/` | `src/pages/_shared/`: حاجات مشتركة بين الصفحات | `AppShell.tsx`، `Frame.tsx`، `Nudges.tsx`، `README.md`، `app.ts`، `device.test.ts`، `device.ts`، `mount.tsx`، `usePath.ts` |
@@ -64,7 +64,7 @@
 | `src/services/content/` | content: منين الدروس بتيجي | `README.md`، `cards.ts`، `content.test.ts`، `content.ts`، `counts.ts`، `plan.test.ts`، `plan.ts`، `preview.ts` |
 | `src/services/errlog/` | errlog: سجل الأخطاء من المتصفح لـ `/api/log` | `README.md`، `errlog.test.ts`، `errlog.ts`، `event.test.ts`، `event.ts`، `listen.test.ts`، `listen.ts`، `overflow.test.ts`، `overflow.ts`، `queue.test.ts`، `queue.ts`، `send.test.ts`، `send.ts` |
 | `src/services/path/` | `path/`: المسار الشخصي وعناوين الصفحات | `README.md`، `links.ts`، `path.ts`، `scope.test.ts`، `scope.ts` |
-| `src/services/progress/` | `progress/`: تقدّم المتعلّم بنفس شكل الموقع القديم | `README.md`، `celebrations.ts`، `gram.ts`، `lab.test.ts`، `lab.ts`، `levels.ts`، `merge.test.ts`، `merge.ts`، `mergeLab.ts`، `milestones.ts`، `mistakes.ts`، `place.ts`، `practice.ts`، `profile.ts`، `progress.test.ts`، `progress.ts`، `read.test.ts`، `rules.test.ts`، `rules.ts`، `skills.test.ts`، `skills.ts`، `snooze.ts`، `srs.ts`، `state.test.ts`، `state.ts` |
+| `src/services/progress/` | `progress/`: تقدّم المتعلّم بنفس شكل الموقع القديم | `README.md`، `celebrations.ts`، `gram.ts`، `lab.test.ts`، `lab.ts`، `levels.ts`، `merge.test.ts`، `merge.ts`، `mergeLab.ts`، `milestones.ts`، `mistakes.ts`، `place.ts`، `practice.ts`، `profile.ts`، `progress.test.ts`، `progress.ts`، `read.test.ts`، `rules.test.ts`، `rules.ts`، `skills.test.ts`، `skills.ts`، `snooze.ts`، `srs.ts`، `state.test.ts`، `state.ts`، `trackItems.ts` |
 | `src/services/push/` | `push/`: التذكير اليومي وتثبيت التطبيق | `README.md`، `device.ts`، `keep.ts`، `push.test.ts`، `push.ts`، `types.ts`، `win.ts` |
 | `src/services/speech/` | speech: المايك بمحرّك المتصفح (`Speech` في `contracts.ts`) | `README.md`، `browserMic.ts`، `errors.test.ts`، `errors.ts`، `fakes.ts`، `recognition.test.ts`، `recognition.ts`، `recorder.test.ts`، `recorder.ts`، `server.ts`، `speech.test.ts`، `speech.ts`، `text.test.ts`، `text.ts`، `win.ts` |
 | `src/services/speech/onDevice/` | (مفيش README) | `ear.test.ts`، `ear.ts`، `messages.ts`، `samples.ts`، `worker.ts` |

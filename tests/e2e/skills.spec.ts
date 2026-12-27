@@ -58,3 +58,16 @@ test("no certificate before the first skill", async ({ page }) => {
   await expect(page.getByText("لسه مفيش مهارة اتحققت")).toBeVisible();
   await expect(page.locator("article[aria-label=Certificate]")).toHaveCount(0);
 });
+
+test("«كل المواضيع» counts every kind in a track, like its skill, and lists its rules", async ({ page }) => {
+  const errors = await openAs(page, FINISHED, "/topics.html");
+  const row = page.getByRole("button", { name: /Shark Tank والبيزنس/ });
+  await expect(row).toContainText("6 من 6 دروس");
+  await expect(row).toContainText("7 من 7 قواعد");
+  await row.click();
+  await expect(page.getByRole("heading", { name: "قواعد" })).toBeVisible();
+  await expect(page.locator("a[href='grammar.html?u=g-pp']")).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("0 من 0");
+  expect(await page.evaluate(layoutProblems)).toEqual([]);
+  expect(errors).toEqual([]);
+});
