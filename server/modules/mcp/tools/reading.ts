@@ -1,14 +1,14 @@
 import { normalizeContent } from "../../authoring/index.ts";
-import { authoringGuide } from "../../authoring/index.ts";
+import { authoringGuide, KINDS } from "../../authoring/index.ts";
 import type { ContentFilter } from "../../content/index.ts";
 import { previewUrl } from "../links.ts";
 import { ID, READ_ONLY, STR, type Tool } from "../tool.ts";
 
 export const readingTools: Tool[] = [
   { name: "get_authoring_guide", title: "Authoring guide (call first)",
-    description: "CALL THIS FIRST. Returns the full schema and rules for lessons, grammar units (tests/exams are grammar units with mixed items) and reading articles (every word tappable), labs (a real job solved from real documentation), the house style (Egyptian Arabic explanations, original stories, A2-B1, no emoji, allowed HTML) and one complete real example of each.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false }, annotations: READ_ONLY,
-    run: async ({ services, origin }) => authoringGuide(origin, (await services.tracks.book()).created.map(({ id, name, desc }) => ({ id, name, desc }))) },
+    description: "CALL THIS FIRST. Returns the full schema and rules for lessons, grammar units (tests/exams are grammar units with mixed items) and reading articles (every word tappable), labs (a real job solved from real documentation), the house style (Egyptian Arabic explanations, original stories, A2-B1, no emoji, allowed HTML) and one complete real example of each. Writing one kind only? Pass kind (lesson, grammar, article or lab) and get just that format and example, much shorter.",
+    inputSchema: { type: "object", additionalProperties: false, properties: { kind: { type: "string", enum: [...KINDS], description: "Only this kind's format and example. Omit for all four." } } }, annotations: READ_ONLY,
+    run: async ({ services, origin }, { kind }) => authoringGuide(origin, (await services.tracks.book()).created.map(({ id, name, desc }) => ({ id, name, desc })), KINDS.find(k => k === kind)) },
   { name: "list_tracks", title: "List tracks",
     description: "All tracks (themes): the built-in ones and the ones created with create_track, each with its built-in lessons/grammar units and the uploaded ones (titles + status), so you do not repeat a topic. Call before creating anything.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false }, annotations: READ_ONLY,

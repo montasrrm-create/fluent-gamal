@@ -6,7 +6,7 @@ import { LESSON_STEPS } from "./steps/index.ts";
 
 const LEVEL = "\"A1\" | \"A2\" | \"B1\" | \"B2\"";
 /** a track defined inside an upload */
-export const TRACK_SHAPE = { id: "pv", name: "Phrasal Verbs", desc: "وصف قصير بالعامية", icon: "puzzle" };
+export const TRACK_SHAPE = { id: "phrasal", name: "Phrasal Verbs", desc: "وصف قصير بالعامية", icon: "puzzle" };
 
 const LESSON_HEADER = {
   id: "\"<track id>-p01\", e.g. \"cm-p12\". The part before the dash must be an existing track, or the id in new_track",

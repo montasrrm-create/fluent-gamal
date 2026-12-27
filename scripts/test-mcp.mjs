@@ -309,6 +309,10 @@ ok(t.data.find(x => x.id === "cc")?.skill === "Call Center English" && t.data.fi
 c = await content("catalog");
 ok(c.body.tracks.length === 0, "catalog hides a created track until it has a published item", c.body.tracks);
 
+t = await tool("check_content_similarity", { topic: "zzz qqq" });
+ok(t.data.ok && !t.data.similar && t.data.all_tracks?.some(x => x.id === "cc" || x.id === "hp") && t.data.all_tracks.every(x => x.name), "no word overlap still returns every track to judge by meaning", t.data);
+const full = (await tool("get_authoring_guide", {})).text, one = (await tool("get_authoring_guide", { kind: "lab" })).text;
+ok(one.length < full.length / 2 && one.includes("## D) Lab") && one.includes("Real example — lab") && !one.includes("## A) Lesson") && one.includes("Explain everything"), "the guide for one kind is that format only, much shorter", one.length);
 console.log("rules: lessons in the new track + similarity warning + move_content");
 // the 'wrong place' scenario of the real platform: Call Center content landed in cm as drafts
 t = await tool("upsert_lesson", { lesson: L2("cm-p07", "افتح المكالمة وافهم المشكلة"), publish: false });

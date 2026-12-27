@@ -4,7 +4,7 @@ import { isEnglishSentence } from "../shared/_schema/englishSentence.gen.ts";
 export const BIDI_VER = 3;   // 3: rule W6
 export interface Fix { rule: string; before: string; after: string }
 export interface Normalized<T> { data: T; fixes: (Fix & { path: string })[]; summary: FixSummary | null }
-export interface FixSummary { count: number; by_rule: Record<string, number>; examples: (Fix & { path: string })[] }
+export interface FixSummary { count: number; by_rule: Record<string, number>; rules: Record<string, string>; examples: (Fix & { path: string })[] }
 
 const AR = "ء-يٱ-ۓ";                                   // Arabic letters (not tatweel)
 const MARKS = "[\\u064B-\\u0652]*";
@@ -15,6 +15,15 @@ const SKIP_TAGS = /<\/?(?:bdi|bdo|font)\b[^>]*>/gi;
 const ATTRS = /\s+(?:dir|lang|style)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi;
 const ARABIC_MARK: Record<string, string> = { "?": "؟", ";": "؛", ",": "،" };
 const digit = (d: string) => { const c = d.charCodeAt(0); return String(c >= 0x6F0 ? c - 0x6F0 : c - 0x660); };
+
+/** said next to each code in the answer, so nobody has to open the guide to know what was changed */
+const RULE_MEANING: Record<string, string> = {
+  C1: "invisible direction marks removed", C2: "non-breaking space turned into a space", C3: "dir/lang/style attributes and <bdi> removed",
+  M1: "Markdown turned into plain text", S1: "spacing around Arabic punctuation", S2: "extra spaces removed",
+  W2: "Latin ? ; , in an Arabic sentence turned into ؟ ؛ ،", W6: "«.» or «:» dropped after the English words that end an Arabic line (it would show on the far left)",
+  W8: "Arabic digits turned into 0-9",
+};
+const ruleMeaning = (code: string): string => RULE_MEANING[code.replace(/[a-z]$/, "")] ?? code;
 
 /** text OUTSIDE tags and entities: [rule, pattern, replacement], in order */
 const ALWAYS_FIRST: [string, RegExp, (...m: string[]) => string][] = [
@@ -41,13 +50,15 @@ const MARKDOWN: typeof ALWAYS_FIRST = [
 const LINE_END = /([.:])((?:\s*<\/(?:b|strong|em|i|span|q|u)>)*)[ \t]*(?=<\/(?:p|li|h[1-6]|div|td|blockquote)>|<br\s*\/?>|\n|$)/gi;
 const LINE_START = /<(?:p|li|h[1-6]|div|td|blockquote|br)\b[^>]*>|\n/gi;
 const ENGLISH_END = /([A-Za-z0-9][A-Za-z0-9 /+'’()&,.-]*)["”»']?$/;
+/** a «:» right before a list or a formula introduces it, so it stays */
+const LIST_NEXT = /^(?:\s|<\/(?:b|strong|em|i|span|q|u|p|div)>|<br\s*\/?>)*(?:<(?:ul|ol)\b|<div[^>]*formula|• )/i;
 const ABBREVIATION = /(?:\betc|\be\.g|\bi\.e|\bvs|\b[A-Z]\.[A-Z]|\.)$/;
 /** the lines of text (HTML or plain) whose final mark W6 drops: [index of the mark, the line as read] */
 export function englishEndings(text: string): [number, string][] {
   const out: [number, string][] = [];
   for (const m of text.matchAll(LINE_END)) {
     const at = m.index ?? 0, line = lineBefore(text, at), mark = m[1] ?? "";
-    if (endsInEnglishFragment(line, mark)) out.push([at, line + mark]);
+    if (endsInEnglishFragment(line, mark) && !(mark === ":" && LIST_NEXT.test(text.slice(at + 1)))) out.push([at, line + mark]);
   }
   return out;
 }
@@ -63,6 +74,8 @@ function endsInEnglishFragment(line: string, mark: string): boolean {
   const en = ENGLISH_END.exec(line), fragment = (en?.[1] ?? "").trim();
   if (!en || !/[A-Za-z]/.test(fragment)) return false;
   const before = line.slice(0, en.index).trimEnd();
+  // «(Who + Action + Detail).»: the closing bracket already separates the mark from the English
+  if (before.endsWith("(") && fragment.endsWith(")")) return false;
   return HAS_ARABIC.test(before) && !/[A-Za-z0-9]$/.test(before) && !(mark === "." && isEnglishSentence(fragment, 4)) && !ABBREVIATION.test(fragment);
 }
 
@@ -113,5 +126,5 @@ export function normalizeContent<T>(obj: T): Normalized<T> {
   };
   const data = walk(obj, "") as T, by_rule: Record<string, number> = {};
   for (const f of fixes) by_rule[f.rule] = (by_rule[f.rule] ?? 0) + 1;
-  return { data, fixes, summary: fixes.length ? { count: fixes.length, by_rule, examples: fixes.slice(0, 8) } : null };
+  return { data, fixes, summary: fixes.length ? { count: fixes.length, by_rule, rules: Object.fromEntries(Object.keys(by_rule).map(r => [r, ruleMeaning(r)])), examples: fixes.slice(0, 8) } : null };
 }

@@ -41,7 +41,7 @@ How to write a good one: pick what the fans of this subject love (a secret, a ri
 Fill it with expressions people really say today, each one natural in its sentence; never a list of idioms, never textbook English. ORIGINAL text only.
 Before sending: read the text word by word and ask of each word "what appears if I tap here, and does it make sense in this sentence?".`;
 
-export const formats = (origin: string): string => `## A) Lesson  (tool: upsert_lesson)
+const lesson = (): string => `## A) Lesson  (tool: upsert_lesson)
 id: "<track>-p<n or slug>" e.g. "hp-p01", "st-p-pricing" (lowercase). The track prefix decides where it appears.
 Fields (unknown fields are rejected):
 - ar (plain, required): Arabic title, may contain English words. 3–120 chars.
@@ -51,7 +51,9 @@ ${LESSON_STEPS.map(s => s.guide).join("\n")}
 - drill (optional): id of a grammar unit to practise inside the lesson (built-in: ${BUILTIN_GRAMMAR_IDS.join(", ")}; or an uploaded "g-p-..." unit that exists).
 Lesson steps shown to the learner: story → passage (if given) → skill → note → words → matching → gaps → quiz → grammar drill → order → translate → shadow → mission (AI feedback) → done.
 
-## B) Grammar unit  (tool: upsert_grammar_unit) — also used for TESTS / EXAMS
+`;
+
+const GRAMMAR = `## B) Grammar unit  (tool: upsert_grammar_unit) — also used for TESTS / EXAMS
 id: "g-p-<slug>" e.g. "g-p-mixed-cond". Fields:
 - t: track id (theme + icon). lvl (required): CEFR level, one of ${LEVELS.join(", ")}.
 - en (plain): English name of the rule. ar (plain): Arabic title.
@@ -61,23 +63,31 @@ id: "g-p-<slug>" e.g. "g-p-mixed-cond". Fields:
   The engine turns EVERY item into 7 question formats (multiple choice, true/false, spot the mistake, type it, reorder, listen, translate),
   so: each wrong option must make a wrong sentence when it replaces the braces; the braced part is 1–4 words, because it becomes a button; use "—" as the
   answer or an option to mean "no word here" (zero article).
-- A test/exam = a grammar unit whose items mix several rules (ar like "اختبار B1: الأزمنة"), played the same way.
+- A test/exam = a grammar unit whose items mix several rules (ar like "اختبار B1: الأزمنة"), played the same way.`;
 
-${ARTICLE}
-
-${LAB_GUIDE}
+export const KINDS = ["lesson", "grammar", "article", "lab"] as const;
+export type Kind = typeof KINDS[number];
+const SECTIONS: Record<Kind, () => string> = {
+  lesson: () => `${lesson()}
 
 ## Real example — lesson (built-in "hp-01" in the current upload format; id like "hp-p01")
-${JSON.stringify(exampleLesson(), null, 1)}
+${JSON.stringify(exampleLesson(), null, 1)}`,
+  grammar: () => `${GRAMMAR}
 
 ## Real example — grammar unit (built-in "g-phr"; id like "g-p-phrasal-2")
-${JSON.stringify(exampleGrammar(), null, 1)}
+${JSON.stringify(exampleGrammar(), null, 1)}`,
+  article: () => `${ARTICLE}
 
 ## Real example — reading article (every word of it has a meaning)
-${lines(exampleArticle)}
+${lines(exampleArticle)}`,
+  lab: () => `${LAB_GUIDE}
 
 ## Real example — lab (small, with every question type)
-${JSON.stringify(exampleLab, null, 1)}
+${JSON.stringify(exampleLab, null, 1)}`,
+};
+
+/** the formats of one kind of content, or of all four */
+export const formats = (origin: string, kind?: Kind): string => `${(kind ? [kind] : KINDS).map(k => SECTIONS[k]()).join("\n\n")}
 
 Preview URLs: ${origin}/lesson.html?id=<id>&preview=1, ${origin}/grammar.html?u=<id>&preview=1, ${origin}/read.html?id=<id>&preview=1 and ${origin}/lab.html?id=<id>&preview=1
 `;

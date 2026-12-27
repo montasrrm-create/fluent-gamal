@@ -37,7 +37,7 @@ export const trackTools: Tool[] = [
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: async ({ services }, a) => ({ ok: true, verified: true, track: await services.tracks.update(a) }) },
   { name: "check_content_similarity", title: "Check overlap with existing tracks/content",
-    description: "Before creating a track or content for a new subject: compares the subject with all tracks and all content (built-in too) and returns similar tracks and items with a score and the reason, plus suggestions. It is a WARNING tool: tell the owner about the overlap, then still do what the owner asked (similarity is never a reason to merge, replace or skip). Keyword/concept based, not semantic.",
+    description: "Before creating a track or content for a new subject: compares the subject with all tracks and all content (built-in too) and returns similar tracks and items with a score and the reason, plus suggestions. It is a WARNING tool: tell the owner about the overlap, then still do what the owner asked (similarity is never a reason to merge, replace or skip). The score is keyword based, so the answer also lists all_tracks (name, Bit Skill, description): read them and judge overlap by meaning yourself.",
     inputSchema: { type: "object", additionalProperties: false, required: ["topic"], properties: {
       topic: STR("The new subject / track name / lesson title, e.g. 'Call Center English B1'."),
       exclude_track: STR("Track id to ignore (e.g. the track you just created).") } },

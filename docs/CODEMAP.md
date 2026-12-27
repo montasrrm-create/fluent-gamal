@@ -1,4 +1,4 @@
-آخر تحديث: 2026-12-26 (متولّد من tools/codemap.mjs، ماتعدّلوش بإيدك)
+آخر تحديث: 2026-12-27 (متولّد من tools/codemap.mjs، ماتعدّلوش بإيدك)
 
 # خريطة الكود
 
@@ -102,4 +102,4 @@
 | `src/ui/WordDiff/` | WordDiff: جملة كلمة بكلمة، والكلمات الناقصة متعلّم عليها | `README.md`، `WordDiff.module.css`، `WordDiff.tsx` |
 | `src/ui/hooks/` | `hooks/`: إعادة الرسم لما خدمة تتغيّر، وانتظار نتيجة | `README.md`، `useBusy.ts`، `useStore.ts` |
 | `src/ui/layers/` | (مفيش README) | `place.ts` |
-| `src/ui/text/` | `src/ui/text/`: محرك النص المختلط (عربي وإنجليزي) | `README.md`، `anyAuthor.test.ts`، `chars.ts`، `count.ts`، `dates.ts`، `days.ts`، `direction.ts`، `isolate.test.ts`، `isolate.ts`، `lines.ts`، `runs.ts`، `sentence.ts`، `tags.ts`، `text.test.ts`، `tidy.test.ts`، `tidy.ts`، `wrap.ts` |
+| `src/ui/text/` | `src/ui/text/`: محرك النص المختلط (عربي وإنجليزي) | `README.md`، `anyAuthor.test.ts`، `chars.ts`، `count.ts`، `dates.ts`، `days.ts`، `direction.ts`، `isolate.test.ts`، `isolate.ts`، `lines.ts`، `runs.ts`، `sentence.ts`، `serverW6.test.ts`، `tags.ts`، `text.test.ts`، `tidy.test.ts`، `tidy.ts`، `wrap.ts` |

@@ -27,14 +27,16 @@ export const libraryService = (repo: ContentRepository, tracks: TracksService) =
   },
   /** compares a subject with all tracks and all content */
   async similar(topic: string, exclude: Exclude = {}) {
-    const { created } = await tracks.book(), uploaded = await repo.list();
+    const book = await tracks.book(), { created } = book, uploaded = await repo.list();
     const known = [...TRACKS_INFO.map(t => ({ ...t, builtin: true, titles: [...builtinLessons(t.id), ...builtinUnits(t.id)].map(x => x.ar) })),
-      ...created.map(t => ({ id: t.id, name: t.name, desc: t.desc, titles: uploaded.filter(u => u.track === t.id).map(u => u.title) }))];
+      ...created.map(t => ({ id: t.id, name: t.name, skill: book.skillOf(t.id), desc: t.desc, titles: uploaded.filter(u => u.track === t.id).map(u => u.title) }))];
     const items = [...BUILTIN_LESSONS.map(l => ({ id: l.id, track: trackOf(l.id), title: l.ar, status: "built-in" })),
       ...BUILTIN_GRAMMAR.map(g => ({ id: g.id, track: g.t, title: g.ar, status: "built-in" })),
       ...uploaded.map(({ id, track, title, status }) => ({ id, track, title, status }))];
-    return similarity(topic, { tracks: known.filter(t => t.id !== exclude.track),
+    const others = known.filter(t => t.id !== exclude.track);
+    const found = similarity(topic, { tracks: others,
       items: items.filter(i => i.id !== exclude.item && (exclude.keepOwnItems || i.track !== exclude.track)) });
+    return { ...found, all_tracks: others.map(t => ({ id: t.id, name: t.name, skill: book.skillOf(t.id), desc: t.desc })) };
   },
   async ids(): Promise<string[]> { return (await repo.list()).map(i => i.id); },
 });

@@ -9,7 +9,8 @@ const PREVIEW_NOTE = "Drafts open only in a browser that has the admin key: open
 const TEXT_NOTE = "The server corrected these mechanical Arabic/English text issues before storing. Write them right next time: Arabic punctuation (، ؛ ؟) in Arabic sentences, Western digits, no <bdi>/dir/style/invisible marks (rule 13 in fluentvibes://content-rules).";
 
 export const similarNotice = (found: Similar): JsonObject | null => found.similar
-  ? { note: "Similar existing topics found. Tell the owner, then keep going as asked: this is NOT a reason to merge, replace or skip.", ...found } : null;
+  ? { note: "Similar existing topics found. Tell the owner, then keep going as asked: this is NOT a reason to merge, replace or skip.",
+    similar_tracks: found.similar_tracks, similar_items: found.similar_items, suggestions: found.suggestions } : null;
 
 export function uploadAnswer(origin: string, { row, created, createdTrack, trackName, fixed }: Uploaded, similar: Similar | null): JsonObject {
   const { id, kind, status, tier, sort, track } = row, published = status === "published", notice = similar && similarNotice(similar);

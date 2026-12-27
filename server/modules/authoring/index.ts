@@ -7,6 +7,7 @@ export { LAB_ID, validateLab } from "./lab.ts";
 export { exampleLab } from "./labExample.ts";
 export { itemFromObject, validateGrammar } from "./grammar/unit.ts";
 export { authoringGuide } from "./guide/index.ts";
+export { KINDS } from "./guide/formats.ts";
 export { INSTRUCTIONS, RULES_TEXT } from "./guide/rules.ts";
 export { validateLesson } from "./lesson.ts";
 export { MINIMUM, REQUIRED, SHAPES, TRACK_SHAPE, uploadSchemas } from "./shapes.ts";
