@@ -75,7 +75,7 @@ r = await site("content/item/cm-a01");
 ok(r.status !== 200 && !JSON.stringify(r.body).includes("Eight floors"), "a pro one does not", r);
 
 console.log("a new track, moving, deleting");
-t = await tool("upsert_article", { article: { ...article(), id: "ck-a01", new_track: { id: "ck", name: "المطبخ", desc: "أكل ووصفات" } } });
+t = await tool("upsert_article", { article: { ...article(), id: "ck-a01", new_track: { id: "ck", name: "المطبخ", desc: "أكل ووصفات" } }, again: true });
 ok(t.data.ok === true, "an article opens its own new track", t.data);
 r = await site("content/catalog");
 ok(r.body.tracks.some(x => x.id === "ck"), "a track with only an article is shown", r.body.tracks);

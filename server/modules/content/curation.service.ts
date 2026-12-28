@@ -55,6 +55,7 @@ export const curationService = (repo: ContentRepository, tracks: TracksService) 
   }
   return {
     get,
+    exists: async (id: string): Promise<boolean> => !!await repo.get(id),
     async list(filter: ContentFilter) {
       const { ids } = await tracks.book();
       if (filter.track && !ids.includes(filter.track)) throw refuse(`no track "${filter.track}"`, { tracks: ids });

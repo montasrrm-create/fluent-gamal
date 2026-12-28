@@ -44,6 +44,10 @@ function uploadRefused({ tool, args, out, errors }: Failure): boolean {
   });
   if (fields.size && !out.correct_call) out.correct_shape = Object.fromEntries([...fields].map(f => [f, shapes[f]]));
   delete out.hint;
+  if (errors.some(e => e.startsWith("already done"))) {
+    out.next = "Nothing was saved and nothing is needed: it is already there. Do not send it again.";
+    return true;
+  }
   if (patch) {
     out.next = "Nothing was saved. The errors are about the whole item after your change (older items must be completed too). Fix them all in one patch_content call with fields, edits, remove or append; dry_run:true checks first.";
     return true;

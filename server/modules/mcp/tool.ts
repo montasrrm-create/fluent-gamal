@@ -10,5 +10,8 @@ export interface Tool {
   run(ctx: ToolContext, args: JsonObject): Promise<unknown>;
 }
 export const STR = (description: string): JsonObject => ({ type: "string", description });
+/** the way out of the repeat protection */
+export const AGAIN: JsonObject = { type: "boolean", description: "true = the owner wants it done a SECOND time." };
+export const isAgain = (v: unknown): boolean => v === true || v === "true";
 export const ID = STR("Content id, e.g. hp-p01 or g-p-mixed-cond.");
 export const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };

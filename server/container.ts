@@ -11,6 +11,7 @@ import { generatedRepository, generatedService } from "./modules/generated/index
 import { firebaseVerifier, githubJobVerifier, identityRepository, identityService, type VerifyJob, type VerifyToken } from "./modules/identity/index.ts";
 import { fcmSender, notificationsRepository, notificationsService, type SendPush } from "./modules/notifications/index.ts";
 import { progressRepository, progressService } from "./modules/progress/index.ts";
+import { repeatsRepository, repeatsService } from "./modules/repeats/index.ts";
 import { recordingsService, sttService, ttsService } from "./modules/speech/index.ts";
 import { subscriptionsRepository, subscriptionsService } from "./modules/subscriptions/index.ts";
 import { tracksRepository, tracksService } from "./modules/tracks/index.ts";
@@ -40,6 +41,7 @@ export function createServices(env: Env, over: Overrides = {}) {
   const reading = readingService(content, tracks, subscriptions), voice = ai.tts.voiceOf(env.TTS_VOICE);
   return {
     hasDatabase: !!connected, tracks, subscriptions,
+    repeats: repeatsService(repeatsRepository(db)),
     identity: identityOf(db, over),
     progress: progressService(progressRepository(db)),
     reading,

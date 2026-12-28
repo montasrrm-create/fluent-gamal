@@ -23,12 +23,21 @@ export const tracksService = (repo: TracksRepository) => {
       nameOf: id => (builtin(id) ?? made(id))?.name ?? null,
       skillOf: id => { const b = builtin(id), m = made(id); return b ? b.skill : m ? skillOf(m.metadata) ?? null : null; } };
   }
+  /** the same subject under a second id is nearly always a repeated call */
+  function twinError(a: JsonObject, { ids, nameOf, skillOf: skill }: TrackBook): string | null {
+    if (a.again === true || a.again === "true") return null;
+    const fold = (v: unknown) => typeof v === "string" ? v.trim().replace(/\s+/g, " ").toLowerCase() : "";
+    const wanted = [fold(a.name), fold(a.skill)].filter(Boolean);
+    const twin = ids.find(id => id !== a.id && [fold(nameOf(id)), fold(skill(id))].some(v => v && wanted.includes(v)));
+    return twin ? `name: track "${twin}" (${nameOf(twin) ?? ""}) already has this name or skill. Do NOT create a second one: upload into "${twin}". Only if the owner wants two, send again:true (inside new_track, if the track is defined there).` : null;
+  }
   /** problems with the definition of a new track */
-  function newTrackErrors(a: JsonObject, { ids, nameOf }: TrackBook): string[] {
+  function newTrackErrors(a: JsonObject, book: TrackBook): string[] {
+    const { ids, nameOf } = book, twin = twinError(a, book);
     const id = a.id, wrongId = typeof id !== "string" || !TRACK_ID.test(id) || id === "g";
     const idError = wrongId ? "id: lowercase letters/digits only, 2-12 chars, starting with a letter, no dash (e.g. cc); 'g' is reserved"
       : ids.includes(id) ? `id: track "${id}" already exists (${nameOf(id)}). Pick another id: this tool never overwrites a track.` : null;
-    return [...(idError ? [idError] : []), ...fieldErrors(a, true)];
+    return [...(idError ? [idError] : []), ...(twin ? [twin] : []), ...fieldErrors(a, true)];
   }
   /** stores a definition that already passed newTrackErrors; null = the database did not keep it */
   async function insert(a: TrackInput, { created }: TrackBook): Promise<Track | null> {

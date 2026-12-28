@@ -321,9 +321,9 @@ console.log("rules: lessons in the new track + similarity warning + move_content
 // the 'wrong place' scenario of the real platform: Call Center content landed in cm as drafts
 t = await tool("upsert_lesson", { lesson: L2("cm-p07", "افتح المكالمة وافهم المشكلة"), publish: false });
 ok(t.data.ok && t.data.status === "draft" && t.data.track === "cm", "setup: draft lesson in cm");
-t = await tool("upsert_grammar_unit", { unit: { ...structuredClone(unit), id: "g-p-call-center-b1", t: "cm" }, publish: false });
+t = await tool("upsert_grammar_unit", { unit: { ...structuredClone(unit), id: "g-p-call-center-b1", t: "cm" }, publish: false, again: true });
 ok(t.data.ok && t.data.status === "draft" && t.data.track === "cm", "setup: draft grammar unit in cm", t.data);
-t = await tool("upsert_grammar_unit", { unit: { ...structuredClone(unit), id: "g-p-call-center-b1", t: "cc" } });
+t = await tool("upsert_grammar_unit", { unit: { ...structuredClone(unit), id: "g-p-call-center-b1", t: "cc" }, again: true });
 ok(t.res.isError && t.data.errors[0].includes("move_content"), "re-upload cannot silently change the track of existing content", t.data);
 t = await tool("move_content", { id: "cm-p07", to_track: "nope" });
 ok(t.res.isError, "move_content to an unknown track refused");
@@ -343,6 +343,8 @@ ok(t.data.ok && t.data.moved === false, "move to the same track is a no-op");
 t = await tool("upsert_lesson", { lesson: L2("cc-p02", "الانتظار والحلول والمتابعة") });
 ok(t.data.ok && t.data.status === "published" && t.data.track === "cc" && t.data.track_name === "Call Center English", "lesson in the new track: published by default, track name returned", t.data);
 t = await tool("upsert_lesson", { lesson: L2("cc-p03", "افتح المكالمة وافهم المشكلة") });
+ok(t.res.isError && t.data.errors[0].includes("already done") && !dbRow("cc-p03"), "the same lesson under a new id is refused as a repeat, nothing saved", t.data);
+t = await tool("upsert_lesson", { lesson: L2("cc-p03", "افتح المكالمة وافهم المشكلة"), again: true });
 ok(t.data.ok && t.data.status === "published", "a lesson whose title repeats another one is still created (warning never blocks)", t.data);
 ok(t.data.similar_content && t.data.similar_content.similar_items.some(i => i.id === "cc-p07"), "...and the warning names the similar lesson", t.data.similar_content);
 c = await content("catalog");
@@ -429,7 +431,7 @@ ok(t.res.isError, "never takes over an existing track with another name", t.data
 t = await tool("upsert_lesson", { lesson: { ...L2("hp-p77", "درس غلط"), new_track: { id: "zz", name: "Other" } } });
 ok(t.res.isError && t.data.errors.some(e => e.includes("does not match")), "new_track must match the lesson id", t.data);
 const gu = structuredClone((await tool("get_content", { id: (await tool("list_content", { kind: "grammar" })).data.items[0].id })).data.data);
-t = await tool("upsert_grammar_unit", { unit: { ...gu, id: "g-p-newtrack1", t: "gq", new_track: { id: "gq", name: "Grammar Quest" } } });
+t = await tool("upsert_grammar_unit", { unit: { ...gu, id: "g-p-newtrack1", t: "gq", new_track: { id: "gq", name: "Grammar Quest" } }, again: true });
 ok(t.data.ok && t.data.track_created && t.data.track === "gq", "works for grammar units too", t.data);
 ok((await tool("get_authoring_guide", {})).text.includes("NO create_track in your tool list"), "guide tells old clients what to do");
 
@@ -499,7 +501,7 @@ await tool("delete_content", { id: "cm-p90" });
 console.log("shorter schemas, paging, dry run, patch, bulk, next id");
 {
   const listed = (await rpc("tools/list")).body.result.tools, size = JSON.stringify(listed).length;
-  ok(size < 25000, "tools/list stays small (examples live in the guide, not in the schemas)", size);
+  ok(size < 25600, "tools/list stays small (examples live in the guide, not in the schemas)", size);
   ok(!/<p>[\u0600-\u06FF]/.test(JSON.stringify(listed)), "no example explanations inside the tool schemas");
   const all = (await tool("list_content", {})).data, page = (await tool("list_content", { limit: 1, offset: 1, summary: true })).data;
   ok(all.count === all.total && page.count === 1 && page.total === all.total && page.items[0].id === all.items[1].id && !("tier" in page.items[0]) && page.next_offset === (all.total > 2 ? 2 : undefined), "list_content pages and summarizes", page);
@@ -592,6 +594,60 @@ console.log("patch: remove and part of a text; general words in the overlap chec
   await tool("create_track", { id: "friday", name: "يوم الجمعة في السوق", skill: "Market Haggling", desc: "يوم الجمعة" });
   const s = (await tool("check_content_similarity", { topic: "حكاية يوم والجمعة اللي ضاعت" })).data;
   ok(!s.similar, "«يوم» and «جمعة» alone are no overlap", s.similar_tracks);
+}
+
+console.log("the same call twice does the action once");
+{
+  const count = sql => env.DB._db.prepare(sql).get().n;
+  const periods = () => count("SELECT COUNT(*) n FROM subscriptions WHERE email = 'twice@example.com'");
+  const grant = { email: "twice@example.com", months: 3 };
+  let r = await tool("grant_pro", grant);
+  const first = r.data;
+  r = await tool("grant_pro", { ...grant, email: " Twice@example.com ", note: "again" });
+  ok(r.data.already_done === true && r.data.message === "اتنفذ بالفعل" && r.data.granted.id === first.granted.id && periods() === 1, "grant_pro repeated: first answer, one period", r.data);
+  const both = await Promise.all([tool("grant_pro", { email: "same-moment@example.com", months: 1 }), tool("grant_pro", { email: "same-moment@example.com", months: 1 })]);
+  ok(count("SELECT COUNT(*) n FROM subscriptions WHERE email = 'same-moment@example.com'") === 1, "grant_pro twice at the same moment: one period", both.map(b => b.data));
+  r = await tool("grant_pro", { ...grant, again: true });
+  ok(!r.data.already_done && periods() === 2, "again:true grants a second time on purpose", r.data);
+  await tool("revoke_pro", { email: grant.email });
+  r = await tool("grant_pro", grant);
+  ok(!r.data.already_done && periods() === 3, "after a revoke the same grant is a new one", r.data);
+
+  const made = { id: "twin", name: "Twin Skill" };
+  await tool("create_track", made);
+  r = await tool("create_track", made);
+  ok(r.data.ok && r.data.already_done === true && r.data.track.id === "twin", "create_track repeated: the same track, already done", r.data);
+  r = await tool("create_track", { id: "twin2", name: " twin  skill " });
+  ok(r.res.isError && r.data.errors.some(e => e.includes('"twin"')) && count("SELECT COUNT(*) n FROM tracks WHERE id = 'twin2'") === 0, "a second track with the same name is refused", r.data);
+  r = await tool("create_track", { id: "twin2", name: "Twin Skill", again: true });
+  ok(r.data.ok && r.data.created, "...unless again:true", r.data);
+
+  const item = { ...exampleLesson(), id: "twin-p01", ar: "درس التكرار" };
+  await tool("upsert_lesson", { lesson: item, publish: false });
+  const stamp = () => env.DB._db.prepare("SELECT updated_at u FROM content WHERE id = 'twin-p01'").get().u, before = stamp();
+  r = await tool("upsert_lesson", { lesson: item, publish: false });
+  ok(r.data.ok && r.data.already_done === true && stamp() === before, "the same upload twice writes once", r.data);
+
+  const read = async () => (await tool("get_content", { id: "twin-p01" })).data.data;
+  const quiz = (await read()).quiz.length, extra = { id: "twin-p01", append: { quiz: [(await read()).quiz[0]] } };
+  r = await tool("patch_content", { ...extra, dry_run: true });
+  ok(r.data.dry_run === true && (await read()).quiz.length === quiz, "a dry run is not remembered", r.data);
+  await tool("patch_content", extra);
+  r = await tool("patch_content", extra);
+  ok(r.data.already_done === true && (await read()).quiz.length === quiz + 1, "patch append repeated: added once", r.data);
+  const cut = { id: "twin-p01", remove: [`quiz[${quiz}]`] };
+  await tool("patch_content", cut);
+  r = await tool("patch_content", cut);
+  ok(r.data.already_done === true && (await read()).quiz.length === quiz, "patch remove repeated: one entry removed", r.data);
+  await tool("patch_content", { ...extra, again: true });
+  ok((await read()).quiz.length === quiz + 1, "patch with again:true applies again");
+
+  await tool("move_content", { id: "twin-p01", to_track: "twin2" });
+  r = await tool("move_content", { id: "twin-p01", to_track: "twin2" });
+  ok(r.data.already_done === true && r.data.id === "twin2-p01", "move_content repeated: says where it went", r.data);
+  await tool("delete_content", { id: "twin2-p01" });
+  r = await tool("delete_content", { id: "twin2-p01" });
+  ok(r.data.ok && r.data.already_done === true, "delete_content repeated: already done", r.data);
 }
 
 console.log("delete");

@@ -91,7 +91,7 @@ ok(t.text.includes("wp_trim_words") && t.text.includes("accept"), "read back in 
 
 console.log("order, edit, list, move, delete");
 const second = { ...lab(), id: "ai-lab91" };
-await tool("upsert_lab", { lab: second, tier: "free", sort: 10 });
+await tool("upsert_lab", { lab: second, tier: "free", sort: 10, again: true });
 t = await tool("list_content", { kind: "lab", track: "ai" });
 ok(t.text.indexOf('"ai-lab91"') > 0 && t.text.indexOf('"ai-lab91"') < t.text.indexOf('"ai-lab90"') && !t.text.includes("hp-p01"), "the labs of a track, in their order", t.data);
 const renamed = lab(); renamed.ar = "ملخصات أقصر"; question(renamed, "fields").fields[0].accept.push("55 words");
@@ -106,7 +106,7 @@ ok(r.status !== 200, "a draft is not shown", r);
 await tool("set_tier", { id: "ai-lab90", tier: "pro" });
 r = await site("content/item/ai-lab90");
 ok(r.status !== 200 && !JSON.stringify(r.body).includes("wp_trim_words"), "a pro one does not open for a visitor", r);
-t = await tool("upsert_lab", { lab: { ...lab(), id: "wd-lab01", new_track: { id: "wd", name: "تصميم المواقع", desc: "شغل حقيقي" } } });
+t = await tool("upsert_lab", { lab: { ...lab(), id: "wd-lab01", new_track: { id: "wd", name: "تصميم المواقع", desc: "شغل حقيقي" } }, again: true });
 ok(t.data.ok === true, "a lab opens its own new track", t.data);
 t = await tool("move_content", { id: "wd-lab01", to_track: "ai", acknowledge_id_change: true });
 ok(t.data.ok === true && JSON.stringify(t.data).includes("ai-lab01"), "moved to another track", t.data);

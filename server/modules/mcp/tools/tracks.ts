@@ -1,7 +1,8 @@
 import { refuseAll } from "../../../core/refusal.ts";
+import { alreadyDone } from "../../repeats/index.ts";
 import { TRACK_ICONS } from "../../tracks/index.ts";
 import { similarNotice } from "../notices.ts";
-import { READ_ONLY, STR, type Tool } from "../tool.ts";
+import { AGAIN, READ_ONLY, STR, type Tool } from "../tool.ts";
 
 export const trackTools: Tool[] = [
   { name: "create_track", title: "Create a new track (section)",
@@ -14,9 +15,12 @@ export const trackTools: Tool[] = [
       icon: STR(`Optional icon, one of: ${TRACK_ICONS.join(", ")}.`),
       color: STR("Optional #RRGGBB."),
       order: { type: "integer", description: "Position among extra tracks. Omit = last." },
-      metadata: { type: "object" } } },
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+      metadata: { type: "object" }, again: AGAIN } },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: async ({ services }, a) => {
+      const same = (await services.tracks.book()).created.find(t => t.id === a.id && typeof a.name === "string" && t.name === a.name.trim());
+      if (same) return { ...alreadyDone({ ok: true, created: false, track: same }, same.created_at),
+        next: `This track already exists: do not create another one. Upload its items with ids "${same.id}-p01" (grammar: t:"${same.id}").` };
       const track = await services.tracks.create(a);
       const similar = similarNotice(await services.library.similar(`${track.name} ${track.desc}`, { track: track.id }));
       const noSkill = typeof track.metadata?.skill !== "string";

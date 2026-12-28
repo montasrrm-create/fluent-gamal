@@ -1,9 +1,10 @@
 import { refuse } from "../../../core/refusal.ts";
+import { fingerprint } from "../../repeats/index.ts";
 import type { ContentFilter, Status, Tier } from "../../content/index.ts";
 import { previewUrl } from "../links.ts";
 import { uploadAnswer } from "../notices.ts";
-import type { JsonObject } from "../../../core/http/request.ts";
-import { ID, STR, type Tool } from "../tool.ts";
+import { isObject, type JsonObject } from "../../../core/http/request.ts";
+import { AGAIN, ID, isAgain, STR, type Tool, type ToolContext } from "../tool.ts";
 
 const IDS = { type: "array", items: { type: "string" }, description: "Several ids at once (up to 100), instead of id." };
 /** one id or a list of them, without repeats */
@@ -12,7 +13,22 @@ function idsOf({ id, ids }: JsonObject): string[] {
   if (!all.length || all.length > 100) throw refuse("send id, or ids: a list of 1 to 100 content ids");
   return all;
 }
-const patchKeys = ["id", "fields", "edits", "remove", "append", "publish", "tier", "sort", "dry_run"];
+const patchKeys = ["id", "fields", "edits", "remove", "append", "publish", "tier", "sort", "dry_run", "again"];
+
+/** a second run of these adds or removes something more; the rest only set a value again */
+function adds({ edits, remove, append }: JsonObject): boolean {
+  return remove !== undefined || append !== undefined || (Array.isArray(edits) && edits.some(e => isObject(e) && e.find !== undefined));
+}
+async function patchItem({ services, origin }: ToolContext, a: JsonObject): Promise<JsonObject> {
+  const id = String(a.id), changes = { fields: a.fields, edits: a.edits, remove: a.remove, append: a.append }, options = { publish: a.publish, tier: a.tier, sort: a.sort };
+  const dry = a.dry_run === true, run = async () => uploadAnswer(origin, await services.publishing.patch(id, changes, options, dry), null);
+  if (dry || !adds(a)) return run();
+  return services.repeats.once(`patch|${id}|${await fingerprint({ ...changes, ...options })}`, isAgain(a.again), run);
+}
+/** an id that is gone because this very call already moved or deleted it */
+async function goneBefore({ services }: ToolContext, id: string, key: string): Promise<JsonObject | null> {
+  return await services.curation.exists(id) ? null : services.repeats.recall(key);
+}
 
 export const managingTools: Tool[] = [
   { name: "patch_content", title: "Change a few parts of an uploaded item",
@@ -23,13 +39,12 @@ export const managingTools: Tool[] = [
       remove: { type: "array", items: { type: "string" }, description: "Entries to delete, e.g. [\"glossary[78]\", \"quiz[1]\"]." },
       append: { type: "object", description: "Entries added to a list, e.g. {\"glossary\": [{\"en\": \"cat\", \"ar\": \"قطة\"}]}." },
       publish: { type: "boolean", description: "Omit: status unchanged." }, tier: { type: "string", enum: ["free", "pro"] }, sort: { type: "integer" },
-      dry_run: { type: "boolean", description: "true = only check, nothing saved." } } },
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-    run: async ({ services, origin }, a) => {
+      dry_run: { type: "boolean", description: "true = only check, nothing saved." }, again: AGAIN } },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: (ctx, a) => {
       const unknown = Object.keys(a).filter(k => !patchKeys.includes(k));
       if (unknown.length) throw refuse(`not arguments of patch_content: ${unknown.join(", ")}. Put changed fields inside "fields". Nothing was changed.`);
-      const done = await services.publishing.patch(String(a.id), { fields: a.fields, edits: a.edits, remove: a.remove, append: a.append }, { publish: a.publish, tier: a.tier, sort: a.sort }, a.dry_run === true);
-      return uploadAnswer(origin, done, null);
+      return patchItem(ctx, a);
     } },
   { name: "get_next_id", title: "Next free id in a track",
     description: "The id for a new lesson, article or lab of a track (grammar units are named g-p-<slug>, not numbered).",
@@ -53,16 +68,20 @@ export const managingTools: Tool[] = [
     inputSchema: { type: "object", additionalProperties: false, required: ["id", "to_track"], properties: {
       id: ID, to_track: STR("Existing destination track id."),
       acknowledge_id_change: { type: "boolean", description: "Required for a PUBLISHED lesson, article or lab." } } },
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-    run: async ({ services, origin }, a) => {
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: async (ctx, a) => {
+      const { services, origin } = ctx, key = `move|${String(a.id)}|${String(a.to_track)}`, earlier = await goneBefore(ctx, String(a.id), key);
+      if (earlier) return earlier;
       const id = String(a.id), moved = await services.curation.move(id, String(a.to_track), a.acknowledge_id_change === true);
       if (!moved) {
         const { track, status } = await services.curation.get(id);
         return { ok: true, moved: false, note: `"${id}" is already in track "${track}"`, id, track, status };
       }
       const { from, to, trackName } = moved;
-      return { ok: true, verified: true, moved: true, old_id: from.id, id: to.id, kind: to.kind, from_track: from.track, track: to.track,
+      const answer = { ok: true, verified: true, moved: true, old_id: from.id, id: to.id, kind: to.kind, from_track: from.track, track: to.track,
         track_name: trackName, status: to.status, tier: to.tier, sort: to.sort, preview_url: previewUrl(origin, to.kind, to.id) };
+      await services.repeats.remember(key, answer);
+      return answer;
     } },
   { name: "set_status", title: "Publish / unpublish",
     description: "Set one item (id) or several (ids) to 'published' (learners see them) or 'draft' (hidden).",
@@ -86,8 +105,12 @@ export const managingTools: Tool[] = [
     description: "Permanently delete an uploaded item, only when the owner explicitly asked (to hide, use set_status draft).",
     inputSchema: { type: "object", additionalProperties: false, required: ["id"], properties: { id: ID } },
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
-    run: async ({ services }, a) => {
-      await services.curation.remove(String(a.id));
-      return { ok: true, deleted: a.id };
+    run: async (ctx, a) => {
+      const { services } = ctx, id = String(a.id), earlier = await goneBefore(ctx, id, `delete|${id}`);
+      if (earlier) return earlier;
+      await services.curation.remove(id);
+      await services.repeats.forget(`patch|${id}|`);
+      await services.repeats.remember(`delete|${id}`, { ok: true, deleted: id });
+      return { ok: true, deleted: id };
     } },
 ];

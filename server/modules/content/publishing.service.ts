@@ -3,12 +3,16 @@ import type { JsonObject } from "../../core/http/request.ts";
 import { refuse, refuseAll } from "../../core/refusal.ts";
 import { GRAMMAR_ID, metaOf, normalizeContent, sizeError, type FixSummary, type Kind } from "../authoring/index.ts";
 import type { Track, TrackInput, TracksService } from "../tracks/index.ts";
+import { stable } from "../repeats/index.ts";
 import type { ContentRepository, ContentRow, NewContent, Tier } from "./content.repository.ts";
 import { applyChanges, type Changes } from "./patch.ts";
 import { optionErrors, takeNewTrack, validate, type UploadOptions } from "./upload.ts";
 
-export interface Uploaded { row: ContentRow; created: boolean; createdTrack: Track | null; trackName: string | null; fixed: FixSummary | null; dryRun?: true }
+export interface Uploaded { row: ContentRow; created: boolean; createdTrack: Track | null; trackName: string | null; fixed: FixSummary | null; dryRun?: true; /** already stored exactly like this: nothing was written */ unchanged?: true }
 const HINT = { hint: "Fix every error above and send the full object again. See get_authoring_guide." };
+
+/** an item without its own id and track number: two of these that match are the same content twice */
+const body = (data: JsonObject): string => stable({ ...data, id: undefined, t: undefined });
 
 /** new items: published, Pro, last in their track; existing items keep what they have */
 function toRow(kind: Kind, obj: JsonObject, existing: ContentRow | null, { publish, tier, sort }: UploadOptions): Omit<NewContent, "sort"> & { sort?: number } {
@@ -19,6 +23,21 @@ function toRow(kind: Kind, obj: JsonObject, existing: ContentRow | null, { publi
 
 /** an upload that passed every check */
 interface Passed { kind: Kind; obj: JsonObject; newTrack: TrackInput | null; book: Awaited<ReturnType<TracksService["book"]>> }
+
+/** a repeated upload that only got a new id would leave the learners two copies */
+async function refuseCopy(repo: ContentRepository, kind: Kind, obj: JsonObject): Promise<void> {
+  const { title } = metaOf(kind, obj), wanted = body(obj);
+  for (const item of (await repo.list({ kind })).filter(i => i.title === title)) {
+    const row = await repo.get(item.id);
+    if (row && body(normalizeContent(JSON.parse(row.data) as JsonObject).data as JsonObject) === wanted)
+      throw refuseAll([`already done: exactly this ${kind} is already stored as "${row.id}" (${row.status}, track "${row.track}"). Do NOT upload it again; tell the owner it is there. Only if the owner wants a second copy, send again:true.`]);
+  }
+}
+/** the same object with the same options as what is stored: a repeat */
+function sameAs(kind: Kind, obj: JsonObject, existing: ContentRow, options: UploadOptions): boolean {
+  const would = toRow(kind, obj, existing, options);
+  return would.status === existing.status && would.tier === existing.tier && would.sort === existing.sort && stable(obj) === stable(JSON.parse(existing.data));
+}
 
 export const publishingService = (repo: ContentRepository, tracks: TracksService) => {
   /** what the validator cannot know: is the linked drill there, is the id free, does the track stay the same */
@@ -71,8 +90,11 @@ export const publishingService = (repo: ContentRepository, tracks: TracksService
       const clean = normalizeContent(input), { obj, newTrack, book } = await check(kind, clean.data, options);
       const existing = await repo.get(obj.id as string);
       await storedProblems(kind, obj, existing);
+      if (!existing && options.again !== true && options.again !== "true") await refuseCopy(repo, kind, obj);
       // every check has passed; a dry run says what would be stored and writes nothing
       if (dryRun) return { ...await preview(kind, obj, existing, options), trackName: newTrack?.name ?? book.nameOf(metaOf(kind, obj).track), fixed: clean.summary };
+      if (existing && !newTrack && sameAs(kind, obj, existing, options))
+        return { row: existing, created: false, createdTrack: null, trackName: book.nameOf(existing.track), fixed: clean.summary, unchanged: true };
       return { ...await write({ kind, obj, newTrack, book }, existing, options), fixed: clean.summary };
     },
   };

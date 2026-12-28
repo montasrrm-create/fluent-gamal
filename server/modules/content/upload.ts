@@ -3,7 +3,7 @@ import { isObject, type JsonObject } from "../../core/http/request.ts";
 import { validateArticle, validateGrammar, validateLab, validateLesson, type Checked, type CheckOptions, type Kind } from "../authoring/index.ts";
 import type { TrackBook, TrackInput, TracksService } from "../tracks/index.ts";
 
-export interface UploadOptions { publish?: unknown; tier?: unknown; sort?: unknown }
+export interface UploadOptions { publish?: unknown; tier?: unknown; sort?: unknown; /** true = a second copy on purpose */ again?: unknown }
 
 export const validate = (kind: Kind, obj: unknown, trackIds: string[], options?: CheckOptions): Checked =>
   ({ lesson: validateLesson, grammar: validateGrammar, article: validateArticle, lab: validateLab })[kind](obj, trackIds, options);
