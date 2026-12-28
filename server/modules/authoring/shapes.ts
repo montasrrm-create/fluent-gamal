@@ -76,9 +76,9 @@ export function uploadSchemas(icons: string[]): Record<Kind, JsonObject> {
       rule: text("Full Arabic explanation in HTML: <p>, <ul><li>, <div class=\"formula\">"), ex: list("Optional 1-6 English sentences"),
       items: list(`6-60 rows ["English sentence with {answer}", [3-5 wrong options], "Arabic meaning", "${WHY_AR}"]`), new_track } },
     article: { type: "object", required: REQUIRED.article, properties: {
-      id: text("<track id>-a01"), ar: text("Arabic title"), lvl: level, min: { type: "integer", description: "Reading minutes, 1-30" }, intro: text("Arabic opening, 1-2 lines"),
+      id: text("<track id>-a01"), ar: text("Arabic title"), lvl: level, min: { type: "integer", description: "Reading minutes, 1-30" }, intro: text("Arabic opening, 1-2 lines, plain text (no HTML)"),
       title: text("English title"), text: text("English, 800-8000 characters, paragraphs split by a blank line"),
-      glossary: list("[{en, ar, split?, mark?, in?}]: the Arabic meaning of EVERY word of text, small ones too (on, was, her); a phrasal verb or expression is ONE entry; mark:true on at least 5 useful expressions"),
+      glossary: list('The Arabic meaning of EVERY word of text, small ones too (in, on, was, are). A phrasal verb or expression is ONE entry, split:true if its parts are apart in the text; mark:true on 5+ useful ones; en must appear in text. e.g. [{"en":"run back","ar":"يرجع جري","split":true,"mark":true},{"en":"in","ar":"في"}]'),
       sentences: list("Optional [{en, ar, note?}]: sentences that only make sense as a whole"), new_track } },
     lab: labSchema(new_track),
   };

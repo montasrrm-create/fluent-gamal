@@ -5,7 +5,7 @@ import { READ_ONLY, STR, type Tool } from "../tool.ts";
 
 export const trackTools: Tool[] = [
   { name: "create_track", title: "Create a new track (section)",
-    description: "Create the track of a NEW subject (every new subject gets its own track; a track is a Bit Skill on the certificate). Then upload its items with ids '<id>-p01' (grammar: t:'<id>').",
+    description: "Create the track of a NEW subject: every new subject gets its own track, never an existing one unless the owner asked. A track is a Bit Skill on the certificate. Then upload its items with ids '<id>-p01' (grammar: t:'<id>').",
     inputSchema: { type: "object", additionalProperties: false, required: ["id", "name"], properties: {
       id: STR("ONE readable lowercase English word, 2-12 letters/digits, not an abbreviation, e.g. callcenter. Never changes."),
       name: STR("Name learners see (Egyptian Arabic)."),
@@ -45,6 +45,7 @@ export const trackTools: Tool[] = [
     annotations: READ_ONLY,
     run: async ({ services }, { topic, exclude_track, include_all_tracks }) => {
       if (typeof topic !== "string" || topic.trim().length < 2) throw refuseAll(["topic: the new subject / title (at least 2 characters)"]);
-      return { ok: true, topic, ...await services.library.similar(topic, { track: typeof exclude_track === "string" ? exclude_track : null }, include_all_tracks === true) };
+      return { ok: true, topic, next: "A new subject gets its OWN track (create_track), even when an existing one looks close; use an existing track only if the owner asked for it.",
+        ...await services.library.similar(topic, { track: typeof exclude_track === "string" ? exclude_track : null }, include_all_tracks === true) };
     } },
 ];
