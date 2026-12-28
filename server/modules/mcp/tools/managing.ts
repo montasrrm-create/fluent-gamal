@@ -12,14 +12,15 @@ function idsOf({ id, ids }: JsonObject): string[] {
   if (!all.length || all.length > 100) throw refuse("send id, or ids: a list of 1 to 100 content ids");
   return all;
 }
-const patchKeys = ["id", "fields", "edits", "append", "publish", "tier", "sort", "dry_run"];
+const patchKeys = ["id", "fields", "edits", "remove", "append", "publish", "tier", "sort", "dry_run"];
 
 export const managingTools: Tool[] = [
   { name: "patch_content", title: "Change a few parts of an uploaded item",
-    description: "Fix a title, a typo or one question, or add glossary words, without sending the whole object again. The result passes the same checks as an upload. Status, plan and order stay unless sent.",
+    description: "Fix a title, a typo, one sentence or question, or add/remove list entries, without sending the whole object again. The result passes the same checks as an upload. Status, plan and order stay unless sent.",
     inputSchema: { type: "object", additionalProperties: false, required: ["id"], properties: { id: ID,
       fields: { type: "object", description: "Top-level fields replaced whole, e.g. {\"ar\": \"عنوان\"}; null removes an optional one." },
-      edits: { type: "array", items: {}, description: "[{path, value}] for one value inside, e.g. path \"words[2][3]\", \"quiz[0][0]\", \"story.title\" (positions from 0)." },
+      edits: { type: "array", items: {}, description: "[{path, value, find?}], e.g. path \"words[2][3]\" (positions from 0). One sentence of a long text: {path: \"text\", find: old sentence, value: new one}." },
+      remove: { type: "array", items: { type: "string" }, description: "Entries to delete, e.g. [\"glossary[78]\", \"quiz[1]\"]." },
       append: { type: "object", description: "Entries added to a list, e.g. {\"glossary\": [{\"en\": \"cat\", \"ar\": \"قطة\"}]}." },
       publish: { type: "boolean", description: "Omit: status unchanged." }, tier: { type: "string", enum: ["free", "pro"] }, sort: { type: "integer" },
       dry_run: { type: "boolean", description: "true = only check, nothing saved." } } },
@@ -27,7 +28,7 @@ export const managingTools: Tool[] = [
     run: async ({ services, origin }, a) => {
       const unknown = Object.keys(a).filter(k => !patchKeys.includes(k));
       if (unknown.length) throw refuse(`not arguments of patch_content: ${unknown.join(", ")}. Put changed fields inside "fields". Nothing was changed.`);
-      const done = await services.publishing.patch(String(a.id), { fields: a.fields, edits: a.edits, append: a.append }, { publish: a.publish, tier: a.tier, sort: a.sort }, a.dry_run === true);
+      const done = await services.publishing.patch(String(a.id), { fields: a.fields, edits: a.edits, remove: a.remove, append: a.append }, { publish: a.publish, tier: a.tier, sort: a.sort }, a.dry_run === true);
       return uploadAnswer(origin, done, null);
     } },
   { name: "get_next_id", title: "Next free id in a track",

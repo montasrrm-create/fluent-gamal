@@ -45,7 +45,7 @@ function uploadRefused({ tool, args, out, errors }: Failure): boolean {
   if (fields.size && !out.correct_call) out.correct_shape = Object.fromEntries([...fields].map(f => [f, shapes[f]]));
   delete out.hint;
   if (patch) {
-    out.next = "Nothing was saved. The errors are about the whole item after your change (older items must be completed too). Fix them all in one patch_content call with fields, edits or append; dry_run:true checks first.";
+    out.next = "Nothing was saved. The errors are about the whole item after your change (older items must be completed too). Fix them all in one patch_content call with fields, edits, remove or append; dry_run:true checks first.";
     return true;
   }
   out.next = `Nothing was saved, so nothing needs undoing. Fix the ${errors.length === 1 ? "error" : `${errors.length} errors`} above in one go, then call ${tool.name} once with the FULL object (not only the changed parts). ` +

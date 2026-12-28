@@ -6,7 +6,7 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { api, contentRoute, exampleGrammar, exampleLesson, ICON_NAMES, mcp, subscriptionRoute, TRACK_ICONS, validateGrammar, validateLesson } from "./lib/server.mjs";
+import { api, contentRoute, exampleArticle, exampleGrammar, exampleLesson, ICON_NAMES, mcp, subscriptionRoute, TRACK_ICONS, validateGrammar, validateLesson } from "./lib/server.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -122,6 +122,8 @@ ok(r.body.result.tools.every(t => t.description && t.inputSchema && t.inputSchem
 let t = await tool("get_authoring_guide", {});
 ok(t.text.includes("hp-p01") && t.text.includes("g-p-phrasal-2") && t.text.includes('"ar": "عمري ما هستسلم"') && t.text.includes(`${HOST}/lesson.html?id=`) && /emoji/i.test(t.text), "get_authoring_guide: examples + rules + host preview URL");
 t = await tool("list_tracks", {});
+ok(t.data.length >= 7 && t.data[0].counts.builtin > 0 && !t.data[0].builtin_lessons && !t.data[0].uploaded && JSON.stringify(t.data).length < 200 * t.data.length, "list_tracks: counts only by default", t.data[0]);
+t = await tool("list_tracks", { detail: true });
 ok(t.data.length >= 7 && t.data[0].builtin_lessons.length > 0 && t.data.some(x => x.id === "sl" && x.explicit), "list_tracks");
 
 console.log("validators accept the real built-in examples");
@@ -558,6 +560,38 @@ console.log("shorter schemas, paging, dry run, patch, bulk, next id");
   await tool("create_track", { id: "slangy", name: "السلانج وكلام الشارع", skill: "Street Slang", desc: "كلام الشارع" });
   ok(!(await found("تحسين المحادثة")).similar_tracks.some(x => x.id === "slangy"), "«وكلام الشارع» is slang, not speaking");
   ok(!(await found("Gardening for beginners")).similar, "an unrelated subject stays unrelated");
+}
+
+console.log("patch: remove and part of a text; general words in the overlap check");
+{
+  const article = { ...exampleArticle, id: "hp-a09" };
+  let r = await tool("upsert_article", { article, publish: false });
+  ok(r.data.ok, "a draft article to patch", r.data);
+  const read = async () => (await tool("get_content", { id: "hp-a09" })).data.data;
+  const stored = await read(), sentence = stored.text.split(". ")[0];
+  r = await tool("patch_content", { id: "hp-a09", append: { glossary: [{ en: "Sara", ar: "تكرار" }] } , dry_run: true });
+  const last = stored.glossary.length;
+  r = await tool("patch_content", { id: "hp-a09", edits: [{ path: "text", find: sentence, value: sentence }], fields: { ar: "عنوان جديد" } });
+  ok(r.data.ok && (await read()).text === stored.text, "edits.find replaces only that part", r.data);
+  for (const [bad, find] of [["a part that is not there", "no such words here"], ["a part that appears twice", "the"]]) {
+    r = await tool("patch_content", { id: "hp-a09", edits: [{ path: "text", find, value: "x" }] });
+    ok(r.res.isError && r.data.errors.some(e => e.startsWith("edits[0]")), "find refuses " + bad, r.data);
+  }
+  r = await tool("patch_content", { id: "hp-a09", edits: [{ path: "glossary[0].ar", value: "معنى جديد" }], remove: [`glossary[${last}]`] });
+  ok(r.res.isError && r.data.errors.some(e => e.startsWith("remove[0]")), "remove refuses a place that is not there", r.data);
+  r = await tool("patch_content", { id: "hp-a09", append: { glossary: [{ en: stored.glossary[0].en, ar: "زيادة", in: stored.text.slice(0, 20) }] }, dry_run: true });
+  r = await tool("patch_content", { id: "hp-a09", remove: ["glossary[0]"] });
+  ok(r.res.isError || (await read()).glossary.length === last - 1, "remove passes the article checks", r.data);
+  r = await tool("upsert_lesson", { lesson: { ...exampleLesson(), id: "hp-p90" }, publish: false });
+  const quiz = (await tool("get_content", { id: "hp-p90" })).data.data.quiz;
+  r = await tool("patch_content", { id: "hp-p90", remove: ["quiz[0]", "quiz[2]"] });
+  const left = (await tool("get_content", { id: "hp-p90" })).data.data.quiz;
+  ok(quiz.length >= 4 ? r.data.ok && JSON.stringify(left) === JSON.stringify(quiz.filter((_, i) => i !== 0 && i !== 2)) : r.res.isError, "remove takes several places by their original positions", { quiz: quiz.length, left: left.length, r: r.data });
+  for (const id of ["hp-a09", "hp-p90"]) await tool("delete_content", { id });
+
+  await tool("create_track", { id: "friday", name: "يوم الجمعة في السوق", skill: "Market Haggling", desc: "يوم الجمعة" });
+  const s = (await tool("check_content_similarity", { topic: "حكاية يوم والجمعة اللي ضاعت" })).data;
+  ok(!s.similar, "«يوم» and «جمعة» alone are no overlap", s.similar_tracks);
 }
 
 console.log("delete");

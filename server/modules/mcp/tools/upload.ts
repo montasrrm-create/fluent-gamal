@@ -33,7 +33,7 @@ export const uploadTools: Tool[] = [
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: (ctx, a) => upload(ctx, "grammar", a.unit, a) },
   { name: "upsert_article", title: "Create or replace a reading article (قراءة)",
-    description: "Save a reading article (قراءة): English text where every word can be tapped for the Arabic meaning you write. Shape: get_authoring_guide section C.",
+    description: "Save a reading article (قراءة): an English text of 800-8000 characters where every word can be tapped for the Arabic meaning you write. Shape: get_authoring_guide section C.",
     inputSchema: { type: "object", additionalProperties: false, required: ["article"], properties: {
       article: SCHEMAS.article,
       ...UPSERT_OPTS } },

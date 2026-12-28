@@ -11,12 +11,27 @@ const builtinUnits = (track: string) => BUILTIN_GRAMMAR.filter(g => g.t === trac
 /** what to leave out: the new subject's own track and/or the item itself */
 export interface Exclude { track?: string | null; item?: string; keepOwnItems?: boolean }
 
+/** every track with its description and every item in it */
+async function everything(repo: ContentRepository, tracks: TracksService) {
+  const book = await tracks.book(), { created } = book, all = await repo.list();
+  const uploaded = (track: string) => all.filter(u => u.track === track).map(({ id, kind, title, level, status, tier, sort }) => ({ id, kind, title, level, status, tier, sort }));
+  return [...TRACKS_INFO.map(t => ({ ...t, skill: book.skillOf(t.id), builtin: true, builtin_lessons: builtinLessons(t.id), builtin_grammar_units: builtinUnits(t.id), uploaded: uploaded(t.id) })),
+    ...created.map(({ id, name, desc, icon, color, sort }) => ({ id, name, skill: book.skillOf(id), desc, icon, color, sort, builtin: false, uploaded: uploaded(id) }))];
+}
+type FullTrack = Awaited<ReturnType<typeof everything>>[number];
+/** one track as a few numbers: the whole list stays short however much is uploaded */
+function counted(t: FullTrack) {
+  const count = (status: string) => t.uploaded.filter(u => u.status === status).length;
+  const builtin = "builtin_lessons" in t ? t.builtin_lessons.length + t.builtin_grammar_units.length : 0;
+  return { id: t.id, name: t.name, skill: t.skill, builtin: t.builtin, ...("explicit" in t && t.explicit ? { explicit: true } : {}),
+    counts: { builtin, published: count("published"), draft: count("draft") } };
+}
+
 export const libraryService = (repo: ContentRepository, tracks: TracksService) => ({
-  async overview() {
-    const book = await tracks.book(), { created } = book, all = await repo.list();
-    const uploaded = (track: string) => all.filter(u => u.track === track).map(({ id, kind, title, level, status, tier, sort }) => ({ id, kind, title, level, status, tier, sort }));
-    return [...TRACKS_INFO.map(t => ({ ...t, builtin: true, builtin_lessons: builtinLessons(t.id), builtin_grammar_units: builtinUnits(t.id), uploaded: uploaded(t.id) })),
-      ...created.map(({ id, name, desc, icon, color, sort }) => ({ id, name, skill: book.skillOf(id), desc, icon, color, sort, builtin: false, uploaded: uploaded(id) }))];
+  /** every track with counts; detail = also its description and every item in it */
+  async overview(detail = false) {
+    const all = await everything(repo, tracks);
+    return detail ? all : all.map(counted);
   },
   async track(id: string) {
     const book = await tracks.book(), builtin = TRACKS_INFO.find(t => t.id === id), own = book.created.find(t => t.id === id);

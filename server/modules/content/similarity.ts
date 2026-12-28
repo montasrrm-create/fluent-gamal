@@ -8,7 +8,9 @@ export interface KnownItem { id: string; track: string; title: string; status: s
 /** words that say nothing about the subject */
 const STOP = new Set(("a an the and or of for to in on at with by from is are be your you my our their how what why who can cant dont " +
   "english lesson lessons unit units track course learn learning learner learners practice practise improve better basic basics beginner beginners level people " +
-  "اللي ده دي دول في على من عن مع ال و او أو الى إلى لـ ب ك درس دروس وحدة قسم مسار انجليزي إنجليزي الانجليزي الإنجليزي بالانجليزي ليه ازاي يعني مش").split(" "));
+  "اللي ده دي دول في على من عن مع ال و او أو الى إلى لـ ب ك درس دروس وحدة قسم مسار انجليزي إنجليزي الانجليزي الإنجليزي بالانجليزي ليه ازاي يعني مش " +
+  "يوم اليوم ايام ليلة ليلة صبح مرة اول اخر قبل بعد لما كل حد مين فين امتى حكاية قصة واحد واحدة حاجة سبت جمعة الجمعة خميس اتنين تلات اربع " +
+  "day days night morning time first last story new one get got friday saturday sunday monday tuesday wednesday thursday").split(" "));
 
 /** the same text in one spelling: no harakat, one alef, one ya, one ha */
 export const fold = (s: string): string => s.toLowerCase()
@@ -39,7 +41,7 @@ export function terms(text: string): Set<string> {
   for (const w of t.split(" ")) {
     const concept = w && !STOPPED.has(w) ? conceptOf(w) : undefined;
     if (concept) out.add(concept);
-    else if (w.length >= 3 && !STOPPED.has(w)) out.add(stem(w));
+    else if (w.length >= 3 && !forms(w).some(f => STOPPED.has(f))) out.add(stem(w));   // «والجمعة» is as empty as «جمعة»
   }
   return out;
 }

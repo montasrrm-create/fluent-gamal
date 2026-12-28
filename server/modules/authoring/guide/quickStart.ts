@@ -11,7 +11,7 @@ Lesson with its own drill: upload the grammar unit first, then the lesson with "
 
 ## Small jobs (no need to send a whole object)
 - Not sure an upload will pass: add "dry_run": true to any upsert_*: every error (and every missing article meaning) is listed and nothing is saved.
-- Fix a title, a typo, one question or a few meanings in a stored item: patch_content {"id":"hp-p01","edits":[{"path":"quiz[0][0]","value":"..."}],"fields":{"ar":"..."},"append":{"glossary":[...]}}. It passes the same checks as an upload.
+- Fix a title, a typo, one question or a few meanings in a stored item: patch_content {"id":"hp-p01","edits":[{"path":"quiz[0][0]","value":"..."}],"fields":{"ar":"..."},"remove":["glossary[78]"],"append":{"glossary":[...]}}. One sentence of a long text: {"path":"text","find":"old sentence","value":"new one"}. It passes the same checks as an upload.
 - Publish, hide or re-plan several items: set_status / set_tier with "ids": ["br-p05","br-p06"].
 - The next free id: get_next_id {"track":"st","kind":"lesson"}. Find an item: list_content {"query":"...","summary":true}.
 

@@ -13,9 +13,9 @@ export const readingTools: Tool[] = [
     inputSchema: { type: "object", additionalProperties: false, properties: { kind: { type: "string", enum: [...KINDS], description: "Omit for all four." } } }, annotations: READ_ONLY,
     run: async ({ services, origin }, { kind }) => authoringGuide(origin, (await services.tracks.book()).created.map(({ id, name, desc }) => ({ id, name, desc })), KINDS.find(k => k === kind)) },
   { name: "list_tracks", title: "List tracks",
-    description: "All tracks with their lessons and units (titles, status). Call before creating anything.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false }, annotations: READ_ONLY,
-    run: ({ services }) => services.library.overview() },
+    description: "Every track: id, name, skill and how many items it has (built-in, published, draft). Call before creating anything. Titles: list_content or get_track.",
+    inputSchema: { type: "object", additionalProperties: false, properties: { detail: { type: "boolean", description: "true = also descriptions and every item (very long)." } } }, annotations: READ_ONLY,
+    run: ({ services }, { detail }) => services.library.overview(detail === true || detail === "true") },
   { name: "list_content", title: "List uploaded content",
     description: "Uploaded lessons, grammar units, articles and labs with status, tier, order and track. The list is long: narrow it with query or track, and/or send summary:true or limit.",
     inputSchema: { type: "object", additionalProperties: false, properties: {
