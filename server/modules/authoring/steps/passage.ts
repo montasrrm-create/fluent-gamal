@@ -5,7 +5,7 @@ import { ARABIC, type Report } from "../report.ts";
 import { DICTIONARY } from "../shared/passage/dictionary.gen.ts";
 import { GLOSSARY_MAX, passageProblems, SENTENCES_MAX, TEXT_MAX, TEXT_MIN } from "../shared/passage/problems.gen.ts";
 import type { GlossaryEntry, SentenceEntry } from "../shared/passage/types.gen.ts";
-import { example, objectSchema, type LessonStep } from "../step.ts";
+import { objectSchema, type LessonStep } from "../step.ts";
 import { passageExample } from "./passageExample.ts";
 
 const shape = { title: "English title", text: "300-8000 characters. Paragraphs split by a blank line...",
@@ -67,7 +67,7 @@ export function checkTappable(value: JsonObject, report: Report, { at, min, plai
 
 export const passage: LessonStep = {
   key: "passage", shape,
-  schema: objectSchema(`Optional long passage with every word tappable: ${example(shape)}. See get_authoring_guide.`),
+  schema: objectSchema("Optional long tap-any-word text {title, text, glossary: [{en, ar}], sentences?}; see get_authoring_guide"),
   guide: `- passage (optional): {title, text, glossary, sentences?}: a long English passage (${TEXT_MIN}–${TEXT_MAX} characters, paragraphs separated by a blank line) in
   which the learner taps ANY word to see its Arabic meaning. Plain text, no [ ] links needed. Use it for a long text INSIDE a lesson; reading for its own sake is an article (section C).
   glossary = [{"en": unit in base form, "ar": Arabic meaning, "split"?: true, "forms"?: [...], "note"?: Arabic}], 1–${GLOSSARY_MAX} entries.

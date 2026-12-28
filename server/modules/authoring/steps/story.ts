@@ -1,6 +1,6 @@
 // {title, text}: an original English story; lesson words are linked as [shown] or [shown|word].
 import type { Report } from "../report.ts";
-import { example, objectSchema, type LessonStep } from "../step.ts";
+import { objectSchema, type LessonStep } from "../step.ts";
 import { englishKeys } from "./words.ts";
 
 const LINK = /\[([^\]|]+)(?:\|([^\]]+))?\]/g;
@@ -26,7 +26,7 @@ function checkLinks(text: string, words: Set<string>, gloss: Set<string>, report
 
 export const story: LessonStep = {
   key: "story", shape,
-  schema: objectSchema(`English story, at least 300 characters, lesson words linked in [brackets]: ${example(shape)}`),
+  schema: objectSchema(`{title, text}: English story, 300+ characters, lesson words linked as [word] or [shown form|word]`),
   guide: `- story (required, unless the lesson has a passage): {title: English title, text: an English story of at least 300 characters, as long as the story deserves}. Paragraphs separated by a blank line.
   Tappable lesson words: [word] when the shown text equals words[i][0], or [shown form|word] when it differs
   (e.g. [gave up|give up], [clues|clue]). The part after | must equal a words[i][0] exactly (case-insensitive).

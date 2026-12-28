@@ -8,7 +8,7 @@ import { TOOLS } from "./tools/index.ts";
 
 export interface ToolResult { content: { type: "text"; text: string }[]; isError?: true }
 const result = (o: unknown, isError = false): ToolResult =>
-  ({ content: [{ type: "text", text: typeof o === "string" ? o : JSON.stringify(o, null, 1) }], ...(isError ? { isError: true } : {}) });
+  ({ content: [{ type: "text", text: typeof o === "string" ? o : JSON.stringify(o) }], ...(isError ? { isError: true } : {}) });
 const withNotes = (o: JsonObject, notes: string[]): JsonObject => notes.length ? { ...o, auto_fixed: notes } : o;
 
 async function known({ services }: ToolContext): Promise<Known> {

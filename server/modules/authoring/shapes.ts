@@ -1,7 +1,7 @@
 // Correct shape of every field and the JSON schemas of the upload tools: what an app shows its model, and what an error shows next to it.
 import type { JsonObject } from "../../core/http/request.ts";
 import type { Kind } from "./common.ts";
-import { example, listSchema as list, textSchema as text } from "./step.ts";
+import { listSchema as list, textSchema as text } from "./step.ts";
 import { LESSON_STEPS } from "./steps/index.ts";
 
 const LEVEL = "\"A1\" | \"A2\" | \"B1\" | \"B2\"";
@@ -53,29 +53,33 @@ export const REQUIRED = {
 export const MINIMUM = { lesson: "words 4-14, gaps 3-10 (at least 2 different answers), quiz 2-8", grammar: "items 6-60 (aim for 12-20), 3-5 wrong options each", article: "text 800 characters, and a meaning for every word of it", lab: "2 steps, one question each; every option, field, pair and criterion explained" };
 
 const level = { type: "string", enum: ["A1", "A2", "B1", "B2"] };
+// One line each on purpose: these travel with every message of every conversation. The examples live in get_authoring_guide,
+// and a refused upload shows the correct shape of each wrong field (SHAPES above).
+const WHY_AR = "why (Arabic, required, full)";
 const labSchema = (new_track: JsonObject): JsonObject => ({ type: "object", required: REQUIRED.lab, properties: {
-  id: text(LAB.id), ar: text("Arabic title: the problem, not the technology."), lvl: level, min: { type: "integer", description: "Minutes, 3-90." }, intro: text("One or two Arabic lines that make the learner want to solve it."),
-  task: { type: "object", description: `The job, in English. ${example(LAB.task)}` }, words: list(`Optional words of the task. ${example(LAB.words)}`),
-  sources: list(`Every page the answers were taken from. ${example(LAB.sources)}`), checked: text("YYYY-MM-DD: the day you opened the pages and compared every answer."),
-  steps: list(`2-10 steps. skill: understand, find, extract, code, decide or explain. Question types: choice, fields, match, order, write. ${example(LAB.steps)}`), new_track } });
+  id: text("<track id>-lab01"), ar: text("Arabic title: the problem, not the technology"), lvl: level, min: { type: "integer", description: "Minutes, 3-90" }, intro: text("Arabic opening, 1-2 lines"),
+  task: { type: "object", description: "{title, text}: the job, in English" }, words: list("Optional [{en, ar}]: words of the task"),
+  sources: list("[{label, url}]: every page the answers came from"), checked: text("YYYY-MM-DD you checked the answers against the pages"),
+  steps: list("2-10 [{skill: understand|find|extract|code|decide|explain, title, lead, links?, quote?, code?, lesson?, questions: [...]}]. " +
+    "Question: {type:\"choice\", q, options:[{text, right?, why}]} | {type:\"fields\", q, hint, fields:[{label with ___, accept:[], why, wrong?:[{is:[], why}]}]} | " +
+    "{type:\"match\", q, hint, pairs:[{left, right, why}]} | {type:\"order\", q, hint, items:[], why} | {type:\"write\", q, words, criteria:[{name, need:[[synonyms]], tip}], model, why}"), new_track } });
 /** `icons` = the icon names a track can use */
 export function uploadSchemas(icons: string[]): Record<Kind, JsonObject> {
-  const new_track = { type: "object", description: `Only for a NEW subject: creates its track in this same call (no create_track needed). ${example(TRACK_SHAPE)}. icon: one of ${icons.join(", ")}.` };
+  const new_track = { type: "object", description: `NEW subject only, creates its track: {id, name, skill?, desc?, icon?, color?}. icon: ${icons.join("|")}` };
   return {
     lesson: { type: "object", required: REQUIRED.lesson, properties: {
-      id: text(LESSON_HEADER.id), ar: text("Lesson title in Arabic."), lvl: level, min: { type: "integer", description: "Minutes, 3-30." },
-      intro: text("Arabic opening above the story that makes the learner want to read it (optional)."), ...Object.fromEntries(LESSON_STEPS.map(s => [s.key, s.schema])),
-      drill: text("Optional grammar unit id: " + DRILL), new_track } },
+      id: text("<track id>-p01, e.g. cm-p12"), ar: text("Lesson title in Arabic (there is no title field)"), lvl: level, min: { type: "integer", description: "Minutes, 3-30" },
+      intro: text("Optional Arabic opening above the story"), ...Object.fromEntries(LESSON_STEPS.map(s => [s.key, s.schema])),
+      drill: text("Optional grammar unit id to practise, e.g. g-phr"), new_track } },
     grammar: { type: "object", required: REQUIRED.grammar, properties: {
-      id: text(GRAMMAR.id), t: text(GRAMMAR.t), lvl: level, en: text("English name of the rule."), ar: text("Arabic title."), hook: text("Arabic opening: a situation, a funny mistake or a question that makes the learner curious. Not a speech about importance."),
-      rule: text("The full explanation in Arabic, simple HTML, laid out: one idea per <p>, points in <ul><li>, formula in <div class=\"formula\">. As long as it needs to be understood; no filler."),
-      ex: list(`Optional: ${example(GRAMMAR.ex)}`),
-      items: list(`6-60, ["sentence with {answer}", [3-5 wrong options], "Arabic meaning", "why (required): the full reason in Arabic, as you would explain it to someone who got it wrong"]: ${example(GRAMMAR.items)}`), new_track } },
+      id: text("g-p-<slug>"), t: text("Track id"), lvl: level, en: text("English name of the rule"), ar: text("Arabic title"), hook: text("Arabic opening that makes the learner curious"),
+      rule: text("Full Arabic explanation in HTML: <p>, <ul><li>, <div class=\"formula\">"), ex: list("Optional 1-6 English sentences"),
+      items: list(`6-60 rows ["English sentence with {answer}", [3-5 wrong options], "Arabic meaning", "${WHY_AR}"]`), new_track } },
     article: { type: "object", required: REQUIRED.article, properties: {
-      id: text(ARTICLE.id), ar: text("Arabic title."), lvl: level, min: { type: "integer", description: "Reading minutes, 1-30." }, intro: text("One or two Arabic lines that make the learner want to read it."),
-      title: text("English title."), text: text("The article, all in English, 800-8000 characters, paragraphs split by a blank line."),
-      glossary: list(`The meaning of EVERY word of the text as it is used there. A phrasal verb or expression is ONE entry: a tap on any of its words shows all of it. ${example(ARTICLE.glossary)}`),
-      sentences: list(`Sentences whose meaning is lost word by word: a tap on any word shows the whole sentence's meaning. ${example(ARTICLE.sentences)}`), new_track } },
+      id: text("<track id>-a01"), ar: text("Arabic title"), lvl: level, min: { type: "integer", description: "Reading minutes, 1-30" }, intro: text("Arabic opening, 1-2 lines"),
+      title: text("English title"), text: text("English, 800-8000 characters, paragraphs split by a blank line"),
+      glossary: list("[{en, ar, split?, mark?, in?}]: the Arabic meaning of EVERY word of text, small ones too (on, was, her); a phrasal verb or expression is ONE entry; mark:true on at least 5 useful expressions"),
+      sentences: list("Optional [{en, ar, note?}]: sentences that only make sense as a whole"), new_track } },
     lab: labSchema(new_track),
   };
 }

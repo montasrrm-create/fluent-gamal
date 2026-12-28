@@ -1,12 +1,12 @@
 // note (the grammar idea) and skill (the real-life takeaway): explanations to read, nothing to answer
-import { example, objectSchema, type LessonStep } from "../step.ts";
+import { objectSchema, type LessonStep } from "../step.ts";
 import { pairs } from "./words.ts";
 
 const noteShape = { title: "عنوان عربي", html: "<p>شرح بالعربي</p>", ex: ["English example."] };
 const skillShape = { name: "اسم المهارة", title: "عنوان عربي", html: "<p>شرح بالعربي</p>", terms: [["term", "معناه"], ["other term", "معناه"]] };
 
 export const note: LessonStep = {
-  key: "note", shape: noteShape, schema: objectSchema(`Arabic grammar explanation, optional: ${example(noteShape)}`),
+  key: "note", shape: noteShape, schema: objectSchema("Optional grammar note {title (Arabic), html (Arabic), ex: [1-5 English sentences]}"),
   guide: "- note (optional): {title: plain Arabic, html: rich Arabic explanation of the grammar idea, in full: when it is used, how it is built, what it is confused with, with examples, ex: [1–5 English example sentences]}.",
   check(value, report) {
     if (value === undefined || !report.object("note", value, ["title", "html", "ex"])) return;
@@ -16,7 +16,7 @@ export const note: LessonStep = {
   },
 };
 export const skill: LessonStep = {
-  key: "skill", shape: skillShape, schema: objectSchema(`Optional: ${example(skillShape)}`),
+  key: "skill", shape: skillShape, schema: objectSchema("Recommended real-life skill {name, title, html (Arabic), terms: [2-5 [English, Arabic]]}"),
   guide: `- skill (recommended): {name: plain Arabic skill name ≤40 (e.g. "تحليل الشخصية", "حسّ البيزنس", "الإقناع"), title: plain Arabic ≤100, html: rich Arabic — the real-life skill the story teaches beyond English, explained until the learner could use it today: how it works, an example from the story, an example from real life; practical and fun, key English terms in <span class="en">, terms (optional, 2–5): [["English term", "Arabic meaning"]]}.
   The learner must feel they learned something useful AND English. Explain any show/book context the learner needs; never assume they know it.`,
   check(value, report) {

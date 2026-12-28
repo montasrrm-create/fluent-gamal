@@ -8,7 +8,7 @@ import { callShape, UPLOADS } from "./callShape.ts";
 import { fixObject } from "./fixObject.ts";
 
 const STATUS: Record<string, string | undefined> = { publish: "published", live: "published", public: "published", unpublish: "draft", unpublished: "draft", hidden: "draft", hide: "draft", private: "draft" };
-const WRAPPERS = ["lesson", "unit", "grammar_unit", "grammar", "article", "reading", "lab", "activity", "content", "data", "object", "item"], OPTIONS = ["publish", "tier", "sort", "status"];
+const WRAPPERS = ["lesson", "unit", "grammar_unit", "grammar", "article", "reading", "lab", "activity", "content", "data", "object", "item"], OPTIONS = ["publish", "tier", "sort", "status", "dry_run"];
 const statusOf = (v: string): string => STATUS[v.toLowerCase()] ?? v.toLowerCase();
 const refusal = (tool: Tool, errors: string[], more: JsonObject = {}) => new Refusal({ errors, correct_call: callShape(tool), ...more });
 
@@ -45,7 +45,7 @@ function readOptions(args: JsonObject, object: JsonObject, key: string, notes: s
     const status = statusOf(args.status);
     if (status === "draft" || status === "published") { args.publish = status === "published"; delete args.status; notes.push(`status "${status}" read as publish:${String(args.publish)}`); }
   }
-  if (typeof args.publish === "string" && /^(true|false)$/i.test(args.publish)) args.publish = args.publish.toLowerCase() === "true";
+  for (const k of ["publish", "dry_run"]) { const v = args[k]; if (typeof v === "string" && /^(true|false)$/i.test(v)) args[k] = v.toLowerCase() === "true"; }
 }
 function prepareUpload(tool: Tool, args: JsonObject, { key, kind, mark }: NonNullable<(typeof UPLOADS)[string]>, notes: string[]): void {
   if (args[key] === undefined) findUpload(args, key, mark, notes);
@@ -68,6 +68,13 @@ function checkIcon(tool: Tool, args: JsonObject, notes: string[]): void {
   const icon = (upload || tool.name.endsWith("_track")) && isObject(track) ? track.icon : undefined;
   if (typeof icon === "string" && !ICON_NAMES.includes(icon)) notes.push(`icon "${icon}" is not in the app, so learners see a book. Available: ${TRACK_ICONS.join(", ")}`);
 }
+/** asking only for a check must never save: another spelling or a value like "yes" still means dry run */
+function dryRun(args: JsonObject, notes: string[]): void {
+  for (const other of ["dryRun", "dry-run", "validate_only", "validateOnly"]) if (args[other] !== undefined && args.dry_run === undefined) {
+    args.dry_run = args[other]; Reflect.deleteProperty(args, other); notes.push(`"${other}" read as "dry_run"`);
+  }
+  if (args.dry_run !== undefined) args.dry_run = ![false, null, "false", "False", 0].includes(args.dry_run as boolean);
+}
 /** @throws Refusal when the call cannot be understood; `notes` fills up as slips are accepted */
 export function prepareArgs(tool: Tool, input: unknown, notes: string[]): JsonObject {
   const args = toObject(tool, input), upload = UPLOADS[tool.name];
@@ -76,6 +83,7 @@ export function prepareArgs(tool: Tool, input: unknown, notes: string[]): JsonOb
     const status = statusOf(args.status);
     notes.push(`status "${args.status}" read as "${status}"`); args.status = status;
   }
+  if (tool.inputSchema.properties.dry_run) dryRun(args, notes);       // after the object's own options were moved out
   checkArguments(tool, args, notes);
   checkIcon(tool, args, notes);
   return args;

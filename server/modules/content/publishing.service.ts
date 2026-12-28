@@ -1,12 +1,13 @@
 // Creating and replacing content. Everything is validated first; the answer is always read back from the database.
 import type { JsonObject } from "../../core/http/request.ts";
-import { refuseAll } from "../../core/refusal.ts";
+import { refuse, refuseAll } from "../../core/refusal.ts";
 import { GRAMMAR_ID, metaOf, normalizeContent, sizeError, type FixSummary, type Kind } from "../authoring/index.ts";
 import type { Track, TrackInput, TracksService } from "../tracks/index.ts";
 import type { ContentRepository, ContentRow, NewContent, Tier } from "./content.repository.ts";
+import { applyChanges, type Changes } from "./patch.ts";
 import { optionErrors, takeNewTrack, validate, type UploadOptions } from "./upload.ts";
 
-export interface Uploaded { row: ContentRow; created: boolean; createdTrack: Track | null; trackName: string | null; fixed: FixSummary | null }
+export interface Uploaded { row: ContentRow; created: boolean; createdTrack: Track | null; trackName: string | null; fixed: FixSummary | null; dryRun?: true }
 const HINT = { hint: "Fix every error above and send the full object again. See get_authoring_guide." };
 
 /** new items: published, Pro, last in their track; existing items keep what they have */
@@ -15,6 +16,9 @@ function toRow(kind: Kind, obj: JsonObject, existing: ContentRow | null, { publi
   return { id: obj.id as string, ...metaOf(kind, obj), status, tier: tier as Tier | undefined ?? existing?.tier ?? "pro",
     sort: sort as number | undefined ?? existing?.sort, data: JSON.stringify(obj) };
 }
+
+/** an upload that passed every check */
+interface Passed { kind: Kind; obj: JsonObject; newTrack: TrackInput | null; book: Awaited<ReturnType<TracksService["book"]>> }
 
 export const publishingService = (repo: ContentRepository, tracks: TracksService) => {
   /** what the validator cannot know: is the linked drill there, is the id free, does the track stay the same */
@@ -38,21 +42,40 @@ export const publishingService = (repo: ContentRepository, tracks: TracksService
     if (errors.length) throw refuseAll(errors, HINT);
     return { obj: obj as JsonObject, newTrack, book };
   }
-  return {
+  /** what an upload would store */
+  async function preview(kind: Kind, obj: JsonObject, existing: ContentRow | null, options: UploadOptions) {
+    const would = toRow(kind, obj, existing, options), stamp = existing?.updated_at ?? "";
+    const row: ContentRow = { ...would, sort: would.sort ?? await repo.nextSort(kind, would.track), created_at: existing?.created_at ?? stamp, updated_at: stamp };
+    return { row, created: !existing, createdTrack: null, dryRun: true as const };
+  }
+  /** stores a checked item (creating its new track first) and reads it back */
+  async function write({ kind, obj, newTrack, book }: Passed, existing: ContentRow | null, options: UploadOptions) {
+    const createdTrack = newTrack ? await tracks.insert(newTrack, book) : null;      // everything else is valid: only now create the track
+    if (newTrack && !createdTrack) throw refuseAll(["verification failed: the new track was not stored; nothing was uploaded"], { verified: false });
+    const draft = toRow(kind, obj, existing, options), row = { ...draft, sort: draft.sort ?? await repo.nextSort(kind, draft.track) };
+    await repo.save(row);
+    const back = await repo.get(row.id);
+    if (back?.status !== row.status || back.track !== row.track || back.tier !== row.tier)
+      throw refuseAll([`verification failed: the stored item does not match (stored: ${back ? `${back.track}/${back.status}/${back.tier}` : "nothing"}). Do not tell the owner it was published.`], { verified: false });
+    return { row: back, created: !existing, createdTrack, trackName: createdTrack?.name ?? book.nameOf(back.track) };
+  }
+  const api = {
+    /** the stored item with a few parts changed, then saved exactly as an upload would save it */
+    async patch(id: string, changes: Changes, options: UploadOptions, dryRun = false): Promise<Uploaded> {
+      const row = await repo.get(id);
+      if (!row) throw refuse(`no uploaded item "${id}"`);
+      return api.upsert(row.kind, applyChanges(normalizeContent(JSON.parse(row.data) as JsonObject).data as JsonObject, changes), options, dryRun);
+    },
     /** new items are published unless publish:false; existing items keep their status, tier and order unless told otherwise */
-    async upsert(kind: Kind, input: unknown, options: UploadOptions): Promise<Uploaded> {
+    async upsert(kind: Kind, input: unknown, options: UploadOptions, dryRun = false): Promise<Uploaded> {
       const clean = normalizeContent(input), { obj, newTrack, book } = await check(kind, clean.data, options);
       const existing = await repo.get(obj.id as string);
       await storedProblems(kind, obj, existing);
-      const createdTrack = newTrack ? await tracks.insert(newTrack, book) : null;      // everything else is valid: only now create the track
-      if (newTrack && !createdTrack) throw refuseAll(["verification failed: the new track was not stored; nothing was uploaded"], { verified: false });
-      const draft = toRow(kind, obj, existing, options), row = { ...draft, sort: draft.sort ?? await repo.nextSort(kind, draft.track) };
-      await repo.save(row);
-      const back = await repo.get(row.id);
-      if (back?.status !== row.status || back.track !== row.track || back.tier !== row.tier)
-        throw refuseAll([`verification failed: the stored item does not match (stored: ${back ? `${back.track}/${back.status}/${back.tier}` : "nothing"}). Do not tell the owner it was published.`], { verified: false });
-      return { row: back, created: !existing, createdTrack, trackName: createdTrack?.name ?? book.nameOf(back.track), fixed: clean.summary };
+      // every check has passed; a dry run says what would be stored and writes nothing
+      if (dryRun) return { ...await preview(kind, obj, existing, options), trackName: newTrack?.name ?? book.nameOf(metaOf(kind, obj).track), fixed: clean.summary };
+      return { ...await write({ kind, obj, newTrack, book }, existing, options), fixed: clean.summary };
     },
   };
+  return api;
 };
 export type PublishingService = ReturnType<typeof publishingService>;

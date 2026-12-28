@@ -1,7 +1,7 @@
 import { isObject, type JsonObject } from "../../../core/http/request.ts";
 import { AR, columns, EN, EXAMPLE, WHY } from "../objectRows.ts";
 import type { Report } from "../report.ts";
-import { example, listSchema, type LessonStep } from "../step.ts";
+import { listSchema, type LessonStep } from "../step.ts";
 
 const shape = [["give up", "يستسلم / يبطّل", "Don't give up.",
   "<p>كلمة give لوحدها معناها «يدّي»، بس لما ييجي بعدها up المعنى بيتغيّر خالص ويبقى «يستسلم» أو «يبطّل».</p><p>تخيّل واحد بيلعب ورفع إيديه لفوق وقال «خلاص»: ده give up.</p><p>لو هتقول بطّل إيه، حط الفعل بعدها بـ ing: He gave up smoking يعني بطّل تدخين.</p>"]];
@@ -29,7 +29,7 @@ export function pairs(report: Report, path: string, list: unknown, size: { min: 
 
 export const words: LessonStep = {
   key: "words", required: true, shape,
-  schema: listSchema(`4-14 words: ["english", "arabic", "example sentence, or """, "why (required): what the word really says, how to remember it, what it is confused with"], ${example(shape)}`),
+  schema: listSchema(`4-14 rows ["english", "arabic meaning", "example sentence or empty", "why (Arabic, required, full)"]`),
   guide: `- words (required, 4–14): [english, arabic meaning, example sentence (or ""), "why (rich Arabic, REQUIRED)"]. english unique, ≤40 chars. The meaning is a label
   on a button in the matching game (≤80 chars); everything else about the word belongs in its why, which the learner reads after the word card and after matching:
   the picture behind the word, how its parts make the meaning, when people really say it, and the word it gets confused with.`,
@@ -53,7 +53,7 @@ export const words: LessonStep = {
 const glossShape = [["interview", "مقابلة شغل"]];
 /** harder words of the story that are NOT practised: tappable in the story, out of the exercises */
 export const gloss: LessonStep = {
-  key: "gloss", shape: glossShape, schema: listSchema(`Other hard words of the story, optional: ${example(glossShape)}`),
+  key: "gloss", shape: glossShape, schema: listSchema(`Optional [["english", "arabic"]]: other hard words of the story, linked in it too`),
   guide: `- gloss (optional, 1–40): [["english", "arabic meaning"]] — every OTHER word or phrase in the story a learner at this level may
   not know: anything above A2, every phrasal verb (get over, figure out, show off… — known verb + known particle is still a NEW
   word), idioms and slang. Link each one in the story like a lesson word ([shown] or [shown form|gloss word]); the learner taps it

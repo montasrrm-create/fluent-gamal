@@ -13,5 +13,6 @@ export function callShape(tool: Tool): JsonObject {
   const upload = UPLOADS[tool.name];
   if (upload) return { [upload.key]: SHAPES[upload.kind] };
   if (tool.name === "create_track") return TRACK_SHAPE;
-  return Object.fromEntries((tool.inputSchema.required ?? []).map(k => [k, tool.name.endsWith("_track") && k === "id" ? "cc" : SAMPLE[k] ?? `<${k}>`]));
+  const keys = tool.name === "set_status" || tool.name === "set_tier" ? ["id", ...(tool.inputSchema.required ?? [])] : tool.inputSchema.required ?? [];
+  return Object.fromEntries(keys.map(k => [k, tool.name.endsWith("_track") && k === "id" ? "cc" : SAMPLE[k] ?? `<${k}>`]));
 }

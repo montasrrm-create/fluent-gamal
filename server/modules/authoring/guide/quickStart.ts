@@ -9,6 +9,12 @@ Two things decide whether the item is good:
   No explanation in this app has a length limit: say everything the learner needs to understand, clearly, and nothing that does not teach. Lay it out in <p> and <ul><li>.
 Lesson with its own drill: upload the grammar unit first, then the lesson with "drill":"g-p-...".
 
+## Small jobs (no need to send a whole object)
+- Not sure an upload will pass: add "dry_run": true to any upsert_*: every error (and every missing article meaning) is listed and nothing is saved.
+- Fix a title, a typo, one question or a few meanings in a stored item: patch_content {"id":"hp-p01","edits":[{"path":"quiz[0][0]","value":"..."}],"fields":{"ar":"..."},"append":{"glossary":[...]}}. It passes the same checks as an upload.
+- Publish, hide or re-plan several items: set_status / set_tier with "ids": ["br-p05","br-p06"].
+- The next free id: get_next_id {"track":"st","kind":"lesson"}. Find an item: list_content {"query":"...","summary":true}.
+
 ## What is normal here, and what is not
 Normal, keep going:
 - ok:true: it is saved and checked in the database. Do not upload it again "to be sure".

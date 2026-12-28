@@ -1,9 +1,10 @@
 // Managing what is already uploaded: reading, status, plan, moving, cleaning, deleting. Nothing here changes content silently.
 import type { JsonObject } from "../../core/http/request.ts";
 import { refuse, refuseAll } from "../../core/refusal.ts";
-import { metaOf, normalizeContent } from "../authoring/index.ts";
+import { BUILTIN_LESSON_IDS, metaOf, normalizeContent } from "../authoring/index.ts";
 import type { TracksService } from "../tracks/index.ts";
 import type { ContentFilter, ContentRepository, ContentRow, NewContent, Status, Tier } from "./content.repository.ts";
+import { ID_PREFIX, nextId } from "./nextId.ts";
 import { validate } from "./upload.ts";
 
 const missing = (id: string) => refuse(`no uploaded item "${id}"`);
@@ -15,6 +16,16 @@ function relocated(row: ContentRow, track: string): { id: string; obj: JsonObjec
   if (row.kind === "grammar") return { id: row.id, obj: { ...data, t: track } };
   const id = track + row.id.slice(row.id.indexOf("-"));
   return { id, obj: { ...data, id } };
+}
+
+/** one change to several items; all the ids are checked before the first one */
+async function each(repo: ContentRepository, ids: string[], change: (id: string) => Promise<unknown>): Promise<ContentRow[]> {
+  const absent = [];
+  for (const id of ids) if (!await repo.get(id)) absent.push(id);
+  if (absent.length) throw refuse(`no uploaded item "${absent.join('", "')}"`, ids.length > 1 ? { note: "Nothing was changed for any of the ids." } : {});
+  const rows = [];
+  for (const id of ids) { await change(id); const row = await repo.get(id); if (row) rows.push(row); }
+  return rows;
 }
 
 export const curationService = (repo: ContentRepository, tracks: TracksService) => {
@@ -49,8 +60,14 @@ export const curationService = (repo: ContentRepository, tracks: TracksService) 
       if (filter.track && !ids.includes(filter.track)) throw refuse(`no track "${filter.track}"`, { tracks: ids });
       return repo.list(filter);
     },
-    async setStatus(id: string, status: Status): Promise<ContentRow> { await repo.setStatus(id, status); return get(id); },
-    async setTier(id: string, tier: Tier): Promise<ContentRow> { await repo.setTier(id, tier); return get(id); },
+    /** all the ids are checked first: one wrong id and nothing changes */
+    async setStatus(ids: string[], status: Status): Promise<ContentRow[]> { return each(repo, ids, id => repo.setStatus(id, status)); },
+    async setTier(ids: string[], tier: Tier): Promise<ContentRow[]> { return each(repo, ids, id => repo.setTier(id, tier)); },
+    async nextId(track: string, kind: keyof typeof ID_PREFIX): Promise<string> {
+      const { ids } = await tracks.book();
+      if (!ids.includes(track)) throw refuse(`no track "${track}"`, { tracks: ids });
+      return nextId(track, ID_PREFIX[kind], [...(await repo.list({ track, kind })).map(i => i.id), ...BUILTIN_LESSON_IDS]);
+    },
     async remove(id: string): Promise<void> { if (!await repo.remove(id)) throw missing(id); },
     /** @returns null when the item is already in that track */
     async move(id: string, toTrack: string, acceptsNewId: boolean): Promise<Moved | null> {

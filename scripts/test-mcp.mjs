@@ -116,7 +116,7 @@ ok(!!env.DB._db.prepare("SELECT last_used_at FROM admin_keys").get().last_used_a
 console.log("tools");
 r = await rpc("tools/list");
 const names = r.body.result.tools.map(t => t.name);
-ok(["get_authoring_guide", "list_tracks", "list_content", "get_content", "upsert_lesson", "upsert_grammar_unit", "set_status", "set_tier", "delete_content",
+ok(["get_authoring_guide", "list_tracks", "list_content", "get_content", "upsert_lesson", "upsert_grammar_unit", "set_status", "set_tier", "delete_content", "patch_content", "get_next_id",
   "grant_pro", "revoke_pro", "list_subscriptions"].every(x => names.includes(x)), "tools/list has all 12 tools", names);
 ok(r.body.result.tools.every(t => t.description && t.inputSchema && t.inputSchema.type === "object"), "every tool has description + object schema");
 let t = await tool("get_authoring_guide", {});
@@ -310,7 +310,9 @@ c = await content("catalog");
 ok(c.body.tracks.length === 0, "catalog hides a created track until it has a published item", c.body.tracks);
 
 t = await tool("check_content_similarity", { topic: "zzz qqq" });
-ok(t.data.ok && !t.data.similar && t.data.all_tracks?.some(x => x.id === "cc" || x.id === "hp") && t.data.all_tracks.every(x => x.name), "no word overlap still returns every track to judge by meaning", t.data);
+ok(t.data.ok && !t.data.similar && !t.data.all_tracks && t.data.tracks?.some(x => x.startsWith("cc: ")) && t.data.tracks.some(x => x.startsWith("hp: ")), "no overlap still names every track (one short line each) to judge by meaning", t.data);
+t = await tool("check_content_similarity", { topic: "zzz qqq", include_all_tracks: true });
+ok(t.data.all_tracks?.every(x => x.name && "desc" in x), "include_all_tracks:true adds descriptions", t.data);
 const full = (await tool("get_authoring_guide", {})).text, one = (await tool("get_authoring_guide", { kind: "lab" })).text;
 ok(one.length < full.length / 2 && one.includes("## D) Lab") && one.includes("Real example — lab") && !one.includes("## A) Lesson") && one.includes("Explain everything"), "the guide for one kind is that format only, much shorter", one.length);
 console.log("rules: lessons in the new track + similarity warning + move_content");
@@ -491,6 +493,70 @@ t = await tool("list_content", { track: "nope" });
 ok(t.res.isError && t.data.tracks.includes("hp"), "list_content: unknown track is an error, not an empty list", t.data);
 ok((await tool("get_authoring_guide", {})).text.includes("What is normal here, and what is not"), "guide opens with quick start + normal/not normal");
 await tool("delete_content", { id: "cm-p90" });
+
+console.log("shorter schemas, paging, dry run, patch, bulk, next id");
+{
+  const listed = (await rpc("tools/list")).body.result.tools, size = JSON.stringify(listed).length;
+  ok(size < 25000, "tools/list stays small (examples live in the guide, not in the schemas)", size);
+  ok(!/<p>[\u0600-\u06FF]/.test(JSON.stringify(listed)), "no example explanations inside the tool schemas");
+  const all = (await tool("list_content", {})).data, page = (await tool("list_content", { limit: 1, offset: 1, summary: true })).data;
+  ok(all.count === all.total && page.count === 1 && page.total === all.total && page.items[0].id === all.items[1].id && !("tier" in page.items[0]) && page.next_offset === (all.total > 2 ? 2 : undefined), "list_content pages and summarizes", page);
+  const hit = (await tool("list_content", { query: all.items[0].id })).data;
+  ok(hit.total >= 1 && hit.items[0].id === all.items[0].id, "list_content query finds by id", hit);
+
+  const fresh = { ...exampleLesson(), id: "hp-p77" };
+  let r = await tool("upsert_lesson", { lesson: fresh, dry_run: true });
+  ok(r.data.ok && r.data.dry_run && r.data.saved === false && r.data.would_create === true, "dry_run says it would save", r.data);
+  ok((await tool("get_content", { id: "hp-p77" })).res.isError, "dry_run saved nothing");
+  for (const asked of [{ dry_run: "yes" }, { validate_only: true }, { lesson: { ...fresh, dry_run: "yes" } }]) {
+    r = await tool("upsert_lesson", { lesson: fresh, ...asked });
+    ok(r.data.dry_run && r.data.saved === false, "a check asked for in another spelling saves nothing: " + Object.keys(asked)[0] + " " + Object.values(asked)[0]?.id, r.data);
+  }
+  ok((await tool("get_content", { id: "hp-p77" })).res.isError, "still nothing saved");
+  r = await tool("upsert_lesson", { lesson: { ...fresh, quiz: [] }, dry_run: "true" });
+  ok(r.res.isError && r.data.errors.some(e => e.startsWith("quiz")), "dry_run lists the errors", r.data);
+  r = await tool("upsert_lesson", { lesson: { ...fresh, id: "zed-p01", new_track: { id: "zed", name: "Zed Skill" } }, dry_run: true });
+  ok(r.data.ok && (await tool("get_track", { id: "zed" })).res.isError, "dry_run with new_track creates no track", r.data);
+
+  r = await tool("upsert_lesson", { lesson: fresh, publish: false });
+  ok(r.data.ok, "a draft to patch", r.data);
+  const before = (await tool("get_content", { id: "hp-p77" })).data;
+  r = await tool("patch_content", { id: "hp-p77", fields: { ar: "عنوان متعدّل" }, edits: [{ path: "story.title", value: "A New Title" }, { path: "quiz[0][0]", value: "Which one is right here?" }] });
+  const after = (await tool("get_content", { id: "hp-p77" })).data;
+  ok(r.data.ok && r.data.status === "draft" && after.data.ar === "عنوان متعدّل" && after.data.story.title === "A New Title" && after.data.quiz[0][0] === "Which one is right here?"
+    && after.data.story.text === before.data.story.text && after.tier === before.tier && after.sort === before.sort, "patch changes only what was sent", r.data);
+  r = await tool("patch_content", { id: "hp-p77", edits: [{ path: "quiz[0][2]", value: 9 }] });
+  ok(r.res.isError && r.data.errors.some(e => e.startsWith("quiz[0][2]")) && r.data.correct_shape?.quiz && /patch_content/.test(r.data.next), "a patch passes the same checks as an upload", r.data);
+  for (const [bad, args] of [["a path that is not there", { edits: [{ path: "quiz[99][0]", value: "x" }] }], ["an unsafe path", { edits: [{ path: "__proto__.x", value: 1 }] }],
+    ["a new id", { fields: { id: "hp-p78" } }], ["nothing to change", {}], ["a field outside fields", { ar: "x" }]]) {
+    r = await tool("patch_content", { id: "hp-p77", ...args });
+    ok(r.res.isError, "patch refuses " + bad, r.data);
+  }
+  ok((await tool("get_content", { id: "hp-p77" })).data.data.quiz[0][2] === before.data.quiz[0][2], "a refused patch changed nothing");
+
+  r = await tool("patch_content", { id: "hp-p77", fields: { ar: "لا يتحفظ" }, dry_run: "true" });
+  ok(r.data.dry_run && (await tool("get_content", { id: "hp-p77" })).data.data.ar === "عنوان متعدّل", "patch with dry_run as a string saves nothing", r.data);
+
+  r = await tool("get_next_id", { track: "hp", kind: "lesson" });
+  ok(r.data.id === "hp-p78", "get_next_id continues after the highest number", r.data);
+  ok((await tool("get_next_id", { track: "hp", kind: "article" })).data.id === "hp-a01", "get_next_id starts at 01");
+  await tool("upsert_lesson", { lesson: { ...fresh, id: "hp-p78" }, publish: false });
+  r = await tool("set_status", { ids: ["hp-p77", "nope-p01"], status: "published" });
+  ok(r.res.isError && (await tool("get_content", { id: "hp-p77" })).data.status === "draft", "one wrong id in ids: nothing changes", r.data);
+  r = await tool("set_tier", { ids: ["hp-p77", "hp-p78"], tier: "free" });
+  ok(r.data.ok && r.data.verified && r.data.count === 2 && r.data.items.every(i => i.tier === "free"), "set_tier takes ids", r.data);
+  r = await tool("set_status", { ids: "hp-p77, hp-p78", status: "published" });
+  ok(r.data.count === 2 && r.data.items.every(i => i.status === "published"), "set_status takes ids (also as one string)", r.data);
+  for (const id of ["hp-p77", "hp-p78"]) await tool("delete_content", { id });
+
+  const found = async topic => (await tool("check_content_similarity", { topic })).data;
+  await tool("create_track", { id: "speaking", name: "اتكلم إنجليزي بثقة", skill: "Active Speaking & Expression", desc: "حوّل الإنجليزي اللي بتفهمه لكلام حقيقي" });
+  for (const topic of ["English speaking practice for receptive learners", "ليه بتفهم إنجليزي ولسانك بيقف؟", "تحسين المحادثة"]) {
+    const s = await found(topic);
+    ok(s.similar && s.similar_tracks.some(x => x.id === "speaking"), `similarity finds the speaking track for "${topic}"`, s.similar_tracks);
+  }
+  ok(!(await found("Gardening for beginners")).similar, "an unrelated subject stays unrelated");
+}
 
 console.log("delete");
 t = await tool("delete_content", { id: "hp-p01" });

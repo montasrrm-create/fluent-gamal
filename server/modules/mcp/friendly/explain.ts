@@ -1,5 +1,5 @@
 // Every refusal says what was (not) saved, the correct shape of each wrong field, and the next step.
-import { BUILTIN_GRAMMAR_IDS, BUILTIN_LESSON_IDS, SHAPES } from "../../authoring/index.ts";
+import { ARTICLE_ID, BUILTIN_GRAMMAR_IDS, BUILTIN_LESSON_IDS, LAB_ID, SHAPES } from "../../authoring/index.ts";
 import type { JsonObject } from "../../../core/http/request.ts";
 import type { Tool } from "../tool.ts";
 import { UPLOADS } from "./callShape.ts";
@@ -11,7 +11,7 @@ interface Failure { tool: Tool; args: JsonObject; out: JsonObject; errors: strin
 const DID_YOU_MEAN: Record<string, string | undefined> = { title: "ar (the Arabic title)", name: "ar (the Arabic title)", titleAr: "ar", arabic_title: "ar", text: "story.text", story_title: "story.title",
   exercises: "gaps and quiz", questions: "quiz", examples: "note.ex", track: "nothing: the track is the first part of the id", explanation: "note (lesson) or rule (grammar unit)",
   description: "intro or hook", grammar: "note" };
-const TOOL_ALIASES: [RegExp, string][] = [[/(^|_)labs?(_|$)|activity|practical/, "upsert_lab"], [/article|reading|passage/, "upsert_article"], [/lesson/, "upsert_lesson"], [/grammar|unit|test|exam|quiz/, "upsert_grammar_unit"], [/track|section|category/, "create_track"], [/publish|status|draft/, "set_status"],
+const TOOL_ALIASES: [RegExp, string][] = [[/(^|_)labs?(_|$)|activity|practical/, "upsert_lab"], [/article|reading|passage/, "upsert_article"], [/lesson/, "upsert_lesson"], [/grammar|unit|test|exam|quiz/, "upsert_grammar_unit"], [/track|section|category/, "create_track"], [/publish|status|draft/, "set_status"], [/patch|edit|fix|update_(lesson|content|unit|article|lab)/, "patch_content"], [/next_?id/, "get_next_id"],
   [/delete|remove/, "delete_content"], [/guide|help|schema|rules/, "get_authoring_guide"], [/list|content|search|find/, "list_content"]];
 
 export function unknownTool(name: unknown, tools: Tool[]): JsonObject {
@@ -28,8 +28,12 @@ function suggestTrackId(name: unknown, taken: string[]): string | null {
   if (base.length < 2) return null;
   return [base, ...[2, 3, 4, 5, 6, 7, 8, 9].map(i => `${base}${i}`)].find(id => !taken.includes(id)) ?? null;
 }
-function uploadRefused({ tool, out, errors }: Failure): boolean {
-  const upload = UPLOADS[tool.name];
+/** a patch is checked like an upload of the kind its id says */
+const patched = (id: unknown): { kind: "lesson" | "grammar" | "article" | "lab" } | undefined => typeof id !== "string" ? undefined
+  : { kind: id.startsWith("g-") ? "grammar" : ARTICLE_ID.test(id) ? "article" : LAB_ID.test(id) ? "lab" : "lesson" };
+
+function uploadRefused({ tool, args, out, errors }: Failure): boolean {
+  const patch = tool.name === "patch_content", upload = patch ? patched(args.id) : UPLOADS[tool.name];
   if (!upload || !errors) return false;
   const shapes = SHAPES[upload.kind], fields = new Set<string>();
   out.errors = errors.map(e => {
@@ -40,6 +44,10 @@ function uploadRefused({ tool, out, errors }: Failure): boolean {
   });
   if (fields.size && !out.correct_call) out.correct_shape = Object.fromEntries([...fields].map(f => [f, shapes[f]]));
   delete out.hint;
+  if (patch) {
+    out.next = "Nothing was saved. The errors are about the whole item after your change (older items must be completed too). Fix them all in one patch_content call with fields, edits or append; dry_run:true checks first.";
+    return true;
+  }
   out.next = `Nothing was saved, so nothing needs undoing. Fix the ${errors.length === 1 ? "error" : `${errors.length} errors`} above in one go, then call ${tool.name} once with the FULL object (not only the changed parts). ` +
     "If the same error comes back, do not keep guessing: call get_authoring_guide and copy the shape of its real example.";
   return true;

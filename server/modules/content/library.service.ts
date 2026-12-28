@@ -26,7 +26,7 @@ export const libraryService = (repo: ContentRepository, tracks: TracksService) =
       uploaded, counts: { uploaded: uploaded.length, published: count("published"), draft: count("draft") } };
   },
   /** compares a subject with all tracks and all content */
-  async similar(topic: string, exclude: Exclude = {}) {
+  async similar(topic: string, exclude: Exclude = {}, everyTrack = false) {
     const book = await tracks.book(), { created } = book, uploaded = await repo.list();
     const known = [...TRACKS_INFO.map(t => ({ ...t, builtin: true, titles: [...builtinLessons(t.id), ...builtinUnits(t.id)].map(x => x.ar) })),
       ...created.map(t => ({ id: t.id, name: t.name, skill: book.skillOf(t.id), desc: t.desc, titles: uploaded.filter(u => u.track === t.id).map(u => u.title) }))];
@@ -36,7 +36,9 @@ export const libraryService = (repo: ContentRepository, tracks: TracksService) =
     const others = known.filter(t => t.id !== exclude.track);
     const found = similarity(topic, { tracks: others,
       items: items.filter(i => i.id !== exclude.item && (exclude.keepOwnItems || i.track !== exclude.track)) });
-    return { ...found, all_tracks: others.map(t => ({ id: t.id, name: t.name, skill: book.skillOf(t.id), desc: t.desc })) };
+    // one short line per track is enough to judge by meaning; descriptions only on request (list_tracks has them too)
+    return { ...found, ...(everyTrack ? { all_tracks: others.map(t => ({ id: t.id, name: t.name, skill: book.skillOf(t.id), desc: t.desc })) }
+      : { tracks: others.map(t => `${t.id}: ${book.skillOf(t.id) ?? t.name}`) }) };
   },
   async ids(): Promise<string[]> { return (await repo.list()).map(i => i.id); },
 });

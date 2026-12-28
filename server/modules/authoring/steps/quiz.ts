@@ -2,7 +2,7 @@
 import type { JsonObject } from "../../../core/http/request.ts";
 import { only, pick, WHY } from "../objectRows.ts";
 import type { Report } from "../report.ts";
-import { example, listSchema, type LessonStep } from "../step.ts";
+import { listSchema, type LessonStep } from "../step.ts";
 
 const shape = [["My boss shouted at everyone, but Sara ___ him.", ["stood up for", "stood up to", "looked up to"], 1,
   "<p>المدير هو اللي بيزعّق، وكلمة but بتقول إن سارة عملت عكس الباقيين: ماسكتتش.</p><p>يعني وقفت قصاده وواجهته، وده معنى stand up to: تقف قدام حد أقوى منك أو بيضايقك.</p><p>الاختيار اللي بيلخبط هو stood up for، والفرق كله في الكلمة الأخيرة:</p><ul><li>كلمة to معاها الشخص اللي إنت <b>ضده</b>: She stood up to her boss.</li><li>كلمة for معاها الشخص اللي إنت <b>معاه</b> وبتدافع عنه: She stood up for her friend.</li></ul><p>أما looked up to فمعناها إنها شايفاه قدوة، ومحدش بيتخذ قدوة من واحد بيزعّق للناس.</p>"]];
@@ -28,7 +28,7 @@ function checkOptions(p: string, options: unknown, right: unknown, report: Repor
 
 export const quiz: LessonStep = {
   key: "quiz", required: true, shape, fromObject,
-  schema: listSchema(`2-8, ["question", [options], index of the right option counting from 0, "why (required): the full reason in Arabic, as you would explain it to someone who got it wrong"]: ${example(shape)}`),
+  schema: listSchema(`2-8 rows ["question", [2-5 options], index of the right one from 0 (-1 = opinion), "why (Arabic, required, full)"]`),
   guide: `- quiz (required, 2–8): ["question", ["option", ... 2–5], correctIndex (0-based) or -1 for an opinion question, "why (rich Arabic, REQUIRED, also for opinion questions)"].`,
   check(value, report) {
     if (report.list("quiz", value, { min: 2, max: 8 })) value.forEach((q, i) => {

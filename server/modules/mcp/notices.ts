@@ -12,8 +12,11 @@ export const similarNotice = (found: Similar): JsonObject | null => found.simila
   ? { note: "Similar existing topics found. Tell the owner, then keep going as asked: this is NOT a reason to merge, replace or skip.",
     similar_tracks: found.similar_tracks, similar_items: found.similar_items, suggestions: found.suggestions } : null;
 
-export function uploadAnswer(origin: string, { row, created, createdTrack, trackName, fixed }: Uploaded, similar: Similar | null): JsonObject {
+export function uploadAnswer(origin: string, { row, created, createdTrack, trackName, fixed, dryRun }: Uploaded, similar: Similar | null): JsonObject {
   const { id, kind, status, tier, sort, track } = row, published = status === "published", notice = similar && similarNotice(similar);
+  if (dryRun) return { ok: true, dry_run: true, saved: false, id, kind, would_create: created, status, tier, track, track_name: trackName,
+    next: "Everything passes and NOTHING was saved. Send the same call without dry_run to save it.",
+    ...(notice ? { similar_content: notice } : {}), ...(fixed ? { text_normalized: { ...fixed, note: TEXT_NOTE } } : {}) };
   return { ok: true, verified: true, id, kind, created, status, published, tier, sort, track, track_name: trackName, ...(createdTrack ? { track_created: true } : {}),
     next: `Done: saved and verified, no other call is needed. Tell the owner it is ${published ? "published" : "a draft"} in the track "${trackName}"${published ? " and give them public_url" : ""}.`,
     preview_url: previewUrl(origin, kind, id),
