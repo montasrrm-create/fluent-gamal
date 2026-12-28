@@ -555,6 +555,8 @@ console.log("shorter schemas, paging, dry run, patch, bulk, next id");
     const s = await found(topic);
     ok(s.similar && s.similar_tracks.some(x => x.id === "speaking"), `similarity finds the speaking track for "${topic}"`, s.similar_tracks);
   }
+  await tool("create_track", { id: "slangy", name: "السلانج وكلام الشارع", skill: "Street Slang", desc: "كلام الشارع" });
+  ok(!(await found("تحسين المحادثة")).similar_tracks.some(x => x.id === "slangy"), "«وكلام الشارع» is slang, not speaking");
   ok(!(await found("Gardening for beginners")).similar, "an unrelated subject stays unrelated");
 }
 

@@ -32,7 +32,10 @@ const stem = (w: string): string => /^[a-z]+$/.test(w) ? w.replace(/(ing|es|s)$/
 export function terms(text: string): Set<string> {
   let t = ` ${fold(text)} `;
   const out = new Set<string>();
-  for (const [phrase, concept] of PHRASES) if (t.includes(` ${phrase} `)) { out.add(concept); t = t.split(` ${phrase} `).join(" "); }
+  for (const [phrase, concept] of PHRASES) {
+    const at = new RegExp(` [وبل]?${phrase}(?= )`, "g");          // «وكلام الشارع» is the same phrase
+    if (at.test(t)) { out.add(concept); t = t.replace(at, " "); }
+  }
   for (const w of t.split(" ")) {
     const concept = w && !STOPPED.has(w) ? conceptOf(w) : undefined;
     if (concept) out.add(concept);
@@ -66,7 +69,8 @@ function likeItem(q: Set<string>, it: KnownItem) {
 export function similarity(topic: string, known: { tracks: KnownTrack[]; items: KnownItem[] }) {
   const q = terms(topic);
   const similar_tracks = known.tracks.flatMap(t => likeTrack(q, t)).sort(byScore).slice(0, 5);
-  const similar_items = known.items.flatMap(i => likeItem(q, i)).sort(byScore).slice(0, 8), first = similar_tracks[0];
+  // on a tie the owner's own uploads come before the built-in items: they are what a new upload would repeat
+  const similar_items = known.items.flatMap(i => likeItem(q, i)).sort((a, b) => byScore(a, b) || Number(a.status === "built-in") - Number(b.status === "built-in")).slice(0, 8), first = similar_tracks[0];
   return {
     similar: similar_tracks.length > 0 || similar_items.length > 0, heuristic: "shared words and Arabic/English synonyms, not real meaning: similar:false proves nothing. Judge tracks by meaning yourself",
     similar_tracks, similar_items,
