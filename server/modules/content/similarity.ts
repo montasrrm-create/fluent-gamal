@@ -66,11 +66,17 @@ function likeItem(q: Set<string>, it: KnownItem) {
   const { score, shared } = overlap(q, terms(it.title));
   return score >= 0.5 && shared.length ? [{ ...it, score: round(score), why: `shares: ${shared.map(label).join(", ")}` }] : [];
 }
+/** at most `max` of each track, so that one big track does not hide the others */
+function perTrack<T extends { track: string }>(list: T[], max: number): T[] {
+  const seen = new Map<string, number>();
+  return list.filter(i => { const n = (seen.get(i.track) ?? 0) + 1; seen.set(i.track, n); return n <= max; });
+}
 export function similarity(topic: string, known: { tracks: KnownTrack[]; items: KnownItem[] }) {
   const q = terms(topic);
   const similar_tracks = known.tracks.flatMap(t => likeTrack(q, t)).sort(byScore).slice(0, 5);
   // on a tie the owner's own uploads come before the built-in items: they are what a new upload would repeat
-  const similar_items = known.items.flatMap(i => likeItem(q, i)).sort((a, b) => byScore(a, b) || Number(a.status === "built-in") - Number(b.status === "built-in")).slice(0, 8), first = similar_tracks[0];
+  const ranked = known.items.flatMap(i => likeItem(q, i)).sort((a, b) => byScore(a, b) || Number(a.status === "built-in") - Number(b.status === "built-in"));
+  const similar_items = perTrack(ranked, 2).slice(0, 8), first = similar_tracks[0];
   return {
     similar: similar_tracks.length > 0 || similar_items.length > 0, heuristic: "shared words and Arabic/English synonyms, not real meaning: similar:false proves nothing. Judge tracks by meaning yourself",
     similar_tracks, similar_items,
